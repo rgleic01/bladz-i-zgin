@@ -22,7 +22,7 @@ Test a map in the browser: run `npm run dev` and open `/?world=<map-key>`
 | Class | Meaning | Properties |
 |-------|---------|------------|
 | `spawn` | Where the player appears. Exactly one per map. | none |
-| `npc` | NPC position. | `npc`: NPC id in content (planned) |
+| `npc` | NPC position. | `npc`: NPC id in content (planned); `challenge`: e.g. `listening:strzyga`, started after talking (test wiring) |
 | `enemy` | Visible wandering enemy. | `enemy`: enemy id (planned) |
 | `exit` | Walking into it leaves the map. | `target`: map key to load (planned) |
 

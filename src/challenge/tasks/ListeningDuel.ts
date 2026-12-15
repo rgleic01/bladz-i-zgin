@@ -1,10 +1,12 @@
-import { NoPolishVoiceError, speak } from "../audio/speech";
-import type { Encounter, EncounterLine, EncounterTier } from "./types";
+import { NoPolishVoiceError, speak, stopSpeaking } from "../../audio/speech";
+import { escapeHtml, shuffle } from "../../ui/html";
+import { encounterById } from "../content";
+import type { Encounter, EncounterLine, EncounterTier } from "../listeningTypes";
+import type { TaskFactory } from "../types";
 
-type BattleControllerOptions = {
+type ListeningDuelOptions = {
   root: HTMLElement;
   encounter: Encounter;
-  onHealthChange: (hp: number) => void;
   onWin: (xp: number, gold: number) => void;
   onLoss: () => void;
 };
@@ -14,19 +16,35 @@ const GOLD_REWARD = 10;
 const CORRECT_DAMAGE = 2;
 const TIER_RATES: Record<EncounterTier, number> = { 1: 0.85, 2: 0.95, 3: 1.05 };
 
-function shuffle<T>(values: readonly T[]): T[] {
-  const shuffled = [...values];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
-  }
-  return shuffled;
-}
+/**
+ * Listening task: a creature speaks Polish lines; each right answer wounds it,
+ * each wrong one costs a heart. Candles buy replays, slow playback and transcripts.
+ * Content id = encounter id in content/encounters.json.
+ */
+export const listeningTask: TaskFactory = (encounterId, context) => {
+  const encounter = encounterById.get(encounterId);
+  if (!encounter) throw new Error(`Unknown listening encounter: ${encounterId}`);
+  const duel = new ListeningDuel({
+    root: context.root,
+    encounter,
+    onWin: (xp, gold) => {
+      context.store.update((state) => {
+        state.counters.battlesWon += 1;
+      });
+      context.grant({ xp, gold });
+      context.finish({ passed: true });
+    },
+    onLoss: () => {
+      context.notify("Mgła połyka ścieżkę. Coś za tobą wciąż zna twoje imię.");
+      context.finish({ passed: false });
+    },
+  });
+  return { destroy: () => duel.destroy() };
+};
 
-export class BattleController {
+export class ListeningDuel {
   private readonly root: HTMLElement;
   private readonly encounter: Encounter;
-  private readonly onHealthChange: (hp: number) => void;
   private readonly onWin: (xp: number, gold: number) => void;
   private readonly onLoss: () => void;
   private currentOptions: string[];
@@ -42,17 +60,22 @@ export class BattleController {
   private isCorrect = false;
   private audioMessage = "";
   private ended = false;
+  private destroyed = false;
 
-  constructor(options: BattleControllerOptions) {
+  constructor(options: ListeningDuelOptions) {
     this.root = options.root;
     this.encounter = options.encounter;
-    this.onHealthChange = options.onHealthChange;
     this.onWin = options.onWin;
     this.onLoss = options.onLoss;
     this.currentOptions = shuffle(this.line.options);
     this.hp = options.encounter.hp;
     this.render();
     void this.playLine(this.tierRate);
+  }
+
+  destroy(): void {
+    this.destroyed = true;
+    stopSpeaking();
   }
 
   private get tierRate(): number {
@@ -66,6 +89,7 @@ export class BattleController {
   }
 
   private render(): void {
+    if (this.destroyed) return;
     const line = this.line;
     const options = this.currentOptions.map((option) => {
       const correct = option === line.answer;
@@ -75,24 +99,24 @@ export class BattleController {
         this.hasAnswered && correct ? "correct" : "",
         this.hasAnswered && selected && !correct ? "incorrect" : "",
       ].filter(Boolean).join(" ");
-      return `<button class="${classes}" data-answer="${this.escapeHtml(option)}" ${this.isSpeaking || this.hasAnswered ? "disabled" : ""}>${this.escapeHtml(option)}</button>`;
+      return `<button class="${classes}" data-answer="${escapeHtml(option)}" ${this.isSpeaking || this.hasAnswered ? "disabled" : ""}>${escapeHtml(option)}</button>`;
     }).join("");
     const transcript = this.hasAnswered || this.earlyTranscript
-      ? `<div class="battle-transcript"><p>${this.highlightPhrase(line.text, line.keyPhrase)}</p>${this.hasAnswered ? `<p class="battle-explanation">${this.escapeHtml(line.explanation)}</p>` : ""}</div>`
+      ? `<div class="battle-transcript"><p>${this.highlightPhrase(line.text, line.keyPhrase)}</p>${this.hasAnswered ? `<p class="battle-explanation">${escapeHtml(line.explanation)}</p>` : ""}</div>`
       : "";
     const result = this.hasAnswered
-      ? `<p class="battle-feedback ${this.isCorrect ? "correct-feedback" : "incorrect-feedback"}">${this.isCorrect ? "Correct — the creature recoils." : `Not quite. The creature strikes back. Correct answer: ${this.escapeHtml(line.answer)}`}</p>`
+      ? `<p class="battle-feedback ${this.isCorrect ? "correct-feedback" : "incorrect-feedback"}">${this.isCorrect ? "Correct — the creature recoils." : `Not quite. The creature strikes back. Correct answer: ${escapeHtml(line.answer)}`}</p>`
       : "";
     const question = this.isSpeaking
       ? `<p class="battle-prompt" role="status">Listen closely…</p>`
-      : `<p class="battle-question">${this.escapeHtml(line.question)}</p><div class="answers">${options}</div>`;
+      : `<p class="battle-question">${escapeHtml(line.question)}</p><div class="answers">${options}</div>`;
     const continueButton = this.hasAnswered
       ? `<button class="button" id="battle-continue">${this.hearts <= 0 ? "Accept your fate" : this.hp <= 0 ? "Claim the victory" : "Next line"}</button>`
       : "";
 
     this.root.innerHTML = `<article class="panel battle-panel">
-      <div class="meta"><span>${this.escapeHtml(this.encounter.name)}</span><span>Hearts: ${this.hearts} · Candles: ${this.candles}</span></div>
-      ${this.audioMessage ? `<p class="battle-audio-message" role="alert">${this.escapeHtml(this.audioMessage)}</p>` : ""}
+      <div class="meta"><span>${escapeHtml(this.encounter.name)} · HP ${this.hp} / ${this.encounter.hp}</span><span>Hearts: ${this.hearts} · Candles: ${this.candles}</span></div>
+      ${this.audioMessage ? `<p class="battle-audio-message" role="alert">${escapeHtml(this.audioMessage)}</p>` : ""}
       ${question}
       ${transcript}
       ${result}
@@ -137,6 +161,7 @@ export class BattleController {
     try {
       await speak(this.line.text, { rate, id: this.line.id });
     } catch (error) {
+      if (this.destroyed) return;
       this.audioMessage = error instanceof NoPolishVoiceError
         ? "No Polish voice is available in this browser. Enable a Polish (pl-PL) voice in your system settings to hear the line."
         : "The line could not be played. Check your browser audio settings and try Replay.";
@@ -153,7 +178,6 @@ export class BattleController {
     this.hasAnswered = true;
     if (this.isCorrect) {
       this.hp = Math.max(0, this.hp - (this.earlyTranscript ? CORRECT_DAMAGE / 2 : CORRECT_DAMAGE));
-      this.onHealthChange(this.hp);
     } else {
       this.hearts -= 1;
     }
@@ -185,20 +209,7 @@ export class BattleController {
 
   private highlightPhrase(text: string, phrase: string): string {
     const start = text.indexOf(phrase);
-    if (start < 0) return this.escapeHtml(text);
-    return `${this.escapeHtml(text.slice(0, start))}<mark>${this.escapeHtml(phrase)}</mark>${this.escapeHtml(text.slice(start + phrase.length))}`;
-  }
-
-  private escapeHtml(value: string): string {
-    return value.replace(/[&<>"']/g, (character) => {
-      const entities: Record<string, string> = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      };
-      return entities[character];
-    });
+    if (start < 0) return escapeHtml(text);
+    return `${escapeHtml(text.slice(0, start))}<mark>${escapeHtml(phrase)}</mark>${escapeHtml(text.slice(start + phrase.length))}`;
   }
 }

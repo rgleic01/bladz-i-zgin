@@ -122,6 +122,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"challenge",
+                         "type":"string",
+                         "value":"listening:strzyga"
+                        },
+                        {
                          "name":"npc",
                          "type":"string",
                          "value":"test"

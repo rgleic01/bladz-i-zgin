@@ -49,9 +49,19 @@ function speakWithSynthesis(text: string, rate: number): Promise<void> {
   });
 }
 
+let currentAudio: HTMLAudioElement | undefined;
+
+/** Stops any line that is playing (audio file or browser speech). */
+export function stopSpeaking(): void {
+  currentAudio?.pause();
+  currentAudio = undefined;
+  window.speechSynthesis?.cancel();
+}
+
 function playAudioFile(url: string, rate: number): Promise<void> {
   return new Promise((resolve, reject) => {
     const audio = new Audio(url);
+    currentAudio = audio;
     audio.playbackRate = rate;
     audio.onended = () => resolve();
     audio.onerror = () => reject(new Error(`Could not play audio file: ${url}`));

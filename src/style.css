@@ -354,10 +354,6 @@ footer {
   font: 700 48px/1 "Nunito", sans-serif;
 }
 
-#battle-screen {
-  margin-top: 16px;
-}
-
 .battle-panel {
   border-color: #675348;
   background:
@@ -437,10 +433,37 @@ footer {
   cursor: not-allowed;
 }
 
-#map-details.battle-active .intro,
-#map-details.battle-active #quest-list,
-#map-details.battle-active .map-note {
-  display: none;
+/* Challenge overlay (ChallengeScene): full screen above the page and canvas. */
+.challenge-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  padding: 56px 16px 32px;
+  background: #081418e6;
+  overscroll-behavior: contain;
+}
+
+.challenge-root {
+  width: min(860px, 100%);
+  margin: 0 auto;
+}
+
+.challenge-close {
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  font-size: 24px;
+  line-height: 1;
+}
+
+body.challenge-open {
+  overflow: hidden;
 }
 
 [hidden] {

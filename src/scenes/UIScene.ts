@@ -9,6 +9,7 @@ import { SceneKey } from "./keys";
  */
 export class UIScene extends Phaser.Scene {
   private status?: Phaser.GameObjects.Text;
+  private notice?: Phaser.GameObjects.Text;
 
   constructor() {
     super(SceneKey.UI);
@@ -22,6 +23,23 @@ export class UIScene extends Phaser.Scene {
       stroke: "#10252b",
       strokeThickness: 4,
     });
+    this.notice = this.add
+      .text(this.scale.width - 12, 10, "", {
+        color: "#e8a417",
+        fontFamily: "Nunito, sans-serif",
+        fontSize: "16px",
+        fontStyle: "bold",
+        stroke: "#10252b",
+        strokeThickness: 4,
+      })
+      .setOrigin(1, 0);
     on(this, "ui:status", (text) => this.status?.setText(text));
+    on(this, "ui:notice", (text) => {
+      const notice = this.notice;
+      if (!notice) return;
+      this.tweens.killTweensOf(notice);
+      notice.setText(text).setAlpha(1);
+      this.tweens.add({ targets: notice, alpha: 0, delay: 2500, duration: 600 });
+    });
   }
 }

@@ -32,10 +32,11 @@ Goal: a codebase that can carry a real RPG.
 - [x] Adopt the **Tiled** map editor; load `.tmj` maps in Phaser (collision layer, object layer for NPCs, enemies, exits)
       → Loader + test scene (`/?world`), conventions in `content/maps/README.md`. Verified with Tiled 1.12.2.
 - [x] Scene architecture: `BootScene`, `WorldScene`, `BattleScene`, `DialogueScene` (overlay), `ChallengeScene`, `UIScene` (HUD, menus)
-      → Scene keys in `src/scenes/keys.ts`, typed cross-scene events in `src/scenes/events.ts`. `ChallengeScene` is a stub until the next item.
+      → Scene keys in `src/scenes/keys.ts`, typed cross-scene events in `src/scenes/events.ts`.
 - [x] Central game state + save system v2 (versioned, with migrations): player stats, inventory, equipment, quests, flags, word-mastery data
       → `src/state/`: `gameStore` (single store, atomic `update()`), save v4 with migrations from the old v1–v3 saves; tests via `npm test`.
-- [ ] Keep the existing reading/quiz/listening code, but move it into `ChallengeScene` task types
+- [x] Keep the existing reading/quiz/listening code, but move it into `ChallengeScene` task types
+      → Task types in `src/challenge/` (`reading:<questId>`, `listening:<encounterId>`); Tiled NPCs can set a `challenge` property.
 - [ ] Deploy target: Cloudflare Pages (works with a private repo and hosts the LLM proxy later)
 
 ## Phase 1: Vertical slice, Area 1 "Wieś i Puszcza" (village + forest, B1)

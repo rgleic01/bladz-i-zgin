@@ -68,10 +68,16 @@ export class WorldScene extends Phaser.Scene {
     };
     keyboard.on("keydown-E", () => this.interact());
     keyboard.on("keydown-SPACE", () => this.interact());
+    // Keys released while an overlay had the keyboard would otherwise stay "down".
+    this.events.on(Phaser.Scenes.Events.RESUME, () => keyboard.resetKeys());
 
     on(this, "dialogue:closed", (npcId) => {
-      // Test wiring until NPCs and quests come from content in Phase 1.
-      this.scene.launch(SceneKey.Challenge, { challengeId: `test-${npcId}`, returnTo: SceneKey.World });
+      // Test wiring until NPCs and quests come from content in Phase 1:
+      // an npc object's "challenge" property (set in Tiled) starts that challenge.
+      const challengeId = this.npcs.find((npc) => String(npc.properties.npc ?? npc.name) === npcId)?.properties.challenge;
+      if (typeof challengeId === "string" && challengeId) {
+        this.scene.launch(SceneKey.Challenge, { challengeId, returnTo: SceneKey.World });
+      }
     });
     on(this, "challenge:closed", (challengeId, passed) => {
       emit(this.game, "ui:status", `challenge ${challengeId}: ${passed ? "passed" : "closed"}`);
@@ -114,7 +120,7 @@ export class WorldScene extends Phaser.Scene {
     this.scene.launch(SceneKey.Dialogue, {
       npcId,
       speaker: `[test] ${npcId}`,
-      lines: ["Dialogue overlay test, line 1 of 2.", "Line 2 of 2. Closing this opens a stub challenge."],
+      lines: ["Dialogue overlay test, line 1 of 2.", "Line 2 of 2. Closing this starts the NPC's challenge, if it has one."],
       returnTo: SceneKey.World,
     });
   }

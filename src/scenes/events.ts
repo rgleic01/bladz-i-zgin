@@ -7,6 +7,8 @@ import Phaser from "phaser";
 export type GameEvents = {
   /** Short status line for the HUD. */
   "ui:status": [text: string];
+  /** One-off message for the player (rewards, warnings). */
+  "ui:notice": [text: string];
   /** A dialogue overlay finished. */
   "dialogue:closed": [npcId: string];
   /** A challenge overlay finished. passed is false if it was abandoned. */

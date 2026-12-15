@@ -1,8 +1,5 @@
 import Phaser from "phaser";
-import encountersData from "../content/encounters.json";
-import questsData from "../content/quests.json";
-import { BattleController } from "./battle/BattleController";
-import type { Encounter } from "./battle/types";
+import { encounters, questById, quests } from "./challenge/content";
 import { BattleScene } from "./scenes/BattleScene";
 import { BootScene } from "./scenes/BootScene";
 import { ChallengeScene } from "./scenes/ChallengeScene";
@@ -12,56 +9,13 @@ import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
 import { isQuestDone, level as levelOf, questBestScore, XP_PER_LEVEL, xpIntoLevel } from "./state/selectors";
 import { gameStore } from "./state/store";
+import { escapeHtml } from "./ui/html";
 import "./style.css";
 
-type GlossaryEntry = {
-  form: string;
-  base: string;
-  english: string;
-};
-
-type Question = {
-  prompt: string;
-  answers: string[];
-};
-
-type Quest = {
-  id: string;
-  name: string;
-  who: string;
-  level: number;
-  icon: string;
-  title: string;
-  text: string;
-  glossary: GlossaryEntry[];
-  questions: Question[];
-};
-
-const quests: Quest[] = questsData;
-const encounters: Encounter[] = encountersData.map((encounter): Encounter => {
-  const tier = encounter.tier;
-  if (tier !== 1 && tier !== 2 && tier !== 3) {
-    throw new Error(`Encounter ${encounter.id} has an invalid tier: ${tier}.`);
-  }
-  return { ...encounter, tier };
-});
-const questById = new Map(quests.map((quest) => [quest.id, quest]));
-
-function validateEncounters(data: Encounter[]): void {
-  if (data.length !== 6) throw new Error("Battle content must define exactly six encounters.");
-  for (const encounter of data) {
-    if (encounter.hp <= 0 || encounter.lines.length !== 3) {
-      throw new Error(`Encounter ${encounter.id} must have positive HP and three lines.`);
-    }
-    for (const line of encounter.lines) {
-      if (line.options.length !== 4 || !line.options.includes(line.answer) || !line.text.includes(line.keyPhrase)) {
-        throw new Error(`Encounter line ${line.id} has invalid answer options or key phrase.`);
-      }
-    }
-  }
-}
-
-validateEncounters(encounters);
+/*
+ * Page shell: DOM header/HUD, the legacy quest list and quest-node map (WorldMapScene),
+ * and the Phaser game. Language tasks run in ChallengeScene (src/challenge/).
+ */
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -69,11 +23,6 @@ function requireElement<T extends Element>(selector: string): T {
   return element;
 }
 
-const mapScreen = requireElement<HTMLElement>("#map-screen");
-const mapDetails = requireElement<HTMLElement>("#map-details");
-const questScreen = requireElement<HTMLElement>("#quest-screen");
-const battleScreen = requireElement<HTMLElement>("#battle-screen");
-const battleUi = requireElement<HTMLElement>("#battle-ui");
 const questList = requireElement<HTMLElement>("#quest-list");
 const notice = requireElement<HTMLElement>("#notice");
 const levelText = requireElement<HTMLElement>("#level");
@@ -92,12 +41,6 @@ function showLoadNotice(): void {
 }
 
 let game: Phaser.Game | undefined;
-let battleScene: BattleScene | undefined;
-
-/** Applies a change to the game state; the store saves it and the HUD refreshes via subscribe(). */
-function updateState(mutator: Parameters<typeof gameStore.update>[0]): void {
-  if (!gameStore.update(mutator)) showNotice("Nie udało się zapisać postępu w tej przeglądarce.");
-}
 
 function level(): number {
   return levelOf(gameStore.state);
@@ -112,32 +55,6 @@ function refreshHud(): void {
   goldText.textContent = `${state.player.gold} zł`;
 }
 
-function shuffle<T>(values: readonly T[]): T[] {
-  const shuffled = [...values];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
-  }
-  return shuffled;
-}
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => {
-    const entities: Record<string, string> = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    };
-    return entities[character];
-  });
-}
-
 function renderQuestList(): void {
   const battleUnlocked = isQuestDone(gameStore.state, "kukuczka");
   questList.innerHTML = quests
@@ -147,7 +64,7 @@ function renderQuestList(): void {
       const status = !unlocked
         ? `Od poziomu ${quest.level}`
         : score !== undefined
-          ? `Ukończono · ${score}/4`
+          ? `Ukończono · ${score}/${quest.questions.length}`
           : `Poziom ${quest.level} · Nowe zadanie`;
       return `<button class="quest-card" data-quest="${escapeHtml(quest.id)}" ${unlocked ? "" : "disabled"}>
         <span class="quest-number" aria-hidden="true">${index + 1}</span>
@@ -170,194 +87,27 @@ function refreshMap(): void {
   if (worldMapScene) worldMapScene.updateProgress();
 }
 
-function showMap(): void {
-  questScreen.hidden = true;
-  battleScreen.hidden = true;
-  mapDetails.classList.remove("battle-active");
-  mapScreen.hidden = false;
-  if (game?.scene.isActive(SceneKey.Battle)) game.scene.start(SceneKey.WorldMap);
-  refreshMap();
-  requestAnimationFrame(() => {
-    game?.scale.refresh();
-    refreshMap();
-  });
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function openChallenge(challengeId: string): void {
+  if (!game) throw new Error("The game is not ready.");
+  if (game.scene.isActive(SceneKey.Challenge)) return;
+  game.scene.start(SceneKey.Challenge, { challengeId, returnTo: SceneKey.WorldMap });
 }
 
 function openQuest(id: string | undefined): void {
   if (!id) return;
   const quest = questById.get(id);
-  if (!quest) {
-    throw new Error(`Unknown quest id: ${id}`);
-  }
+  if (!quest) throw new Error(`Unknown quest id: ${id}`);
   if (level() < quest.level) {
     showNotice(`To zadanie wymaga poziomu ${quest.level}.`);
     return;
   }
-  mapScreen.hidden = true;
-  questScreen.hidden = false;
-  renderReading(quest);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  openChallenge(`reading:${quest.id}`);
 }
 
 function openBattle(): void {
   const encounter = encounters[gameStore.state.counters.battlesWon % encounters.length];
-  if (!encounter) throw new Error("No battle encounter is available.");
-  if (!game || !battleScene) throw new Error("The battle scene is not ready.");
-
-  mapDetails.classList.add("battle-active");
-  battleScreen.hidden = false;
-  questScreen.hidden = true;
-  game.scene.start(SceneKey.Battle, { creatureName: encounter.name, hp: encounter.hp });
-  new BattleController({
-    root: battleUi,
-    encounter,
-    onHealthChange: (hp) => battleScene?.setCreatureHp(hp),
-    onWin: (xp, gold) => {
-      updateState((state) => {
-        state.player.xp += xp;
-        state.player.gold += gold;
-        state.counters.battlesWon += 1;
-      });
-      showNotice(`Pokonano ${encounter.name}: +${xp} XP, +${gold} zł.`);
-      showMap();
-    },
-    onLoss: () => {
-      showNotice("Mgła połyka ścieżkę. Coś za tobą wciąż zna twoje imię.");
-      showMap();
-    },
-  });
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function renderReading(quest: Quest, returnToQuestion?: () => void): void {
-  questScreen.innerHTML = `<article class="panel">
-    <div class="meta"><span>${escapeHtml(quest.name)} · ${escapeHtml(quest.who)}</span><span>Poziom B1–B2</span></div>
-    <h1>${escapeHtml(quest.title)}</h1>
-    <p class="sub">Przeczytaj tekst. Kliknij podkreślone słowa, aby zobaczyć ich znaczenie, a potem odpowiedz na cztery pytania.</p>
-    <p class="reading-text" id="reading-text"></p>
-    <div class="gloss-box" id="gloss-box" aria-live="polite">Kliknij podkreślone słowo, żeby zobaczyć tłumaczenie.</div>
-    <div class="button-row">
-      <button class="button" id="start-quiz">${returnToQuestion ? "Wróć do pytania" : "Do pytań"}</button>
-      <button class="button secondary" id="back-to-map">Mapa</button>
-    </div>
-  </article>`;
-
-  const readingText = questScreen.querySelector<HTMLElement>("#reading-text");
-  const glossaryBox = questScreen.querySelector<HTMLElement>("#gloss-box");
-  const startQuiz = questScreen.querySelector<HTMLButtonElement>("#start-quiz");
-  const backToMap = questScreen.querySelector<HTMLButtonElement>("#back-to-map");
-  if (!readingText || !glossaryBox || !startQuiz || !backToMap) {
-    throw new Error("The reading screen could not be initialized.");
-  }
-
-  const entries = [...quest.glossary].sort((a, b) => b.form.length - a.form.length);
-  const glossaryByForm = new Map(entries.map((entry) => [entry.form.toLocaleLowerCase("pl"), entry]));
-  const pattern = new RegExp(
-    `(?<![\\p{L}])(${entries.map((entry) => escapeRegExp(entry.form)).join("|")})(?![\\p{L}])`,
-    "giu",
-  );
-  let cursor = 0;
-  for (const match of quest.text.matchAll(pattern)) {
-    const start = match.index;
-    const matchedForm = match[1];
-    if (start === undefined || !matchedForm) continue;
-
-    readingText.append(document.createTextNode(quest.text.slice(cursor, start)));
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "glossary-word";
-    button.textContent = matchedForm;
-    button.addEventListener("click", () => {
-      const entry = glossaryByForm.get(matchedForm.toLocaleLowerCase("pl"));
-      if (!entry) throw new Error(`Missing glossary entry for: ${matchedForm}`);
-      button.classList.add("seen");
-      glossaryBox.replaceChildren();
-      const term = document.createElement("strong");
-      term.textContent = entry.form;
-      glossaryBox.append(term);
-      if (entry.base) glossaryBox.append(document.createTextNode(` (${entry.base})`));
-      glossaryBox.append(document.createTextNode(`: ${entry.english}`));
-    });
-    readingText.append(button);
-    cursor = start + matchedForm.length;
-  }
-  readingText.append(document.createTextNode(quest.text.slice(cursor)));
-
-  startQuiz.addEventListener("click", () => {
-    if (returnToQuestion) returnToQuestion();
-    else renderQuestion(quest, 0, 0);
-  });
-  backToMap.addEventListener("click", showMap);
-}
-
-function renderQuestion(quest: Quest, questionIndex: number, score: number): void {
-  const question = quest.questions[questionIndex];
-  if (!question) {
-    finishQuest(quest, score);
-    return;
-  }
-
-  const shuffledAnswers = shuffle(question.answers);
-  questScreen.innerHTML = `<article class="panel">
-    <div class="meta"><span>${escapeHtml(quest.title)}</span><span>Pytanie ${questionIndex + 1} / ${quest.questions.length}</span></div>
-    <p class="question">${escapeHtml(question.prompt)}</p>
-    <div class="answers">${shuffledAnswers.map((answer) => `<button class="answer">${escapeHtml(answer)}</button>`).join("")}</div>
-    <div class="button-row"><button class="button secondary" id="return-to-reading">Wróć do tekstu</button></div>
-  </article>`;
-
-  const returnButton = questScreen.querySelector<HTMLButtonElement>("#return-to-reading");
-  if (!returnButton) throw new Error("The quiz navigation could not be initialized.");
-  returnButton.addEventListener("click", () => {
-    renderReading(quest, () => renderQuestion(quest, questionIndex, score));
-  });
-
-  questScreen.querySelectorAll<HTMLButtonElement>(".answer").forEach((button) => {
-    button.addEventListener("click", () => {
-      const correct = button.textContent === question.answers[0];
-      const firstAttempt = !isQuestDone(gameStore.state, quest.id);
-      questScreen.querySelectorAll<HTMLButtonElement>(".answer").forEach((answerButton) => {
-        answerButton.disabled = true;
-        if (answerButton.textContent === question.answers[0]) answerButton.classList.add("correct");
-      });
-
-      if (correct) {
-        button.classList.add("correct");
-        updateState((state) => {
-          state.player.xp += firstAttempt ? 15 : 3;
-        });
-        showNotice(firstAttempt ? "+15 XP" : "+3 XP");
-      } else {
-        button.classList.add("incorrect");
-        showNotice("To nie ta odpowiedź. Spróbuj w kolejnym pytaniu.");
-      }
-      window.setTimeout(
-        () => renderQuestion(quest, questionIndex + 1, score + (correct ? 1 : 0)),
-        900,
-      );
-    });
-  });
-}
-
-function finishQuest(quest: Quest, score: number): void {
-  const firstCompletion = !isQuestDone(gameStore.state, quest.id);
-  updateState((state) => {
-    state.player.xp += firstCompletion ? 20 : 5;
-    state.quests[quest.id] = {
-      status: "done",
-      bestScore: Math.max(state.quests[quest.id]?.bestScore ?? 0, score),
-    };
-  });
-  questScreen.innerHTML = `<article class="panel">
-    <div class="meta"><span>${escapeHtml(quest.name)}</span><span>Zadanie ukończone</span></div>
-    <h1>${score === quest.questions.length ? "Bezbłędnie!" : "Dobra wędrówka"}</h1>
-    <p class="score">${score} / ${quest.questions.length}</p>
-    <p>${escapeHtml(quest.who)} dziękuje ci za pomoc. Zdobywasz ${firstCompletion ? 20 : 5} XP.</p>
-    <div class="button-row"><button class="button" id="return-to-map">Wróć na mapę</button></div>
-  </article>`;
-  const returnButton = questScreen.querySelector<HTMLButtonElement>("#return-to-map");
-  if (!returnButton) throw new Error("The completion screen could not be initialized.");
-  returnButton.addEventListener("click", showMap);
+  if (!encounter) throw new Error("No listening encounter is available.");
+  openChallenge(`listening:${encounter.id}`);
 }
 
 const mapPositions = [
@@ -558,8 +308,6 @@ refreshHud();
 renderQuestList();
 let worldMapScene: WorldMapScene | undefined;
 const worldParam = new URLSearchParams(window.location.search).get("world");
-const battleSceneInstance = new BattleScene();
-battleScene = battleSceneInstance;
 const gameInstance = new Phaser.Game({
   type: Phaser.AUTO,
   parent: "world-map",
@@ -581,7 +329,8 @@ const gameInstance = new Phaser.Game({
     ),
     new WorldMapScene(openQuest, openBattle),
     WorldScene,
-    battleSceneInstance,
+    // Placeholder art for the Phase 1 side-view RPG battle; not started anywhere yet.
+    BattleScene,
     UIScene,
     DialogueScene,
     ChallengeScene,
@@ -590,6 +339,9 @@ const gameInstance = new Phaser.Game({
 // Dev-only handle for debugging in the browser console and automated checks.
 if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = gameInstance;
 game = gameInstance;
+
+gameInstance.events.on("ui:notice", showNotice);
+gameInstance.events.on("challenge:closed", refreshMap);
 
 gameInstance.events.once("ready", () => {
   const scene = gameInstance.scene.getScene(SceneKey.WorldMap);
