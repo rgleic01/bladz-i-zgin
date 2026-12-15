@@ -1,0 +1,213 @@
+import { describe, expect, it } from "vitest";
+import { Battle, type BattleEvent, type BattleSetup, type EnemyDef, type PlayerSetup } from "./engine";
+
+/** rng 0.5 → damage variance ×1.0, so damage = (power + attack) × multipliers − defence. */
+const mid = (): number => 0.5;
+
+function enemy(overrides: Partial<EnemyDef> = {}): EnemyDef {
+  return {
+    id: "wilk",
+    name: "Wilk",
+    hp: 40,
+    attack: 2,
+    defence: 0,
+    speed: 5,
+    shield: 2,
+    weaknesses: ["luk", "ogien"],
+    attacks: [{ name: "Ugryzienie", type: "kly", power: 4 }],
+    xp: 10,
+    gold: [3, 3],
+    loot: [{ item: "skora", chance: 1 }],
+    ...overrides,
+  };
+}
+
+function player(overrides: Partial<PlayerSetup> = {}): PlayerSetup {
+  return {
+    name: "Ty",
+    hp: 30,
+    maxHp: 30,
+    attack: 2,
+    defence: 1,
+    speed: 10,
+    energy: 2,
+    maxEnergy: 6,
+    weapons: [
+      { id: "miecz", name: "Miecz", type: "miecz", power: 4 },
+      { id: "luk", name: "Łuk", type: "luk", power: 2 },
+    ],
+    skills: [{ id: "pochodnia", name: "Pochodnia", type: "ogien", power: 6, cost: 2 }],
+    items: [{ def: { id: "ziola", name: "Zioła", heal: 10 }, count: 1 }],
+    ...overrides,
+  };
+}
+
+function setup(overrides: Partial<BattleSetup> = {}): BattleSetup {
+  return { player: player(), enemies: [enemy()], knownWeaknesses: new Set(), canFlee: true, ...overrides };
+}
+
+const types = (events: BattleEvent[]) => events.map((event) => event.type);
+
+describe("turn order", () => {
+  it("lets the faster side act first and gives the player energy each turn", () => {
+    const battle = new Battle(setup(), mid);
+    expect(types(battle.start())).toEqual(["round", "turn", "energy"]);
+    expect(battle.isPlayerTurn).toBe(true);
+    expect(battle.player.energy).toBe(3);
+    expect(battle.upcoming(4)).toEqual(["player", 0, "player", 0]);
+  });
+
+  it("runs faster enemies before the player", () => {
+    const battle = new Battle(setup({ enemies: [enemy({ speed: 20 })] }), mid);
+    const events = battle.start();
+    expect(events).toContainEqual({ type: "damage", target: "player", amount: 5, weakness: false, hp: 25 });
+    expect(battle.isPlayerTurn).toBe(true);
+  });
+
+  it("gives bosses extra actions later in the round", () => {
+    const battle = new Battle(setup({ enemies: [enemy({ speed: 12, actionsPerRound: 2 })] }), mid);
+    battle.start();
+    // Boss at speed 12 goes first; its second action (speed 6) comes after the player (10).
+    expect(battle.upcoming(4)).toEqual(["player", 0, 0, "player"]);
+  });
+});
+
+describe("weaknesses and breaking", () => {
+  it("hides weaknesses until hit, then reveals them for this and later battles", () => {
+    const battle = new Battle(setup(), mid);
+    battle.start();
+    expect(battle.enemies[0].weaknesses).toEqual([undefined, undefined]);
+    const events = battle.act({ kind: "attack", weaponId: "luk", target: 0 });
+    expect(events).toContainEqual({ type: "reveal", enemy: 0, damageType: "luk" });
+    // (2 power + 2 attack) × 1.5 − 0 defence = 6
+    expect(events).toContainEqual({ type: "damage", target: 0, amount: 6, weakness: true, hp: 34 });
+    expect(battle.enemies[0].weaknesses).toEqual(["luk", undefined]);
+
+    const known = new Battle(setup({ knownWeaknesses: new Set(["wilk:ogien"]) }), mid);
+    expect(known.enemies[0].weaknesses).toEqual([undefined, "ogien"]);
+  });
+
+  it("does not touch the shield on a non-weak hit", () => {
+    const battle = new Battle(setup(), mid);
+    battle.start();
+    const events = battle.act({ kind: "attack", weaponId: "miecz", target: 0 });
+    expect(events).toContainEqual({ type: "damage", target: 0, amount: 6, weakness: false, hp: 34 });
+    expect(battle.enemies[0].shield).toBe(2);
+  });
+
+  it("breaks the shield: enemy skips this and next round, takes ×2, then recovers", () => {
+    const battle = new Battle(setup({ enemies: [enemy({ hp: 200 })] }), mid);
+    battle.start();
+    battle.act({ kind: "attack", weaponId: "luk", target: 0 }); // shield 2 → 1, round 1
+    const breaking = battle.act({ kind: "attack", weaponId: "luk", target: 0 }); // round 2: shield 1 → 0
+    expect(breaking).toContainEqual({ type: "break", enemy: 0 });
+    expect(breaking).toContainEqual({ type: "stunned", enemy: 0 }); // its round-2 turn
+    // Now round 3: player, (enemy stunned), then round 4: player, enemy (recovered).
+    expect(battle.upcoming(3)).toEqual(["player", "player", 0]);
+
+    // Broken: (4 + 2) × 2 = 12 with the sword.
+    const hit = battle.act({ kind: "attack", weaponId: "miecz", target: 0 });
+    expect(hit).toContainEqual(expect.objectContaining({ type: "damage", target: 0, amount: 12 }));
+    expect(hit).toContainEqual({ type: "stunned", enemy: 0 });
+    // Round 4 starts within the same call: the enemy recovers before the player's turn.
+    expect(hit).toContainEqual({ type: "recover", enemy: 0, shield: 2 });
+    expect(battle.enemies[0].broken).toBe(false);
+
+    // And it attacks again this round (halved by defend).
+    const after = battle.act({ kind: "defend" });
+    expect(after).toContainEqual(expect.objectContaining({ type: "damage", target: "player" }));
+  });
+
+  it("multi-hit attacks chip the shield once per hit", () => {
+    const battle = new Battle(
+      setup({
+        player: player({ weapons: [{ id: "luk", name: "Łuk", type: "luk", power: 1, hits: 2 }] }),
+        enemies: [enemy({ hp: 100 })],
+      }),
+      mid,
+    );
+    battle.start();
+    const events = battle.act({ kind: "attack", weaponId: "luk", target: 0 });
+    expect(events.filter((event) => event.type === "shield")).toHaveLength(2);
+    expect(events).toContainEqual({ type: "break", enemy: 0 });
+  });
+});
+
+describe("actions", () => {
+  it("skills cost energy and cannot be used without it", () => {
+    const battle = new Battle(setup({ player: player({ energy: 0 }) }), mid);
+    battle.start(); // +1 → 1 energy
+    expect(() => battle.act({ kind: "skill", skillId: "pochodnia", target: 0 })).toThrow(/energy/);
+    battle.act({ kind: "defend" }); // +1 defend, +1 next turn → 3
+    expect(battle.player.energy).toBe(3);
+    battle.act({ kind: "skill", skillId: "pochodnia", target: 0 });
+    expect(battle.player.energy).toBe(2); // 3 − 2 + 1
+  });
+
+  it("defend halves the next hit", () => {
+    const battle = new Battle(setup(), mid);
+    battle.start();
+    const events = battle.act({ kind: "defend" });
+    // (4 + 2) − 1 defence = 5, halved → 3 (rounded)
+    expect(events).toContainEqual({ type: "damage", target: "player", amount: 3, weakness: false, hp: 27 });
+  });
+
+  it("items heal, are counted and run out", () => {
+    const battle = new Battle(setup({ player: player({ hp: 10 }) }), mid);
+    battle.start();
+    const events = battle.act({ kind: "item", itemId: "ziola" });
+    expect(events).toContainEqual({ type: "heal", amount: 10, hp: 20 });
+    expect(battle.itemCount("ziola")).toBe(0);
+    expect(() => battle.act({ kind: "item", itemId: "ziola" })).toThrow(/No ziola left/);
+  });
+
+  it("flee can fail, succeeds on a good roll, and is refused against bosses", () => {
+    const failing = new Battle(setup(), () => 0.9);
+    failing.start();
+    expect(failing.act({ kind: "flee" })).toContainEqual({ type: "flee", success: false });
+    expect(failing.outcome).toBeUndefined();
+
+    const fleeing = new Battle(setup(), () => 0.1);
+    fleeing.start();
+    fleeing.act({ kind: "flee" });
+    expect(fleeing.result.outcome).toBe("fled");
+
+    const boss = new Battle(setup({ canFlee: false }), mid);
+    boss.start();
+    expect(() => boss.act({ kind: "flee" })).toThrow(/flee/);
+  });
+});
+
+describe("ending", () => {
+  it("wins with rewards and reports what was discovered and used", () => {
+    const battle = new Battle(setup({ enemies: [enemy({ hp: 5 })], player: player({ hp: 20 }) }), mid);
+    battle.start();
+    battle.act({ kind: "attack", weaponId: "luk", target: 0 });
+    expect(battle.result).toEqual({
+      outcome: "won",
+      playerHp: 20,
+      xp: 10,
+      gold: 3,
+      loot: { skora: 1 },
+      itemsUsed: {},
+      revealed: ["wilk:luk"],
+    });
+  });
+
+  it("loses when the player falls", () => {
+    const battle = new Battle(setup({ player: player({ hp: 3 }), enemies: [enemy({ speed: 20 })] }), mid);
+    const events = battle.start();
+    expect(events.at(-1)).toEqual({ type: "end", outcome: "lost" });
+    expect(battle.result.outcome).toBe("lost");
+    expect(battle.isPlayerTurn).toBe(false);
+  });
+
+  it("handles several enemies and skips the dead", () => {
+    const battle = new Battle(setup({ enemies: [enemy({ hp: 5 }), enemy({ hp: 40 })] }), mid);
+    battle.start();
+    battle.act({ kind: "attack", weaponId: "miecz", target: 0 });
+    expect(battle.enemies[0].alive).toBe(false);
+    expect(battle.upcoming(3)).toEqual(["player", 1, "player"]);
+    expect(() => battle.act({ kind: "attack", weaponId: "miecz", target: 0 })).toThrow(/Invalid target/);
+  });
+});

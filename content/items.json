@@ -1,0 +1,20 @@
+{
+  "_notes": [
+    "All items. kind: weapon | consumable | loot. price in złoty (used by the shop later).",
+    "Weapons: type is a damage type id from battle.json; hits > 1 means several weaker hits (good for breaking shields)."
+  ],
+  "items": [
+    { "id": "miecz", "name": "Miecz", "kind": "weapon", "type": "miecz", "power": 5, "price": 30 },
+    { "id": "topor", "name": "Topór", "kind": "weapon", "type": "topor", "power": 6, "price": 35 },
+    { "id": "wlocznia", "name": "Włócznia", "kind": "weapon", "type": "wlocznia", "power": 5, "price": 30 },
+    { "id": "luk", "name": "Łuk", "kind": "weapon", "type": "luk", "power": 2, "hits": 2, "price": 30 },
+
+    { "id": "ziola", "name": "Zioła lecznicze", "kind": "consumable", "heal": 15, "price": 8 },
+    { "id": "miod", "name": "Miód pitny", "kind": "consumable", "energy": 3, "price": 12 },
+
+    { "id": "wilcza-skora", "name": "Wilcza skóra", "kind": "loot", "price": 6 },
+    { "id": "iskra", "name": "Iskra ognika", "kind": "loot", "price": 8 },
+    { "id": "rybia-luska", "name": "Rybia łuska", "kind": "loot", "price": 7 },
+    { "id": "serce-debu", "name": "Serce dębu", "kind": "loot", "price": 40 }
+  ]
+}
