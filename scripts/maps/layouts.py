@@ -19,7 +19,9 @@ PROPS legend: one character per single-tile prop; the full list with tiles and
   A space means nothing. Props are drawn on top of the terrain cell below them.
 
 OBJECTS: (type, name, x, y, width, height, properties) in tiles.
-  type is one of spawn / npc / enemy / exit / shrine (the game rejects anything else).
+  type is one of spawn / npc / enemy / exit / shrine / creature / chest / relic (the game rejects anything else).
+  creature: a slot for a speaking creature (which one is drawn per run); chest: a whisper-locked chest;
+  relic: a relic-gauntlet stage, property "stage" (1, 2, 3).
 """
 
 VILLAGE = {
@@ -102,6 +104,13 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ("npc", "kowal", 7, 17, 1, 1, {"npc": "kowal"}),
         ("npc", "zielarka", 14, 21, 1, 1, {"npc": "zielarka"}),
         ("npc", "straznik", 34, 14, 1, 1, {"npc": "straznik"}),
+        # Side content (SIDE.md): what stands in each slot is drawn per run.
+        ("creature", "pole", 33, 18, 1, 1, {}),          # by the field gate (the południca's noon)
+        ("creature", "podworze", 22, 24, 1, 1, {}),      # south yard
+        ("creature", "palisada", 36, 8, 1, 1, {}),       # east strip inside the palisade
+        ("chest", "skrzynia-kat", 5, 4, 1, 1, {}),       # north-west corner
+        ("chest", "skrzynia-wschod", 36, 6, 1, 1, {}),
+        ("chest", "skrzynia-poludnie", 11, 25, 1, 1, {}),
     ],
 }
 
@@ -190,5 +199,16 @@ TTTTTTTTTTTTTPPPPPPPwwPPPPPPPPPPPPPPPPPPPPPP
         ("enemy", "wilk-north", 32, 10, 1, 1, {"enemy": "wilk"}),
         ("enemy", "utopiec-bog", 33, 23, 1, 1, {"enemy": "utopiec"}),
         ("enemy", "boss-leszy", 39, 6, 1, 1, {"enemy": "boss-leszy"}),
+        ("creature", "zachod", 3, 13, 1, 1, {}),
+        ("creature", "polana", 30, 14, 1, 1, {}),
+        ("creature", "mokradla", 34, 22, 1, 1, {}),
+        ("creature", "jar", 29, 28, 1, 1, {}),
+        ("chest", "skrzynia-krzaki", 8, 7, 1, 1, {}),
+        ("chest", "skrzynia-polnoc", 36, 9, 1, 1, {}),
+        ("chest", "skrzynia-bagno", 27, 24, 1, 1, {}),
+        ("chest", "skrzynia-zachod", 1, 13, 1, 1, {}),
+        ("relic", "relikwia-1", 4, 17, 1, 1, {"stage": "1"}),
+        ("relic", "relikwia-2", 11, 16, 1, 1, {"stage": "2"}),
+        ("relic", "relikwia-3", 31, 28, 1, 1, {"stage": "3"}),
     ],
 }

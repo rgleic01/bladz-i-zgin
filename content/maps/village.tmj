@@ -334,6 +334,72 @@
        "value": "straznik"
       }
      ]
+    },
+    {
+     "height": 16,
+     "id": 10,
+     "name": "pole",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 528,
+     "y": 288
+    },
+    {
+     "height": 16,
+     "id": 11,
+     "name": "podworze",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 352,
+     "y": 384
+    },
+    {
+     "height": 16,
+     "id": 12,
+     "name": "palisada",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 13,
+     "name": "skrzynia-kat",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 80,
+     "y": 64
+    },
+    {
+     "height": 16,
+     "id": 14,
+     "name": "skrzynia-wschod",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 96
+    },
+    {
+     "height": 16,
+     "id": 15,
+     "name": "skrzynia-poludnie",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 400
     }
    ],
    "opacity": 1,
@@ -344,7 +410,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 10,
+ "nextobjectid": 16,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

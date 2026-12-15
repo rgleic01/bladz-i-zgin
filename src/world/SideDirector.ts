@@ -1,0 +1,294 @@
+import Phaser from "phaser";
+import { questById } from "../quests/content";
+import { questStatus } from "../quests/engine";
+import type { QuestPanelData } from "../scenes/QuestPanelScene";
+import { emit } from "../scenes/events";
+import { SceneKey } from "../scenes/keys";
+import type { TrialData } from "../scenes/TrialScene";
+import { bank, chests, creatures, readingById, relic, boardReadings, type BoardReading, type Creature, type LootEntry } from "../side/content";
+import { boardPlan, chestLoot, creatureSlots, sideFlags } from "../side/plan";
+import { grantRewards, rewardList, type Granted } from "../side/rewards";
+import { runSeed } from "../side/run";
+import { itemsNeeded } from "../side/trial";
+import { gameStore } from "../state/store";
+import { worldContent } from "./content";
+import { objectCentre } from "./exits";
+import { animateIdle, sheetKey } from "./sprites";
+import type { MapObject } from "./tiledMap";
+
+const REACH = 24;
+const CHEST_SHEET = "Items/Chest0.png";
+/** Chest0 frame 0 is the closed wooden chest; its partner sheet Chest1 has the open one. */
+const CHEST_OPEN_SHEET = "Items/Chest1.png";
+
+type Placed = { kind: "creature"; creature: Creature; sprite: Phaser.GameObjects.Sprite }
+  | { kind: "chest"; object: MapObject; sprite: Phaser.GameObjects.Sprite }
+  | { kind: "relic"; stage: number; object: MapObject; glow: Phaser.GameObjects.Arc };
+
+/** Sprite sheets the side content needs (load in preload). */
+export function sideSheets(): string[] {
+  return [...new Set([CHEST_SHEET, ...creatures.map((creature) => creature.sprite.sheet)])];
+}
+
+/**
+ * Side content in the world (content/area1/SIDE.md): speaking creatures in their
+ * slots, whisper-locked chests, the relic gauntlet's next stage, and the notice
+ * board's readings. What stands where comes from the run seed.
+ */
+export class SideDirector {
+  private placed: Placed[] = [];
+
+  constructor(
+    private readonly scene: Phaser.Scene,
+    private readonly mapKey: string,
+    objects: readonly MapObject[],
+  ) {
+    const flags = gameStore.state.flags;
+    const seed = runSeed(flags);
+    const creatureObjects = objects.filter((object) => object.type === "creature");
+    const plan = creatureSlots(seed, mapKey, creatureObjects.map((object) => object.name), creatures);
+    for (const object of creatureObjects) {
+      const creature = plan.get(object.name);
+      if (!creature || flags[sideFlags.creature(creature.id)]) continue;
+      const { x, y } = objectCentre(object);
+      const sprite = scene.add.sprite(x, y, sheetKey(creature.sprite.sheet), creature.sprite.frame).setDepth(95);
+      animateIdle(scene, sprite, creature.sprite, 600);
+      // A faint shimmer marks it as something to talk to, not something to fight.
+      scene.tweens.add({ targets: sprite, alpha: { from: 1, to: 0.65 }, duration: 1400, yoyo: true, repeat: -1 });
+      this.placed.push({ kind: "creature", creature, sprite });
+    }
+    // Chests appear only once the bank can fill their lock's trial.
+    const lock = chests.lock as typeof chests.lock | undefined;
+    const chestsReady = Boolean(lock) && bank.length >= itemsNeeded(lock!);
+    for (const object of chestsReady ? objects.filter((candidate) => candidate.type === "chest") : []) {
+      const { x, y } = objectCentre(object);
+      const opened = Boolean(flags[sideFlags.chest(mapKey, object.name)]);
+      const sprite = scene.add.sprite(x, y, sheetKey(opened ? CHEST_OPEN_SHEET : CHEST_SHEET), 0).setDepth(90);
+      this.placed.push({ kind: "chest", object, sprite });
+    }
+    for (const object of objects.filter((candidate) => candidate.type === "relic")) {
+      const stage = Number(object.properties.stage);
+      const { x, y } = objectCentre(object);
+      const glow = scene.add.circle(x, y, 6, 0xb8f0a0, 0.55).setDepth(90).setBlendMode(Phaser.BlendModes.ADD);
+      scene.tweens.add({ targets: glow, scale: { from: 0.8, to: 1.5 }, alpha: { from: 0.6, to: 0.2 }, duration: 1100, yoyo: true, repeat: -1 });
+      this.placed.push({ kind: "relic", stage, object, glow });
+    }
+    this.refreshRelic();
+  }
+
+  /** E near something of ours; true when handled. */
+  interact(px: number, py: number, tileX: number, tileY: number): boolean {
+    const near = this.placed
+      .map((placed) => ({ placed, distance: Phaser.Math.Distance.Between(px, py, ...this.position(placed)) }))
+      .filter(({ placed, distance }) => distance <= REACH && this.visible(placed))
+      .sort((a, b) => a.distance - b.distance)[0];
+    if (near) {
+      if (near.placed.kind === "creature") this.duel(near.placed);
+      else if (near.placed.kind === "chest") this.openChest(near.placed);
+      else this.relicStage(near.placed);
+      return true;
+    }
+    return this.noticeBoard(tileX, tileY);
+  }
+
+  private position(placed: Placed): [number, number] {
+    const target = placed.kind === "relic" ? placed.glow : placed.sprite;
+    return [target.x, target.y];
+  }
+
+  private visible(placed: Placed): boolean {
+    return placed.kind === "relic" ? placed.glow.visible : placed.sprite.active;
+  }
+
+  // ---- creatures ----------------------------------------------------------------
+
+  private duel(placed: Extract<Placed, { kind: "creature" }>): void {
+    const { creature, sprite } = placed;
+    this.trial({
+      name: creature.name,
+      intro: creature.intro,
+      win: creature.win,
+      lose: creature.lose,
+      hp: creature.hp,
+      hearts: creature.hearts,
+      draw: { formats: creature.formats, tags: creature.tags, difficulty: creature.difficulty, creature: creature.id },
+      onWin: () => {
+        let granted: Granted | undefined;
+        gameStore.update((draft) => {
+          draft.flags[sideFlags.creature(creature.id)] = true;
+          granted = grantRewards(draft, creature.reward);
+        });
+        return granted && this.trialReward(granted);
+      },
+      onDone: (outcome) => {
+        if (outcome !== "won") return;
+        this.scene.tweens.add({ targets: sprite, alpha: 0, duration: 700, onComplete: () => sprite.destroy() });
+        this.notice(worldContent.side.creatureGone.replace("{name}", creature.name));
+      },
+    });
+  }
+
+  // ---- chests -------------------------------------------------------------------
+
+  private openChest(placed: Extract<Placed, { kind: "chest" }>): void {
+    const { object, sprite } = placed;
+    const flag = sideFlags.chest(this.mapKey, object.name);
+    if (gameStore.state.flags[flag]) {
+      this.notice(worldContent.side.chestEmpty);
+      return;
+    }
+    const loot = chestLoot(runSeed(gameStore.state.flags), `${this.mapKey}:${object.name}`, chests.loot, chests.rolls);
+    const lock = chests.lock;
+    let reading: BoardReading | undefined;
+    this.trial({
+      name: lock.name,
+      title: worldContent.side.chestName,
+      intro: lock.intro,
+      win: lock.win,
+      lose: lock.lose,
+      hp: lock.hp,
+      hearts: lock.hearts,
+      draw: { formats: lock.formats, tags: lock.tags, difficulty: lock.difficulty },
+      onWin: () => {
+        let granted: Granted | undefined;
+        gameStore.update((draft) => {
+          draft.flags[flag] = true;
+          granted = grantRewards(draft, lootRewards(loot));
+        });
+        reading = loot.map((entry) => entry.reading && readingById.get(entry.reading)).find(Boolean) || undefined;
+        const text = granted ? this.trialReward(granted) : "";
+        return [text, reading ? worldContent.side.foundReading : ""].filter(Boolean).join(" · ") || undefined;
+      },
+      onDone: (outcome) => {
+        if (outcome !== "won") return;
+        sprite.setTexture(sheetKey(CHEST_OPEN_SHEET), 0);
+        if (reading) {
+          const found = reading;
+          this.scene.time.delayedCall(60, () => this.read(found));
+        }
+      },
+    });
+  }
+
+  // ---- relic --------------------------------------------------------------------
+
+  private relicCleared(): number {
+    return Number(gameStore.state.flags[sideFlags.relicStage(relic.id)] ?? 0);
+  }
+
+  private relicOpen(): boolean {
+    return relic.stages.length > 0 && relic.requires.flags.every((flag) => gameStore.state.flags[flag]);
+  }
+
+  /** Only the next stage glows (and only once the relic's requirements are met). */
+  private refreshRelic(): void {
+    const next = this.relicCleared() + 1;
+    for (const placed of this.placed) {
+      if (placed.kind === "relic") placed.glow.setVisible(this.relicOpen() && placed.stage === next && next <= relic.stages.length);
+    }
+  }
+
+  private relicStage(placed: Extract<Placed, { kind: "relic" }>): void {
+    const stage = relic.stages[placed.stage - 1];
+    if (!stage || !this.relicOpen() || placed.stage !== this.relicCleared() + 1) {
+      this.notice(worldContent.side.relicLocked);
+      return;
+    }
+    const last = placed.stage === relic.stages.length;
+    this.trial({
+      name: stage.name,
+      title: `${stage.title} · ${worldContent.side.relicStage.replace("{n}", String(placed.stage)).replace("{total}", String(relic.stages.length))}`,
+      intro: stage.intro,
+      win: last ? [...stage.win, ...relic.outro] : stage.win,
+      lose: stage.lose,
+      hp: stage.hp,
+      hearts: stage.hearts,
+      draw: { formats: stage.formats, tags: stage.tags, difficulty: stage.difficulty, creature: stage.id },
+      onWin: () => {
+        let granted: Granted | undefined;
+        gameStore.update((draft) => {
+          draft.flags[sideFlags.relicStage(relic.id)] = placed.stage;
+          if (last) {
+            draft.flags[relic.id] = true;
+            granted = grantRewards(draft, { ...relic.reward, items: [...(relic.reward.items ?? []), { item: relic.item, count: 1 }] });
+          }
+        });
+        return granted && this.trialReward(granted);
+      },
+      onDone: (outcome) => {
+        this.refreshRelic();
+        if (outcome === "won" && last) this.notice(worldContent.side.relicWon.replace("{name}", relic.name));
+      },
+    });
+  }
+
+  // ---- notice board -------------------------------------------------------------
+
+  private noticeBoard(tileX: number, tileY: number): boolean {
+    const board = worldContent.side.noticeBoard;
+    if (board.map !== this.mapKey || Math.max(Math.abs(tileX - board.x), Math.abs(tileY - board.y)) > 1) return false;
+    const after = questById.get(board.afterQuest);
+    if (after && questStatus(gameStore.state, after) !== "done") return false;
+    const flags = gameStore.state.flags;
+    const next = boardPlan(runSeed(flags), boardReadings)
+      .map((id) => readingById.get(id))
+      .find((entry) => entry && !flags[sideFlags.board(entry.id)]);
+    if (!next) {
+      this.notice(worldContent.side.boardEmpty);
+      return true;
+    }
+    this.read(next);
+    return true;
+  }
+
+  /** A board or chest reading; passing pays its reward once. */
+  private read(entry: BoardReading): void {
+    const data: Omit<QuestPanelData, "returnTo"> = {
+      speaker: entry.where === "board" ? worldContent.side.boardTitle : undefined,
+      reading: entry.reading,
+      questions: entry.reading.questions,
+      pass: entry.pass,
+      glossary: entry.reading.glossary,
+      onDone: (result) => {
+        if (!result.completed || !result.passed || gameStore.state.flags[sideFlags.board(entry.id)]) return;
+        let granted: Granted | undefined;
+        gameStore.update((draft) => {
+          draft.flags[sideFlags.board(entry.id)] = true;
+          granted = grantRewards(draft, entry.reward);
+        });
+        if (granted) this.notice(this.rewardText(granted));
+      },
+    };
+    this.scene.scene.launch(SceneKey.QuestPanel, { ...data, returnTo: SceneKey.World });
+  }
+
+  // ---- shared -------------------------------------------------------------------
+
+  private trial(data: Omit<TrialData, "returnTo">): void {
+    this.scene.scene.launch(SceneKey.Trial, { ...data, returnTo: SceneKey.World });
+  }
+
+  /** For the trial's win screen, which adds "Nagroda:" itself. */
+  private trialReward(granted: Granted): string | undefined {
+    const level = granted.levelUp ? worldContent.quests.levelUp.replace("{level}", String(granted.levelUp)) : "";
+    return [rewardList(granted), level].filter(Boolean).join(" · ") || undefined;
+  }
+
+  private rewardText(granted: Granted): string {
+    const list = rewardList(granted);
+    const level = granted.levelUp ? ` · ${worldContent.quests.levelUp.replace("{level}", String(granted.levelUp))}` : "";
+    return list ? `${worldContent.quests.rewards.replace("{rewards}", list)}${level}` : level.slice(3);
+  }
+
+  private notice(text: string): void {
+    emit(this.scene.game, "ui:notice", text);
+  }
+}
+
+function lootRewards(loot: readonly LootEntry[]): { money: number; xp: number; items: Array<{ item: string; count: number }> } {
+  return {
+    money: loot.reduce((sum, entry) => sum + (entry.money ?? 0), 0),
+    xp: loot.reduce((sum, entry) => sum + (entry.xp ?? 0), 0),
+    items: loot.filter((entry) => entry.item).map((entry) => ({ item: entry.item!, count: entry.count ?? 1 })),
+  };
+}

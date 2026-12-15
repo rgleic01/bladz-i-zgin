@@ -6,6 +6,9 @@ import { wordCatalog, type WordInfo } from "../words/catalog";
 import { dueWords, recentlyMissed, type ReadonlyWordMap } from "../words/mastery";
 import { recordResult, recordSeen } from "../words/record";
 import { deathContent } from "./content";
+import type { ListeningItem } from "../side/listening";
+import { shuffleWith, type Rng } from "../side/run";
+import { glossaryLemmas } from "../words/mapping";
 
 const lineById = new Map<string, EncounterLine>(encounters.flatMap((encounter) => encounter.lines.map((line) => [line.id, line] as const)));
 
@@ -56,3 +59,23 @@ export const nawiaTask: TaskFactory = (_contentId, context) => {
   });
   return { destroy: () => duel.destroy() };
 };
+
+/**
+ * Weles's trial on the listening bank: items whose glossary holds a recently missed
+ * word first, then due words, then any met word, then the rest at random.
+ */
+export function pickNawiaItems(words: ReadonlyWordMap, now: number, items: readonly ListeningItem[], count: number, rng: Rng): ListeningItem[] {
+  const priority = [...recentlyMissed(words, 50).map((entry) => entry.lemma), ...dueWords(words, now, 50).map((entry) => entry.lemma), ...Object.keys(words)];
+  const rankOf = new Map<string, number>();
+  priority.forEach((lemma, index) => {
+    if (!rankOf.has(lemma)) rankOf.set(lemma, index);
+  });
+  const ranked = shuffleWith(items.filter((item) => !item.creature), rng).map((item) => ({
+    item,
+    rank: Math.min(Infinity, ...glossaryLemmas(item.glossary).map((lemma) => rankOf.get(lemma) ?? Infinity)),
+  }));
+  return ranked
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, count)
+    .map(({ item }) => item);
+}

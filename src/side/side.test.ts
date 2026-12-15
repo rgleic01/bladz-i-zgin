@@ -73,3 +73,45 @@ describe("drawing a trial", () => {
     expect(a).not.toEqual(c);
   });
 });
+
+describe("a trial", () => {
+  const pool = Array.from({ length: 10 }, (_, i) => base({ id: `t${i}` }));
+  it("draws hp + hearts − 1 items and ends before a repeat", async () => {
+    const { startTrial, answerTrial, trialOutcome, currentItem } = await import("./trial");
+    const trial = startTrial(pool, { hp: 3, hearts: 3, draw: {} }, seededRng(4));
+    expect(trial.items).toHaveLength(5);
+    const seen: string[] = [];
+    // Alternate right and wrong: R W R W R → won on the 5th item.
+    const plan = [true, false, true, false, true];
+    for (const right of plan) {
+      seen.push(currentItem(trial)!.id);
+      answerTrial(trial, right ? "kosa" : "koza");
+    }
+    expect(trialOutcome(trial)).toBe("won");
+    expect(new Set(seen).size).toBe(5);
+    const losing = startTrial(pool, { hp: 3, hearts: 3, draw: {} }, seededRng(5));
+    for (const answer of ["kosa", "kosa", "koza", "koza", "koza"]) answerTrial(losing, answer);
+    expect(trialOutcome(losing)).toBe("lost");
+  });
+
+  it("checks a sequence by order", async () => {
+    const { isCorrect } = await import("./trial");
+    const item = base({ format: "sequence", options: ["a", "b", "c"], answer: undefined });
+    expect(isCorrect(item, ["a", "b", "c"])).toBe(true);
+    expect(isCorrect(item, ["b", "a", "c"])).toBe(false);
+  });
+});
+
+describe("run plan", () => {
+  it("puts each creature in at most one slot and is stable per seed", async () => {
+    const { creatureSlots, chestLoot } = await import("./plan");
+    const creature = (id: string, maps: string[]) => ({ id, maps }) as unknown as import("./content").Creature;
+    const all = [creature("a", ["forest"]), creature("b", ["forest"]), creature("c", ["village"])];
+    const plan = creatureSlots(1, "forest", ["s1", "s2", "s3"], all);
+    expect([...plan.values()].map((c) => c.id).sort()).toEqual(["a", "b"]);
+    expect([...creatureSlots(1, "forest", ["s1", "s2", "s3"], all).entries()].map(([s, c]) => s + c.id)).toEqual([...plan.entries()].map(([s, c]) => s + c.id));
+    const loot = [{ weight: 1, money: 5 }, { weight: 1, item: "ziola" }];
+    expect(chestLoot(3, "forest:x", loot, 2)).toEqual(chestLoot(3, "forest:x", loot, 2));
+    expect(chestLoot(3, "forest:x", loot, 2)).toHaveLength(2);
+  });
+});

@@ -58,3 +58,18 @@ describe("pickTrialLines", () => {
     expect(pickTrialLines({}, 0, 3, catalog, lines)).toEqual([]);
   });
 });
+
+describe("pickNawiaItems", () => {
+  it("puts items with recently missed words first and never repeats", async () => {
+    const { pickNawiaItems } = await import("./trial");
+    const { seededRng } = await import("../side/run");
+    const item = (id: string, base: string) =>
+      ({ id, format: "gist", lines: [], options: [], explanation: "", keyPhrase: "", glossary: [{ form: base, base, english: "" }], tags: [], difficulty: 1, reviewed: false }) as never;
+    const items = [item("a", "las"), item("b", "most"), item("c", "rzeka"), item("d", "wilk"), item("e", "koza"), item("f", "kosa")];
+    const words = { most: { box: 0, seen: 3, correct: 0, missed: 3, lastSeen: 50, lastMissed: 50, due: 0 } } as never;
+    const picked = pickNawiaItems(words, 100, items, 5, seededRng(1));
+    expect(picked).toHaveLength(5);
+    expect(picked[0].id).toBe("b");
+    expect(new Set(picked.map((p) => p.id)).size).toBe(5);
+  });
+});

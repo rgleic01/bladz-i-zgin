@@ -1,3 +1,4 @@
+import { TrialScene } from "./scenes/TrialScene";
 import { HelpScene } from "./scenes/HelpScene";
 import { QuestLogScene } from "./scenes/QuestLogScene";
 import { QuestPanelScene } from "./scenes/QuestPanelScene";
@@ -15,6 +16,7 @@ import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
 import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan } from "./state/selectors";
 import { gameStore } from "./state/store";
+import { ensureRunSeed } from "./side/run";
 import { escapeHtml } from "./ui/html";
 import "./style.css";
 
@@ -314,6 +316,8 @@ showLoadNotice();
 refreshHud();
 renderQuestList();
 let worldMapScene: WorldMapScene | undefined;
+// Each new game (and an old save from before seeds) gets the seed that draws this run's side content.
+ensureRunSeed(gameStore);
 const params = new URLSearchParams(window.location.search);
 const worldParam = params.get("world");
 const battleParam = params.get("battle");
@@ -350,6 +354,7 @@ const gameInstance = new Phaser.Game({
     QuestPanelScene,
     QuestLogScene,
     HelpScene,
+    TrialScene,
   ],
 });
 // Dev-only handle for debugging in the browser console and automated checks.

@@ -5,6 +5,8 @@
     "labels.exitUnbuilt: shown at an open exit whose map does not exist yet (e.g. the bagna).",
     "labels.shrineRest is shown when the player rests at a kapliczka (heals, becomes the respawn point). Second person present, so it fits any player gender. Unsure whether 'Siły wracają.' sounds natural here.",
     "dialogue/quests: labels for the quest dialogue panel and quest notices. {placeholders} are filled in by the game. Unsure: 'Oddajesz: {item}' for handing an item over.",
+    "side: speaking creatures, whisper-locked chests, the relic gauntlet and the notice board (content/area1/SIDE.md). noticeBoard is where the board readings are read, once its quest is done.",
+    "trial: the listening-trial panel (speaking creatures, chests, the relic). prompts are the fixed questions per format; 'padło' (impersonal) avoids a gendered 'usłyszałeś/-aś'.",
     "questLog: the quest log (Q). Step hints are nouns + a colon so NPC names stay in the nominative.",
     "player.walkSheet: 4×4 sheet of 16×16 frames under public/assets/dawnlike; rows face down, left, right, up; 4 walk frames each."
   ],
@@ -33,6 +35,54 @@
     "failed": "Za mało dobrych odpowiedzi. Posłuchaj jeszcze raz i spróbuj ponownie.",
     "tryAgain": "Spróbuj jeszcze raz",
     "noVoice": "Nie słychać głosu? Włącz polski głos (pl-PL) w ustawieniach systemu."
+  },
+  "side": {
+    "noticeBoard": { "map": "village", "x": 17, "y": 13, "afterQuest": "a1-q2" },
+    "boardTitle": "Tablica ogłoszeń",
+    "boardEmpty": "Na tablicy nie ma nic nowego.",
+    "chestName": "Skrzynia",
+    "chestEmpty": "Skrzynia jest pusta.",
+    "found": "Znajdujesz: {rewards}",
+    "foundReading": "W skrzyni leży zapisana kartka.",
+    "creatureGone": "{name} znika.",
+    "relicStage": "Próba {n} z {total}",
+    "relicWon": "Zdobywasz relikwię: {name}!",
+    "relicLocked": "Coś tu jest, ale jeszcze nie pora."
+  },
+  "trial": {
+    "begin": "Zaczynam",
+    "listening": "Słuchaj…",
+    "replay": "Posłuchaj jeszcze raz",
+    "slow": "Wolniej",
+    "showText": "Pokaż tekst",
+    "hideText": "Ukryj tekst",
+    "prompts": {
+      "heard": "Które z tych słów padło?",
+      "response": "Co odpowiesz?",
+      "gap": "Jakie słowo padło w luce?",
+      "notSaid": "Czego NIE powiedziano?",
+      "sequence": "Ułóż w kolejności, w jakiej padły."
+    },
+    "promptsEn": {
+      "heard": "Which of these words came up?",
+      "response": "What do you answer?",
+      "gap": "Which word filled the gap?",
+      "notSaid": "What was NOT said?",
+      "sequence": "Tap them in the order they came up."
+    },
+    "undo": "Cofnij",
+    "foe": "Do wygranej",
+    "hearts": "Serca",
+    "correct": "Dobrze!",
+    "wrong": "Niestety nie.",
+    "rightOrder": "Właściwa kolejność:",
+    "rightAnswer": "Poprawna odpowiedź: {answer}",
+    "next": "Dalej",
+    "won": "Wygrana!",
+    "lost": "Przegrana",
+    "reward": "Nagroda: {rewards}",
+    "retry": "Spróbuj jeszcze raz",
+    "leave": "Odejdź"
   },
   "questLog": {
     "title": "Dziennik zadań",

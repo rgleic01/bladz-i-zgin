@@ -1,8 +1,12 @@
+import { SideDirector, sideSheets } from "../world/SideDirector";
 import Phaser from "phaser";
 import { speak } from "../audio/speech";
 import { deathContent } from "../death/content";
 import { dropGold, readCorpse, recoverGold } from "../death/corpse";
-import { pickTrialLines } from "../death/trial";
+import { pickNawiaItems } from "../death/trial";
+import { bank as sideBank } from "../side/content";
+import { itemsNeeded } from "../side/trial";
+import type { TrialData } from "./TrialScene";
 import { effectiveStats } from "../progression/stats";
 import { gameStore } from "../state/store";
 import { worldContent } from "../world/content";
@@ -35,7 +39,6 @@ export type WorldStartData = {
   notice?: string;
 };
 
-const NAWIA_CHALLENGE = "nawia:trial";
 
 const FADE_MS = 250;
 const npcSheets = () => npcContent.map((npc) => npc.sprite.sheet);
@@ -69,6 +72,7 @@ export class WorldScene extends Phaser.Scene {
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
   private npcs: MapObject[] = [];
   private shrines: MapObject[] = [];
+  private side?: SideDirector;
   private quests?: QuestDirector;
   private enemies?: WorldEnemies;
 
@@ -92,7 +96,7 @@ export class WorldScene extends Phaser.Scene {
 
   preload(): void {
     preloadTiledMap(this, this.mapKey);
-    loadCharacterSheets(this, npcSheets());
+    loadCharacterSheets(this, [...npcSheets(), ...sideSheets()]);
   }
 
   create(): void {
@@ -114,7 +118,7 @@ export class WorldScene extends Phaser.Scene {
     this.shrines = objects.filter((object) => object.type === "shrine");
     this.saveLocation(start);
     // NPCs with content (content/area1/npcs.json) get their sprite; others (test NPCs) a debug marker.
-    useNearestFilter(this, npcSheets());
+    useNearestFilter(this, [...npcSheets(), ...sideSheets()]);
     const npcSprites = new Map<string, Phaser.GameObjects.Sprite>();
     for (const object of this.npcs) {
       const npc = npcById.get(String(object.properties.npc ?? object.name));
@@ -126,8 +130,10 @@ export class WorldScene extends Phaser.Scene {
       npcSprites.set(npc.id, sprite);
     }
     this.quests = new QuestDirector(this, this.mapKey, npcSprites);
+    this.side = new SideDirector(this, this.mapKey, objects);
+    const drawnBySide = new Set(["creature", "chest", "relic"]);
     objects
-      .filter((object) => object.type !== "spawn" && object.type !== "enemy" && !(object.type === "npc" && npcById.has(String(object.properties.npc ?? object.name))))
+      .filter((object) => object.type !== "spawn" && object.type !== "enemy" && !drawnBySide.has(object.type) && !(object.type === "npc" && npcById.has(String(object.properties.npc ?? object.name))))
       .forEach((object) => this.addObjectMarker(object));
 
     // Your corpse rises as an upiór where you died (failed Nawia trial), carrying your grosze.
@@ -167,25 +173,34 @@ export class WorldScene extends Phaser.Scene {
         emit(this.game, "ui:notice", deathContent.labels.goldRecovered.replace("{gold}", String(gold)));
       }
       if (outcome !== "lost") return;
-      // Nawia: Weles tests your listening on words you recently missed.
-      if (pickTrialLines(gameStore.state.words, Date.now(), deathContent.trial.lines).length === 0) {
+      // Nawia: Weles tests your listening, starting with words you recently missed.
+      const rule = deathContent.trial.listening;
+      const items = pickNawiaItems(gameStore.state.words, Date.now(), sideBank, itemsNeeded(rule), Math.random);
+      if (items.length < itemsNeeded(rule)) {
         this.respawn(deathContent.labels.noTrial);
         return;
       }
-      this.scene.launch(SceneKey.Challenge, { challengeId: NAWIA_CHALLENGE, returnTo: SceneKey.World });
       const spot = deathSpot;
-      on(this, "challenge:closed", (challengeId, passed) => {
-        if (challengeId !== NAWIA_CHALLENGE || this.leaving) return;
-        if (passed) {
-          this.respawn(deathContent.labels.trialPassed);
-          return;
-        }
-        let lost = 0;
-        gameStore.update((state) => {
-          lost = dropGold(state, { mapKey: this.mapKey, ...spot });
-        });
-        this.respawn([deathContent.labels.trialFailed, lost > 0 ? deathContent.labels.goldLost : ""].filter(Boolean).join(" "));
-      });
+      const trial: Omit<TrialData, "returnTo"> = {
+        name: deathContent.trial.name,
+        ...rule,
+        draw: {},
+        items,
+        noRetry: true,
+        onDone: (result) => {
+          if (this.leaving) return;
+          if (result === "won") {
+            this.respawn(deathContent.labels.trialPassed);
+            return;
+          }
+          let lost = 0;
+          gameStore.update((state) => {
+            lost = dropGold(state, { mapKey: this.mapKey, ...spot });
+          });
+          this.respawn([deathContent.labels.trialFailed, lost > 0 ? deathContent.labels.goldLost : ""].filter(Boolean).join(" "));
+        },
+      };
+      this.scene.launch(SceneKey.Trial, { ...trial, returnTo: SceneKey.World });
     });
 
     const camera = this.cameras.main;
@@ -380,7 +395,9 @@ export class WorldScene extends Phaser.Scene {
     );
     player.setVelocity(0, 0);
     if (!npc) {
-      this.quests?.interactAt(feet.x, feet.y);
+      // Quest spots first (the notice board is a quest spot in a1-q2), then side content.
+      if (spot) this.quests?.interactAt(feet.x, feet.y);
+      else if (!this.side?.interact(player.x, player.y, feet.x, feet.y)) this.quests?.interactAt(feet.x, feet.y);
       return;
     }
     const npcId = String(npc.properties.npc ?? npc.name);

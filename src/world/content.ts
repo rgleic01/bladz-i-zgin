@@ -9,6 +9,13 @@ export type WorldContent = {
     | "correct" | "wrong" | "question" | "score" | "passed" | "failed" | "tryAgain" | "noVoice",
     string
   >;
+  side: Record<"boardTitle" | "boardEmpty" | "chestName" | "chestEmpty" | "found" | "foundReading" | "creatureGone" | "relicStage" | "relicWon" | "relicLocked", string> & {
+    noticeBoard: { map: string; x: number; y: number; afterQuest: string };
+  };
+  trial: Record<
+    "begin" | "listening" | "replay" | "slow" | "showText" | "hideText" | "undo" | "foe" | "hearts" | "correct" | "wrong" | "rightOrder" | "rightAnswer" | "next" | "won" | "lost" | "reward" | "retry" | "leave",
+    string
+  > & { prompts: Record<"heard" | "response" | "gap" | "notSaid" | "sequence", string>; promptsEn: Record<"heard" | "response" | "gap" | "notSaid" | "sequence", string> };
   questLog: Record<"title" | "active" | "done" | "none" | "replay" | "readAgain" | "close", string> & {
     steps: Record<"talk" | "listen" | "directions" | "read" | "pickup", string>;
   };
@@ -24,7 +31,9 @@ function load(raw: unknown): WorldContent {
   }
   if (!data.dialogue || !data.quests) throw new Error("content/world.json: dialogue and quests labels are missing.");
   if (!data.questLog) throw new Error("content/world.json: questLog labels are missing.");
-  return { startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog };
+  if (!data.trial?.prompts || !data.trial.promptsEn) throw new Error("content/world.json: trial labels are missing.");
+  if (!data.side?.noticeBoard) throw new Error("content/world.json: side labels are missing.");
+  return { side: data.side, startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog, trial: data.trial };
 }
 
 export const worldContent = load(worldJson);

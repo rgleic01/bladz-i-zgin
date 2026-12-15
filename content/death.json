@@ -4,13 +4,29 @@
     "Pass: wake at the last kapliczka with everything. Fail: the grosze you carried stay with your corpse at the place you died, and it rises as an upiór; beat it to recover them. Dying again first loses them for good. Banked grosze (skarbiec) is never at risk.",
     "trial.lines: how many listening lines Weles plays. trial.hp: points to win (a right answer deals 2, or 1 after buying the transcript early); 4 = two clean right answers.",
     "Labels avoid gendered past-tense verbs (player gender is a later setting). {gold} is replaced with a number.",
+    "trial.listening: Weles's trial on the listening bank (hp right answers win, hearts mistakes lose; items with your recently missed words come first). trial.lines/hp are the old duel's, kept for the legacy challenge nawia:trial.",
+    "Unsure: 'Posłuchaj tego, czego nie dosłyszysz za życia' (future perfective as 'fail to hear' — maybe 'czego nie dosłyszano'?); 'po drugiej stronie rzeki' (Nawia across a river is a common modern retelling, not certain in sources).",
     "Unsure: 'odsyła cię z powrotem' vs 'odprawia cię'; whether 'rozsypuje się w proch' is the natural collocation for a destroyed upiór."
   ],
   "reviewed": false,
   "trial": {
     "name": "Weles",
     "lines": 3,
-    "hp": 4
+    "hp": 4,
+    "listening": {
+      "hp": 3,
+      "hearts": 3,
+      "intro": [
+        { "voice": "creature", "text": "Jesteś w Nawii, po drugiej stronie rzeki. Tu nikt nie mówi dwa razy tego samego.", "en": "You are in Nawia, on the other side of the river. Here no one says the same thing twice." },
+        { "voice": "creature", "text": "Posłuchaj tego, czego nie dosłyszysz za życia. Kto słucha, ten wraca.", "en": "Listen to what you failed to hear in life. Whoever listens, returns." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Słuchasz lepiej, niż się spodziewałem. Wracaj do żywych.", "en": "You listen better than I expected. Go back to the living." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Nie słuchasz. Wrócisz, ale twoja sakiewka zostanie przy ciele.", "en": "You don't listen. You will go back, but your purse stays with your body." }
+      ]
+    }
   },
   "upiorEnemy": "upior",
   "labels": {

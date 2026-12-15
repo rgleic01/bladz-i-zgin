@@ -205,3 +205,18 @@
 .help-restart-question { color: #e8b0a8; }
 .help-restart-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .button.danger { background: #8e2a22; }
+
+/* Listening trials (creatures, chests, relic) */
+.trial-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.trial-meters { display: grid; gap: 2px; font-family: Nunito, sans-serif; font-weight: 800; text-align: right; }
+.trial-foe { color: #e0756b; letter-spacing: 1px; }
+.trial-hearts { color: #e8a417; letter-spacing: 1px; }
+.trial-listening { font-style: italic; color: var(--muted); }
+.trial-answers { display: grid; gap: 8px; margin: 10px 0; }
+.trial-answers .button { text-align: left; }
+.trial-gap { padding: 10px 12px; border-left: 3px solid var(--gold); font-size: 18px; }
+.trial-sequence { margin: 8px 0; padding-left: 24px; }
+.trial-sequence li { margin: 4px 0; }
+.trial-transcript mark { background: rgba(232, 164, 23, 0.3); color: inherit; padding: 0 2px; }
+.trial-result { font-size: 22px; }
+.trial-reward { font-weight: 800; color: var(--gold); }

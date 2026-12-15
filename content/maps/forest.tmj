@@ -347,6 +347,148 @@
        "value": "boss-leszy"
       }
      ]
+    },
+    {
+     "height": 16,
+     "id": 10,
+     "name": "zachod",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 48,
+     "y": 208
+    },
+    {
+     "height": 16,
+     "id": 11,
+     "name": "polana",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 224
+    },
+    {
+     "height": 16,
+     "id": 12,
+     "name": "mokradla",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 544,
+     "y": 352
+    },
+    {
+     "height": 16,
+     "id": 13,
+     "name": "jar",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 464,
+     "y": 448
+    },
+    {
+     "height": 16,
+     "id": 14,
+     "name": "skrzynia-krzaki",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 112
+    },
+    {
+     "height": 16,
+     "id": 15,
+     "name": "skrzynia-polnoc",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 144
+    },
+    {
+     "height": 16,
+     "id": 16,
+     "name": "skrzynia-bagno",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 432,
+     "y": 384
+    },
+    {
+     "height": 16,
+     "id": 17,
+     "name": "skrzynia-zachod",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 16,
+     "y": 208
+    },
+    {
+     "height": 16,
+     "id": 18,
+     "name": "relikwia-1",
+     "rotation": 0,
+     "type": "relic",
+     "visible": true,
+     "width": 16,
+     "x": 64,
+     "y": 272,
+     "properties": [
+      {
+       "name": "stage",
+       "type": "string",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 19,
+     "name": "relikwia-2",
+     "rotation": 0,
+     "type": "relic",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 256,
+     "properties": [
+      {
+       "name": "stage",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 20,
+     "name": "relikwia-3",
+     "rotation": 0,
+     "type": "relic",
+     "visible": true,
+     "width": 16,
+     "x": 496,
+     "y": 448,
+     "properties": [
+      {
+       "name": "stage",
+       "type": "string",
+       "value": "3"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -357,7 +499,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 10,
+ "nextobjectid": 21,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",
