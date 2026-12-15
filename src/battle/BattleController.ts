@@ -1,5 +1,5 @@
 import { NoPolishVoiceError, speak } from "../audio/speech";
-import type { Encounter, EncounterLine } from "./types";
+import type { Encounter, EncounterLine, EncounterTier } from "./types";
 
 type BattleControllerOptions = {
   root: HTMLElement;
@@ -12,6 +12,16 @@ type BattleControllerOptions = {
 const XP_REWARD = 25;
 const GOLD_REWARD = 10;
 const CORRECT_DAMAGE = 2;
+const TIER_RATES: Record<EncounterTier, number> = { 1: 0.85, 2: 0.95, 3: 1.05 };
+
+function shuffle<T>(values: readonly T[]): T[] {
+  const shuffled = [...values];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+  return shuffled;
+}
 
 export class BattleController {
   private readonly root: HTMLElement;
@@ -19,6 +29,7 @@ export class BattleController {
   private readonly onHealthChange: (hp: number) => void;
   private readonly onWin: (xp: number, gold: number) => void;
   private readonly onLoss: () => void;
+  private currentOptions: string[];
   private hp: number;
   private hearts = 3;
   private candles = 3;
@@ -38,9 +49,14 @@ export class BattleController {
     this.onHealthChange = options.onHealthChange;
     this.onWin = options.onWin;
     this.onLoss = options.onLoss;
+    this.currentOptions = shuffle(this.line.options);
     this.hp = options.encounter.hp;
     this.render();
-    void this.playLine(1);
+    void this.playLine(this.tierRate);
+  }
+
+  private get tierRate(): number {
+    return TIER_RATES[this.encounter.tier];
   }
 
   private get line(): EncounterLine {
@@ -51,7 +67,7 @@ export class BattleController {
 
   private render(): void {
     const line = this.line;
-    const options = line.options.map((option) => {
+    const options = this.currentOptions.map((option) => {
       const correct = option === line.answer;
       const selected = option === this.selectedAnswer;
       const classes = [
@@ -95,12 +111,12 @@ export class BattleController {
       } else {
         this.freeReplayAvailable = false;
       }
-      void this.playLine(1);
+      void this.playLine(this.tierRate);
     });
     this.root.querySelector<HTMLButtonElement>("#battle-slow")?.addEventListener("click", () => {
       if (this.candles < 1) return;
       this.candles -= 1;
-      void this.playLine(0.75);
+      void this.playLine(this.tierRate * 0.75);
     });
     this.root.querySelector<HTMLButtonElement>("#battle-transcript")?.addEventListener("click", () => {
       if (this.candles < 2) return;
@@ -158,12 +174,13 @@ export class BattleController {
     }
 
     this.lineIndex = (this.lineIndex + 1) % this.encounter.lines.length;
+    this.currentOptions = shuffle(this.line.options);
     this.hasAnswered = false;
     this.earlyTranscript = false;
     this.selectedAnswer = undefined;
     this.audioMessage = "";
     this.render();
-    void this.playLine(1);
+    void this.playLine(this.tierRate);
   }
 
   private highlightPhrase(text: string, phrase: string): string {

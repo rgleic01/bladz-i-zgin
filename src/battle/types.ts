@@ -9,9 +9,12 @@ export type EncounterLine = {
   reviewed: boolean;
 };
 
+export type EncounterTier = 1 | 2 | 3;
+
 export type Encounter = {
   id: string;
   name: string;
+  tier: EncounterTier;
   hp: number;
   lines: EncounterLine[];
 };

@@ -38,7 +38,13 @@ type PlayerState = {
 };
 
 const quests: Quest[] = questsData;
-const encounters: Encounter[] = encountersData;
+const encounters: Encounter[] = encountersData.map((encounter): Encounter => {
+  const tier = encounter.tier;
+  if (tier !== 1 && tier !== 2 && tier !== 3) {
+    throw new Error(`Encounter ${encounter.id} has an invalid tier: ${tier}.`);
+  }
+  return { ...encounter, tier };
+});
 const questById = new Map(quests.map((quest) => [quest.id, quest]));
 const stateKey = "szlak-slow-v3";
 const legacyStateKeys = ["szlak-slow-v2", "szlak-slow-v1"];
