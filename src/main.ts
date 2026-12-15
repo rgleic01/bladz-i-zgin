@@ -341,6 +341,13 @@ const gameInstance = new Phaser.Game({
 });
 // Dev-only handle for debugging in the browser console and automated checks.
 if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = gameInstance;
+// Dev-only word mastery: `window.words` in the console; `?words` shows a live table.
+if (import.meta.env.DEV) {
+  void import("./words/devPanel").then(({ mountWordsPanel, wordsDebug }) => {
+    (window as unknown as { words: ReturnType<typeof wordsDebug> }).words = wordsDebug(gameStore);
+    if (params.has("words")) mountWordsPanel(gameStore);
+  });
+}
 game = gameInstance;
 
 gameInstance.events.on("ui:notice", showNotice);

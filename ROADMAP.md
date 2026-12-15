@@ -66,7 +66,8 @@ Progression
 
 Language (all scaled to B1)
 - [ ] 4–5 quests using 3 task types: **voiced dialogue + comprehension**, **follow spoken directions in the world**, **read a notice/letter**
-- [ ] Word-mastery tracking (spaced repetition) for every glossary word the player meets
+- [x] Word-mastery tracking (spaced repetition) for every glossary word the player meets
+      → `src/words/` (Leitner boxes 0–5 in `SaveData.words`), hooked into reading and listening tasks; listening lines got key-word glossaries (unreviewed). Inspect at `/?words` or `window.words` (dev).
 - [ ] Area gate challenge: a mixed review of Area 1 words and structures; pass threshold e.g. 80%
 - [ ] Gate = boss defeated + challenge passed → exit unlocks
 
