@@ -27,7 +27,8 @@ quests and open-world activities, and the language work is what makes you strong
 Goal: a codebase that can carry a real RPG.
 
 - [ ] Rewrite the "Core loop" section of `.github/copilot-instructions.md` to match these pillars
-- [ ] Choose ONE pixel-art asset family that covers many biomes (16×16 or 32×32, CC0 or credit-only); add CREDITS.md
+- [x] Choose ONE pixel-art asset family that covers many biomes (16×16 or 32×32, CC0 or credit-only); add CREDITS.md
+      → **DawnLike** (16×16, CC-BY 4.0). See CREDITS.md for credit requirements.
 - [ ] Adopt the **Tiled** map editor; load `.tmj` maps in Phaser (collision layer, object layer for NPCs, enemies, exits)
 - [ ] Scene architecture: `BootScene`, `WorldScene`, `BattleScene`, `DialogueScene` (overlay), `ChallengeScene`, `UIScene` (HUD, menus)
 - [ ] Central game state + save system v2 (versioned, with migrations): player stats, inventory, equipment, quests, flags, word-mastery data
@@ -108,6 +109,7 @@ Each area: 1 tileset theme, 3–4 enemies + boss, 6–10 quests, a shop tier, a 
 ## Phase 6: Depth and polish
 - [ ] Adaptive difficulty (two correct answers in a row → harder variant; two wrong → easier)
 - [ ] Bestiary (creature lore in Polish to read)
+- [ ] Hide the DawnLike "Platino" sprite somewhere in the game as an easter egg (license request, see CREDITS.md)
 - [ ] Stats screen: listening accuracy over time, words mastered
 - [ ] Mobile/touch controls
 - [ ] Settings: player gender for Polish verb forms, text speed, volume
