@@ -141,10 +141,9 @@ describe("Area 1 balance (fresh level-1 character)", () => {
     }
   });
 
-  it("keeps the leszy a real boss: hard at level 1, but not hopeless with weaknesses", () => {
-    expect(rates["boss-leszy"].smart).toBeGreaterThanOrEqual(0.2);
-    expect(rates["boss-leszy"].smart).toBeLessThanOrEqual(0.75);
-    expect(rates["boss-leszy"].naive).toBeLessThan(0.1);
+  it("makes the leszy a wall at level 1 (it is tuned for level 3, reached through language quests)", () => {
+    expect(rates["boss-leszy"].smart).toBeLessThanOrEqual(0.1);
+    expect(rates["boss-leszy"].naive).toBeLessThan(0.02);
   });
 });
 
@@ -156,18 +155,38 @@ const level3StarterGear: Character = (store) => {
   });
 };
 
-describe("Area 1 balance (level 3, shop gear)", () => {
-  const leszy = { naive: winRate("boss-leszy", naive, level3ShopGear), smart: winRate("boss-leszy", smart, level3ShopGear) };
+/** Level 3 with the axe from quest a1-q5 (content/area1), nothing else bought. */
+const level3Axe: Character = (store) => {
+  store.update((state) => {
+    state.player.xp = LEVELS[2].xp;
+    state.inventory.topor = 1;
+    state.player.hp = 1000;
+  });
+  equip(store, "topor");
+};
+
+describe("Area 1 balance (leszy at level 3)", () => {
+  const starter = { naive: winRate("boss-leszy", naive, level3StarterGear), smart: winRate("boss-leszy", smart, level3StarterGear) };
+  const axe = { naive: winRate("boss-leszy", naive, level3Axe), smart: winRate("boss-leszy", smart, level3Axe) };
+  const shop = { naive: winRate("boss-leszy", naive, level3ShopGear), smart: winRate("boss-leszy", smart, level3ShopGear) };
 
   it("prints the current win rates", () => {
-    console.table({
-      "boss-leszy, level 3 starter gear": { naive: winRate("boss-leszy", naive, level3StarterGear), smart: winRate("boss-leszy", smart, level3StarterGear) },
-      "boss-leszy, level 3 shop gear": leszy,
-    });
+    console.table({ "leszy L3 starter gear": starter, "leszy L3 axe (quest)": axe, "leszy L3 shop gear": shop });
   });
 
-  it("beats the leszy most of the time when using weaknesses", () => {
-    expect(leszy.smart).toBeGreaterThanOrEqual(0.7);
-    expect(leszy.naive).toBeLessThanOrEqual(leszy.smart);
+  it("is out of reach with only the starting gear", () => {
+    expect(Math.max(starter.naive, starter.smart)).toBeLessThanOrEqual(0.4);
+  });
+
+  it("is a real fight with the quest axe", () => {
+    const best = Math.max(axe.naive, axe.smart);
+    expect(best).toBeGreaterThanOrEqual(0.4);
+    expect(best).toBeLessThanOrEqual(0.8);
+  });
+
+  it("is usually won with full shop gear", () => {
+    // With the axe equipped, "main weapon only" already hits a weakness, so take the better strategy.
+    // No upper bound: buying everything at level 3 is earned (subtractive damage makes armour strong).
+    expect(Math.max(shop.naive, shop.smart)).toBeGreaterThanOrEqual(0.75);
   });
 });

@@ -58,6 +58,7 @@ Battle (inspired by classic JRPG "weakness / break" systems; use our own names a
 - [x] Damage types: weapons (miecz, topór, włócznia, łuk) + elements (ogień, srebro, żelazo, światło)
 - [x] Enemies have hidden weaknesses, revealed when hit; a shield counter breaks after N weakness hits → enemy stunned one turn, takes extra damage
 - [x] 3 enemy types + 1 boss (e.g. wilkołak or leszy)
+      → The leszy is tuned for a level-3 player who got the axe from the language quests (~47% win with it; unbeatable at level 1, ~100% with full shop gear). Bands in `src/battle/balance.test.ts`.
 - [x] Rewards: small XP, loot drops
       → Engine `src/battle/engine.ts`, content in `content/{battle,enemies,items}.json`, balance guard `src/battle/balance.test.ts`. Test any fight at `/?battle=<enemyId>`; starting fights from the world is the "visible enemies" item.
 
