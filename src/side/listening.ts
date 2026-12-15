@@ -39,6 +39,8 @@ export type ListeningItem = {
   /** Only this creature (or relic stage) uses the item. */
   creature?: string;
   reviewed: boolean;
+  /** Anything uncertain, for the reviewer. */
+  _note?: string;
 };
 
 export type BankFile = { items: ListeningItem[] };
