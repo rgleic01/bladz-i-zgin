@@ -362,6 +362,13 @@ game = gameInstance;
 gameInstance.events.on("ui:notice", showNotice);
 gameInstance.events.on("challenge:closed", refreshMap);
 
+// Dev route: ?challenge=<type>:<contentId> opens one challenge over the start scene, e.g. ?challenge=gate:a1-gate.
+const challengeParam = params.get("challenge");
+if (import.meta.env.DEV && challengeParam) {
+  gameInstance.events.once("ready", () =>
+    gameInstance.scene.getScene(SceneKey.WorldMap).events.once(Phaser.Scenes.Events.CREATE, () => openChallenge(challengeParam)));
+}
+
 gameInstance.events.once("ready", () => {
   const scene = gameInstance.scene.getScene(SceneKey.WorldMap);
   if (scene instanceof WorldMapScene) worldMapScene = scene;
