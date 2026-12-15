@@ -4,6 +4,11 @@ import questsData from "../content/quests.json";
 import { BattleController } from "./battle/BattleController";
 import type { Encounter } from "./battle/types";
 import { BattleScene } from "./scenes/BattleScene";
+import { BootScene } from "./scenes/BootScene";
+import { ChallengeScene } from "./scenes/ChallengeScene";
+import { DialogueScene } from "./scenes/DialogueScene";
+import { SceneKey } from "./scenes/keys";
+import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
 import "./style.css";
 
@@ -228,7 +233,7 @@ function showMap(): void {
   battleScreen.hidden = true;
   mapDetails.classList.remove("battle-active");
   mapScreen.hidden = false;
-  if (game?.scene.isActive("Battle")) game.scene.start("WorldMap");
+  if (game?.scene.isActive(SceneKey.Battle)) game.scene.start(SceneKey.WorldMap);
   refreshMap();
   requestAnimationFrame(() => {
     game?.scale.refresh();
@@ -261,7 +266,7 @@ function openBattle(): void {
   mapDetails.classList.add("battle-active");
   battleScreen.hidden = false;
   questScreen.hidden = true;
-  game.scene.start("Battle", { creatureName: encounter.name, hp: encounter.hp });
+  game.scene.start(SceneKey.Battle, { creatureName: encounter.name, hp: encounter.hp });
   new BattleController({
     root: battleUi,
     encounter,
@@ -424,7 +429,7 @@ class WorldMapScene extends Phaser.Scene {
   private nodeObjects: Phaser.GameObjects.GameObject[] = [];
 
   constructor(selectQuest: (id: string) => void, selectBattle: () => void) {
-    super("WorldMap");
+    super(SceneKey.WorldMap);
     this.selectQuest = selectQuest;
     this.selectBattle = selectBattle;
   }
@@ -619,17 +624,27 @@ const gameInstance = new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   physics: { default: "arcade", arcade: { debug: false } },
+  // Order = draw order: overlays last. Boot picks the first real scene.
   // ?world (or ?world=<map-key>) boots straight into the Tiled map test scene.
-  scene: worldParam === null
-    ? [new WorldMapScene(openQuest, openBattle), battleSceneInstance, WorldScene]
-    : [WorldScene, new WorldMapScene(openQuest, openBattle), battleSceneInstance],
+  scene: [
+    new BootScene(
+      worldParam === null
+        ? { scene: SceneKey.WorldMap }
+        : { scene: SceneKey.World, mapKey: worldParam || undefined },
+    ),
+    new WorldMapScene(openQuest, openBattle),
+    WorldScene,
+    battleSceneInstance,
+    UIScene,
+    DialogueScene,
+    ChallengeScene,
+  ],
 });
-if (worldParam) gameInstance.scene.start("World", { mapKey: worldParam });
 // Dev-only handle for debugging in the browser console and automated checks.
 if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = gameInstance;
 game = gameInstance;
 
 gameInstance.events.once("ready", () => {
-  const scene = gameInstance.scene.getScene("WorldMap");
+  const scene = gameInstance.scene.getScene(SceneKey.WorldMap);
   if (scene instanceof WorldMapScene) worldMapScene = scene;
 });

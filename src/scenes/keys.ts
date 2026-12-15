@@ -1,0 +1,13 @@
+/** Every scene key in one place, so scenes never start each other by string literal. */
+export const SceneKey = {
+  Boot: "Boot",
+  World: "World",
+  UI: "UI",
+  Dialogue: "Dialogue",
+  Challenge: "Challenge",
+  Battle: "Battle",
+  /** Legacy quest-node map from the prototype; replaced by World in Phase 1. */
+  WorldMap: "WorldMap",
+} as const;
+
+export type SceneKey = (typeof SceneKey)[keyof typeof SceneKey];

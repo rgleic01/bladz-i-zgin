@@ -1,0 +1,29 @@
+import Phaser from "phaser";
+
+/**
+ * Game-wide events between scenes. Scenes talk through these instead of
+ * holding references to each other.
+ */
+export type GameEvents = {
+  /** Short status line for the HUD. */
+  "ui:status": [text: string];
+  /** A dialogue overlay finished. */
+  "dialogue:closed": [npcId: string];
+  /** A challenge overlay finished. passed is false if it was abandoned. */
+  "challenge:closed": [challengeId: string, passed: boolean];
+};
+
+export function emit<K extends keyof GameEvents>(game: Phaser.Game, event: K, ...args: GameEvents[K]): void {
+  game.events.emit(event, ...args);
+}
+
+/** Subscribes for the lifetime of the scene; removed automatically on shutdown. */
+export function on<K extends keyof GameEvents>(
+  scene: Phaser.Scene,
+  event: K,
+  handler: (...args: GameEvents[K]) => void,
+): void {
+  const listener = handler as (...args: unknown[]) => void;
+  scene.game.events.on(event, listener);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.game.events.off(event, listener));
+}

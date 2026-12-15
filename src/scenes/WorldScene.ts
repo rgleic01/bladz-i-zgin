@@ -1,15 +1,20 @@
 import Phaser from "phaser";
 import { createTiledMap, preloadTiledMap, type MapObject } from "../world/tiledMap";
+import { ASSET } from "./BootScene";
+import { emit, on } from "./events";
+import { SceneKey } from "./keys";
 
 type WorldStartData = { mapKey?: string };
 
-const PLAYER_SHEET = "dawnlike:Player0";
 const PLAYER_SPEED = 80;
 const ZOOM = 3;
+/** How close (px, centre to centre) the player must be to talk to an NPC. */
+const INTERACT_RANGE = 24;
 
 /**
- * Walkable Tiled map. For now a test harness for the map loader:
- * placeholder player, collisions, camera follow, and debug markers for map objects.
+ * Walkable Tiled map. Still a test harness: placeholder player, collisions,
+ * camera follow, debug markers for map objects, and E/Space next to an NPC
+ * opens a test dialogue followed by a stub challenge.
  * Open with ?world in the URL (optionally ?world=<map-key>).
  */
 export class WorldScene extends Phaser.Scene {
@@ -17,30 +22,25 @@ export class WorldScene extends Phaser.Scene {
   private player?: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
-  private status?: Phaser.GameObjects.Text;
+  private npcs: MapObject[] = [];
 
   constructor() {
-    super("World");
+    super(SceneKey.World);
   }
 
   init(data: WorldStartData): void {
-    this.mapKey = data.mapKey ?? this.mapKey;
+    this.mapKey = data.mapKey ?? "town-test";
   }
 
   preload(): void {
     preloadTiledMap(this, this.mapKey);
-    this.load.spritesheet(PLAYER_SHEET, `${import.meta.env.BASE_URL}assets/dawnlike/Characters/Player0.png`, {
-      frameWidth: 16,
-      frameHeight: 16,
-    });
   }
 
   create(): void {
     const { tilemap, collision, objects, spawn } = createTiledMap(this, this.mapKey);
-    this.textures.get(PLAYER_SHEET).setFilter(Phaser.Textures.FilterMode.NEAREST);
 
     this.physics.world.setBounds(0, 0, tilemap.widthInPixels, tilemap.heightInPixels);
-    const player = this.physics.add.sprite(spawn.x + spawn.width / 2, spawn.y + spawn.height / 2, PLAYER_SHEET, 0);
+    const player = this.physics.add.sprite(spawn.x + spawn.width / 2, spawn.y + spawn.height / 2, ASSET.playerSheet, 0);
     player.setDepth(100);
     player.setCollideWorldBounds(true);
     // Smaller body at the feet so the player can slip past corners.
@@ -48,6 +48,7 @@ export class WorldScene extends Phaser.Scene {
     this.player = player;
     if (collision) this.physics.add.collider(player, collision);
 
+    this.npcs = objects.filter((object) => object.type === "npc");
     objects.filter((object) => object.type !== "spawn").forEach((object) => this.addObjectMarker(object));
 
     const camera = this.cameras.main;
@@ -65,18 +66,21 @@ export class WorldScene extends Phaser.Scene {
       left: keyboard.addKey("A"),
       right: keyboard.addKey("D"),
     };
+    keyboard.on("keydown-E", () => this.interact());
+    keyboard.on("keydown-SPACE", () => this.interact());
 
-    this.status = this.add.text(12, 10, `Mapa: ${this.mapKey}`, {
-      color: "#eaf3f3",
-      fontFamily: "Nunito, sans-serif",
-      fontSize: "16px",
-      stroke: "#10252b",
-      strokeThickness: 4,
+    on(this, "dialogue:closed", (npcId) => {
+      // Test wiring until NPCs and quests come from content in Phase 1.
+      this.scene.launch(SceneKey.Challenge, { challengeId: `test-${npcId}`, returnTo: SceneKey.World });
     });
-    // UI lives on its own unzoomed camera; the world camera ignores it and vice versa.
-    camera.ignore(this.status);
-    const uiCamera = this.cameras.add(0, 0, this.scale.width, this.scale.height);
-    uiCamera.ignore(this.children.list.filter((child) => child !== this.status));
+    on(this, "challenge:closed", (challengeId, passed) => {
+      emit(this.game, "ui:status", `challenge ${challengeId}: ${passed ? "passed" : "closed"}`);
+    });
+
+    this.scene.launch(SceneKey.UI);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop(SceneKey.UI));
+    // UI's create() runs on the next step, so send the first status once it exists.
+    this.time.delayedCall(0, () => emit(this.game, "ui:status", `map: ${this.mapKey}`));
   }
 
   update(): void {
@@ -91,6 +95,30 @@ export class WorldScene extends Phaser.Scene {
     player.setVelocity(velocity.x, velocity.y);
   }
 
+  private interact(): void {
+    const player = this.player;
+    if (!player) return;
+    const npc = this.npcs.find(
+      (candidate) =>
+        Phaser.Math.Distance.Between(
+          player.x,
+          player.y,
+          candidate.x + Math.max(candidate.width, 16) / 2,
+          candidate.y + Math.max(candidate.height, 16) / 2,
+        ) <= INTERACT_RANGE,
+    );
+    if (!npc) return;
+    player.setVelocity(0, 0);
+    const npcId = String(npc.properties.npc ?? npc.name);
+    // Debug placeholder lines (English): real Polish dialogue will come from /content.
+    this.scene.launch(SceneKey.Dialogue, {
+      npcId,
+      speaker: `[test] ${npcId}`,
+      lines: ["Dialogue overlay test, line 1 of 2.", "Line 2 of 2. Closing this opens a stub challenge."],
+      returnTo: SceneKey.World,
+    });
+  }
+
   private addObjectMarker(object: MapObject): void {
     const width = Math.max(object.width, 16);
     const height = Math.max(object.height, 16);
@@ -101,6 +129,7 @@ export class WorldScene extends Phaser.Scene {
       .setStrokeStyle(1, colour, 0.9)
       .setDepth(90);
 
+    if (object.type === "npc") return;
     const zone = this.add.zone(object.x, object.y, width, height).setOrigin(0);
     this.physics.add.existing(zone, true);
     if (!this.player) return;
@@ -108,7 +137,7 @@ export class WorldScene extends Phaser.Scene {
     this.physics.add.overlap(this.player, zone, () => {
       if (inside) return;
       inside = true;
-      this.status?.setText(`${object.type}: ${object.name} ${JSON.stringify(object.properties)}`);
+      emit(this.game, "ui:status", `${object.type}: ${object.name} ${JSON.stringify(object.properties)}`);
       this.time.delayedCall(1500, () => {
         inside = false;
       });

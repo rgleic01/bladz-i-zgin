@@ -1,3 +1,5 @@
+import { SceneKey } from "./keys";
+
 type BattleStartData = {
   creatureName: string;
   hp: number;
@@ -10,7 +12,7 @@ export class BattleScene extends Phaser.Scene {
   private currentHp = 1;
 
   constructor() {
-    super("Battle");
+    super(SceneKey.Battle);
   }
 
   create(data: BattleStartData): void {

@@ -5,7 +5,7 @@ The file name is the map key, e.g. `town-test.tmj` → `town-test`. New maps are
 automatically; no code changes needed.
 
 Test a map in the browser: run `npm run dev` and open `/?world=<map-key>`
-(plain `/?world` opens `town-test`). Arrow keys or WASD to walk.
+(plain `/?world` opens `town-test`). Arrow keys or WASD to walk; E or Space next to an `npc` object opens a test dialogue.
 
 ## Rules the loader checks
 - Orthogonal map, **not** infinite, 16×16 tiles.

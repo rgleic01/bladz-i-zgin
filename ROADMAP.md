@@ -31,7 +31,8 @@ Goal: a codebase that can carry a real RPG.
       → **DawnLike** (16×16, CC-BY 4.0). See CREDITS.md for credit requirements.
 - [ ] Adopt the **Tiled** map editor; load `.tmj` maps in Phaser (collision layer, object layer for NPCs, enemies, exits)
       → Loader + test scene done (`/?world`, conventions in `content/maps/README.md`). Tick once a map made in Tiled itself loads.
-- [ ] Scene architecture: `BootScene`, `WorldScene`, `BattleScene`, `DialogueScene` (overlay), `ChallengeScene`, `UIScene` (HUD, menus)
+- [x] Scene architecture: `BootScene`, `WorldScene`, `BattleScene`, `DialogueScene` (overlay), `ChallengeScene`, `UIScene` (HUD, menus)
+      → Scene keys in `src/scenes/keys.ts`, typed cross-scene events in `src/scenes/events.ts`. `ChallengeScene` is a stub until the next item.
 - [ ] Central game state + save system v2 (versioned, with migrations): player stats, inventory, equipment, quests, flags, word-mastery data
 - [ ] Keep the existing reading/quiz/listening code, but move it into `ChallengeScene` task types
 - [ ] Deploy target: Cloudflare Pages (works with a private repo and hosts the LLM proxy later)
