@@ -1,0 +1,390 @@
+{
+  "_notes": [
+    "Area 1 village NPCs: identity, voice, ambient lines and state-dependent lines. Quest dialogue lives in quests.json. Schema: content/area1/README.md.",
+    "Every voiced line has a globally unique id (prefix a1-). The audio script writes public/audio/{id}.mp3. Never reuse or renumber an id once audio exists; add new ids instead.",
+    "The player is a silent protagonist. No line uses a gendered form for the player (no 'byłeś/byłaś', 'gotów/gotowa', 'sam/sama'), so no player-gender setting is needed yet. Keep it that way or add textF variants.",
+    "'en' is a review/transcript aid, not shown by default.",
+    "states: checked top to bottom, first match wins; when no state matches, the NPC says a random ambient line.",
+    "Personal names (Wojciech, Dobiesław, Maciej, Bogdan, Dobrawa, Jaśko, Bartek, Kasia, Mikołaj) are invented, chosen to sound old-Polish. Złoty as currency is anachronistic for an early-medieval setting (it dates from the late 15th–16th century); accepted as a game convention."
+  ],
+  "voices": {
+    "old-man": "elderly male, slow, tired (sołtys)",
+    "old-woman": "elderly female, dry, knowing (zielarka)",
+    "man": "adult male, brisk, friendly (kupiec)",
+    "man-deep": "adult male, deep, warm (karczmarz)",
+    "man-gruff": "adult male, rough, short sentences (kowal)",
+    "guard": "young male, nervous but firm (strażnik)",
+    "woman": "adult female (Kasia; used in the gate bank)",
+    "child": "child (used only in the gate bank, eerie)",
+    "creature": "whispering, unnatural (mist voice, leszy)"
+  },
+  "npcs": [
+    {
+      "id": "soltys",
+      "name": "Sołtys Wojciech",
+      "voice": "old-man",
+      "map": "village",
+      "role": "Village head. Main story giver (a1-q1, a1-q2, end of a1-q5). Gives permission to leave through the gate.",
+      "glossary": [
+        { "form": "budy", "base": "buda", "english": "kennel, doghouse" },
+        { "form": "Zboże", "base": "zboże", "english": "grain, corn" },
+        { "form": "kłosami", "base": "kłos", "english": "ear (of grain)" },
+        { "form": "upomni się o swoje", "base": "upomnieć się o swoje", "english": "to claim what is one's own" }
+      ],
+      "ambient": [
+        {
+          "id": "a1-soltys-amb-01",
+          "voice": "old-man",
+          "text": "Kiedyś po zmroku dzieci jeszcze bawiły się przy studni. Teraz nawet psy nie wychodzą z budy.",
+          "en": "Children used to play by the well after dark. Now even the dogs won't leave their kennels.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-soltys-amb-02",
+          "voice": "old-man",
+          "text": "Zboże w tym roku urosło ładnie, ale ludzie boją się wyjść na pole. Mówią, że nocą ktoś chodzi między kłosami.",
+          "en": "The grain grew well this year, but people are afraid to go out to the field. They say someone walks between the ears of corn at night.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-soltys-amb-03",
+          "voice": "old-man",
+          "text": "Moja matka mówiła, że puszcza zawsze upomni się o swoje. Nie wierzyłem jej. Dziś już nie jestem pewien.",
+          "en": "My mother used to say the forest always comes back for what is its own. I didn't believe her. Today I'm not so sure.",
+          "_note": "„upomnieć się o swoje” (to claim what's yours) used of the forest: I believe it sounds natural and proverb-like, but it is not a fixed proverb. Please check.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": { "quest": "a1-q1", "status": "available" },
+          "startQuest": "a1-q1"
+        },
+        {
+          "when": { "quest": "a1-q2", "status": "active", "step": "read" },
+          "lines": [
+            {
+              "id": "a1-soltys-st-01",
+              "voice": "old-man",
+              "text": "Ogłoszenie wisi na tablicy przy studni. Przeczytaj je uważnie, potem porozmawiamy.",
+              "en": "The notice hangs on the board by the well. Read it carefully, then we'll talk.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "when": { "flag": "a1-leszy-defeated" },
+          "lines": [
+            {
+              "id": "a1-soltys-st-02",
+              "voice": "old-man",
+              "text": "Las ucichł pierwszy raz od miesiąca. Strażnik mówi, że ślady Bartka prowadzą na wschód, w stronę bagien. Jeśli tam pójdziesz, uważaj na siebie.",
+              "en": "The forest has gone quiet for the first time in a month. The guard says Bartek's tracks lead east, towards the marshes. If you go there, take care.",
+              "_note": "Design hook: Bartek's fate is left open and points to Area 2 (Bagna). Change freely.",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kupiec",
+      "name": "Kupiec Dobiesław",
+      "voice": "man",
+      "map": "village",
+      "role": "Shopkeeper. Sells ziola, miod and weapons; buys loot (wolf pelts etc.).",
+      "ambient": [
+        {
+          "id": "a1-kupiec-amb-01",
+          "voice": "man",
+          "text": "Kupuję wilcze skóry, rybie łuski, wszystko, co przyniesiesz z lasu. Byle nie śmierdziało za bardzo.",
+          "en": "I buy wolf pelts, fish scales, anything you bring from the forest. As long as it doesn't stink too much.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-kupiec-amb-02",
+          "voice": "man",
+          "text": "Kiedyś przyjeżdżali tu kupcy z miasta. Od miesiąca nie widziałem ani jednego wozu.",
+          "en": "Merchants used to come here from town. I haven't seen a single cart for a month.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-kupiec-amb-03",
+          "voice": "man",
+          "text": "Miód pitny? Najlepszy w okolicy. Przynajmniej tak mówi karczmarz, a on się na tym zna.",
+          "en": "Mead? The best around. At least that's what the innkeeper says, and he knows about these things.",
+          "reviewed": false
+        }
+      ],
+      "shop": {
+        "_note": "Lines for the shop UI (ROADMAP Phase 1 Progression). Played on the matching event.",
+        "open": {
+          "id": "a1-kupiec-shop-open",
+          "voice": "man",
+          "text": "Czego szukasz? Mam zioła, miód, a i broń by się znalazła.",
+          "en": "What are you looking for? I've got herbs, mead, and I could find you a weapon too.",
+          "_note": "„a i broń by się znalazła” is colloquial (\"and a weapon could be found too\"). I believe it is natural; please check.",
+          "reviewed": false
+        },
+        "buy": {
+          "id": "a1-kupiec-shop-buy",
+          "voice": "man",
+          "text": "Dobry wybór. Niech ci dobrze służy.",
+          "en": "Good choice. May it serve you well.",
+          "reviewed": false
+        },
+        "sell": {
+          "id": "a1-kupiec-shop-sell",
+          "voice": "man",
+          "text": "Hm, niezły towar. Dam ci za to uczciwą cenę.",
+          "en": "Hm, not bad. I'll give you a fair price for it.",
+          "reviewed": false
+        },
+        "cantAfford": {
+          "id": "a1-kupiec-shop-poor",
+          "voice": "man",
+          "text": "Za mało złotych. Wróć, jak uzbierasz więcej.",
+          "en": "Not enough złoty. Come back when you've saved up more.",
+          "reviewed": false
+        },
+        "leave": {
+          "id": "a1-kupiec-shop-bye",
+          "voice": "man",
+          "text": "Uważaj na siebie w lesie.",
+          "en": "Take care of yourself in the forest.",
+          "reviewed": false
+        }
+      },
+      "glossary": [
+        { "form": "Byle", "base": "byle", "english": "as long as" },
+        { "form": "wozu", "base": "wóz", "english": "cart, wagon" },
+        { "form": "uzbierasz", "base": "uzbierać", "english": "to save up, to collect" },
+        { "form": "towar", "base": "towar", "english": "goods, wares" }
+      ],
+      "states": []
+    },
+    {
+      "id": "karczmarz",
+      "name": "Karczmarz Maciej",
+      "voice": "man-deep",
+      "map": "village",
+      "role": "Innkeeper. Gives a1-q4 (what happened to Bartek). Later: tavern rumours (Phase 4).",
+      "ambient": [
+        {
+          "id": "a1-karczmarz-amb-01",
+          "voice": "man-deep",
+          "text": "Siadaj, wędrowcze. Piwo mam słabe, ale przynajmniej zimne.",
+          "en": "Sit down, traveller. My beer is weak, but at least it's cold.",
+          "_note": "Vocative „wędrowcze” (from wędrowiec) is a slightly old-fashioned, folk touch. Masculine noun, but used generically for a traveller; acceptable for a player of either gender? Please check.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-karczmarz-amb-02",
+          "voice": "man-deep",
+          "text": "Od kiedy Bartek zniknął, ludzie piją więcej, a płacą mniej.",
+          "en": "Since Bartek disappeared, people drink more and pay less.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-karczmarz-amb-03",
+          "voice": "man-deep",
+          "text": "Wieczorem przychodzi tu pół wsi. Każdy ma swoją historię o lesie, a każda jest straszniejsza od poprzedniej.",
+          "en": "Half the village comes here in the evening. Everyone has a story about the forest, and each one is scarier than the last.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-karczmarz-amb-04",
+          "voice": "man-deep",
+          "text": "Kiedyś grała tu muzyka do północy. Teraz zamykam drzwi, zanim zajdzie słońce.",
+          "en": "There used to be music here until midnight. Now I lock the door before the sun goes down.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": { "quest": "a1-q4", "status": "available" },
+          "startQuest": "a1-q4"
+        },
+        {
+          "when": { "quest": "a1-q4", "status": "active", "step": "kowal" },
+          "lines": [
+            {
+              "id": "a1-karczmarz-st-01",
+              "voice": "man-deep",
+              "text": "Idź do kowala. Jeśli ktoś wie, co Bartek zrobił we wtorek rano, to właśnie on.",
+              "en": "Go to the blacksmith. If anyone knows what Bartek did on Tuesday morning, it's him.",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kowal",
+      "name": "Kowal Bogdan",
+      "voice": "man-gruff",
+      "map": "village",
+      "role": "Blacksmith. Second half of a1-q4. Later: weapon upgrades.",
+      "ambient": [
+        {
+          "id": "a1-kowal-amb-01",
+          "voice": "man-gruff",
+          "text": "Wiesz, co się mówi? Kuj żelazo, póki gorące. Więc nie gadaj, tylko podaj mi młot.",
+          "en": "You know what they say? Strike while the iron is hot. So stop talking and pass me the hammer.",
+          "_note": "„Kuj żelazo, póki gorące” is a standard Polish proverb.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-kowal-amb-02",
+          "voice": "man-gruff",
+          "text": "Wilk boi się ognia, a złe moce boją się żelaza. Dlatego każdy w tej wsi ma coś żelaznego nad drzwiami.",
+          "en": "Wolves fear fire, and evil powers fear iron. That's why everyone in this village has something iron over the door.",
+          "_note": "Iron (e.g. a horseshoe over the door) as protection against evil is a widespread European/Slavic belief. Kept general on purpose.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-kowal-amb-03",
+          "voice": "man-gruff",
+          "text": "Topór kupisz u Dobiesława, ale ostrzyć przychodź do mnie. On zna się na pieniądzach, nie na stali.",
+          "en": "You can buy an axe from Dobiesław, but come to me to sharpen it. He knows money, not steel.",
+          "reviewed": false
+        }
+      ],
+      "glossary": [
+        { "form": "Kuj", "base": "kuć", "english": "to forge, hammer (metal)" },
+        { "form": "gadaj", "base": "gadać", "english": "to chatter, talk (colloquial)" },
+        { "form": "młot", "base": "młot", "english": "(big) hammer" },
+        { "form": "moce", "base": "moc", "english": "power, force" },
+        { "form": "ostrzyć", "base": "ostrzyć / naostrzyć", "english": "to sharpen" },
+        { "form": "stali", "base": "stal", "english": "steel" }
+      ],
+      "states": [
+        {
+          "when": { "quest": "a1-q4", "status": "active", "step": "kowal" },
+          "continueQuest": "a1-q4"
+        }
+      ]
+    },
+    {
+      "id": "zielarka",
+      "name": "Zielarka Dobrawa",
+      "voice": "old-woman",
+      "map": "village",
+      "role": "Herbwoman. Gives a1-q3 (spoken directions). Later: could sell herbs.",
+      "ambient": [
+        {
+          "id": "a1-zielarka-amb-01",
+          "voice": "old-woman",
+          "text": "Mięta na brzuch, rumianek na oczy, a na złe sny… Na złe sny nie ma ziela.",
+          "en": "Mint for the stomach, chamomile for the eyes, and for bad dreams… There's no herb for bad dreams.",
+          "_note": "Mint for stomach ache and chamomile compresses for sore eyes are common Polish home remedies; presented as her folk practice, not medical advice.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-zielarka-amb-02",
+          "voice": "old-woman",
+          "text": "Nie depcz mi grządek! Tam rośnie czosnek, a czosnku we wsi nigdy za wiele.",
+          "en": "Don't trample my beds! That's garlic growing there, and a village can never have too much garlic.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-zielarka-amb-03",
+          "voice": "old-woman",
+          "text": "Mój mąż też poszedł kiedyś do lasu po drewno. Wrócił, ale już nie był tym samym człowiekiem.",
+          "en": "My husband also went into the forest for wood once. He came back, but he was never the same man.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-zielarka-amb-04",
+          "voice": "old-woman",
+          "text": "Kiedy nad bagnem świeci ognik, nie idź za nim. On nie prowadzi do domu.",
+          "en": "When a wisp glows over the marsh, don't follow it. It doesn't lead home.",
+          "_note": "Błędne ogniki leading travellers astray into marshes is a well-known Polish belief.",
+          "reviewed": false
+        }
+      ],
+      "glossary": [
+        { "form": "depcz", "base": "deptać", "english": "to trample" },
+        { "form": "grządek", "base": "grządka", "english": "garden bed" },
+        { "form": "ziela", "base": "ziele", "english": "herb" }
+      ],
+      "states": [
+        {
+          "when": { "quest": "a1-q3", "status": "available" },
+          "startQuest": "a1-q3"
+        }
+      ]
+    },
+    {
+      "id": "straznik",
+      "name": "Strażnik Jaśko",
+      "voice": "guard",
+      "map": "village",
+      "role": "Gate guard at the east palisade gate (34,14). Blocks the exit to the forest until flag a1-gate-open.",
+      "ambient": [
+        {
+          "id": "a1-straznik-amb-01",
+          "voice": "guard",
+          "text": "W nocy coś drapało w palisadę. Rano znalazłem ślady. Za duże jak na psa.",
+          "en": "Something was scratching at the palisade last night. In the morning I found tracks. Too big for a dog.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-straznik-amb-02",
+          "voice": "guard",
+          "text": "Trzy noce z rzędu ktoś wołał mnie po imieniu zza bramy. Nie otworzyłem. I nie otworzę.",
+          "en": "Three nights in a row someone called my name from behind the gate. I didn't open. And I won't.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": { "flagNot": "a1-gate-open" },
+          "blocksExit": "to-forest",
+          "lines": [
+            {
+              "id": "a1-straznik-st-01",
+              "voice": "guard",
+              "text": "Stój! Bez zgody sołtysa nikogo nie wypuszczam za bramę. Takie mam rozkazy.",
+              "en": "Stop! Without the sołtys's permission I don't let anyone out through the gate. Those are my orders.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "when": { "flag": "a1-leszy-defeated" },
+          "lines": [
+            {
+              "id": "a1-straznik-st-03",
+              "voice": "guard",
+              "text": "Mówią, że leszy nie żyje. Ale las dalej na nas patrzy. Czuję to.",
+              "en": "They say the leszy is dead. But the forest is still watching us. I can feel it.",
+              "_note": "Whether a leszy can 'die' is a design choice; folk belief would not settle it. Fine as rumour.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "when": { "flag": "a1-gate-open" },
+          "lines": [
+            {
+              "id": "a1-straznik-st-02",
+              "voice": "guard",
+              "text": "Sołtys się zgodził, więc idź. Tylko wróć przed zmrokiem, bo potem nie otworzę.",
+              "en": "The sołtys agreed, so go. Just come back before dark, because after that I won't open.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "form": "drapało", "base": "drapać", "english": "to scratch" },
+        { "form": "ślady", "base": "ślad", "english": "track, trace" },
+        { "form": "z rzędu", "base": "z rzędu", "english": "in a row" },
+        { "form": "zgody", "base": "zgoda", "english": "permission, consent" },
+        { "form": "rozkazy", "base": "rozkaz", "english": "order, command" }
+      ]
+    }
+  ],
+  "reviewed": false
+}
