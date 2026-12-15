@@ -38,7 +38,9 @@ export type ItemContent =
   | { id: string; name: string; kind: "armour" | "charm"; bonus?: StatBonus }
   | { id: string; name: string; kind: "consumable"; heal?: number; energy?: number }
   | { id: string; name: string; kind: "loot" }
-  | { id: string; name: string; kind: "quest" };
+  | { id: string; name: string; kind: "quest" }
+  /** One per area, from its listening gauntlet; all six open the final place. Not equipped, never sold. */
+  | { id: string; name: string; kind: "relic" };
 
 export type BattleLabels = typeof battleData.labels;
 

@@ -92,6 +92,7 @@ export class InventoryScene extends DomPanelScene {
     const consumables = owned.filter(({ item }) => item.kind === "consumable");
     const loot = owned.filter(({ item }) => item.kind === "loot");
     const questItems = owned.filter(({ item }) => item.kind === "quest");
+    const relics = owned.filter(({ item }) => item.kind === "relic");
 
     this.section(panel, labels.gear, gear, (item) => {
       if (item.kind === "weapon" && item.sidearm) return el("span", "item-tag", labels.sidearm);
@@ -105,6 +106,7 @@ export class InventoryScene extends DomPanelScene {
         : el("span", "item-tag", labels.battleOnly),
     );
     this.section(panel, labels.loot, loot, () => undefined);
+    this.section(panel, labels.relics, relics, () => undefined);
     this.section(panel, labels.questItems, questItems, () => undefined);
 
     const message = el("p", "panel-message", this.message);
