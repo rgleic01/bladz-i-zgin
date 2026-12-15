@@ -1,10 +1,12 @@
 import Phaser from "phaser";
 import { battleSpriteSheets } from "../battle/content";
+import { worldContent } from "../world/content";
 import { loadCharacterSheets, useNearestFilter } from "../world/sprites";
 import { SceneKey } from "./keys";
 
 export const ASSET = {
-  playerSheet: "dawnlike:Player0",
+  /** The player's 4-direction walk sheet (content/world.json player.walkSheet). */
+  playerSheet: "player-walk",
 } as const;
 
 export type BootTarget =
@@ -12,6 +14,9 @@ export type BootTarget =
   | { scene: typeof SceneKey.WorldMap }
   /** Dev route ?battle=<enemyId>: straight into a battle. */
   | { scene: typeof SceneKey.Battle; enemyId: string };
+
+export const PLAYER_FACINGS = ["down", "left", "right", "up"] as const;
+export type Facing = (typeof PLAYER_FACINGS)[number];
 
 /** Loads assets shared by several scenes, then starts the first real scene. */
 export class BootScene extends Phaser.Scene {
@@ -21,7 +26,7 @@ export class BootScene extends Phaser.Scene {
 
   preload(): void {
     const base = import.meta.env.BASE_URL;
-    this.load.spritesheet(ASSET.playerSheet, `${base}assets/dawnlike/Characters/Player0.png`, {
+    this.load.spritesheet(ASSET.playerSheet, `${base}assets/dawnlike/${worldContent.player.walkSheet}`, {
       frameWidth: 16,
       frameHeight: 16,
     });
@@ -32,6 +37,15 @@ export class BootScene extends Phaser.Scene {
   create(): void {
     this.textures.get(ASSET.playerSheet).setFilter(Phaser.Textures.FilterMode.NEAREST);
     useNearestFilter(this, battleSpriteSheets());
+    // Walk cycles: one row per facing, 4 frames each.
+    PLAYER_FACINGS.forEach((facing, row) => {
+      this.anims.create({
+        key: `player-walk-${facing}`,
+        frames: this.anims.generateFrameNumbers(ASSET.playerSheet, { start: row * 4, end: row * 4 + 3 }),
+        frameRate: 8,
+        repeat: -1,
+      });
+    });
 
     if (this.target.scene === SceneKey.World) {
       this.scene.start(SceneKey.World, { mapKey: this.target.mapKey });

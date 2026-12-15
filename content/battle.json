@@ -17,7 +17,7 @@
   ],
   "player": {
     "name": "Ty",
-    "sprite": { "sheet": "Characters/Player0.png", "frame": 0 },
+    "sprite": { "sheet": "Commissions/Rogue.png", "frame": 4 },
     "startEnergy": 2,
     "maxEnergy": 6,
     "starterWeapons": ["miecz", "luk"],

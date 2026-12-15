@@ -142,7 +142,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private createPlayer(): void {
-    this.playerSprite = this.makeSprite(battleContent.player.sprite, 760, 220, 5).setFlipX(true);
+    this.playerSprite = this.makeSprite(battleContent.player.sprite, 760, 220, 5);
     const x = 690;
     this.add.text(x, 272, battleContent.player.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3" });
     this.add.rectangle(x, 300, 160, 10, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);

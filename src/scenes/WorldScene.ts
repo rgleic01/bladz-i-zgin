@@ -4,7 +4,7 @@ import { worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, type Point } from "../world/exits";
 import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
-import { ASSET } from "./BootScene";
+import { ASSET, PLAYER_FACINGS, type Facing } from "./BootScene";
 import { emit, on } from "./events";
 import { SceneKey } from "./keys";
 
@@ -36,6 +36,7 @@ export class WorldScene extends Phaser.Scene {
   /** Exits only fire after the player has stood outside all of them (no bouncing back on arrival). */
   private exitsArmed = false;
   private leaving = false;
+  private facing: Facing = "down";
   private player?: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
@@ -156,7 +157,19 @@ export class WorldScene extends Phaser.Scene {
     const y = Number(cursors.down.isDown || wasd.down.isDown) - Number(cursors.up.isDown || wasd.up.isDown);
     const velocity = new Phaser.Math.Vector2(x, y).normalize().scale(PLAYER_SPEED);
     player.setVelocity(velocity.x, velocity.y);
+    this.animateWalk(player, x, y);
     this.checkExits(player);
+  }
+
+  /** Faces the way the player moves (horizontal wins on diagonals); stands on the first frame when still. */
+  private animateWalk(player: Phaser.GameObjects.Sprite, x: number, y: number): void {
+    if (x === 0 && y === 0) {
+      player.anims.stop();
+      player.setFrame(PLAYER_FACINGS.indexOf(this.facing) * 4);
+      return;
+    }
+    this.facing = x < 0 ? "left" : x > 0 ? "right" : y < 0 ? "up" : "down";
+    player.anims.play(`player-walk-${this.facing}`, true);
   }
 
   private startPoint(objects: MapObject[], mapSize: { width: number; height: number }): Point {

@@ -8,6 +8,7 @@
 - **License:** [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Source:** https://opengameart.org/content/dawnlike-16x16-universal-rogue-like-tileset-v181
 - **Used for:** world tiles, characters, enemies, items, GUI.
+- **Player sprite:** `Commissions/Rogue.png`, one of the animated player classes in the pack that were commissioned by Romet (per the pack's README).
 - **Changes:** any recolours or edits we make are listed here as we make them.
 
 Author's request (from the pack's README): the hidden "Platino" sprite in
