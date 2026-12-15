@@ -22,14 +22,22 @@
 
     { "id": "ziola", "name": "Zioła lecznicze", "kind": "consumable", "heal": 15 },
     { "id": "miod", "name": "Miód pitny", "kind": "consumable", "energy": 3 },
+    { "id": "suszone-grzyby", "name": "Suszone grzyby", "kind": "consumable", "heal": 10 },
+    { "id": "nalewka", "name": "Nalewka z tarniny", "kind": "consumable", "heal": 25 },
+    { "id": "gromnica", "name": "Gromnica", "kind": "consumable", "energy": 2 },
 
     { "id": "koszyk", "name": "Koszyk zielarki", "kind": "quest" },
     { "id": "dziurawiec", "name": "Dziurawiec", "kind": "quest" },
     { "id": "list-jana", "name": "List Jana", "kind": "quest" },
+    { "id": "kwiat-paproci", "name": "Ognisty kwiat paproci", "kind": "quest" },
 
     { "id": "wilcza-skora", "name": "Wilcza skóra", "kind": "loot" },
     { "id": "iskra", "name": "Iskra ognika", "kind": "loot" },
     { "id": "rybia-luska", "name": "Rybia łuska", "kind": "loot" },
-    { "id": "serce-debu", "name": "Serce dębu", "kind": "loot" }
+    { "id": "serce-debu", "name": "Serce dębu", "kind": "loot" },
+    { "id": "srebrny-denar", "name": "Srebrny denar", "kind": "loot" },
+    { "id": "woskowy-amulet", "name": "Woskowy amulet", "kind": "loot" },
+    { "id": "bursztyn", "name": "Bryłka bursztynu", "kind": "loot" },
+    { "id": "mosiezny-pierscien", "name": "Mosiężny pierścień", "kind": "loot" }
   ]
 }

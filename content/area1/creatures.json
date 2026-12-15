@@ -1,1 +1,197 @@
-{ "reviewed": false, "_notes": ["Speaking creatures (schema: SIDE.md)."], "creatures": [] }
+{
+  "reviewed": false,
+  "_notes": [
+    "Speaking creatures (schema: SIDE.md). Their own bank items are in listening/creatures.json (ids a1-l-cr-<creature>-NN).",
+    "Folklore kept to well-attested details; anything shakier is flagged in _note on the creature.",
+    "Sprites: Południca Humanoid0 169 (pale figure in white), Strzyga Avian0 82 (pale owl), Ubożę Demon0 32 (tiny figure), Licho Elemental0 40 (single eye), Bies Demon0 26 (small horned demon), Kikimora Humanoid0 168 (hunched shaggy figure), Boginka Humanoid0 145 (green-haired woman with a shimmer). None reuse an RPG enemy frame."
+  ],
+  "creatures": [
+    {
+      "id": "poludnica",
+      "name": "Południca",
+      "nameEn": "the Noon Witch",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 169 },
+      "voice": "creature",
+      "maps": ["village"],
+      "hp": 3,
+      "hearts": 3,
+      "formats": ["detail", "who", "gist"],
+      "difficulty": [1, 2],
+      "tags": ["field", "work", "time"],
+      "intro": [
+        { "voice": "creature", "text": "Południe. Słońce stoi nad polem, a ty idziesz przez moje żyto.", "en": "Noon. The sun stands over the field, and you are walking through my rye." },
+        { "voice": "creature", "text": "Odpowiedz na moje pytania. Kto się pomyli, ten zostanie na miedzy na zawsze.", "en": "Answer my questions. Whoever gets one wrong stays on the field's edge forever." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Dobrze słuchasz… Idź więc, zanim cienie się wydłużą.", "en": "You listen well… Go, then, before the shadows grow long." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Upał zmącił ci głowę. Wróć, gdy znów wybije południe.", "en": "The heat has clouded your head. Come back when noon strikes again." }
+      ],
+      "reward": { "money": 15, "xp": 20, "items": [{ "item": "ziola", "count": 1 }] },
+      "lore": "The Południca is a field spirit of Polish and wider Slavic folklore: a tall woman in white who walks the fields at noon during the harvest. She stops people with questions or riddles and punishes those who answer wrongly, or who work through the midday heat.",
+      "reviewed": false
+    },
+    {
+      "id": "strzyga",
+      "name": "Strzyga",
+      "nameEn": "the Strzyga",
+      "sprite": { "sheet": "Characters/Avian0.png", "frame": 82 },
+      "voice": "creature",
+      "maps": ["village"],
+      "hp": 4,
+      "hearts": 3,
+      "formats": ["tone", "response", "heard"],
+      "difficulty": [2, 3],
+      "tags": ["night", "creature", "danger"],
+      "intro": [
+        { "voice": "creature", "text": "Ciii… Nie krzycz. We wsi wszyscy śpią, a ja nie śpię nigdy.", "en": "Shhh… Don't shout. Everyone in the village is asleep, and I never sleep." },
+        { "voice": "creature", "text": "Mam dwie dusze. Jedna umarła, a druga wciąż jest głodna. Porozmawiaj ze mną do pierwszego koguta.", "en": "I have two souls. One died, and the other is still hungry. Talk with me until the first cockcrow." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Kogut pieje… Twój głos jest dla mnie za jasny. Wracam pod ziemię.", "en": "The cock is crowing… Your voice is too bright for me. I'm going back under the earth." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Mylisz się i drżysz. Idź spać… tylko nie zamykaj okna.", "en": "You get it wrong and you tremble. Go to sleep… just don't close the window." }
+      ],
+      "reward": { "money": 25, "xp": 30, "items": [{ "item": "gromnica", "count": 1 }] },
+      "lore": "In Polish folklore a strzyga is someone born with two souls (often said to have two hearts or two rows of teeth). When they die, only one soul leaves; the other rises at night and preys on the living. Her name is linked to the Latin strix, a night bird, and some tales have her fly as an owl.",
+      "_note": "The owl form: the strix etymology is well attested, owl-shaped strzygi less so; it only justifies the sprite and could be dropped from the lore.",
+      "reviewed": false
+    },
+    {
+      "id": "uboze",
+      "name": "Ubożę",
+      "nameEn": "the house spirit",
+      "sprite": { "sheet": "Characters/Demon0.png", "frame": 32 },
+      "voice": "child",
+      "maps": ["village"],
+      "hp": 3,
+      "hearts": 3,
+      "formats": ["response", "detail", "gap"],
+      "difficulty": [1, 2],
+      "tags": ["village", "food", "family"],
+      "intro": [
+        { "voice": "child", "text": "Hej, ty! Tak, ty. Tu, pod ławą. Nikt mnie już nie karmi.", "en": "Hey, you! Yes, you. Down here, under the bench. Nobody feeds me any more." },
+        { "voice": "child", "text": "Kiedyś zostawiali mi kaszę i mleko, a teraz tylko kurz. Pogadaj ze mną, to powiem, gdzie gospodarz chowa grosze.", "en": "They used to leave me kasza and milk, and now only dust. Chat with me and I'll tell you where the farmer hides his coins." }
+      ],
+      "win": [
+        { "voice": "child", "text": "Dobrze! Pod trzecią deską przy piecu. Tylko cicho, nikt nie może wiedzieć.", "en": "Good! Under the third floorboard by the stove. But quiet, nobody can know." }
+      ],
+      "lose": [
+        { "voice": "child", "text": "Nudzisz mnie! Idź sobie. I uważaj na progu, bo dzisiaj łatwo się potknąć.", "en": "You bore me! Go away. And mind the threshold, it's easy to trip today." }
+      ],
+      "reward": { "money": 20, "xp": 15 },
+      "lore": "The ubożę is a small Polish house spirit that lives behind the stove or under the floor. Families left it food, such as kasza or milk, so it would bring prosperity; a neglected ubożę turns to mischief.",
+      "_note": "Voice 'child' for a small spirit. The ubożę's self-references avoid past-tense forms, since its grammatical gender is unclear (the noun is neuter).",
+      "reviewed": false
+    },
+    {
+      "id": "licho",
+      "name": "Licho",
+      "nameEn": "the Licho",
+      "sprite": { "sheet": "Characters/Elemental0.png", "frame": 40 },
+      "voice": "creature",
+      "maps": ["forest"],
+      "hp": 3,
+      "hearts": 3,
+      "formats": ["tone", "notSaid", "gist"],
+      "difficulty": [2, 3],
+      "tags": ["forest", "creature", "rumour"],
+      "intro": [
+        { "voice": "creature", "text": "O, gość. Dawno nikt tu nie zabłądził.", "en": "Oh, a guest. It's been a long time since anyone strayed here." },
+        { "voice": "creature", "text": "Mam jedno oko, ale widzę więcej niż ty. Słuchaj uważnie, bo ja bardzo lubię kłamać.", "en": "I have one eye, but I see more than you. Listen carefully, because I'm very fond of lying." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Hm. Licho nie śpi, ale dziś przegrało. Idź, póki masz szczęście.", "en": "Hm. The Licho never sleeps, but today it lost. Go, while your luck holds." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Słyszysz, ale nie rozumiesz. Od dziś pójdzie za tobą trochę nieszczęścia.", "en": "You hear but you don't understand. From today a little misfortune will follow you." }
+      ],
+      "reward": { "money": 20, "xp": 25, "items": [{ "item": "srebrny-denar", "count": 1 }] },
+      "lore": "Licho is the Slavic spirit of misfortune; the Polish saying „Licho nie śpi” (the Licho never sleeps) warns that bad luck is always waiting. East Slavic tales picture it as a one-eyed creature.",
+      "_note": "The one-eyed Licho (Лихо одноглазое) is mainly East Slavic; in Polish folklore licho is a vaguer evil or bad-luck spirit. The proverb „Licho nie śpi” is solid.",
+      "reviewed": false
+    },
+    {
+      "id": "bies",
+      "name": "Bies",
+      "nameEn": "the Bies",
+      "sprite": { "sheet": "Characters/Demon0.png", "frame": 26 },
+      "voice": "creature",
+      "maps": ["forest"],
+      "hp": 4,
+      "hearts": 3,
+      "formats": ["heard", "gap"],
+      "difficulty": [2, 3],
+      "tags": ["forest", "danger", "creature"],
+      "intro": [
+        { "voice": "creature", "text": "Stój. Dalej nie pójdziesz, dopóki nie zagramy.", "en": "Stop. You won't go any further until we play." },
+        { "voice": "creature", "text": "Ja mówię, ty słuchasz. Każde słowo się liczy, a ja mówię szybko.", "en": "I talk, you listen. Every word counts, and I talk fast." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Masz dobre uszy… Za dobre. Idź, zanim zmienię zdanie.", "en": "You have good ears… Too good. Go, before I change my mind." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Kto nie słucha, ten błądzi. A kto błądzi, ten jest mój. Przyjdź jeszcze.", "en": "Whoever doesn't listen goes astray. And whoever goes astray is mine. Come again." }
+      ],
+      "reward": { "money": 25, "xp": 30, "items": [{ "item": "woskowy-amulet", "count": 1 }] },
+      "lore": "In old Polish, bies is simply a demon or evil spirit, a word older than the Christian devil. Forest tales tell of such spirits leading travellers off the path.",
+      "_note": "Bies is a generic word for a demon; the 'leads travellers astray' role is shared by many forest spirits and kept vague on purpose.",
+      "reviewed": false
+    },
+    {
+      "id": "kikimora",
+      "name": "Kikimora",
+      "nameEn": "the Kikimora",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 168 },
+      "voice": "creature",
+      "maps": ["forest"],
+      "hp": 3,
+      "hearts": 3,
+      "formats": ["sequence", "heard", "notSaid"],
+      "difficulty": [1, 2],
+      "tags": ["water", "night", "creature"],
+      "intro": [
+        { "voice": "creature", "text": "Kto tam chlupie po moim bagnie? Siadaj, siadaj… Właśnie przędę.", "en": "Who's that splashing through my bog? Sit, sit… I'm just spinning." },
+        { "voice": "creature", "text": "Opowiem ci, co widziałam. Jak poplączesz moje słowa, ja poplączę twoją drogę.", "en": "I'll tell you what I've seen. If you tangle my words, I'll tangle your road." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "No proszę, wszystko po kolei. Rzadko kto tak słucha. Masz, weź coś na drogę.", "en": "Well, well, everything in order. Hardly anyone listens like that. Here, take something for the road." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Poplątane, wszystko poplątane! Idź już, zanim wciągnie cię błoto.", "en": "Tangled, all tangled! Go now, before the mud pulls you in." }
+      ],
+      "reward": { "money": 10, "xp": 20, "items": [{ "item": "suszone-grzyby", "count": 2 }] },
+      "lore": "The kikimora is a female spirit of Slavic folklore who spins and tangles thread at night and troubles sleepers. Some tales keep her behind the stove, others in the marshes.",
+      "_note": "The house kikimora is mainly East Slavic; the marsh kikimora is known in Polish but partly popularised by modern fantasy. Lore kept to spinning and night mischief.",
+      "reviewed": false
+    },
+    {
+      "id": "boginka",
+      "name": "Boginka",
+      "nameEn": "the river spirit",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 145 },
+      "voice": "creature",
+      "maps": ["forest"],
+      "hp": 3,
+      "hearts": 3,
+      "formats": ["response", "detail", "who"],
+      "difficulty": [1, 2],
+      "tags": ["water", "night", "family"],
+      "intro": [
+        { "voice": "creature", "text": "Słyszysz? To ja piorę. Kijanka bije o kamień: raz, dwa, trzy…", "en": "Do you hear? That's me doing the washing. The washing bat beats on the stone: one, two, three…" },
+        { "voice": "creature", "text": "Nad wodą nikt nie chodzi po zmroku. Skoro już tu jesteś, odpowiadaj mi grzecznie.", "en": "Nobody comes to the water after dark. Since you're here, answer me politely." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Grzecznie mówisz. Woda cię dziś nie weźmie. Idź.", "en": "You speak politely. The water won't take you today. Go." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Źle, źle… Odejdź od brzegu, zanim woda sięgnie ci do kolan.", "en": "Wrong, wrong… Step away from the bank before the water reaches your knees." }
+      ],
+      "reward": { "money": 15, "xp": 20, "items": [{ "item": "bursztyn", "count": 1 }] },
+      "lore": "Boginki are female water spirits of Polish folklore who live by rivers and lakes. At night they beat their washing with wooden bats, and they were feared for stealing newborns and leaving changelings in their place.",
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Listening items for the relic gauntlet stages in relic.json (a1-relic-1 by the stream, a1-relic-2 at the crossroads, a1-relic-3 in the fern glade). Each stage has at least hp + hearts − 1 = 5 own items.",
+    "Kupala Night folklore used: the shortest night, girls floating wreaths (wianki) on the water, the flower blooming for a moment at midnight, voices and terrors meant to make the seeker look back, and a finder who grows rich but cannot share the luck (after J. I. Kraszewski's tale)."
+  ],
+  "items": [
+    {
+      "id": "a1-l-relic-1-01",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "Szłam tędy tej samej nocy, sto lat temu. Miałam wianek na głowie i świecę w ręku.", "en": "I walked this way on this same night, a hundred years ago. I had a wreath on my head and a candle in my hand." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["wianek", "wianki", "wieniec", "wiatrak"],
+      "answer": "wianek",
+      "explanation": "„Miałam wianek na głowie”: a (single) wreath on her head. „Wianki” is the plural, „wieniec” a larger wreath, „wiatrak” a windmill.",
+      "keyPhrase": "wianek na głowie",
+      "glossary": [
+        { "form": "tędy", "base": "tędy", "english": "this way" },
+        { "form": "wianek", "base": "wianek", "english": "wreath (of flowers)" },
+        { "form": "świecę", "base": "świeca", "english": "candle" }
+      ],
+      "tags": ["water", "night", "time"],
+      "difficulty": 1,
+      "creature": "a1-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-1-02",
+      "format": "gap",
+      "lines": [
+        { "voice": "creature", "text": "Tej nocy dziewczęta puszczały wianki na wodę, a chłopcy łowili je z rzeki.", "en": "On that night the girls set wreaths floating on the water, and the boys fished them out of the river." }
+      ],
+      "question": "Jakie słowo padło?",
+      "gapText": "Tej nocy dziewczęta ___ wianki na wodę, a chłopcy łowili je z rzeki.",
+      "options": ["puszczały", "puszczali", "puszczają", "puściła"],
+      "answer": "puszczały",
+      "explanation": "„dziewczęta puszczały”: past tense with the non-masculine plural ending „-ły”, because „dziewczęta” (girls) is not a masculine-personal noun. Compare „chłopcy łowili”.",
+      "keyPhrase": "dziewczęta puszczały wianki",
+      "glossary": [
+        { "form": "dziewczęta", "base": "dziewczę", "english": "girls (old-fashioned)" },
+        { "form": "puszczały", "base": "puszczać / puścić", "english": "to let go, set floating" },
+        { "form": "łowili", "base": "łowić / złowić", "english": "to catch, fish out" }
+      ],
+      "tags": ["water", "night", "faith"],
+      "difficulty": 2,
+      "creature": "a1-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-1-03",
+      "format": "detail",
+      "lines": [
+        { "voice": "creature", "text": "Kwiat zakwita tylko raz w roku, w najkrótszą noc.", "en": "The flower blooms only once a year, on the shortest night." },
+        { "voice": "creature", "text": "Świeci przez chwilę, krócej niż trwa jedno „Zdrowaś Maryjo”. Kto mrugnie, ten go nie zobaczy.", "en": "It shines for a moment, shorter than one Hail Mary. Whoever blinks won't see it." }
+      ],
+      "question": "How long does the flower shine?",
+      "options": ["Less time than one short prayer", "From midnight until dawn", "The whole of the shortest night", "As long as a candle burns"],
+      "answer": "Less time than one short prayer",
+      "explanation": "„Świeci przez chwilę, krócej niż trwa jedno »Zdrowaś Maryjo«”: it shines for a moment, shorter than one Hail Mary.",
+      "keyPhrase": "krócej niż trwa jedno",
+      "glossary": [
+        { "form": "zakwita", "base": "zakwitać / zakwitnąć", "english": "to come into bloom" },
+        { "form": "najkrótszą", "base": "krótki", "english": "shortest" },
+        { "form": "krócej", "base": "krótko", "english": "shorter (adverb)" },
+        { "form": "mrugnie", "base": "mrugać / mrugnąć", "english": "to blink" }
+      ],
+      "tags": ["night", "time", "faith"],
+      "difficulty": 2,
+      "creature": "a1-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-1-04",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "Jeden chłopak przeszedł przez strumień i już nie wrócił. Jego matka czekała na progu aż do jesieni.", "en": "One boy crossed the stream and never came back. His mother waited on the threshold until autumn." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["progu", "brzegu", "rogu", "proszku"],
+      "answer": "progu",
+      "explanation": "„czekała na progu”: she waited on the threshold (próg) of her house. „Brzegu” (bank) would fit the stream, but it was not said.",
+      "keyPhrase": "czekała na progu",
+      "glossary": [
+        { "form": "strumień", "base": "strumień", "english": "stream" },
+        { "form": "progu", "base": "próg", "english": "threshold, doorstep" },
+        { "form": "jesieni", "base": "jesień", "english": "autumn" }
+      ],
+      "tags": ["water", "family", "feelings"],
+      "difficulty": 2,
+      "creature": "a1-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-1-05",
+      "format": "gap",
+      "lines": [
+        { "voice": "creature", "text": "Kto chce przejść przez wodę, musi zostawić na brzegu coś, co kocha.", "en": "Whoever wants to cross the water must leave something they love on the bank." }
+      ],
+      "question": "Jakie słowo padło?",
+      "gapText": "Kto chce przejść przez wodę, musi zostawić na brzegu coś, co ___.",
+      "options": ["kocha", "kochał", "kochasz", "kocham"],
+      "answer": "kocha",
+      "explanation": "„coś, co kocha”: something that he or she (whoever, „kto”) loves, present tense, third person. „Kochasz” is you love, „kocham” I love, „kochał” he loved.",
+      "keyPhrase": "coś, co kocha",
+      "glossary": [
+        { "form": "przejść", "base": "przechodzić / przejść", "english": "to cross, get across" },
+        { "form": "zostawić", "base": "zostawiać / zostawić", "english": "to leave (behind)" },
+        { "form": "brzegu", "base": "brzeg", "english": "bank, shore" }
+      ],
+      "tags": ["water", "feelings"],
+      "difficulty": 2,
+      "creature": "a1-relic-1",
+      "reviewed": false
+    },
+
+    {
+      "id": "a1-l-relic-2-01",
+      "format": "response",
+      "lines": [
+        { "voice": "creature", "text": "Dobry wieczór. Dokąd tak późno? Do wsi czy do lasu?", "en": "Good evening. Where to, so late? To the village or to the forest?" }
+      ],
+      "options": ["Do lasu, na polanę z paprociami.", "Wieczór jest dziś wyjątkowo ciepły.", "Wieś leży za rzeką, na zachodzie.", "Idą tam od samego rana."],
+      "answer": "Do lasu, na polanę z paprociami.",
+      "explanation": "The question is „Dokąd… Do wsi czy do lasu?” (where are you going?). Only „Do lasu…” says where you are going. The others talk about the weather, where the village lies, or other people.",
+      "keyPhrase": "Do wsi czy do lasu",
+      "glossary": [
+        { "form": "Dokąd", "base": "dokąd", "english": "where to" },
+        { "form": "późno", "base": "późno", "english": "late" }
+      ],
+      "tags": ["forest", "directions", "night"],
+      "difficulty": 2,
+      "creature": "a1-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-2-02",
+      "format": "tone",
+      "lines": [
+        { "voice": "creature", "text": "Ależ idź, idź. Na pewno znajdziesz kwiat. Wszyscy go znajdują.", "en": "Go on, go on. You're sure to find the flower. Everyone finds it." },
+        { "voice": "creature", "text": "Dlatego nikt stamtąd nie wraca.", "en": "That's why nobody comes back from there." }
+      ],
+      "question": "What is the Shadow's tone?",
+      "options": ["Dark irony: the seekers never come back", "Sincere encouragement", "Envy, because it never found the flower", "Pity for a seeker who is sure to fail"],
+      "answer": "Dark irony: the seekers never come back",
+      "explanation": "„Na pewno znajdziesz… Wszyscy go znajdują” sounds encouraging, but „Dlatego nikt stamtąd nie wraca” (that's why nobody comes back) turns it into grim irony.",
+      "keyPhrase": "Dlatego nikt stamtąd nie wraca",
+      "glossary": [
+        { "form": "znajdziesz", "base": "znajdować / znaleźć", "english": "to find" },
+        { "form": "Dlatego", "base": "dlatego", "english": "that's why" },
+        { "form": "stamtąd", "base": "stamtąd", "english": "from there" }
+      ],
+      "tags": ["forest", "danger", "rumour"],
+      "difficulty": 2,
+      "creature": "a1-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-2-03",
+      "format": "who",
+      "lines": [
+        { "voice": "man", "text": "Czekaj tu na mnie do północy. Jeśli nie wrócę z kwiatem, powiedz matce, że poszedłem na jarmark.", "en": "Wait for me here until midnight. If I don't come back with the flower, tell Mother I went to the fair." },
+        { "voice": "woman", "text": "Nie idź, proszę cię. Nikt nie wraca z tamtej polany.", "en": "Don't go, I beg you. Nobody comes back from that glade." },
+        { "voice": "creature", "text": "Tak rozmawiali tutaj, przy krzyżu, wiele lat temu.", "en": "That's how they talked here, by the cross, many years ago." }
+      ],
+      "question": "Who were the two people talking at the cross?",
+      "options": ["A young man going after the flower and a woman begging him to stay", "A mother and her son on their way to a fair", "Two travellers lost at the crossroads", "A husband and wife coming back from the forest"],
+      "answer": "A young man going after the flower and a woman begging him to stay",
+      "explanation": "He plans to return „z kwiatem” (with the flower) and will lie that he went „na jarmark”; she pleads „Nie idź, proszę cię”. His mother is mentioned but is not there.",
+      "keyPhrase": "Jeśli nie wrócę z kwiatem",
+      "glossary": [
+        { "form": "północy", "base": "północ", "english": "midnight" },
+        { "form": "jarmark", "base": "jarmark", "english": "fair, market" },
+        { "form": "polany", "base": "polana", "english": "glade, clearing" }
+      ],
+      "tags": ["forest", "family", "night"],
+      "difficulty": 2,
+      "creature": "a1-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-2-04",
+      "format": "tone",
+      "lines": [
+        { "voice": "creature", "text": "Nie bój się mnie. Ja tylko stoję przy krzyżu i patrzę.", "en": "Don't be afraid of me. I only stand by the cross and watch." },
+        { "voice": "creature", "text": "Gdybym chciał ci zrobić krzywdę, dawno bym to zrobił.", "en": "If I wanted to hurt you, I'd have done it long ago." }
+      ],
+      "question": "What lies behind the Shadow's words?",
+      "options": ["Reassurance with a hidden threat", "A plain, honest apology", "A plea for the listener's help", "Mockery of the cross it stands by"],
+      "answer": "Reassurance with a hidden threat",
+      "explanation": "„Nie bój się” is meant to calm you, but „Gdybym chciał ci zrobić krzywdę, dawno bym to zrobił” reminds you that it could.",
+      "keyPhrase": "Gdybym chciał ci zrobić krzywdę",
+      "glossary": [
+        { "form": "krzyżu", "base": "krzyż", "english": "cross (roadside)" },
+        { "form": "zrobić krzywdę", "base": "robić / zrobić krzywdę", "english": "to hurt, harm" },
+        { "form": "dawno", "base": "dawno", "english": "long ago" }
+      ],
+      "tags": ["forest", "faith", "danger"],
+      "difficulty": 2,
+      "creature": "a1-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-2-05",
+      "format": "response",
+      "lines": [
+        { "voice": "creature", "text": "Daj mi grosz, a powiem ci, która ścieżka jest dobra.", "en": "Give me a grosz, and I'll tell you which path is the right one." }
+      ],
+      "options": ["Dam ci grosz, ale najpierw powiedz, która.", "Ścieżek jest tu trzy, każda inna.", "Powiem ci, która ścieżka jest dobra.", "Dobra ścieżka zawsze prowadzi prosto."],
+      "answer": "Dam ci grosz, ale najpierw powiedz, która.",
+      "explanation": "It offers a deal: „Daj mi grosz, a powiem ci…”. Only the first reply answers the offer. The others only describe the paths, repeat its own words as if you were the guide, or state a rule nobody asked about.",
+      "keyPhrase": "Daj mi grosz, a powiem ci",
+      "glossary": [
+        { "form": "grosz", "base": "grosz", "english": "grosz (small coin)" },
+        { "form": "ścieżka", "base": "ścieżka", "english": "path" }
+      ],
+      "tags": ["forest", "trade", "directions"],
+      "difficulty": 2,
+      "creature": "a1-relic-2",
+      "reviewed": false
+    },
+
+    {
+      "id": "a1-l-relic-3-01",
+      "format": "gist",
+      "lines": [
+        { "voice": "creature", "text": "Był kiedyś chłopak, który zerwał ten kwiat. Dostał złoto, pola i wielki dwór.", "en": "There was once a lad who picked this flower. He got gold, fields and a great manor." },
+        { "voice": "creature", "text": "Ale z nikim nie mógł się podzielić szczęściem. Jego matka umarła w biedzie pod oknem dworu, a on tylko patrzył.", "en": "But he couldn't share his luck with anyone. His mother died in poverty under the manor's window, and he only watched." }
+      ],
+      "question": "What is the point of the story?",
+      "options": ["The flower's luck brings riches but cuts you off from others", "The flower's gold turns to dust at dawn", "The lad was punished for stealing the flower", "Sharing the flower's luck doubles it"],
+      "answer": "The flower's luck brings riches but cuts you off from others",
+      "explanation": "He gets „złoto, pola i wielki dwór”, but „z nikim nie mógł się podzielić szczęściem”, not even with his dying mother.",
+      "keyPhrase": "z nikim nie mógł się podzielić szczęściem",
+      "glossary": [
+        { "form": "zerwał", "base": "zrywać / zerwać", "english": "to pick, pluck" },
+        { "form": "dwór", "base": "dwór", "english": "manor house" },
+        { "form": "podzielić", "base": "dzielić się / podzielić się", "english": "to share" },
+        { "form": "biedzie", "base": "bieda", "english": "poverty" }
+      ],
+      "tags": ["forest", "family", "feelings"],
+      "difficulty": 3,
+      "creature": "a1-relic-3",
+      "_note": "Follows the plot of Kraszewski's „Kwiat paproci” (the finder's mother dies in poverty); the details are simplified.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-3-02",
+      "format": "notSaid",
+      "lines": [
+        { "voice": "creature", "text": "Kiedy kwiat zakwita, las zaczyna krzyczeć. Słychać płacz dzieci, wycie wilków i czyjś śmiech.", "en": "When the flower blooms, the forest starts to scream. You hear children crying, wolves howling and somebody laughing." },
+        { "voice": "creature", "text": "Kto się wtedy odwróci, traci kwiat na zawsze.", "en": "Whoever turns round then loses the flower for ever." }
+      ],
+      "question": "Czego NIE powiedziano?",
+      "options": ["The ground shakes under the seeker", "Children can be heard crying", "Wolves howl", "Turning round loses the flower"],
+      "answer": "The ground shakes under the seeker",
+      "explanation": "The forest is full of sounds („płacz dzieci, wycie wilków… śmiech”) and „Kto się wtedy odwróci, traci kwiat”, but nothing is said about the ground shaking.",
+      "keyPhrase": "płacz dzieci, wycie wilków",
+      "glossary": [
+        { "form": "płacz", "base": "płacz", "english": "crying" },
+        { "form": "wycie", "base": "wycie", "english": "howling" },
+        { "form": "odwróci", "base": "odwracać się / odwrócić się", "english": "to turn round" }
+      ],
+      "tags": ["forest", "night", "danger"],
+      "difficulty": 2,
+      "creature": "a1-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-3-03",
+      "format": "sequence",
+      "lines": [
+        { "voice": "creature", "text": "Najpierw narysuj wokół siebie koło. Potem czekaj w środku do północy i nie wychodź, choćby nie wiem co.", "en": "First draw a circle around yourself. Then wait inside it until midnight and don't step out, no matter what." },
+        { "voice": "creature", "text": "Kiedy kwiat zakwitnie, zerwij go szybko i wracaj, nie oglądając się za siebie.", "en": "When the flower blooms, pick it quickly and go back without looking behind you." }
+      ],
+      "question": "Ułóż w kolejności, w jakiej padły.",
+      "options": ["Draw a circle around yourself", "Wait inside it until midnight", "Pick the flower quickly", "Go back without looking behind you"],
+      "explanation": "„Najpierw narysuj… koło”, „Potem czekaj w środku do północy”, „Kiedy kwiat zakwitnie, zerwij go szybko”, „wracaj, nie oglądając się za siebie”.",
+      "keyPhrase": "Najpierw narysuj wokół siebie koło",
+      "glossary": [
+        { "form": "narysuj", "base": "rysować / narysować", "english": "to draw" },
+        { "form": "koło", "base": "koło", "english": "circle" },
+        { "form": "choćby nie wiem co", "base": "", "english": "no matter what" },
+        { "form": "nie oglądając się", "base": "oglądać się / obejrzeć się", "english": "without looking back" }
+      ],
+      "tags": ["forest", "night", "faith"],
+      "difficulty": 2,
+      "creature": "a1-relic-3",
+      "_note": "The protective circle drawn around the seeker appears in some retellings, not all.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-3-04",
+      "format": "gist",
+      "lines": [
+        { "voice": "creature", "text": "Myślisz, że kwiat to nagroda? To próba.", "en": "You think the flower is a reward? It's a test." },
+        { "voice": "creature", "text": "Złoto może dostać każdy głupiec. Ale tylko mądry wie, co z nim zrobić, zanim złoto zrobi coś z nim.", "en": "Any fool can get gold. But only a wise man knows what to do with it before the gold does something to him." }
+      ],
+      "question": "What is the Czart's main point?",
+      "options": ["The flower tests what the finder does with riches", "Only fools ever find the flower", "The gold is cursed and must be thrown away", "The flower rewards cleverness with more gold"],
+      "answer": "The flower tests what the finder does with riches",
+      "explanation": "„To próba” (it's a test): anyone can get gold, but the wise know „co z nim zrobić, zanim złoto zrobi coś z nim” (what to do with it before it changes them).",
+      "keyPhrase": "To próba",
+      "glossary": [
+        { "form": "nagroda", "base": "nagroda", "english": "reward" },
+        { "form": "próba", "base": "próba", "english": "test, trial" },
+        { "form": "głupiec", "base": "głupiec", "english": "fool" }
+      ],
+      "tags": ["forest", "feelings"],
+      "difficulty": 3,
+      "creature": "a1-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-3-05",
+      "format": "notSaid",
+      "lines": [
+        { "voice": "creature", "text": "Szukali go już twój dziadek i pradziadek. Obaj przyszli tu z pochodnią i z modlitwą.", "en": "Your grandfather and great-grandfather looked for it before you. Both came here with a torch and a prayer." },
+        { "voice": "creature", "text": "Dziadek uciekł przed północą. Pradziadek został do świtu i niczego nie znalazł.", "en": "Your grandfather ran away before midnight. Your great-grandfather stayed till dawn and found nothing." }
+      ],
+      "question": "Czego NIE powiedziano?",
+      "options": ["The great-grandfather lost his mind", "The grandfather ran away before midnight", "The great-grandfather stayed until dawn", "Both came with a torch and a prayer"],
+      "answer": "The great-grandfather lost his mind",
+      "explanation": "The great-grandfather „został do świtu i niczego nie znalazł” (stayed till dawn and found nothing); nothing is said about him going mad.",
+      "keyPhrase": "niczego nie znalazł",
+      "glossary": [
+        { "form": "pradziadek", "base": "pradziadek", "english": "great-grandfather" },
+        { "form": "pochodnią", "base": "pochodnia", "english": "torch" },
+        { "form": "modlitwą", "base": "modlitwa", "english": "prayer" },
+        { "form": "świtu", "base": "świt", "english": "dawn" }
+      ],
+      "tags": ["forest", "family", "night"],
+      "difficulty": 2,
+      "creature": "a1-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-relic-3-06",
+      "format": "sequence",
+      "lines": [
+        { "voice": "creature", "text": "Patrz. Najpierw gasną świetliki. Potem milkną żaby na bagnie.", "en": "Look. First the fireflies go out. Then the frogs in the bog fall silent." },
+        { "voice": "creature", "text": "A teraz, między paprociami, zapala się małe, czerwone światło.", "en": "And now, among the ferns, a small red light is kindling." }
+      ],
+      "question": "Ułóż w kolejności, w jakiej padły.",
+      "options": ["The fireflies go out", "The frogs fall silent", "A small red light appears among the ferns"],
+      "explanation": "„Najpierw gasną świetliki”, „Potem milkną żaby”, „A teraz… zapala się małe, czerwone światło”.",
+      "keyPhrase": "Najpierw gasną świetliki",
+      "glossary": [
+        { "form": "gasną", "base": "gasnąć / zgasnąć", "english": "to go out (of a light)" },
+        { "form": "świetliki", "base": "świetlik", "english": "firefly, glow-worm" },
+        { "form": "milkną", "base": "milknąć / umilknąć", "english": "to fall silent" },
+        { "form": "paprociami", "base": "paproć", "english": "fern" }
+      ],
+      "tags": ["forest", "night", "animals"],
+      "difficulty": 3,
+      "creature": "a1-relic-3",
+      "reviewed": false
+    }
+  ]
+}

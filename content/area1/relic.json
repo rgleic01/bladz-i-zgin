@@ -1,1 +1,85 @@
-{ "reviewed": false, "_notes": ["The Area 1 relic gauntlet (schema: SIDE.md)."], "id": "a1-relic", "item": "", "name": "", "nameEn": "", "requires": { "flags": [] }, "stages": [], "outro": [], "reward": {}, "lore": "" }
+{
+  "reviewed": false,
+  "_notes": [
+    "The Area 1 relic gauntlet (schema: SIDE.md). Stage bank items: listening/relic.json (ids a1-l-relic-N-NN).",
+    "Folklore: the fern flower blooms once a year on Kupala Night (Noc Kupały, the shortest night, later Saint John's Eve); it brings luck and riches, evil forces guard it and try to frighten the seeker, who must not look back. In J. I. Kraszewski's tale the finder grows rich but cannot share his luck, and his mother dies in poverty. Wreaths floated on water (wianki) belong to the same night.",
+    "Uncertain: the protective circle drawn around the seeker (stage 3 bank) appears in some retellings, not all. Topielica = a drowned maiden spirit; the stage 1 guardian is our own figure, not a fixed folk character at the stream."
+  ],
+  "id": "a1-relic",
+  "item": "kwiat-paproci",
+  "name": "Kwiat paproci",
+  "nameEn": "The fern flower",
+  "requires": { "flags": ["a1-gate-open"] },
+  "stages": [
+    {
+      "id": "a1-relic-1",
+      "title": "Przy strumieniu",
+      "titleEn": "By the stream",
+      "name": "Topielica",
+      "voice": "creature",
+      "hp": 3,
+      "hearts": 3,
+      "formats": ["heard", "gap", "detail"],
+      "difficulty": [1, 2],
+      "intro": [
+        { "voice": "creature", "text": "Ty też szukasz kwiatu? Wszyscy, którzy tu przychodzą, szukają kwiatu.", "en": "Are you looking for the flower too? Everyone who comes here is looking for the flower." },
+        { "voice": "creature", "text": "Woda pamięta każdego z nich. Posłuchaj, co mówi, a może cię przepuści.", "en": "The water remembers every one of them. Listen to what it says, and perhaps it will let you across." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Przechodź przez strumień. I nie oglądaj się za siebie.", "en": "Cross the stream. And don't look back." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Woda szumi dla ciebie za głośno. Wróć, kiedy serce ci się uspokoi.", "en": "The water roars too loudly for you. Come back when your heart has calmed." }
+      ]
+    },
+    {
+      "id": "a1-relic-2",
+      "title": "Na rozstajach",
+      "titleEn": "At the crossroads",
+      "name": "Cień z rozstajów",
+      "voice": "creature",
+      "hp": 3,
+      "hearts": 3,
+      "formats": ["response", "tone", "who"],
+      "difficulty": [2, 2],
+      "intro": [
+        { "voice": "creature", "text": "Trzy drogi, jeden krzyż. Na rozstajach ludzie zawsze się wahają.", "en": "Three roads, one cross. At a crossroads people always hesitate." },
+        { "voice": "creature", "text": "Odpowiadaj mi tak, jak trzeba, a pokażę, która droga prowadzi do paproci.", "en": "Answer me the right way, and I'll show you which road leads to the ferns." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Środkowa. Idź prosto, a cokolwiek usłyszysz za plecami, nie odwracaj się.", "en": "The middle one. Go straight on, and whatever you hear behind you, don't turn round." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Źle dobierasz słowa, to i drogę wybierzesz złą. Wróć do krzyża i spróbuj jeszcze raz.", "en": "You choose your words badly, so you'll choose the wrong road too. Go back to the cross and try again." }
+      ]
+    },
+    {
+      "id": "a1-relic-3",
+      "title": "Polana paproci",
+      "titleEn": "The fern glade",
+      "name": "Czart",
+      "voice": "creature",
+      "hp": 3,
+      "hearts": 3,
+      "formats": ["gist", "notSaid", "sequence"],
+      "difficulty": [2, 3],
+      "intro": [
+        { "voice": "creature", "text": "Północ. Paprocie szumią, choć nie ma wiatru.", "en": "Midnight. The ferns rustle, though there is no wind." },
+        { "voice": "creature", "text": "Kwiat zaraz zakwitnie. Ale najpierw wysłuchaj mnie do końca. Kto nie słucha, ten nigdy go nie zerwie.", "en": "The flower is about to bloom. But first hear me out. Whoever doesn't listen will never pick it." }
+      ],
+      "win": [
+        { "voice": "creature", "text": "Zrywaj więc. Tylko pamiętaj: szczęście z kwiatu paproci jest tylko dla ciebie. Z nikim się nim nie podzielisz.", "en": "Pick it, then. Only remember: the fern flower's luck is for you alone. You will share it with no one." }
+      ],
+      "lose": [
+        { "voice": "creature", "text": "Kwiat gaśnie. Ale noc jeszcze trwa… Wróć, jeśli starczy ci odwagi.", "en": "The flower is fading. But the night isn't over yet… Come back, if you have the courage." }
+      ]
+    }
+  ],
+  "outro": [
+    { "voice": "creature", "text": "Kwiat świeci w twojej dłoni jak żar z ogniska.", "en": "The flower glows in your hand like an ember from a fire." },
+    { "voice": "creature", "text": "Gdzieś w lesie coś wyje, ale ty już się nie boisz. Do świtu zostało niewiele.", "en": "Somewhere in the forest something howls, but you are no longer afraid. Dawn is not far off." }
+  ],
+  "reward": { "money": 60, "xp": 80 },
+  "lore": "In Slavic folklore the fern flower blooms for a single moment on Kupala Night, the shortest night of the year. Whoever finds it gains luck and riches, but evil forces guard it and try to frighten the seeker into looking back, and in some tales the finder's fortune cannot be shared with anyone.",
+  "reviewed": false
+}
