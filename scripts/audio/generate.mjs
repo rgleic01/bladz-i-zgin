@@ -133,6 +133,8 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error.message);
+  // Never show the key, even if an error message happens to contain it.
+  const key = process.env.GOOGLE_TTS_API_KEY;
+  console.error(key ? String(error.message).split(key).join("<key>") : error.message);
   process.exit(1);
 });
