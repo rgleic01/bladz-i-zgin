@@ -44,6 +44,12 @@ export class BattleScene extends Phaser.Scene {
   private enemyViews: EnemyView[] = [];
   private playerSprite!: Phaser.GameObjects.Sprite;
   private playerHpBar!: Phaser.GameObjects.Rectangle;
+  /**
+   * What the bars show. The engine resolves a whole round at once (the player's action and the
+   * enemies' replies), so its live state is already at the end of the round while the events are
+   * still playing. The bars follow the events instead.
+   */
+  private shown!: { hp: number; energy: number; enemies: Array<{ hp: number; shield: number; broken: boolean }> };
   private playerHpText!: Phaser.GameObjects.Text;
   private energyPips: Phaser.GameObjects.Rectangle[] = [];
   private turnStrip!: Phaser.GameObjects.Container;
@@ -81,6 +87,11 @@ export class BattleScene extends Phaser.Scene {
 
     ensureStarterKit(gameStore);
     this.battle = new Battle(buildBattleSetup(this.data_.enemyId, gameStore.state));
+    this.shown = {
+      hp: this.battle.player.hp,
+      energy: this.battle.player.energy,
+      enemies: this.battle.enemies.map((enemy) => ({ hp: enemy.hp, shield: enemy.shield, broken: enemy.broken })),
+    };
 
     this.drawBackdrop();
     this.createEnemies();
@@ -189,10 +200,11 @@ export class BattleScene extends Phaser.Scene {
     this.battle.enemies.forEach((enemy, index) => {
       const view = this.enemyViews[index];
       if (!view) return;
-      view.hpBar.width = 120 * (enemy.hp / enemy.def.hp);
-      view.hpText.setText(`${enemy.hp}`);
-      view.shieldText.setText(enemy.broken ? "✕" : `${enemy.shield}`);
-      view.shieldText.setBackgroundColor(enemy.broken ? "#a43d37" : "#9bb9c3");
+      const shown = this.shown.enemies[index] ?? enemy;
+      view.hpBar.width = 120 * (shown.hp / enemy.def.hp);
+      view.hpText.setText(`${shown.hp}`);
+      view.shieldText.setText(shown.broken ? "✕" : `${shown.shield}`);
+      view.shieldText.setBackgroundColor(shown.broken ? "#a43d37" : "#9bb9c3");
       enemy.weaknesses.forEach((type, slot) => {
         const text = view.weakTexts[slot];
         const def = type ? damageTypeById.get(type) : undefined;
@@ -202,11 +214,12 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private refreshPlayer(): void {
-    const p = this.battle.player;
-    this.playerHpBar.width = 160 * (p.hp / p.maxHp);
-    this.playerHpBar.setFillStyle(p.hp / p.maxHp < 0.3 ? 0xa43d37 : 0x1f9a62);
-    this.playerHpText.setText(`${p.hp} / ${p.maxHp}`);
-    this.energyPips.forEach((pip, index) => pip.setFillStyle(index < p.energy ? 0xe8a417 : 0x2a3a3d));
+    const { maxHp } = this.battle.player;
+    const { hp, energy } = this.shown;
+    this.playerHpBar.width = 160 * (hp / maxHp);
+    this.playerHpBar.setFillStyle(hp / maxHp < 0.3 ? 0xa43d37 : 0x1f9a62);
+    this.playerHpText.setText(`${hp} / ${maxHp}`);
+    this.energyPips.forEach((pip, index) => pip.setFillStyle(index < energy ? 0xe8a417 : 0x2a3a3d));
   }
 
   private refreshTurnStrip(): void {
@@ -237,13 +250,50 @@ export class BattleScene extends Phaser.Scene {
     this.busy = true;
     this.hideMenu();
     for (const event of events) await this.show(event);
+    // After the events the shown state equals the engine's; sync anyway so nothing can drift.
+    this.shown = {
+      hp: this.battle.player.hp,
+      energy: this.battle.player.energy,
+      enemies: this.battle.enemies.map((enemy) => ({ hp: enemy.hp, shield: enemy.shield, broken: enemy.broken })),
+    };
+    this.refreshPlayer();
+    this.refreshEnemies();
     this.refreshTurnStrip();
     this.busy = false;
     if (this.battle.outcome) this.showResult();
     else if (this.battle.isPlayerTurn) this.openMenu(() => this.rootMenu());
   }
 
+  /** Moves the shown bars to the moment this event happened. */
+  private track(event: BattleEvent): void {
+    const shown = this.shown;
+    switch (event.type) {
+      case "damage":
+        if (event.target === "player") shown.hp = event.hp;
+        else if (shown.enemies[event.target]) shown.enemies[event.target].hp = event.hp;
+        return;
+      case "heal":
+        shown.hp = event.hp;
+        return;
+      case "energy":
+        shown.energy = event.energy;
+        return;
+      case "shield":
+        if (shown.enemies[event.enemy]) shown.enemies[event.enemy].shield = event.shield;
+        return;
+      case "break":
+        if (shown.enemies[event.enemy]) Object.assign(shown.enemies[event.enemy], { broken: true, shield: 0 });
+        return;
+      case "recover":
+        if (shown.enemies[event.enemy]) Object.assign(shown.enemies[event.enemy], { broken: false, shield: event.shield });
+        return;
+      default:
+        return;
+    }
+  }
+
   private async show(event: BattleEvent): Promise<void> {
+    this.track(event);
     switch (event.type) {
       case "round":
       case "energy":
