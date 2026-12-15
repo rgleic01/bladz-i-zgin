@@ -4,6 +4,7 @@
     "weaknesses: damage type ids from battle.json, hidden until the player hits them. shield: weakness hits needed to break.",
     "companions: extra enemies that join the fight (e.g. wolves hunt in pairs).",
     "sprite: a 16×16 frame in a DawnLike sheet under public/assets/dawnlike (frame = row × 8 + column).",
+    "defeatFlag: story flag set when the enemy is beaten (the leszy opens the Area 1 gate challenge).",
     "upior: rises from the player's corpse after a failed Nawia trial and carries their grosze (content/death.json); not placed on maps. Unsure: \"Wysysanie sił\" as an attack name.",
     "Stats are tuned by src/battle/balance.test.ts (win-rate bands for a fresh level-1 character); retune after playtesting. The leszy's weaknesses are reachable with the starting skills (Pochodnia, Żelazna podkowa); the axe comes from the shop."
   ],
@@ -53,6 +54,7 @@
       "name": "Leszy",
       "sprite": {"sheet": "Characters/Plant0.png", "frame": 0},
       "boss": true,
+      "defeatFlag": "a1-leszy-defeated",
       "hp": 75, "attack": 4, "defence": 3, "speed": 8, "shield": 4,
       "actionsPerRound": 2,
       "weaknesses": ["topor", "ogien", "zelazo"],

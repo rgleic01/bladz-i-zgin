@@ -57,6 +57,8 @@ export type NpcState = { when: NpcWhen; lines?: VoicedLine[]; startQuest?: strin
 export type Npc = {
   id: string;
   name: string;
+  sprite: { sheet: string; frame: number };
+  shop?: { open?: VoicedLine };
   voice: string;
   map: string;
   glossary?: GlossaryEntry[];

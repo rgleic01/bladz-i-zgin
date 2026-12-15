@@ -8,6 +8,10 @@ import { gameStore } from "../state/store";
 import { worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
 import { exitBlockLine } from "../world/npcContent";
+import { QuestDirector, tileOf } from "../world/QuestDirector";
+import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
+import { npcById, npcs as npcContent } from "../quests/content";
+import { enemyById } from "../battle/content";
 import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
 import { ASSET, PLAYER_FACINGS, type Facing } from "./BootScene";
@@ -32,6 +36,7 @@ export type WorldStartData = {
 const NAWIA_CHALLENGE = "nawia:trial";
 
 const FADE_MS = 250;
+const npcSheets = () => npcContent.map((npc) => npc.sprite.sheet);
 /** Save flag holding the last kapliczka: "<mapKey>:<object name>". */
 const RESPAWN_FLAG = "respawn";
 
@@ -62,6 +67,7 @@ export class WorldScene extends Phaser.Scene {
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
   private npcs: MapObject[] = [];
   private shrines: MapObject[] = [];
+  private quests?: QuestDirector;
   private enemies?: WorldEnemies;
 
   constructor() {
@@ -84,6 +90,7 @@ export class WorldScene extends Phaser.Scene {
 
   preload(): void {
     preloadTiledMap(this, this.mapKey);
+    loadCharacterSheets(this, npcSheets());
   }
 
   create(): void {
@@ -104,7 +111,22 @@ export class WorldScene extends Phaser.Scene {
     this.exits = objects.filter((object) => object.type === "exit");
     this.shrines = objects.filter((object) => object.type === "shrine");
     this.saveLocation(start);
-    objects.filter((object) => object.type !== "spawn" && object.type !== "enemy").forEach((object) => this.addObjectMarker(object));
+    // NPCs with content (content/area1/npcs.json) get their sprite; others (test NPCs) a debug marker.
+    useNearestFilter(this, npcSheets());
+    const npcSprites = new Map<string, Phaser.GameObjects.Sprite>();
+    for (const object of this.npcs) {
+      const npc = npcById.get(String(object.properties.npc ?? object.name));
+      if (!npc) continue;
+      const centre = objectCentre(object);
+      const sprite = this.physics.add.staticSprite(centre.x, centre.y, sheetKey(npc.sprite.sheet), npc.sprite.frame).setDepth(95);
+      animateIdle(this, sprite, npc.sprite, 520 + Math.random() * 120);
+      this.physics.add.collider(player, sprite);
+      npcSprites.set(npc.id, sprite);
+    }
+    this.quests = new QuestDirector(this, this.mapKey, npcSprites);
+    objects
+      .filter((object) => object.type !== "spawn" && object.type !== "enemy" && !(object.type === "npc" && npcById.has(String(object.properties.npc ?? object.name))))
+      .forEach((object) => this.addObjectMarker(object));
 
     // Your corpse rises as an upiór where you died (failed Nawia trial), carrying your grosze.
     const corpse = readCorpse(gameStore.state.flags);
@@ -132,6 +154,9 @@ export class WorldScene extends Phaser.Scene {
     on(this, "battle:ended", (enemyId, outcome) => {
       if (fighting) this.enemies?.settle(fighting, outcome);
       fighting = undefined;
+      // Bosses (and others) can set a story flag when beaten, e.g. "a1-leszy-defeated".
+      const defeatFlag = enemyById.get(enemyId)?.defeatFlag;
+      if (outcome === "won" && defeatFlag) gameStore.update((state) => void (state.flags[defeatFlag] = true));
       if (outcome === "won" && enemyId === deathContent.upiorEnemy) {
         let gold = 0;
         gameStore.update((state) => {
@@ -216,6 +241,8 @@ export class WorldScene extends Phaser.Scene {
     const velocity = new Phaser.Math.Vector2(x, y).normalize().scale(PLAYER_SPEED);
     player.setVelocity(velocity.x, velocity.y);
     this.animateWalk(player, x, y);
+    const feet = tileOf(player.body.center.x, player.body.center.y);
+    this.quests?.onTile(feet.x, feet.y);
     this.checkExits(player);
   }
 
@@ -319,9 +346,14 @@ export class WorldScene extends Phaser.Scene {
           candidate.y + Math.max(candidate.height, 16) / 2,
         ) <= INTERACT_RANGE,
     );
-    if (!npc) return;
     player.setVelocity(0, 0);
+    if (!npc) {
+      const feet = tileOf(player.body.center.x, player.body.center.y);
+      this.quests?.interactAt(feet.x, feet.y);
+      return;
+    }
     const npcId = String(npc.properties.npc ?? npc.name);
+    if (this.quests?.talk(npcId)) return;
     // Debug placeholder lines (English): real Polish dialogue will come from /content.
     this.scene.launch(SceneKey.Dialogue, {
       npcId,

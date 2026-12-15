@@ -3,6 +3,7 @@
     "Labels shown while walking around maps.",
     "startMap: the map a new game starts on (also used by ?world without a map key when there is no saved location).",
     "labels.shrineRest is shown when the player rests at a kapliczka (heals, becomes the respawn point). Second person present, so it fits any player gender. Unsure whether 'Siły wracają.' sounds natural here.",
+    "dialogue/quests: labels for the quest dialogue panel and quest notices. {placeholders} are filled in by the game. Unsure: 'Oddajesz: {item}' for handing an item over.",
     "player.walkSheet: 4×4 sheet of 16×16 frames under public/assets/dawnlike; rows face down, left, right, up; 4 walk frames each."
   ],
   "reviewed": false,
@@ -11,5 +12,32 @@
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",
     "shrineRest": "Odpoczywasz przy kapliczce. Siły wracają."
+  },
+  "dialogue": {
+    "listen": "Posłuchaj…",
+    "replay": "Posłuchaj jeszcze raz",
+    "showText": "Pokaż tekst",
+    "hiddenText": "Tekst jest ukryty: najpierw spróbuj zrozumieć ze słuchu.",
+    "toQuestions": "Do pytań",
+    "next": "Dalej",
+    "close": "Zamknij",
+    "glossary": "Słowniczek",
+    "correct": "Dobrze!",
+    "wrong": "Niestety nie.",
+    "question": "Pytanie {n} z {total}",
+    "score": "Wynik: {score} z {total}",
+    "passed": "Zaliczone!",
+    "failed": "Za mało dobrych odpowiedzi. Posłuchaj jeszcze raz i spróbuj ponownie.",
+    "tryAgain": "Spróbuj jeszcze raz",
+    "noVoice": "Nie słychać głosu? Włącz polski głos (pl-PL) w ustawieniach systemu."
+  },
+  "quests": {
+    "received": "Nowe zadanie: {title}",
+    "completed": "Zadanie ukończone: {title}",
+    "rewards": "Nagroda: {rewards}",
+    "perfect": "Bez jednego błędu!",
+    "levelUp": "Poziom {level}!",
+    "got": "Masz: {item}",
+    "taken": "Oddajesz: {item}"
   }
 }

@@ -7,7 +7,12 @@ import type { AttackDef, EnemyDef } from "./engine";
 
 export type SpriteRef = { sheet: string; frame: number };
 export type DamageTypeDef = { id: string; name: string; kind: "weapon" | "element"; color: string };
-export type EnemyContent = EnemyDef & { sprite: SpriteRef; companions?: string[] };
+export type EnemyContent = EnemyDef & {
+  sprite: SpriteRef;
+  companions?: string[];
+  /** Save flag set when this enemy is beaten (story bosses), e.g. "a1-leszy-defeated". */
+  defeatFlag?: string;
+};
 
 export type StatKey = "maxHp" | "attack" | "defence" | "speed";
 export type Stats = Record<StatKey, number>;

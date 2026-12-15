@@ -20,7 +20,7 @@ describe("content/area1 quests and NPCs", () => {
 
   it("reports problems it finds", () => {
     const problems = validateQuestContent(
-      { voices: { man: "" }, npcs: [{ id: "a", name: "A", voice: "ghost", map: "village", ambient: [{ id: "x", voice: "man", text: "t", en: "" }], states: [] }] },
+      { voices: { man: "" }, npcs: [{ id: "a", name: "A", sprite: { sheet: "x.png", frame: 0 }, voice: "ghost", map: "village", ambient: [{ id: "x", voice: "man", text: "t", en: "" }], states: [] }] },
       {
         quests: [
           {

@@ -1,5 +1,6 @@
 {
   "_notes": [
+    "sprite: a 16×16 frame in a DawnLike sheet (frame = row × 8 + column), shown on the map where the Tiled npc object is.",
     "Area 1 village NPCs: identity, voice, ambient lines and state-dependent lines. Quest dialogue lives in quests.json. Schema: content/area1/README.md.",
     "Every voiced line has a globally unique id (prefix a1-). The audio script writes public/audio/{id}.mp3. Never reuse or renumber an id once audio exists; add new ids instead.",
     "The player is a silent protagonist. No line uses a gendered form for the player (no 'byłeś/byłaś', 'gotów/gotowa', 'sam/sama'), so no player-gender setting is needed yet. Keep it that way or add textF variants.",
@@ -21,6 +22,7 @@
   "npcs": [
     {
       "id": "soltys",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 130 },
       "name": "Sołtys Wojciech",
       "voice": "old-man",
       "map": "village",
@@ -89,6 +91,7 @@
     },
     {
       "id": "kupiec",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 96 },
       "name": "Kupiec Dobiesław",
       "voice": "man",
       "map": "village",
@@ -165,6 +168,7 @@
     },
     {
       "id": "karczmarz",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 4 },
       "name": "Karczmarz Maciej",
       "voice": "man-deep",
       "map": "village",
@@ -221,6 +225,7 @@
     },
     {
       "id": "kowal",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 3 },
       "name": "Kowal Bogdan",
       "voice": "man-gruff",
       "map": "village",
@@ -267,6 +272,7 @@
     },
     {
       "id": "zielarka",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 97 },
       "name": "Zielarka Dobrawa",
       "voice": "old-woman",
       "map": "village",
@@ -317,6 +323,7 @@
     },
     {
       "id": "straznik",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 33 },
       "name": "Strażnik Zbyszko",
       "voice": "guard",
       "map": "village",
