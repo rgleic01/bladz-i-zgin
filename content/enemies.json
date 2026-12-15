@@ -4,6 +4,7 @@
     "weaknesses: damage type ids from battle.json, hidden until the player hits them. shield: weakness hits needed to break.",
     "companions: extra enemies that join the fight (e.g. wolves hunt in pairs).",
     "sprite: a 16×16 frame in a DawnLike sheet under public/assets/dawnlike (frame = row × 8 + column).",
+    "upior: rises from the player's corpse after a failed Nawia trial and carries their złoty (content/death.json); not placed on maps. Unsure: \"Wysysanie sił\" as an attack name.",
     "Stats are tuned by src/battle/balance.test.ts (win-rate bands for a fresh level-1 character); retune after playtesting. The leszy's weaknesses are reachable with the starting skills (Pochodnia, Żelazna podkowa); the axe comes from the shop."
   ],
   "enemies": [
@@ -61,6 +62,19 @@
       ],
       "xp": 40, "gold": [25, 40],
       "loot": [{"item": "serce-debu", "chance": 1}, {"item": "ziola", "chance": 0.5}]
+    },
+    {
+      "id": "upior",
+      "name": "Upiór",
+      "sprite": {"sheet": "Characters/Undead0.png", "frame": 16},
+      "hp": 30, "attack": 4, "defence": 1, "speed": 7, "shield": 2,
+      "weaknesses": ["srebro", "ogien", "swiatlo"],
+      "attacks": [
+        {"name": "Zimny dotyk", "type": "chlod", "power": 5, "weight": 2},
+        {"name": "Wysysanie sił", "type": "chlod", "power": 7, "weight": 1}
+      ],
+      "xp": 5, "gold": [0, 0],
+      "loot": []
     }
   ]
 }

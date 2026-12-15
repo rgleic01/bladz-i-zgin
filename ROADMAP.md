@@ -76,11 +76,13 @@ Language (all scaled to B1)
 Death ("Zgiń")
 - [x] Kapliczki (wayside shrines) = save points and respawn points
       → Tiled `shrine` objects (village cross, forest stone figure). E/Space: full HP + respawn point (flag `respawn`). The game saves continuously, so a "save point" means where you come back. Losing a battle currently goes straight back there; the Nawia trial below slots in between.
-- [ ] On death: player enters Nawia; Weles offers a listening trial built from recently missed words
-- [ ] Pass → respawn at last kapliczka with everything
-- [ ] Fail → respawn at last kapliczka; carried złoty stays with the corpse, which rises as an upiór
+- [x] On death: player enters Nawia; Weles offers a listening trial built from recently missed words
+      → `src/death/`, `content/death.json`. Challenge `nawia:trial`: a listening duel with lines that contain recently missed words (then due, then any met words); no trial for a player who has met no words.
+- [x] Pass → respawn at last kapliczka with everything
+- [x] Fail → respawn at last kapliczka; carried złoty stays with the corpse, which rises as an upiór
       at the death spot (stats scaled from the player's gear); defeat it to recover the złoty;
       die again first → złoty lost permanently
+      → Corpse kept in flag `corpse`; upiór enemy `upior` has fixed stats for now (scaling from gear: TODO once equipment lands).
 - [ ] Skarbiec in the village: bank złoty to protect it
 - [ ] XP, items and quest progress are never lost
 

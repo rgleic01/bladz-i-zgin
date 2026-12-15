@@ -1,4 +1,7 @@
 import Phaser from "phaser";
+import { deathContent } from "../death/content";
+import { dropGold, readCorpse, recoverGold } from "../death/corpse";
+import { pickTrialLines } from "../death/trial";
 import { gameStore } from "../state/store";
 import { worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
@@ -13,7 +16,17 @@ import { SceneKey } from "./keys";
  * from:   the map the player walked in from (arrive at the exit leading back there).
  * entry:  object name to arrive at instead.
  */
-export type WorldStartData = { mapKey?: string; from?: string; entry?: string };
+export type WorldStartData = {
+  mapKey?: string;
+  from?: string;
+  entry?: string;
+  /** Waking up after death: arrive at `entry` (a kapliczka) or the spawn, never the saved spot. */
+  respawn?: boolean;
+  /** Shown once the map is up (a notice sent before a restart would be lost). */
+  notice?: string;
+};
+
+const NAWIA_CHALLENGE = "nawia:trial";
 
 const FADE_MS = 250;
 /** Save flag holding the last kapliczka: "<mapKey>:<object name>". */
@@ -38,6 +51,8 @@ export class WorldScene extends Phaser.Scene {
   /** Exits only fire after the player has stood outside all of them (no bouncing back on arrival). */
   private exitsArmed = false;
   private leaving = false;
+  private respawning = false;
+  private pendingNotice?: string;
   private facing: Facing = "down";
   private player?: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -57,6 +72,8 @@ export class WorldScene extends Phaser.Scene {
     this.mapKey = data.mapKey ?? savedMap ?? worldContent.startMap;
     this.from = data.from;
     this.entry = data.entry;
+    this.respawning = data.respawn ?? false;
+    this.pendingNotice = data.notice;
     this.exits = [];
     this.exitsArmed = false;
     this.leaving = false;
@@ -86,25 +103,59 @@ export class WorldScene extends Phaser.Scene {
     this.saveLocation(start);
     objects.filter((object) => object.type !== "spawn" && object.type !== "enemy").forEach((object) => this.addObjectMarker(object));
 
+    // Your corpse rises as an upiór where you died (failed Nawia trial), carrying your złoty.
+    const corpse = readCorpse(gameStore.state.flags);
+    const enemyObjects =
+      corpse && corpse.mapKey === this.mapKey
+        ? [...objects, { type: "enemy" as const, name: "upior", x: corpse.x - 8, y: corpse.y - 8, width: 16, height: 16, properties: { enemy: deathContent.upiorEnemy } }]
+        : objects;
+
     // Touching a visible enemy starts a battle over the (paused) world.
     let fighting: Phaser.GameObjects.Sprite | undefined;
+    let deathSpot: Point = start;
     this.enemies = new WorldEnemies(
       this,
       player,
       collision,
-      objects,
+      enemyObjects,
       (enemy, sprite) => {
         fighting = sprite;
+        deathSpot = { x: player.x, y: player.y };
         player.setVelocity(0, 0);
         this.scene.launch(SceneKey.Battle, { enemyId: enemy.id, returnTo: SceneKey.World });
       },
       this.mapKey,
     );
-    on(this, "battle:ended", (_enemyId, outcome) => {
+    on(this, "battle:ended", (enemyId, outcome) => {
       if (fighting) this.enemies?.settle(fighting, outcome);
       fighting = undefined;
-      // Until the Nawia death trial exists, losing just sends you back to the last kapliczka.
-      if (outcome === "lost") this.respawn(player, objects, mapSize);
+      if (outcome === "won" && enemyId === deathContent.upiorEnemy) {
+        let gold = 0;
+        gameStore.update((state) => {
+          gold = recoverGold(state);
+        });
+        emit(this.game, "ui:notice", deathContent.labels.goldRecovered.replace("{gold}", String(gold)));
+      }
+      if (outcome !== "lost") return;
+      // Nawia: Weles tests your listening on words you recently missed.
+      if (pickTrialLines(gameStore.state.words, Date.now(), deathContent.trial.lines).length === 0) {
+        this.respawn(deathContent.labels.noTrial);
+        return;
+      }
+      this.scene.launch(SceneKey.Challenge, { challengeId: NAWIA_CHALLENGE, returnTo: SceneKey.World });
+      const spot = deathSpot;
+      on(this, "challenge:closed", (challengeId, passed) => {
+        if (challengeId !== NAWIA_CHALLENGE || this.leaving) return;
+        if (passed) {
+          this.respawn(deathContent.labels.trialPassed);
+          return;
+        }
+        let lost = 0;
+        gameStore.update((state) => {
+          lost = dropGold(state, { mapKey: this.mapKey, ...spot });
+        });
+        this.respawn([deathContent.labels.trialFailed, lost > 0 ? deathContent.labels.goldLost : ""].filter(Boolean).join(" "));
+      });
     });
 
     const camera = this.cameras.main;
@@ -143,7 +194,10 @@ export class WorldScene extends Phaser.Scene {
     this.scene.launch(SceneKey.UI);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop(SceneKey.UI));
     // UI's create() runs on the next step, so send the first status once it exists.
-    this.time.delayedCall(0, () => emit(this.game, "ui:status", `map: ${this.mapKey}`));
+    this.time.delayedCall(0, () => {
+      emit(this.game, "ui:status", `map: ${this.mapKey}`);
+      if (this.pendingNotice) emit(this.game, "ui:notice", this.pendingNotice);
+    });
   }
 
   update(time: number): void {
@@ -181,28 +235,22 @@ export class WorldScene extends Phaser.Scene {
     emit(this.game, "ui:notice", worldContent.labels.shrineRest);
   }
 
-  /** Back to the last kapliczka (flag "respawn" = "<mapKey>:<object name>"), else this map's spawn. */
-  private respawn(
-    player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
-    objects: MapObject[],
-    mapSize: { width: number; height: number },
-  ): void {
-    const [mapKey, entry] = String(gameStore.state.flags[RESPAWN_FLAG] ?? "").split(":");
-    if (mapKey && entry && mapKey !== this.mapKey && mapKeys().includes(mapKey)) {
-      this.leaving = true;
-      player.body.enable = false;
-      this.cameras.main.fadeOut(FADE_MS);
-      this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart({ mapKey, entry }));
-      return;
-    }
-    const point = arrivalPoint(objects, mapSize, undefined, mapKey === this.mapKey ? entry : undefined);
-    player.body.reset(point.x, point.y);
-    this.exitsArmed = false;
-    this.saveLocation(point);
+  /**
+   * Wake up at the last kapliczka (flag "respawn" = "<mapKey>:<object name>"), else this map's spawn.
+   * Always reloads the map: the area's enemies reset, and an upiór appears if your corpse is there.
+   */
+  private respawn(notice: string): void {
+    const [savedMap, entry] = String(gameStore.state.flags[RESPAWN_FLAG] ?? "").split(":");
+    const mapKey = savedMap && mapKeys().includes(savedMap) ? savedMap : this.mapKey;
+    const next: WorldStartData = { mapKey, entry: mapKey === savedMap ? entry : undefined, respawn: true, notice };
+    this.leaving = true;
+    if (this.player) this.player.body.enable = false;
+    this.cameras.main.fadeOut(FADE_MS);
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart(next));
   }
 
   private startPoint(objects: MapObject[], mapSize: { width: number; height: number }): Point {
-    if (this.from || this.entry) return arrivalPoint(objects, mapSize, this.from, this.entry);
+    if (this.from || this.entry || this.respawning) return arrivalPoint(objects, mapSize, this.from, this.entry);
     const saved = gameStore.state.location;
     if (saved && saved.mapKey === this.mapKey) return { x: saved.x, y: saved.y };
     return arrivalPoint(objects, mapSize);

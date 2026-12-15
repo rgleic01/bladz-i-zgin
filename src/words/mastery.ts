@@ -26,7 +26,7 @@ const DAY = 24 * 60 * MINUTE;
 export const INTERVALS: readonly number[] = [0, 10 * MINUTE, DAY, 3 * DAY, 7 * DAY, 21 * DAY];
 
 export type WordMap = Record<string, WordMastery>;
-type ReadonlyWordMap = { readonly [lemma: string]: Readonly<WordMastery> };
+export type ReadonlyWordMap = { readonly [lemma: string]: Readonly<WordMastery> };
 export type WordEntry = Readonly<WordMastery> & { lemma: string };
 
 /** Normalises a base form into a save key. */

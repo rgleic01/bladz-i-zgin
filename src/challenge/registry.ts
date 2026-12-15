@@ -1,3 +1,4 @@
+import { nawiaTask } from "../death/trial";
 import { listeningTask } from "./tasks/ListeningDuel";
 import { readingTask } from "./tasks/readingTask";
 import type { TaskFactory } from "./types";
@@ -10,6 +11,7 @@ import type { TaskFactory } from "./types";
 const TASK_TYPES: Record<string, TaskFactory> = {
   reading: readingTask,
   listening: listeningTask,
+  nawia: nawiaTask,
 };
 
 export function parseChallengeId(challengeId: string): { factory: TaskFactory; contentId: string } {

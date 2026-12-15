@@ -1,0 +1,39 @@
+import type { SaveData } from "../state/save";
+
+/** Save flag holding the corpse: "<mapKey>|<x>|<y>|<gold>". A flag, so the save shape stays the same. */
+export const CORPSE_FLAG = "corpse";
+
+export type Corpse = { mapKey: string; x: number; y: number; gold: number };
+
+export function readCorpse(flags: Readonly<Record<string, unknown>>): Corpse | undefined {
+  const raw = flags[CORPSE_FLAG];
+  if (typeof raw !== "string") return undefined;
+  const [mapKey, x, y, gold] = raw.split("|");
+  const numbers = [Number(x), Number(y), Number(gold)];
+  if (!mapKey || numbers.some((n) => !Number.isFinite(n))) return undefined;
+  return { mapKey, x: numbers[0], y: numbers[1], gold: numbers[2] };
+}
+
+/**
+ * Failed Nawia trial: the carried złoty stays with the corpse where the player died.
+ * An older corpse is replaced, so its złoty is lost for good. Returns that lost amount.
+ */
+export function dropGold(state: SaveData, at: { mapKey: string; x: number; y: number }): number {
+  const lost = readCorpse(state.flags)?.gold ?? 0;
+  const gold = state.player.gold;
+  delete state.flags[CORPSE_FLAG];
+  if (gold > 0) {
+    state.flags[CORPSE_FLAG] = `${at.mapKey}|${Math.round(at.x)}|${Math.round(at.y)}|${gold}`;
+    state.player.gold = 0;
+  }
+  return lost;
+}
+
+/** The upiór is beaten: the złoty comes back. Returns the amount. */
+export function recoverGold(state: SaveData): number {
+  const corpse = readCorpse(state.flags);
+  delete state.flags[CORPSE_FLAG];
+  if (!corpse) return 0;
+  state.player.gold += corpse.gold;
+  return corpse.gold;
+}
