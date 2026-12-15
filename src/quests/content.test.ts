@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import npcsJson from "../../content/area1/npcs.json";
 import questsJson from "../../content/area1/quests.json";
 import { itemById } from "../battle/content";
-import { validateQuestContent } from "./content";
+import { questById, resolveStep, validateQuestContent, variantCount, type ListenStep, type Quest } from "./content";
 
 const mapFiles = import.meta.glob<string>("../../content/maps/*.tmj", { eager: true, query: "?raw", import: "default" });
 const mapKeys = new Set(Object.keys(mapFiles).map((path) => path.replace(/^.*\/|\.tmj$/g, "")));
@@ -44,6 +44,76 @@ describe("content/area1 quests and NPCs", () => {
       'quest q: unknown quest "missing"',
       "quest q step s: duplicate line id x",
       'quest q step s: unknown item "nothing" (add it to content/items.json)',
+    ]);
+  });
+
+  it("gives every story quest 3 versions (the original plus 2 variants)", () => {
+    for (const id of ["a1-q1", "a1-q2", "a1-q3", "a1-q4", "a1-q5"]) expect(variantCount(questById.get(id)!), id).toBe(3);
+  });
+});
+
+describe("story variants", () => {
+  const line = (id: string, voice = "man") => ({ id, voice, text: "t", en: "" });
+  const question = (id: string) => ({ id, lang: "en" as const, prompt: "", answers: ["a", "b", "c", "d"] });
+  const listen: ListenStep = {
+    id: "l",
+    kind: "listen",
+    npc: "a",
+    lines: [line("l-01")],
+    questions: [question("q-a"), question("q-b")],
+    pass: 2,
+    variants: [{ lines: [line("l-01-v1")] }, { questions: [question("q-a-v2"), question("q-b-v2")] }],
+  };
+  const quest = (steps: Quest["steps"]): Quest => ({ id: "q", title: "", titleEn: "", giver: "a", summary: "", requires: { quests: [], flags: [] }, steps, rewards: {} });
+  const npcs = { voices: { man: "" }, npcs: [{ id: "a", name: "A", sprite: { sheet: "x.png", frame: 0 }, voice: "man", map: "village", ambient: [], states: [] }] };
+
+  it("resolveStep: 0 is the step as written, n applies variants[n - 1], anything else falls back to 0", () => {
+    expect(resolveStep(listen, 0)).toBe(listen);
+    expect(resolveStep(listen, 1).lines).toEqual([line("l-01-v1")]);
+    expect(resolveStep(listen, 1).questions).toBe(listen.questions);
+    expect(resolveStep(listen, 2).lines).toBe(listen.lines);
+    expect(resolveStep(listen, 2).questions.map((q) => q.id)).toEqual(["q-a-v2", "q-b-v2"]);
+    for (const index of [3, -1, 1.5, Number.NaN]) expect(resolveStep(listen, index)).toBe(listen);
+    const plain = { ...listen, variants: undefined };
+    expect(resolveStep(plain, 1)).toBe(plain);
+  });
+
+  it("variantCount counts the original plus the longest variants list", () => {
+    expect(variantCount(quest([listen]))).toBe(3);
+    expect(variantCount(quest([{ ...listen, variants: undefined }]))).toBe(1);
+  });
+
+  it("accepts well-formed variants", () => {
+    expect(validateQuestContent(npcs, { quests: [quest([listen])] }, () => true, () => true)).toEqual([]);
+  });
+
+  it("checks variants like the base step", () => {
+    const talk = { id: "t", kind: "talk" as const, npc: "a", lines: [line("t-01")], variants: [{ lines: [line("l-01-v1"), line("t-01-v1", "ghost")] }] };
+    const directions = {
+      id: "d",
+      kind: "directions" as const,
+      npc: "a",
+      lines: [line("d-01")],
+      target: { map: "village", x: 1, y: 1 },
+      wrongTargets: [],
+      variants: [
+        { target: { map: "moon", x: 1, y: 1, givesItem: "nothing" }, wrongTargets: [{ map: "moon", x: 2.5, y: 1, feedback: "" }] },
+        { questions: [question("q-a")], reviewed: false, _note: "metadata is fine" },
+      ],
+    };
+    const shortListen = { ...listen, variants: [listen.variants![0], { questions: [question("q-a-v2")] }] };
+    const problems = validateQuestContent(npcs, { quests: [quest([shortListen, talk, directions])] }, (id) => id !== "nothing", (key) => key === "village");
+    expect(problems).toEqual([
+      "quest q: steps have different numbers of variants (2, 1)",
+      "quest q step l variant 2: pass 2 > 1 questions",
+      "quest q step t variant 1: duplicate line id l-01-v1",
+      'quest q step t variant 1: line t-01-v1 has unknown voice "ghost"',
+      'quest q step d variant 1 target: unknown map "moon"',
+      'quest q step d variant 1: unknown item "nothing" (add it to content/items.json)',
+      'quest q step d variant 1 wrong target: unknown map "moon"',
+      "quest q step d variant 1 wrong target: tile x/y must be integers",
+      'quest q step d variant 2: a directions step\'s variant cannot set "questions"',
+      "quest q step d variant 2: duplicate question id q-a",
     ]);
   });
 });
