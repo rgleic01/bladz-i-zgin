@@ -1,0 +1,136 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { GameStore, type KeyValueStorage } from "./GameStore";
+import { SAVE_KEY, SAVE_VERSION, migrate, migrateLegacy, newSave } from "./save";
+import { level } from "./selectors";
+
+const NOW = 1_765_000_000_000;
+
+// Failure paths log on purpose; keep test output readable.
+beforeEach(() => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+});
+
+class FakeStorage implements KeyValueStorage {
+  readonly items = new Map<string, string>();
+  failWrites = false;
+  getItem(key: string): string | null {
+    return this.items.get(key) ?? null;
+  }
+  setItem(key: string, value: string): void {
+    if (this.failWrites) throw new Error("QuotaExceededError");
+    this.items.set(key, value);
+  }
+}
+
+describe("migrations", () => {
+  it("migrates a v3 save (current Vite build)", () => {
+    const v3 = { version: 3, xp: 145, done: { kukuczka: 4, krasnal: 2 }, gold: 12, battlesWon: 3 };
+    const save = migrate(v3, NOW);
+    expect(save.version).toBe(SAVE_VERSION);
+    expect(save.player.xp).toBe(145);
+    expect(save.player.gold).toBe(12);
+    expect(save.counters.battlesWon).toBe(3);
+    expect(save.quests).toEqual({
+      kukuczka: { status: "done", bestScore: 4 },
+      krasnal: { status: "done", bestScore: 2 },
+    });
+    expect(level(save)).toBe(2);
+  });
+
+  it("migrates a v1 prototype save, dropping fields that no longer exist", () => {
+    const v1 = {
+      xp: 40,
+      gold: 10,
+      hearts: 3,
+      done: { kukuczka: 3 },
+      words: { schronisko: { pl: "schronisko", lem: "schronisko", en: "mountain hut", str: 1 } },
+    };
+    const save = migrateLegacy(v1, NOW);
+    expect(save.player.xp).toBe(40);
+    expect(save.player.gold).toBe(10);
+    expect(save.quests.kukuczka).toEqual({ status: "done", bestScore: 3 });
+    expect(save.words).toEqual({});
+    expect(save).not.toHaveProperty("hearts");
+  });
+
+  it("repairs bad fields in a current save instead of discarding it", () => {
+    const save = newSave(NOW);
+    const damaged = {
+      ...save,
+      player: { ...save.player, xp: 250, gold: -5, hp: 999 },
+      inventory: { potion: 2, junk: "x", zero: 0 },
+      quests: { a: { status: "done", bestScore: 4 }, b: { status: "weird" } },
+      equipment: { weapon: "miecz", hat: "nope" },
+    };
+    const repaired = migrate(JSON.parse(JSON.stringify(damaged)), NOW);
+    expect(repaired.player.xp).toBe(250);
+    expect(repaired.player.gold).toBe(0);
+    expect(repaired.player.hp).toBe(repaired.player.stats.maxHp);
+    expect(repaired.inventory).toEqual({ potion: 2 });
+    expect(repaired.quests).toEqual({ a: { status: "done", bestScore: 4 } });
+    expect(repaired.equipment).toEqual({ weapon: "miecz" });
+  });
+
+  it("refuses saves from a newer game version", () => {
+    expect(() => migrate({ version: SAVE_VERSION + 1 }, NOW)).toThrow(/newer version/);
+  });
+});
+
+describe("GameStore", () => {
+  it("starts a new game on empty storage and saves it", () => {
+    const storage = new FakeStorage();
+    const store = new GameStore(storage, () => NOW);
+    expect(store.loadOutcome).toEqual({ kind: "new" });
+    expect(JSON.parse(storage.getItem(SAVE_KEY) ?? "null").version).toBe(SAVE_VERSION);
+  });
+
+  it("migrates from the legacy v3 key and leaves the old save in place", () => {
+    const storage = new FakeStorage();
+    const legacy = JSON.stringify({ version: 3, xp: 30, done: {}, gold: 5, battlesWon: 1 });
+    storage.setItem("szlak-slow-v3", legacy);
+    const store = new GameStore(storage, () => NOW);
+    expect(store.loadOutcome).toEqual({ kind: "migrated", from: "szlak-slow-v3" });
+    expect(store.state.player.gold).toBe(5);
+    expect(storage.getItem("szlak-slow-v3")).toBe(legacy);
+    // Next load reads the new key.
+    expect(new GameStore(storage, () => NOW).loadOutcome).toEqual({ kind: "loaded" });
+  });
+
+  it("backs up an unreadable save before starting over", () => {
+    const storage = new FakeStorage();
+    storage.setItem(SAVE_KEY, "{not json");
+    const store = new GameStore(storage, () => NOW);
+    expect(store.loadOutcome.kind).toBe("reset");
+    expect(storage.getItem(`${SAVE_KEY}:backup:${NOW}`)).toBe("{not json");
+    expect(store.state.player.xp).toBe(0);
+  });
+
+  it("applies updates atomically, saves and notifies", () => {
+    const storage = new FakeStorage();
+    const store = new GameStore(storage, () => NOW);
+    const seen: number[] = [];
+    store.subscribe((state) => seen.push(state.player.xp));
+
+    store.update((s) => {
+      s.player.xp += 15;
+    });
+    expect(() =>
+      store.update((s) => {
+        s.player.xp += 1000;
+        throw new Error("boom");
+      }),
+    ).toThrow("boom");
+
+    expect(store.state.player.xp).toBe(15);
+    expect(seen).toEqual([15]);
+    expect(JSON.parse(storage.getItem(SAVE_KEY) ?? "null").player.xp).toBe(15);
+  });
+
+  it("reports a failed write but keeps playing", () => {
+    const storage = new FakeStorage();
+    const store = new GameStore(storage, () => NOW);
+    storage.failWrites = true;
+    expect(store.update((s) => void (s.player.gold = 3))).toBe(false);
+    expect(store.state.player.gold).toBe(3);
+  });
+});

@@ -10,6 +10,8 @@ import { DialogueScene } from "./scenes/DialogueScene";
 import { SceneKey } from "./scenes/keys";
 import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
+import { isQuestDone, level as levelOf, questBestScore, XP_PER_LEVEL, xpIntoLevel } from "./state/selectors";
+import { gameStore } from "./state/store";
 import "./style.css";
 
 type GlossaryEntry = {
@@ -35,14 +37,6 @@ type Quest = {
   questions: Question[];
 };
 
-type PlayerState = {
-  version: 3;
-  xp: number;
-  done: Record<string, number>;
-  gold: number;
-  battlesWon: number;
-};
-
 const quests: Quest[] = questsData;
 const encounters: Encounter[] = encountersData.map((encounter): Encounter => {
   const tier = encounter.tier;
@@ -52,9 +46,6 @@ const encounters: Encounter[] = encountersData.map((encounter): Encounter => {
   return { ...encounter, tier };
 });
 const questById = new Map(quests.map((quest) => [quest.id, quest]));
-const stateKey = "szlak-slow-v3";
-const legacyStateKeys = ["szlak-slow-v2", "szlak-slow-v1"];
-const initialState = (): PlayerState => ({ version: 3, xp: 0, done: {}, gold: 0, battlesWon: 0 });
 
 function validateEncounters(data: Encounter[]): void {
   if (data.length !== 6) throw new Error("Battle content must define exactly six encounters.");
@@ -94,80 +85,31 @@ function showNotice(message: string): void {
   notice.textContent = message;
 }
 
-function validProgress(value: unknown): PlayerState | undefined {
-  if (typeof value !== "object" || value === null) return undefined;
-  const record = value as Record<string, unknown>;
-  if (typeof record.xp !== "number" || !Number.isFinite(record.xp) || record.xp < 0) return undefined;
-  const done = typeof record.done === "object" && record.done !== null
-    ? Object.fromEntries(
-        Object.entries(record.done).filter(
-          ([id, score]) => questById.has(id) && typeof score === "number" && Number.isFinite(score),
-        ),
-      ) as Record<string, number>
-    : {};
-  const gold = typeof record.gold === "number" && Number.isFinite(record.gold) && record.gold >= 0
-    ? record.gold
-    : 0;
-  const battlesWon = typeof record.battlesWon === "number"
-    && Number.isInteger(record.battlesWon)
-    && record.battlesWon >= 0
-    ? record.battlesWon
-    : 0;
-  return { version: 3, xp: record.xp, done, gold, battlesWon };
+function showLoadNotice(): void {
+  const outcome = gameStore.loadOutcome;
+  if (outcome.kind === "migrated") showNotice("Poprzedni zapis został zaktualizowany.");
+  if (outcome.kind === "reset") showNotice("Nie udało się odczytać zapisu gry. Zaczynasz nową wędrówkę.");
 }
 
-function loadProgress(): PlayerState {
-  try {
-    const saved = localStorage.getItem(stateKey);
-    if (saved !== null) {
-      const progress = validProgress(JSON.parse(saved));
-      if (progress) return progress;
-      throw new Error("Saved game data is invalid.");
-    }
-
-    for (const legacyStateKey of legacyStateKeys) {
-      const legacy = localStorage.getItem(legacyStateKey);
-      if (legacy !== null) {
-        const progress = validProgress(JSON.parse(legacy));
-        if (progress) {
-          localStorage.setItem(stateKey, JSON.stringify(progress));
-          showNotice("Poprzedni zapis został zaktualizowany.");
-          return progress;
-        }
-        throw new Error("Previous saved game data is invalid.");
-      }
-    }
-  } catch (error) {
-    console.error("Could not load saved game progress.", error);
-    showNotice("Nie udało się odczytać zapisu gry. Zaczynasz nową wędrówkę.");
-  }
-  return initialState();
-}
-
-let state = loadProgress();
 let game: Phaser.Game | undefined;
 let battleScene: BattleScene | undefined;
 
-function saveProgress(): void {
-  try {
-    localStorage.setItem(stateKey, JSON.stringify(state));
-  } catch (error) {
-    console.error("Could not save game progress.", error);
-    showNotice("Nie udało się zapisać postępu w tej przeglądarce.");
-  }
+/** Applies a change to the game state; the store saves it and the HUD refreshes via subscribe(). */
+function updateState(mutator: Parameters<typeof gameStore.update>[0]): void {
+  if (!gameStore.update(mutator)) showNotice("Nie udało się zapisać postępu w tej przeglądarce.");
 }
 
 function level(): number {
-  return 1 + Math.floor(state.xp / 100);
+  return levelOf(gameStore.state);
 }
 
 function refreshHud(): void {
-  const currentLevel = level();
-  const currentXp = state.xp % 100;
-  levelText.textContent = `Poziom ${currentLevel}`;
-  xpText.textContent = `${currentXp} / 100 XP`;
-  xpBar.style.width = `${currentXp}%`;
-  goldText.textContent = `${state.gold} zł`;
+  const state = gameStore.state;
+  const currentXp = xpIntoLevel(state);
+  levelText.textContent = `Poziom ${level()}`;
+  xpText.textContent = `${currentXp} / ${XP_PER_LEVEL} XP`;
+  xpBar.style.width = `${(currentXp / XP_PER_LEVEL) * 100}%`;
+  goldText.textContent = `${state.player.gold} zł`;
 }
 
 function shuffle<T>(values: readonly T[]): T[] {
@@ -197,11 +139,11 @@ function escapeHtml(value: string): string {
 }
 
 function renderQuestList(): void {
-  const battleUnlocked = state.done.kukuczka !== undefined;
+  const battleUnlocked = isQuestDone(gameStore.state, "kukuczka");
   questList.innerHTML = quests
     .map((quest, index) => {
       const unlocked = level() >= quest.level;
-      const score = state.done[quest.id];
+      const score = questBestScore(gameStore.state, quest.id);
       const status = !unlocked
         ? `Od poziomu ${quest.level}`
         : score !== undefined
@@ -259,7 +201,7 @@ function openQuest(id: string | undefined): void {
 }
 
 function openBattle(): void {
-  const encounter = encounters[state.battlesWon % encounters.length];
+  const encounter = encounters[gameStore.state.counters.battlesWon % encounters.length];
   if (!encounter) throw new Error("No battle encounter is available.");
   if (!game || !battleScene) throw new Error("The battle scene is not ready.");
 
@@ -272,11 +214,11 @@ function openBattle(): void {
     encounter,
     onHealthChange: (hp) => battleScene?.setCreatureHp(hp),
     onWin: (xp, gold) => {
-      state.xp += xp;
-      state.gold += gold;
-      state.battlesWon += 1;
-      saveProgress();
-      refreshHud();
+      updateState((state) => {
+        state.player.xp += xp;
+        state.player.gold += gold;
+        state.counters.battlesWon += 1;
+      });
       showNotice(`Pokonano ${encounter.name}: +${xp} XP, +${gold} zł.`);
       showMap();
     },
@@ -373,7 +315,7 @@ function renderQuestion(quest: Quest, questionIndex: number, score: number): voi
   questScreen.querySelectorAll<HTMLButtonElement>(".answer").forEach((button) => {
     button.addEventListener("click", () => {
       const correct = button.textContent === question.answers[0];
-      const firstAttempt = state.done[quest.id] === undefined;
+      const firstAttempt = !isQuestDone(gameStore.state, quest.id);
       questScreen.querySelectorAll<HTMLButtonElement>(".answer").forEach((answerButton) => {
         answerButton.disabled = true;
         if (answerButton.textContent === question.answers[0]) answerButton.classList.add("correct");
@@ -381,14 +323,14 @@ function renderQuestion(quest: Quest, questionIndex: number, score: number): voi
 
       if (correct) {
         button.classList.add("correct");
-        state.xp += firstAttempt ? 15 : 3;
+        updateState((state) => {
+          state.player.xp += firstAttempt ? 15 : 3;
+        });
         showNotice(firstAttempt ? "+15 XP" : "+3 XP");
       } else {
         button.classList.add("incorrect");
         showNotice("To nie ta odpowiedź. Spróbuj w kolejnym pytaniu.");
       }
-      saveProgress();
-      refreshHud();
       window.setTimeout(
         () => renderQuestion(quest, questionIndex + 1, score + (correct ? 1 : 0)),
         900,
@@ -398,11 +340,14 @@ function renderQuestion(quest: Quest, questionIndex: number, score: number): voi
 }
 
 function finishQuest(quest: Quest, score: number): void {
-  const firstCompletion = state.done[quest.id] === undefined;
-  state.xp += firstCompletion ? 20 : 5;
-  state.done[quest.id] = Math.max(state.done[quest.id] ?? 0, score);
-  saveProgress();
-  refreshHud();
+  const firstCompletion = !isQuestDone(gameStore.state, quest.id);
+  updateState((state) => {
+    state.player.xp += firstCompletion ? 20 : 5;
+    state.quests[quest.id] = {
+      status: "done",
+      bestScore: Math.max(state.quests[quest.id]?.bestScore ?? 0, score),
+    };
+  });
   questScreen.innerHTML = `<article class="panel">
     <div class="meta"><span>${escapeHtml(quest.name)}</span><span>Zadanie ukończone</span></div>
     <h1>${score === quest.questions.length ? "Bezbłędnie!" : "Dobra wędrówka"}</h1>
@@ -438,7 +383,7 @@ class WorldMapScene extends Phaser.Scene {
     this.drawTerrain();
     this.updateProgress();
     this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
-      if (state.done.kukuczka === undefined) return;
+      if (!isQuestDone(gameStore.state, "kukuczka")) return;
       if (Phaser.Math.Distance.Between(pointer.x, pointer.y, 485, 465) <= 32) this.selectBattle();
     });
   }
@@ -449,7 +394,7 @@ class WorldMapScene extends Phaser.Scene {
     quests.forEach((quest, index) => {
       const position = mapPositions[index] ?? { x: 480, y: 270 };
       const unlocked = level() >= quest.level;
-      const completed = state.done[quest.id] !== undefined;
+      const completed = isQuestDone(gameStore.state, quest.id);
       const marker = this.add.circle(
         position.x,
         position.y,
@@ -493,7 +438,7 @@ class WorldMapScene extends Phaser.Scene {
       }
     });
 
-    const battleUnlocked = state.done.kukuczka !== undefined;
+    const battleUnlocked = isQuestDone(gameStore.state, "kukuczka");
     const battlePosition = { x: 485, y: 465 };
     const battleMarker = this.add.circle(
       battlePosition.x,
@@ -607,6 +552,8 @@ class WorldMapScene extends Phaser.Scene {
   }
 }
 
+gameStore.subscribe(refreshHud);
+showLoadNotice();
 refreshHud();
 renderQuestList();
 let worldMapScene: WorldMapScene | undefined;

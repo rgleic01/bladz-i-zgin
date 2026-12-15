@@ -33,7 +33,8 @@ Goal: a codebase that can carry a real RPG.
       → Loader + test scene (`/?world`), conventions in `content/maps/README.md`. Verified with Tiled 1.12.2.
 - [x] Scene architecture: `BootScene`, `WorldScene`, `BattleScene`, `DialogueScene` (overlay), `ChallengeScene`, `UIScene` (HUD, menus)
       → Scene keys in `src/scenes/keys.ts`, typed cross-scene events in `src/scenes/events.ts`. `ChallengeScene` is a stub until the next item.
-- [ ] Central game state + save system v2 (versioned, with migrations): player stats, inventory, equipment, quests, flags, word-mastery data
+- [x] Central game state + save system v2 (versioned, with migrations): player stats, inventory, equipment, quests, flags, word-mastery data
+      → `src/state/`: `gameStore` (single store, atomic `update()`), save v4 with migrations from the old v1–v3 saves; tests via `npm test`.
 - [ ] Keep the existing reading/quiz/listening code, but move it into `ChallengeScene` task types
 - [ ] Deploy target: Cloudflare Pages (works with a private repo and hosts the LLM proxy later)
 

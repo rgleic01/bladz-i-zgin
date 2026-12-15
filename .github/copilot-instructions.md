@@ -23,7 +23,8 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
   Adding content must never require code changes.
 - Audio: MP3s pre-generated from `/content` by script (neural Polish TTS, several voices) into
   `/public/audio`. Fall back to the browser's speechSynthesis (pl-PL) when a file is missing.
-- Save game in localStorage, with a version number and migrations.
+- All persistent state goes through `gameStore` (`src/state/`), saved to localStorage. Changing the save
+  shape means bumping `SAVE_VERSION`, adding a migration and a test with an old save (`npm test`).
 - Must work on phone and desktop.
 - Use a reliable (non-pixel) font for numbers. The prototype's pixel font garbled the level display.
 

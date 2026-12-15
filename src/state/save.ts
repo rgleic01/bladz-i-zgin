@@ -1,0 +1,229 @@
+/*
+ * Save data: the shape of everything persisted between sessions, plus
+ * loading, validation and migrations. No Phaser or DOM here, so it can be unit tested.
+ *
+ * To change the shape:
+ *   1. bump SAVE_VERSION and update SaveData / newSave(),
+ *   2. add a migration from the previous version to MIGRATIONS,
+ *   3. add a test with a real-looking old save in save.test.ts.
+ */
+
+export const SAVE_VERSION = 4;
+export const SAVE_KEY = "bladz-i-zgin:save";
+/** Keys used by the prototype and the first Vite builds (save versions 1–3). */
+export const LEGACY_KEYS = ["szlak-slow-v3", "szlak-slow-v2", "szlak-slow-v1"] as const;
+
+export type EquipmentSlot = "weapon" | "armour" | "charm";
+export const EQUIPMENT_SLOTS: readonly EquipmentSlot[] = ["weapon", "armour", "charm"];
+
+export type QuestProgress = {
+  status: "active" | "done";
+  /** Best score on the quest's questions, if it has any. */
+  bestScore?: number;
+  /** Free-form step counter for multi-step quests. */
+  step?: number;
+};
+
+/** Spaced-repetition record for one word, keyed by base form (lowercase). */
+export type WordMastery = {
+  /** Leitner-style box: 0 = new/weak; higher = stronger. */
+  box: number;
+  /** When it is next due for review (ms since epoch). */
+  due: number;
+  seen: number;
+  correct: number;
+  wrong: number;
+  lastSeen: number;
+};
+
+export type SaveData = {
+  version: typeof SAVE_VERSION;
+  player: {
+    xp: number;
+    hp: number;
+    stats: { maxHp: number; attack: number; defence: number; speed: number };
+    /** Złoty carried (lost to the upiór on a failed death trial). */
+    gold: number;
+    /** Złoty banked in the skarbiec (never lost). */
+    banked: number;
+  };
+  /** itemId → count. */
+  inventory: Record<string, number>;
+  equipment: Partial<Record<EquipmentSlot, string>>;
+  quests: Record<string, QuestProgress>;
+  /** Story and world flags, e.g. "boss:leszy-defeated": true. */
+  flags: Record<string, boolean | number | string>;
+  words: Record<string, WordMastery>;
+  /** Last kapliczka / position to respawn at; null = map default spawn. */
+  location: { mapKey: string; x: number; y: number } | null;
+  counters: { battlesWon: number };
+  createdAt: number;
+  updatedAt: number;
+};
+
+export const BASE_STATS: SaveData["player"]["stats"] = { maxHp: 30, attack: 5, defence: 3, speed: 5 };
+
+export function newSave(now: number): SaveData {
+  return {
+    version: SAVE_VERSION,
+    player: { xp: 0, hp: BASE_STATS.maxHp, stats: { ...BASE_STATS }, gold: 0, banked: 0 },
+    inventory: {},
+    equipment: {},
+    quests: {},
+    flags: {},
+    words: {},
+    location: null,
+    counters: { battlesWon: 0 },
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Legacy (versions 1–3): { xp, done: {questId: score}, gold?, battlesWon? }
+
+type LegacySave = { version: 3; xp: number; done: Record<string, number>; gold: number; battlesWon: number };
+
+/** Accepts the v1 (prototype), v2 and v3 shapes, which share these fields. */
+function readLegacy(value: unknown): LegacySave | undefined {
+  if (!isRecord(value) || !isCount(value.xp)) return undefined;
+  const done: Record<string, number> = {};
+  if (isRecord(value.done)) {
+    for (const [id, score] of Object.entries(value.done)) if (isCount(score)) done[id] = score;
+  }
+  return {
+    version: 3,
+    xp: value.xp,
+    done,
+    gold: isCount(value.gold) ? value.gold : 0,
+    battlesWon: isCount(value.battlesWon) ? Math.floor(value.battlesWon) : 0,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Migrations: MIGRATIONS[n] turns a version-n save into a version-(n+1) save.
+
+type Migration = (old: Record<string, unknown>, now: number) => Record<string, unknown>;
+
+const MIGRATIONS: Record<number, Migration> = {
+  3: (old, now) => {
+    const legacy = readLegacy(old);
+    if (!legacy) throw new SaveError("Version 3 save is missing its fields.");
+    const save = newSave(now);
+    save.player.xp = legacy.xp;
+    save.player.gold = legacy.gold;
+    save.counters.battlesWon = legacy.battlesWon;
+    for (const [id, score] of Object.entries(legacy.done)) save.quests[id] = { status: "done", bestScore: score };
+    return save;
+  },
+};
+
+export class SaveError extends Error {}
+
+export function migrate(value: unknown, now: number): SaveData {
+  if (!isRecord(value)) throw new SaveError("Save is not an object.");
+  let current: Record<string, unknown> = value;
+  let version = typeof current.version === "number" ? current.version : 3;
+  if (version > SAVE_VERSION) {
+    throw new SaveError(`Save is from a newer version of the game (${version} > ${SAVE_VERSION}).`);
+  }
+  while (version < SAVE_VERSION) {
+    const step = MIGRATIONS[version];
+    if (!step) throw new SaveError(`No migration from save version ${version}.`);
+    current = step(current, now);
+    version += 1;
+    current.version = version;
+  }
+  return sanitize(current, now);
+}
+
+/** Loads a legacy (v1–v3) save, which may not carry a version field. */
+export function migrateLegacy(value: unknown, now: number): SaveData {
+  const legacy = readLegacy(value);
+  if (!legacy) throw new SaveError("Legacy save is missing its fields.");
+  return migrate(legacy, now);
+}
+
+// ---------------------------------------------------------------------------
+// Sanitising: repair a current-version save field by field, so one bad field
+// doesn't cost the player the whole save.
+
+function sanitize(value: Record<string, unknown>, now: number): SaveData {
+  const save = newSave(now);
+  const player = isRecord(value.player) ? value.player : {};
+  const stats = isRecord(player.stats) ? player.stats : {};
+  save.player.stats = {
+    maxHp: positive(stats.maxHp, BASE_STATS.maxHp),
+    attack: count(stats.attack, BASE_STATS.attack),
+    defence: count(stats.defence, BASE_STATS.defence),
+    speed: count(stats.speed, BASE_STATS.speed),
+  };
+  save.player.xp = count(player.xp, 0);
+  save.player.hp = Math.min(count(player.hp, save.player.stats.maxHp), save.player.stats.maxHp);
+  save.player.gold = count(player.gold, 0);
+  save.player.banked = count(player.banked, 0);
+
+  for (const [id, n] of entries(value.inventory)) if (isCount(n) && n > 0) save.inventory[id] = Math.floor(n);
+
+  const equipment = isRecord(value.equipment) ? value.equipment : {};
+  for (const slot of EQUIPMENT_SLOTS) {
+    const item = equipment[slot];
+    if (typeof item === "string" && item) save.equipment[slot] = item;
+  }
+
+  for (const [id, quest] of entries(value.quests)) {
+    if (!isRecord(quest) || (quest.status !== "active" && quest.status !== "done")) continue;
+    const progress: QuestProgress = { status: quest.status };
+    if (isCount(quest.bestScore)) progress.bestScore = quest.bestScore;
+    if (isCount(quest.step)) progress.step = Math.floor(quest.step);
+    save.quests[id] = progress;
+  }
+
+  for (const [id, flag] of entries(value.flags)) {
+    if (typeof flag === "boolean" || typeof flag === "string" || (typeof flag === "number" && Number.isFinite(flag))) {
+      save.flags[id] = flag;
+    }
+  }
+
+  for (const [id, word] of entries(value.words)) {
+    if (!isRecord(word)) continue;
+    save.words[id] = {
+      box: count(word.box, 0),
+      due: count(word.due, now),
+      seen: count(word.seen, 0),
+      correct: count(word.correct, 0),
+      wrong: count(word.wrong, 0),
+      lastSeen: count(word.lastSeen, 0),
+    };
+  }
+
+  const location = value.location;
+  if (isRecord(location) && typeof location.mapKey === "string" && isFiniteNumber(location.x) && isFiniteNumber(location.y)) {
+    save.location = { mapKey: location.mapKey, x: location.x, y: location.y };
+  }
+
+  const counters = isRecord(value.counters) ? value.counters : {};
+  save.counters.battlesWon = Math.floor(count(counters.battlesWon, 0));
+  save.createdAt = count(value.createdAt, now);
+  save.updatedAt = count(value.updatedAt, now);
+  return save;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+function isCount(value: unknown): value is number {
+  return isFiniteNumber(value) && value >= 0;
+}
+function count(value: unknown, fallback: number): number {
+  return isCount(value) ? value : fallback;
+}
+function positive(value: unknown, fallback: number): number {
+  return isFiniteNumber(value) && value > 0 ? value : fallback;
+}
+function entries(value: unknown): [string, unknown][] {
+  return isRecord(value) ? Object.entries(value) : [];
+}
