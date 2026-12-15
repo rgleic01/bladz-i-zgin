@@ -12,7 +12,18 @@ export type EnemyContent = EnemyDef & {
   companions?: string[];
   /** Save flag set when this enemy is beaten (story bosses), e.g. "a1-leszy-defeated". */
   defeatFlag?: string;
+  /**
+   * Grows with the player (the upiór is your own corpse). For each enemy stat, the
+   * player stats it follows and a factor: the stat rises by factor × what the player
+   * has gained over a fresh level-1 character with the starter weapon. The player's
+   * "attack" counts the main weapon's power. E.g. { "hp": { "attack": 4 } }. See mirrorPlayer().
+   */
+  mirror?: Partial<Record<MirrorStat, Partial<Record<MirrorStat, number>>>>;
 };
+
+/** Enemy stat on the left of a mirror rule, player stat on the right (maxHp ↔ hp). */
+export type MirrorStat = "hp" | "attack" | "defence" | "speed";
+export const MIRROR_STATS: readonly MirrorStat[] = ["hp", "attack", "defence", "speed"];
 
 export type StatKey = "maxHp" | "attack" | "defence" | "speed";
 export type Stats = Record<StatKey, number>;
@@ -104,6 +115,12 @@ function validate(): void {
     for (const type of enemy.weaknesses) if (!damageTypeById.has(type)) fail(`enemy ${enemy.id} has unknown weakness ${type}`);
     for (const drop of enemy.loot) if (!itemById.has(drop.item)) fail(`enemy ${enemy.id} drops unknown item ${drop.item}`);
     for (const id of enemy.companions ?? []) if (!enemyById.has(id)) fail(`enemy ${enemy.id} has unknown companion ${id}`);
+    for (const [stat, sources] of Object.entries(enemy.mirror ?? {})) {
+      if (!MIRROR_STATS.includes(stat as MirrorStat)) fail(`enemy ${enemy.id} mirrors unknown stat ${stat}`);
+      for (const [from, factor] of Object.entries(sources ?? {})) {
+        if (!MIRROR_STATS.includes(from as MirrorStat) || !(factor >= 0)) fail(`enemy ${enemy.id} has a bad mirror ${stat} ← ${from}`);
+      }
+    }
   }
 }
 

@@ -1,7 +1,7 @@
 import type { DeepReadonly, GameStore } from "../state/GameStore";
-import { battleWeapons, effectiveStats, gainXp, slotOf, syncPlayer, type LevelUp } from "../progression/stats";
+import { baseStats, battleWeapons, effectiveStats, gainXp, slotOf, syncPlayer, type LevelUp } from "../progression/stats";
 import type { SaveData } from "../state/save";
-import { battleContent, enemyById, itemById, skillById, type EnemyContent } from "./content";
+import { battleContent, enemyById, itemById, MIRROR_STATS, skillById, type EnemyContent, type MirrorStat, type Stats } from "./content";
 import type { AttackDef, BattleResult, BattleSetup, ItemDef } from "./engine";
 
 /*
@@ -44,8 +44,40 @@ export function encounterEnemies(enemyId: string): EnemyContent[] {
   return [leader, ...(leader.companions ?? []).map((id) => enemyById.get(id) as EnemyContent)];
 }
 
+type MirrorStats = Record<MirrorStat, number>;
+
+/** What mirrored enemies compare against: player stats, with attack including the main weapon's power. */
+function mirrorStats(stats: Stats, weaponPower: number): MirrorStats {
+  return { hp: stats.maxHp, attack: stats.attack + weaponPower, defence: stats.defence, speed: stats.speed };
+}
+
+/** A fresh character: level-1 stats and the first starter main weapon. */
+function freshMirrorStats(): MirrorStats {
+  const weapon = battleContent.player.starterWeapons.map((id) => itemById.get(id)).find((item) => item?.kind === "weapon" && !item.sidearm);
+  return mirrorStats(baseStats(1), weapon?.kind === "weapon" ? weapon.power : 0);
+}
+
+/**
+ * An enemy with a `mirror` grows with the player: each stat rises by the sum of
+ * factor × the player's gain over a fresh character in the stats it follows.
+ * Never weaker than its content stats.
+ */
+export function mirrorPlayer(enemy: EnemyContent, state: DeepReadonly<SaveData>): EnemyContent {
+  if (!enemy.mirror) return enemy;
+  const main = battleWeapons(state).find((weapon) => !weapon.sidearm);
+  const now = mirrorStats(effectiveStats(state), main?.power ?? 0);
+  const fresh = freshMirrorStats();
+  const grown = { hp: enemy.hp, attack: enemy.attack, defence: enemy.defence, speed: enemy.speed };
+  for (const stat of MIRROR_STATS) {
+    let gain = 0;
+    for (const [from, factor] of Object.entries(enemy.mirror[stat] ?? {}) as [MirrorStat, number][]) gain += factor * (now[from] - fresh[from]);
+    grown[stat] += Math.max(0, Math.round(gain));
+  }
+  return { ...enemy, ...grown };
+}
+
 export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>): BattleSetup {
-  const enemies = encounterEnemies(enemyId);
+  const enemies = encounterEnemies(enemyId).map((enemy) => mirrorPlayer(enemy, state));
   // The equipped weapon first, then the bow (a sidearm, always usable if owned).
   const weapons: AttackDef[] = battleWeapons(state).map(({ id, name, type, power, hits }) => ({ id, name, type, power, hits }));
   const items: { def: ItemDef; count: number }[] = [];

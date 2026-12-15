@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { GameStore, type KeyValueStorage } from "../state/GameStore";
 import { enemyById } from "./content";
 import { Battle } from "./engine";
-import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit, weaknessFlag } from "./session";
+import { equip } from "../progression/inventory";
+import { LEVELS } from "../progression/content";
+import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit, mirrorPlayer, weaknessFlag } from "./session";
 
 class MemoryStorage implements KeyValueStorage {
   private readonly items = new Map<string, string>();
@@ -85,5 +87,48 @@ describe("session", () => {
     });
     expect(store.state.player.hp).toBe(store.state.player.stats.maxHp);
     expect(store.state.flags[weaknessFlag("wilk", "luk")]).toBe(true);
+  });
+});
+
+describe("mirrorPlayer (the upiór grows with you)", () => {
+  const upior = enemyById.get("upior");
+  if (!upior) throw new Error("content has no upior");
+
+  it("leaves a fresh character's upiór at its content stats, and other enemies always", () => {
+    const store = newStore();
+    ensureStarterKit(store);
+    expect(mirrorPlayer(upior, store.state)).toEqual(upior);
+    expect(buildBattleSetup("upior", store.state).enemies[0]).toEqual(upior);
+    const wilk = enemyById.get("wilk");
+    store.update((state) => void (state.player.xp = LEVELS[5].xp));
+    expect(wilk && mirrorPlayer(wilk, store.state)).toBe(wilk);
+  });
+
+  it("follows the player's gains over a fresh character, as content/enemies.json says", () => {
+    const store = newStore();
+    ensureStarterKit(store);
+    store.update((state) => {
+      state.player.xp = LEVELS[2].xp; // level 3: 38 HP, attack 6, defence 4, speed 6
+      Object.assign(state.inventory, { topor: 1, przeszywanica: 1, "wilczy-kiel": 1 });
+      state.equipment = { weapon: "topor", armour: "przeszywanica", charm: "wilczy-kiel" };
+    });
+    // vs fresh (30 HP, attack 5 + sword 5, defence 3, speed 5):
+    // HP +14 (44), attack +4 (7 + axe 7), defence +3 (6), speed +1 (6 - 1 + 1).
+    const grown = mirrorPlayer(upior, store.state);
+    expect(grown.hp).toBe(upior.hp + Math.round(3.5 * 4));
+    expect(grown.attack).toBe(upior.attack + Math.round(1 * 3 + 0.15 * 14));
+    expect(grown.defence).toBe(upior.defence);
+    expect(grown.speed).toBe(upior.speed + 1);
+    expect(buildBattleSetup("upior", store.state).enemies[0].hp).toBe(grown.hp);
+  });
+
+  it("never shrinks below its content stats", () => {
+    const store = newStore();
+    ensureStarterKit(store);
+    store.update((state) => {
+      state.inventory.topor = 1; // speed -1
+    });
+    equip(store, "topor");
+    expect(mirrorPlayer(upior, store.state).speed).toBe(upior.speed);
   });
 });

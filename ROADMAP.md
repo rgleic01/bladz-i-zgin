@@ -106,7 +106,7 @@ Death ("Zgiń")
 - [x] Fail → respawn at last kapliczka; carried grosze stay with the corpse, which rises as an upiór
       at the death spot (stats scaled from the player's gear); defeat it to recover the grosze;
       die again first → grosze lost permanently
-      → Corpse kept in flag `corpse`; upiór enemy `upior` has fixed stats for now (scaling from gear: TODO once equipment lands).
+      → Corpse kept in flag `corpse`. The upiór grows with the player (`mirror` in `content/enemies.json`, `mirrorPlayer()` in `src/battle/session.ts`): HP follows your attack + weapon power, its attack follows your defence and max HP. Balance bands in `balance.test.ts`: from a fresh level 1 to level 6 in shop gear, only attacking wins 25–70%, using its weaknesses wins 90%+.
 - [ ] Skarbiec in the village: bank grosze to protect them
 - [x] XP, items and quest progress are never lost
       → `src/death/neverLost.test.ts` walks a death (lost battle, then trial passed / failed / none, then a reload). WorldScene settles every death through `settleDeath()`. Only consumables used in the fight and, on a failed trial, the carried grosze go.

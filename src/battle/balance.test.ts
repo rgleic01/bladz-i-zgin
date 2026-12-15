@@ -190,3 +190,36 @@ describe("Area 1 balance (leszy at level 3)", () => {
     expect(Math.max(shop.naive, shop.smart)).toBeGreaterThanOrEqual(0.75);
   });
 });
+
+/** Level 6, every piece of village shop gear: well past Area 1. */
+const level6ShopGear: Character = (store) => {
+  level3ShopGear(store);
+  store.update((state) => {
+    state.player.xp = LEVELS[5].xp;
+    state.player.hp = 1000;
+  });
+};
+
+describe("upiór (your corpse) grows with you", () => {
+  const characters = { "L1 fresh": freshLevel1, "L3 starter": level3StarterGear, "L3 axe": level3Axe, "L3 shop": level3ShopGear, "L6 shop": level6ShopGear };
+  const rates = Object.fromEntries(
+    Object.entries(characters).map(([name, character]) => [name, { naive: winRate("upior", naive, character), smart: winRate("upior", smart, character) }]),
+  );
+
+  it("prints the current win rates", () => {
+    console.table(rates);
+  });
+
+  it("stays a real threat at every level if you only attack, and is won by using its weaknesses", () => {
+    for (const [name, rate] of Object.entries(rates)) {
+      expect(rate.naive, `${name} naive`).toBeGreaterThanOrEqual(0.25);
+      expect(rate.naive, `${name} naive`).toBeLessThanOrEqual(0.7);
+      expect(rate.smart, `${name} smart`).toBeGreaterThanOrEqual(0.9);
+    }
+  });
+
+  it("feels about the same at every level (gear doesn't trivialise it)", () => {
+    const naive = Object.values(rates).map((rate) => rate.naive);
+    expect(Math.max(...naive) - Math.min(...naive)).toBeLessThanOrEqual(0.3);
+  });
+});

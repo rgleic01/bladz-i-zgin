@@ -5,7 +5,7 @@
     "companions: extra enemies that join the fight (e.g. wolves hunt in pairs).",
     "sprite: a 16×16 frame in a DawnLike sheet under public/assets/dawnlike (frame = row × 8 + column).",
     "defeatFlag: story flag set when the enemy is beaten (the leszy opens the Area 1 gate challenge).",
-    "upior: rises from the player's corpse after a failed Nawia trial and carries their grosze (content/death.json); not placed on maps. Unsure: \"Wysysanie sił\" as an attack name.",
+    "upior: rises from the player's corpse after a failed Nawia trial and carries their grosze (content/death.json); not placed on maps. It grows with the player (\"mirror\"): HP with the player's attack + weapon power, attack with the player's defence and max HP, so the fight feels the same at every level (balance.test.ts: about half the fights lost by just attacking, nearly all won by using its weaknesses). Unsure: \"Wysysanie sił\" as an attack name.",
     "Stats are tuned by src/battle/balance.test.ts (win-rate bands for a fresh level-1 character); retune after playtesting. The leszy's weaknesses are reachable with the starting skills (Pochodnia, Żelazna podkowa); the axe comes from the shop."
   ],
   "enemies": [
@@ -69,7 +69,8 @@
       "id": "upior",
       "name": "Upiór",
       "sprite": {"sheet": "Characters/Undead0.png", "frame": 16},
-      "hp": 30, "attack": 4, "defence": 1, "speed": 7, "shield": 2,
+      "hp": 40, "attack": 6, "defence": 1, "speed": 7, "shield": 3,
+      "mirror": { "hp": { "attack": 3.5 }, "attack": { "defence": 1, "hp": 0.15 }, "speed": { "speed": 1 } },
       "weaknesses": ["srebro", "ogien", "swiatlo"],
       "attacks": [
         {"name": "Zimny dotyk", "type": "chlod", "power": 5, "weight": 2},
