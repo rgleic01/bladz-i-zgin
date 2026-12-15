@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { on } from "./events";
+import { helpContent } from "./HelpScene";
 import { SceneKey } from "./keys";
 
 /**
@@ -33,6 +34,23 @@ export class UIScene extends Phaser.Scene {
         strokeThickness: 4,
       })
       .setOrigin(1, 0);
+    // Corner hint, also a tap target on phones.
+    const hint = this.add
+      .text(12, this.scale.height - 10, helpContent.hudHint, {
+        color: "#b8c7c4",
+        fontFamily: "Nunito, sans-serif",
+        fontSize: "14px",
+        stroke: "#10252b",
+        strokeThickness: 4,
+        padding: { x: 4, y: 4 },
+      })
+      .setOrigin(0, 1)
+      .setAlpha(0.8)
+      .setInteractive({ useHandCursor: true });
+    hint.on("pointerdown", () => {
+      if (this.scene.isActive(SceneKey.World)) this.scene.launch(SceneKey.Help, { returnTo: SceneKey.World });
+    });
+    this.scale.on(Phaser.Scale.Events.RESIZE, (size: Phaser.Structs.Size) => hint.setY(size.height - 10));
     on(this, "ui:status", (text) => this.status?.setText(text));
     on(this, "ui:notice", (text) => {
       const notice = this.notice;

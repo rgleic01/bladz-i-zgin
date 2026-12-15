@@ -12,6 +12,7 @@ import { QuestDirector, tileOf } from "../world/QuestDirector";
 import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
 import { npcById, npcs as npcContent, questById } from "../quests/content";
 import { currentStep } from "../quests/engine";
+import { HELP_SEEN_FLAG, helpContent } from "./HelpScene";
 import { enemyById } from "../battle/content";
 import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
@@ -206,6 +207,14 @@ export class WorldScene extends Phaser.Scene {
     keyboard.on("keydown-E", () => this.interact());
     keyboard.on("keydown-SPACE", () => this.interact());
     keyboard.on("keydown-Q", () => this.scene.launch(SceneKey.QuestLog, { returnTo: SceneKey.World }));
+    keyboard.on("keydown-H", () => this.scene.launch(SceneKey.Help, { returnTo: SceneKey.World }));
+    // First time in the world: show how to play once.
+    if (helpContent.showOnFirstVisit && !gameStore.state.flags[HELP_SEEN_FLAG]) {
+      gameStore.update((draft) => {
+        draft.flags[HELP_SEEN_FLAG] = true;
+      });
+      this.time.delayedCall(300, () => this.scene.launch(SceneKey.Help, { returnTo: SceneKey.World }));
+    }
     on(this, "quest:replay", (questId) => {
       const quest = questById.get(questId);
       const step = quest && currentStep(gameStore.state, quest);

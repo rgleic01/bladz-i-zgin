@@ -10,6 +10,7 @@ export const SceneKey = {
   Inventory: "Inventory",
   QuestPanel: "QuestPanel",
   QuestLog: "QuestLog",
+  Help: "Help",
   /** Legacy quest-node map from the prototype; replaced by World in Phase 1. */
   WorldMap: "WorldMap",
 } as const;

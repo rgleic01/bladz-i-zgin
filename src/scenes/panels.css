@@ -191,3 +191,12 @@
 .quest-log-row strong { display: block; }
 .quest-log-row.done { opacity: 0.6; }
 .quest-log-step { margin: 4px 0 0; }
+
+/* How to play (H) */
+.help-panel h3 { margin: 18px 0 6px; }
+.help-panel h3 .help-en { font-weight: 400; margin: 2px 0 0; }
+.help-row { display: grid; grid-template-columns: 150px 1fr; gap: 2px 14px; padding: 6px 0; border-bottom: 1px solid var(--line, #31474d); }
+.help-row.no-keys { grid-template-columns: 1fr; }
+.help-keys { font-family: Nunito, sans-serif; font-weight: 800; color: var(--gold); white-space: nowrap; }
+.help-en { color: var(--muted); font-size: 13px; display: block; }
+@media (max-width: 560px) { .help-row { grid-template-columns: 1fr; } }

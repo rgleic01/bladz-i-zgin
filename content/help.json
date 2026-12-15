@@ -1,0 +1,62 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "How-to-play screen (H). Each line has the Polish text and an English gloss shown smaller under it.",
+    "Keys are shown as written; 'Spacja' and 'Esc' are the usual Polish names of the keys.",
+    "Check: 'kapliczka' vs 'kapliczki' forms, 'tarcza' for the enemy's guard bar, 'przełamać tarczę' as the verb for a shield break."
+  ],
+  "title": "Jak grać",
+  "close": "Zamknij",
+  "hudHint": "H · Jak grać",
+  "showOnFirstVisit": true,
+  "sections": [
+    {
+      "title": "Sterowanie",
+      "en": "Controls",
+      "items": [
+        { "keys": "Strzałki / W A S D", "text": "Chodzenie", "en": "Walk" },
+        { "keys": "E / Spacja", "text": "Rozmowa, podnoszenie rzeczy, odpoczynek przy kapliczce", "en": "Talk, pick things up, rest at a shrine" },
+        { "keys": "Q", "text": "Dziennik zadań", "en": "Quest log" },
+        { "keys": "I", "text": "Ekwipunek", "en": "Inventory" },
+        { "keys": "H", "text": "Ta pomoc", "en": "This help" },
+        { "keys": "Esc", "text": "Zamknięcie okna", "en": "Close a window" }
+      ]
+    },
+    {
+      "title": "Zadania i słuchanie",
+      "en": "Quests and listening",
+      "items": [
+        { "keys": "!", "text": "Ta osoba ma dla ciebie zadanie.", "en": "This person has a quest for you." },
+        { "keys": "?", "text": "Tu czeka kolejny krok twojego zadania.", "en": "The next step of your quest is here." },
+        { "text": "Ludzie mówią, a tekst jest ukryty. Najpierw słuchaj; tekst możesz odsłonić, jeśli utkniesz.", "en": "People speak and the text is hidden. Listen first; you can reveal the text if you get stuck." },
+        { "text": "Wskazówki trzeba zapamiętać i odnaleźć miejsce na mapie. Kto nie odsłoni tekstu i nie pobłądzi, dostaje premię.", "en": "Remember the directions and find the place on the map. No revealed text and no wrong turns earn a bonus." },
+        { "text": "Zadania dają najwięcej groszy, doświadczenia i dobrego sprzętu.", "en": "Quests give the most grosze, experience and good gear." }
+      ]
+    },
+    {
+      "title": "Walka",
+      "en": "Battle",
+      "items": [
+        { "text": "Potwory widać na mapie i krążą po okolicy. Walka zaczyna się, gdy na któregoś wpadniesz, więc możesz je też omijać.", "en": "Monsters are visible on the map and roam around. A fight starts when you bump into one, so you can also go around them." },
+        { "keys": "Strzałki, Enter", "text": "Wybór akcji: atak, umiejętności, przedmioty, obrona, ucieczka.", "en": "Choose an action: attack, skills, items, defend, flee." },
+        { "text": "Każdy potwór ma słabości. Trafiaj w nie, żeby przełamać jego tarczę i go ogłuszyć.", "en": "Every monster has weaknesses. Hit them to break its shield and stun it." },
+        { "text": "Umiejętności kosztują energię. Obrona zmniejsza obrażenia.", "en": "Skills cost energy. Defending reduces damage." }
+      ]
+    },
+    {
+      "title": "Kapliczki i śmierć",
+      "en": "Shrines and death",
+      "items": [
+        { "text": "Przy kapliczce odzyskujesz siły i tam wracasz po śmierci.", "en": "At a shrine you recover, and you come back there after death." },
+        { "text": "Po śmierci Weles sprawdza, czy rozumiesz słowa, które ci umknęły. Jeśli przegrasz, twoje grosze zostają przy ciele, a ciało wstaje jako upiór. Pokonaj go, żeby je odzyskać.", "en": "After death Weles tests the words you missed. If you fail, your grosze stay with your body and it rises as an upiór. Beat it to get them back." }
+      ]
+    },
+    {
+      "title": "Dalsza droga",
+      "en": "The way on",
+      "items": [
+        { "text": "Żeby opuścić krainę, trzeba pokonać jej strażnika i zdać próbę z tego, czego się tu nauczysz.", "en": "To leave an area, beat its guardian and pass a test on what you learned there." }
+      ]
+    }
+  ]
+}
