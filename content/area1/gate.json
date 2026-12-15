@@ -1,0 +1,522 @@
+{
+  "_notes": [
+    "Area 1 gate challenge ('Próba mgły'). After the leszy falls, a wall of mist blocks the exit to the bagna. Voices in the mist (some sound like the villagers) speak; the player must understand them to pass. Schema and rules: content/area1/README.md.",
+    "Each attempt draws a fresh set from the bank: 6 listening + 2 vocab + 2 grammar = 10 items, pass with 8 correct (80%, ROADMAP). Listening is always the majority (pillar 2).",
+    "Items reuse Area 1 vocabulary and structures: directions and imperatives, time expressions (o świcie, po zmroku, trzy dni temu), the conditional (gdybym…), aspect pairs (pić/wypić, ostrzyć/naostrzyć), 'nie wolno', 'niech', przy/za/do + case.",
+    "answers[0] is the correct answer; the panel shuffles. Listening and vocab answers are in English; grammar answers are Polish forms.",
+    "Listening lines are standalone (not tied to the quest timeline), but use the same world: the gate, the bog, the forge, Bartek and Kasia. Mist voices deliberately borrow the villagers' voices, which is meant to be unsettling.",
+    "No line uses a gendered form for the player."
+  ],
+  "id": "a1-gate",
+  "area": "wies-i-puszcza",
+  "title": "Próba mgły",
+  "titleEn": "The trial of the mist",
+  "level": "B1",
+  "location": { "map": "forest", "x": 43, "y": 6, "w": 1, "h": 2, "exit": "to-bagna" },
+  "requires": {
+    "flags": ["a1-leszy-defeated"],
+    "quests": [],
+    "_note": "ROADMAP: gate = boss defeated + challenge passed. Requiring all five quests too is a design choice; left empty so the player can attempt the gate without them (the bank still tests their material)."
+  },
+  "draw": { "listening": 6, "vocab": 2, "grammar": 2 },
+  "passCorrect": 8,
+  "onPass": { "setFlags": ["a1-gate-passed"], "unlockExit": "to-bagna" },
+  "onFail": {
+    "_design": "No penalty beyond time: the player can retry at once with a new draw. Every missed item's keyPhrase / word goes into word mastery (and into Weles's death trial).",
+    "retry": "immediate"
+  },
+  "rewards": { "zloty": 60, "xp": 80, "items": [{ "item": "miod", "count": 2 }] },
+  "intro": [
+    {
+      "id": "a1-gate-intro-01",
+      "voice": "creature",
+      "text": "Mgła nie przepuszcza nikogo, kto nie umie słuchać.",
+      "en": "The mist lets no one through who cannot listen.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-intro-02",
+      "voice": "creature",
+      "text": "Słuchaj więc głosów z lasu. Jeśli je zrozumiesz, droga się otworzy.",
+      "en": "So listen to the voices of the forest. If you understand them, the way will open.",
+      "reviewed": false
+    }
+  ],
+  "outro": {
+    "pass": {
+      "id": "a1-gate-pass",
+      "voice": "creature",
+      "text": "Słyszysz las. Możesz iść dalej. Bagna już czekają.",
+      "en": "You hear the forest. You may go on. The marshes are waiting.",
+      "reviewed": false
+    },
+    "fail": {
+      "id": "a1-gate-fail",
+      "voice": "creature",
+      "text": "Jeszcze błądzisz. Wracaj do lasu i słuchaj uważniej.",
+      "en": "You are still wandering. Go back to the forest and listen more carefully.",
+      "_note": "„błądzić” echoes the game title (Błądź i Zgiń).",
+      "reviewed": false
+    }
+  },
+  "items": [
+    {
+      "id": "a1-gate-l01",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l01",
+        "voice": "old-woman",
+        "text": "Nie idź za światłem nad bagnem. Ono nie prowadzi do domu, tylko w głęboką wodę.",
+        "en": "Don't follow the light over the bog. It doesn't lead home, only into deep water."
+      },
+      "prompt": "What is the warning?",
+      "answers": [
+        "The light over the bog leads into deep water",
+        "The light over the bog shows the way home",
+        "Don't cross the bog without a light",
+        "The water near the house is deep"
+      ],
+      "explanation": "„Nie prowadzi do domu, tylko w głęboką wodę” = it doesn't lead home, only into deep water.",
+      "keyPhrase": "nie prowadzi do domu, tylko w głęboką wodę",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l02",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l02",
+        "voice": "guard",
+        "text": "Bramę zamykam o zachodzie słońca. Kto przyjdzie później, poczeka do świtu, choćby nie wiem jak prosił.",
+        "en": "I close the gate at sunset. Whoever comes later waits till dawn, however much they beg."
+      },
+      "prompt": "What happens if you come back after sunset?",
+      "answers": [
+        "You wait outside until dawn, whatever you say",
+        "The guard lets you in if you ask nicely",
+        "The gate is opened once more at midnight",
+        "You have to fetch the sołtys to open it"
+      ],
+      "explanation": "„Poczeka do świtu, choćby nie wiem jak prosił” = will wait till dawn, no matter how much he begs.",
+      "keyPhrase": "choćby nie wiem jak prosił",
+      "_note": "„choćby nie wiem jak prosił” is colloquial but standard; it is above B1, so the question hinges on „poczeka do świtu”, which is B1.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l03",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l03",
+        "voice": "man-deep",
+        "text": "Gdybym wiedział, że Bartek pójdzie sam, zatrzymałbym go siłą.",
+        "en": "If I had known Bartek would go alone, I'd have stopped him by force."
+      },
+      "prompt": "What does the speaker tell us?",
+      "answers": [
+        "He didn't know Bartek was going alone",
+        "He tried to stop Bartek by force",
+        "He went part of the way with Bartek",
+        "He knew Bartek's plan but said nothing"
+      ],
+      "explanation": "„Gdybym wiedział…, zatrzymałbym go” is an unreal conditional: he did NOT know, so he did NOT stop him.",
+      "keyPhrase": "Gdybym wiedział",
+      "_note": "Polish uses the same conditional for present and past unreal situations; context makes it past here. Translation 'If I had known' is correct.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l04",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l04",
+        "voice": "old-man",
+        "text": "Weź ze sobą chleb i żelazny nóż. Chleb na drogę, a nóż na wszelki wypadek.",
+        "en": "Take bread and an iron knife with you. Bread for the road, and the knife just in case."
+      },
+      "prompt": "Why should you take the knife?",
+      "answers": [
+        "Just in case",
+        "To cut the bread on the way",
+        "To mark the trees along the road",
+        "To give it to the blacksmith"
+      ],
+      "explanation": "„Nóż na wszelki wypadek” = the knife just in case. The bread is „na drogę” (for the road).",
+      "keyPhrase": "na wszelki wypadek",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l05",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l05",
+        "voice": "old-woman",
+        "text": "Jak będziesz przechodzić przez mostek, nie patrz w wodę. Ktoś tam może patrzeć na ciebie.",
+        "en": "When you cross the little bridge, don't look into the water. Someone down there may be looking at you."
+      },
+      "prompt": "Why shouldn't you look into the water?",
+      "answers": [
+        "Something in the water might be looking back at you",
+        "You might fall off the bridge",
+        "The water is too dark to see the bottom",
+        "Your reflection will show you your death"
+      ],
+      "explanation": "„Ktoś tam może patrzeć na ciebie” = someone there may be looking at you. The last option sounds like folklore, but she doesn't say it.",
+      "keyPhrase": "Ktoś tam może patrzeć na ciebie",
+      "_note": "„Jak będziesz przechodzić” (będziesz + infinitive) is used on purpose: it is gender-neutral, unlike „będziesz przechodził/przechodziła”.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l06",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l06",
+        "voice": "man-deep",
+        "text": "Wypił trzy kufle piwa i wyszedł bez słowa. Nawet nie zapłacił.",
+        "en": "He drank three mugs of beer and walked out without a word. He didn't even pay."
+      },
+      "prompt": "What did the man do?",
+      "answers": [
+        "Drank three mugs and left without a word or paying",
+        "Drank three mugs, paid and left",
+        "Ordered three mugs but left before drinking",
+        "Left after the third mug, saying goodbye"
+      ],
+      "explanation": "„Wypił” (perfective: drank up), „wyszedł bez słowa” (left without a word), „nawet nie zapłacił” (didn't even pay).",
+      "keyPhrase": "wyszedł bez słowa",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l07",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l07",
+        "voice": "man-gruff",
+        "text": "Siekierę naostrzę ci do jutra rana. Wcześniej nie dam rady, mam za dużo roboty.",
+        "en": "I'll sharpen your axe by tomorrow morning. I can't do it sooner, I've got too much work."
+      },
+      "prompt": "When will the axe be ready?",
+      "answers": [
+        "By tomorrow morning",
+        "Right now, while you wait",
+        "Tonight, after his work",
+        "In a few days"
+      ],
+      "explanation": "„Naostrzę ci do jutra rana” = I'll have it sharpened by tomorrow morning; „wcześniej nie dam rady” = I can't manage it earlier.",
+      "keyPhrase": "do jutra rana",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l08",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l08",
+        "voice": "child",
+        "text": "Pobawisz się ze mną? Mama mówi, że nie wolno mi wychodzić za palisadę. Ale ty możesz mnie wyprowadzić.",
+        "en": "Will you play with me? Mum says I'm not allowed to go outside the palisade. But you can take me out."
+      },
+      "prompt": "What does the child want?",
+      "answers": [
+        "For you to take them outside the palisade",
+        "To play by the well inside the village",
+        "For you to find their mother",
+        "To be walked home before dark"
+      ],
+      "explanation": "„Nie wolno mi wychodzić za palisadę. Ale ty możesz mnie wyprowadzić” = I'm not allowed out, but you can take me out. (A child in the mist asking to be led out… don't.)",
+      "keyPhrase": "ty możesz mnie wyprowadzić",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l09",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l09",
+        "voice": "creature",
+        "text": "Szukasz drogi? Wszystkie ścieżki prowadzą tu w to samo miejsce. Do mnie.",
+        "en": "Looking for the way? All the paths here lead to the same place. To me."
+      },
+      "prompt": "What is the voice saying?",
+      "answers": [
+        "Every path leads back to it, so you are going in circles",
+        "There is only one path out of the forest",
+        "It will show you the way out",
+        "All the paths lead back to the village"
+      ],
+      "explanation": "„Wszystkie ścieżki prowadzą… w to samo miejsce. Do mnie” = all paths lead to the same place: to me.",
+      "keyPhrase": "w to samo miejsce. Do mnie",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l10",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l10",
+        "voice": "old-man",
+        "text": "Na rozstajach skręć w lewo, a potem idź wzdłuż strumienia, aż dojdziesz do starego młyna. Tam zapytaj o drogę.",
+        "en": "At the crossroads turn left, then walk along the stream until you reach the old mill. Ask for the way there."
+      },
+      "prompt": "What do you do after turning left at the crossroads?",
+      "answers": [
+        "Walk along the stream to the old mill",
+        "Cross the stream and look for the mill",
+        "Ask for the way at the crossroads",
+        "Turn right again at the mill"
+      ],
+      "explanation": "„Idź wzdłuż strumienia, aż dojdziesz do starego młyna” = walk along the stream until you reach the old mill. You ask for directions at the mill, not at the crossroads.",
+      "keyPhrase": "wzdłuż strumienia",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l11",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l11",
+        "voice": "woman",
+        "text": "Obiecał, że wróci na kolację. Zupa stoi na stole już trzeci dzień.",
+        "en": "He promised he'd be back for supper. The soup has been standing on the table for three days now."
+      },
+      "prompt": "What can you work out?",
+      "answers": [
+        "He has been gone for three days and she still keeps his supper",
+        "He came back for supper three days ago",
+        "She has cooked soup for three days for guests",
+        "He will be back for supper in three days"
+      ],
+      "explanation": "He promised to come back for supper, and the soup has stood there „już trzeci dzień” (for the third day now): he hasn't come back, and she is still waiting.",
+      "keyPhrase": "już trzeci dzień",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l12",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l12",
+        "voice": "guard",
+        "text": "Widziałem go wczoraj o świcie. Szedł w stronę bagien i ani razu się nie obejrzał.",
+        "en": "I saw him yesterday at dawn. He was walking towards the marshes and didn't look back once."
+      },
+      "prompt": "When and where was the man seen?",
+      "answers": [
+        "Yesterday at dawn, heading towards the marshes",
+        "Yesterday at dusk, coming back from the marshes",
+        "This morning at dawn, by the bridge",
+        "Yesterday, walking back to the village"
+      ],
+      "explanation": "„Wczoraj o świcie” = yesterday at dawn; „szedł w stronę bagien” = he was walking towards the marshes.",
+      "keyPhrase": "w stronę bagien",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l13",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l13",
+        "voice": "old-woman",
+        "text": "Gdyby ktoś zawołał cię w lesie po imieniu, nie odpowiadaj. Najpierw zobacz, kto to jest.",
+        "en": "If someone calls you by name in the forest, don't answer. First see who it is."
+      },
+      "prompt": "What should you do if someone calls your name in the forest?",
+      "answers": [
+        "Not answer until you have seen who it is",
+        "Answer, and then go to see who it is",
+        "Run back to the village at once",
+        "Call their name back"
+      ],
+      "explanation": "„Nie odpowiadaj. Najpierw zobacz, kto to jest” = don't answer; first see who it is.",
+      "keyPhrase": "nie odpowiadaj",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-l14",
+      "type": "listening",
+      "line": {
+        "id": "a1-gate-l14",
+        "voice": "man",
+        "text": "Za trzy skóry dam ci dwanaście złotych. Za cztery piętnaście, ani grosza więcej.",
+        "en": "For three pelts I'll give you twelve złoty. For four, fifteen, not a grosz more."
+      },
+      "prompt": "How much will he pay for four pelts?",
+      "answers": [
+        "15 złoty",
+        "12 złoty",
+        "16 złoty",
+        "20 złoty"
+      ],
+      "explanation": "„Za cztery piętnaście” = for four, fifteen. Twelve (dwanaście) is the price for three.",
+      "keyPhrase": "Za cztery piętnaście",
+      "_note": "Uses grosz as the small coin. Historically the grosz predates the złoty in Poland, so it is fine as flavour.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v01",
+      "type": "vocab",
+      "prompt": "Co znaczy „w pojedynkę”?",
+      "answers": ["alone, on one's own", "in a group", "in a hurry", "in secret"],
+      "explanation": "„Do puszczy nie wolno chodzić w pojedynkę” (the sołtys's notice).",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v02",
+      "type": "vocab",
+      "prompt": "Co znaczy „o świcie”?",
+      "answers": ["at dawn", "at dusk", "at noon", "at midnight"],
+      "explanation": "Świt = dawn. Bartek came to the forge „we wtorek o świcie”. Dusk is „zmrok”.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v03",
+      "type": "vocab",
+      "prompt": "Co znaczy „zawrócić”?",
+      "answers": ["to turn back", "to turn left", "to go round something", "to stop and wait"],
+      "explanation": "Zawrócić = to turn back, go back the way you came.",
+      "_note": "„zawrócić” is not used in the quest texts (they use „wróć”); it is a related directions word. Swap for „wrócić” if strict recall is wanted.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v04",
+      "type": "vocab",
+      "prompt": "Co znaczy „ostrzegać”?",
+      "answers": ["to warn", "to sharpen", "to guard", "to promise"],
+      "explanation": "Ostrzegać = to warn („nikt cię nie ostrzegał”). Careful: „ostrzyć” = to sharpen. They look alike but are different verbs.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v05",
+      "type": "vocab",
+      "prompt": "Co znaczy „kowadło”?",
+      "answers": ["anvil", "hammer", "horseshoe", "forge"],
+      "explanation": "Bartek left the horseshoe „na kowadle” (on the anvil). Hammer = młot, horseshoe = podkowa, forge = kuźnia.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v06",
+      "type": "vocab",
+      "prompt": "Co znaczy „zwodzić”?",
+      "answers": ["to lead astray", "to call out", "to follow", "to frighten"],
+      "explanation": "„Żeby leszy przestał zwodzić człowieka” (Bartek's letter).",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v07",
+      "type": "vocab",
+      "prompt": "Co znaczy „na wszelki wypadek”?",
+      "answers": ["just in case", "by accident", "in every case", "at the last moment"],
+      "explanation": "Na wszelki wypadek = just in case. By accident = przypadkiem.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v08",
+      "type": "vocab",
+      "prompt": "Co znaczy „założyć ubranie na lewą stronę”?",
+      "answers": ["to put clothes on inside out", "to put clothes on back to front", "to put clothes on the left side", "to put on someone else's clothes"],
+      "explanation": "Na lewą stronę = inside out (Bartek's letter). Back to front is „tył na przód”.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v09",
+      "type": "vocab",
+      "prompt": "Co znaczy „dziupla”?",
+      "answers": ["a hollow in a tree", "a root", "bark", "a branch"],
+      "explanation": "Bartek's letter was hidden „w dziupli suchego drzewa”. Bark = kora, root = korzeń, branch = gałąź.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-v10",
+      "type": "vocab",
+      "prompt": "Co znaczy „zmrok”?",
+      "answers": ["dusk", "dawn", "fog", "frost"],
+      "explanation": "„Po zmroku” = after dark (the notice; the guard: „wróć przed zmrokiem”).",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g01",
+      "type": "grammar",
+      "prompt": "Gdybym był młodszy, sam ___ go szukał.",
+      "promptEn": "If I were younger, I would look for him myself.",
+      "answers": ["bym", "by", "byś", "będę"],
+      "explanation": "Conditional, 1st person singular: „(ja) bym szukał”. „By” is 3rd person, „byś” 2nd person.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g02",
+      "type": "grammar",
+      "prompt": "Koszyk zostawiłam przy ___ męża.",
+      "promptEn": "I left the basket by my husband's grave.",
+      "answers": ["grobie", "grób", "grobem", "grobu"],
+      "explanation": "„Przy” always takes the locative: przy grobie.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g03",
+      "type": "grammar",
+      "prompt": "Idź prosto, aż dojdziesz do ___.",
+      "promptEn": "Go straight on until you reach the little bridge.",
+      "answers": ["mostku", "mostek", "mostkiem", "moście"],
+      "explanation": "„Do” takes the genitive: do mostku (mostek → mostku).",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g04",
+      "type": "grammar",
+      "prompt": "Czekaj na mnie za ___.",
+      "promptEn": "Wait for me behind the well.",
+      "answers": ["studnią", "studnię", "studni", "studnia"],
+      "explanation": "„Za” for a place (where?) takes the instrumental: za studnią. „Za studnię” (accusative) is for movement (where to?), e.g. „schowaj się za studnię”.",
+      "_note": "Static location → instrumental; motion → accusative. I believe this is right and is a key B1 point, but check the example sentence sounds natural.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g05",
+      "type": "grammar",
+      "prompt": "Kowal obiecuje, że ___ siekierę do jutra rana.",
+      "promptEn": "The blacksmith promises he will sharpen the axe by tomorrow morning.",
+      "answers": ["naostrzy", "będzie naostrzyć", "naostrzył", "ostrzył"],
+      "explanation": "A finished result by a deadline needs the perfective future: naostrzy. Perfective verbs have no „będzie + infinitive” future. Past forms don't fit „do jutra”.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g06",
+      "type": "grammar",
+      "prompt": "Kasia ___ przy bramie przez cały dzień.",
+      "promptEn": "Kasia waited by the gate all day.",
+      "answers": ["czekała", "czekał", "czekało", "czekali"],
+      "explanation": "Past tense agrees with the subject's gender: Kasia (feminine) → czekała.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g07",
+      "type": "grammar",
+      "prompt": "Do puszczy nie wolno ___ w pojedynkę.",
+      "promptEn": "Nobody may go into the forest alone.",
+      "answers": ["chodzić", "chodzi", "chodź", "chodzisz"],
+      "explanation": "„Nie wolno” is followed by an infinitive: nie wolno chodzić.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g08",
+      "type": "grammar",
+      "prompt": "Kto widział Bartka, niech ___ do mnie.",
+      "promptEn": "Whoever has seen Bartek should come to me.",
+      "answers": ["przyjdzie", "przyjdź", "przyjść", "przyszedł"],
+      "explanation": "„Niech” + 3rd person present/future form: niech przyjdzie. „Przyjdź” is the 2nd person imperative.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g09",
+      "type": "grammar",
+      "prompt": "Bartek nie wziął ___ .",
+      "promptEn": "Bartek didn't take the horseshoe.",
+      "answers": ["podkowy", "podkowę", "podkową", "podkowie"],
+      "explanation": "After a negated verb the direct object goes into the genitive: wziął podkowę → nie wziął podkowy.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-gate-g10",
+      "type": "grammar",
+      "prompt": "Od trzech dni Bartek ___ w kółko.",
+      "promptEn": "For three days Bartek has been walking in circles.",
+      "answers": ["chodzi", "chodził", "pójdzie", "poszedł"],
+      "explanation": "„Od trzech dni” + an action still going on now takes the present tense in Polish: chodzi (English uses 'has been walking').",
+      "_note": "„chodził” is possible in a past-tense narrative („Od trzech dni chodził w kółko, kiedy…”), so the English promptEn pins it to the present. Check that the item is fair.",
+      "reviewed": false
+    }
+  ],
+  "reviewed": false
+}

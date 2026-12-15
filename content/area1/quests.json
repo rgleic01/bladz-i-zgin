@@ -1,0 +1,718 @@
+{
+  "_notes": [
+    "Area 1 'Wieś i Puszcza' (B1) language quests. Schema and quest flow: content/area1/README.md.",
+    "Story: Bartek the woodcutter went into the forest on Tuesday at dawn to fell the old oak where the leszy lives, and never came back. The player learns the village rules (a1-q1, a1-q2), learns the forest paths (a1-q3), pieces together what Bartek did (a1-q4), and finds his letter, which reveals that the leszy fears fire and iron (a1-q5).",
+    "Timeline used in all texts: Monday evening Bartek drinks at the inn; Tuesday at dawn he gets his axe sharpened and leaves; the player arrives three days later (Friday). Keep new content consistent with this.",
+    "Questions: answers[0] is always the correct answer (the panel shuffles, as in content/quests.json). Listening questions are in English (like content/encounters.json) so they test listening, not reading; reading questions are in Polish (like content/quests.json). Every question has an English 'explanation' shown after answering.",
+    "pass = number of correct answers needed to complete the step. Failing lets the player retry the same step (replay audio, slower speed, transcript later).",
+    "Map coordinates are tiles (x, y) from content/maps/README.md. Targets for 'directions' steps are deliberately NOT marked in the world; wrongTargets are places a player who misheard would plausibly go.",
+    "No line uses a gendered form for the player (silent protagonist).",
+    "Rewards: language quests give 145 złoty and 195 XP in total (plus bonuses and the gate challenge in gate.json), against roughly 80 XP and 50 złoty from all Area 1 battles. Pillar 1: language is the main source of money and XP."
+  ],
+  "proposedItems": {
+    "_note": "Items these quests hand out that do not exist in content/items.json yet. The developer should add them there (kinds 'charm' and 'quest' are new). Names are Polish UI text.",
+    "items": [
+      { "id": "podkowa", "name": "Podkowa na szczęście", "kind": "charm", "_design": "Charm slot. Suggestion: +damage with the żelazo element, or +1 shield damage against boss-leszy. Ties to the starting skill 'Żelazna podkowa'.", "price": 20 },
+      { "id": "koszyk", "name": "Koszyk zielarki", "kind": "quest" },
+      { "id": "dziurawiec", "name": "Dziurawiec", "kind": "quest" },
+      { "id": "list-bartka", "name": "List Bartka", "kind": "quest", "_design": "Should be re-readable from the inventory or quest log (reading content is in a1-q5)." }
+    ]
+  },
+  "quests": [
+    {
+      "id": "a1-q1",
+      "title": "Złe czasy",
+      "titleEn": "Bad times",
+      "giver": "soltys",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B1",
+      "summary": "First quest, starts automatically when the player talks to the sołtys. He explains what is wrong in the forest, that Bartek is missing, and that the guard won't open the gate without his permission. Four comprehension questions. Teaches: time expressions (od miesiąca, trzy dni temu), the conditional (gdybym był… bym…).",
+      "requires": { "quests": [], "flags": [] },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "npc": "soltys",
+          "lines": [
+            {
+              "id": "a1-q1-01",
+              "voice": "old-man",
+              "text": "A, wędrowiec. Dawno nikt obcy nie przyszedł do naszej wsi. Ludzie boją się drogi przez puszczę i trudno im się dziwić.",
+              "en": "Ah, a traveller. No stranger has come to our village for a long time. People are afraid of the road through the forest, and you can hardly blame them.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q1-02",
+              "voice": "old-man",
+              "text": "Od miesiąca w lesie dzieje się coś złego. Wilki podchodzą pod samą palisadę, a nocą nad bagnami widać błędne ogniki. Trzy dni temu Bartek, nasz drwal, poszedł do puszczy po drewno i do dziś nie wrócił.",
+              "en": "For a month something evil has been happening in the forest. Wolves come right up to the palisade, and at night you can see will-o'-the-wisps over the marshes. Three days ago Bartek, our woodcutter, went into the forest for wood and still hasn't come back.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q1-03",
+              "voice": "old-man",
+              "text": "Jego żona, Kasia, codziennie czeka przy bramie. Ja straciłem już nadzieję, ale ona nie chce o tym słyszeć. Gdybym był młodszy, sam bym go szukał.",
+              "en": "His wife, Kasia, waits by the gate every day. I have lost hope already, but she won't hear of it. If I were younger, I would look for him myself.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q1-04",
+              "voice": "old-man",
+              "text": "Strażnik nikogo nie wypuszcza za bramę bez mojej zgody. Dam ci ją, ale najpierw przeczytaj ogłoszenie na tablicy przy studni. Nie chcę potem słyszeć, że nikt cię nie ostrzegał.",
+              "en": "The guard lets nobody out through the gate without my permission. I'll give it to you, but first read the notice on the board by the well. I don't want to hear later that nobody warned you.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            { "form": "wędrowiec", "base": "wędrowiec", "english": "traveller, wanderer" },
+            { "form": "trudno im się dziwić", "base": "trudno się (komuś) dziwić", "english": "you can hardly blame them" },
+            { "form": "podchodzą", "base": "podchodzić", "english": "to come up to, approach" },
+            { "form": "pod samą palisadę", "base": "pod sam(ą)…", "english": "right up to (the palisade)" },
+            { "form": "błędne ogniki", "base": "błędny ognik", "english": "will-o'-the-wisp" },
+            { "form": "drwal", "base": "drwal", "english": "woodcutter" },
+            { "form": "straciłem nadzieję", "base": "stracić nadzieję", "english": "to lose hope" },
+            { "form": "wypuszcza", "base": "wypuszczać / wypuścić", "english": "to let out" },
+            { "form": "zgody", "base": "zgoda", "english": "permission, consent" },
+            { "form": "ostrzegał", "base": "ostrzegać / ostrzec", "english": "to warn" }
+          ],
+          "pass": 3,
+          "questions": [
+            {
+              "id": "a1-q1-qa",
+              "lang": "en",
+              "prompt": "What does the sołtys think of the people who avoid the forest road?",
+              "answers": [
+                "He understands them",
+                "He thinks they are cowards",
+                "He thinks the road is safe again",
+                "He blames them for what happened to Bartek"
+              ],
+              "explanation": "„Trudno im się dziwić” = it's hard to be surprised at them, i.e. you can hardly blame them. He is on their side.",
+              "keyPhrase": "trudno im się dziwić"
+            },
+            {
+              "id": "a1-q1-qb",
+              "lang": "en",
+              "prompt": "How is Kasia different from the sołtys?",
+              "answers": [
+                "She still believes Bartek will come back",
+                "She has lost hope, just like him",
+                "She wants to go into the forest herself",
+                "She blames the sołtys for closing the gate"
+              ],
+              "explanation": "She waits by the gate every day (codziennie czeka przy bramie) and „nie chce o tym słyszeć” = won't hear of it. It is the sołtys who says „straciłem już nadzieję” (I have lost hope).",
+              "keyPhrase": "ona nie chce o tym słyszeć"
+            },
+            {
+              "id": "a1-q1-qc",
+              "lang": "en",
+              "prompt": "Why isn't the sołtys searching for Bartek himself?",
+              "answers": [
+                "He is too old for it",
+                "The guard won't let him out",
+                "He is waiting for the wolves to leave",
+                "He has to stay in the village with Kasia"
+              ],
+              "explanation": "„Gdybym był młodszy, sam bym go szukał” = if I were younger, I would look for him myself. So the reason is his age.",
+              "keyPhrase": "Gdybym był młodszy"
+            },
+            {
+              "id": "a1-q1-qd",
+              "lang": "en",
+              "prompt": "What must you do before he lets you leave the village?",
+              "answers": [
+                "Read the notice on the board by the well",
+                "Talk to the guard at the gate",
+                "Find Kasia by the gate",
+                "Read a letter in the sołtys's house"
+              ],
+              "explanation": "„Najpierw przeczytaj ogłoszenie na tablicy przy studni” = first read the notice on the board by the well. The guard is mentioned, but only because he needs the sołtys's permission.",
+              "keyPhrase": "najpierw przeczytaj ogłoszenie"
+            }
+          ]
+        }
+      ],
+      "rewards": { "zloty": 15, "xp": 25, "items": [] },
+      "onComplete": { "setFlags": [], "startQuests": ["a1-q2"] },
+      "reviewed": false
+    },
+    {
+      "id": "a1-q2",
+      "title": "Ogłoszenie przy studni",
+      "titleEn": "The notice by the well",
+      "giver": "soltys",
+      "taskType": "reading",
+      "skill": "reading",
+      "level": "B1",
+      "summary": "Read the sołtys's notice on the notice board by the well (17,13), answer 4 questions, then report back to the sołtys, who gives permission to leave (flag a1-gate-open). The notice contains the village rules and hints used later (iron knife, the bog, wolf pelts, Bartek last seen on Tuesday morning). Teaches: notice register (passive-ish 'będzie zamykana', 'niech + 3rd person', 'nie wolno', 'kto…, ten…').",
+      "requires": { "quests": ["a1-q1"], "flags": [] },
+      "steps": [
+        {
+          "id": "read",
+          "kind": "read",
+          "at": { "map": "village", "x": 17, "y": 13, "object": "notice board (signboard prop)" },
+          "pass": 3,
+          "reading": {
+            "title": "Ogłoszenie sołtysa",
+            "level": "B1",
+            "text": "Mieszkańcy wsi i podróżni!\n\nDo odwołania brama w palisadzie będzie zamykana o zachodzie słońca i otwierana dopiero o świcie. Kto zostanie po zmroku za palisadą, musi radzić sobie sam. Strażnik nie otworzy nikomu, nawet jeśli usłyszy znajomy głos.\n\nDo puszczy nie wolno chodzić w pojedynkę. Kto musi iść po drewno albo zioła, niech weźmie ze sobą drugą osobę i żelazny nóż.\n\nNikt nie powinien zbliżać się do bagna w głębi puszczy. Woda jest tam głęboka, a mgła gęsta nawet w południe.\n\nZa każdą wilczą skórę kupiec Dobiesław zapłaci uczciwą cenę.\n\nKto widział drwala Bartka po wtorkowym poranku, niech przyjdzie do mnie. Czeka nagroda.\n\nSołtys Wojciech",
+            "en": "Villagers and travellers! Until further notice the gate in the palisade will be closed at sunset and opened only at dawn. Anyone who stays outside the palisade after dark must fend for themselves. The guard will open to no one, even if he hears a familiar voice. Nobody may go into the forest alone. Whoever has to go for wood or herbs should take a second person and an iron knife. Nobody should go near the bog deep in the forest. The water there is deep, and the mist is thick even at noon. The merchant Dobiesław will pay a fair price for every wolf pelt. Whoever has seen Bartek the woodcutter after Tuesday morning should come to me. A reward awaits. Sołtys Wojciech",
+            "_note": "Text uses \\n\\n for paragraphs; the reading panel must render line breaks. „będzie zamykana / otwierana” (passive future, imperfective because it is a repeated action) is deliberate; please check it reads naturally in a notice.",
+            "glossary": [
+              { "form": "Do odwołania", "base": "do odwołania", "english": "until further notice" },
+              { "form": "zamykana", "base": "zamykać", "english": "to close (here: will be closed)" },
+              { "form": "zachodzie słońca", "base": "zachód słońca", "english": "sunset" },
+              { "form": "świcie", "base": "świt", "english": "dawn" },
+              { "form": "po zmroku", "base": "zmrok", "english": "after dark (zmrok = dusk)" },
+              { "form": "radzić sobie", "base": "radzić sobie", "english": "to cope, fend for oneself" },
+              { "form": "w pojedynkę", "base": "w pojedynkę", "english": "alone, single-handed" },
+              { "form": "niech weźmie", "base": "niech + wziąć", "english": "let him take, he should take" },
+              { "form": "zbliżać się", "base": "zbliżać się / zbliżyć się", "english": "to approach, go near" },
+              { "form": "w głębi", "base": "w głębi (czegoś)", "english": "deep inside" },
+              { "form": "gęsta", "base": "gęsty", "english": "thick, dense" },
+              { "form": "uczciwą", "base": "uczciwy", "english": "fair, honest" },
+              { "form": "wtorkowym poranku", "base": "wtorkowy poranek", "english": "Tuesday morning" }
+            ],
+            "questions": [
+              {
+                "id": "a1-q2-qa",
+                "lang": "pl",
+                "prompt": "Co się stanie, jeśli ktoś wróci pod bramę w nocy?",
+                "answers": [
+                  "Będzie musiał czekać za palisadą do świtu",
+                  "Strażnik wpuści go, jeśli rozpozna jego głos",
+                  "Strażnik wpuści go za opłatą",
+                  "Będzie musiał iść do sołtysa po zgodę"
+                ],
+                "explanation": "The gate opens only at dawn (dopiero o świcie) and the guard opens to no one, „nawet jeśli usłyszy znajomy głos” (even if he hears a familiar voice)."
+              },
+              {
+                "id": "a1-q2-qb",
+                "lang": "pl",
+                "prompt": "Kto może pójść do lasu po drewno zgodnie z ogłoszeniem?",
+                "answers": [
+                  "Dwie osoby, jeśli mają żelazny nóż",
+                  "Jedna osoba, jeśli ma żelazny nóż",
+                  "Dwie osoby, ale tylko do południa",
+                  "Każdy, kto nie zbliża się do bagna"
+                ],
+                "explanation": "Not alone (nie wolno chodzić w pojedynkę), and „niech weźmie ze sobą drugą osobę i żelazny nóż”: two people AND an iron knife."
+              },
+              {
+                "id": "a1-q2-qc",
+                "lang": "pl",
+                "prompt": "Kiedy na bagnie dobrze widać drogę?",
+                "answers": [
+                  "Właściwie nigdy, bo nawet w południe jest tam gęsta mgła",
+                  "W południe, kiedy mgła znika",
+                  "Rano, zanim pojawi się mgła",
+                  "Wieczorem, po zachodzie słońca"
+                ],
+                "explanation": "„Mgła gęsta nawet w południe” = the mist is thick even at noon, the brightest time of day. So you never see well there."
+              },
+              {
+                "id": "a1-q2-qd",
+                "lang": "pl",
+                "prompt": "Co wiadomo o Bartku z ogłoszenia?",
+                "answers": [
+                  "Ostatni raz widziano go we wtorek rano",
+                  "Wrócił do wsi we wtorek wieczorem",
+                  "We wtorek rano poszedł na bagno",
+                  "We wtorek sprzedał kupcowi wilcze skóry"
+                ],
+                "explanation": "The sołtys asks for anyone who saw Bartek „po wtorkowym poranku” (after Tuesday morning), so Tuesday morning is the last time anyone is known to have seen him. The notice says nothing about where he went."
+              }
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "kind": "talk",
+          "npc": "soltys",
+          "lines": [
+            {
+              "id": "a1-q2-01",
+              "voice": "old-man",
+              "text": "Przeczytane? To dobrze. Strażnik już wie, że może cię wypuścić. Tylko pamiętaj, co tam napisałem, zwłaszcza o bramie.",
+              "en": "Read it? Good. The guard already knows he can let you out. Just remember what I wrote there, especially about the gate.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": { "zloty": 20, "xp": 30, "items": [] },
+      "onComplete": { "setFlags": ["a1-gate-open"], "startQuests": [] },
+      "reviewed": false
+    },
+    {
+      "id": "a1-q3",
+      "title": "Ziele spod kamiennej figury",
+      "titleEn": "The herb by the stone figure",
+      "giver": "zielarka",
+      "taskType": "directions",
+      "skill": "listening",
+      "level": "B1",
+      "summary": "Follow spoken directions, twice. (1) Village warm-up: fetch the herbwoman's basket from her husband's grave, the one furthest from the road. (2) Forest: find St John's wort on the EAST side of the stone figure in the north-west clearing. Nothing is marked in the world; the player must act on what they heard. Teaches: imperatives (idź, skręć, wróć, nie zrywaj), directions (w lewo, na wschód, po lewej stronie, zanim dojdziesz do…), 'przy/za/do' + case. Also shows the player the forest kapliczka (save point).",
+      "requires": { "quests": ["a1-q1"], "flags": [] },
+      "_note": "Step 'herb' needs flag a1-gate-open to reach the forest. If the player has the basket but not the permission yet, the strażnik's blocking line covers it.",
+      "steps": [
+        {
+          "id": "basket",
+          "kind": "directions",
+          "npc": "zielarka",
+          "lines": [
+            {
+              "id": "a1-q3-01",
+              "voice": "old-woman",
+              "text": "Potrzebuję pomocy, a moje nogi już nie te. Wczoraj byłam na grobie męża i zostawiłam tam koszyk. Przyniesiesz mi go?",
+              "en": "I need help, and my legs aren't what they used to be. Yesterday I was at my husband's grave and I left my basket there. Will you bring it to me?",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q3-02",
+              "voice": "old-woman",
+              "text": "Cmentarz jest na zachodnim końcu wsi, przy drewnianym krzyżu. Idź główną drogą od studni, aż dojdziesz do krzyża. Groby będą po twojej lewej stronie.",
+              "en": "The graveyard is at the west end of the village, by the wooden cross. Walk along the main road from the well until you reach the cross. The graves will be on your left.",
+              "_note": "Walking west from the well, 'left' = south, and the graves are south of the road (y18–24). Correct on the current map.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q3-03",
+              "voice": "old-woman",
+              "text": "Mój mąż leży w ostatnim grobie, najdalej od drogi. Nie pomyl go z grobem pod suchym drzewem. Tam leży stary Mikołaj, a on nie lubi, jak ktoś mu przeszkadza.",
+              "en": "My husband lies in the last grave, the furthest from the road. Don't mix it up with the grave under the dead tree. Old Mikołaj lies there, and he doesn't like being disturbed.",
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "village", "x": 3, "y": 24, "w": 1, "h": 1,
+            "interact": true,
+            "description": "The southernmost grave (3,24), furthest from the main road (y15–16).",
+            "givesItem": "koszyk"
+          },
+          "wrongTargets": [
+            { "map": "village", "x": 2, "y": 22, "feedback": "A grave right by the dead tree. Didn't she say NOT this one? Replay her directions?" },
+            { "map": "village", "x": 4, "y": 20, "feedback": "A grave near the dead tree. Didn't she say NOT this one? Replay her directions?" },
+            { "map": "village", "x": 4, "y": 18, "feedback": "This grave is right next to the road. Which one did she mean? Replay her directions?" },
+            { "map": "village", "x": 2, "y": 19, "feedback": "Nothing here. Which grave did she mean? Replay her directions?" },
+            { "map": "village", "x": 3, "y": 13, "feedback": "Just the cross and its candles. The basket is by a grave. Replay her directions?" }
+          ],
+          "glossary": [
+            { "form": "moje nogi już nie te", "base": "(coś) już nie to / nie te", "english": "(my legs) aren't what they used to be" },
+            { "form": "grobie", "base": "grób", "english": "grave" },
+            { "form": "koszyk", "base": "koszyk", "english": "basket" },
+            { "form": "Cmentarz", "base": "cmentarz", "english": "graveyard" },
+            { "form": "końcu", "base": "koniec", "english": "end" },
+            { "form": "najdalej", "base": "daleko", "english": "furthest" },
+            { "form": "pomyl", "base": "pomylić (z)", "english": "to mix up (with)" },
+            { "form": "suchym drzewem", "base": "suche drzewo", "english": "dead (dry) tree" },
+            { "form": "przeszkadza", "base": "przeszkadzać", "english": "to disturb, bother" }
+          ]
+        },
+        {
+          "id": "basket-return",
+          "kind": "talk",
+          "npc": "zielarka",
+          "takesItem": "koszyk",
+          "lines": [
+            {
+              "id": "a1-q3-04",
+              "voice": "old-woman",
+              "text": "Mój koszyk! Dziękuję. A teraz prawdziwe zadanie. Potrzebuję dziurawca. Ludzie mówią, że chroni przed złymi duchami, a ja wiem, że dobrze goi rany.",
+              "en": "My basket! Thank you. And now the real task. I need St John's wort. People say it protects against evil spirits, and I know it heals wounds well.",
+              "_note": "Dziurawiec (St John's wort) was traditionally used on wounds and was believed to drive away evil spirits (ziele świętojańskie). Both are presented as folk belief. Flowering time (summer) is not mentioned anywhere, so there is no season clash.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "herb",
+          "kind": "directions",
+          "npc": "zielarka",
+          "lines": [
+            {
+              "id": "a1-q3-05",
+              "voice": "old-woman",
+              "text": "Rośnie w puszczy, przy kamiennej figurze. Wyjdź bramą i idź ścieżką prosto na wschód. Zanim dojdziesz do mostku na strumieniu, zobaczysz wąską ścieżkę w lewo. Skręć w nią i idź na północ, aż do polany.",
+              "en": "It grows in the forest, by the stone figure. Go out through the gate and follow the path straight east. Before you reach the little bridge over the stream, you'll see a narrow path to the left. Turn onto it and go north, as far as the clearing.",
+              "_note": "Map check: forest main path y15–16 runs east; the branch north is at x≈9–11, before the bridge (18–19,15–16). Walking east, left = north. Correct.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q3-06",
+              "voice": "old-woman",
+              "text": "Na polanie stoi kamienna figura, a przy niej palą się świece. Dziurawiec rośnie po wschodniej stronie figury, tam, gdzie rano najpierw pada słońce. Po drugiej stronie rośnie coś podobnego, ale tego nie zrywaj.",
+              "en": "In the clearing there's a stone figure with candles burning by it. The St John's wort grows on the east side of the figure, where the sun falls first in the morning. On the other side something similar grows, but don't pick that.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q3-07",
+              "voice": "old-woman",
+              "text": "Jeśli zobaczysz wodę albo wilka na ścieżce, to znaczy, że skręt do figury został już za tobą. Wróć wtedy kawałek.",
+              "en": "If you see water or a wolf on the path, it means the turning to the figure is already behind you. Then go back a little.",
+              "_note": "Map check: the wolf 'wilk-path' stands at (13,16), east of the branch; the stream is at x≈18. Both are past the turning. „skręt … został za tobą” — I believe this is natural; please check.",
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "forest", "x": 12, "y": 5, "w": 1, "h": 1,
+            "interact": true,
+            "description": "East of the stone figure (11,4): the flower tile (12,5). The prop there is currently red flowers; dziurawiec has yellow flowers. Ideally both (10,5) and (12,5) get the same neutral herb prop so the player can't tell them apart by sight.",
+            "givesItem": "dziurawiec"
+          },
+          "wrongTargets": [
+            { "map": "forest", "x": 10, "y": 5, "feedback": "This is the west side of the figure. She said not to pick the plant on the other side. Replay her directions?" },
+            { "map": "forest", "x": 11, "y": 4, "feedback": "The stone figure itself. The herb grows beside it, on one particular side. Replay her directions?" },
+            { "map": "forest", "x": 18, "y": 15, "w": 2, "h": 2, "trigger": "enter", "feedback": "The bridge over the stream. Didn't she say the turning comes BEFORE the water? Replay her directions?" }
+          ],
+          "glossary": [
+            { "form": "figurze", "base": "figura", "english": "statue, wayside figure" },
+            { "form": "mostku", "base": "mostek", "english": "little bridge" },
+            { "form": "strumieniu", "base": "strumień", "english": "stream" },
+            { "form": "wąską", "base": "wąski", "english": "narrow" },
+            { "form": "Skręć", "base": "skręcać / skręcić", "english": "to turn" },
+            { "form": "polany", "base": "polana", "english": "clearing" },
+            { "form": "dziurawca", "base": "dziurawiec", "english": "St John's wort" },
+            { "form": "goi", "base": "goić", "english": "to heal (a wound)" },
+            { "form": "pada", "base": "padać", "english": "to fall (of light, rain)" },
+            { "form": "zrywaj", "base": "zrywać / zerwać", "english": "to pick (a plant)" },
+            { "form": "skręt", "base": "skręt", "english": "turning, turn" }
+          ]
+        },
+        {
+          "id": "herb-return",
+          "kind": "talk",
+          "npc": "zielarka",
+          "takesItem": "dziurawiec",
+          "lines": [
+            {
+              "id": "a1-q3-08",
+              "voice": "old-woman",
+              "text": "Tak, to on. Dobrze słuchasz, nie to co młodzi z naszej wsi. Weź te zioła. W lesie przydadzą ci się bardziej niż mnie.",
+              "en": "Yes, that's it. You listen well, unlike the young ones in our village. Take these herbs. You'll need them in the forest more than I will.",
+              "_note": "„nie to co młodzi” (unlike the young ones) is colloquial; I believe it is natural.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": { "zloty": 30, "xp": 40, "items": [{ "item": "ziola", "count": 3 }] },
+      "perfectBonus": { "zloty": 10, "xp": 10, "_note": "No wrong targets and no transcript used, in both directions steps." },
+      "onComplete": { "setFlags": [], "startQuests": [] },
+      "reviewed": false
+    },
+    {
+      "id": "a1-q4",
+      "title": "Ostatni wieczór Bartka",
+      "titleEn": "Bartek's last evening",
+      "giver": "karczmarz",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B1",
+      "summary": "Investigation in two voiced dialogues. The innkeeper tells what Bartek said on Monday evening (2 questions); he sends you to the blacksmith, who sharpened Bartek's axe on Tuesday at dawn and tells you where the old oak is (2 questions). Then take the horseshoe Bartek left on the anvil (charm reward). Teaches: past tense narration, reported speech (mówili mu, żeby nie ruszał…), aspect (wypić, naostrzyć, zostawić).",
+      "requires": { "quests": ["a1-q2"], "flags": [] },
+      "steps": [
+        {
+          "id": "karczmarz",
+          "kind": "listen",
+          "npc": "karczmarz",
+          "lines": [
+            {
+              "id": "a1-q4-01",
+              "voice": "man-deep",
+              "text": "Bartek? Siedział tu w poniedziałek wieczorem, o, przy tym stole pod oknem. Wypił więcej niż zwykle i mówił za głośno.",
+              "en": "Bartek? He sat here on Monday evening, there, at that table under the window. He drank more than usual and talked too loudly.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q4-02",
+              "voice": "man-deep",
+              "text": "Opowiadał, że w głębi puszczy, za polaną z wilkami, rośnie stary dąb, największy w całej okolicy. Chciał go ściąć i sprzedać drewno w mieście. Mówił, że wtedy wreszcie kupi Kasi własny dom.",
+              "en": "He was saying that deep in the forest, beyond the wolves' clearing, there's an old oak, the biggest in the whole area. He wanted to cut it down and sell the wood in town. He said that then he'd finally buy Kasia a house of her own.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q4-03",
+              "voice": "man-deep",
+              "text": "Starzy ludzie mówili mu, żeby nie ruszał tego dębu, bo tam mieszka leszy. A Bartek tylko się śmiał. Powiedział, że leszy to bajka dla dzieci.",
+              "en": "The old folk told him not to touch that oak, because the leszy lives there. And Bartek just laughed. He said the leszy was a fairy tale for children.",
+              "_note": "The leszy as guardian of the forest who punishes those who harm it is a well-known Slavic belief. Linking him to one specific oak is our invention.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q4-04",
+              "voice": "man-deep",
+              "text": "Rano poszedł jeszcze do kowala, po siekierę. Zapytaj Bogdana, może on wie coś więcej.",
+              "en": "In the morning he also went to the blacksmith, for his axe. Ask Bogdan, maybe he knows more.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            { "form": "Wypił", "base": "pić / wypić", "english": "to drink (up)" },
+            { "form": "niż zwykle", "base": "niż zwykle", "english": "than usual" },
+            { "form": "dąb", "base": "dąb", "english": "oak" },
+            { "form": "okolicy", "base": "okolica", "english": "area, surroundings" },
+            { "form": "ściąć", "base": "ścinać / ściąć", "english": "to cut down, fell" },
+            { "form": "wreszcie", "base": "wreszcie", "english": "finally, at last" },
+            { "form": "nie ruszał", "base": "ruszać / ruszyć", "english": "to touch, disturb" },
+            { "form": "bajka", "base": "bajka", "english": "fairy tale" },
+            { "form": "siekierę", "base": "siekiera", "english": "axe" }
+          ],
+          "pass": 2,
+          "questions": [
+            {
+              "id": "a1-q4-qa",
+              "lang": "en",
+              "prompt": "Why did Bartek want to cut down the old oak?",
+              "answers": [
+                "To sell the timber in town and buy Kasia a house of her own",
+                "To build Kasia a new house out of its wood",
+                "To prove to the village that the leszy doesn't exist",
+                "To pay back what he owed the innkeeper"
+              ],
+              "explanation": "„Chciał go ściąć i sprzedać drewno w mieście… wtedy wreszcie kupi Kasi własny dom” = sell the wood in town, then buy (kupi) Kasia a house. Not build it from the wood.",
+              "keyPhrase": "sprzedać drewno w mieście"
+            },
+            {
+              "id": "a1-q4-qb",
+              "lang": "en",
+              "prompt": "How did Bartek react to the old people's warning?",
+              "answers": [
+                "He laughed it off: to him the leszy was a children's story",
+                "He promised them he would leave the oak alone",
+                "He got angry and left the inn",
+                "He asked the innkeeper whether the story was true"
+              ],
+              "explanation": "„Bartek tylko się śmiał. Powiedział, że leszy to bajka dla dzieci” = he just laughed and said the leszy was a fairy tale for children.",
+              "keyPhrase": "tylko się śmiał"
+            }
+          ]
+        },
+        {
+          "id": "kowal",
+          "kind": "listen",
+          "npc": "kowal",
+          "lines": [
+            {
+              "id": "a1-q4-05",
+              "voice": "man-gruff",
+              "text": "Tak, był tu we wtorek o świcie. Naostrzyłem mu siekierę, chociaż nie podobało mi się, do czego mu była potrzebna.",
+              "en": "Yes, he was here on Tuesday at dawn. I sharpened his axe, though I didn't like what he needed it for.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q4-06",
+              "voice": "man-gruff",
+              "text": "Dałem mu też podkowę na szczęście. Żelazo chroni przed złem, tak zawsze mówiła moja matka. Ale on się roześmiał i zostawił ją na kowadle. Leży tam do dziś.",
+              "en": "I also gave him a horseshoe for luck. Iron protects against evil, my mother always said. But he burst out laughing and left it on the anvil. It's still lying there.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q4-07",
+              "voice": "man-gruff",
+              "text": "Jeśli pójdziesz go szukać, pamiętaj: do starego dębu prowadzi ścieżka na północny wschód od polany z wilkami. Na południe od polany jest tylko bagno.",
+              "en": "If you go looking for him, remember: the path to the old oak runs north-east from the wolves' clearing. South of the clearing there's only the bog.",
+              "_note": "Map check: from the wolf clearing (~28,15) a path runs north-east to the leszy's clearing (~37,6) and another south to the bog (29–37,24–27). Correct. There is no oak prop in the leszy's clearing yet; the developer could add one.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            { "form": "o świcie", "base": "świt", "english": "at dawn" },
+            { "form": "Naostrzyłem", "base": "ostrzyć / naostrzyć", "english": "to sharpen" },
+            { "form": "podkowę", "base": "podkowa", "english": "horseshoe" },
+            { "form": "na szczęście", "base": "na szczęście", "english": "for luck (also: fortunately)" },
+            { "form": "chroni", "base": "chronić", "english": "to protect" },
+            { "form": "roześmiał się", "base": "śmiać się / roześmiać się", "english": "to burst out laughing" },
+            { "form": "kowadle", "base": "kowadło", "english": "anvil" },
+            { "form": "północny wschód", "base": "północny wschód", "english": "north-east" }
+          ],
+          "pass": 2,
+          "questions": [
+            {
+              "id": "a1-q4-qc",
+              "lang": "en",
+              "prompt": "What does the horseshoe story tell you about Bartek?",
+              "answers": [
+                "He went into the forest without the iron charm meant to protect him",
+                "He took the horseshoe with him for luck",
+                "The blacksmith forgot to give him the horseshoe",
+                "Someone took the horseshoe from the anvil"
+              ],
+              "explanation": "„Zostawił ją na kowadle. Leży tam do dziś” = he left it on the anvil, and it's still there. So Bartek went without it.",
+              "keyPhrase": "zostawił ją na kowadle"
+            },
+            {
+              "id": "a1-q4-qd",
+              "lang": "en",
+              "prompt": "Where should you look for the old oak?",
+              "answers": [
+                "Along the path north-east of the wolves' clearing",
+                "Along the path south of the wolves' clearing",
+                "Beyond the bog, south of the clearing",
+                "North of the bridge, near the stone figure"
+              ],
+              "explanation": "„Do starego dębu prowadzi ścieżka na północny wschód od polany z wilkami” = north-east of the wolves' clearing. South („na południe”) there's only the bog.",
+              "keyPhrase": "na północny wschód od polany"
+            }
+          ]
+        },
+        {
+          "id": "horseshoe",
+          "kind": "pickup",
+          "at": { "map": "village", "x": 6, "y": 18, "object": "anvil in the forge yard" },
+          "givesItem": "podkowa",
+          "lines": [
+            {
+              "id": "a1-q4-08",
+              "voice": "man-gruff",
+              "text": "Weź tę podkowę. Bartek jej nie chciał, a tobie może uratuje skórę.",
+              "en": "Take the horseshoe. Bartek didn't want it, and it might save your skin.",
+              "_note": "„uratować komuś skórę” (save someone's skin): I believe this is idiomatic in Polish („ratować skórę”); please check.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": { "zloty": 30, "xp": 40, "items": [{ "item": "podkowa", "count": 1 }] },
+      "onComplete": { "setFlags": [], "startQuests": ["a1-q5"] },
+      "reviewed": false
+    },
+    {
+      "id": "a1-q5",
+      "title": "List na korze brzozy",
+      "titleEn": "A letter on birch bark",
+      "giver": "soltys",
+      "taskType": "reading",
+      "skill": "reading",
+      "level": "B1",
+      "summary": "In the wolves' clearing, the dead tree (25,13) hides a letter Bartek wrote to Kasia on birch bark. Read it (4 questions), then bring it to the sołtys, who gives you his old axe. The letter tells you the leszy fears fire and iron (its battle weaknesses are ogień, żelazo, topór): language = power. Teaches: past narration with aspect (chodzę w kółko / pobiegłem), 'gdybym nie wrócił', letter conventions (capitalised Ciebie/Twój).",
+      "requires": { "quests": ["a1-q4"], "flags": ["a1-gate-open"] },
+      "steps": [
+        {
+          "id": "find",
+          "kind": "pickup",
+          "at": { "map": "forest", "x": 25, "y": 13, "object": "dead tree in the wolves' clearing" },
+          "givesItem": "list-bartka",
+          "foundText": "W dziupli suchego drzewa coś bieleje. To kawałek brzozowej kory, zapisany węglem.",
+          "foundTextEn": "Something white shows in the hollow of the dead tree. It's a piece of birch bark, written on with charcoal.",
+          "_note": "foundText is narration, not voiced. „coś bieleje” (something shows white) is a natural literary verb; gloss it if shown.",
+          "glossary": [
+            { "form": "dziupli", "base": "dziupla", "english": "tree hollow" },
+            { "form": "bieleje", "base": "bieleć", "english": "to show white" }
+          ]
+        },
+        {
+          "id": "read",
+          "kind": "read",
+          "at": { "item": "list-bartka" },
+          "pass": 3,
+          "reading": {
+            "title": "List Bartka",
+            "level": "B1",
+            "text": "Kasiu,\n\npiszę węglem na korze brzozy, bo nie mam nic innego. Dobrze, że ksiądz nauczył mnie kiedyś pisać. Nie wiem, czy ten list do Ciebie dotrze.\n\nOd trzech dni chodzę w kółko. Każda ścieżka prowadzi mnie z powrotem do tego samego suchego drzewa. Wczoraj usłyszałem Twój głos za krzakami. Wołałaś mnie po imieniu, ale kiedy tam pobiegłem, nikogo nie było. Teraz wiem, że to nie byłaś Ty.\n\nTen stary dąb ma serce. Kiedy uderzyłem w niego siekierą, z kory popłynął czerwony sok, a cały las zaczął szumieć, chociaż nie było wiatru.\n\nSłyszałem kiedyś, że trzeba założyć ubranie na lewą stronę, żeby leszy przestał zwodzić człowieka. Spróbuję jutro o świcie. Gdybym nie wrócił, nie szukaj mnie w puszczy. Ogień i żelazo – tylko tego on się boi. Żałuję, że nie wziąłem podkowy od Bogdana.\n\nTwój Bartek",
+            "en": "Kasia, I'm writing with charcoal on birch bark, because I have nothing else. Good thing the priest once taught me to write. I don't know if this letter will reach you. For three days I've been walking in circles. Every path leads me back to the same dead tree. Yesterday I heard your voice behind the bushes. You were calling my name, but when I ran there, nobody was there. Now I know it wasn't you. That old oak has a heart. When I struck it with my axe, red sap flowed from the bark, and the whole forest began to rustle, though there was no wind. I once heard that you have to put your clothes on inside out to make the leszy stop leading a person astray. I'll try tomorrow at dawn. If I don't come back, don't look for me in the forest. Fire and iron – that's all he fears. I regret not taking the horseshoe from Bogdan. Your Bartek",
+            "_note": [
+              "Folklore: the leszy leading people in circles, and wearing clothes inside out to break the spell, are well-known East/West Slavic beliefs (best documented for the Russian leshy). Presented as something Bartek 'heard', not as fact. Please confirm you're happy with it for a Polish setting.",
+              "Fire and iron as the leszy's fears is a game rule (matches enemies.json weaknesses), framed as Bartek's belief.",
+              "A literate woodcutter is unusual for medieval Poland; the letter explains it (the priest taught him). Birch bark as writing material is historically attested in medieval Novgorod, not specifically Poland; plausible enough for a desperate man in a forest.",
+              "Capitalised Ciebie/Twój/Ty in a letter follows Polish letter convention. Opening „Kasiu,” followed by a lowercase first word is also standard."
+            ],
+            "glossary": [
+              { "form": "węglem", "base": "węgiel", "english": "charcoal (also: coal)" },
+              { "form": "korze", "base": "kora", "english": "bark" },
+              { "form": "brzozy", "base": "brzoza", "english": "birch" },
+              { "form": "ksiądz", "base": "ksiądz", "english": "priest" },
+              { "form": "dotrze", "base": "docierać / dotrzeć", "english": "to reach, get to" },
+              { "form": "w kółko", "base": "w kółko", "english": "in circles, round and round" },
+              { "form": "krzakami", "base": "krzak", "english": "bush" },
+              { "form": "Wołałaś", "base": "wołać", "english": "to call (out)" },
+              { "form": "uderzyłem", "base": "uderzać / uderzyć", "english": "to strike, hit" },
+              { "form": "sok", "base": "sok", "english": "sap (also: juice)" },
+              { "form": "szumieć", "base": "szumieć", "english": "to rustle, murmur" },
+              { "form": "na lewą stronę", "base": "na lewą stronę", "english": "inside out" },
+              { "form": "zwodzić", "base": "zwodzić", "english": "to lead astray, deceive" },
+              { "form": "Żałuję", "base": "żałować", "english": "to regret" }
+            ],
+            "questions": [
+              {
+                "id": "a1-q5-qa",
+                "lang": "pl",
+                "prompt": "Dlaczego Bartek nie może wrócić do wsi?",
+                "answers": [
+                  "Bo każda ścieżka prowadzi go w to samo miejsce",
+                  "Bo zgubił siekierę przy starym dębie",
+                  "Bo boi się wilków na ścieżce",
+                  "Bo bagno zalało drogę do wsi"
+                ],
+                "explanation": "„Chodzę w kółko. Każda ścieżka prowadzi mnie z powrotem do tego samego suchego drzewa” = he walks in circles; every path brings him back to the same dead tree."
+              },
+              {
+                "id": "a1-q5-qb",
+                "lang": "pl",
+                "prompt": "Kto naprawdę wołał Bartka zza krzaków?",
+                "answers": [
+                  "Ktoś albo coś, co udawało głos Kasi",
+                  "Kasia, która przyszła go szukać",
+                  "Ksiądz, który szukał go w lesie",
+                  "Nikt – Bartkowi tylko się to przyśniło"
+                ],
+                "explanation": "The voice sounded like Kasia's (Twój głos), but nobody was there, and he writes „to nie byłaś Ty” (it wasn't you). So something imitated her. He heard it awake, so it was not a dream."
+              },
+              {
+                "id": "a1-q5-qc",
+                "lang": "pl",
+                "prompt": "Co Bartek ma na myśli, kiedy pisze, że dąb „ma serce”?",
+                "answers": [
+                  "Że dąb jest żywy, a las czuje, kiedy ktoś go rani",
+                  "Że dąb jest najstarszym drzewem w puszczy",
+                  "Że drewno z tego dębu jest bardzo cenne",
+                  "Że ktoś wyciął w korze dębu serce"
+                ],
+                "explanation": "After the axe blow, red sap flowed like blood and the whole forest rustled without wind: the oak is alive and the forest reacted."
+              },
+              {
+                "id": "a1-q5-qd",
+                "lang": "pl",
+                "prompt": "O co Bartek prosi Kasię?",
+                "answers": [
+                  "Żeby nie szukała go w puszczy, jeśli on nie wróci",
+                  "Żeby przyniosła mu do lasu ogień i żelazo",
+                  "Żeby poprosiła kowala o pomoc",
+                  "Żeby czekała na niego przy suchym drzewie"
+                ],
+                "explanation": "„Gdybym nie wrócił, nie szukaj mnie w puszczy” = if I don't come back, don't look for me in the forest. Fire and iron are what the leszy fears, not something he asks her to bring."
+              }
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "kind": "talk",
+          "npc": "soltys",
+          "takesItem": "list-bartka",
+          "lines": [
+            {
+              "id": "a1-q5-01",
+              "voice": "old-man",
+              "text": "Pokaż… Biedna Kasia. Nie powiem jej wszystkiego, przynajmniej jeszcze nie.",
+              "en": "Show me… Poor Kasia. I won't tell her everything, at least not yet.",
+              "reviewed": false
+            },
+            {
+              "id": "a1-q5-02",
+              "voice": "old-man",
+              "text": "Weź mój stary topór. Mnie już się nie przyda, a tobie może uratuje życie. I znajdź ten dąb, zanim puszcza weźmie kogoś jeszcze.",
+              "en": "Take my old axe. It's no use to me any more, and it might save your life. And find that oak before the forest takes someone else.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": { "zloty": 50, "xp": 60, "items": [{ "item": "topor", "count": 1 }] },
+      "onComplete": { "setFlags": ["a1-letter-read"], "startQuests": [] },
+      "_note": "Design: the axe (topór) is also sold by the kupiec for 35 zł. Giving it here means a player who does the language quests reaches the boss with a weapon that hits a weakness.",
+      "reviewed": false
+    }
+  ]
+}
