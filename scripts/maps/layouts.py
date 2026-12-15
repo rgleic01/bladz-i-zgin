@@ -19,7 +19,7 @@ PROPS legend: one character per single-tile prop; the full list with tiles and
   A space means nothing. Props are drawn on top of the terrain cell below them.
 
 OBJECTS: (type, name, x, y, width, height, properties) in tiles.
-  type is one of spawn / npc / enemy / exit (the game rejects anything else).
+  type is one of spawn / npc / enemy / exit / shrine (the game rejects anything else).
 """
 
 VILLAGE = {
@@ -94,6 +94,7 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
     "objects": [
         ("spawn", "spawn", 19, 15, 1, 1, {}),
         ("exit", "to-forest", 39, 15, 1, 2, {"target": "forest"}),
+        ("shrine", "kapliczka", 3, 14, 1, 1, {}),  # in front of the wayside cross (3,13)
         ("npc", "soltys", 10, 8, 1, 1, {"npc": "soltys"}),
         ("npc", "kupiec", 18, 8, 1, 1, {"npc": "kupiec"}),
         ("npc", "karczmarz", 28, 9, 1, 1, {"npc": "karczmarz"}),
@@ -180,6 +181,7 @@ TTTTTTTTTTTTTPPPPPPPwwPPPPPPPPPPPPPPPPPPPPPP
         ("spawn", "spawn", 2, 15, 1, 1, {}),
         ("exit", "to-village", 0, 15, 1, 2, {"target": "village"}),
         ("exit", "to-bagna", 43, 6, 1, 2, {"target": "bagna", "locked": "true"}),
+        ("shrine", "kapliczka", 11, 5, 1, 1, {}),  # in front of the stone figure (11,4)
         ("enemy", "wilk-path", 13, 16, 1, 1, {"enemy": "wilk"}),
         ("enemy", "wilk-clearing", 28, 14, 1, 1, {"enemy": "wilk"}),
         ("enemy", "wilk-north", 32, 10, 1, 1, {"enemy": "wilk"}),

@@ -73,7 +73,8 @@ Language (all scaled to B1)
 - [ ] Gate = boss defeated + challenge passed → exit unlocks
 
 Death ("Zgiń")
-- [ ] Kapliczki (wayside shrines) = save points and respawn points
+- [x] Kapliczki (wayside shrines) = save points and respawn points
+      → Tiled `shrine` objects (village cross, forest stone figure). E/Space: full HP + respawn point (flag `respawn`). The game saves continuously, so a "save point" means where you come back. Losing a battle currently goes straight back there; the Nawia trial below slots in between.
 - [ ] On death: player enters Nawia; Weles offers a listening trial built from recently missed words
 - [ ] Pass → respawn at last kapliczka with everything
 - [ ] Fail → respawn at last kapliczka; carried złoty stays with the corpse, which rises as an upiór

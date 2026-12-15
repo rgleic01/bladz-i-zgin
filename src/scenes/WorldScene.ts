@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { gameStore } from "../state/store";
 import { worldContent } from "../world/content";
-import { arrivalPoint, containsPoint, exitInfo, type Point } from "../world/exits";
+import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
 import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
 import { ASSET, PLAYER_FACINGS, type Facing } from "./BootScene";
@@ -16,6 +16,8 @@ import { SceneKey } from "./keys";
 export type WorldStartData = { mapKey?: string; from?: string; entry?: string };
 
 const FADE_MS = 250;
+/** Save flag holding the last kapliczka: "<mapKey>:<object name>". */
+const RESPAWN_FLAG = "respawn";
 
 const PLAYER_SPEED = 80;
 const ZOOM = 3;
@@ -41,6 +43,7 @@ export class WorldScene extends Phaser.Scene {
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
   private npcs: MapObject[] = [];
+  private shrines: MapObject[] = [];
   private enemies?: WorldEnemies;
 
   constructor() {
@@ -64,7 +67,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { tilemap, collision, objects, spawn } = createTiledMap(this, this.mapKey);
+    const { tilemap, collision, objects } = createTiledMap(this, this.mapKey);
 
     this.physics.world.setBounds(0, 0, tilemap.widthInPixels, tilemap.heightInPixels);
     const mapSize = { width: tilemap.widthInPixels, height: tilemap.heightInPixels };
@@ -79,8 +82,9 @@ export class WorldScene extends Phaser.Scene {
 
     this.npcs = objects.filter((object) => object.type === "npc");
     this.exits = objects.filter((object) => object.type === "exit");
+    this.shrines = objects.filter((object) => object.type === "shrine");
     this.saveLocation(start);
-    objects.filter((object) => object.type === "npc" || object.type === "exit").forEach((object) => this.addObjectMarker(object));
+    objects.filter((object) => object.type !== "spawn" && object.type !== "enemy").forEach((object) => this.addObjectMarker(object));
 
     // Touching a visible enemy starts a battle over the (paused) world.
     let fighting: Phaser.GameObjects.Sprite | undefined;
@@ -99,12 +103,8 @@ export class WorldScene extends Phaser.Scene {
     on(this, "battle:ended", (_enemyId, outcome) => {
       if (fighting) this.enemies?.settle(fighting, outcome);
       fighting = undefined;
-      if (outcome === "lost") {
-        // Until kapliczki and the death trial exist: wake up at the map's spawn point.
-        const back = { x: spawn.x + spawn.width / 2, y: spawn.y + spawn.height / 2 };
-        player.body.reset(back.x, back.y);
-        this.saveLocation(back);
-      }
+      // Until the Nawia death trial exists, losing just sends you back to the last kapliczka.
+      if (outcome === "lost") this.respawn(player, objects, mapSize);
     });
 
     const camera = this.cameras.main;
@@ -172,6 +172,35 @@ export class WorldScene extends Phaser.Scene {
     player.anims.play(`player-walk-${this.facing}`, true);
   }
 
+  /** Kapliczka: full HP, and this becomes the respawn point. */
+  private rest(shrine: MapObject): void {
+    gameStore.update((state) => {
+      state.player.hp = state.player.stats.maxHp;
+      state.flags[RESPAWN_FLAG] = `${this.mapKey}:${shrine.name}`;
+    });
+    emit(this.game, "ui:notice", worldContent.labels.shrineRest);
+  }
+
+  /** Back to the last kapliczka (flag "respawn" = "<mapKey>:<object name>"), else this map's spawn. */
+  private respawn(
+    player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
+    objects: MapObject[],
+    mapSize: { width: number; height: number },
+  ): void {
+    const [mapKey, entry] = String(gameStore.state.flags[RESPAWN_FLAG] ?? "").split(":");
+    if (mapKey && entry && mapKey !== this.mapKey && mapKeys().includes(mapKey)) {
+      this.leaving = true;
+      player.body.enable = false;
+      this.cameras.main.fadeOut(FADE_MS);
+      this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart({ mapKey, entry }));
+      return;
+    }
+    const point = arrivalPoint(objects, mapSize, undefined, mapKey === this.mapKey ? entry : undefined);
+    player.body.reset(point.x, point.y);
+    this.exitsArmed = false;
+    this.saveLocation(point);
+  }
+
   private startPoint(objects: MapObject[], mapSize: { width: number; height: number }): Point {
     if (this.from || this.entry) return arrivalPoint(objects, mapSize, this.from, this.entry);
     const saved = gameStore.state.location;
@@ -214,6 +243,14 @@ export class WorldScene extends Phaser.Scene {
   private interact(): void {
     const player = this.player;
     if (!player) return;
+    const shrine = this.shrines.find((candidate) => {
+      const centre = objectCentre(candidate);
+      return Phaser.Math.Distance.Between(player.x, player.y, centre.x, centre.y) <= INTERACT_RANGE;
+    });
+    if (shrine) {
+      this.rest(shrine);
+      return;
+    }
     const npc = this.npcs.find(
       (candidate) =>
         Phaser.Math.Distance.Between(
@@ -238,7 +275,7 @@ export class WorldScene extends Phaser.Scene {
   private addObjectMarker(object: MapObject): void {
     const width = Math.max(object.width, 16);
     const height = Math.max(object.height, 16);
-    const colour = object.type === "exit" ? 0xe8a417 : 0x9bb9c3;
+    const colour = object.type === "exit" ? 0xe8a417 : object.type === "shrine" ? 0xf2d27a : 0x9bb9c3;
     this.add
       .rectangle(object.x, object.y, width, height)
       .setOrigin(0)

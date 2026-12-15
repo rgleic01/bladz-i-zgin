@@ -433,7 +433,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
     if types.count("spawn") != 1:
         raise SystemExit(f"{key}: needs exactly one spawn, found {types.count('spawn')}")
     for obj_type, *_ in objects:
-        if obj_type not in ("spawn", "npc", "enemy", "exit"):
+        if obj_type not in ("spawn", "npc", "enemy", "exit", "shrine"):
             raise SystemExit(f"{key}: invalid object type {obj_type}")
     spawn = next(o for o in objects if o[0] == "spawn")
     sx, sy = spawn[2], spawn[3]
@@ -451,7 +451,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
     problems = []
     for obj_type, name, x, y, w, h, _ in objects:
         cells = [(cx, cy) for cx in range(x, x + w) for cy in range(y, y + h)]
-        if obj_type in ("exit", "enemy", "spawn"):
+        if obj_type in ("exit", "enemy", "spawn", "shrine"):
             ok = any(cell in seen for cell in cells)
         else:  # npc: may stand on a blocked cell if a free neighbour is reachable
             ok = any(

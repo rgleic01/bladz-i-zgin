@@ -204,6 +204,17 @@
     {
      "height": 16,
      "id": 3,
+     "name": "kapliczka",
+     "rotation": 0,
+     "type": "shrine",
+     "visible": true,
+     "width": 16,
+     "x": 48,
+     "y": 224
+    },
+    {
+     "height": 16,
+     "id": 4,
      "name": "soltys",
      "rotation": 0,
      "type": "npc",
@@ -221,7 +232,7 @@
     },
     {
      "height": 16,
-     "id": 4,
+     "id": 5,
      "name": "kupiec",
      "rotation": 0,
      "type": "npc",
@@ -239,7 +250,7 @@
     },
     {
      "height": 16,
-     "id": 5,
+     "id": 6,
      "name": "karczmarz",
      "rotation": 0,
      "type": "npc",
@@ -257,7 +268,7 @@
     },
     {
      "height": 16,
-     "id": 6,
+     "id": 7,
      "name": "kowal",
      "rotation": 0,
      "type": "npc",
@@ -275,7 +286,7 @@
     },
     {
      "height": 16,
-     "id": 7,
+     "id": 8,
      "name": "zielarka",
      "rotation": 0,
      "type": "npc",
@@ -293,7 +304,7 @@
     },
     {
      "height": 16,
-     "id": 8,
+     "id": 9,
      "name": "straznik",
      "rotation": 0,
      "type": "npc",
@@ -318,7 +329,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 9,
+ "nextobjectid": 10,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

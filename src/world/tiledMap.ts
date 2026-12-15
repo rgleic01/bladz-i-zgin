@@ -40,7 +40,7 @@ type TiledMapJson = {
   tilesets: TiledTileset[];
 };
 
-export const MAP_OBJECT_TYPES = ["spawn", "npc", "enemy", "exit"] as const;
+export const MAP_OBJECT_TYPES = ["spawn", "npc", "enemy", "exit", "shrine"] as const;
 export type MapObjectType = (typeof MAP_OBJECT_TYPES)[number];
 
 export type MapObject = {

@@ -2,12 +2,14 @@
   "_notes": [
     "Labels shown while walking around maps.",
     "startMap: the map a new game starts on (also used by ?world without a map key when there is no saved location).",
+    "labels.shrineRest is shown when the player rests at a kapliczka (heals, becomes the respawn point). Second person present, so it fits any player gender. Unsure whether 'Siły wracają.' sounds natural here.",
     "player.walkSheet: 4×4 sheet of 16×16 frames under public/assets/dawnlike; rows face down, left, right, up; 4 walk frames each."
   ],
   "reviewed": false,
   "startMap": "village",
   "player": { "walkSheet": "Commissions/Rogue.png" },
   "labels": {
-    "exitLocked": "Tędy jeszcze nie przejdziesz."
+    "exitLocked": "Tędy jeszcze nie przejdziesz.",
+    "shrineRest": "Odpoczywasz przy kapliczce. Siły wracają."
   }
 }
