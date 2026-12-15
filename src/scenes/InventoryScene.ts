@@ -8,6 +8,7 @@ import { ensureStarterKit } from "../battle/session";
 import { gameStore } from "../state/store";
 import { DomPanelScene, actionButton, el, type PanelStartData } from "./DomPanelScene";
 import { itemSummary } from "./itemInfo";
+import { byCategory, categoryLabel } from "../progression/categories";
 import { SceneKey } from "./keys";
 
 const labels = progressionLabels.inventory;
@@ -88,26 +89,18 @@ export class InventoryScene extends DomPanelScene {
         const item = itemById.get(id);
         return item ? [{ item, count }] : [];
       });
-    const gear = owned.filter(({ item }) => item.kind === "weapon" || item.kind === "armour" || item.kind === "charm");
-    const consumables = owned.filter(({ item }) => item.kind === "consumable");
-    const loot = owned.filter(({ item }) => item.kind === "loot");
-    const questItems = owned.filter(({ item }) => item.kind === "quest");
-    const relics = owned.filter(({ item }) => item.kind === "relic");
-
-    this.section(panel, labels.gear, gear, (item) => {
-      if (item.kind === "weapon" && item.sidearm) return el("span", "item-tag", labels.sidearm);
-      const slot = slotOf(item);
-      if (slot && worn[slot]?.id === item.id) return el("span", "item-tag", labels.equipped);
-      return actionButton(labels.equip, () => this.report(equip(gameStore, item.id)));
-    });
-    this.section(panel, labels.items, consumables, (item) =>
-      item.kind === "consumable" && item.heal
-        ? actionButton(labels.use, () => this.report(useItem(gameStore, item.id)))
-        : el("span", "item-tag", labels.battleOnly),
-    );
-    this.section(panel, labels.loot, loot, () => undefined);
-    this.section(panel, labels.relics, relics, () => undefined);
-    this.section(panel, labels.questItems, questItems, () => undefined);
+    for (const group of byCategory(owned, ({ item }) => item)) {
+      this.section(panel, categoryLabel(group.category), group.entries, (item) => {
+        if (item.kind === "consumable") {
+          return item.heal ? actionButton(labels.use, () => this.report(useItem(gameStore, item.id))) : el("span", "item-tag", labels.battleOnly);
+        }
+        if (item.kind !== "weapon" && item.kind !== "armour" && item.kind !== "charm") return undefined;
+        if (item.kind === "weapon" && item.sidearm) return el("span", "item-tag", labels.sidearm);
+        const slot = slotOf(item);
+        if (slot && worn[slot]?.id === item.id) return el("span", "item-tag", labels.equipped);
+        return actionButton(labels.equip, () => this.report(equip(gameStore, item.id)));
+      });
+    }
 
     const message = el("p", "panel-message", this.message);
     message.setAttribute("aria-live", "polite");

@@ -43,11 +43,15 @@
       "battleOnly": "Tylko w walce",
       "fullHp": "Masz pełne zdrowie",
       "nextLevel": "Do następnego poziomu",
-      "gear": "Rzeczy",
-      "items": "Przedmioty",
-      "loot": "Łupy",
-      "questItems": "Rzeczy do zadań",
-      "relics": "Relikwie",
+      "categories": {
+        "weapon": "Broń",
+        "armour": "Zbroje",
+        "charm": "Talizmany",
+        "consumable": "Do użycia",
+        "loot": "Łupy",
+        "relic": "Relikwie",
+        "quest": "Rzeczy do zadań"
+      },
       "close": "Zamknij"
     }
   }

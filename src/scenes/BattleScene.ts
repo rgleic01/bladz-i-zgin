@@ -115,6 +115,10 @@ export class BattleScene extends Phaser.Scene {
     keyboard?.on("keydown-DOWN", () => this.moveCursor(1));
     keyboard?.on("keydown-LEFT", () => this.moveCursor(-1));
     keyboard?.on("keydown-RIGHT", () => this.moveCursor(1));
+    keyboard?.on("keydown-W", () => this.moveCursor(-1));
+    keyboard?.on("keydown-S", () => this.moveCursor(1));
+    keyboard?.on("keydown-A", () => this.moveCursor(-1));
+    keyboard?.on("keydown-D", () => this.moveCursor(1));
     keyboard?.on("keydown-ENTER", () => this.confirm());
     keyboard?.on("keydown-SPACE", () => this.confirm());
     keyboard?.on("keydown-ESC", () => this.back());
@@ -425,7 +429,8 @@ export class BattleScene extends Phaser.Scene {
   private weaponMenu(): MenuEntry[] {
     return buildBattleSetup(this.data_.enemyId, gameStore.state).player.weapons.map((weapon) => ({
       label: weapon.name,
-      detail: damageTypeById.get(weapon.type)?.name,
+      // "Miecz · Miecz" says nothing: show the damage type only when it differs from the name.
+      detail: [damageTypeById.get(weapon.type)?.name].find((type) => type && type !== weapon.name),
       enabled: true,
       run: () => this.chooseTarget((target) => this.submit({ kind: "attack", weaponId: weapon.id, target })),
     }));
@@ -470,9 +475,11 @@ export class BattleScene extends Phaser.Scene {
     this.targeting = undefined;
     this.targetMarker.setVisible(false);
     this.menu.removeAll(true);
+    // In a submenu "Wróć" is the last entry, so the cursor (arrows/WASD) can reach it.
+    if (this.menuStack.length > 1) entries = [...entries, { label: `← ${this.labels.back}`, enabled: true, run: () => this.back() }];
     this.menuEntries = entries;
     this.menuIndex = Math.max(0, entries.findIndex((entry) => entry.enabled));
-    const height = 24 + entries.length * 30 + (this.menuStack.length > 1 ? 30 : 0);
+    const height = 24 + entries.length * 30;
     this.menu.add(this.add.rectangle(0, 0, 250, height, 0x10191c, 0.92).setOrigin(0).setStrokeStyle(2, 0xc3a97a));
     this.menuTexts = entries.map((entry, index) => {
       const text = this.add
@@ -487,13 +494,6 @@ export class BattleScene extends Phaser.Scene {
       this.menu.add(text);
       return text;
     });
-    if (this.menuStack.length > 1) {
-      const back = this.add
-        .text(16, 12 + entries.length * 30, `← ${this.labels.back}`, { fontFamily: FONT, fontSize: "15px", color: "#9bb9c3" })
-        .setInteractive({ useHandCursor: true })
-        .on("pointerdown", () => this.back());
-      this.menu.add(back);
-    }
     this.menu.setVisible(true);
     this.setCursor(this.menuIndex);
   }

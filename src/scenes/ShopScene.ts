@@ -1,3 +1,4 @@
+import { byCategory, categoryLabel, type ItemCategory } from "../progression/categories";
 import { formatMoney } from "../ui/money";
 import { itemById } from "../battle/content";
 import { DEFAULT_SHOP_ID, shopById, shopLabels, type ShopContent } from "../progression/content";
@@ -64,42 +65,54 @@ export class ShopScene extends DomPanelScene<ShopStartData> {
     }
     panel.append(tabs);
 
-    const list = el("ul", "item-list");
     if (this.tab === "buy") {
-      for (const entry of shop.stock) {
-        const item = itemById.get(entry.item);
-        if (!item) continue;
-        const owned = state.inventory[entry.item] ?? 0;
-        const affordable = state.player.gold >= entry.price;
-        list.append(
-          this.row(item.name, itemSummary(item), owned > 0 ? `${shopLabels.owned}: ${owned}` : "", formatMoney(entry.price), !affordable,
-            actionButton(shopLabels.buy, () => this.report(buy(gameStore, shop.id, entry.item), shopLabels.bought, item.name), {
-              secondary: !affordable,
-            })),
-        );
+      for (const group of byCategory(shop.stock, (entry) => itemById.get(entry.item))) {
+        const list = this.group(panel, group.category);
+        for (const entry of group.entries) {
+          const item = itemById.get(entry.item);
+          if (!item) continue;
+          const owned = state.inventory[entry.item] ?? 0;
+          const affordable = state.player.gold >= entry.price;
+          list.append(
+            this.row(item.name, itemSummary(item), owned > 0 ? `${shopLabels.owned}: ${owned}` : "", formatMoney(entry.price), !affordable,
+              actionButton(shopLabels.buy, () => this.report(buy(gameStore, shop.id, entry.item), shopLabels.bought, item.name), {
+                secondary: !affordable,
+              })),
+          );
+        }
       }
     } else {
       const entries = sellable(state, shop.id);
-      if (entries.length === 0) list.append(el("li", "item-empty", shopLabels.nothingToSell));
-      for (const entry of entries) {
-        const item = itemById.get(entry.itemId);
-        if (!item) continue;
-        list.append(
-          this.row(item.name, itemSummary(item), `${shopLabels.owned}: ${entry.count}`, formatMoney(entry.price), false,
-            // Equipped gear stays clickable so the player learns why it can't be sold.
-            actionButton(shopLabels.sell, () => this.report(sell(gameStore, shop.id, entry.itemId), shopLabels.sold, item.name), {
-              secondary: entry.equipped,
-            })),
-        );
+      if (entries.length === 0) panel.append(el("p", "item-empty", shopLabels.nothingToSell));
+      for (const group of byCategory(entries, (entry) => itemById.get(entry.itemId))) {
+        const list = this.group(panel, group.category);
+        for (const entry of group.entries) {
+          const item = itemById.get(entry.itemId);
+          if (!item) continue;
+          list.append(
+            this.row(item.name, itemSummary(item), `${shopLabels.owned}: ${entry.count}`, formatMoney(entry.price), false,
+              // Equipped gear stays clickable so the player learns why it can't be sold.
+              actionButton(shopLabels.sell, () => this.report(sell(gameStore, shop.id, entry.itemId), shopLabels.sold, item.name), {
+                secondary: entry.equipped,
+              })),
+          );
+        }
       }
     }
-    panel.append(list);
 
     const message = el("p", "panel-message", this.message);
     message.setAttribute("aria-live", "polite");
     panel.append(message);
 
     this.root.replaceChildren(panel);
+  }
+
+  /** A category heading and its list. */
+  private group(panel: HTMLElement, category: ItemCategory): HTMLUListElement {
+    panel.append(el("h3", "panel-subhead", categoryLabel(category)));
+    const list = el("ul", "item-list");
+    panel.append(list);
+    return list;
   }
 
   private row(name: string, summary: string, owned: string, price: string, dimPrice: boolean, action: HTMLButtonElement): HTMLLIElement {
