@@ -1,4 +1,4 @@
-# Szlak Słów: project guide for Copilot
+# Błądź i Zgiń: project guide for Copilot
 
 ## What this is
 A dark-fantasy RPG for learning Polish at B1–B2 level. The player is an adult learner (native English speaker) whose top priority is LISTENING comprehension. Tone: Slavic folk horror, Witcher-like but a bit darker (upiory, strzygi, leszy, bagna, mgła, opuszczone wsie). Grim, atmospheric, never gory for its own sake.
