@@ -76,6 +76,8 @@ export type Npc = {
   shop?: { open?: VoicedLine };
   /** The bakałarz: talking opens the parish school (replay activities by category). */
   school?: { open?: VoicedLine };
+  /** The skarbnik: talking opens the skarbiec (bank grosze so death can't take them). */
+  bank?: { open?: VoicedLine };
   voice: string;
   map: string;
   glossary?: GlossaryEntry[];
@@ -148,7 +150,7 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
         if (id && !questIds.has(id)) problems.push(`${where}: unknown quest "${id}"`);
       }
     }
-    for (const key of ["shop", "school"] as const) {
+    for (const key of ["shop", "school", "bank"] as const) {
       const lines = (npc as unknown as Record<string, Record<string, VoicedLine | string> | undefined>)[key];
       for (const line of Object.values(lines ?? {})) if (typeof line === "object") checkLine(line, `${where} ${key}`);
     }

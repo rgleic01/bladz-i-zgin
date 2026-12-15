@@ -355,6 +355,24 @@
     },
     {
      "height": 16,
+     "id": 17,
+     "name": "skarbnik",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 272,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "skarbnik"
+      }
+     ]
+    },
+    {
+     "height": 16,
      "id": 11,
      "name": "pole",
      "rotation": 0,
@@ -428,7 +446,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 17,
+ "nextobjectid": 18,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

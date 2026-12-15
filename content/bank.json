@@ -1,0 +1,25 @@
+{
+  "_notes": [
+    "Skarbiec: the village strongbox, kept by the skarbnik (content/area1/npcs.json). Banked grosze are never lost; carried grosze go to the corpse on a failed Nawia trial (content/death.json). Only carried grosze can be spent.",
+    "amounts: the fixed deposit/withdraw buttons, plus 'all'. Amounts are shown as '10 gr' (content/currency.json), so no number agreement is needed.",
+    "{gold} is replaced by an amount such as '12 gr'.",
+    "Unsure: 'Wpłać' / 'Wypłać' are the modern banking verbs (pay in / withdraw); 'Złóż' / 'Odbierz' would sound older. Kept the modern pair because they are the useful words to learn."
+  ],
+  "reviewed": false,
+  "amounts": [10, 50],
+  "labels": {
+    "title": "Skarbiec",
+    "carried": "Przy sobie",
+    "banked": "W skarbcu",
+    "explain": "Grosze w skarbcu są bezpieczne. Te, które nosisz przy sobie, możesz stracić po śmierci.",
+    "explainEn": "Grosze in the strongbox are safe. The ones you carry can be lost when you die.",
+    "deposit": "Wpłać",
+    "withdraw": "Wypłać",
+    "all": "Wszystko",
+    "deposited": "Wpłacono {gold}",
+    "withdrawn": "Wypłacono {gold}",
+    "nothingCarried": "Nie masz przy sobie ani grosza",
+    "nothingBanked": "Skarbiec jest pusty",
+    "close": "Zamknij"
+  }
+}

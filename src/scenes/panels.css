@@ -115,6 +115,13 @@
   font-weight: 700;
 }
 
+/* Skarbiec */
+.bank-explain { margin: 0 0 14px; line-height: 1.5; }
+.bank-explain small { display: block; color: var(--muted); }
+.bank-row { align-items: flex-start; }
+.bank-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bank-row .item-price { font-size: 20px; }
+
 .char-sheet {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

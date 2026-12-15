@@ -107,7 +107,8 @@ Death ("Zgiń")
       at the death spot (stats scaled from the player's gear); defeat it to recover the grosze;
       die again first → grosze lost permanently
       → Corpse kept in flag `corpse`. The upiór grows with the player (`mirror` in `content/enemies.json`, `mirrorPlayer()` in `src/battle/session.ts`): HP follows your attack + weapon power, its attack follows your defence and max HP. Balance bands in `balance.test.ts`: from a fresh level 1 to level 6 in shop gear, only attacking wins 25–70%, using its weaknesses wins 90%+.
-- [ ] Skarbiec in the village: bank grosze to protect them
+- [x] Skarbiec in the village: bank grosze to protect them
+      → Skarbnik Bogumił by the stone church (`content/area1/npcs.json`, `bank` lines) opens `BankScene` (`?bank`): deposit/withdraw 10, 50 or everything (`content/bank.json`, logic `src/progression/bank.ts`). Only carried grosze can be spent. Uses the existing `player.banked` save field, so no save change.
 - [x] XP, items and quest progress are never lost
       → `src/death/neverLost.test.ts` walks a death (lost battle, then trial passed / failed / none, then a reload). WorldScene settles every death through `settleDeath()`. Only consumables used in the fight and, on a failed trial, the carried grosze go.
 
