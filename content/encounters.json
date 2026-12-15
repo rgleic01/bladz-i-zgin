@@ -2,103 +2,52 @@
   {
     "id": "strzyga",
     "name": "Strzyga",
+    "tier": 1,
     "hp": 6,
     "lines": [
       {
         "id": "strzyga-01",
-        "text": "No, nie patrz tak na mnie — przecież nikt cię tu nie szuka. Zostaw tylko okno uchylone, resztą się nie przejmuj; jak coś, zwalą wszystko na wiatr.",
-        "question": "What is the speaker most likely trying to get the listener to do?",
+        "text": "Dobry wieczór, dziecko. Do wsi masz stąd jakieś pół godziny piechotą. Tylko nie idź przez most, bo zawalił się w zeszłym tygodniu. Przy starym krzyżu skręć w lewo i trzymaj się ścieżki.",
+        "question": "Which way does the old woman tell you to go?",
         "options": [
-          "Leave a way in, while making the request sound harmless.",
-          "Stay inside because the weather is about to worsen.",
-          "Help hide evidence of damage caused by the wind.",
-          "Find out whether anyone is searching the nearby houses."
+          "Over the bridge, which was repaired last week",
+          "Left at the old cross, then stay on the path",
+          "Right at the old cross, then follow the river",
+          "Wait at the cross for half an hour"
         ],
-        "answer": "Leave a way in, while making the request sound harmless.",
-        "explanation": "The casual reassurance and suggestion to leave the window unlatched imply the speaker wants access without openly admitting it.",
-        "keyPhrase": "Zostaw tylko okno uchylone",
+        "answer": "Left at the old cross, then stay on the path",
+        "explanation": "„Przy starym krzyżu skręć w lewo” = turn left at the old cross. She warns you NOT to take the bridge, because it collapsed (zawalił się) last week. „Pół godziny” is how far the village is, not a wait.",
+        "keyPhrase": "Przy starym krzyżu skręć w lewo",
         "reviewed": false
       },
       {
         "id": "strzyga-02",
-        "text": "Zresztą, co za różnica, czy ktoś wróci przed świtem? Noc ma długie ręce, a ja tylko chcę pogadać — no, może nie całkiem przy świetle.",
-        "question": "What does the speaker's casual tone most likely hide?",
+        "text": "Zimno dziś, co? Wejdź na chwilę, napijesz się herbaty. Buty zostaw za progiem. I proszę cię, nie zapalaj świecy, bo mnie od światła oczy bolą.",
+        "question": "What does she ask you NOT to do?",
         "options": [
-          "A desire to keep the listener alone after dark.",
-          "Worry that someone will return before dawn.",
-          "A plan to help the listener find a safe place to sleep.",
-          "Embarrassment about being afraid of the dark."
+          "Take your shoes off",
+          "Light a candle",
+          "Drink the tea",
+          "Step over the threshold"
         ],
-        "answer": "A desire to keep the listener alone after dark.",
-        "explanation": "The speaker dismisses the possibility of someone returning and hints that the conversation should happen away from the light.",
-        "keyPhrase": "Noc ma długie ręce",
+        "answer": "Light a candle",
+        "explanation": "„Nie zapalaj świecy” = don't light the candle, because light hurts her eyes. Leaving your shoes outside is something she DOES ask for. (A host who hates light... noted.)",
+        "keyPhrase": "nie zapalaj świecy",
         "reviewed": false
       },
       {
         "id": "strzyga-03",
-        "text": "Nie musisz od razu uciekać, przecież nic się nie stało. Usiądź, odsapnij; jak przestaniesz nasłuchiwać, może wreszcie usłyszysz, co naprawdę cię woła.",
-        "question": "Why might the speaker be urging the listener to stop listening for danger?",
+        "text": "Mąż wróci dopiero jutro rano, więc nikt nam nie będzie przeszkadzał. Siadaj bliżej pieca. Co się tak patrzysz? A, lustro… Zasłoniłam je. Od dawna nie lubię na siebie patrzeć.",
+        "question": "Why does she say the mirror is covered?",
         "options": [
-          "The speaker wants the listener to focus on its lure instead.",
-          "The speaker is trying to help the listener hear a rescue party.",
-          "The speaker thinks the listener is too tired to travel safely.",
-          "The speaker wants the listener to identify a distant animal."
+          "Her husband broke it before he left",
+          "Someone in the house has just died",
+          "She hasn't liked looking at herself for a long time",
+          "It reflects the light from the stove"
         ],
-        "answer": "The speaker wants the listener to focus on its lure instead.",
-        "explanation": "The invitation to rest and listen to a different call sounds like an attempt to redirect the listener, not reassure them.",
-        "keyPhrase": "co naprawdę cię woła",
-        "reviewed": false
-      }
-    ]
-  },
-  {
-    "id": "upior",
-    "name": "Upiór",
-    "hp": 6,
-    "lines": [
-      {
-        "id": "upior-01",
-        "text": "Widzisz, ja tu tylko pilnuję, żeby nikt nie ruszał tej ziemi. Jak ją przekopiesz, twoje sprawy same wyjdą na wierzch — i nie mówię o korzeniach.",
-        "question": "What is the upiór implying about digging up the ground?",
-        "options": [
-          "It could expose a secret the listener would rather keep buried.",
-          "The soil is too hard to dig without proper tools.",
-          "Someone else has already planted roots in this place.",
-          "The listener's belongings were moved to another field."
-        ],
-        "answer": "It could expose a secret the listener would rather keep buried.",
-        "explanation": "The speaker shifts from literal earth to the listener's personal affairs, hinting at a concealed past.",
-        "keyPhrase": "twoje sprawy same wyjdą na wierzch",
-        "reviewed": false
-      },
-      {
-        "id": "upior-02",
-        "text": "O, proszę, jednak pamiętasz tamtą noc. Nie? To zabawne, bo ja pamiętam ją za nas dwoje i jakoś nie mogę przestać.",
-        "question": "What is the speaker suggesting by saying it remembers the night for both of them?",
-        "options": [
-          "The listener may be avoiding a shared, troubling memory.",
-          "The speaker is trying to help the listener recover a lost date.",
-          "The listener was asleep, so the speaker remembers the details.",
-          "The speaker is joking about having a better memory."
-        ],
-        "answer": "The listener may be avoiding a shared, troubling memory.",
-        "explanation": "The contrast between the listener's denial and the speaker's persistent memory suggests unresolved guilt or fear.",
-        "keyPhrase": "pamiętam ją za nas dwoje",
-        "reviewed": false
-      },
-      {
-        "id": "upior-03",
-        "text": "Możesz odejść, jasne; droga stoi otworem. Tylko potem nie mów, że nie ostrzegałem, kiedy każdy próg będzie skrzypiał twoim imieniem.",
-        "question": "What is the likely purpose of the speaker's warning?",
-        "options": [
-          "To make leaving feel dangerous even though it sounds permitted.",
-          "To point out that the road is blocked by damaged doors.",
-          "To warn the listener that their name is known in the village.",
-          "To persuade the listener to repair a creaking threshold."
-        ],
-        "answer": "To make leaving feel dangerous even though it sounds permitted.",
-        "explanation": "The speaker grants permission, then attaches an ominous consequence to the listener's departure.",
-        "keyPhrase": "każdy próg będzie skrzypiał twoim imieniem",
+        "answer": "She hasn't liked looking at herself for a long time",
+        "explanation": "„Od dawna nie lubię na siebie patrzeć” = for a long time I haven't liked looking at myself. Covering mirrors after a death is a real Polish custom, which makes it a tempting guess, but it's not what she said. Also: her husband is back only tomorrow morning („dopiero jutro rano”).",
+        "keyPhrase": "Od dawna nie lubię na siebie patrzeć",
         "reviewed": false
       }
     ]
@@ -106,103 +55,52 @@
   {
     "id": "leszy",
     "name": "Leszy",
+    "tier": 1,
     "hp": 6,
     "lines": [
       {
         "id": "leszy-01",
-        "text": "Ścieżka była prosta, dopóki nie zaczęliście jej mierzyć. Teraz każdy skrót prowadzi tam, gdzie wam wygodnie, a wygodnie nie znaczy bezpiecznie.",
-        "question": "What is the leszy criticizing about the travelers' shortcuts?",
+        "text": "Szukasz drogi? Nic dziwnego, tutaj wszystkie ścieżki wyglądają tak samo. Idź na północ, aż usłyszysz strumień. Potem idź z prądem, a dojdziesz do młyna.",
+        "question": "What should you do once you hear the stream?",
         "options": [
-          "They put convenience ahead of understanding the forest's risks.",
-          "They keep choosing routes that are longer than the main path.",
-          "They have changed the path by measuring it incorrectly.",
-          "They expect the forest to provide them with directions."
+          "Cross it and keep heading north",
+          "Walk upstream to find the spring",
+          "Follow it downstream to the mill",
+          "Wait there for the miller"
         ],
-        "answer": "They put convenience ahead of understanding the forest's risks.",
-        "explanation": "The contrast between what is convenient and what is safe suggests the travelers are being careless, not merely getting lost.",
-        "keyPhrase": "wygodnie nie znaczy bezpiecznie",
+        "answer": "Follow it downstream to the mill",
+        "explanation": "„Idź z prądem” = go with the current, i.e. downstream; „a dojdziesz do młyna” = and you'll reach the mill. Upstream would be „pod prąd”.",
+        "keyPhrase": "idź z prądem",
         "reviewed": false
       },
       {
         "id": "leszy-02",
-        "text": "Drzewa nie mają nic przeciwko wam, dopóki nie bierzecie więcej, niż zdołacie unieść. A jak już weźmiecie, to przynajmniej nie udawajcie, że las sam was poprosił.",
-        "question": "What accusation is hidden in the leszy's words?",
+        "text": "Grzyby możesz zbierać, ile chcesz, ale drzew mi nie ruszaj. Wczoraj jakiś drwal ściął tu brzozę. Dzisiaj szuka go cała wieś.",
+        "question": "What happened to the woodcutter?",
         "options": [
-          "The travelers take too much and pretend it was justified.",
-          "The travelers cannot carry the wood they have gathered.",
-          "The forest has asked them to collect a specific amount.",
-          "The trees are being harmed by careless path-making."
+          "He's gone missing",
+          "He's searching the village for help",
+          "The village hired him to cut more trees",
+          "He's been banished from the forest"
         ],
-        "answer": "The travelers take too much and pretend it was justified.",
-        "explanation": "The leszy challenges their excuse, implying they chose to take more than they needed.",
-        "keyPhrase": "nie udawajcie, że las sam was poprosił",
+        "answer": "He's gone missing",
+        "explanation": "„Szuka go cała wieś” = the whole village is looking for HIM („go” = him, the object). He cut down a birch yesterday, and now he's gone. „Drzew mi nie ruszaj” = don't you touch my trees.",
+        "keyPhrase": "szuka go cała wieś",
         "reviewed": false
       },
       {
         "id": "leszy-03",
-        "text": "Idź za tym światłem, jeśli ci się spieszy. Ja bym jednak nie stawiał całej skóry na to, że ogień prowadzi do domu.",
-        "question": "What is the leszy implying about the distant light?",
+        "text": "I jeszcze jedno. Po zmroku nie gwiżdż w lesie. A jak ktoś zawoła cię po imieniu, nie odpowiadaj. Ja nikogo nie wołam po imieniu. Ja nie znam żadnych imion.",
+        "question": "If someone calls your name in the forest at night, what should you do?",
         "options": [
-          "It may be a trap rather than a reliable guide home.",
-          "It is probably a campfire lit by someone returning home.",
-          "It is too far away to reach before nightfall.",
-          "The travelers should save their firewood for the journey."
+          "Answer, because it's probably the leszy",
+          "Whistle so they can find you",
+          "Call back and ask who it is",
+          "Don't answer, because it isn't the leszy"
         ],
-        "answer": "It may be a trap rather than a reliable guide home.",
-        "explanation": "The warning not to risk one's skin suggests the light could lure the traveler into danger.",
-        "keyPhrase": "ogień prowadzi do domu",
-        "reviewed": false
-      }
-    ]
-  },
-  {
-    "id": "poludnica",
-    "name": "Południca",
-    "hp": 6,
-    "lines": [
-      {
-        "id": "poludnica-01",
-        "text": "W południe wszyscy mówią, że trzeba odpocząć, a i tak każdy jeszcze kończy jedną rzecz. Potem słońce schodzi, człowiek ledwo widzi przed sobą, i nagle winna jest pogoda.",
-        "question": "What is the speaker suggesting is really responsible for the danger?",
-        "options": [
-          "People ignore the need to rest, then blame the weather.",
-          "The weather changes too quickly for anyone to prepare.",
-          "People stop working before they have finished their tasks.",
-          "The setting sun makes it impossible to see the fields."
-        ],
-        "answer": "People ignore the need to rest, then blame the weather.",
-        "explanation": "The speaker points out the gap between knowing one should rest and continuing to work anyway.",
-        "keyPhrase": "każdy jeszcze kończy jedną rzecz",
-        "reviewed": false
-      },
-      {
-        "id": "poludnica-02",
-        "text": "Nie krzyczę, tylko mówię głośniej, bo ty słyszysz wyłącznie to, co ci pasuje. Odłóż kosę i przestań udawać, że jeszcze masz siłę.",
-        "question": "What does the speaker most likely want the listener to do?",
-        "options": [
-          "Stop working before exhaustion leads to harm.",
-          "Speak louder so the speaker can understand them.",
-          "Put away the scythe because the harvest is finished.",
-          "Admit that the speaker has been shouting."
-        ],
-        "answer": "Stop working before exhaustion leads to harm.",
-        "explanation": "The blunt instruction to put down the scythe and the remark about pretending to have strength point to concern about overwork.",
-        "keyPhrase": "przestań udawać, że jeszcze masz siłę",
-        "reviewed": false
-      },
-      {
-        "id": "poludnica-03",
-        "text": "No już, jeszcze jeden zagon i będzie z głowy. Tak sobie powtarzali, zanim upał zabrał im rozsądek — a niektórym znacznie więcej.",
-        "question": "What does the repeated promise of 'one more row' reveal?",
-        "options": [
-          "People keep postponing rest by convincing themselves the task is nearly done.",
-          "The workers have agreed to divide the field into smaller rows.",
-          "The heat is making the last row easier to finish than the first.",
-          "The speaker wants the workers to complete the harvest together."
-        ],
-        "answer": "People keep postponing rest by convincing themselves the task is nearly done.",
-        "explanation": "The phrase sounds like a familiar excuse that keeps people working until the heat has already harmed them.",
-        "keyPhrase": "jeszcze jeden zagon i będzie z głowy",
+        "answer": "Don't answer, because it isn't the leszy",
+        "explanation": "„Nie odpowiadaj” = don't answer. And since he doesn't know any names („nie znam żadnych imion”), whoever is calling you by name isn't him. Whistling after dark is out too: „nie gwiżdż”.",
+        "keyPhrase": "nie odpowiadaj",
         "reviewed": false
       }
     ]
@@ -210,51 +108,158 @@
   {
     "id": "utopiec",
     "name": "Utopiec",
+    "tier": 2,
     "hp": 6,
     "lines": [
       {
         "id": "utopiec-01",
-        "text": "Woda wygląda dziś niewinnie, prawda? Po kostki, najwyżej po pas; tylko nurt ma zwyczaj zmieniać zdanie, kiedy człowiek już nie ma gdzie zawrócić.",
-        "question": "Why does the speaker describe the water as harmless before warning about the current?",
+        "text": "Przewóz? Owszem, przewiozę, czemu nie. Za dnia biorę dwa grosze. Po zachodzie słońca… no, po zachodzie to już inna cena. A która to godzina? Ojej. Chyba się zasiedzieliśmy.",
+        "question": "What is the ferryman hinting at?",
         "options": [
-          "To make the listener underestimate a danger that grows once they enter.",
-          "To explain that the water level changes only near the riverbank.",
-          "To reassure the listener that the crossing is safe at first.",
-          "To suggest that the listener should wait for the water to recede."
+          "The crossing costs two groszy whatever the time",
+          "It's already past sunset, and the price has changed for the worse",
+          "He'll only take you across at dawn",
+          "He wants to be paid before you set off"
         ],
-        "answer": "To make the listener underestimate a danger that grows once they enter.",
-        "explanation": "The mild opening is undercut by the warning that the current turns dangerous when turning back is no longer possible.",
-        "keyPhrase": "kiedy człowiek już nie ma gdzie zawrócić",
+        "answer": "It's already past sunset, and the price has changed for the worse",
+        "explanation": "„Po zachodzie to już inna cena” = after sunset it's a different price. „Chyba się zasiedzieliśmy” = looks like we've sat here too long, so the sun is already down.",
+        "keyPhrase": "Chyba się zasiedzieliśmy",
         "reviewed": false
       },
       {
         "id": "utopiec-02",
-        "text": "Łódź jest cała, nie pękła ani deska. To ty jesteś o jeden dzień za późno, a rzeka nie ma w zwyczaju czekać na tych, co się wahają.",
-        "question": "What is the speaker implying about the missed departure?",
+        "text": "Mówisz, że twój brat przeprawiał się tędy w zeszłą środę? Hm. Wysoki, rudy, z blizną nad okiem? Nie, takiego nie widziałem. Ale ten jego kapelusz… całkiem mi pasuje, nie uważasz?",
+        "question": "What gives the ferryman away?",
         "options": [
-          "The listener's hesitation has left them with no safe way across.",
-          "The boat was damaged while the listener was away.",
-          "The river has delayed the trip by exactly one day.",
-          "The listener should repair the boat before deciding."
+          "He describes your brother himself, and he's wearing his hat",
+          "He admits he took your brother across on Wednesday",
+          "He mixes up the day your brother crossed",
+          "He offers to sell you your brother's hat"
         ],
-        "answer": "The listener's hesitation has left them with no safe way across.",
-        "explanation": "The speaker blames the listener for being late and frames hesitation as the reason the river cannot be crossed now.",
-        "keyPhrase": "rzeka nie ma w zwyczaju czekać",
+        "answer": "He describes your brother himself, and he's wearing his hat",
+        "explanation": "He claims „takiego nie widziałem” (I haven't seen anyone like that), yet HE supplies the description (tall, red-haired, scar over the eye) and says „ten jego kapelusz całkiem mi pasuje” (that hat of his suits me nicely).",
+        "keyPhrase": "ten jego kapelusz",
         "reviewed": false
       },
       {
         "id": "utopiec-03",
-        "text": "Słyszysz, jak ktoś woła z drugiego brzegu? Nie biegnij, na litość boską; jeśli głos brzmi znajomo, to jeszcze nie znaczy, że mówi do ciebie.",
-        "question": "What danger is the speaker warning the listener about?",
+        "text": "Nie, przez bród dziś nie radzę. Niby woda niska, ale po wczorajszej ulewie dno się rusza. Jak już koniecznie musisz, to idź przy kładce, tam jest najpłycej. Tylko się nie oglądaj. Choćby nie wiem co.",
+        "question": "If you really must cross, what does he advise?",
         "options": [
-          "A familiar-sounding voice may be bait rather than a real call for help.",
-          "Someone on the other bank cannot hear the listener answer.",
-          "The listener may mistake a stranger for a family member.",
-          "Running across the bank could make the caller lose sight of them."
+          "Use the ford, since the water is low today",
+          "Wait a day for the riverbed to settle",
+          "Cross by the footbridge and look back to check the current",
+          "Cross by the footbridge and don't look back, whatever happens"
         ],
-        "answer": "A familiar-sounding voice may be bait rather than a real call for help.",
-        "explanation": "The speaker warns that recognizing a voice does not prove the call is meant for the listener or is genuine.",
-        "keyPhrase": "to jeszcze nie znaczy, że mówi do ciebie",
+        "answer": "Cross by the footbridge and don't look back, whatever happens",
+        "explanation": "„Idź przy kładce, tam jest najpłycej” = go by the footbridge, it's shallowest there. „Nie oglądaj się, choćby nie wiem co” = don't look back, no matter what. „Niby woda niska” = the water only SEEMS low, which is why he advises against the ford.",
+        "keyPhrase": "Tylko się nie oglądaj",
+        "reviewed": false
+      }
+    ]
+  },
+  {
+    "id": "poludnica",
+    "name": "Południca",
+    "tier": 2,
+    "hp": 6,
+    "lines": [
+      {
+        "id": "poludnica-01",
+        "text": "Ty to masz zdrowie, żeby w taki żar kosić. Wszyscy zeszli z pola koło jedenastej, a ty dalej machasz. Wiesz, co mówią o tych, co pracują w samo południe? Że potem już nikt ich nie widzi.",
+        "question": "What does she say happens to people who work at noon?",
+        "options": [
+          "They are never seen again",
+          "They collapse from the heat by eleven",
+          "They're the only ones who finish the harvest",
+          "They have to leave the field by eleven"
+        ],
+        "answer": "They are never seen again",
+        "explanation": "„Potem już nikt ich nie widzi” = after that, nobody sees them any more. „Koło jedenastej” is when everyone else left the field. „Ty to masz zdrowie” = you've got some stamina (said with an edge).",
+        "keyPhrase": "potem już nikt ich nie widzi",
+        "reviewed": false
+      },
+      {
+        "id": "poludnica-02",
+        "text": "Zagadka. Zgadniesz, puszczę cię wolno. Nie zgadniesz, zostaniesz ze mną do wieczora. A wieczór dziś będzie długi. Słuchaj uważnie: co się robi tym większe, im więcej z tego zabierasz?",
+        "question": "What happens if you guess wrong?",
+        "options": [
+          "She asks you a second riddle",
+          "You stay with her until evening",
+          "You must keep mowing until evening",
+          "She lets you go, but only after dark"
+        ],
+        "answer": "You stay with her until evening",
+        "explanation": "„Nie zgadniesz, zostaniesz ze mną do wieczora” = guess wrong and you stay with me till evening, and „wieczór dziś będzie długi”. (The riddle's answer: a hole, dziura.)",
+        "keyPhrase": "zostaniesz ze mną do wieczora",
+        "reviewed": false
+      },
+      {
+        "id": "poludnica-03",
+        "text": "Pytasz, gdzie twoja siostra? Przecież mówiła rano, że idzie do sąsiadki po mąkę. Jak zwykle puszczasz wszystko mimo uszu. Tylko że do sąsiadki idzie się przez pole, prawda? A przez pole w południe… dobrze wiesz.",
+        "question": "Why should you be worried about your sister?",
+        "options": [
+          "She went to the mill, and the miller can't be trusted",
+          "She forgot to take the flour with her",
+          "She went out to the field this morning to harvest",
+          "Her way to the neighbour's goes through the field at noon"
+        ],
+        "answer": "Her way to the neighbour's goes through the field at noon",
+        "explanation": "She went „do sąsiadki po mąkę” (to the neighbour's for flour), but „do sąsiadki idzie się przez pole”: the way there goes through the field, at noon. „Puszczać mimo uszu” = to let it go in one ear and out the other.",
+        "keyPhrase": "do sąsiadki idzie się przez pole",
+        "reviewed": false
+      }
+    ]
+  },
+  {
+    "id": "upior",
+    "name": "Upiór",
+    "tier": 3,
+    "hp": 6,
+    "lines": [
+      {
+        "id": "upior-01",
+        "text": "No proszę, kogo my tu mamy. Myśleliście, że jak mnie pochowacie z kamieniem w ustach, to będzie po sprawie? Kamień, owszem, był. Tylko ktoś się pospieszył i zakopał mnie przed zmierzchem, a nie po. Drobiazg, a jaka różnica.",
+        "question": "According to the upiór, why didn't the burial work?",
+        "options": [
+          "They forgot to put the stone in his mouth",
+          "Someone dug him up again at dusk",
+          "They hurried and buried him without a coffin",
+          "They buried him before dusk instead of after"
+        ],
+        "answer": "They buried him before dusk instead of after",
+        "explanation": "„Kamień, owszem, był” = the stone was there, sure. The mistake: „zakopał mnie przed zmierzchem, a nie po” = buried me before dusk, not after. „Drobiazg, a jaka różnica” = a small thing, but what a difference.",
+        "keyPhrase": "przed zmierzchem, a nie po",
+        "reviewed": false
+      },
+      {
+        "id": "upior-02",
+        "text": "Przeprosiny? Ładnie. Szkoda tylko, że dopiero teraz, kiedy krowy zaczęły ci padać jedna po drugiej. Gdyby nie krowy, dalej udawałbyś, że mnie nie znasz.",
+        "question": "What does the upiór think of your apology?",
+        "options": [
+          "He appreciates that you came before things got worse",
+          "You're only apologising because your cows started dying",
+          "He's never met you before",
+          "He'll accept it in exchange for your cows"
+        ],
+        "answer": "You're only apologising because your cows started dying",
+        "explanation": "„Szkoda tylko, że dopiero teraz” = pity it's only now, „kiedy krowy zaczęły ci padać jedna po drugiej” = when your cows started dying one after another („padać” is the verb for animals dying). „Gdyby nie krowy” = if it weren't for the cows.",
+        "keyPhrase": "Gdyby nie krowy",
+        "reviewed": false
+      },
+      {
+        "id": "upior-03",
+        "text": "Spokojnie, nikogo nie zamierzam straszyć. Posiedzę sobie przy oknie, popatrzę, jak śpicie. Gdybym chciał wam coś zrobić, to zrobiłbym to dawno temu, nie? No właśnie. Chyba że na coś czekam.",
+        "question": "What does his last sentence suggest?",
+        "options": [
+          "He's harmless, or he'd have acted long ago",
+          "He's waiting for someone to come home",
+          "He may simply be waiting for the right moment",
+          "He'll leave once everyone is asleep"
+        ],
+        "answer": "He may simply be waiting for the right moment",
+        "explanation": "„Chyba że na coś czekam” = unless I'm waiting for something, which undoes his reassuring logic („gdybym chciał…, zrobiłbym to dawno temu”). Note „na coś” (something), not „na kogoś” (someone).",
+        "keyPhrase": "Chyba że na coś czekam",
         "reviewed": false
       }
     ]
@@ -262,51 +267,52 @@
   {
     "id": "bies",
     "name": "Bies",
+    "tier": 3,
     "hp": 6,
     "lines": [
       {
         "id": "bies-01",
-        "text": "Nie musisz mi sprzedawać duszy, daj spokój. Wystarczy, że raz powiesz „jakoś to będzie”, a ja już dopilnuję, żebyś nie musiał niczego zmieniać.",
-        "question": "What is the bies offering beneath its reassuring words?",
+        "text": "Słuchaj, nie będę owijał w bawełnę. Masz długi, masz dzieci, dach ci przecieka. A ja mam rozwiązanie. Podpiszesz dziś, to do żniw jesteś czysty. Odsetki? Jakie tam odsetki. Ja liczę w latach, nie w złotówkach.",
+        "question": "What will the deal actually cost you?",
         "options": [
-          "An easy escape from responsibility in exchange for accepting its influence.",
-          "A practical plan to help the listener change their situation.",
-          "A promise to protect the listener without asking for anything.",
-          "A chance to sell an object instead of making a difficult choice."
+          "Nothing, since there's no interest",
+          "Part of your harvest",
+          "Years of your life",
+          "The repairs to your roof"
         ],
-        "answer": "An easy escape from responsibility in exchange for accepting its influence.",
-        "explanation": "The bies makes surrender sound effortless, promising that the listener can avoid making any difficult changes.",
-        "keyPhrase": "żebyś nie musiał niczego zmieniać",
+        "answer": "Years of your life",
+        "explanation": "„Ja liczę w latach, nie w złotówkach” = I count in years, not in złoty. „Jakie tam odsetki” = interest? what interest (brushing the question off). „Do żniw jesteś czysty” = you'll be debt-free by harvest. „Nie będę owijał w bawełnę” = I won't beat around the bush.",
+        "keyPhrase": "Ja liczę w latach, nie w złotówkach",
         "reviewed": false
       },
       {
         "id": "bies-02",
-        "text": "Chcesz mieć święty spokój? To przestań pytać, kto na tym skorzysta. Podpisz, weź pieniądze, a sumienie — no, sumienie zawsze można zagadać.",
-        "question": "What attitude toward the deal is the speaker trying to encourage?",
+        "text": "Nie, nie, nikt cię do niczego nie zmusza. Wolny człowiek, wolny wybór. Tylko pomyśl: sąsiad już podpisał, ten z młyna też. Głupio by było zostać jedynym we wsi, który na zimę nie ma ani drewna, ani mąki, nie?",
+        "question": "How is the bies pressuring you?",
         "options": [
-          "Ignore who benefits and silence any moral doubts afterward.",
-          "Ask for more details before deciding how to spend the money.",
-          "Refuse the money until everyone has received an equal share.",
-          "Trust that the deal will resolve the listener's worries honestly."
+          "By saying everyone else has signed, so refusing will leave you alone and unprepared",
+          "By threatening to burn your wood and flour",
+          "By insisting you must sign before winter",
+          "By offering to sign on your behalf"
         ],
-        "answer": "Ignore who benefits and silence any moral doubts afterward.",
-        "explanation": "The speaker explicitly discourages questions and treats conscience as something that can be talked over.",
-        "keyPhrase": "sumienie zawsze można zagadać",
+        "answer": "By saying everyone else has signed, so refusing will leave you alone and unprepared",
+        "explanation": "„Sąsiad już podpisał, ten z młyna też” = the neighbour has already signed, and the miller too. „Głupio by było zostać jedynym…” = it'd be silly to be the only one in the village with no wood or flour for winter. It's social pressure dressed up as „wolny wybór”.",
+        "keyPhrase": "Głupio by było zostać jedynym we wsi",
         "reviewed": false
       },
       {
         "id": "bies-03",
-        "text": "To nie jest oszustwo, tylko układ, w którym każdy dostaje, czego chce. Ty dostajesz wynik, ja dostaję drobiazg; nie czepiajmy się nazw.",
-        "question": "Why does the speaker dismiss the importance of what the deal is called?",
+        "text": "Dobra, dobra, czytaj sobie, ja nie mam nic do ukrycia. Na samym końcu, drobnym druczkiem, jest jedno zdanie: „oraz to, czego w domu nie wiesz”. Pewnie jakieś stare graty z komórki. Kto by się tym przejmował.",
+        "question": "What is hidden in the small print?",
         "options": [
-          "It wants to make a one-sided bargain sound fair by avoiding plain labels.",
-          "It is unsure whether the agreement should be written down.",
-          "It believes the listener cares more about results than money.",
-          "It wants both sides to agree on a more accurate name."
+          "A claim on whatever you have at home without knowing it",
+          "A promise to clear out your old junk",
+          "Nothing, since he has nothing to hide",
+          "A fee due at the end of the year"
         ],
-        "answer": "It wants to make a one-sided bargain sound fair by avoiding plain labels.",
-        "explanation": "Calling its own reward a 'trifle' and brushing off labels are ways to minimize the cost of the bargain.",
-        "keyPhrase": "nie czepiajmy się nazw",
+        "answer": "A claim on whatever you have at home without knowing it",
+        "explanation": "„To, czego w domu nie wiesz” = what you don't know you have at home. It's an old folklore bargain in which the thing usually turns out to be a child on the way. He shrugs it off as „stare graty z komórki” (old junk from the shed).",
+        "keyPhrase": "oraz to, czego w domu nie wiesz",
         "reviewed": false
       }
     ]
