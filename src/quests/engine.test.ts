@@ -95,3 +95,24 @@ describe("spots", () => {
     expect(sloppy.flags["quest-mistakes:a1-q3"]).toBeUndefined();
   });
 });
+
+describe("story variants", () => {
+  it("draws one version per quest from the run seed, stable for a seed", async () => {
+    const { questVariant, currentStep, startQuest } = await import("./engine");
+    const { questById } = await import("./content");
+    const quest = questById.get("a1-q1")!;
+    const seen = new Set<number>();
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const save = newSave(0);
+      save.flags["run-seed"] = seed;
+      const variant = questVariant(save, quest);
+      expect(questVariant(save, quest)).toBe(variant);
+      seen.add(variant);
+      startQuest(save, "a1-q1");
+      const step = currentStep(save, quest)!;
+      const firstLine = step.kind === "listen" ? step.lines[0].id : "";
+      expect(firstLine).toBe(variant === 0 ? "a1-q1-01" : `a1-q1-01-v${variant}`);
+    }
+    expect([...seen].sort()).toEqual([0, 1, 2]);
+  });
+});

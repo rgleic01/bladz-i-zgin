@@ -1,9 +1,12 @@
 import { gainXp } from "../progression/stats";
 import type { SaveData } from "../state/save";
+import { rngFor, runSeed } from "../side/run";
 import {
   npcById,
   questById,
   quests as allQuests,
+  resolveStep,
+  variantCount,
   type DirectionsStep,
   type NpcState,
   type Quest,
@@ -34,10 +37,19 @@ export function questStatus(state: State, quest: Quest): QuestStatus {
   return questsDone && flagsSet ? "available" : "locked";
 }
 
+/** Which of the quest's versions this run plays (0 = as written), from the run seed. */
+export function questVariant(state: State, quest: Quest): number {
+  const count = variantCount(quest);
+  if (count <= 1) return 0;
+  return Math.floor(rngFor(runSeed(state.flags), "variant", quest.id)() * count);
+}
+
+/** The active quest's current step, in this run's version. */
 export function currentStep(state: State, quest: Quest): QuestStep | undefined {
   const progress = state.quests[quest.id];
   if (progress?.status !== "active") return undefined;
-  return quest.steps[progress.step ?? 0];
+  const step = quest.steps[progress.step ?? 0];
+  return step && resolveStep(step, questVariant(state, quest));
 }
 
 export function activeQuests(state: State): Array<{ quest: Quest; step: QuestStep }> {
@@ -173,7 +185,7 @@ export function finishStep(draft: SaveData, questId: string): QuestCompletion | 
   const quest = questById.get(questId);
   const progress = draft.quests[questId];
   if (!quest || progress?.status !== "active") return undefined;
-  const step = quest.steps[progress.step ?? 0];
+  const step = currentStep(draft, quest);
   if (step?.kind === "talk" && step.takesItem) takeItem(draft, step.takesItem);
   if (step?.kind === "pickup") giveItem(draft, step.givesItem);
   if (step?.kind === "directions" && step.target.givesItem) giveItem(draft, step.target.givesItem);
