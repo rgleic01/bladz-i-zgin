@@ -26,6 +26,8 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
 - All persistent state goes through `gameStore` (`src/state/`), saved to localStorage. Changing the save
   shape means bumping `SAVE_VERSION`, adding a migration and a test with an old save (`npm test`).
 - Must work on phone and desktop.
+- Hosted on Cloudflare Workers (static assets); pushing to `main` deploys. `npm run check` (tests + build)
+  must pass before pushing. See docs/DEPLOY.md.
 - Use a reliable (non-pixel) font for numbers. The prototype's pixel font garbled the level display.
 
 ## Art and assets

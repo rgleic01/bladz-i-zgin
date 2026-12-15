@@ -37,7 +37,8 @@ Goal: a codebase that can carry a real RPG.
       → `src/state/`: `gameStore` (single store, atomic `update()`), save v4 with migrations from the old v1–v3 saves; tests via `npm test`.
 - [x] Keep the existing reading/quiz/listening code, but move it into `ChallengeScene` task types
       → Task types in `src/challenge/` (`reading:<questId>`, `listening:<encounterId>`); Tiled NPCs can set a `challenge` property.
-- [ ] Deploy target: Cloudflare Pages (works with a private repo and hosts the LLM proxy later)
+- [ ] Deploy target: Cloudflare Workers static assets (Cloudflare's recommended replacement for Pages; works with a private repo and hosts the LLM proxy later)
+      → Config in repo (`wrangler.toml`, `.node-version`, `npm run check`); setup steps in `docs/DEPLOY.md`. Tick once the first deploy is live.
 
 ## Phase 1: Vertical slice, Area 1 "Wieś i Puszcza" (village + forest, B1)
 Goal: 20–30 minutes of play that proves the game is fun. **Do not start Phase 5 until this feels good.**

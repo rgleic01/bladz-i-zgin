@@ -1,0 +1,11 @@
+# Cloudflare Workers config: serves the Vite build (dist/) as static assets.
+# Deploys happen automatically via Workers Builds on push to main (docs/DEPLOY.md).
+# `name` must match the Worker's name in the Cloudflare dashboard.
+name = "bladz-i-zgin"
+compatibility_date = "2026-12-15"
+
+[assets]
+directory = "./dist"
+
+# Phase 4 (LLM proxy): add `main = "worker/index.ts"`, `binding = "ASSETS"` and
+# `run_worker_first = ["/api/*"]` under [assets]; keep the API key as a Worker secret.
