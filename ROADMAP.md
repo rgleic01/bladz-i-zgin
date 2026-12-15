@@ -93,6 +93,8 @@ Replayability (every new game draws differently from a run seed; content in `con
 - [x] Relic gauntlet: 3 listening stages in the forest earn the Area 1 relic **Kwiat paproci**. One relic per area; all six open the final place (Phase 5, Zamek)
 - [x] Notice board: 4 of 13 side readings per run after quest a1-q2; 7 more readings can turn up in chests
 - [x] Story quests: 3 versions each (texts, details, questions, some directions targets); one drawn per run
+- [x] Parish school (bakałarz at the stone church): replay any activity by category: Słuchanie (drills per format, finished story conversations), Słownictwo (which word came up, review of due/missed words), Gramatyka (gap), Czytanie (every reading met). No grosze; word mastery counts
+      → `SchoolScene`, `src/side/school.ts`, `content/school.json`. The prototype's listening-duel lines joined the bank; its 5 modern-topic readings (Kukuczka, AI…) are left out (still in `content/quests.json`, shown only at the dev route `?map`). The page now starts in the world.
 - [ ] More creatures than slots, so a run doesn't meet every creature (today: 3 village slots / 3 village creatures, 4 / 4 in the forest)
 
 Death ("Zgiń")

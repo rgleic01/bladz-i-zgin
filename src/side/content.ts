@@ -3,6 +3,7 @@ import creaturesJson from "../../content/area1/creatures.json";
 import readingsJson from "../../content/area1/readings.json";
 import relicJson from "../../content/area1/relic.json";
 import { itemById } from "../battle/content";
+import { encounters } from "../challenge/content";
 import type { Reading, Rewards } from "../quests/content";
 import { voices } from "../quests/content";
 import { LISTENING_FORMATS, validateBank, type BankFile, type BankLine, type ListeningFormat, type ListeningItem } from "./listening";
@@ -158,7 +159,29 @@ export function validateSide(
   return problems;
 }
 
-export const bank: ListeningItem[] = Object.values(bankFiles).flatMap((file) => file.items ?? []);
+/**
+ * The prototype's listening-duel lines (content/encounters.json) join the bank as
+ * "detail" items: English question about one creature line. They have no English
+ * translation of the line; the explanation covers it.
+ */
+const encounterItems: ListeningItem[] = encounters.flatMap((encounter) =>
+  encounter.lines.map((line) => ({
+    id: line.id,
+    format: "detail" as const,
+    lines: [{ voice: "creature", text: line.text, en: "" }],
+    question: line.question,
+    options: line.options,
+    answer: line.answer,
+    explanation: line.explanation,
+    keyPhrase: line.keyPhrase,
+    glossary: line.glossary ?? [],
+    tags: ["creature"],
+    difficulty: encounter.tier,
+    reviewed: line.reviewed,
+  })),
+);
+
+export const bank: ListeningItem[] = [...Object.values(bankFiles).flatMap((file) => file.items ?? []), ...encounterItems];
 export const creatures = creaturesJson.creatures as Creature[];
 export const creatureById = new Map(creatures.map((creature) => [creature.id, creature]));
 export const chests = chestsJson as unknown as ChestsFile;

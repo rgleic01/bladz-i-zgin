@@ -1,0 +1,52 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "The parish school (szkoła parafialna) in the stone church, kept by the bakałarz (content/area1/npcs.json). Every activity met so far can be replayed here, by category. Practice pays no grosze; words still count for word mastery.",
+    "categories: tabs. drills: practice trials drawn from the listening bank (formats as in content/area1/SIDE.md). review: items with words due for review or recently missed.",
+    "Unsure: 'Nikt się nie rodzi uczony' (a common saying is 'Nikt nie rodzi się mistrzem'); 'Teksty, które już znasz' vs 'Znane teksty'."
+  ],
+  "title": "Szkoła parafialna",
+  "intro": "Tu możesz powtórzyć wszystko, czego już się uczysz. Ćwiczenia nie dają groszy, ale słowa zostają w głowie.",
+  "introEn": "Here you can go over everything you're learning. Practice pays no grosze, but the words stick.",
+  "close": "Zamknij",
+  "practice": "Ćwicz",
+  "replay": "Posłuchaj",
+  "read": "Czytaj",
+  "none": "Jeszcze nic tu nie ma. Wróć, kiedy poznasz więcej.",
+  "categories": {
+    "listening": "Słuchanie",
+    "vocabulary": "Słownictwo",
+    "grammar": "Gramatyka",
+    "reading": "Czytanie"
+  },
+  "categoriesEn": {
+    "listening": "Listening",
+    "vocabulary": "Vocabulary",
+    "grammar": "Grammar",
+    "reading": "Reading"
+  },
+  "drills": {
+    "gist": { "name": "O czym to jest?", "en": "What is it about?" },
+    "detail": { "name": "Szczegóły", "en": "Details: numbers, times, places" },
+    "who": { "name": "Kto mówi?", "en": "Who is speaking, and where?" },
+    "tone": { "name": "Jakim tonem?", "en": "Warning, mockery, a lie?" },
+    "notSaid": { "name": "Czego nie powiedziano?", "en": "What was not said?" },
+    "sequence": { "name": "Po kolei", "en": "Put the events in order" },
+    "response": { "name": "Co odpowiesz?", "en": "Pick the reply that fits" },
+    "heard": { "name": "Które słowo padło?", "en": "Which word came up? (sounds that are easy to mix up)" },
+    "gap": { "name": "Luka w zdaniu", "en": "Fill the gap with the exact form you heard" },
+    "review": { "name": "Powtórka słów", "en": "Items with the words you are due to review or recently missed" }
+  },
+  "sections": {
+    "drills": "Ćwiczenia",
+    "stories": "Rozmowy z zadań",
+    "readings": "Teksty, które już znasz"
+  },
+  "trial": {
+    "hp": 5,
+    "hearts": 3,
+    "intro": [{ "voice": "man", "text": "Posłuchaj uważnie, a potem odpowiadaj. Nie spiesz się.", "en": "Listen carefully, then answer. Take your time." }],
+    "win": [{ "voice": "man", "text": "Dobrze. Na dziś wystarczy, ale jutro powtórzymy.", "en": "Good. That's enough for today, but tomorrow we'll go over it again." }],
+    "lose": [{ "voice": "man", "text": "Jeszcze raz, powoli. Nikt się nie rodzi uczony.", "en": "Once more, slowly. Nobody is born learned." }]
+  }
+}

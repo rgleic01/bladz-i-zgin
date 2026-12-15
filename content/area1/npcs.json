@@ -391,7 +391,8 @@
         { "form": "zgody", "base": "zgoda", "english": "permission, consent" },
         { "form": "rozkazy", "base": "rozkaz", "english": "order, command" }
       ]
-    }
+    },
+    {"id": "bakalarz", "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 129}, "name": "Bakałarz Wit", "voice": "man", "map": "village", "role": "Parish-school teacher at the stone church. Opens the school (szkoła parafialna), where every activity met so far can be replayed by category.", "ambient": [{"id": "a1-bakalarz-amb-01", "voice": "man", "text": "Uczę dzieci liter i rachunków. Kto umie czytać, tego trudniej oszukać.", "en": "I teach children letters and sums. Whoever can read is harder to cheat.", "reviewed": false}, {"id": "a1-bakalarz-amb-02", "voice": "man", "text": "Słowa trzeba powtarzać, inaczej uciekają jak wróble z dachu.", "en": "Words have to be repeated, or they fly off like sparrows from a roof.", "reviewed": false}], "school": {"_note": "Spoken when the school panel opens.", "open": {"id": "a1-bakalarz-school-open", "voice": "man", "text": "Siadaj. Czego dziś posłuchamy, a co przeczytamy?", "en": "Sit down. What shall we listen to today, and what shall we read?", "reviewed": false}}, "states": [], "_note": "Bakałarz: the historical name for a parish-school teacher. Parish schools existed in Polish villages from the 13th century (more common in towns; flag if too generous for a small village). 'Uciekają jak wróble z dachu' is my own image, not a set phrase."}
   ],
   "reviewed": false
 }

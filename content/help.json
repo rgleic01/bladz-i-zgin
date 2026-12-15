@@ -39,7 +39,8 @@
         { "keys": "?", "text": "Tu czeka kolejny krok twojego zadania.", "en": "The next step of your quest is here." },
         { "text": "Ludzie mówią, a tekst jest ukryty. Najpierw słuchaj; tekst możesz odsłonić, jeśli utkniesz.", "en": "People speak and the text is hidden. Listen first; you can reveal the text if you get stuck." },
         { "text": "Wskazówki trzeba zapamiętać i odnaleźć miejsce na mapie. Kto nie odsłoni tekstu i nie pobłądzi, dostaje premię.", "en": "Remember the directions and find the place on the map. No revealed text and no wrong turns earn a bonus." },
-        { "text": "Zadania dają najwięcej groszy, doświadczenia i dobrego sprzętu.", "en": "Quests give the most grosze, experience and good gear." }
+        { "text": "Zadania dają najwięcej groszy, doświadczenia i dobrego sprzętu.", "en": "Quests give the most grosze, experience and good gear." },
+        { "text": "W szkole parafialnej przy kamiennym kościele bakałarz pozwala powtórzyć każde ćwiczenie: słuchanie, słownictwo, gramatykę i czytanie.", "en": "In the parish school by the stone church, the bakałarz lets you replay any activity: listening, vocabulary, grammar and reading." }
       ]
     },
     {

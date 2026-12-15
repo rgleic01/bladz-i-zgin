@@ -115,3 +115,19 @@ describe("run plan", () => {
     expect(chestLoot(3, "forest:x", loot, 2)).toHaveLength(2);
   });
 });
+
+describe("the parish school", () => {
+  it("lists only what the player has met, in this run's version", async () => {
+    const { knownStories, knownReadings } = await import("./school");
+    const { newSave } = await import("../state/save");
+    const save = newSave(0);
+    save.flags["run-seed"] = 3;
+    expect(knownStories(save)).toEqual([]);
+    expect(knownReadings(save)).toEqual([]);
+    save.quests["a1-q1"] = { status: "done" };
+    save.quests["a1-q2"] = { status: "active", step: 1 };
+    save.flags["board-read:a1-r-notice-01"] = true;
+    expect(knownStories(save).map((s) => s.quest.id)).toEqual(["a1-q1"]);
+    expect(knownReadings(save).map((r) => r.id)).toEqual(["a1-q2:read", "a1-r-notice-01"]);
+  });
+});

@@ -60,6 +60,7 @@ button:focus-visible {
 .brand {
   color: var(--ink);
   font: 700 34px/1 "Pixelify Sans", sans-serif;
+  font-variant-ligatures: none;
 }
 
 .brand span {
@@ -124,6 +125,8 @@ main {
 .panel h2 {
   margin: 0;
   font: 700 32px/1.1 "Pixelify Sans", sans-serif;
+  /* Pixelify's "fi" ligature looks like a broken letter ("parafialna"). */
+  font-variant-ligatures: none;
 }
 
 .intro > p {
@@ -566,4 +569,11 @@ body.challenge-open {
   .gate-panel .battle-controls .button {
     flex: 1 1 auto;
   }
+}
+
+/* World mode (the default): the page is just the game. The prototype's intro, quest cards and note stay for ?map. */
+body.world-mode .intro,
+body.world-mode #quest-list,
+body.world-mode .map-note {
+  display: none;
 }

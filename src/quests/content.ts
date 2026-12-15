@@ -74,6 +74,8 @@ export type Npc = {
   name: string;
   sprite: { sheet: string; frame: number };
   shop?: { open?: VoicedLine };
+  /** The bakałarz: talking opens the parish school (replay activities by category). */
+  school?: { open?: VoicedLine };
   voice: string;
   map: string;
   glossary?: GlossaryEntry[];
@@ -146,8 +148,10 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
         if (id && !questIds.has(id)) problems.push(`${where}: unknown quest "${id}"`);
       }
     }
-    const shop = (npc as { shop?: Record<string, VoicedLine | string> }).shop;
-    for (const line of Object.values(shop ?? {})) if (typeof line === "object") checkLine(line, `${where} shop`);
+    for (const key of ["shop", "school"] as const) {
+      const lines = (npc as unknown as Record<string, Record<string, VoicedLine | string> | undefined>)[key];
+      for (const line of Object.values(lines ?? {})) if (typeof line === "object") checkLine(line, `${where} ${key}`);
+    }
   }
 
   for (const quest of questsFile.quests) {

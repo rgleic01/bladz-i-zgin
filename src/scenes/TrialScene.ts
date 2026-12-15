@@ -267,7 +267,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
     for (const line of item.lines) {
       const p = el("p", "quest-line");
       p.append(highlight(line.text, item.keyPhrase));
-      p.append(el("span", "help-en", line.en));
+      if (line.en) p.append(el("span", "help-en", line.en));
       transcript.append(p);
     }
     panel.append(transcript);

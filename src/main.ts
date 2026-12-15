@@ -1,3 +1,4 @@
+import { SchoolScene } from "./scenes/SchoolScene";
 import { TrialScene } from "./scenes/TrialScene";
 import { HelpScene } from "./scenes/HelpScene";
 import { QuestLogScene } from "./scenes/QuestLogScene";
@@ -321,11 +322,15 @@ ensureRunSeed(gameStore);
 const params = new URLSearchParams(window.location.search);
 const worldParam = params.get("world");
 const battleParam = params.get("battle");
+// The game starts in the world. The prototype's quest map is a dev route: ?map.
+const legacyMap = params.has("map");
 const bootTarget: BootTarget = battleParam
   ? { scene: SceneKey.Battle, enemyId: battleParam }
-  : worldParam === null
+  : legacyMap
     ? { scene: SceneKey.WorldMap }
     : { scene: SceneKey.World, mapKey: worldParam || undefined };
+// In the world the page is just the game: no prototype intro or quest cards.
+if (!legacyMap) document.body.classList.add("world-mode");
 const gameInstance = new Phaser.Game({
   type: Phaser.AUTO,
   parent: "world-map",
@@ -338,7 +343,7 @@ const gameInstance = new Phaser.Game({
   },
   physics: { default: "arcade", arcade: { debug: false } },
   // Order = draw order: overlays last. Boot picks the first real scene.
-  // Dev routes: ?world[=<map-key>] (Tiled map test), ?battle=<enemyId> (battle test),
+  // Dev routes: ?world=<map-key> (start on that map), ?map (the prototype quest map), ?battle=<enemyId> (battle test),
   // ?shop[=<shopId>] and ?inventory (open those panels over the start scene).
   scene: [
     new BootScene(bootTarget),
@@ -355,6 +360,7 @@ const gameInstance = new Phaser.Game({
     QuestLogScene,
     HelpScene,
     TrialScene,
+    SchoolScene,
   ],
 });
 // Dev-only handle for debugging in the browser console and automated checks.

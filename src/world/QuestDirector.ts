@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { speak } from "../audio/speech";
 import { itemById } from "../battle/content";
 import { npcById, type Npc, type Quest, type QuestStep } from "../quests/content";
 import { currentStep, finishStep, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
@@ -61,6 +62,10 @@ export class QuestDirector {
         return true;
       case "ambient":
         if (npc.shop) this.scene.scene.launch(SceneKey.Shop, { shopId: npc.id, returnTo: SceneKey.World });
+        else if (npc.school) {
+          if (npc.school.open) void speak(npc.school.open.text, { rate: 0.95, id: npc.school.open.id }).catch(() => undefined);
+          this.scene.scene.launch(SceneKey.School, { returnTo: SceneKey.World });
+        }
         else this.sayAmbient(npc);
         return true;
     }
