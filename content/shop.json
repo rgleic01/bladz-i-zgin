@@ -26,7 +26,14 @@
         { "item": "wilcza-skora", "price": 6 },
         { "item": "iskra", "price": 8 },
         { "item": "rybia-luska", "price": 7 },
-        { "item": "serce-debu", "price": 40 }
+        { "item": "serce-debu", "price": 40 },
+        { "item": "srebrny-denar", "price": 12 },
+        { "item": "woskowy-amulet", "price": 6 },
+        { "item": "bursztyn", "price": 15 },
+        { "item": "mosiezny-pierscien", "price": 8 },
+        { "item": "suszone-grzyby", "price": 2 },
+        { "item": "nalewka", "price": 9 },
+        { "item": "gromnica", "price": 5 }
       ]
     }
   ],
