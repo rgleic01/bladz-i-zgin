@@ -1,3 +1,4 @@
+import { gainXp } from "../progression/stats";
 import Phaser from "phaser";
 import { parseChallengeId } from "../challenge/registry";
 import type { ChallengeResult, ChallengeTask } from "../challenge/types";
@@ -65,7 +66,7 @@ export class ChallengeScene extends Phaser.Scene {
         store: gameStore,
         grant: ({ xp = 0, gold = 0 }) => {
           const saved = gameStore.update((state) => {
-            state.player.xp += xp;
+            gainXp(state, xp);
             state.player.gold += gold;
           });
           const parts = [xp ? `+${xp} XP` : "", gold ? `+${gold} zł` : ""].filter(Boolean).join(", ");

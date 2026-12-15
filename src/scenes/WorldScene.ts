@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { deathContent } from "../death/content";
 import { dropGold, readCorpse, recoverGold } from "../death/corpse";
 import { pickTrialLines } from "../death/trial";
+import { effectiveStats } from "../progression/stats";
 import { gameStore } from "../state/store";
 import { worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
@@ -230,7 +231,7 @@ export class WorldScene extends Phaser.Scene {
   /** Kapliczka: full HP, and this becomes the respawn point. */
   private rest(shrine: MapObject): void {
     gameStore.update((state) => {
-      state.player.hp = state.player.stats.maxHp;
+      state.player.hp = effectiveStats(state).maxHp;
       state.flags[RESPAWN_FLAG] = `${this.mapKey}:${shrine.name}`;
     });
     emit(this.game, "ui:notice", worldContent.labels.shrineRest);
