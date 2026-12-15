@@ -181,7 +181,9 @@ TTTTTTTTTTTTTPPPPPPPwwPPPPPPPPPPPPPPPPPPPPPP
     "objects": [
         ("spawn", "spawn", 2, 15, 1, 1, {}),
         ("exit", "to-village", 0, 15, 1, 2, {"target": "village"}),
-        ("exit", "to-bagna", 43, 6, 1, 2, {"target": "bagna", "locked": "true"}),
+        # Area gate: after the leszy falls, the mist asks its questions (gate:a1-gate); passing opens the way.
+        ("exit", "to-bagna", 43, 6, 1, 2, {"target": "bagna", "locked": "true", "unlockFlag": "a1-gate-passed",
+                                           "challenge": "gate:a1-gate", "challengeRequires": "a1-leszy-defeated"}),
         ("shrine", "kapliczka", 11, 5, 1, 1, {}),  # in front of the stone figure (11,4)
         ("enemy", "wilk-path", 13, 16, 1, 1, {"enemy": "wilk"}),
         ("enemy", "wilk-clearing", 28, 14, 1, 1, {"enemy": "wilk"}),

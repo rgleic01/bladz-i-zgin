@@ -10,7 +10,8 @@ import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from 
 import { exitBlockLine } from "../world/npcContent";
 import { QuestDirector, tileOf } from "../world/QuestDirector";
 import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
-import { npcById, npcs as npcContent } from "../quests/content";
+import { npcById, npcs as npcContent, questById } from "../quests/content";
+import { currentStep } from "../quests/engine";
 import { enemyById } from "../battle/content";
 import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
@@ -204,6 +205,12 @@ export class WorldScene extends Phaser.Scene {
     };
     keyboard.on("keydown-E", () => this.interact());
     keyboard.on("keydown-SPACE", () => this.interact());
+    keyboard.on("keydown-Q", () => this.scene.launch(SceneKey.QuestLog, { returnTo: SceneKey.World }));
+    on(this, "quest:replay", (questId) => {
+      const quest = questById.get(questId);
+      const step = quest && currentStep(gameStore.state, quest);
+      if (quest && step) this.time.delayedCall(50, () => this.quests?.replay(quest, step));
+    });
     keyboard.on("keydown-I", () => this.scene.launch(SceneKey.Inventory, { returnTo: SceneKey.World })); // inventory (progression)
     // Keys released while an overlay had the keyboard would otherwise stay "down".
     this.events.on(Phaser.Scenes.Events.RESUME, () => keyboard.resetKeys());
@@ -305,6 +312,14 @@ export class WorldScene extends Phaser.Scene {
     this.exitsArmed = false;
     const info = exitInfo(exit, gameStore.state.flags);
     if (info.locked) {
+      // An exit may open a challenge (the area gate) once its requirement flag is set.
+      const challenge = exit.properties.challenge ? String(exit.properties.challenge) : undefined;
+      const required = exit.properties.challengeRequires ? String(exit.properties.challengeRequires) : undefined;
+      if (challenge && (!required || gameStore.state.flags[required])) {
+        player.setVelocity(0, 0);
+        this.scene.launch(SceneKey.Challenge, { challengeId: challenge, returnTo: SceneKey.World });
+        return;
+      }
       // An NPC may guard the exit (Tiled property lockedBy = npc id): it says its line aloud.
       const guard = exit.properties.lockedBy ? exitBlockLine(String(exit.properties.lockedBy), exit.name, gameStore.state.flags) : undefined;
       if (guard) {
@@ -316,7 +331,9 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     if (!mapKeys().includes(info.target)) {
-      throw new Error(`Map ${this.mapKey}: exit "${exit.name}" leads to unknown map "${info.target}".`);
+      // Open, but the next area is not built yet.
+      emit(this.game, "ui:notice", worldContent.labels.exitUnbuilt);
+      return;
     }
     this.leaving = true;
     player.setVelocity(0, 0);

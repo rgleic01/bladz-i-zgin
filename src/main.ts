@@ -1,3 +1,4 @@
+import { QuestLogScene } from "./scenes/QuestLogScene";
 import { QuestPanelScene } from "./scenes/QuestPanelScene";
 import { formatMoney } from "./ui/money";
 import Phaser from "phaser";
@@ -346,6 +347,7 @@ const gameInstance = new Phaser.Game({
     ShopScene,
     InventoryScene,
     QuestPanelScene,
+    QuestLogScene,
   ],
 });
 // Dev-only handle for debugging in the browser console and automated checks.

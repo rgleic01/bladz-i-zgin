@@ -172,3 +172,22 @@
     min-width: 84px;
   }
 }
+
+/* Quest dialogue and quest log */
+.quest-lines { display: grid; gap: 8px; margin: 8px 0 12px; }
+.quest-line { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line, #31474d); }
+.quest-line.playing { border-left-color: var(--gold); }
+.quest-hint, .quest-log-en, .quest-voice-note { color: var(--muted); font-size: 14px; }
+.quest-narration { font-style: italic; }
+.quest-reading { line-height: 1.6; }
+.quest-prompt { margin: 8px 0 12px; }
+.quest-feedback.good { color: #7fc48a; font-weight: 800; }
+.quest-feedback.bad { color: #e0756b; font-weight: 800; }
+.quest-score { font-family: Nunito, sans-serif; font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 800; }
+.quest-glossary { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 10px 0; }
+.quest-glossary dt { font-weight: 800; }
+.quest-glossary dd { margin: 0; color: var(--muted); }
+.quest-log-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #31474d); }
+.quest-log-row strong { display: block; }
+.quest-log-row.done { opacity: 0.6; }
+.quest-log-step { margin: 4px 0 0; }

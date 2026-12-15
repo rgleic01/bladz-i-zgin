@@ -2,8 +2,10 @@
   "_notes": [
     "Labels shown while walking around maps.",
     "startMap: the map a new game starts on (also used by ?world without a map key when there is no saved location).",
+    "labels.exitUnbuilt: shown at an open exit whose map does not exist yet (e.g. the bagna).",
     "labels.shrineRest is shown when the player rests at a kapliczka (heals, becomes the respawn point). Second person present, so it fits any player gender. Unsure whether 'Siły wracają.' sounds natural here.",
     "dialogue/quests: labels for the quest dialogue panel and quest notices. {placeholders} are filled in by the game. Unsure: 'Oddajesz: {item}' for handing an item over.",
+    "questLog: the quest log (Q). Step hints are nouns + a colon so NPC names stay in the nominative.",
     "player.walkSheet: 4×4 sheet of 16×16 frames under public/assets/dawnlike; rows face down, left, right, up; 4 walk frames each."
   ],
   "reviewed": false,
@@ -11,7 +13,8 @@
   "player": { "walkSheet": "Commissions/Rogue.png" },
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",
-    "shrineRest": "Odpoczywasz przy kapliczce. Siły wracają."
+    "shrineRest": "Odpoczywasz przy kapliczce. Siły wracają.",
+    "exitUnbuilt": "Za mgłą droga się urywa. Ta część świata jeszcze powstaje."
   },
   "dialogue": {
     "listen": "Posłuchaj…",
@@ -30,6 +33,22 @@
     "failed": "Za mało dobrych odpowiedzi. Posłuchaj jeszcze raz i spróbuj ponownie.",
     "tryAgain": "Spróbuj jeszcze raz",
     "noVoice": "Nie słychać głosu? Włącz polski głos (pl-PL) w ustawieniach systemu."
+  },
+  "questLog": {
+    "title": "Dziennik zadań",
+    "active": "W toku",
+    "done": "Ukończone",
+    "none": "Nie masz jeszcze żadnych zadań. Porozmawiaj z ludźmi we wsi.",
+    "replay": "Posłuchaj jeszcze raz",
+    "readAgain": "Przeczytaj",
+    "close": "Zamknij",
+    "steps": {
+      "talk": "Rozmowa: {npc}",
+      "listen": "Słuchanie: {npc}",
+      "directions": "Wskazówki: {npc}",
+      "read": "Czytanie: {title}",
+      "pickup": "Poszukiwania"
+    }
   },
   "quests": {
     "received": "Nowe zadanie: {title}",

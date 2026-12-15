@@ -84,6 +84,8 @@ describe("content/maps exits", () => {
       const allFlagsSet = new Proxy({}, { get: () => true });
       const info = exitInfo(object, allFlagsSet);
       if (info.locked) continue;
+      // An area that is not built yet is fine only behind an exit that starts locked.
+      if (!maps.has(info.target) && exitInfo(object).locked) continue;
       it(`${key} → ${info.target} (${object.name}) leads somewhere walkable`, () => {
         const target = maps.get(info.target);
         expect(target, `map "${info.target}" exists`).toBeDefined();

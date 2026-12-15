@@ -9,6 +9,8 @@ export type GameEvents = {
   "ui:status": [text: string];
   /** One-off message for the player (rewards, warnings). */
   "ui:notice": [text: string];
+  /** Quest log asks the world to replay a quest's current step. */
+  "quest:replay": [questId: string];
   /** A dialogue overlay finished. */
   "dialogue:closed": [npcId: string];
   /** A battle finished and its result was saved. */

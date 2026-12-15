@@ -221,6 +221,16 @@
      "y": 96,
      "properties": [
       {
+       "name": "challenge",
+       "type": "string",
+       "value": "gate:a1-gate"
+      },
+      {
+       "name": "challengeRequires",
+       "type": "string",
+       "value": "a1-leszy-defeated"
+      },
+      {
        "name": "locked",
        "type": "string",
        "value": "true"
@@ -229,6 +239,11 @@
        "name": "target",
        "type": "string",
        "value": "bagna"
+      },
+      {
+       "name": "unlockFlag",
+       "type": "string",
+       "value": "a1-gate-passed"
       }
      ]
     },

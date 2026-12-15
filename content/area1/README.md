@@ -1,7 +1,7 @@
 # Area 1 "Wieś i Puszcza": language content (B1)
 
 Draft content for the Phase 1 language quests, village NPC dialogue and the Area 1 gate challenge.
-Nothing here is wired into the game yet. The systems that play it get built next and adapt to these files.
+These files are played by the quest engine (`src/quests/`), the world (`src/world/QuestDirector.ts`) and the gate task (`src/challenge/tasks/gateTask.ts`). Quest spots are tile coordinates checked by the engine (no Tiled objects needed).
 Every item is `"reviewed": false` until Rob has checked the Polish.
 
 | File | Contents |
