@@ -1,0 +1,174 @@
+import chestsJson from "../../content/area1/chests.json";
+import creaturesJson from "../../content/area1/creatures.json";
+import readingsJson from "../../content/area1/readings.json";
+import relicJson from "../../content/area1/relic.json";
+import { itemById } from "../battle/content";
+import type { Reading, Rewards } from "../quests/content";
+import { voices } from "../quests/content";
+import { LISTENING_FORMATS, validateBank, type BankFile, type BankLine, type ListeningFormat, type ListeningItem } from "./listening";
+
+/*
+ * Area 1 side content (schema in content/area1/SIDE.md): the listening bank,
+ * speaking creatures, whisper-locked chests, the relic gauntlet and the notice-board
+ * readings. Validated on load, like the quests.
+ */
+
+/** A listening trial's rules: answers needed to win, mistakes allowed, what to draw. */
+export type TrialRule = {
+  hp: number;
+  hearts: number;
+  formats: ListeningFormat[];
+  difficulty: [number, number];
+  tags?: string[];
+};
+
+export type Creature = TrialRule & {
+  id: string;
+  name: string;
+  nameEn: string;
+  sprite: { sheet: string; frame: number };
+  voice: string;
+  /** Maps it may roam (its slot is drawn per run). */
+  maps: string[];
+  intro: BankLine[];
+  win: BankLine[];
+  lose: BankLine[];
+  reward: Rewards;
+  lore: string;
+  reviewed: boolean;
+};
+
+export type LootEntry = { weight: number; money?: number; xp?: number; item?: string; count?: number; reading?: string };
+export type ChestsFile = {
+  lock: TrialRule & { name: string; voice: string; intro: BankLine[]; win: BankLine[]; lose: BankLine[] };
+  /** Loot rolls per chest. */
+  rolls: number;
+  loot: LootEntry[];
+  reviewed: boolean;
+};
+
+export type RelicStage = TrialRule & {
+  id: string;
+  title: string;
+  titleEn: string;
+  name: string;
+  voice: string;
+  intro: BankLine[];
+  win: BankLine[];
+  lose: BankLine[];
+};
+export type RelicFile = {
+  id: string;
+  item: string;
+  name: string;
+  nameEn: string;
+  requires: { flags: string[] };
+  stages: RelicStage[];
+  outro: BankLine[];
+  reward: Rewards;
+  lore: string;
+  reviewed: boolean;
+};
+
+export type BoardReading = { id: string; kind: string; where: "board" | "chest"; reading: Reading; pass: number; reward: Rewards; reviewed: boolean };
+export type ReadingsFile = { board: { perRun: number }; readings: BoardReading[] };
+
+const bankFiles = import.meta.glob<BankFile>("../../content/area1/listening/*.json", { eager: true, import: "default" });
+
+export function validateSide(
+  data: { bank: Record<string, BankFile>; creatures: Creature[]; chests: ChestsFile; relic: RelicFile; readings: ReadingsFile },
+  itemExists: (id: string) => boolean,
+  voiceIds: ReadonlySet<string>,
+): string[] {
+  const problems = validateBank(data.bank, voiceIds);
+  const creatureIds = new Set<string>();
+  const checkLines = (where: string, lines: BankLine[] | undefined) => {
+    if (!Array.isArray(lines) || lines.length === 0) problems.push(`${where}: needs lines`);
+    for (const line of lines ?? []) {
+      if (!voiceIds.has(line.voice)) problems.push(`${where}: unknown voice "${line.voice}"`);
+      if (!line.text || !line.en) problems.push(`${where}: a line needs text and en`);
+    }
+  };
+  const checkRule = (where: string, rule: TrialRule) => {
+    if (!(rule.hp >= 1 && rule.hearts >= 1)) problems.push(`${where}: hp and hearts must be at least 1`);
+    if (!rule.formats?.length || rule.formats.some((format) => !LISTENING_FORMATS.includes(format))) problems.push(`${where}: bad formats`);
+    if (!Array.isArray(rule.difficulty) || rule.difficulty.length !== 2) problems.push(`${where}: difficulty must be [min, max]`);
+  };
+  const checkRewards = (where: string, rewards: Rewards | undefined) => {
+    for (const { item } of rewards?.items ?? []) if (!itemExists(item)) problems.push(`${where}: unknown item "${item}"`);
+  };
+  for (const creature of data.creatures) {
+    const where = `creatures.json ${creature.id}`;
+    if (creatureIds.has(creature.id)) problems.push(`${where}: duplicate id`);
+    creatureIds.add(creature.id);
+    checkRule(where, creature);
+    if (!voiceIds.has(creature.voice)) problems.push(`${where}: unknown voice`);
+    if (!creature.maps?.length) problems.push(`${where}: needs maps`);
+    checkLines(`${where} intro`, creature.intro);
+    checkLines(`${where} win`, creature.win);
+    checkLines(`${where} lose`, creature.lose);
+    checkRewards(where, creature.reward);
+  }
+  const lock = data.chests.lock as ChestsFile["lock"] | undefined;
+  if (lock) {
+    checkRule("chests.json lock", lock);
+    checkLines("chests.json lock intro", lock.intro);
+    checkLines("chests.json lock win", lock.win);
+    checkLines("chests.json lock lose", lock.lose);
+  }
+  const readingIds = new Set(data.readings.readings.map((entry) => entry.id));
+  for (const entry of data.chests.loot ?? []) {
+    if (entry.item && !itemExists(entry.item)) problems.push(`chests.json loot: unknown item "${entry.item}"`);
+    if (entry.reading && !readingIds.has(entry.reading)) problems.push(`chests.json loot: unknown reading "${entry.reading}"`);
+  }
+  const relic = data.relic;
+  if (relic.stages.length) {
+    if (!itemExists(relic.item)) problems.push(`relic.json: unknown item "${relic.item}"`);
+    relic.stages.forEach((stage) => {
+      const where = `relic.json stage ${stage.id}`;
+      checkRule(where, stage);
+      checkLines(`${where} intro`, stage.intro);
+      checkLines(`${where} win`, stage.win);
+      checkLines(`${where} lose`, stage.lose);
+      creatureIds.add(stage.id);
+    });
+    checkLines("relic.json outro", relic.outro);
+    checkRewards("relic.json", relic.reward);
+  }
+  for (const item of Object.values(data.bank).flatMap((file) => file.items ?? [])) {
+    if (item.creature && !creatureIds.has(item.creature)) problems.push(`listening ${item.id}: unknown creature or stage "${item.creature}"`);
+  }
+  const ids = new Set<string>();
+  for (const entry of data.readings.readings) {
+    const where = `readings.json ${entry.id}`;
+    if (ids.has(entry.id)) problems.push(`${where}: duplicate id`);
+    ids.add(entry.id);
+    const reading = entry.reading;
+    if (!reading?.title || !reading.text) problems.push(`${where}: needs title and text`);
+    if (reading?.questions?.length !== 4) problems.push(`${where}: needs 4 questions`);
+    for (const question of reading?.questions ?? []) {
+      if (question.answers?.length !== 4 || new Set(question.answers).size !== 4) problems.push(`${where} ${question.id}: needs 4 distinct answers`);
+    }
+    for (const word of reading?.glossary ?? []) {
+      if (!reading.text.toLowerCase().includes(word.form.toLowerCase())) problems.push(`${where}: glossary form "${word.form}" is not in the text`);
+    }
+    if (!(entry.pass >= 1 && entry.pass <= 4)) problems.push(`${where}: pass must be 1–4`);
+    checkRewards(where, entry.reward);
+  }
+  return problems;
+}
+
+export const bank: ListeningItem[] = Object.values(bankFiles).flatMap((file) => file.items ?? []);
+export const creatures = creaturesJson.creatures as Creature[];
+export const creatureById = new Map(creatures.map((creature) => [creature.id, creature]));
+export const chests = chestsJson as unknown as ChestsFile;
+export const relic = relicJson as unknown as RelicFile;
+export const boardReadings = readingsJson as unknown as ReadingsFile;
+export const readingById = new Map(boardReadings.readings.map((entry) => [entry.id, entry]));
+
+const problems = validateSide(
+  { bank: bankFiles, creatures, chests, relic, readings: boardReadings },
+  (id) => itemById.has(id),
+  new Set(Object.keys(voices)),
+);
+if (problems.length) throw new Error(`Side content problems:\n${problems.join("\n")}`);
