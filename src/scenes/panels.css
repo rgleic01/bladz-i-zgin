@@ -200,3 +200,8 @@
 .help-keys { font-family: Nunito, sans-serif; font-weight: 800; color: var(--gold); white-space: nowrap; }
 .help-en { color: var(--muted); font-size: 13px; display: block; }
 @media (max-width: 560px) { .help-row { grid-template-columns: 1fr; } }
+.help-restart { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line, #31474d); }
+.help-restart > .help-en { display: inline; margin-left: 10px; }
+.help-restart-question { color: #e8b0a8; }
+.help-restart-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.button.danger { background: #8e2a22; }

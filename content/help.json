@@ -3,11 +3,20 @@
   "_notes": [
     "How-to-play screen (H). Each line has the Polish text and an English gloss shown smaller under it.",
     "Keys are shown as written; 'Spacja' and 'Esc' are the usual Polish names of the keys.",
+    "restart: the button that wipes the save (a backup copy is kept in the browser).",
     "Check: 'kapliczka' vs 'kapliczki' forms, 'tarcza' for the enemy's guard bar, 'przełamać tarczę' as the verb for a shield break."
   ],
   "title": "Jak grać",
   "close": "Zamknij",
   "hudHint": "H · Jak grać",
+  "restart": {
+    "button": "Zacznij od nowa",
+    "en": "Start over",
+    "confirm": "Na pewno? Stracisz cały postęp: zadania, grosze, doświadczenie, przedmioty i poznane słowa.",
+    "confirmEn": "Are you sure? You will lose all progress: quests, grosze, experience, items and learned words.",
+    "yes": "Tak, zacznij od nowa",
+    "no": "Anuluj"
+  },
   "showOnFirstVisit": true,
   "sections": [
     {
