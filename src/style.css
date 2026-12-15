@@ -101,6 +101,11 @@ button:focus-visible {
   color: #ffb4ae;
 }
 
+#gold-text {
+  color: var(--gold);
+  font-weight: 800;
+}
+
 main {
   padding: 28px 0 48px;
 }
@@ -349,6 +354,95 @@ footer {
   font: 700 48px/1 "Nunito", sans-serif;
 }
 
+#battle-screen {
+  margin-top: 16px;
+}
+
+.battle-panel {
+  border-color: #675348;
+  background:
+    radial-gradient(ellipse at 50% 0, #263d3d 0, transparent 70%),
+    var(--card);
+}
+
+.battle-question {
+  margin: 18px 0;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.battle-prompt {
+  min-height: 34px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.battle-audio-message {
+  padding: 11px 14px;
+  border: 1px solid #d5a74d;
+  border-radius: 9px;
+  background: #d5a74d18;
+  color: #f0d7a4;
+}
+
+.battle-transcript {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: #0e2128;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.battle-transcript p {
+  margin: 0;
+}
+
+.battle-transcript mark {
+  border-radius: 3px;
+  background: #e8a41745;
+  color: #fff1cc;
+  font-weight: 800;
+}
+
+.battle-transcript .battle-explanation {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.battle-feedback {
+  margin: 14px 0 0;
+  font-weight: 800;
+}
+
+.correct-feedback {
+  color: #76d2a4;
+}
+
+.incorrect-feedback {
+  color: #ffb4ae;
+}
+
+.battle-controls {
+  align-items: center;
+}
+
+.battle-controls button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+#map-details.battle-active .intro,
+#map-details.battle-active #quest-list,
+#map-details.battle-active .map-note {
+  display: none;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -380,6 +474,10 @@ footer {
 
   .reading-text {
     font-size: 17px;
+  }
+
+  .battle-transcript {
+    font-size: 16px;
   }
 }
 

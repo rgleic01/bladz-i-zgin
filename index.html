@@ -16,23 +16,29 @@
             <span id="xp-bar"></span>
           </div>
           <span id="xp-text">0 / 100 XP</span>
+          <span id="gold-text">0 zł</span>
           <span id="notice" role="status" aria-live="polite"></span>
         </div>
       </header>
       <main>
         <section id="map-screen">
-          <div class="intro">
-            <div>
-              <p class="eyebrow">Dziennik wędrowca</p>
-              <h1>Mapa</h1>
+          <div id="map-details">
+            <div class="intro">
+              <div>
+                <p class="eyebrow">Dziennik wędrowca</p>
+                <h1>Mapa</h1>
+              </div>
+              <p>Wybierz szlak i posłuchaj opowieści ukrytych w polskich słowach.</p>
             </div>
-            <p>Wybierz szlak i posłuchaj opowieści ukrytych w polskich słowach.</p>
+            <div class="map-frame">
+              <div id="world-map" aria-label="Interaktywna mapa świata"></div>
+            </div>
+            <div id="quest-list" class="quest-list" aria-label="Dostępne zadania"></div>
+            <p class="map-note">Ukończ zadania, aby zdobywać doświadczenie i odblokowywać dalsze szlaki.</p>
           </div>
-          <div class="map-frame">
-            <div id="world-map" aria-label="Interaktywna mapa świata"></div>
-          </div>
-          <div id="quest-list" class="quest-list" aria-label="Dostępne zadania"></div>
-          <p class="map-note">Ukończ zadania, aby zdobywać doświadczenie i odblokowywać dalsze szlaki.</p>
+          <section id="battle-screen" hidden aria-live="polite">
+            <div id="battle-ui"></div>
+          </section>
         </section>
         <section id="quest-screen" hidden aria-live="polite"></section>
       </main>

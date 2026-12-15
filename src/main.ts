@@ -1,5 +1,9 @@
 import Phaser from "phaser";
+import encountersData from "../content/encounters.json";
 import questsData from "../content/quests.json";
+import { BattleController } from "./battle/BattleController";
+import type { Encounter } from "./battle/types";
+import { BattleScene } from "./scenes/BattleScene";
 import "./style.css";
 
 type GlossaryEntry = {
@@ -26,16 +30,35 @@ type Quest = {
 };
 
 type PlayerState = {
-  version: 2;
+  version: 3;
   xp: number;
   done: Record<string, number>;
+  gold: number;
+  battlesWon: number;
 };
 
 const quests: Quest[] = questsData;
+const encounters: Encounter[] = encountersData;
 const questById = new Map(quests.map((quest) => [quest.id, quest]));
-const stateKey = "szlak-slow-v2";
-const legacyStateKey = "szlak-slow-v1";
-const initialState = (): PlayerState => ({ version: 2, xp: 0, done: {} });
+const stateKey = "szlak-slow-v3";
+const legacyStateKeys = ["szlak-slow-v2", "szlak-slow-v1"];
+const initialState = (): PlayerState => ({ version: 3, xp: 0, done: {}, gold: 0, battlesWon: 0 });
+
+function validateEncounters(data: Encounter[]): void {
+  if (data.length !== 6) throw new Error("Battle content must define exactly six encounters.");
+  for (const encounter of data) {
+    if (encounter.hp <= 0 || encounter.lines.length !== 3) {
+      throw new Error(`Encounter ${encounter.id} must have positive HP and three lines.`);
+    }
+    for (const line of encounter.lines) {
+      if (line.options.length !== 4 || !line.options.includes(line.answer) || !line.text.includes(line.keyPhrase)) {
+        throw new Error(`Encounter line ${line.id} has invalid answer options or key phrase.`);
+      }
+    }
+  }
+}
+
+validateEncounters(encounters);
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -44,12 +67,16 @@ function requireElement<T extends Element>(selector: string): T {
 }
 
 const mapScreen = requireElement<HTMLElement>("#map-screen");
+const mapDetails = requireElement<HTMLElement>("#map-details");
 const questScreen = requireElement<HTMLElement>("#quest-screen");
+const battleScreen = requireElement<HTMLElement>("#battle-screen");
+const battleUi = requireElement<HTMLElement>("#battle-ui");
 const questList = requireElement<HTMLElement>("#quest-list");
 const notice = requireElement<HTMLElement>("#notice");
 const levelText = requireElement<HTMLElement>("#level");
 const xpText = requireElement<HTMLElement>("#xp-text");
 const xpBar = requireElement<HTMLElement>("#xp-bar");
+const goldText = requireElement<HTMLElement>("#gold-text");
 
 function showNotice(message: string): void {
   notice.textContent = message;
@@ -66,7 +93,15 @@ function validProgress(value: unknown): PlayerState | undefined {
         ),
       ) as Record<string, number>
     : {};
-  return { version: 2, xp: record.xp, done };
+  const gold = typeof record.gold === "number" && Number.isFinite(record.gold) && record.gold >= 0
+    ? record.gold
+    : 0;
+  const battlesWon = typeof record.battlesWon === "number"
+    && Number.isInteger(record.battlesWon)
+    && record.battlesWon >= 0
+    ? record.battlesWon
+    : 0;
+  return { version: 3, xp: record.xp, done, gold, battlesWon };
 }
 
 function loadProgress(): PlayerState {
@@ -78,15 +113,17 @@ function loadProgress(): PlayerState {
       throw new Error("Saved game data is invalid.");
     }
 
-    const legacy = localStorage.getItem(legacyStateKey);
-    if (legacy !== null) {
-      const progress = validProgress(JSON.parse(legacy));
-      if (progress) {
-        localStorage.setItem(stateKey, JSON.stringify(progress));
-        showNotice("Poprzedni zapis został zaktualizowany.");
-        return progress;
+    for (const legacyStateKey of legacyStateKeys) {
+      const legacy = localStorage.getItem(legacyStateKey);
+      if (legacy !== null) {
+        const progress = validProgress(JSON.parse(legacy));
+        if (progress) {
+          localStorage.setItem(stateKey, JSON.stringify(progress));
+          showNotice("Poprzedni zapis został zaktualizowany.");
+          return progress;
+        }
+        throw new Error("Previous saved game data is invalid.");
       }
-      throw new Error("Previous saved game data is invalid.");
     }
   } catch (error) {
     console.error("Could not load saved game progress.", error);
@@ -96,6 +133,8 @@ function loadProgress(): PlayerState {
 }
 
 let state = loadProgress();
+let game: Phaser.Game | undefined;
+let battleScene: BattleScene | undefined;
 
 function saveProgress(): void {
   try {
@@ -116,6 +155,7 @@ function refreshHud(): void {
   levelText.textContent = `Poziom ${currentLevel}`;
   xpText.textContent = `${currentXp} / 100 XP`;
   xpBar.style.width = `${currentXp}%`;
+  goldText.textContent = `${state.gold} zł`;
 }
 
 function shuffle<T>(values: readonly T[]): T[] {
@@ -145,6 +185,7 @@ function escapeHtml(value: string): string {
 }
 
 function renderQuestList(): void {
+  const battleUnlocked = state.done.kukuczka !== undefined;
   questList.innerHTML = quests
     .map((quest, index) => {
       const unlocked = level() >= quest.level;
@@ -159,11 +200,15 @@ function renderQuestList(): void {
         <span><strong>${escapeHtml(quest.name)}</strong><small>${escapeHtml(quest.who)} · ${escapeHtml(status)}</small></span>
       </button>`;
     })
-    .join("");
+    .join("") + `<button class="quest-card battle-entry" data-battle ${battleUnlocked ? "" : "disabled"}>
+      <span class="quest-number" aria-hidden="true">!</span>
+      <span><strong>Listening battle</strong><small>${battleUnlocked ? "Choose a creature and listen closely" : "Unlock after the first quest"}</small></span>
+    </button>`;
 
   questList.querySelectorAll<HTMLButtonElement>("[data-quest]").forEach((button) => {
     button.addEventListener("click", () => openQuest(button.dataset.quest));
   });
+  questList.querySelector<HTMLButtonElement>("[data-battle]")?.addEventListener("click", openBattle);
 }
 
 function refreshMap(): void {
@@ -173,9 +218,15 @@ function refreshMap(): void {
 
 function showMap(): void {
   questScreen.hidden = true;
+  battleScreen.hidden = true;
+  mapDetails.classList.remove("battle-active");
   mapScreen.hidden = false;
-  game.scale.refresh();
+  if (game?.scene.isActive("Battle")) game.scene.start("WorldMap");
   refreshMap();
+  requestAnimationFrame(() => {
+    game?.scale.refresh();
+    refreshMap();
+  });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -192,6 +243,36 @@ function openQuest(id: string | undefined): void {
   mapScreen.hidden = true;
   questScreen.hidden = false;
   renderReading(quest);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openBattle(): void {
+  const encounter = encounters[state.battlesWon % encounters.length];
+  if (!encounter) throw new Error("No battle encounter is available.");
+  if (!game || !battleScene) throw new Error("The battle scene is not ready.");
+
+  mapDetails.classList.add("battle-active");
+  battleScreen.hidden = false;
+  questScreen.hidden = true;
+  game.scene.start("Battle", { creatureName: encounter.name, hp: encounter.hp });
+  new BattleController({
+    root: battleUi,
+    encounter,
+    onHealthChange: (hp) => battleScene?.setCreatureHp(hp),
+    onWin: (xp, gold) => {
+      state.xp += xp;
+      state.gold += gold;
+      state.battlesWon += 1;
+      saveProgress();
+      refreshHud();
+      showNotice(`Pokonano ${encounter.name}: +${xp} XP, +${gold} zł.`);
+      showMap();
+    },
+    onLoss: () => {
+      showNotice("Mgła połyka ścieżkę. Coś za tobą wciąż zna twoje imię.");
+      showMap();
+    },
+  });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -332,16 +413,22 @@ const mapPositions = [
 
 class WorldMapScene extends Phaser.Scene {
   private readonly selectQuest: (id: string) => void;
+  private readonly selectBattle: () => void;
   private nodeObjects: Phaser.GameObjects.GameObject[] = [];
 
-  constructor(selectQuest: (id: string) => void) {
+  constructor(selectQuest: (id: string) => void, selectBattle: () => void) {
     super("WorldMap");
     this.selectQuest = selectQuest;
+    this.selectBattle = selectBattle;
   }
 
   create(): void {
     this.drawTerrain();
     this.updateProgress();
+    this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
+      if (state.done.kukuczka === undefined) return;
+      if (Phaser.Math.Distance.Between(pointer.x, pointer.y, 485, 465) <= 32) this.selectBattle();
+    });
   }
 
   updateProgress(): void {
@@ -393,6 +480,48 @@ class WorldMapScene extends Phaser.Scene {
         this.nodeObjects.push(lock);
       }
     });
+
+    const battleUnlocked = state.done.kukuczka !== undefined;
+    const battlePosition = { x: 485, y: 465 };
+    const battleMarker = this.add.circle(
+      battlePosition.x,
+      battlePosition.y,
+      27,
+      battleUnlocked ? 0x8c4a3e : 0x53646a,
+      1,
+    );
+    battleMarker.setStrokeStyle(3, battleUnlocked ? 0xe8a417 : 0x829398, 1);
+    const battleLabel = this.add.text(battlePosition.x, battlePosition.y - 48, "Nasłuch", {
+      color: "#eaf3f3",
+      fontFamily: "Nunito, sans-serif",
+      fontSize: "16px",
+      fontStyle: "bold",
+      align: "center",
+      stroke: "#10252b",
+      strokeThickness: 4,
+    }).setOrigin(0.5);
+    const battleIcon = this.add.text(battlePosition.x, battlePosition.y, "!", {
+      color: "#ffffff",
+      fontFamily: "Nunito, sans-serif",
+      fontSize: "24px",
+      fontStyle: "bold",
+    }).setOrigin(0.5);
+    this.nodeObjects.push(battleMarker, battleLabel, battleIcon);
+    if (battleUnlocked) {
+      battleMarker.setInteractive(new Phaser.Geom.Circle(0, 0, 29), Phaser.Geom.Circle.Contains);
+      battleMarker.on("pointerover", () => battleMarker.setScale(1.12));
+      battleMarker.on("pointerout", () => battleMarker.setScale(1));
+    } else {
+      const lock = this.add.text(battlePosition.x, battlePosition.y + 38, "Po pierwszym zadaniu", {
+        color: "#bdcbd0",
+        fontFamily: "Nunito, sans-serif",
+        fontSize: "12px",
+        fontStyle: "bold",
+        stroke: "#10252b",
+        strokeThickness: 3,
+      }).setOrigin(0.5);
+      this.nodeObjects.push(lock);
+    }
   }
 
   private drawTerrain(): void {
@@ -438,6 +567,16 @@ class WorldMapScene extends Phaser.Scene {
     graphics.lineTo(665, 200);
     graphics.lineTo(845, 340);
     graphics.strokePath();
+    graphics.lineStyle(14, 0x385454, 0.8);
+    graphics.beginPath();
+    graphics.moveTo(485, 350);
+    graphics.lineTo(485, 465);
+    graphics.strokePath();
+    graphics.lineStyle(3, 0xc3a97a, 0.85);
+    graphics.beginPath();
+    graphics.moveTo(485, 350);
+    graphics.lineTo(485, 465);
+    graphics.strokePath();
     graphics.lineStyle(3, 0xc3a97a, 0.85);
     graphics.beginPath();
     graphics.moveTo(120, 345);
@@ -459,7 +598,9 @@ class WorldMapScene extends Phaser.Scene {
 refreshHud();
 renderQuestList();
 let worldMapScene: WorldMapScene | undefined;
-const game = new Phaser.Game({
+const battleSceneInstance = new BattleScene();
+battleScene = battleSceneInstance;
+const gameInstance = new Phaser.Game({
   type: Phaser.AUTO,
   parent: "world-map",
   width: 960,
@@ -469,10 +610,11 @@ const game = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [new WorldMapScene(openQuest)],
+  scene: [new WorldMapScene(openQuest, openBattle), battleSceneInstance],
 });
+game = gameInstance;
 
-game.events.once("ready", () => {
-  const scene = game.scene.getScene("WorldMap");
+gameInstance.events.once("ready", () => {
+  const scene = gameInstance.scene.getScene("WorldMap");
   if (scene instanceof WorldMapScene) worldMapScene = scene;
 });
