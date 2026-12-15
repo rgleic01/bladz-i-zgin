@@ -20,7 +20,22 @@ export type Spot = { map: string; x: number; y: number; w?: number; h?: number }
 export type Target = Spot & { interact?: boolean; givesItem?: string; description?: string };
 export type WrongTarget = Spot & { feedback: string; trigger?: "enter" | "interact" };
 
-type StepBase = { id: string; glossary?: GlossaryEntry[] };
+/**
+ * A story-quest variant of one step (content/area1/SIDE.md, "Story variants"): it replaces any of these
+ * fields for the run. The step as written is variant 0; `variants[0]` is variant 1, and so on.
+ */
+export type StepVariant = Partial<{
+  lines: VoicedLine[];
+  questions: Question[];
+  reading: Reading;
+  target: Target;
+  wrongTargets: WrongTarget[];
+  glossary: GlossaryEntry[];
+  foundText: string;
+  foundTextEn: string;
+}>;
+
+type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[] };
 export type TalkStep = StepBase & { kind: "talk"; npc: string; lines: VoicedLine[]; takesItem?: string };
 export type ListenStep = StepBase & { kind: "listen"; npc: string; lines: VoicedLine[]; questions: Question[]; pass: number };
 export type DirectionsStep = StepBase & { kind: "directions"; npc: string; lines: VoicedLine[]; target: Target; wrongTargets: WrongTarget[] };
@@ -71,10 +86,34 @@ type QuestsFile = { quests: Quest[] };
 
 const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup"] as const;
 
+/** Which fields a variant may replace, per step kind. */
+const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
+  talk: ["lines", "glossary"],
+  listen: ["lines", "questions", "glossary"],
+  directions: ["lines", "target", "wrongTargets", "glossary"],
+  read: ["reading", "glossary"],
+  pickup: ["lines", "foundText", "foundTextEn", "glossary"],
+};
+
+/**
+ * The step as played in variant `variantIndex`: 0 (or any index the step has no variant for) is the
+ * step as written; n applies `variants[n - 1]` over it.
+ */
+export function resolveStep<T extends QuestStep>(step: T, variantIndex: number): T {
+  const variant = Number.isInteger(variantIndex) && variantIndex > 0 ? step.variants?.[variantIndex - 1] : undefined;
+  return variant ? ({ ...step, ...variant } as T) : step;
+}
+
+/** How many versions of the quest exist (the original plus its variants); 1 when it has none. */
+export function variantCount(quest: Quest): number {
+  return 1 + Math.max(0, ...quest.steps.map((step) => step.variants?.length ?? 0));
+}
+
 /** Collects every problem instead of stopping at the first, so one test run shows them all. */
 export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile, itemExists: (id: string) => boolean, mapExists: (key: string) => boolean): string[] {
   const problems: string[] = [];
   const lineIds = new Set<string>();
+  const questionIds = new Set<string>();
   const npcIds = new Set(npcsFile.npcs.map((npc) => npc.id));
   const questIds = new Set(questsFile.quests.map((quest) => quest.id));
 
@@ -86,6 +125,8 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
   };
   const checkQuestion = (question: Question, where: string) => {
     if (question.answers?.length !== 4) problems.push(`${where}: question ${question.id} needs 4 answers`);
+    if (questionIds.has(question.id)) problems.push(`${where}: duplicate question id ${question.id}`);
+    questionIds.add(question.id);
   };
   const checkSpot = (spot: Spot, where: string) => {
     if (!mapExists(spot.map)) problems.push(`${where}: unknown map "${spot.map}"`);
@@ -117,6 +158,8 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
     }
     for (const reward of quest.rewards.items ?? []) checkItem(reward.item, `${where} rewards`);
     const stepIds = new Set<string>();
+    const variantCounts = new Set(quest.steps.filter((step) => step.variants).map((step) => step.variants!.length));
+    if (variantCounts.size > 1) problems.push(`${where}: steps have different numbers of variants (${[...variantCounts].join(", ")})`);
     for (const step of quest.steps) {
       const at = `${where} step ${step.id}`;
       if (stepIds.has(step.id)) problems.push(`${at}: duplicate step id`);
@@ -133,6 +176,7 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
       }
       if (step.kind === "read") {
         step.reading.questions.forEach((question) => checkQuestion(question, at));
+        if (step.pass > step.reading.questions.length) problems.push(`${at}: pass ${step.pass} > ${step.reading.questions.length} questions`);
         if ("item" in step.at) checkItem(step.at.item, at);
         else checkSpot(step.at, at);
       }
@@ -146,6 +190,26 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
         checkItem(step.target.givesItem, at);
         step.wrongTargets.forEach((wrong) => checkSpot(wrong, `${at} wrong target`));
       }
+      (step.variants ?? []).forEach((variant, i) => {
+        const vat = `${at} variant ${i + 1}`;
+        for (const key of Object.keys(variant)) {
+          // "reviewed" and "_note"-style keys are review metadata, not played content.
+          if (key === "reviewed" || key.startsWith("_")) continue;
+          if (!VARIANT_KEYS[step.kind].includes(key)) problems.push(`${vat}: a ${step.kind} step's variant cannot set "${key}"`);
+        }
+        // Only the variant's own fields: inherited ones were checked on the base step.
+        variant.lines?.forEach((line) => checkLine(line, vat));
+        variant.questions?.forEach((question) => checkQuestion(question, vat));
+        variant.reading?.questions.forEach((question) => checkQuestion(question, vat));
+        const played = resolveStep(step, i + 1);
+        if (played.kind === "listen" && played.pass > played.questions.length) problems.push(`${vat}: pass ${played.pass} > ${played.questions.length} questions`);
+        if (played.kind === "read" && played.pass > played.reading.questions.length) problems.push(`${vat}: pass ${played.pass} > ${played.reading.questions.length} questions`);
+        if (variant.target) {
+          checkSpot(variant.target, `${vat} target`);
+          checkItem(variant.target.givesItem, vat);
+        }
+        variant.wrongTargets?.forEach((wrong) => checkSpot(wrong, `${vat} wrong target`));
+      });
     }
   }
 

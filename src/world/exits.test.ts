@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { arrivalPoint, containsPoint, exitInfo } from "./exits";
 import type { MapObject } from "./tiledMap";
-import { quests, type Spot } from "../quests/content";
+import { quests, resolveStep, variantCount, type Spot } from "../quests/content";
 
 type RawMap = {
   width: number;
@@ -133,8 +133,13 @@ describe("quest spots", () => {
   for (const quest of quests) {
     for (const step of quest.steps) {
       if (step.kind === "directions") {
-        spots.push({ label: `${quest.id}/${step.id} target`, spot: step.target });
-        step.wrongTargets.forEach((wrong, i) => spots.push({ label: `${quest.id}/${step.id} wrong ${i}`, spot: wrong }));
+        // Every story variant (0 = as written) has its own target and wrong targets.
+        for (let v = 0; v < variantCount(quest); v++) {
+          const played = resolveStep(step, v);
+          const label = `${quest.id}/${step.id}${v ? ` variant ${v}` : ""}`;
+          spots.push({ label: `${label} target`, spot: played.target });
+          played.wrongTargets.forEach((wrong, i) => spots.push({ label: `${label} wrong ${i}`, spot: wrong }));
+        }
       }
       if ((step.kind === "read" || step.kind === "pickup") && "map" in step.at) spots.push({ label: `${quest.id}/${step.id}`, spot: step.at });
     }
