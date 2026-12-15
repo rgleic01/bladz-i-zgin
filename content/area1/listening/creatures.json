@@ -1,0 +1,813 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Listening items written for the speaking creatures in creatures.json, in each creature's voice and formats. Each creature has at least hp + hearts − 1 own items, so a duel is all its own.",
+    "The player is never addressed with a gendered form; creatures may use gendered forms about themselves. The Licho and the ubożę (both neuter nouns) speak of themselves in the masculine (doradziłem, mieszkałem, przyszedłem): check this sounds natural."
+  ],
+  "items": [
+    {
+      "id": "a1-l-cr-poludnica-01",
+      "format": "detail",
+      "lines": [
+        { "voice": "creature", "text": "Wczoraj trzy kobiety żęły na tym polu. Dwie uciekły do wsi, kiedy usłyszały dzwon na południe.", "en": "Yesterday three women were reaping in this field. Two ran off to the village when they heard the noon bell." },
+        { "voice": "creature", "text": "Trzecia została, bo chciała skończyć snopek. Już jej nie ma.", "en": "The third stayed, because she wanted to finish the sheaf. She's gone now." }
+      ],
+      "question": "How many women were still in the field at noon?",
+      "options": ["One", "Two", "Three", "None"],
+      "answer": "One",
+      "explanation": "Three were reaping, „dwie uciekły do wsi” (two ran to the village) at the noon bell, and „trzecia została” (the third stayed).",
+      "keyPhrase": "Trzecia została",
+      "glossary": [
+        { "form": "żęły", "base": "żąć / zżąć", "english": "to reap (with a sickle)" },
+        { "form": "snopek", "base": "snopek", "english": "small sheaf" },
+        { "form": "dzwon", "base": "dzwon", "english": "bell" }
+      ],
+      "tags": ["field", "work", "numbers"],
+      "difficulty": 1,
+      "creature": "poludnica",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-poludnica-02",
+      "format": "who",
+      "lines": [
+        { "voice": "creature", "text": "Zgadnij, o kim mówię. Wstaje przed świtem i ostrzy kosę na kamieniu.", "en": "Guess who I'm talking about. He gets up before dawn and sharpens his scythe on a stone." },
+        { "voice": "creature", "text": "Cały dzień kładzie trawę na łące, a wraca dopiero po ciemku. W niedzielę jego kosa wisi w stodole.", "en": "All day he lays the grass down in the meadow, and only comes back after dark. On Sundays his scythe hangs in the barn." }
+      ],
+      "question": "Who is the Południca describing?",
+      "options": ["A mower cutting hay", "A blacksmith who sharpens tools", "A shepherd in the meadow", "A carpenter building a barn"],
+      "answer": "A mower cutting hay",
+      "explanation": "He sharpens „kosę” (a scythe) and „kładzie trawę na łące” (lays the grass down in the meadow): he mows hay. Sharpening alone could suggest a blacksmith, but the meadow work cannot.",
+      "keyPhrase": "kładzie trawę na łące",
+      "glossary": [
+        { "form": "ostrzy", "base": "ostrzyć / naostrzyć", "english": "to sharpen" },
+        { "form": "kosę", "base": "kosa", "english": "scythe" },
+        { "form": "łące", "base": "łąka", "english": "meadow" },
+        { "form": "stodole", "base": "stodoła", "english": "barn" }
+      ],
+      "tags": ["field", "work"],
+      "difficulty": 1,
+      "creature": "poludnica",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-poludnica-03",
+      "format": "gist",
+      "lines": [
+        { "voice": "creature", "text": "Mówią, że jestem zła. A to ludzie są głupi.", "en": "They say I'm evil. But it's people who are foolish." },
+        { "voice": "creature", "text": "Wychodzą w pole w największy upał, bez czapki i bez wody, a potem płaczą, że to Południca ich skrzywdziła.", "en": "They go out into the field in the worst heat, without a cap and without water, and then they cry that the Południca hurt them." }
+      ],
+      "question": "What is the Południca's main point?",
+      "options": ["People bring the harm on themselves", "She only hurts people who lie to her", "People should bring her water at noon", "The heat is a punishment sent from heaven"],
+      "answer": "People bring the harm on themselves",
+      "explanation": "She calls people „głupi” (foolish) for going out „w największy upał, bez czapki i bez wody” and then blaming her: the heat harms them, not she.",
+      "keyPhrase": "w największy upał, bez czapki i bez wody",
+      "glossary": [
+        { "form": "upał", "base": "upał", "english": "heat (hot weather)" },
+        { "form": "skrzywdziła", "base": "krzywdzić / skrzywdzić", "english": "to harm, wrong" }
+      ],
+      "tags": ["field", "weather", "health"],
+      "difficulty": 2,
+      "creature": "poludnica",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-poludnica-04",
+      "format": "detail",
+      "lines": [
+        { "voice": "creature", "text": "Mała Zosia zgubiła się w zbożu we wtorek. Ludzie szukali jej z pochodniami aż do czwartku.", "en": "Little Zosia got lost in the corn on Tuesday. People searched for her with torches until Thursday." },
+        { "voice": "creature", "text": "A znalazłam ją ja, w piątek rano. Spała na miedzy, jakby nic się nie stało.", "en": "And it was I who found her, on Friday morning. She was asleep on the field's edge, as if nothing had happened." }
+      ],
+      "question": "On which day was the girl found?",
+      "options": ["Friday", "Thursday", "Tuesday", "Wednesday"],
+      "answer": "Friday",
+      "explanation": "The search lasted „aż do czwartku” (until Thursday), but she was found „w piątek rano” (on Friday morning).",
+      "keyPhrase": "w piątek rano",
+      "glossary": [
+        { "form": "zbożu", "base": "zboże", "english": "grain, standing corn" },
+        { "form": "pochodniami", "base": "pochodnia", "english": "torch" },
+        { "form": "miedzy", "base": "miedza", "english": "balk (grass strip between fields)" }
+      ],
+      "tags": ["field", "time", "family"],
+      "difficulty": 2,
+      "creature": "poludnica",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-poludnica-05",
+      "format": "who",
+      "lines": [
+        { "voice": "creature", "text": "Teraz zgadnij, kogo widzę każdego dnia. Przed południem wychodzi z chaty z dzbanem i chustą pełną chleba.", "en": "Now guess whom I see every day. Before noon she leaves the cottage with a jug and a cloth full of bread." },
+        { "voice": "creature", "text": "Idzie miedzą do żniwiarzy, czeka, aż zjedzą, i wraca do domu z pustym dzbanem.", "en": "She walks along the balk to the reapers, waits for them to eat, and goes home with an empty jug." }
+      ],
+      "question": "Who is the Południca talking about?",
+      "options": ["A woman bringing food to the reapers", "A woman who reaps all day", "A girl fetching water from the well", "A baker's wife selling bread"],
+      "answer": "A woman bringing food to the reapers",
+      "explanation": "She carries a jug and bread „do żniwiarzy” (to the reapers), waits „aż zjedzą” (until they've eaten) and goes home: she brings them their meal, she doesn't reap.",
+      "keyPhrase": "czeka, aż zjedzą",
+      "glossary": [
+        { "form": "dzbanem", "base": "dzban", "english": "jug" },
+        { "form": "żniwiarzy", "base": "żniwiarz", "english": "reaper, harvester" },
+        { "form": "chustą", "base": "chusta", "english": "cloth, shawl" }
+      ],
+      "tags": ["field", "food", "work"],
+      "difficulty": 2,
+      "creature": "poludnica",
+      "reviewed": false
+    },
+
+    {
+      "id": "a1-l-cr-strzyga-01",
+      "format": "tone",
+      "lines": [
+        { "voice": "creature", "text": "Jaka piękna noc. Chodź bliżej, nie bój się.", "en": "What a beautiful night. Come closer, don't be afraid." },
+        { "voice": "creature", "text": "Chcę tylko popatrzeć na twoją szyję… to znaczy na twój różaniec. Taki ładny.", "en": "I only want to look at your neck… I mean, at your rosary. Such a pretty one." }
+      ],
+      "question": "What is the Strzyga really doing?",
+      "options": ["Pretending to be friendly to lure the listener closer", "Honestly admiring the listener's rosary", "Warning the listener about the cold night", "Begging the listener for protection"],
+      "answer": "Pretending to be friendly to lure the listener closer",
+      "explanation": "The kind words („nie bój się”) hide her aim: she slips with „na twoją szyję” (at your neck) and quickly corrects herself to „różaniec”.",
+      "keyPhrase": "na twoją szyję… to znaczy na twój różaniec",
+      "glossary": [
+        { "form": "szyję", "base": "szyja", "english": "neck" },
+        { "form": "różaniec", "base": "różaniec", "english": "rosary" },
+        { "form": "to znaczy", "base": "", "english": "I mean, that is" }
+      ],
+      "tags": ["night", "creature", "danger"],
+      "difficulty": 2,
+      "creature": "strzyga",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-strzyga-02",
+      "format": "response",
+      "lines": [
+        { "voice": "creature", "text": "Zgubiłam drogę. Który dom we wsi należy do kowala?", "en": "I've lost my way. Which house in the village belongs to the blacksmith?" }
+      ],
+      "options": ["Ten ostatni, przy kuźni. Ale po co ci kowal w nocy?", "Kowal ma dwóch synów i córkę.", "Kowalem jest od dwudziestu lat.", "Bo w nocy wszystkie domy są ciemne."],
+      "answer": "Ten ostatni, przy kuźni. Ale po co ci kowal w nocy?",
+      "explanation": "She asks „Który dom…?” (which house), so only an answer naming a house fits. The others talk about the smith's family, his years in the trade, or the dark.",
+      "keyPhrase": "Który dom we wsi należy do kowala",
+      "glossary": [
+        { "form": "należy", "base": "należeć", "english": "to belong" },
+        { "form": "kowala", "base": "kowal", "english": "blacksmith" }
+      ],
+      "tags": ["village", "night", "directions"],
+      "difficulty": 2,
+      "creature": "strzyga",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-strzyga-03",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "Pochowali mnie twarzą do ziemi, z sierpem pod głową. Myśleli, że to wystarczy.", "en": "They buried me face down, with a sickle under my head. They thought that would be enough." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["sierpem", "sercem", "sierpniem", "cieniem"],
+      "answer": "sierpem",
+      "explanation": "„z sierpem pod głową”: with a sickle (sierp) under her head. A sickle in the grave was meant to keep a strzyga from rising.",
+      "keyPhrase": "z sierpem pod głową",
+      "glossary": [
+        { "form": "Pochowali", "base": "chować / pochować", "english": "to bury" },
+        { "form": "sierpem", "base": "sierp", "english": "sickle" },
+        { "form": "wystarczy", "base": "wystarczać / wystarczyć", "english": "to be enough" }
+      ],
+      "tags": ["night", "faith", "creature"],
+      "difficulty": 2,
+      "creature": "strzyga",
+      "_note": "Face-down burial and sickles in graves are documented anti-vampire burial customs in Poland (e.g. archaeological finds); here the sickle is 'under the head', a simplification.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-strzyga-04",
+      "format": "tone",
+      "lines": [
+        { "voice": "creature", "text": "Och, jak tu u was bezpiecznie. Czosnek w oknach, krzyże na drzwiach, mak rozsypany na progu…", "en": "Oh, how safe it is here at your place. Garlic in the windows, crosses on the doors, poppy seed scattered on the threshold…" },
+        { "voice": "creature", "text": "Naprawdę wierzycie, że to mnie zatrzyma?", "en": "Do you really believe that will stop me?" }
+      ],
+      "question": "What is the Strzyga's attitude to the village's protections?",
+      "options": ["She mocks them", "She is impressed and afraid of them", "She complains they make the village ugly", "She advises adding more of them"],
+      "answer": "She mocks them",
+      "explanation": "„Jak tu u was bezpiecznie” sounds like praise, but „Naprawdę wierzycie, że to mnie zatrzyma?” (do you really believe that will stop me?) shows it is mockery.",
+      "keyPhrase": "Naprawdę wierzycie, że to mnie zatrzyma",
+      "glossary": [
+        { "form": "Czosnek", "base": "czosnek", "english": "garlic" },
+        { "form": "mak", "base": "mak", "english": "poppy seed" },
+        { "form": "progu", "base": "próg", "english": "threshold" },
+        { "form": "zatrzyma", "base": "zatrzymywać / zatrzymać", "english": "to stop" }
+      ],
+      "tags": ["night", "village", "faith"],
+      "difficulty": 3,
+      "creature": "strzyga",
+      "_note": "Poppy seed scattered against revenants (they must count the seeds) is a Slavic belief; check it suits Polish practice.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-strzyga-05",
+      "format": "response",
+      "lines": [
+        { "voice": "creature", "text": "Daj mi coś do jedzenia, a odejdę. Co masz w torbie?", "en": "Give me something to eat, and I'll go away. What have you got in your bag?" }
+      ],
+      "options": ["Chleb i trochę suszonych grzybów. Weź i odejdź.", "Torba jest z wilczej skóry, bardzo mocna.", "Jem dopiero wieczorem, po pracy.", "Do torby zmieści się jeszcze bochenek."],
+      "answer": "Chleb i trochę suszonych grzybów. Weź i odejdź.",
+      "explanation": "She asks „Co masz w torbie?” (what's in your bag?) and wants food. Only the reply listing food answers that; the others talk about the bag itself, your own meals, or the bag's size.",
+      "keyPhrase": "Co masz w torbie",
+      "glossary": [
+        { "form": "odejdę", "base": "odchodzić / odejść", "english": "to go away" },
+        { "form": "torbie", "base": "torba", "english": "bag" }
+      ],
+      "tags": ["night", "food"],
+      "difficulty": 2,
+      "creature": "strzyga",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-strzyga-06",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "Za życia byłam zwykłą kobietą. Piekłam chleb, przędłam len, chodziłam do kościoła.", "en": "In life I was an ordinary woman. I baked bread, spun flax, went to church." },
+        { "voice": "creature", "text": "Dopiero po śmierci obudziła się we mnie ta druga dusza.", "en": "Only after death did that second soul wake up in me." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["przędłam", "przędła", "przeszłam", "przepadłam"],
+      "answer": "przędłam",
+      "explanation": "„przędłam len”: I spun flax (prząść). „Przędła” would be she spun, and „przeszłam”/„przepadłam” mean I walked through / I vanished.",
+      "keyPhrase": "przędłam len",
+      "glossary": [
+        { "form": "Za życia", "base": "", "english": "in life, while alive" },
+        { "form": "przędłam", "base": "prząść / uprząść", "english": "to spin (thread)" },
+        { "form": "len", "base": "len", "english": "flax" },
+        { "form": "dusza", "base": "dusza", "english": "soul" }
+      ],
+      "tags": ["night", "work", "creature"],
+      "difficulty": 3,
+      "creature": "strzyga",
+      "reviewed": false
+    },
+
+    {
+      "id": "a1-l-cr-uboze-01",
+      "format": "response",
+      "lines": [
+        { "voice": "child", "text": "Burczy mi w brzuchu. Masz dla mnie trochę kaszy?", "en": "My tummy is rumbling. Have you got a little kasza for me?" }
+      ],
+      "options": ["Kaszy nie mam, ale mogę ci dać kawałek chleba.", "Kaszę je się łyżką, nie palcami.", "Proszę pana, ile kosztuje kasza?", "Tak, sąsiad gotuje kaszę w niedzielę."],
+      "answer": "Kaszy nie mam, ale mogę ci dać kawałek chleba.",
+      "explanation": "It asks „Masz dla mnie trochę kaszy?” (have you got some kasza for me?). Only the first reply answers whether you have any and offers something. The others explain how to eat it, ask a price too formally, or talk about the neighbour.",
+      "keyPhrase": "Masz dla mnie trochę kaszy",
+      "glossary": [
+        { "form": "Burczy mi w brzuchu", "base": "burczeć", "english": "my stomach is rumbling" },
+        { "form": "kaszy", "base": "kasza", "english": "groats, kasha" }
+      ],
+      "tags": ["village", "food"],
+      "difficulty": 1,
+      "creature": "uboze",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-uboze-02",
+      "format": "detail",
+      "lines": [
+        { "voice": "child", "text": "Gospodarz chowa pieniądze w trzech miejscach. Dziesięć groszy w bucie, pięć pod poduszką, a resztę w dzbanku na półce.", "en": "The farmer hides his money in three places. Ten grosze in his boot, five under the pillow, and the rest in the jug on the shelf." },
+        { "voice": "child", "text": "W dzbanku jest najwięcej, ale tam zagląda żona.", "en": "There's most in the jug, but his wife looks in there." }
+      ],
+      "question": "How much does the farmer keep in his boot and under his pillow together?",
+      "options": ["15 grosze", "10 grosze", "5 grosze", "20 grosze"],
+      "answer": "15 grosze",
+      "explanation": "„Dziesięć groszy w bucie, pięć pod poduszką”: 10 + 5 = 15 grosze. The jug holds the rest, an amount never given.",
+      "keyPhrase": "Dziesięć groszy w bucie, pięć pod poduszką",
+      "glossary": [
+        { "form": "chowa", "base": "chować / schować", "english": "to hide, put away" },
+        { "form": "poduszką", "base": "poduszka", "english": "pillow" },
+        { "form": "zagląda", "base": "zaglądać / zajrzeć", "english": "to look into, peek" }
+      ],
+      "tags": ["village", "numbers", "family"],
+      "difficulty": 1,
+      "creature": "uboze",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-uboze-03",
+      "format": "gap",
+      "lines": [
+        { "voice": "child", "text": "Ja nie kradnę. Ja tylko przestawiam rzeczy, kiedy wszyscy śpią.", "en": "I don't steal. I only move things around while everyone's asleep." }
+      ],
+      "question": "Jakie słowo padło?",
+      "gapText": "Ja nie kradnę. Ja tylko ___ rzeczy, kiedy wszyscy śpią.",
+      "options": ["przestawiam", "przestawię", "przestawia", "przestawiać"],
+      "answer": "przestawiam",
+      "explanation": "„Ja tylko przestawiam rzeczy”: present tense, first person (I move things around), matching „Ja nie kradnę”. „Przestawię” would be future, „przestawia” he/she moves.",
+      "keyPhrase": "przestawiam rzeczy",
+      "glossary": [
+        { "form": "kradnę", "base": "kraść / ukraść", "english": "to steal" },
+        { "form": "przestawiam", "base": "przestawiać / przestawić", "english": "to move (something) to another place" }
+      ],
+      "tags": ["village", "night"],
+      "difficulty": 1,
+      "creature": "uboze",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-uboze-04",
+      "format": "response",
+      "lines": [
+        { "voice": "child", "text": "Gospodyni postawiła miskę mleka pod piecem. Jak myślisz, to dla mnie?", "en": "The farmer's wife put a bowl of milk under the stove. What do you think, is it for me?" }
+      ],
+      "options": ["Chyba tak. Kto inny pije mleko pod piecem?", "Mleko kosztuje dwa grosze za dzbanek.", "Pod piecem jest ciepło i ciemno.", "Nie, jutro jej tam nie postawię."],
+      "answer": "Chyba tak. Kto inny pije mleko pod piecem?",
+      "explanation": "It asks for your opinion: „to dla mnie?” (is it for me?). Only the first reply gives one. The others give a price, describe the stove, or speak as if you had put the bowl there.",
+      "keyPhrase": "to dla mnie",
+      "glossary": [
+        { "form": "Gospodyni", "base": "gospodyni", "english": "farmer's wife, mistress of the house" },
+        { "form": "miskę", "base": "miska", "english": "bowl" },
+        { "form": "piecem", "base": "piec", "english": "stove, oven" }
+      ],
+      "tags": ["village", "food", "family"],
+      "difficulty": 2,
+      "creature": "uboze",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-uboze-05",
+      "format": "detail",
+      "lines": [
+        { "voice": "child", "text": "Kiedy tu przyszedłem, ta chata miała jedną izbę. Potem dobudowali drugą, a w zeszłym roku stajnię.", "en": "When I came here, this cottage had one room. Then they built a second one, and last year a stable." },
+        { "voice": "child", "text": "Mieszkam tu już siedemdziesiąt lat. Pradziadek gospodarza jeszcze mnie karmił.", "en": "I've lived here seventy years now. The farmer's great-grandfather still used to feed me." }
+      ],
+      "question": "How long has the house spirit lived in this cottage?",
+      "options": ["Seventy years", "Seventeen years", "Seven years", "Sixty years"],
+      "answer": "Seventy years",
+      "explanation": "„Mieszkam tu już siedemdziesiąt lat”: seventy years. Don't confuse it with „siedemnaście” (seventeen).",
+      "keyPhrase": "siedemdziesiąt lat",
+      "glossary": [
+        { "form": "izbę", "base": "izba", "english": "room (in a cottage)" },
+        { "form": "dobudowali", "base": "dobudowywać / dobudować", "english": "to build on, add (a building)" },
+        { "form": "Pradziadek", "base": "pradziadek", "english": "great-grandfather" }
+      ],
+      "tags": ["village", "numbers", "time"],
+      "difficulty": 2,
+      "creature": "uboze",
+      "_note": "„Kiedy tu przyszedłem”: the ubożę refers to itself as masculine here; the noun ubożę is neuter, so check this sounds natural.",
+      "reviewed": false
+    },
+
+    {
+      "id": "a1-l-cr-licho-01",
+      "format": "tone",
+      "lines": [
+        { "voice": "creature", "text": "Ależ oczywiście, idź tą ścieżką na lewo. Jest sucha i bezpieczna, nikt tam nigdy nie utonął.", "en": "Why, of course, take this path to the left. It's dry and safe, nobody has ever drowned there." },
+        { "voice": "creature", "text": "No… prawie nikt.", "en": "Well… almost nobody." }
+      ],
+      "question": "What is the Licho really doing?",
+      "options": ["Leading the listener into danger while pretending to help", "Honestly showing the safest path", "Warning that the left path is flooded", "Admitting that it doesn't know the way"],
+      "answer": "Leading the listener into danger while pretending to help",
+      "explanation": "It praises the path as „sucha i bezpieczna”, then lets slip „prawie nikt” (almost nobody) has drowned there: a false helper.",
+      "keyPhrase": "prawie nikt",
+      "glossary": [
+        { "form": "Ależ", "base": "ależ", "english": "why, but (emphatic)" },
+        { "form": "utonął", "base": "tonąć / utonąć", "english": "to drown" }
+      ],
+      "tags": ["forest", "directions", "danger"],
+      "difficulty": 2,
+      "creature": "licho",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-licho-02",
+      "format": "notSaid",
+      "lines": [
+        { "voice": "creature", "text": "Wczoraj jechał tędy kupiec z wozem. Doradziłem mu skrót przez bagno.", "en": "Yesterday a merchant came through here with a cart. I advised him to take a shortcut across the bog." },
+        { "voice": "creature", "text": "Koło utknęło w błocie, koń się spłoszył, a kupiec wrócił do wsi na piechotę. Ale się uśmiałem!", "en": "The wheel got stuck in the mud, the horse bolted, and the merchant walked back to the village. How I laughed!" }
+      ],
+      "question": "Czego NIE powiedziano?",
+      "options": ["The merchant lost his money in the bog", "The Licho suggested a shortcut", "A wheel got stuck in the mud", "The merchant walked back to the village"],
+      "answer": "The merchant lost his money in the bog",
+      "explanation": "The Licho „doradził skrót”, „koło utknęło w błocie” and the merchant „wrócił do wsi na piechotę”. Nothing is said about his money.",
+      "keyPhrase": "Koło utknęło w błocie",
+      "glossary": [
+        { "form": "Doradziłem", "base": "doradzać / doradzić", "english": "to advise" },
+        { "form": "skrót", "base": "skrót", "english": "shortcut" },
+        { "form": "utknęło", "base": "utykać / utknąć", "english": "to get stuck" },
+        { "form": "spłoszył", "base": "płoszyć się / spłoszyć się", "english": "to take fright, bolt" },
+        { "form": "na piechotę", "base": "", "english": "on foot" }
+      ],
+      "tags": ["forest", "trade", "danger"],
+      "difficulty": 2,
+      "creature": "licho",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-licho-03",
+      "format": "gist",
+      "lines": [
+        { "voice": "creature", "text": "Myślisz, że nieszczęście przychodzi samo? O, nie. Ktoś musi je przynieść.", "en": "You think misfortune comes on its own? Oh, no. Someone has to bring it." },
+        { "voice": "creature", "text": "Ktoś musi pociągnąć za nitkę, popchnąć kamień, zgasić świecę w złej chwili. Tym kimś jestem ja.", "en": "Someone has to pull the thread, push the stone, blow out the candle at the wrong moment. That someone is me." }
+      ],
+      "question": "What is the Licho's main point?",
+      "options": ["Misfortune doesn't just happen: the Licho causes it", "Bad luck comes on its own and no one can stop it", "People cause their own misfortune through carelessness", "The Licho protects people from bad luck"],
+      "answer": "Misfortune doesn't just happen: the Licho causes it",
+      "explanation": "It denies that „nieszczęście przychodzi samo”, lists small acts that cause accidents and ends „Tym kimś jestem ja” (that someone is me).",
+      "keyPhrase": "Tym kimś jestem ja",
+      "glossary": [
+        { "form": "nieszczęście", "base": "nieszczęście", "english": "misfortune" },
+        { "form": "pociągnąć", "base": "ciągnąć / pociągnąć", "english": "to pull" },
+        { "form": "popchnąć", "base": "pchać / popchnąć", "english": "to push" },
+        { "form": "nitkę", "base": "nitka", "english": "thread" }
+      ],
+      "tags": ["forest", "creature", "rumour"],
+      "difficulty": 2,
+      "creature": "licho",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-licho-04",
+      "format": "tone",
+      "lines": [
+        { "voice": "creature", "text": "Nie, nie, idź dalej, nie zwracaj na mnie uwagi. Ja tylko siedzę na pniu i liczę twoje kroki.", "en": "No, no, keep walking, don't pay me any attention. I'm only sitting on a stump counting your steps." },
+        { "voice": "creature", "text": "Siedemnaście… osiemnaście… Ciekawe, ile ci jeszcze zostało.", "en": "Seventeen… eighteen… I wonder how many you have left." }
+      ],
+      "question": "What lies behind the Licho's words?",
+      "options": ["A veiled threat that the listener's steps are numbered", "Friendly encouragement to keep walking", "Boredom: counting just to pass the time", "A polite request to be left alone"],
+      "answer": "A veiled threat that the listener's steps are numbered",
+      "explanation": "It sounds harmless („nie zwracaj na mnie uwagi”), but „Ciekawe, ile ci jeszcze zostało” (I wonder how many you have left) hints that the walker won't live long.",
+      "keyPhrase": "Ciekawe, ile ci jeszcze zostało",
+      "glossary": [
+        { "form": "nie zwracaj na mnie uwagi", "base": "zwracać / zwrócić uwagę na", "english": "to pay attention to" },
+        { "form": "pniu", "base": "pień", "english": "tree stump" },
+        { "form": "kroki", "base": "krok", "english": "step" }
+      ],
+      "tags": ["forest", "danger", "numbers"],
+      "difficulty": 3,
+      "creature": "licho",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-licho-05",
+      "format": "notSaid",
+      "lines": [
+        { "voice": "creature", "text": "Kiedyś mieszkałem we wsi, za piecem u młynarza. Dobrze mi tam było.", "en": "I used to live in the village, behind the miller's stove. I was well off there." },
+        { "voice": "creature", "text": "Potem młyn się spalił, żona młynarza zachorowała, a krowy przestały dawać mleko. Wtedy przegonili mnie do lasu.", "en": "Then the mill burned down, the miller's wife fell ill, and the cows stopped giving milk. That's when they drove me out into the forest." }
+      ],
+      "question": "Czego NIE powiedziano?",
+      "options": ["The miller fell ill", "The Licho once lived in the miller's house", "The mill burned down", "The cows stopped giving milk"],
+      "answer": "The miller fell ill",
+      "explanation": "It was „żona młynarza” (the miller's wife) who fell ill, not the miller. The house, the fire and the cows were all mentioned.",
+      "keyPhrase": "żona młynarza zachorowała",
+      "glossary": [
+        { "form": "młynarza", "base": "młynarz", "english": "miller" },
+        { "form": "spalił", "base": "palić się / spalić się", "english": "to burn down" },
+        { "form": "zachorowała", "base": "chorować / zachorować", "english": "to fall ill" },
+        { "form": "przegonili", "base": "przeganiać / przegonić", "english": "to drive away" }
+      ],
+      "tags": ["village", "rumour", "health"],
+      "difficulty": 3,
+      "creature": "licho",
+      "reviewed": false
+    },
+
+    {
+      "id": "a1-l-cr-bies-01",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "Kiedy mgła wstaje znad rzeki, ludzie gubią drogę i wołają o pomoc. A ja zawsze odpowiadam.", "en": "When the mist rises off the river, people lose their way and call for help. And I always answer." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["wołają", "wołali", "chowają", "wołam"],
+      "answer": "wołają",
+      "explanation": "„ludzie gubią drogę i wołają o pomoc”: present tense, they call. „Wołali” would be past, „wołam” I call, „chowają” they hide.",
+      "keyPhrase": "wołają o pomoc",
+      "glossary": [
+        { "form": "mgła", "base": "mgła", "english": "mist, fog" },
+        { "form": "gubią", "base": "gubić / zgubić", "english": "to lose" },
+        { "form": "wołają", "base": "wołać / zawołać", "english": "to call, shout" }
+      ],
+      "tags": ["forest", "water", "danger"],
+      "difficulty": 2,
+      "creature": "bies",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-bies-02",
+      "format": "gap",
+      "lines": [
+        { "voice": "creature", "text": "Nie wierz mi, kiedy się uśmiecham. Wierz mi, kiedy milczę.", "en": "Don't believe me when I smile. Believe me when I'm silent." }
+      ],
+      "question": "Jakie słowo padło?",
+      "gapText": "Nie wierz mi, kiedy się ___. Wierz mi, kiedy milczę.",
+      "options": ["uśmiecham", "uśmiechasz", "uśmiechnę", "uśmiechał"],
+      "answer": "uśmiecham",
+      "explanation": "„kiedy się uśmiecham”: when I smile, first person present, like „kiedy milczę”. „Uśmiechasz” is you smile, „uśmiechnę” I will smile.",
+      "keyPhrase": "kiedy się uśmiecham",
+      "glossary": [
+        { "form": "wierz", "base": "wierzyć / uwierzyć", "english": "to believe" },
+        { "form": "uśmiecham", "base": "uśmiechać się / uśmiechnąć się", "english": "to smile" },
+        { "form": "milczę", "base": "milczeć", "english": "to be silent" }
+      ],
+      "tags": ["forest", "creature", "feelings"],
+      "difficulty": 2,
+      "creature": "bies",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-bies-03",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "Dawniej ludzie zostawiali mi na rozstajach kawałek chleba i szczyptę soli. Teraz zostawiają tylko ślady butów.", "en": "In the old days people left me a piece of bread and a pinch of salt at the crossroads. Now they leave only boot prints." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["szczyptę", "szczypce", "szczotkę", "szczyptą"],
+      "answer": "szczyptę",
+      "explanation": "„kawałek chleba i szczyptę soli”: a pinch of salt (accusative szczyptę). „Szczyptą” is another case; „szczypce” are tongs, „szczotkę” a brush.",
+      "keyPhrase": "szczyptę soli",
+      "glossary": [
+        { "form": "Dawniej", "base": "dawniej", "english": "in the old days, formerly" },
+        { "form": "rozstajach", "base": "rozstaje", "english": "crossroads" },
+        { "form": "szczyptę", "base": "szczypta", "english": "pinch (of salt)" },
+        { "form": "ślady", "base": "ślad", "english": "track, print" }
+      ],
+      "tags": ["forest", "faith", "food"],
+      "difficulty": 2,
+      "creature": "bies",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-bies-04",
+      "format": "gap",
+      "lines": [
+        { "voice": "creature", "text": "Kto raz zejdzie ze ścieżki, ten wraca do domu dopiero po trzech dniach. Jeśli w ogóle wraca.", "en": "Whoever steps off the path even once comes home only after three days. If they come home at all." }
+      ],
+      "question": "Jakie słowo padło?",
+      "gapText": "Kto raz ___ ze ścieżki, ten wraca do domu dopiero po trzech dniach. Jeśli w ogóle wraca.",
+      "options": ["zejdzie", "zszedł", "zejść", "zejdę"],
+      "answer": "zejdzie",
+      "explanation": "„Kto raz zejdzie ze ścieżki”: whoever steps off (perfective, future form used for a general rule). „Zszedł” is past, „zejść” the infinitive, „zejdę” I will step off.",
+      "keyPhrase": "zejdzie ze ścieżki",
+      "glossary": [
+        { "form": "zejdzie", "base": "schodzić / zejść", "english": "to step off, go down" },
+        { "form": "ścieżki", "base": "ścieżka", "english": "path" },
+        { "form": "w ogóle", "base": "", "english": "at all" }
+      ],
+      "tags": ["forest", "directions", "danger"],
+      "difficulty": 3,
+      "creature": "bies",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-bies-05",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "Konie zawsze czują, kiedy jestem blisko. Stają w miejscu, drżą i nie chcą iść dalej.", "en": "Horses always sense when I'm near. They stop dead, tremble and won't go on." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["czują", "czuwają", "kują", "żują"],
+      "answer": "czują",
+      "explanation": "„Konie zawsze czują”: horses always sense it (czuć). „Czuwają” means they keep watch, „kują” they forge, „żują” they chew.",
+      "keyPhrase": "Konie zawsze czują",
+      "glossary": [
+        { "form": "czują", "base": "czuć / poczuć", "english": "to sense, feel" },
+        { "form": "Stają w miejscu", "base": "stawać / stanąć", "english": "to stop dead" },
+        { "form": "drżą", "base": "drżeć / zadrżeć", "english": "to tremble" }
+      ],
+      "tags": ["forest", "animals", "creature"],
+      "difficulty": 2,
+      "creature": "bies",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-bies-06",
+      "format": "gap",
+      "lines": [
+        { "voice": "creature", "text": "Tam, gdzie ja przechodzę, nie rośnie już nic dobrego. Tylko oset i pokrzywy.", "en": "Where I pass, nothing good grows any more. Only thistles and nettles." }
+      ],
+      "question": "Jakie słowo padło?",
+      "gapText": "Tam, gdzie ja przechodzę, nie rośnie już nic ___. Tylko oset i pokrzywy.",
+      "options": ["dobrego", "dobre", "dobry", "dobrze"],
+      "answer": "dobrego",
+      "explanation": "„nic dobrego”: after „nic” the adjective takes the genitive, dobrego. Hearing the ending „-ego” is the key.",
+      "keyPhrase": "nic dobrego",
+      "glossary": [
+        { "form": "przechodzę", "base": "przechodzić / przejść", "english": "to pass, walk through" },
+        { "form": "rośnie", "base": "rosnąć / wyrosnąć", "english": "to grow" },
+        { "form": "oset", "base": "oset", "english": "thistle" },
+        { "form": "pokrzywy", "base": "pokrzywa", "english": "nettle" }
+      ],
+      "tags": ["forest", "creature"],
+      "difficulty": 3,
+      "creature": "bies",
+      "reviewed": false
+    },
+
+    {
+      "id": "a1-l-cr-kikimora-01",
+      "format": "sequence",
+      "lines": [
+        { "voice": "creature", "text": "Najpierw przyszła mgła. Potem zgasło ognisko pastuchów.", "en": "First came the mist. Then the herdsmen's fire went out." },
+        { "voice": "creature", "text": "A na końcu krowy same poszły w stronę bagna. Nikt ich nie zatrzymał.", "en": "And in the end the cows walked off towards the bog on their own. Nobody stopped them." }
+      ],
+      "question": "Ułóż w kolejności, w jakiej padły.",
+      "options": ["The mist came", "The herdsmen's fire went out", "The cows walked towards the bog"],
+      "explanation": "„Najpierw przyszła mgła” (first), „Potem zgasło ognisko” (then), „A na końcu krowy… poszły w stronę bagna” (finally).",
+      "keyPhrase": "Najpierw przyszła mgła",
+      "glossary": [
+        { "form": "ognisko", "base": "ognisko", "english": "campfire" },
+        { "form": "pastuchów", "base": "pastuch", "english": "herdsman" },
+        { "form": "bagna", "base": "bagno", "english": "bog, marsh" }
+      ],
+      "tags": ["water", "animals", "night"],
+      "difficulty": 1,
+      "creature": "kikimora",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-kikimora-02",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "W nocy wchodzę do chat i plączę kobietom przędzę. Rano one płaczą, a ja się śmieję.", "en": "At night I go into cottages and tangle the women's yarn. In the morning they cry, and I laugh." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["przędzę", "przędę", "prędzej", "przędza"],
+      "answer": "przędzę",
+      "explanation": "„plączę kobietom przędzę”: I tangle their yarn (przędza, accusative przędzę). „Przędę” means I spin, „prędzej” sooner.",
+      "keyPhrase": "plączę kobietom przędzę",
+      "glossary": [
+        { "form": "plączę", "base": "plątać / poplątać", "english": "to tangle" },
+        { "form": "przędzę", "base": "przędza", "english": "yarn, spun thread" },
+        { "form": "chat", "base": "chata", "english": "cottage, hut" }
+      ],
+      "tags": ["night", "village", "creature"],
+      "difficulty": 2,
+      "creature": "kikimora",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-kikimora-03",
+      "format": "notSaid",
+      "lines": [
+        { "voice": "creature", "text": "Dawniej mieszkałam za piecem w dużej chacie. Gospodyni przegoniła mnie miotłą i święconą wodą.", "en": "I used to live behind the stove in a big cottage. The housewife chased me out with a broom and holy water." },
+        { "voice": "creature", "text": "Teraz mieszkam tu, w trzcinach, i ciągle jest mi zimno.", "en": "Now I live here, in the reeds, and I'm always cold." }
+      ],
+      "question": "Czego NIE powiedziano?",
+      "options": ["The Kikimora took revenge on the housewife", "The Kikimora once lived behind a stove", "She was chased out with a broom", "She is always cold in the reeds"],
+      "answer": "The Kikimora took revenge on the housewife",
+      "explanation": "She talks about the stove, the broom („miotłą”) and the cold („ciągle jest mi zimno”), but never about revenge.",
+      "keyPhrase": "przegoniła mnie miotłą",
+      "glossary": [
+        { "form": "miotłą", "base": "miotła", "english": "broom" },
+        { "form": "święconą wodą", "base": "woda święcona", "english": "holy water" },
+        { "form": "trzcinach", "base": "trzcina", "english": "reed" }
+      ],
+      "tags": ["water", "village", "feelings"],
+      "difficulty": 1,
+      "creature": "kikimora",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-kikimora-04",
+      "format": "sequence",
+      "lines": [
+        { "voice": "creature", "text": "Wczoraj wieczorem przyszła tu dziewczyna z wiadrem. Nabrała wody i wtedy usłyszała mój śmiech.", "en": "Yesterday evening a girl came here with a bucket. She drew some water, and then she heard my laughter." },
+        { "voice": "creature", "text": "Upuściła wiadro i uciekła. Wiadro do dziś pływa w trzcinach.", "en": "She dropped the bucket and ran. The bucket is floating in the reeds to this day." }
+      ],
+      "question": "Ułóż w kolejności, w jakiej padły.",
+      "options": ["A girl came with a bucket", "She drew water", "She heard laughter", "She dropped the bucket and ran"],
+      "explanation": "„przyszła… z wiadrem”, „Nabrała wody”, „wtedy usłyszała mój śmiech”, „Upuściła wiadro i uciekła”.",
+      "keyPhrase": "Upuściła wiadro i uciekła",
+      "glossary": [
+        { "form": "wiadrem", "base": "wiadro", "english": "bucket" },
+        { "form": "Nabrała", "base": "nabierać / nabrać", "english": "to scoop up, draw (water)" },
+        { "form": "Upuściła", "base": "upuszczać / upuścić", "english": "to drop" }
+      ],
+      "tags": ["water", "night"],
+      "difficulty": 2,
+      "creature": "kikimora",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-kikimora-05",
+      "format": "heard",
+      "lines": [
+        { "voice": "creature", "text": "Nie lubię kogutów. Kiedy kogut zapieje, muszę wracać do błota.", "en": "I don't like roosters. When the rooster crows, I have to go back into the mud." }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": ["zapieje", "zapije", "zapiecze", "zapnie"],
+      "answer": "zapieje",
+      "explanation": "„Kiedy kogut zapieje”: when the rooster crows (piać / zapiać). „Zapije” would be he'll drink, „zapiecze” it'll sting or bake, „zapnie” he'll fasten.",
+      "keyPhrase": "kogut zapieje",
+      "glossary": [
+        { "form": "kogutów", "base": "kogut", "english": "rooster" },
+        { "form": "zapieje", "base": "piać / zapiać", "english": "to crow" },
+        { "form": "błota", "base": "błoto", "english": "mud" }
+      ],
+      "tags": ["water", "animals", "time"],
+      "difficulty": 2,
+      "creature": "kikimora",
+      "reviewed": false
+    },
+
+    {
+      "id": "a1-l-cr-boginka-01",
+      "format": "response",
+      "lines": [
+        { "voice": "creature", "text": "Zgubiłam kijankę w rzece. Pomożesz mi jej szukać?", "en": "I've lost my washing bat in the river. Will you help me look for it?" }
+      ],
+      "options": ["Pomogę, ale tylko do zmroku.", "W rzece pływa dużo ryb.", "Tak, na pewno ją zgubisz.", "Kijanka leżała wczoraj na kamieniu."],
+      "answer": "Pomogę, ale tylko do zmroku.",
+      "explanation": "She asks „Pomożesz mi…?” (will you help me?). Only „Pomogę…” answers the request. The others talk about fish, wrongly say she will lose it, or say where the bat was yesterday.",
+      "keyPhrase": "Pomożesz mi jej szukać",
+      "glossary": [
+        { "form": "kijankę", "base": "kijanka", "english": "washing bat (wooden paddle for beating laundry)" },
+        { "form": "Pomożesz", "base": "pomagać / pomóc", "english": "to help" }
+      ],
+      "tags": ["water", "work"],
+      "difficulty": 1,
+      "creature": "boginka",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-boginka-02",
+      "format": "detail",
+      "lines": [
+        { "voice": "creature", "text": "Co noc piorę tu chusty. Siedem białych i jedną czarną.", "en": "Every night I wash cloths here. Seven white ones and one black one." },
+        { "voice": "creature", "text": "Czarną zawsze piorę na końcu, bo jest najcięższa od wody.", "en": "I always wash the black one last, because it's the heaviest with water." }
+      ],
+      "question": "How many cloths does she wash each night altogether?",
+      "options": ["Eight", "Seven", "One", "Nine"],
+      "answer": "Eight",
+      "explanation": "„Siedem białych i jedną czarną”: seven white and one black, so eight in all.",
+      "keyPhrase": "Siedem białych i jedną czarną",
+      "glossary": [
+        { "form": "piorę", "base": "prać / uprać", "english": "to wash (clothes)" },
+        { "form": "chusty", "base": "chusta", "english": "cloth, shawl" },
+        { "form": "najcięższa", "base": "ciężki", "english": "heaviest" }
+      ],
+      "tags": ["water", "numbers", "night"],
+      "difficulty": 1,
+      "creature": "boginka",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-boginka-03",
+      "format": "who",
+      "lines": [
+        { "voice": "creature", "text": "Widziałam ją wczoraj. Przyszła z koszem bielizny, uklękła na tym kamieniu i śpiewała.", "en": "I saw her yesterday. She came with a basket of linen, knelt on this stone and sang." },
+        { "voice": "creature", "text": "Na plecach miała zawiniątko. Zawiniątko płakało, a ja patrzyłam i patrzyłam.", "en": "On her back she had a bundle. The bundle was crying, and I watched and watched." }
+      ],
+      "question": "Who did the Boginka watch by the river?",
+      "options": ["A young mother doing her washing", "A girl fetching water with a bucket", "An old woman gathering herbs", "A child playing by the water"],
+      "answer": "A young mother doing her washing",
+      "explanation": "She came with „koszem bielizny” (a basket of linen) to wash, and the „zawiniątko” (bundle) on her back „płakało” (was crying): a baby. Boginki were said to steal babies.",
+      "keyPhrase": "Zawiniątko płakało",
+      "glossary": [
+        { "form": "bielizny", "base": "bielizna", "english": "linen, laundry" },
+        { "form": "uklękła", "base": "klękać / uklęknąć", "english": "to kneel" },
+        { "form": "zawiniątko", "base": "zawiniątko", "english": "bundle" }
+      ],
+      "tags": ["water", "family", "work"],
+      "difficulty": 2,
+      "creature": "boginka",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-boginka-04",
+      "format": "response",
+      "lines": [
+        { "voice": "creature", "text": "Zimno mi. Daj mi swoją chustę, a pokażę ci bród przez rzekę.", "en": "I'm cold. Give me your shawl, and I'll show you the ford across the river." }
+      ],
+      "options": ["Weź ją, ale najpierw pokaż mi bród.", "Bród jest płytki tylko latem.", "Tak, zimno było też wczoraj w nocy.", "Nie mam chusty, ale pokażę ci bród."],
+      "answer": "Weź ją, ale najpierw pokaż mi bród.",
+      "explanation": "She offers a trade: your „chustę” for her showing you „bród” (the ford). Only the first reply accepts the deal. The last one gets the roles backwards: she is the one who knows the ford.",
+      "keyPhrase": "Daj mi swoją chustę, a pokażę ci bród",
+      "glossary": [
+        { "form": "chustę", "base": "chusta", "english": "shawl" },
+        { "form": "bród", "base": "bród", "english": "ford (shallow crossing)" }
+      ],
+      "tags": ["water", "trade", "directions"],
+      "difficulty": 2,
+      "creature": "boginka",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-boginka-05",
+      "format": "detail",
+      "lines": [
+        { "voice": "creature", "text": "Przy pełni księżyca przychodzą tu moje siostry. Jest nas wtedy dwanaście.", "en": "At the full moon my sisters come here. Then there are twelve of us." },
+        { "voice": "creature", "text": "Każda szuka czegoś, co kiedyś zgubiła w wodzie. Żadna jeszcze nie znalazła.", "en": "Each one is looking for something she once lost in the water. None has found it yet." }
+      ],
+      "question": "How many of them are there when the sisters come?",
+      "options": ["Twelve", "Twenty", "Two", "Eleven"],
+      "answer": "Twelve",
+      "explanation": "„Jest nas wtedy dwanaście”: then there are twelve of us. Don't confuse „dwanaście” (12) with „dwadzieścia” (20).",
+      "keyPhrase": "Jest nas wtedy dwanaście",
+      "glossary": [
+        { "form": "pełni księżyca", "base": "pełnia księżyca", "english": "full moon" },
+        { "form": "zgubiła", "base": "gubić / zgubić", "english": "to lose" },
+        { "form": "Żadna", "base": "żaden", "english": "none, not one" }
+      ],
+      "tags": ["water", "night", "numbers"],
+      "difficulty": 2,
+      "creature": "boginka",
+      "reviewed": false
+    }
+  ]
+}

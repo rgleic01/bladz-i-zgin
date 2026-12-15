@@ -1,1 +1,46 @@
-{ "reviewed": false, "_notes": ["Whisper-locked chests (schema: SIDE.md)."], "rolls": 1, "loot": [] }
+{
+  "reviewed": false,
+  "_notes": [
+    "Whisper-locked chests (schema: SIDE.md). The lock draws from the general listening bank (items without a creature).",
+    "New items for the loot: suszone-grzyby, nalewka, gromnica (consumables); srebrny-denar, woskowy-amulet, bursztyn, mosiezny-pierscien (loot). The new loot only sells once content/shop.json lists it under the kupiec's 'buys' (suggested: srebrny-denar 12, woskowy-amulet 6, bursztyn 15, mosiezny-pierscien 8); the new consumables could join his 'stock' (suggested: suszone-grzyby 5, nalewka 18, gromnica 10).",
+    "Gromnica: a candle blessed at Candlemas, kept at home against storms and lit at the deathbed; here it restores energy. 'Nalewka z tarniny': a sloe cordial.",
+    "Reading loot entries are left to the readings author."
+  ],
+  "lock": {
+    "name": "Szept zamka",
+    "voice": "creature",
+    "hp": 2,
+    "hearts": 2,
+    "formats": ["heard", "gap", "response"],
+    "difficulty": [1, 2],
+    "intro": [
+      { "voice": "creature", "text": "Kto otwiera cudzą skrzynię, musi najpierw posłuchać.", "en": "Whoever opens someone else's chest must listen first." },
+      { "voice": "creature", "text": "Zamek szepcze… Usłysz, co mówi, a wieko się podniesie.", "en": "The lock whispers… Hear what it says, and the lid will rise." }
+    ],
+    "win": [
+      { "voice": "creature", "text": "Słyszysz dobrze… Bierz, co znajdziesz, i nie budź tego, kto tu śpi.", "en": "You hear well… Take what you find, and don't wake whoever sleeps here." }
+    ],
+    "lose": [
+      { "voice": "creature", "text": "Nie… nie to słowo. Zamek zasypia znowu. Spróbuj jeszcze raz.", "en": "No… not that word. The lock falls asleep again. Try once more." }
+    ]
+  },
+  "rolls": 2,
+  "loot": [
+    { "weight": 6, "money": 5 },
+    { "weight": 5, "money": 10 },
+    { "weight": 3, "money": 15 },
+    { "weight": 1, "money": 25 },
+    { "weight": 4, "item": "ziola", "count": 1 },
+    { "weight": 2, "item": "ziola", "count": 2 },
+    { "weight": 2, "item": "miod", "count": 1 },
+    { "weight": 4, "item": "suszone-grzyby", "count": 2 },
+    { "weight": 2, "item": "nalewka", "count": 1 },
+    { "weight": 2, "item": "gromnica", "count": 1 },
+    { "weight": 2, "item": "srebrny-denar", "count": 1 },
+    { "weight": 3, "item": "woskowy-amulet", "count": 1 },
+    { "weight": 1, "item": "bursztyn", "count": 1 },
+    { "weight": 2, "item": "mosiezny-pierscien", "count": 1 },
+    { "weight": 2, "item": "wilcza-skora", "count": 1 },
+    { "weight": 1, "item": "iskra", "count": 1 }
+  ]
+}
