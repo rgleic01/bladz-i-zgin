@@ -30,6 +30,7 @@ Goal: a codebase that can carry a real RPG.
 - [x] Choose ONE pixel-art asset family that covers many biomes (16×16 or 32×32, CC0 or credit-only); add CREDITS.md
       → **DawnLike** (16×16, CC-BY 4.0). See CREDITS.md for credit requirements.
 - [ ] Adopt the **Tiled** map editor; load `.tmj` maps in Phaser (collision layer, object layer for NPCs, enemies, exits)
+      → Loader + test scene done (`/?world`, conventions in `content/maps/README.md`). Tick once a map made in Tiled itself loads.
 - [ ] Scene architecture: `BootScene`, `WorldScene`, `BattleScene`, `DialogueScene` (overlay), `ChallengeScene`, `UIScene` (HUD, menus)
 - [ ] Central game state + save system v2 (versioned, with migrations): player stats, inventory, equipment, quests, flags, word-mastery data
 - [ ] Keep the existing reading/quiz/listening code, but move it into `ChallengeScene` task types

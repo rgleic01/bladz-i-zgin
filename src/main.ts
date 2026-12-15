@@ -4,6 +4,7 @@ import questsData from "../content/quests.json";
 import { BattleController } from "./battle/BattleController";
 import type { Encounter } from "./battle/types";
 import { BattleScene } from "./scenes/BattleScene";
+import { WorldScene } from "./scenes/WorldScene";
 import "./style.css";
 
 type GlossaryEntry = {
@@ -604,6 +605,7 @@ class WorldMapScene extends Phaser.Scene {
 refreshHud();
 renderQuestList();
 let worldMapScene: WorldMapScene | undefined;
+const worldParam = new URLSearchParams(window.location.search).get("world");
 const battleSceneInstance = new BattleScene();
 battleScene = battleSceneInstance;
 const gameInstance = new Phaser.Game({
@@ -616,8 +618,15 @@ const gameInstance = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [new WorldMapScene(openQuest, openBattle), battleSceneInstance],
+  physics: { default: "arcade", arcade: { debug: false } },
+  // ?world (or ?world=<map-key>) boots straight into the Tiled map test scene.
+  scene: worldParam === null
+    ? [new WorldMapScene(openQuest, openBattle), battleSceneInstance, WorldScene]
+    : [WorldScene, new WorldMapScene(openQuest, openBattle), battleSceneInstance],
 });
+if (worldParam) gameInstance.scene.start("World", { mapKey: worldParam });
+// Dev-only handle for debugging in the browser console and automated checks.
+if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = gameInstance;
 game = gameInstance;
 
 gameInstance.events.once("ready", () => {
