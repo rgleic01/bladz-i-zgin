@@ -89,7 +89,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
 
   // ---- audio ------------------------------------------------------------------
 
-  private async play(lines: readonly BankLine[], rate = RATE, idPrefix?: string): Promise<void> {
+  private async play(lines: readonly BankLine[], rate = RATE): Promise<void> {
     const token = ++this.playToken;
     stopSpeaking();
     this.playing = true;
@@ -98,7 +98,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
     for (let i = 0; i < lines.length; i += 1) {
       if (token !== this.playToken) return;
       try {
-        await speak(lines[i].text, { rate, id: idPrefix ? `${idPrefix}-${i + 1}` : undefined });
+        await speak(lines[i].text, { rate, voice: lines[i].voice });
       } catch (error) {
         if (error instanceof NoPolishVoiceError) this.voiceMessage = worldContent.dialogue.noVoice;
       }
@@ -111,7 +111,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
 
   private playItem(rate = RATE): void {
     const item = currentItem(this.trial);
-    if (item) void this.play(item.lines, rate, item.id);
+    if (item) void this.play(item.lines, rate);
   }
 
   // ---- flow -------------------------------------------------------------------

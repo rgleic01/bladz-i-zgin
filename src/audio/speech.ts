@@ -1,6 +1,7 @@
 type SpeakOptions = {
   rate: number;
-  id?: string;
+  /** The line's voice from content (e.g. "old-woman"); picks the recording made in that voice. */
+  voice?: string;
 };
 
 export class NoPolishVoiceError extends Error {
@@ -69,23 +70,53 @@ function playAudioFile(url: string, rate: number): Promise<void> {
   });
 }
 
-export async function speak(text: string, { rate, id }: SpeakOptions): Promise<void> {
-  if (id) {
+/** public/audio/manifest.json, written by `npm run audio`: "voice|text" → file name. */
+type AudioManifest = { format: number; files: Record<string, string> };
+
+const AUDIO_DIR = "/audio/";
+type AudioIndex = { byKey: Map<string, string>; byText: Map<string, string> };
+let index: Promise<AudioIndex> | undefined;
+
+async function loadIndex(): Promise<AudioIndex> {
+  let files: Record<string, string> = {};
+  try {
+    const response = await fetch(`${AUDIO_DIR}manifest.json`);
+    if (response.ok) files = ((await response.json()) as AudioManifest).files ?? {};
+  } catch {
+    // No manifest: no recordings yet.
+  }
+  const byKey = new Map(Object.entries(files));
+  const byText = new Map<string, string>();
+  for (const [key, file] of byKey) {
+    const text = key.slice(key.indexOf("|") + 1);
+    if (!byText.has(text)) byText.set(text, file);
+  }
+  return { byKey, byText };
+}
+
+/** Loads the manifest once. No manifest (or a broken one) means browser speech for everything. */
+function audioIndex(): Promise<AudioIndex> {
+  index ??= loadIndex();
+  return index;
+}
+
+/** The recording for a line: in its own voice, else the same text in any voice. */
+export async function recordingFor(text: string, voice?: string): Promise<string | undefined> {
+  const { byKey, byText } = await audioIndex();
+  const file = (voice ? byKey.get(`${voice}|${text}`) : undefined) ?? byText.get(text);
+  return file ? `${AUDIO_DIR}${file}` : undefined;
+}
+
+/** Plays a line: its recording from public/audio if there is one, else the browser's Polish voice. */
+export async function speak(text: string, { rate, voice }: SpeakOptions): Promise<void> {
+  const url = await recordingFor(text, voice);
+  if (url) {
     try {
-      const url = `/audio/${encodeURIComponent(id)}.mp3`;
-      const response = await fetch(url, { method: "HEAD" });
-      if (response.ok && response.headers.get("content-type")?.toLowerCase().startsWith("audio/")) {
-        try {
-          await playAudioFile(url, rate);
-          return;
-        } catch {
-          // A present file can still be unsupported or fail during playback; use browser speech instead.
-        }
-      }
+      await playAudioFile(url, rate);
+      return;
     } catch {
-      // The audio file is optional; a missing file falls back to browser speech.
+      // A listed file can still fail to load or play; use browser speech instead.
     }
   }
-
   await speakWithSynthesis(text, rate);
 }

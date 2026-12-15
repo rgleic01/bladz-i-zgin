@@ -185,7 +185,7 @@ export class ListeningDuel {
     this.audioMessage = "";
     this.render();
     try {
-      await speak(this.line.text, { rate, id: this.line.id });
+      await speak(this.line.text, { rate });
     } catch (error) {
       if (this.destroyed) return;
       this.audioMessage = error instanceof NoPolishVoiceError

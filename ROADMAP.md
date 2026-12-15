@@ -114,6 +114,7 @@ Death ("Zgiń")
 
 ## Phase 2: Real audio
 - [ ] Script: read all voiced lines from `/content` → generate MP3s with a neural Polish TTS (Azure or Google free tier) → `/public/audio/{id}.mp3`
+      → Built, waiting for a Google key: `npm run audio` (`scripts/audio/`, setup in `docs/AUDIO.md`). Files are named by a hash of text + voice settings and listed in `public/audio/manifest.json`; the game looks lines up by voice + text, so lines need no ids. 456 lines, ~38,000 characters. Tick once the audio is generated and committed.
 - [ ] Several voices (old woman, child, guard, creature); voice chosen per NPC in content
 - [ ] Playback controls: replay, 0.75× speed, transcript (costs a candle)
 - [ ] Ambient sound + music per area (CC0 sources); battle music

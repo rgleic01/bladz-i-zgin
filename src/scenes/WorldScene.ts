@@ -349,7 +349,7 @@ export class WorldScene extends Phaser.Scene {
       const guard = exit.properties.lockedBy ? exitBlockLine(String(exit.properties.lockedBy), exit.name, gameStore.state.flags) : undefined;
       if (guard) {
         emit(this.game, "ui:notice", `${guard.speaker}: ${guard.line.text}`);
-        void speak(guard.line.text, { rate: 0.9, id: guard.line.id }).catch(() => undefined);
+        void speak(guard.line.text, { rate: 0.9, voice: guard.line.voice }).catch(() => undefined);
       } else {
         emit(this.game, "ui:notice", worldContent.labels.exitLocked);
       }

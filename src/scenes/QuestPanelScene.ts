@@ -97,7 +97,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
       this.playing = i;
       this.rerender();
       try {
-        await speak(lines[i].text, { rate: RATE, id: lines[i].id });
+        await speak(lines[i].text, { rate: RATE, voice: lines[i].voice });
       } catch (error) {
         if (error instanceof NoPolishVoiceError) this.voiceMessage = worldContent.dialogue.noVoice;
       }

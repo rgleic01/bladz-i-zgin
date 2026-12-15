@@ -4,3 +4,5 @@ dist/
 .DS_Store
 .wrangler/
 .claude/worktrees/
+.env
+audio-samples/

@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "check": "npm test && npm run build"
+    "check": "npm test && npm run build",
+    "audio": "node scripts/audio/generate.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

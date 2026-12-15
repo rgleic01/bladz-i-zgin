@@ -111,7 +111,7 @@ class GateTask {
     this.render();
     try {
       for (const line of lines) {
-        await speak(line.text, { rate: RATE, id: line.id });
+        await speak(line.text, { rate: RATE, voice: line.voice });
         if (token !== this.playToken) return;
       }
     } catch (error) {

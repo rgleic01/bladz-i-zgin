@@ -63,11 +63,11 @@ export class QuestDirector {
       case "ambient":
         if (npc.shop) this.scene.scene.launch(SceneKey.Shop, { shopId: npc.id, returnTo: SceneKey.World });
         else if (npc.bank) {
-          if (npc.bank.open) void speak(npc.bank.open.text, { rate: 0.95, id: npc.bank.open.id }).catch(() => undefined);
+          if (npc.bank.open) void speak(npc.bank.open.text, { rate: 0.95, voice: npc.bank.open.voice }).catch(() => undefined);
           this.scene.scene.launch(SceneKey.Bank, { returnTo: SceneKey.World });
         }
         else if (npc.school) {
-          if (npc.school.open) void speak(npc.school.open.text, { rate: 0.95, id: npc.school.open.id }).catch(() => undefined);
+          if (npc.school.open) void speak(npc.school.open.text, { rate: 0.95, voice: npc.school.open.voice }).catch(() => undefined);
           this.scene.scene.launch(SceneKey.School, { returnTo: SceneKey.World });
         }
         else this.sayAmbient(npc);
