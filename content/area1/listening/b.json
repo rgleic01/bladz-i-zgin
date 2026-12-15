@@ -1,0 +1,3112 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Listening bank part b: heard, gap and response items, no creature-specific items.",
+    "Voices: the pedlar, miller, shepherd, apprentice and neighbour use 'man'; the hunter and ferryman 'man-gruff'; the priest and beekeeper 'old-man'; the drunk 'man-deep' (also the karczmarz's voice).",
+    "heard distractors avoid true homophones (ż/rz, ó/u, final devoicing) so every contrast is audible.",
+    "No line or reply uses a gendered form for the player; NPC replies to the player use ty, never Pan/Pani."
+  ],
+  "items": [
+    {
+      "id": "a1-l-heard-001",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Weź kosz i idź po grzyby, póki nie pada.",
+          "en": "Take the basket and go for mushrooms while it isn't raining."
+        }
+      ],
+      "options": [
+        "kosz",
+        "kosa",
+        "koza",
+        "kasza"
+      ],
+      "answer": "kosz",
+      "explanation": "„Weź kosz” – kosz (basket) ends in a hard „sz” and has no vowel after it. Kosa (scythe) has a hissing „s”, koza (goat) a buzzing „z”, and both end in -a; kasza (groats) starts with „ka-”.",
+      "keyPhrase": "Weź kosz",
+      "glossary": [
+        {
+          "form": "kosz",
+          "base": "kosz",
+          "english": "basket"
+        },
+        {
+          "form": "grzyby",
+          "base": "grzyb",
+          "english": "mushrooms"
+        },
+        {
+          "form": "póki",
+          "base": "póki",
+          "english": "while, as long as"
+        }
+      ],
+      "tags": [
+        "forest",
+        "food"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-002",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Stary Maciek znowu pije od rana. Nie nalewaj mu więcej.",
+          "en": "Old Maciek has been drinking again since morning. Don't pour him any more."
+        }
+      ],
+      "options": [
+        "pije",
+        "bije",
+        "pisze",
+        "pierze"
+      ],
+      "answer": "pije",
+      "explanation": "„Znowu pije” – pije (drinks) starts with a voiceless „p”. Bije (beats) has a voiced „b”; pisze (writes) and pierze (washes clothes) add a consonant before the ending.",
+      "keyPhrase": "znowu pije",
+      "glossary": [
+        {
+          "form": "nalewaj",
+          "base": "nalewać / nalać",
+          "english": "to pour"
+        },
+        {
+          "form": "od rana",
+          "base": "od rana",
+          "english": "since the morning"
+        }
+      ],
+      "tags": [
+        "village",
+        "feelings"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-003",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Za rzeką rosną stare dęby. Tam nikt nie wycina drzew.",
+          "en": "Beyond the river old oaks grow. Nobody cuts trees there."
+        }
+      ],
+      "options": [
+        "dęby",
+        "zęby",
+        "gęby",
+        "dęba"
+      ],
+      "answer": "dęby",
+      "explanation": "„Stare dęby” – dęby (oaks) starts with „d” and its nasal „ę” sounds like „em” before „b”. Zęby (teeth) and gęby (mouths, rude) start with other consonants; dęba is the singular genitive.",
+      "keyPhrase": "stare dęby",
+      "glossary": [
+        {
+          "form": "dęby",
+          "base": "dąb",
+          "english": "oaks"
+        },
+        {
+          "form": "wycina",
+          "base": "wycinać / wyciąć",
+          "english": "to cut down (trees)"
+        }
+      ],
+      "tags": [
+        "forest"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-004",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Chłopi idą w pole o świcie, a wracają po zmroku.",
+          "en": "The peasants go out to the fields at dawn and come back after dark."
+        }
+      ],
+      "options": [
+        "idą",
+        "idę",
+        "idzie",
+        "iść"
+      ],
+      "answer": "idą",
+      "explanation": "„Chłopi idą” – idą (they go) ends in the nasal „ą” (like „om”). Idę (I go) ends in „ę”, which often sounds like a plain „e”; idzie is „he/she goes”; iść is the infinitive.",
+      "keyPhrase": "Chłopi idą",
+      "glossary": [
+        {
+          "form": "o świcie",
+          "base": "świt",
+          "english": "at dawn"
+        },
+        {
+          "form": "po zmroku",
+          "base": "zmrok",
+          "english": "after dusk"
+        }
+      ],
+      "tags": [
+        "field",
+        "work",
+        "time"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-005",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Ten nóż kosztuje dwanaście groszy. Taniej nie dam.",
+          "en": "This knife costs twelve grosze. I won't go any cheaper."
+        }
+      ],
+      "options": [
+        "dwanaście",
+        "dwadzieścia",
+        "dziewiętnaście",
+        "dwieście"
+      ],
+      "answer": "dwanaście",
+      "explanation": "„Dwanaście groszy” – twelve: „dwa-” plus „-naście” (the teens). Dwadzieścia (twenty) ends in „-dzieścia”, dziewiętnaście is nineteen, dwieście is two hundred.",
+      "keyPhrase": "dwanaście groszy",
+      "glossary": [
+        {
+          "form": "nóż",
+          "base": "nóż",
+          "english": "knife"
+        },
+        {
+          "form": "taniej",
+          "base": "tanio",
+          "english": "cheaper"
+        }
+      ],
+      "tags": [
+        "trade",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-006",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Myśliwy zadął w róg i psy ruszyły w las.",
+          "en": "The hunter blew the horn and the dogs set off into the forest."
+        }
+      ],
+      "options": [
+        "róg",
+        "rok",
+        "ruch",
+        "rak"
+      ],
+      "answer": "róg",
+      "explanation": "„Zadął w róg” – róg (horn) has „ó”, which sounds like „u”, and its final „g” is devoiced to „k”: [ruk]. Rok (year) has an „o”, ruch (movement) ends in a breathy „ch”, rak (crayfish) has an „a”.",
+      "keyPhrase": "zadął w róg",
+      "glossary": [
+        {
+          "form": "myśliwy",
+          "base": "myśliwy",
+          "english": "hunter"
+        },
+        {
+          "form": "zadął",
+          "base": "dąć / zadąć",
+          "english": "to blow (a horn)"
+        },
+        {
+          "form": "ruszyły",
+          "base": "ruszać / ruszyć",
+          "english": "to set off"
+        }
+      ],
+      "tags": [
+        "forest",
+        "animals"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-007",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Wilk porwał w nocy dwie owce! Pasterz aż płacze.",
+          "en": "A wolf snatched two sheep in the night! The shepherd is even crying."
+        }
+      ],
+      "options": [
+        "owce",
+        "owca",
+        "owcy",
+        "owies"
+      ],
+      "answer": "owce",
+      "explanation": "„Dwie owce” – after „dwie” the plural owce ends in „-e”. Owca (one sheep) ends in „-a”, owcy in „-y”, and owies (oats) is a different word.",
+      "keyPhrase": "dwie owce",
+      "glossary": [
+        {
+          "form": "porwał",
+          "base": "porywać / porwać",
+          "english": "to snatch, carry off"
+        },
+        {
+          "form": "pasterz",
+          "base": "pasterz",
+          "english": "shepherd"
+        }
+      ],
+      "tags": [
+        "animals",
+        "night"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-008",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Trzy dni szukali krowy, aż znaleźli ją przy bagnie.",
+          "en": "They searched for the cow for three days, until they found it by the bog."
+        }
+      ],
+      "options": [
+        "trzy",
+        "czy",
+        "trzej",
+        "trzech"
+      ],
+      "answer": "trzy",
+      "explanation": "„Trzy dni” – trzy starts with „t” followed by „rz” (= „sz” here): [tshy]. Czy is one sound „cz” with no „t” before it. Trzej and trzech are the forms for groups of men.",
+      "keyPhrase": "Trzy dni",
+      "glossary": [
+        {
+          "form": "szukali",
+          "base": "szukać",
+          "english": "to look for"
+        },
+        {
+          "form": "krowy",
+          "base": "krowa",
+          "english": "cow"
+        },
+        {
+          "form": "bagnie",
+          "base": "bagno",
+          "english": "bog, marsh"
+        }
+      ],
+      "tags": [
+        "animals",
+        "water"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-009",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Wiesz, czemu dziś tak cicho we wsi? Nawet psy nie szczekają.",
+          "en": "Do you know why it's so quiet in the village today? Even the dogs aren't barking."
+        }
+      ],
+      "options": [
+        "wiesz",
+        "wieś",
+        "wieść",
+        "wieje"
+      ],
+      "answer": "wiesz",
+      "explanation": "„Wiesz, czemu…” – wiesz (you know) ends in a hard „sz”. Wieś (village) ends in a soft „ś”, wieść (news) in „ść”, wieje (it's windy) has no hiss at all. The village itself is said as „we wsi” here.",
+      "keyPhrase": "Wiesz, czemu",
+      "glossary": [
+        {
+          "form": "czemu",
+          "base": "czemu",
+          "english": "why (colloquial)"
+        },
+        {
+          "form": "we wsi",
+          "base": "wieś",
+          "english": "in the village"
+        },
+        {
+          "form": "szczekają",
+          "base": "szczekać",
+          "english": "to bark"
+        }
+      ],
+      "tags": [
+        "village",
+        "night"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-010",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "W chacie jest ciasno, ale ciepło. Siadaj przy piecu.",
+          "en": "It's cramped in the hut, but warm. Sit by the stove."
+        }
+      ],
+      "options": [
+        "ciasno",
+        "czysto",
+        "ciasto",
+        "często"
+      ],
+      "answer": "ciasno",
+      "explanation": "„Jest ciasno” – ciasno (cramped) starts with a soft „ci” and ends in „-sno”. Czysto (clean) starts with a hard „cz”; ciasto (dough) has „-sto”; często (often) has „cz” and a nasal „ę”.",
+      "keyPhrase": "jest ciasno",
+      "glossary": [
+        {
+          "form": "chacie",
+          "base": "chata",
+          "english": "hut, cottage"
+        },
+        {
+          "form": "ciasno",
+          "base": "ciasny",
+          "english": "cramped"
+        },
+        {
+          "form": "piecu",
+          "base": "piec",
+          "english": "stove"
+        }
+      ],
+      "tags": [
+        "village",
+        "feelings"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-011",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Od rana prószy śnieg. Do wieczora zasypie wszystkie drogi.",
+          "en": "It's been snowing lightly since morning. By evening it will bury all the roads."
+        }
+      ],
+      "options": [
+        "prószy",
+        "prosi",
+        "proszę",
+        "płoszy"
+      ],
+      "answer": "prószy",
+      "explanation": "„Prószy śnieg” – prószy has „ó” (sounds „u”) and a hard „sz”: [prushy]. Prosi (asks) has „o” and a soft „si”; proszę (please) ends in „ę”; płoszy (scares off) has „ł”.",
+      "keyPhrase": "prószy śnieg",
+      "glossary": [
+        {
+          "form": "prószy",
+          "base": "prószyć",
+          "english": "to snow lightly"
+        },
+        {
+          "form": "zasypie",
+          "base": "zasypywać / zasypać",
+          "english": "to bury, cover (with snow)"
+        }
+      ],
+      "tags": [
+        "weather"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-012",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Mąka w tym roku jest szara, bo zboże zmokło przed żniwami.",
+          "en": "The flour is grey this year, because the grain got soaked before the harvest."
+        }
+      ],
+      "options": [
+        "mąka",
+        "męka",
+        "mąkę",
+        "ręka"
+      ],
+      "answer": "mąka",
+      "explanation": "„Mąka w tym roku” – mąka (flour) has the nasal „ą” (like „on”). Męka (torment) has „ę” (like „en”); mąkę is the accusative; ręka (hand) starts with „r”.",
+      "keyPhrase": "Mąka w tym roku",
+      "glossary": [
+        {
+          "form": "zboże",
+          "base": "zboże",
+          "english": "grain"
+        },
+        {
+          "form": "zmokło",
+          "base": "moknąć / zmoknąć",
+          "english": "to get soaked"
+        },
+        {
+          "form": "żniwami",
+          "base": "żniwa",
+          "english": "harvest"
+        }
+      ],
+      "tags": [
+        "food",
+        "field",
+        "weather"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-013",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Taka susza, że studnia prawie pusta. Ksiądz każe modlić się o deszcz.",
+          "en": "Such a drought that the well is nearly empty. The priest tells us to pray for rain."
+        }
+      ],
+      "options": [
+        "susza",
+        "dusza",
+        "suszy",
+        "dusi"
+      ],
+      "answer": "susza",
+      "explanation": "„Taka susza” – susza (drought) starts with a hissing „s”. Dusza (soul) starts with „d”; suszy is another case; dusi (strangles, chokes) ends in a soft „si”.",
+      "keyPhrase": "Taka susza",
+      "glossary": [
+        {
+          "form": "susza",
+          "base": "susza",
+          "english": "drought"
+        },
+        {
+          "form": "studnia",
+          "base": "studnia",
+          "english": "well"
+        },
+        {
+          "form": "modlić się",
+          "base": "modlić się",
+          "english": "to pray"
+        }
+      ],
+      "tags": [
+        "weather",
+        "faith"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-014",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Po zmroku nikt nie chodzi do lasu. Taki jest rozkaz sołtysa.",
+          "en": "After dark nobody goes into the forest. That's the sołtys's order."
+        }
+      ],
+      "options": [
+        "do lasu",
+        "z lasu",
+        "od lasu",
+        "w lesie"
+      ],
+      "answer": "do lasu",
+      "explanation": "„Nikt nie chodzi do lasu” – „do” means into. „Z lasu” (out of the forest) and „od lasu” (from the forest's side) take the same case but a different little word; „w lesie” is in the forest, with the changed stem „les-”.",
+      "keyPhrase": "nie chodzi do lasu",
+      "glossary": [
+        {
+          "form": "po zmroku",
+          "base": "zmrok",
+          "english": "after dark"
+        },
+        {
+          "form": "rozkaz",
+          "base": "rozkaz",
+          "english": "order, command"
+        }
+      ],
+      "tags": [
+        "forest",
+        "night",
+        "danger"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-015",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Szli lasem aż do rzeki, a potem ślad się urwał.",
+          "en": "They walked through the forest all the way to the river, and then the trail broke off."
+        }
+      ],
+      "options": [
+        "lasem",
+        "lasu",
+        "lesie",
+        "lasy"
+      ],
+      "answer": "lasem",
+      "explanation": "„Szli lasem” – lasem (instrumental: through the forest) ends in „-em”. Lasu ends in „-u”, lesie has the stem „les-”, lasy is the plural.",
+      "keyPhrase": "Szli lasem",
+      "glossary": [
+        {
+          "form": "ślad",
+          "base": "ślad",
+          "english": "trail, track"
+        },
+        {
+          "form": "się urwał",
+          "base": "urywać się / urwać się",
+          "english": "to break off, end suddenly"
+        }
+      ],
+      "tags": [
+        "forest",
+        "rumour"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-016",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Przewiozę przez rzekę za dwa grosze. Za konia trzy.",
+          "en": "I'll take you across the river for two grosze. Three for a horse."
+        }
+      ],
+      "options": [
+        "rzekę",
+        "rzeki",
+        "rzeką",
+        "rzece"
+      ],
+      "answer": "rzekę",
+      "explanation": "„Przez rzekę” – after „przez” the accusative rzekę ends in „ę”, often heard as a plain „e”. Rzeką ends in a clear „-om” sound, rzeki in „-ki”, rzece in „-ce”.",
+      "keyPhrase": "przez rzekę",
+      "glossary": [
+        {
+          "form": "przewiozę",
+          "base": "przewozić / przewieźć",
+          "english": "to ferry across"
+        },
+        {
+          "form": "rzekę",
+          "base": "rzeka",
+          "english": "river"
+        }
+      ],
+      "tags": [
+        "water",
+        "trade",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-017",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Jutro msza o szóstej, bo potem wszyscy idą w pole.",
+          "en": "Tomorrow mass is at six, because afterwards everyone goes out to the fields."
+        }
+      ],
+      "options": [
+        "o szóstej",
+        "o siódmej",
+        "o ósmej",
+        "o szesnastej"
+      ],
+      "answer": "o szóstej",
+      "explanation": "„Msza o szóstej” – szóstej (six) starts with a hard „sz”. Siódmej (seven) starts with a soft „ś” and has „-dm-”; ósmej (eight) starts with a vowel; szesnastej is sixteen.",
+      "keyPhrase": "msza o szóstej",
+      "glossary": [
+        {
+          "form": "msza",
+          "base": "msza",
+          "english": "mass (church service)"
+        },
+        {
+          "form": "potem",
+          "base": "potem",
+          "english": "afterwards"
+        }
+      ],
+      "tags": [
+        "faith",
+        "time"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Clock hours in a medieval village are a simplification (bells marked the canonical hours); kept because times are core B1 listening."
+    },
+    {
+      "id": "a1-l-heard-018",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Syn młynarza jest chory od tygodnia. Zielarka mówi, że ktoś rzucił na niego urok.",
+          "en": "The miller's son has been ill for a week. The herb-woman says someone has put a curse on him."
+        }
+      ],
+      "options": [
+        "chory",
+        "góry",
+        "kory",
+        "który"
+      ],
+      "answer": "chory",
+      "explanation": "„Jest chory” – chory (ill) starts with a breathy „ch”. Góry (mountains) starts with „g”, kory (bark, genitive) with „k”, który (which) with „kt”.",
+      "keyPhrase": "jest chory",
+      "glossary": [
+        {
+          "form": "młynarza",
+          "base": "młynarz",
+          "english": "miller"
+        },
+        {
+          "form": "zielarka",
+          "base": "zielarka",
+          "english": "herb-woman"
+        },
+        {
+          "form": "rzucił na niego urok",
+          "base": "rzucić urok",
+          "english": "to cast the evil eye, put a curse"
+        }
+      ],
+      "tags": [
+        "health",
+        "rumour"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-019",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Sąsiad sieje żyto, choć wszyscy mówią, że już za późno.",
+          "en": "The neighbour is sowing rye, though everyone says it's already too late."
+        }
+      ],
+      "options": [
+        "sieje",
+        "szyje",
+        "żyje",
+        "szyja"
+      ],
+      "answer": "sieje",
+      "explanation": "„Sąsiad sieje” – sieje (sows) starts with the soft „si” (like English „sh” with a smile). Szyje (sews) has a hard „sz”, żyje (lives) a buzzing „ż”; szyja is neck. Don't let „żyto” in the same line pull you towards „żyje”.",
+      "keyPhrase": "Sąsiad sieje",
+      "glossary": [
+        {
+          "form": "sąsiad",
+          "base": "sąsiad",
+          "english": "neighbour"
+        },
+        {
+          "form": "sieje",
+          "base": "siać / zasiać",
+          "english": "to sow"
+        },
+        {
+          "form": "żyto",
+          "base": "żyto",
+          "english": "rye"
+        }
+      ],
+      "tags": [
+        "field",
+        "work"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-020",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Pszczoły nie lubią, kiedy ktoś krzyczy albo pachnie piwem. Wtedy żądlą.",
+          "en": "Bees don't like it when someone shouts or smells of beer. That's when they sting."
+        }
+      ],
+      "options": [
+        "pszczoły",
+        "przeszły",
+        "pszczół",
+        "pszczołom"
+      ],
+      "answer": "pszczoły",
+      "explanation": "„Pszczoły nie lubią” – pszczoły (bees) is „psz-czo-ły”. Przeszły (they passed) sounds very close, „psze-szły”, but has no „cz”. Pszczół and pszczołom are other cases of the same word.",
+      "keyPhrase": "Pszczoły nie lubią",
+      "glossary": [
+        {
+          "form": "pachnie",
+          "base": "pachnieć",
+          "english": "to smell (of)"
+        },
+        {
+          "form": "żądlą",
+          "base": "żądlić / użądlić",
+          "english": "to sting"
+        }
+      ],
+      "tags": [
+        "animals",
+        "work"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-021",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Gdzie byliście tak długo?",
+          "en": "Where have you been so long?"
+        },
+        {
+          "voice": "child",
+          "text": "Nad rzeką. Ale tam ktoś śpiewał pod wodą.",
+          "en": "By the river. But someone was singing under the water there."
+        }
+      ],
+      "options": [
+        "nad rzeką",
+        "na rzece",
+        "nad rzekę",
+        "nad rzeczką"
+      ],
+      "answer": "nad rzeką",
+      "explanation": "„Nad rzeką” – by the river: „nad” plus the instrumental ending „-ą”. „Na rzece” means on the river; „nad rzekę” means to the river (motion), ending in „ę”; „nad rzeczką” is by the stream, with „-czk-”.",
+      "keyPhrase": "Nad rzeką",
+      "glossary": [
+        {
+          "form": "byliście",
+          "base": "być",
+          "english": "to be (you all, past)"
+        },
+        {
+          "form": "pod wodą",
+          "base": "woda",
+          "english": "under the water"
+        }
+      ],
+      "tags": [
+        "water",
+        "creature",
+        "family"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-022",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Mój pies zginął w bagnie. Poszedł za światełkiem i już nie wrócił.",
+          "en": "My dog died in the bog. It followed a little light and never came back."
+        }
+      ],
+      "options": [
+        "zginął",
+        "zgiął",
+        "zginie",
+        "zginęła"
+      ],
+      "answer": "zginął",
+      "explanation": "„Pies zginął” – zginął (died) has „-nął” with an „n”. Zgiął (bent) has no „n”; zginie (will die) is future; zginęła is the feminine past.",
+      "keyPhrase": "pies zginął",
+      "glossary": [
+        {
+          "form": "zginął",
+          "base": "ginąć / zginąć",
+          "english": "to die, perish, be lost"
+        },
+        {
+          "form": "bagnie",
+          "base": "bagno",
+          "english": "bog"
+        },
+        {
+          "form": "światełkiem",
+          "base": "światełko",
+          "english": "little light"
+        }
+      ],
+      "tags": [
+        "animals",
+        "water",
+        "danger",
+        "creature"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-023",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Słyszysz? Coś szepcze za ścianą. A pies śpi, jakby nic.",
+          "en": "Do you hear that? Something is whispering behind the wall. And the dog sleeps as if nothing were wrong."
+        }
+      ],
+      "options": [
+        "szepcze",
+        "szczepi",
+        "szczypie",
+        "szczęka"
+      ],
+      "answer": "szepcze",
+      "explanation": "„Coś szepcze” – szepcze (whispers) is „szep-cze”: „sz”, then „p”, then „cz”. Szczepi (grafts) and szczypie (pinches) start with the cluster „szcz”; szczęka (jaw, or it clatters) has „szcz” and a nasal „ę”.",
+      "keyPhrase": "Coś szepcze",
+      "glossary": [
+        {
+          "form": "szepcze",
+          "base": "szeptać / szepnąć",
+          "english": "to whisper"
+        },
+        {
+          "form": "ścianą",
+          "base": "ściana",
+          "english": "wall"
+        },
+        {
+          "form": "jakby nic",
+          "base": "jakby nic",
+          "english": "as if nothing (were happening)"
+        }
+      ],
+      "tags": [
+        "night",
+        "creature"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-024",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Słyszałaś? Wesele będzie w sobotę, po żniwach.",
+          "en": "Have you heard? The wedding will be on Saturday, after the harvest."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Słyszałam. Cała wieś się cieszy, tylko matka panny młodej płacze.",
+          "en": "I have. The whole village is happy, only the bride's mother is crying."
+        }
+      ],
+      "options": [
+        "cieszy",
+        "czesze",
+        "ciszy",
+        "cieszą"
+      ],
+      "answer": "cieszy",
+      "explanation": "„Cała wieś się cieszy” – cieszy (is glad) has the soft „ci” and a hard „sz”. Czesze (combs) starts with a hard „cz”; ciszy (silence, genitive) has „-szy” but a different meaning; cieszą is the plural, ending in a nasal „ą”.",
+      "keyPhrase": "wieś się cieszy",
+      "glossary": [
+        {
+          "form": "wesele",
+          "base": "wesele",
+          "english": "wedding"
+        },
+        {
+          "form": "żniwach",
+          "base": "żniwa",
+          "english": "harvest"
+        },
+        {
+          "form": "panny młodej",
+          "base": "panna młoda",
+          "english": "bride"
+        }
+      ],
+      "tags": [
+        "family",
+        "village"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-heard-025",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Za tę chustę? Dam ci piętnaście groszy i ani grosza więcej.",
+          "en": "For this shawl? I'll give you fifteen grosze and not a grosz more."
+        },
+        {
+          "voice": "man",
+          "text": "Niech będzie. Ale nikomu nie mów, ile zapłaciłaś.",
+          "en": "Fine. But don't tell anyone how much you paid."
+        }
+      ],
+      "options": [
+        "piętnaście",
+        "pięćdziesiąt",
+        "pięćset",
+        "dziewiętnaście"
+      ],
+      "answer": "piętnaście",
+      "explanation": "„Piętnaście groszy” – fifteen: „pięt-” plus the teen ending „-naście”. Pięćdziesiąt (fifty) ends in „-dziesiąt”, pięćset is five hundred, dziewiętnaście is nineteen.",
+      "keyPhrase": "piętnaście groszy",
+      "glossary": [
+        {
+          "form": "chustę",
+          "base": "chusta",
+          "english": "shawl, headscarf"
+        },
+        {
+          "form": "ani grosza więcej",
+          "base": "ani grosza",
+          "english": "not a penny more"
+        },
+        {
+          "form": "niech będzie",
+          "base": "niech będzie",
+          "english": "all right, so be it"
+        }
+      ],
+      "tags": [
+        "trade",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-001",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Jan siedział tu w poniedziałek i pił piwo do północy.",
+          "en": "Jan sat here on Monday and drank beer until midnight."
+        }
+      ],
+      "options": [
+        "poniedziałek",
+        "poniedziałki",
+        "piątek",
+        "poniedziałku"
+      ],
+      "answer": "poniedziałek",
+      "gapText": "Jan siedział tu w ___ i pił piwo do północy.",
+      "explanation": "„W poniedziałek” – on Monday: one particular day, accusative singular. „W poniedziałki” would mean on Mondays in general; piątek is Friday.",
+      "keyPhrase": "w poniedziałek",
+      "glossary": [
+        {
+          "form": "siedział",
+          "base": "siedzieć",
+          "english": "to sit"
+        },
+        {
+          "form": "północy",
+          "base": "północ",
+          "english": "midnight"
+        }
+      ],
+      "tags": [
+        "village",
+        "time"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-002",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Nie pij wody z tej studni, bo jest zła.",
+          "en": "Don't drink water from that well, because it's bad."
+        }
+      ],
+      "options": [
+        "studni",
+        "studnia",
+        "studnię",
+        "studnią"
+      ],
+      "answer": "studni",
+      "gapText": "Nie pij wody z tej ___, bo jest zła.",
+      "explanation": "„Z tej studni” – „z” (from) takes the genitive, studni. Studnia is the basic form, studnię the accusative (ends in „ę”), studnią the instrumental (ends in „-om”).",
+      "keyPhrase": "z tej studni",
+      "glossary": [
+        {
+          "form": "studni",
+          "base": "studnia",
+          "english": "well"
+        },
+        {
+          "form": "zła",
+          "base": "zły",
+          "english": "bad, evil"
+        }
+      ],
+      "tags": [
+        "village",
+        "danger"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-003",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Brama jest zamknięta do rana.",
+          "en": "The gate is shut until morning."
+        }
+      ],
+      "options": [
+        "zamknięta",
+        "zamknięte",
+        "zamknięty",
+        "otwarta"
+      ],
+      "answer": "zamknięta",
+      "gapText": "Brama jest ___ do rana.",
+      "explanation": "„Brama jest zamknięta” – brama is feminine, so the ending is „-a”. Zamknięte and zamknięty are the neuter and masculine forms; otwarta means open.",
+      "keyPhrase": "jest zamknięta",
+      "glossary": [
+        {
+          "form": "brama",
+          "base": "brama",
+          "english": "gate"
+        },
+        {
+          "form": "zamknięta",
+          "base": "zamknięty",
+          "english": "shut, closed"
+        }
+      ],
+      "tags": [
+        "village",
+        "time"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-004",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Mamo, widziałem w lesie wielkiego wilka!",
+          "en": "Mum, I saw a huge wolf in the forest!"
+        }
+      ],
+      "options": [
+        "wilka",
+        "wilk",
+        "wilki",
+        "wilkiem"
+      ],
+      "answer": "wilka",
+      "gapText": "Mamo, widziałem w lesie wielkiego ___!",
+      "explanation": "„Widziałem wielkiego wilka” – an animal as the object of „widzieć” takes „-a” (wilka), and so does the adjective (wielkiego). Wilk is the subject form, wilki the plural, wilkiem the instrumental.",
+      "keyPhrase": "wielkiego wilka",
+      "glossary": [
+        {
+          "form": "widziałem",
+          "base": "widzieć / zobaczyć",
+          "english": "to see"
+        },
+        {
+          "form": "wielkiego",
+          "base": "wielki",
+          "english": "huge"
+        }
+      ],
+      "tags": [
+        "forest",
+        "animals",
+        "family"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-005",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Kup chleb i dwa jajka, tylko szybko.",
+          "en": "Buy bread and two eggs, and be quick."
+        }
+      ],
+      "options": [
+        "jajka",
+        "jajko",
+        "jajek",
+        "jajkiem"
+      ],
+      "answer": "jajka",
+      "gapText": "Kup chleb i dwa ___, tylko szybko.",
+      "explanation": "„Dwa jajka” – after dwa, trzy, cztery the plural ends in „-a” here. Jajko is one egg; jajek follows five and more (pięć jajek); jajkiem is instrumental.",
+      "keyPhrase": "dwa jajka",
+      "glossary": [
+        {
+          "form": "jajka",
+          "base": "jajko",
+          "english": "egg"
+        },
+        {
+          "form": "tylko szybko",
+          "base": "szybko",
+          "english": "just be quick"
+        }
+      ],
+      "tags": [
+        "food",
+        "family"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-006",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Mam dobre noże, mocne liny i ciepłe chusty.",
+          "en": "I've got good knives, strong ropes and warm shawls."
+        }
+      ],
+      "options": [
+        "liny",
+        "lina",
+        "lin",
+        "linę"
+      ],
+      "answer": "liny",
+      "gapText": "Mam dobre noże, mocne ___ i ciepłe chusty.",
+      "explanation": "„Mocne liny” – plural, like noże and chusty around it, so the ending is „-y”. Lina is one rope, linę the accusative singular, lin the genitive plural.",
+      "keyPhrase": "mocne liny",
+      "glossary": [
+        {
+          "form": "liny",
+          "base": "lina",
+          "english": "rope"
+        },
+        {
+          "form": "chusty",
+          "base": "chusta",
+          "english": "shawl"
+        }
+      ],
+      "tags": [
+        "trade"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-007",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "W niedzielę wszyscy idziemy do kościoła.",
+          "en": "On Sunday we all go to church."
+        }
+      ],
+      "options": [
+        "idziemy",
+        "idziecie",
+        "idą",
+        "iść"
+      ],
+      "answer": "idziemy",
+      "gapText": "W niedzielę wszyscy ___ do kościoła.",
+      "explanation": "„Wszyscy idziemy” – the priest includes himself: „-emy” means we. Idziecie is you all, idą is they, iść is the infinitive.",
+      "keyPhrase": "wszyscy idziemy",
+      "glossary": [
+        {
+          "form": "niedzielę",
+          "base": "niedziela",
+          "english": "Sunday"
+        },
+        {
+          "form": "kościoła",
+          "base": "kościół",
+          "english": "church"
+        }
+      ],
+      "tags": [
+        "faith",
+        "time"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-008",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Naostrzyłem mu topór we wtorek o świcie.",
+          "en": "I sharpened his axe on Tuesday at dawn."
+        }
+      ],
+      "options": [
+        "Naostrzyłem",
+        "Naostrzył",
+        "Ostrzyłem",
+        "Naostrzę"
+      ],
+      "answer": "Naostrzyłem",
+      "gapText": "___ mu topór we wtorek o świcie.",
+      "explanation": "„Naostrzyłem” – the smith speaks about himself (-łem = I, past) and the prefix „na-” makes it a finished job. Naostrzył is he; ostrzyłem without „na-” is the unfinished aspect (was sharpening); naostrzę is future.",
+      "keyPhrase": "Naostrzyłem mu topór",
+      "glossary": [
+        {
+          "form": "naostrzyłem",
+          "base": "ostrzyć / naostrzyć",
+          "english": "to sharpen"
+        },
+        {
+          "form": "topór",
+          "base": "topór",
+          "english": "axe"
+        },
+        {
+          "form": "o świcie",
+          "base": "świt",
+          "english": "at dawn"
+        }
+      ],
+      "tags": [
+        "work",
+        "time"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-009",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Krowa sąsiadki od trzech dni nie daje mleka.",
+          "en": "The neighbour's cow hasn't given milk for three days."
+        }
+      ],
+      "options": [
+        "trzech",
+        "trzy",
+        "trzema",
+        "czterech"
+      ],
+      "answer": "trzech",
+      "gapText": "Krowa sąsiadki od ___ dni nie daje mleka.",
+      "explanation": "„Od trzech dni” – „od” takes the genitive, so three becomes trzech. Trzy is the basic form, trzema the instrumental; czterech is four.",
+      "keyPhrase": "od trzech dni",
+      "glossary": [
+        {
+          "form": "sąsiadki",
+          "base": "sąsiadka",
+          "english": "neighbour (woman)"
+        },
+        {
+          "form": "mleka",
+          "base": "mleko",
+          "english": "milk"
+        }
+      ],
+      "tags": [
+        "animals",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-010",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Zbieraj zioła rano, póki rosa jeszcze leży.",
+          "en": "Gather the herbs in the morning, while the dew is still lying."
+        }
+      ],
+      "options": [
+        "rosa",
+        "rosą",
+        "rosy",
+        "róża"
+      ],
+      "answer": "rosa",
+      "gapText": "Zbieraj zioła rano, póki ___ jeszcze leży.",
+      "explanation": "„Póki rosa jeszcze leży” – rosa is the subject, so it stays in the basic form ending in „-a”. Rosą (instrumental) ends in a nasal „-om”, rosy is genitive; róża (rose) has „ó” and „ż”.",
+      "keyPhrase": "póki rosa",
+      "glossary": [
+        {
+          "form": "zbieraj",
+          "base": "zbierać / zebrać",
+          "english": "to gather"
+        },
+        {
+          "form": "zioła",
+          "base": "zioło",
+          "english": "herbs"
+        },
+        {
+          "form": "rosa",
+          "base": "rosa",
+          "english": "dew"
+        }
+      ],
+      "tags": [
+        "forest",
+        "work",
+        "time"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-011",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Przy wysokiej wodzie nikogo nie przewożę.",
+          "en": "When the water is high I don't take anyone across."
+        }
+      ],
+      "options": [
+        "wodzie",
+        "wody",
+        "wodę",
+        "wodą"
+      ],
+      "answer": "wodzie",
+      "gapText": "Przy wysokiej ___ nikogo nie przewożę.",
+      "explanation": "„Przy wysokiej wodzie” – „przy” takes the locative, and woda changes to wodzie (d → dzi). Wody, wodę and wodą are the genitive, accusative and instrumental.",
+      "keyPhrase": "Przy wysokiej wodzie",
+      "glossary": [
+        {
+          "form": "przewożę",
+          "base": "przewozić / przewieźć",
+          "english": "to ferry across"
+        },
+        {
+          "form": "wysokiej",
+          "base": "wysoki",
+          "english": "high"
+        }
+      ],
+      "tags": [
+        "water",
+        "work"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-012",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Jak ktoś zobaczy obcego, niech od razu przyjdzie do mnie.",
+          "en": "If anyone sees a stranger, let them come to me at once."
+        }
+      ],
+      "options": [
+        "przyjdzie",
+        "przyjdę",
+        "przychodzi",
+        "przyszedł"
+      ],
+      "answer": "przyjdzie",
+      "gapText": "Jak ktoś zobaczy obcego, niech od razu ___ do mnie.",
+      "explanation": "„Niech przyjdzie” – „niech” + third person: let him/her come. Przyjdę is „I will come”; przychodzi is the habitual „comes”; przyszedł is past.",
+      "keyPhrase": "niech od razu przyjdzie",
+      "glossary": [
+        {
+          "form": "obcego",
+          "base": "obcy",
+          "english": "stranger"
+        },
+        {
+          "form": "od razu",
+          "base": "od razu",
+          "english": "at once"
+        }
+      ],
+      "tags": [
+        "village",
+        "danger"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-013",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Babcia mówi, że topielce mieszkają pod młynem.",
+          "en": "Granny says drowned spirits live under the mill."
+        }
+      ],
+      "options": [
+        "młynem",
+        "młyn",
+        "młyna",
+        "młynie"
+      ],
+      "answer": "młynem",
+      "gapText": "Babcia mówi, że topielce mieszkają pod ___.",
+      "explanation": "„Pod młynem” – „pod” for location takes the instrumental: młynem, ending in „-em”. Młyn is the basic form, młyna the genitive, młynie the locative.",
+      "keyPhrase": "pod młynem",
+      "glossary": [
+        {
+          "form": "topielce",
+          "base": "topielec",
+          "english": "drowned spirit (water ghost)"
+        },
+        {
+          "form": "młynem",
+          "base": "młyn",
+          "english": "mill"
+        }
+      ],
+      "tags": [
+        "water",
+        "creature",
+        "family"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-014",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Gdyby nie deszcz, skończylibyśmy żniwa już w piątek.",
+          "en": "If it weren't for the rain, we'd have finished the harvest by Friday."
+        }
+      ],
+      "options": [
+        "skończylibyśmy",
+        "skończymy",
+        "skończyliśmy",
+        "kończylibyśmy"
+      ],
+      "answer": "skończylibyśmy",
+      "gapText": "Gdyby nie deszcz, ___ żniwa już w piątek.",
+      "explanation": "„Skończylibyśmy” – the conditional („-libyśmy”: we would have), as „gdyby nie” demands. Skończymy is future, skończyliśmy is plain past; kończylibyśmy is the unfinished aspect, which doesn't fit finishing a job.",
+      "keyPhrase": "skończylibyśmy żniwa",
+      "glossary": [
+        {
+          "form": "gdyby nie",
+          "base": "gdyby nie",
+          "english": "if it weren't for"
+        },
+        {
+          "form": "żniwa",
+          "base": "żniwa",
+          "english": "harvest"
+        }
+      ],
+      "tags": [
+        "field",
+        "weather",
+        "work"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-015",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Owce pasę na łące za cmentarzem.",
+          "en": "I graze the sheep on the meadow behind the graveyard."
+        }
+      ],
+      "options": [
+        "cmentarzem",
+        "cmentarz",
+        "cmentarza",
+        "cmentarzu"
+      ],
+      "answer": "cmentarzem",
+      "gapText": "Owce pasę na łące za ___.",
+      "explanation": "„Za cmentarzem” – „za” for location (behind) takes the instrumental, ending in „-em”. Cmentarz is the basic form, cmentarza the genitive, cmentarzu the locative.",
+      "keyPhrase": "za cmentarzem",
+      "glossary": [
+        {
+          "form": "pasę",
+          "base": "paść",
+          "english": "to graze, herd (animals)"
+        },
+        {
+          "form": "łące",
+          "base": "łąka",
+          "english": "meadow"
+        },
+        {
+          "form": "cmentarzem",
+          "base": "cmentarz",
+          "english": "graveyard"
+        }
+      ],
+      "tags": [
+        "animals",
+        "field",
+        "faith"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-016",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Zgubiłam srebrny pierścionek przy studni.",
+          "en": "I lost a silver ring by the well."
+        }
+      ],
+      "options": [
+        "Zgubiłam",
+        "Zgubiłem",
+        "Zgubiła",
+        "Zgubię"
+      ],
+      "answer": "Zgubiłam",
+      "gapText": "___ srebrny pierścionek przy studni.",
+      "explanation": "„Zgubiłam” – a woman speaking about herself: „-łam”. Zgubiłem is the man's form („-łem”), zgubiła is „she lost”, zgubię is future (I will lose).",
+      "keyPhrase": "Zgubiłam srebrny pierścionek",
+      "glossary": [
+        {
+          "form": "zgubiłam",
+          "base": "gubić / zgubić",
+          "english": "to lose"
+        },
+        {
+          "form": "pierścionek",
+          "base": "pierścionek",
+          "english": "ring"
+        },
+        {
+          "form": "srebrny",
+          "base": "srebrny",
+          "english": "silver"
+        }
+      ],
+      "tags": [
+        "village",
+        "feelings"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-017",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Tej nocy nikt nie wejdzie ani nie wyjdzie.",
+          "en": "Tonight nobody gets in or out."
+        }
+      ],
+      "options": [
+        "wyjdzie",
+        "wychodzi",
+        "wyszedł",
+        "wyjdą"
+      ],
+      "answer": "wyjdzie",
+      "gapText": "Tej nocy nikt nie wejdzie ani nie ___.",
+      "explanation": "„Nikt nie wejdzie ani nie wyjdzie” – both verbs are perfective future, third person singular, matching „nikt”. Wychodzi is present, wyszedł past, wyjdą plural.",
+      "keyPhrase": "nie wyjdzie",
+      "glossary": [
+        {
+          "form": "wejdzie",
+          "base": "wchodzić / wejść",
+          "english": "to go in"
+        },
+        {
+          "form": "wyjdzie",
+          "base": "wychodzić / wyjść",
+          "english": "to go out"
+        }
+      ],
+      "tags": [
+        "village",
+        "night",
+        "danger"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-018",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Mistrz kazał mi nosić węgiel, a nie gadać.",
+          "en": "The master told me to carry coal, not chatter."
+        }
+      ],
+      "options": [
+        "węgiel",
+        "węgla",
+        "węglem",
+        "węgle"
+      ],
+      "answer": "węgiel",
+      "gapText": "Mistrz kazał mi nosić ___, a nie gadać.",
+      "explanation": "„Nosić węgiel” – the direct object of nosić; węgiel is masculine inanimate, so the accusative looks like the basic form. Węgla is genitive (used after „nie”), węglem instrumental, węgle plural.",
+      "keyPhrase": "nosić węgiel",
+      "glossary": [
+        {
+          "form": "mistrz",
+          "base": "mistrz",
+          "english": "master (craftsman)"
+        },
+        {
+          "form": "węgiel",
+          "base": "węgiel",
+          "english": "coal, charcoal"
+        },
+        {
+          "form": "gadać",
+          "base": "gadać",
+          "english": "to chatter"
+        }
+      ],
+      "tags": [
+        "work"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Speaker is the blacksmith's apprentice; the 'man' voice is used because there is no young-male voice except 'guard'."
+    },
+    {
+      "id": "a1-l-gap-019",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Miód w tym roku jest gęsty i ciemny.",
+          "en": "The honey this year is thick and dark."
+        }
+      ],
+      "options": [
+        "gęsty",
+        "gęste",
+        "gęsta",
+        "gęstszy"
+      ],
+      "answer": "gęsty",
+      "gapText": "Miód w tym roku jest ___ i ciemny.",
+      "explanation": "„Miód jest gęsty” – miód is masculine, so „-y”, matching ciemny. Gęste and gęsta are neuter and feminine; gęstszy means thicker.",
+      "keyPhrase": "jest gęsty",
+      "glossary": [
+        {
+          "form": "miód",
+          "base": "miód",
+          "english": "honey"
+        },
+        {
+          "form": "gęsty",
+          "base": "gęsty",
+          "english": "thick"
+        }
+      ],
+      "tags": [
+        "food",
+        "work"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-020",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Idziemy do Krakowa, do grobu świętego Stanisława.",
+          "en": "We are walking to Kraków, to the tomb of Saint Stanisław."
+        }
+      ],
+      "options": [
+        "Krakowa",
+        "Kraków",
+        "Krakowie",
+        "Krakowem"
+      ],
+      "answer": "Krakowa",
+      "gapText": "Idziemy do ___, do grobu świętego Stanisława.",
+      "explanation": "„Do Krakowa” – „do” takes the genitive: Krakowa. Kraków is the basic form, w Krakowie is in Kraków, Krakowem is instrumental.",
+      "keyPhrase": "do Krakowa",
+      "glossary": [
+        {
+          "form": "grobu",
+          "base": "grób",
+          "english": "tomb, grave"
+        },
+        {
+          "form": "świętego",
+          "base": "święty",
+          "english": "saint"
+        }
+      ],
+      "tags": [
+        "faith",
+        "directions"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Pilgrims. Saint Stanisław's relics lie in Wawel Cathedral in Kraków; 'grób' is used loosely for his shrine."
+    },
+    {
+      "id": "a1-l-gap-021",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Jeszcze jeden kufel i idę do domu, słowo daję.",
+          "en": "One more tankard and I'm going home, I give you my word."
+        }
+      ],
+      "options": [
+        "kufel",
+        "kufla",
+        "kuflem",
+        "kufle"
+      ],
+      "answer": "kufel",
+      "gapText": "Jeszcze jeden ___ i idę do domu, słowo daję.",
+      "explanation": "„Jeszcze jeden kufel” – the basic form, matching „jeden”. Kufla is genitive (the „e” drops out), kuflem instrumental, kufle plural.",
+      "keyPhrase": "jeszcze jeden kufel",
+      "glossary": [
+        {
+          "form": "kufel",
+          "base": "kufel",
+          "english": "tankard, beer mug"
+        },
+        {
+          "form": "słowo daję",
+          "base": "dawać słowo",
+          "english": "I give my word, honestly"
+        }
+      ],
+      "tags": [
+        "village",
+        "food"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "A drunk at the inn; 'man-deep' is the karczmarz's voice, so the TTS script may want a different voice here."
+    },
+    {
+      "id": "a1-l-gap-022",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Kto w Wigilię usłyszy, jak bydło mówi ludzkim głosem, ten nie dożyje wiosny.",
+          "en": "Whoever hears the cattle speak with a human voice on Christmas Eve will not live to see spring."
+        }
+      ],
+      "options": [
+        "dożyje",
+        "dożyją",
+        "dożył",
+        "dożyć"
+      ],
+      "answer": "dożyje",
+      "gapText": "Kto w Wigilię usłyszy, jak bydło mówi ludzkim głosem, ten nie ___ wiosny.",
+      "explanation": "„Ten nie dożyje” – perfective future, third person singular, to match „kto… ten”. Dożyją is plural, dożył is past, dożyć the infinitive.",
+      "keyPhrase": "nie dożyje wiosny",
+      "glossary": [
+        {
+          "form": "Wigilię",
+          "base": "Wigilia",
+          "english": "Christmas Eve"
+        },
+        {
+          "form": "bydło",
+          "base": "bydło",
+          "english": "cattle"
+        },
+        {
+          "form": "dożyje",
+          "base": "dożywać / dożyć",
+          "english": "to live to see"
+        }
+      ],
+      "tags": [
+        "faith",
+        "animals",
+        "night",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "Folk belief that animals speak with a human voice on Christmas Eve and that hearing them brings death is widely recorded; Rob may want to check the wording."
+    },
+    {
+      "id": "a1-l-gap-023",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Ludzie gadają, że Jan wcale nie poszedł do lasu, tylko uciekł przed długami.",
+          "en": "People say Jan didn't go to the forest at all, he just ran away from his debts."
+        }
+      ],
+      "options": [
+        "długami",
+        "długi",
+        "długów",
+        "długiem"
+      ],
+      "answer": "długami",
+      "gapText": "Ludzie gadają, że Jan wcale nie poszedł do lasu, tylko uciekł przed ___.",
+      "explanation": "„Uciekł przed długami” – „przed” (away from, in front of) takes the instrumental; plural „-ami”. Długi is the plain plural, długów the genitive plural, długiem the instrumental singular.",
+      "keyPhrase": "uciekł przed długami",
+      "glossary": [
+        {
+          "form": "gadają",
+          "base": "gadać",
+          "english": "to talk, gossip"
+        },
+        {
+          "form": "wcale nie",
+          "base": "wcale",
+          "english": "not at all"
+        },
+        {
+          "form": "długami",
+          "base": "dług",
+          "english": "debt"
+        }
+      ],
+      "tags": [
+        "village",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "Village gossip, deliberately false: the story fact (Jan went into the forest) still holds."
+    },
+    {
+      "id": "a1-l-gap-024",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Czemu dzwon bije tak długo?",
+          "en": "Why is the bell tolling so long?"
+        },
+        {
+          "voice": "old-man",
+          "text": "Bo umarła stara Jagna. Pogrzeb będzie pojutrze.",
+          "en": "Because old Jagna has died. The funeral will be the day after tomorrow."
+        }
+      ],
+      "options": [
+        "pojutrze",
+        "jutro",
+        "w czwartek",
+        "po południu"
+      ],
+      "answer": "pojutrze",
+      "gapText": "Bo umarła stara Jagna. Pogrzeb będzie ___.",
+      "explanation": "„Pogrzeb będzie pojutrze” – pojutrze (the day after tomorrow) is jutro with „po-” in front, so listen for that extra syllable. „Po południu” (in the afternoon) starts with the same sound.",
+      "keyPhrase": "Pogrzeb będzie pojutrze",
+      "glossary": [
+        {
+          "form": "dzwon",
+          "base": "dzwon",
+          "english": "bell"
+        },
+        {
+          "form": "pogrzeb",
+          "base": "pogrzeb",
+          "english": "funeral"
+        },
+        {
+          "form": "pojutrze",
+          "base": "pojutrze",
+          "english": "the day after tomorrow"
+        }
+      ],
+      "tags": [
+        "faith",
+        "family",
+        "time"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-gap-025",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Jak będziecie szli przez mokradła, trzymajcie się ścieżki z kamieni.",
+          "en": "When you walk through the marshes, keep to the path of stones."
+        }
+      ],
+      "options": [
+        "kamieni",
+        "kamienie",
+        "kamieniami",
+        "kamieniu"
+      ],
+      "answer": "kamieni",
+      "gapText": "Jak będziecie szli przez mokradła, trzymajcie się ścieżki z ___.",
+      "explanation": "„Ścieżki z kamieni” – made of stones: „z” + genitive plural, kamieni. Kamienie is the plain plural; kamieniami (with stones) would need „z” meaning „together with”; kamieniu is singular.",
+      "keyPhrase": "ścieżki z kamieni",
+      "glossary": [
+        {
+          "form": "mokradła",
+          "base": "mokradło",
+          "english": "marshland, wetlands"
+        },
+        {
+          "form": "trzymajcie się",
+          "base": "trzymać się",
+          "english": "to keep to, hold on to"
+        },
+        {
+          "form": "ścieżki",
+          "base": "ścieżka",
+          "english": "path"
+        }
+      ],
+      "tags": [
+        "water",
+        "forest",
+        "directions",
+        "danger"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "The hunter speaks to a group (pilgrims), so the plural 'będziecie szli' does not gender the player."
+    },
+    {
+      "id": "a1-l-response-001",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Dzień dobry! Czego szukasz? Mam noże, liny, sól.",
+          "en": "Good day! What are you looking for? I have knives, ropes, salt."
+        }
+      ],
+      "options": [
+        "Szukam mocnej liny.",
+        "Liny sprzedaję tylko w niedzielę.",
+        "Tak, mam dużo soli.",
+        "Nie, nie mam noży."
+      ],
+      "answer": "Szukam mocnej liny.",
+      "explanation": "He asks „Czego szukasz?” (what are you looking for?), so the answer names a thing: „Szukam mocnej liny.” The others speak as if the player were the seller, or answer yes/no to a „what” question.",
+      "keyPhrase": "Czego szukasz?",
+      "glossary": [
+        {
+          "form": "szukasz",
+          "base": "szukać",
+          "english": "to look for"
+        },
+        {
+          "form": "sól",
+          "base": "sól",
+          "english": "salt"
+        }
+      ],
+      "tags": [
+        "trade"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-002",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Zjesz coś? Zostało trochę zupy.",
+          "en": "Will you eat something? There's a bit of soup left."
+        }
+      ],
+      "options": [
+        "Chętnie, dziękuję.",
+        "Smacznego!",
+        "Tak, zostało dużo.",
+        "Jutro ugotuję zupę."
+      ],
+      "answer": "Chętnie, dziękuję.",
+      "explanation": "„Zjesz coś?” is an offer, so you accept it: „Chętnie, dziękuję.” „Smacznego!” is what you say to someone who is eating; „Tak, zostało dużo” answers whether there is soup left; „Jutro ugotuję zupę” turns the offer around.",
+      "keyPhrase": "Zjesz coś?",
+      "glossary": [
+        {
+          "form": "zjesz",
+          "base": "jeść / zjeść",
+          "english": "to eat"
+        },
+        {
+          "form": "zostało",
+          "base": "zostawać / zostać",
+          "english": "to be left"
+        }
+      ],
+      "tags": [
+        "food",
+        "village"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-003",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Skąd przychodzisz? Nie jesteś stąd.",
+          "en": "Where do you come from? You're not from here."
+        }
+      ],
+      "options": [
+        "Z daleka, zza gór.",
+        "Idę do lasu.",
+        "Przyjdę jutro.",
+        "Od trzech dni."
+      ],
+      "answer": "Z daleka, zza gór.",
+      "explanation": "„Skąd?” asks where from, so the reply starts with „z”: „Z daleka, zza gór.” „Idę do lasu” says where to, „Przyjdę jutro” says when, „Od trzech dni” says how long.",
+      "keyPhrase": "Skąd przychodzisz?",
+      "glossary": [
+        {
+          "form": "skąd",
+          "base": "skąd",
+          "english": "where from"
+        },
+        {
+          "form": "stąd",
+          "base": "stąd",
+          "english": "from here"
+        }
+      ],
+      "tags": [
+        "village",
+        "directions"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-004",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Stój! Dokąd idziesz o tej porze?",
+          "en": "Halt! Where are you going at this hour?"
+        }
+      ],
+      "options": [
+        "Do karczmy, na kolację.",
+        "Z karczmy, od kowala.",
+        "Idę już trzeci dzień.",
+        "O szóstej wieczorem."
+      ],
+      "answer": "Do karczmy, na kolację.",
+      "explanation": "„Dokąd idziesz?” asks where to, so the reply uses „do”: „Do karczmy.” „Z karczmy” says where from, the other two answer how long and at what time.",
+      "keyPhrase": "Dokąd idziesz",
+      "glossary": [
+        {
+          "form": "dokąd",
+          "base": "dokąd",
+          "english": "where to"
+        },
+        {
+          "form": "o tej porze",
+          "base": "pora",
+          "english": "at this time (of day)"
+        }
+      ],
+      "tags": [
+        "village",
+        "night",
+        "directions"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-005",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Piwo czy miód?",
+          "en": "Beer or mead?"
+        }
+      ],
+      "options": [
+        "Poproszę piwo.",
+        "Tak, poproszę.",
+        "Dziękuję, smakowało.",
+        "Piwo i miód są w piwnicy."
+      ],
+      "answer": "Poproszę piwo.",
+      "explanation": "An either-or question („czy” between two things) needs a choice: „Poproszę piwo.” „Tak, poproszę” answers a yes/no question; „Smakowało” is said after drinking; the last tells him where his own drinks are.",
+      "keyPhrase": "Piwo czy miód?",
+      "glossary": [
+        {
+          "form": "miód",
+          "base": "miód",
+          "english": "mead (also honey)"
+        },
+        {
+          "form": "piwo",
+          "base": "piwo",
+          "english": "beer"
+        }
+      ],
+      "tags": [
+        "food",
+        "village"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-006",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Pomożesz mi nieść wiadro? Strasznie ciężkie.",
+          "en": "Will you help me carry the bucket? It's terribly heavy."
+        }
+      ],
+      "options": [
+        "Jasne, daj je tutaj.",
+        "Tak, ona je niesie.",
+        "Wiadro stoi przy studni.",
+        "Pomóż mi, proszę."
+      ],
+      "answer": "Jasne, daj je tutaj.",
+      "explanation": "She asks for help, so you agree and take the bucket: „Jasne, daj je tutaj.” „Ona je niesie” talks about someone else, „Wiadro stoi przy studni” ignores the request, and „Pomóż mi” asks her for help instead.",
+      "keyPhrase": "Pomożesz mi nieść wiadro?",
+      "glossary": [
+        {
+          "form": "nieść",
+          "base": "nieść / zanieść",
+          "english": "to carry"
+        },
+        {
+          "form": "wiadro",
+          "base": "wiadro",
+          "english": "bucket"
+        },
+        {
+          "form": "strasznie",
+          "base": "straszny",
+          "english": "terribly"
+        }
+      ],
+      "tags": [
+        "village",
+        "work"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-007",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Kowal już z tobą rozmawiał?",
+          "en": "Has the blacksmith spoken with you yet?"
+        }
+      ],
+      "options": [
+        "Jeszcze nie, idę do niego teraz.",
+        "Tak, porozmawia ze mną jutro.",
+        "Kuźnia jest za karczmą.",
+        "Nie, kowal rozmawia z tobą."
+      ],
+      "answer": "Jeszcze nie, idę do niego teraz.",
+      "explanation": "„Już… rozmawiał?” asks whether it has happened yet; „Jeszcze nie” (not yet) answers that. „Tak” plus a future verb contradicts itself, „Kuźnia jest za karczmą” says where the forge is, and the last swaps who is talking to whom.",
+      "keyPhrase": "Kowal już z tobą rozmawiał?",
+      "glossary": [
+        {
+          "form": "kowal",
+          "base": "kowal",
+          "english": "blacksmith"
+        },
+        {
+          "form": "rozmawiał",
+          "base": "rozmawiać / porozmawiać",
+          "english": "to talk"
+        }
+      ],
+      "tags": [
+        "village",
+        "work"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-008",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Dwanaście groszy za nóż. Bierzesz?",
+          "en": "Twelve grosze for the knife. Will you take it?"
+        }
+      ],
+      "options": [
+        "Za drogo. Dam dziewięć.",
+        "Tak, sprzedam ci go.",
+        "Nie, nóż jest tani.",
+        "Kosztuje dwanaście groszy."
+      ],
+      "answer": "Za drogo. Dam dziewięć.",
+      "explanation": "He names a price and asks „Bierzesz?”; haggling fits: „Za drogo. Dam dziewięć.” „Sprzedam ci go” speaks as the seller, „Nie, nóż jest tani” refuses for a reason that makes no sense, and the last just repeats his price.",
+      "keyPhrase": "Bierzesz?",
+      "glossary": [
+        {
+          "form": "bierzesz",
+          "base": "brać / wziąć",
+          "english": "to take"
+        },
+        {
+          "form": "groszy",
+          "base": "grosz",
+          "english": "grosz (small coin)"
+        }
+      ],
+      "tags": [
+        "trade",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-009",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Czy ktoś widział moją kozę? Uciekła rano z obory.",
+          "en": "Has anyone seen my goat? It ran away from the cowshed this morning."
+        }
+      ],
+      "options": [
+        "Jakaś koza stoi przy młynie.",
+        "Nie, nie mam kozy.",
+        "Koza ucieknie rano.",
+        "Tak, uciekła wieczorem."
+      ],
+      "answer": "Jakaś koza stoi przy młynie.",
+      "explanation": "She asks if anyone has seen her goat; telling her where one is helps: „Jakaś koza stoi przy młynie.” „Nie mam kozy” answers a different question, „ucieknie” is the wrong tense, and „wieczorem” contradicts „rano”.",
+      "keyPhrase": "Czy ktoś widział moją kozę?",
+      "glossary": [
+        {
+          "form": "kozę",
+          "base": "koza",
+          "english": "goat"
+        },
+        {
+          "form": "uciekła",
+          "base": "uciekać / uciec",
+          "english": "to run away"
+        },
+        {
+          "form": "obory",
+          "base": "obora",
+          "english": "cowshed"
+        }
+      ],
+      "tags": [
+        "animals",
+        "village"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-010",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Podkowę zrobię do jutra. Przyjdziesz rano czy wieczorem?",
+          "en": "I'll have the horseshoe done by tomorrow. Will you come in the morning or the evening?"
+        }
+      ],
+      "options": [
+        "Rano, zaraz po świcie.",
+        "Tak, przyjdę.",
+        "Wczoraj wieczorem.",
+        "Podkowa wisi nad drzwiami."
+      ],
+      "answer": "Rano, zaraz po świcie.",
+      "explanation": "„Rano czy wieczorem?” asks you to choose: „Rano, zaraz po świcie.” „Tak, przyjdę” answers yes/no, „wczoraj” is in the past, and the horseshoe over the door is off the point.",
+      "keyPhrase": "rano czy wieczorem",
+      "glossary": [
+        {
+          "form": "podkowę",
+          "base": "podkowa",
+          "english": "horseshoe"
+        },
+        {
+          "form": "do jutra",
+          "base": "jutro",
+          "english": "by tomorrow"
+        }
+      ],
+      "tags": [
+        "work",
+        "time"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-011",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Boli cię głowa czy brzuch?",
+          "en": "Does your head hurt or your stomach?"
+        }
+      ],
+      "options": [
+        "Głowa, od samego rana.",
+        "Tak, bardzo.",
+        "Boli go noga.",
+        "Ciebie też boli?"
+      ],
+      "answer": "Głowa, od samego rana.",
+      "explanation": "Another either-or question: pick one, „Głowa, od samego rana.” „Tak, bardzo” is a yes/no answer, „Boli go noga” is about someone else, and „Ciebie też boli?” answers a question with a question.",
+      "keyPhrase": "głowa czy brzuch",
+      "glossary": [
+        {
+          "form": "boli",
+          "base": "boleć",
+          "english": "to hurt"
+        },
+        {
+          "form": "brzuch",
+          "base": "brzuch",
+          "english": "stomach, belly"
+        }
+      ],
+      "tags": [
+        "health"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-012",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Zostaniesz na noc? Mam wolną izbę na górze.",
+          "en": "Will you stay the night? I have a free room upstairs."
+        }
+      ],
+      "options": [
+        "Tak. Ile za noc?",
+        "Nie, izba jest zajęta.",
+        "Na dole jest wolna izba.",
+        "Zostawię go na noc."
+      ],
+      "answer": "Tak. Ile za noc?",
+      "explanation": "He offers a room; accepting and asking the price fits: „Tak. Ile za noc?” Only he knows if the room is taken, he said upstairs not downstairs, and „zostawię” (I'll leave someone) is not „zostanę” (I'll stay).",
+      "keyPhrase": "Zostaniesz na noc?",
+      "glossary": [
+        {
+          "form": "zostaniesz",
+          "base": "zostawać / zostać",
+          "english": "to stay"
+        },
+        {
+          "form": "izbę",
+          "base": "izba",
+          "english": "room (in an old house)"
+        },
+        {
+          "form": "na górze",
+          "base": "góra",
+          "english": "upstairs"
+        }
+      ],
+      "tags": [
+        "village",
+        "trade",
+        "night"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-013",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Niech będzie pochwalony Jezus Chrystus.",
+          "en": "Praised be Jesus Christ."
+        }
+      ],
+      "options": [
+        "Na wieki wieków. Amen.",
+        "Szczęść Boże.",
+        "Bóg zapłać.",
+        "Z Bogiem."
+      ],
+      "answer": "Na wieki wieków. Amen.",
+      "explanation": "The traditional greeting „Niech będzie pochwalony Jezus Chrystus” is always answered „Na wieki wieków. Amen.” „Szczęść Boże” greets people at work, „Bóg zapłać” thanks for a gift, „Z Bogiem” is a farewell.",
+      "keyPhrase": "Niech będzie pochwalony",
+      "glossary": [
+        {
+          "form": "pochwalony",
+          "base": "pochwalić",
+          "english": "praised"
+        },
+        {
+          "form": "niech będzie",
+          "base": "niech",
+          "english": "let it be, may it be"
+        }
+      ],
+      "tags": [
+        "faith"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-014",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Dziękuję za pomoc przy snopach. Weź ten bochenek chleba.",
+          "en": "Thank you for helping with the sheaves. Take this loaf of bread."
+        }
+      ],
+      "options": [
+        "Bóg zapłać.",
+        "Na wieki wieków.",
+        "Smacznego.",
+        "Proszę, weź ten chleb."
+      ],
+      "answer": "Bóg zapłać.",
+      "explanation": "When given bread or alms, the old way to thank is „Bóg zapłać” (God repay you). „Na wieki wieków” answers a religious greeting, „Smacznego” wishes someone a good meal, and the last offers the bread back to her.",
+      "keyPhrase": "Weź ten bochenek chleba",
+      "glossary": [
+        {
+          "form": "snopach",
+          "base": "snop",
+          "english": "sheaf"
+        },
+        {
+          "form": "bochenek",
+          "base": "bochenek",
+          "english": "loaf"
+        }
+      ],
+      "tags": [
+        "faith",
+        "field",
+        "food"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "'Bóg zapłać' as thanks for food is traditional and still used in villages; check it does not read as too archaic for a B1 learner."
+    },
+    {
+      "id": "a1-l-response-015",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Pokażesz mi, jak się strzela z łuku?",
+          "en": "Will you show me how to shoot a bow?"
+        }
+      ],
+      "options": [
+        "Pokażę, ale nie dzisiaj.",
+        "Strzelał z łuku cały dzień.",
+        "Pokazał ci to już wczoraj.",
+        "Łuk jest w stodole."
+      ],
+      "answer": "Pokażę, ale nie dzisiaj.",
+      "explanation": "The child asks „Pokażesz mi?” (will you show me?); the answer is in the first person future: „Pokażę.” „Strzelał” and „Pokazał” are about someone else in the past; „Łuk jest w stodole” doesn't answer.",
+      "keyPhrase": "Pokażesz mi",
+      "glossary": [
+        {
+          "form": "pokażesz",
+          "base": "pokazywać / pokazać",
+          "english": "to show"
+        },
+        {
+          "form": "łuku",
+          "base": "łuk",
+          "english": "bow"
+        },
+        {
+          "form": "strzela",
+          "base": "strzelać",
+          "english": "to shoot"
+        }
+      ],
+      "tags": [
+        "family",
+        "forest"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-016",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Płacisz teraz czy po drugiej stronie?",
+          "en": "Do you pay now or on the other side?"
+        }
+      ],
+      "options": [
+        "Po drugiej stronie, jeśli można.",
+        "Tak, płacę.",
+        "Zapłacili mi wczoraj.",
+        "Płacą po drugiej stronie."
+      ],
+      "answer": "Po drugiej stronie, jeśli można.",
+      "explanation": "The ferryman gives a choice; you pick one: „Po drugiej stronie, jeśli można.” „Tak, płacę” is a yes/no answer, „Zapłacili mi” speaks as if you were the ferryman, „Płacą” is about other people.",
+      "keyPhrase": "teraz czy po drugiej stronie",
+      "glossary": [
+        {
+          "form": "płacisz",
+          "base": "płacić / zapłacić",
+          "english": "to pay"
+        },
+        {
+          "form": "stronie",
+          "base": "strona",
+          "english": "side"
+        }
+      ],
+      "tags": [
+        "water",
+        "trade"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-017",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Masz pozwolenie od sołtysa? Bez niego nie otworzę.",
+          "en": "Do you have permission from the sołtys? Without it I won't open up."
+        }
+      ],
+      "options": [
+        "Mam, oto jego pieczęć.",
+        "Sołtys mieszka przy studni.",
+        "Nie, ale mam pozwolenie.",
+        "Dam ci pozwolenie jutro."
+      ],
+      "answer": "Mam, oto jego pieczęć.",
+      "explanation": "A yes/no question about permission: „Mam, oto jego pieczęć.” Where the sołtys lives is off the point, „Nie, ale mam pozwolenie” contradicts itself, and only the sołtys can give permission.",
+      "keyPhrase": "Masz pozwolenie od sołtysa?",
+      "glossary": [
+        {
+          "form": "pozwolenie",
+          "base": "pozwolenie",
+          "english": "permission"
+        },
+        {
+          "form": "otworzę",
+          "base": "otwierać / otworzyć",
+          "english": "to open"
+        },
+        {
+          "form": "bez niego",
+          "base": "bez",
+          "english": "without it"
+        }
+      ],
+      "tags": [
+        "village",
+        "danger"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-018",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Dziękuję ci za drewno. Niech cię Bóg prowadzi.",
+          "en": "Thank you for the firewood. May God guide you."
+        }
+      ],
+      "options": [
+        "Z Bogiem, babciu.",
+        "Na wieki wieków, amen.",
+        "Smacznego, babciu.",
+        "Dzień dobry, babciu."
+      ],
+      "answer": "Z Bogiem, babciu.",
+      "explanation": "„Niech cię Bóg prowadzi” is a blessing on parting, so you say goodbye: „Z Bogiem, babciu.” „Na wieki wieków” answers a different greeting, „Smacznego” is for a meal, and „Dzień dobry” greets someone you have just met.",
+      "keyPhrase": "Niech cię Bóg prowadzi",
+      "glossary": [
+        {
+          "form": "drewno",
+          "base": "drewno",
+          "english": "firewood, wood"
+        },
+        {
+          "form": "prowadzi",
+          "base": "prowadzić / poprowadzić",
+          "english": "to guide, lead"
+        }
+      ],
+      "tags": [
+        "faith",
+        "family"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "'Z Bogiem' as a reply to 'Niech cię Bóg prowadzi' is natural; 'babciu' is a familiar address for an old woman, not necessarily one's grandmother."
+    },
+    {
+      "id": "a1-l-response-019",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Popilnujesz owiec do wieczora? Muszę iść do młyna.",
+          "en": "Will you watch the sheep until evening? I have to go to the mill."
+        }
+      ],
+      "options": [
+        "Dobrze, popilnuję.",
+        "Owce pasą się na łące.",
+        "Pilnował ich cały dzień.",
+        "Młyn jest za rzeką."
+      ],
+      "answer": "Dobrze, popilnuję.",
+      "explanation": "The shepherd asks a favour; „Dobrze, popilnuję” agrees in the same verb. The other replies describe the sheep, someone else, or the way to the mill, but don't answer.",
+      "keyPhrase": "Popilnujesz owiec",
+      "glossary": [
+        {
+          "form": "popilnujesz",
+          "base": "pilnować / popilnować",
+          "english": "to watch over (for a while)"
+        },
+        {
+          "form": "owiec",
+          "base": "owca",
+          "english": "sheep"
+        },
+        {
+          "form": "młyna",
+          "base": "młyn",
+          "english": "mill"
+        }
+      ],
+      "tags": [
+        "animals",
+        "field",
+        "work"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-020",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Słyszałeś, co się stało z Janem?",
+          "en": "Have you heard what happened to Jan?"
+        },
+        {
+          "voice": "man-deep",
+          "text": "Słyszałem. A ty coś o nim wiesz? Przecież idziesz z tamtej strony.",
+          "en": "I have. And do you know anything about him? You're coming from that direction, after all."
+        }
+      ],
+      "options": [
+        "Nic, ale chętnie się dowiem.",
+        "Jan nic o mnie nie wie.",
+        "Tak, nic nie wiem.",
+        "Pytają o niego od rana."
+      ],
+      "answer": "Nic, ale chętnie się dowiem.",
+      "explanation": "The innkeeper turns to you: „A ty coś o nim wiesz?” „Nic, ale chętnie się dowiem” answers and offers help. „Jan nic o mnie nie wie” reverses the question, „Tak, nic nie wiem” contradicts itself, and the last talks about other people.",
+      "keyPhrase": "A ty coś o nim wiesz?",
+      "glossary": [
+        {
+          "form": "się stało",
+          "base": "dziać się / stać się",
+          "english": "to happen"
+        },
+        {
+          "form": "przecież",
+          "base": "przecież",
+          "english": "after all"
+        },
+        {
+          "form": "z tamtej strony",
+          "base": "strona",
+          "english": "from that direction"
+        }
+      ],
+      "tags": [
+        "village",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-021",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Nie musisz iść do lasu. Nikt cię nie zmusza. Las nie oddaje tego, co zabierze.",
+          "en": "You don't have to go into the forest. Nobody is forcing you. The forest doesn't give back what it takes."
+        }
+      ],
+      "options": [
+        "Wiem, ale ktoś musi poszukać Jana.",
+        "Tak, musisz iść do lasu.",
+        "Dobrze, zmuszę go.",
+        "Las oddał mi wszystko."
+      ],
+      "answer": "Wiem, ale ktoś musi poszukać Jana.",
+      "explanation": "He warns you off; the fitting reply accepts the warning and gives a reason to go anyway: „Wiem, ale ktoś musi poszukać Jana.” „Musisz” just turns his words back on him, „zmuszę go” misunderstands who is forced, and „Las oddał mi wszystko” contradicts his warning.",
+      "keyPhrase": "Nie musisz iść do lasu",
+      "glossary": [
+        {
+          "form": "zmusza",
+          "base": "zmuszać / zmusić",
+          "english": "to force"
+        },
+        {
+          "form": "oddaje",
+          "base": "oddawać / oddać",
+          "english": "to give back"
+        },
+        {
+          "form": "zabierze",
+          "base": "zabierać / zabrać",
+          "english": "to take away"
+        }
+      ],
+      "tags": [
+        "forest",
+        "feelings",
+        "danger"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-022",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Przyjdziesz jutro na pogrzeb? Stara Jagna nie miała nikogo.",
+          "en": "Will you come to the funeral tomorrow? Old Jagna had nobody."
+        }
+      ],
+      "options": [
+        "Przyjdę. Niech ktoś z nią będzie.",
+        "Przyszła na pogrzeb wczoraj.",
+        "Tak, Jagna ma dużo dzieci.",
+        "Na wesele przyjdę chętnie."
+      ],
+      "answer": "Przyjdę. Niech ktoś z nią będzie.",
+      "explanation": "„Przyjdziesz?” (will you come?) is answered „Przyjdę.” „Przyszła… wczoraj” is someone else in the past, „Jagna ma dużo dzieci” contradicts „nie miała nikogo”, and „wesele” is a wedding, not a funeral.",
+      "keyPhrase": "Przyjdziesz jutro na pogrzeb?",
+      "glossary": [
+        {
+          "form": "pogrzeb",
+          "base": "pogrzeb",
+          "english": "funeral"
+        },
+        {
+          "form": "nie miała nikogo",
+          "base": "mieć",
+          "english": "had nobody (no family)"
+        }
+      ],
+      "tags": [
+        "faith",
+        "family",
+        "time"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-023",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Ty! Ty mnie szanujesz? Bo ja ciebie szanuję! Bardzo!",
+          "en": "You! Do you respect me? Because I respect you! A lot!"
+        }
+      ],
+      "options": [
+        "Szanuję, szanuję. Idź już spać.",
+        "On cię nie szanuje, sąsiedzie.",
+        "Szanujesz mnie? To dobrze.",
+        "Szanowali go kiedyś."
+      ],
+      "answer": "Szanuję, szanuję. Idź już spać.",
+      "explanation": "A drunk demands „Ty mnie szanujesz?”; humour him in the first person, „Szanuję, szanuję”, and send him home. „On cię nie szanuje” is about a third person, „Szanujesz mnie?” turns his question back, and „Szanowali go” is the wrong person and tense.",
+      "keyPhrase": "Ty mnie szanujesz?",
+      "glossary": [
+        {
+          "form": "szanujesz",
+          "base": "szanować",
+          "english": "to respect"
+        },
+        {
+          "form": "bardzo",
+          "base": "bardzo",
+          "english": "very much"
+        }
+      ],
+      "tags": [
+        "village",
+        "feelings"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "A drunk at the inn. 'Ty mnie szanujesz?' is a well-known drunk's line in Polish; 'man-deep' is the karczmarz's voice, a different voice may suit the audio better."
+    },
+    {
+      "id": "a1-l-response-024",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Wilki zeszły z gór. W nocy były już pod wsią.",
+          "en": "The wolves have come down from the mountains. At night they were already near the village."
+        },
+        {
+          "voice": "guard",
+          "text": "I co mamy robić?",
+          "en": "So what are we to do?"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Zamknąć bydło na noc. A ty pomożesz mi postawić sidła?",
+          "en": "Shut the cattle in for the night. And you, will you help me set the snares?"
+        }
+      ],
+      "options": [
+        "Pomogę. Gdzie je stawiamy?",
+        "Postawił je wczoraj wieczorem.",
+        "Bydło zamknęli rano.",
+        "Wilki zeszły z gór?"
+      ],
+      "answer": "Pomogę. Gdzie je stawiamy?",
+      "explanation": "The last question is to you: „Pomożesz mi?” – „Pomogę” and a practical question fit. The other replies are about someone else, about the cattle, or just echo the news.",
+      "keyPhrase": "pomożesz mi postawić sidła",
+      "glossary": [
+        {
+          "form": "zeszły",
+          "base": "schodzić / zejść",
+          "english": "to come down"
+        },
+        {
+          "form": "bydło",
+          "base": "bydło",
+          "english": "cattle"
+        },
+        {
+          "form": "sidła",
+          "base": "sidła",
+          "english": "snares"
+        }
+      ],
+      "tags": [
+        "animals",
+        "night",
+        "danger",
+        "work"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-response-025",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Czy ta droga prowadzi do Gniezna? Idziemy już od tygodnia i nikogo nie spotkaliśmy.",
+          "en": "Does this road lead to Gniezno? We've been walking for a week already and haven't met anyone."
+        }
+      ],
+      "options": [
+        "Nie wiem, lepiej zapytać sołtysa.",
+        "Tak, idziecie od tygodnia.",
+        "Nie, idziemy do Gniezna.",
+        "Prowadzą ją od tygodnia."
+      ],
+      "answer": "Nie wiem, lepiej zapytać sołtysa.",
+      "explanation": "The pilgrim asks the way; an honest „Nie wiem” with advice answers her. „Idziecie od tygodnia” just repeats her, „idziemy” puts you among the pilgrims, and „Prowadzą ją” misreads „prowadzi” as leading a person.",
+      "keyPhrase": "Czy ta droga prowadzi do Gniezna?",
+      "glossary": [
+        {
+          "form": "prowadzi",
+          "base": "prowadzić",
+          "english": "to lead"
+        },
+        {
+          "form": "Gniezna",
+          "base": "Gniezno",
+          "english": "Gniezno (city)"
+        },
+        {
+          "form": "spotkaliśmy",
+          "base": "spotykać / spotkać",
+          "english": "to meet"
+        }
+      ],
+      "tags": [
+        "faith",
+        "directions",
+        "forest"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "Pilgrims to Gniezno (shrine of Saint Wojciech/Adalbert) is historically accurate."
+    }
+  ]
+}
