@@ -62,8 +62,10 @@ Battle (inspired by classic JRPG "weakness / break" systems; use our own names a
       → Engine `src/battle/engine.ts`, content in `content/{battle,enemies,items}.json`, balance guard `src/battle/balance.test.ts`. Test any fight at `/?battle=<enemyId>`; starting fights from the world is the "visible enemies" item.
 
 Progression
-- [ ] Levels and stats (HP, attack, defence, speed)
-- [ ] Inventory + equipment (weapon, armour, charm), shop in the village (prices in złoty)
+- [x] Levels and stats (HP, attack, defence, speed)
+      → XP curve + base stats per level in `content/progression.json`; `src/progression/stats.ts` derives level and effective stats (level + equipped bonuses) from xp. Level-up raises current HP by the max HP gained and shows "Poziom X!" on the battle result.
+- [x] Inventory + equipment (weapon, armour, charm), shop in the village (prices in złoty)
+      → Bonuses in `content/items.json`, kupiec stock/prices in `content/shop.json`, actions in `src/progression/inventory.ts`, panels `ShopScene`/`InventoryScene` (I in the world; `?shop`, `?inventory`). Weapon rule: you attack with the EQUIPPED weapon; the bow is a sidearm, always usable if owned, never equipped. Buying armour/charm for an empty slot equips it. Equipped items can't be sold.
 - [ ] Quest log
 
 Language (all scaled to B1)

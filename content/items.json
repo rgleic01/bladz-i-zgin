@@ -1,20 +1,30 @@
 {
   "_notes": [
-    "All items. kind: weapon | consumable | loot. price in złoty (used by the shop later).",
-    "Weapons: type is a damage type id from battle.json; hits > 1 means several weaker hits (good for breaking shields)."
+    "All items. kind: weapon | armour | charm | consumable | loot. Prices live in content/shop.json (each shop sets its own).",
+    "Weapons: type is a damage type id from battle.json; hits > 1 means several weaker hits (good for breaking shields).",
+    "Equipment slots: a weapon without 'sidearm' goes in the weapon slot, armour in armour, charm in charm.",
+    "In battle you attack with the EQUIPPED weapon; a 'sidearm' weapon (the bow) is always usable too if you own it, so it cannot be equipped.",
+    "bonus: added to the character's level stats (maxHp, attack, defence, speed) while equipped; may be negative.",
+    "Unsure: 'Korale z jarzębiny' as a protective charm (rowan is a well-known protective plant in Slavic folk belief; beads of rowan berries are a folk ornament). 'Przeszywanica' = gambeson."
   ],
   "items": [
-    { "id": "miecz", "name": "Miecz", "kind": "weapon", "type": "miecz", "power": 5, "price": 30 },
-    { "id": "topor", "name": "Topór", "kind": "weapon", "type": "topor", "power": 6, "price": 35 },
-    { "id": "wlocznia", "name": "Włócznia", "kind": "weapon", "type": "wlocznia", "power": 5, "price": 30 },
-    { "id": "luk", "name": "Łuk", "kind": "weapon", "type": "luk", "power": 2, "hits": 2, "price": 30 },
+    { "id": "miecz", "name": "Miecz", "kind": "weapon", "type": "miecz", "power": 5 },
+    { "id": "topor", "name": "Topór", "kind": "weapon", "type": "topor", "power": 7, "bonus": { "speed": -1 } },
+    { "id": "wlocznia", "name": "Włócznia", "kind": "weapon", "type": "wlocznia", "power": 5, "bonus": { "speed": 1 } },
+    { "id": "luk", "name": "Łuk", "kind": "weapon", "type": "luk", "power": 2, "hits": 2, "sidearm": true },
 
-    { "id": "ziola", "name": "Zioła lecznicze", "kind": "consumable", "heal": 15, "price": 8 },
-    { "id": "miod", "name": "Miód pitny", "kind": "consumable", "energy": 3, "price": 12 },
+    { "id": "kozuch", "name": "Kożuch", "kind": "armour", "bonus": { "defence": 1, "maxHp": 4 } },
+    { "id": "przeszywanica", "name": "Przeszywanica", "kind": "armour", "bonus": { "defence": 2, "maxHp": 6 } },
 
-    { "id": "wilcza-skora", "name": "Wilcza skóra", "kind": "loot", "price": 6 },
-    { "id": "iskra", "name": "Iskra ognika", "kind": "loot", "price": 8 },
-    { "id": "rybia-luska", "name": "Rybia łuska", "kind": "loot", "price": 7 },
-    { "id": "serce-debu", "name": "Serce dębu", "kind": "loot", "price": 40 }
+    { "id": "wilczy-kiel", "name": "Wilczy kieł", "kind": "charm", "bonus": { "attack": 1, "speed": 1 } },
+    { "id": "jarzebina", "name": "Korale z jarzębiny", "kind": "charm", "bonus": { "maxHp": 8 } },
+
+    { "id": "ziola", "name": "Zioła lecznicze", "kind": "consumable", "heal": 15 },
+    { "id": "miod", "name": "Miód pitny", "kind": "consumable", "energy": 3 },
+
+    { "id": "wilcza-skora", "name": "Wilcza skóra", "kind": "loot" },
+    { "id": "iskra", "name": "Iskra ognika", "kind": "loot" },
+    { "id": "rybia-luska", "name": "Rybia łuska", "kind": "loot" },
+    { "id": "serce-debu", "name": "Serce dębu", "kind": "loot" }
   ]
 }

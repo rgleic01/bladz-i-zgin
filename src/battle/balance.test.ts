@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { buy, equip } from "../progression/inventory";
+import { LEVELS } from "../progression/content";
 import { GameStore, type KeyValueStorage } from "../state/GameStore";
-import { Battle, type PlayerAction, type Rng } from "./engine";
+import { Battle, type AttackDef, type PlayerAction, type Rng } from "./engine";
 import { buildBattleSetup, ensureStarterKit } from "./session";
 
 /*
  * Balance guard: simulates each Area 1 fight many times with a fresh level-1
  * character (starter kit, full HP) and checks win rates stay in the intended bands.
+ * Also checks that a level-3 character in shop gear (axe, gambeson, wolf fang)
+ * handles the leszy, so levelling and shopping visibly pay off.
  * If you retune content/enemies.json and this fails, either the change is
  * intended (update the bands here) or it isn't.
  */
@@ -33,17 +37,18 @@ class MemoryStorage implements KeyValueStorage {
   }
 }
 
-type Strategy = (battle: Battle, tried: Map<string, Set<string>>) => PlayerAction;
+/** weapons: the player's battle weapons, equipped main weapon first. */
+type Strategy = (battle: Battle, tried: Map<string, Set<string>>, weapons: AttackDef[]) => PlayerAction;
 
-/** Always the sword at the first living enemy; herbs below 30% HP. */
-const naive: Strategy = (battle) => {
+/** Always the main weapon at the first living enemy; herbs below 30% HP. */
+const naive: Strategy = (battle, _tried, weapons) => {
   const p = battle.player;
   if (p.hp < p.maxHp * 0.3 && battle.itemCount("ziola") > 0) return { kind: "item", itemId: "ziola" };
-  return { kind: "attack", weaponId: "miecz", target: battle.enemies.findIndex((enemy) => enemy.alive) };
+  return { kind: "attack", weaponId: weapons[0].id, target: battle.enemies.findIndex((enemy) => enemy.alive) };
 };
 
 /** Probes untried damage types, then exploits revealed weaknesses. */
-const smart: Strategy = (battle, tried) => {
+const smart: Strategy = (battle, tried, weapons) => {
   const p = battle.player;
   if (p.hp < p.maxHp * 0.35 && battle.itemCount("ziola") > 0) return { kind: "item", itemId: "ziola" };
   const target = battle.enemies.findIndex((enemy) => enemy.alive);
@@ -52,7 +57,7 @@ const smart: Strategy = (battle, tried) => {
   tried.set(enemy.def.id, triedTypes);
   const known = enemy.weaknesses.filter((type): type is string => type !== undefined);
 
-  const weaponFor = (type: string) => ({ miecz: "miecz", luk: "luk" })[type as "miecz" | "luk"];
+  const weaponFor = (type: string) => weapons.find((weapon) => weapon.type === type)?.id;
   const skillFor = (type: string) =>
     ({ ogien: "pochodnia", zelazo: "podkowa", srebro: "srebrny-noz", swiatlo: "gromnica" })[
       type as "ogien" | "zelazo" | "srebro" | "swiatlo"
@@ -84,18 +89,37 @@ const smart: Strategy = (battle, tried) => {
     }
   }
   if (known.length > 0 && p.energy < 2) return { kind: "defend" };
-  return { kind: "attack", weaponId: "miecz", target };
+  return { kind: "attack", weaponId: weapons[0].id, target };
 };
 
-function winRate(enemyId: string, strategy: Strategy): number {
+type Character = (store: GameStore) => void;
+
+const freshLevel1: Character = () => {};
+
+/** Level 3 at full HP, wearing gear bought from the village kupiec. */
+const level3ShopGear: Character = (store) => {
+  store.update((state) => {
+    state.player.xp = LEVELS[2].xp;
+    state.player.gold = 1000;
+  });
+  for (const id of ["topor", "przeszywanica", "wilczy-kiel"]) expect(buy(store, "kupiec", id).ok).toBe(true);
+  equip(store, "topor");
+  store.update((state) => {
+    state.player.hp = 1000; // clamped to max HP by the battle setup
+  });
+};
+
+function winRate(enemyId: string, strategy: Strategy, character: Character = freshLevel1): number {
   let wins = 0;
   for (let seed = 1; seed <= RUNS; seed += 1) {
     const store = new GameStore(new MemoryStorage(), () => 1);
     ensureStarterKit(store);
-    const battle = new Battle(buildBattleSetup(enemyId, store.state), mulberry32(seed));
+    character(store);
+    const setup = buildBattleSetup(enemyId, store.state);
+    const battle = new Battle(setup, mulberry32(seed));
     battle.start();
     const tried = new Map<string, Set<string>>();
-    for (let turn = 0; turn < 200 && !battle.outcome; turn += 1) battle.act(strategy(battle, tried));
+    for (let turn = 0; turn < 200 && !battle.outcome; turn += 1) battle.act(strategy(battle, tried, setup.player.weapons));
     if (battle.outcome === "won") wins += 1;
   }
   return wins / RUNS;
@@ -121,5 +145,29 @@ describe("Area 1 balance (fresh level-1 character)", () => {
     expect(rates["boss-leszy"].smart).toBeGreaterThanOrEqual(0.2);
     expect(rates["boss-leszy"].smart).toBeLessThanOrEqual(0.75);
     expect(rates["boss-leszy"].naive).toBeLessThan(0.1);
+  });
+});
+
+/** Level 3 at full HP with only the starting gear, for comparison. */
+const level3StarterGear: Character = (store) => {
+  store.update((state) => {
+    state.player.xp = LEVELS[2].xp;
+    state.player.hp = 1000;
+  });
+};
+
+describe("Area 1 balance (level 3, shop gear)", () => {
+  const leszy = { naive: winRate("boss-leszy", naive, level3ShopGear), smart: winRate("boss-leszy", smart, level3ShopGear) };
+
+  it("prints the current win rates", () => {
+    console.table({
+      "boss-leszy, level 3 starter gear": { naive: winRate("boss-leszy", naive, level3StarterGear), smart: winRate("boss-leszy", smart, level3StarterGear) },
+      "boss-leszy, level 3 shop gear": leszy,
+    });
+  });
+
+  it("beats the leszy most of the time when using weaknesses", () => {
+    expect(leszy.smart).toBeGreaterThanOrEqual(0.7);
+    expect(leszy.naive).toBeLessThanOrEqual(leszy.smart);
   });
 });

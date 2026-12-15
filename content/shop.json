@@ -1,0 +1,45 @@
+{
+  "_notes": [
+    "Shops. stock: what the shop sells, at 'price' złoty. buys: what it buys and for how much.",
+    "Anything in stock can also be sold back at sellRate × its price (rounded down). Equipped items cannot be sold; take them off first.",
+    "Area 1 economy: ordinary fights pay 1–8 zł, the leszy 25–40 zł, listening duels pay złoty too. The axe is the key buy for the leszy (weak to topór).",
+    "Unsure: 'Sakiewka' (purse) as the label for carried money; 'Najpierw zdejmij ten przedmiot' for 'unequip it first'."
+  ],
+  "sellRate": 0.5,
+  "shops": [
+    {
+      "id": "kupiec",
+      "name": "Kupiec",
+      "stock": [
+        { "item": "ziola", "price": 8 },
+        { "item": "miod", "price": 12 },
+        { "item": "topor", "price": 45 },
+        { "item": "wlocznia", "price": 35 },
+        { "item": "kozuch", "price": 25 },
+        { "item": "przeszywanica", "price": 60 },
+        { "item": "wilczy-kiel", "price": 35 },
+        { "item": "jarzebina", "price": 40 }
+      ],
+      "buys": [
+        { "item": "miecz", "price": 15 },
+        { "item": "luk", "price": 15 },
+        { "item": "wilcza-skora", "price": 6 },
+        { "item": "iskra", "price": 8 },
+        { "item": "rybia-luska", "price": 7 },
+        { "item": "serce-debu", "price": 40 }
+      ]
+    }
+  ],
+  "labels": {
+    "buy": "Kup",
+    "sell": "Sprzedaj",
+    "purse": "Sakiewka",
+    "owned": "Masz",
+    "notEnoughGold": "Za mało złota",
+    "bought": "Kupiono",
+    "sold": "Sprzedano",
+    "unequipFirst": "Najpierw zdejmij ten przedmiot",
+    "nothingToSell": "Nie masz nic na sprzedaż",
+    "close": "Zamknij"
+  }
+}

@@ -1,0 +1,174 @@
+/* DOM panels over the game: shop and inventory (DomPanelScene). Builds on .challenge-layer and .panel. */
+
+.dom-panel {
+  width: min(640px, 100%);
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+
+.panel-header h2 {
+  margin: 0;
+}
+
+.panel-purse {
+  color: var(--gold);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.panel-subhead {
+  margin: 20px 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.item-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0f242b;
+}
+
+.item-info {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-info small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-info .slot-name {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+
+.item-owned {
+  font-style: italic;
+}
+
+.item-price {
+  min-width: 56px;
+  color: var(--gold);
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-price.too-dear {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.item-tag {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.item-empty {
+  color: var(--muted);
+}
+
+.panel-action {
+  min-width: 96px;
+  min-height: 44px;
+}
+
+.panel-message {
+  min-height: 1.4em;
+  margin: 14px 0 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.char-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+
+.char-level {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.char-level strong {
+  font-size: 22px;
+}
+
+.char-level small {
+  color: var(--muted);
+}
+
+.char-level .xp-track {
+  width: 100%;
+}
+
+.char-stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.char-stats dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.char-stats dd {
+  margin: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .char-sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .item-row {
+    flex-wrap: wrap;
+  }
+
+  .panel-action {
+    min-width: 84px;
+  }
+}

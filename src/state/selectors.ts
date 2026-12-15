@@ -1,17 +1,23 @@
+import { xpProgress } from "../progression/stats";
 import type { DeepReadonly } from "./GameStore";
 import type { SaveData, WordMastery } from "./save";
 import * as mastery from "../words/mastery";
 
 type State = DeepReadonly<SaveData>;
 
-export const XP_PER_LEVEL = 100;
-
+/** Level from xp, using the curve in content/progression.json. */
 export function level(state: State): number {
-  return 1 + Math.floor(state.player.xp / XP_PER_LEVEL);
+  return xpProgress(state.player.xp).level;
 }
 
+/** XP earned since the current level was reached. */
 export function xpIntoLevel(state: State): number {
-  return state.player.xp % XP_PER_LEVEL;
+  return xpProgress(state.player.xp).into;
+}
+
+/** XP between the current level and the next; undefined at the maximum level. */
+export function xpLevelSpan(state: State): number | undefined {
+  return xpProgress(state.player.xp).span;
 }
 
 export function isQuestDone(state: State, questId: string): boolean {
