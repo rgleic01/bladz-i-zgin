@@ -10,7 +10,7 @@ export type TaskContext = {
   /** Empty element to render the task's panel into. */
   root: HTMLElement;
   store: GameStore;
-  /** Adds XP/złoty to the player and shows a short notice. */
+  /** Adds XP/money (grosze) to the player and shows a short notice. */
   grant: (reward: { xp?: number; gold?: number }) => void;
   notify: (message: string) => void;
   /** Ends the challenge and returns to the scene below. Call once. */

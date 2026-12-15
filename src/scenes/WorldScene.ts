@@ -104,7 +104,7 @@ export class WorldScene extends Phaser.Scene {
     this.saveLocation(start);
     objects.filter((object) => object.type !== "spawn" && object.type !== "enemy").forEach((object) => this.addObjectMarker(object));
 
-    // Your corpse rises as an upiór where you died (failed Nawia trial), carrying your złoty.
+    // Your corpse rises as an upiór where you died (failed Nawia trial), carrying your grosze.
     const corpse = readCorpse(gameStore.state.flags);
     const enemyObjects =
       corpse && corpse.mapKey === this.mapKey

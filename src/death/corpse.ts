@@ -15,8 +15,8 @@ export function readCorpse(flags: Readonly<Record<string, unknown>>): Corpse | u
 }
 
 /**
- * Failed Nawia trial: the carried złoty stays with the corpse where the player died.
- * An older corpse is replaced, so its złoty is lost for good. Returns that lost amount.
+ * Failed Nawia trial: the carried grosze stays with the corpse where the player died.
+ * An older corpse is replaced, so its grosze are lost for good. Returns that lost amount.
  */
 export function dropGold(state: SaveData, at: { mapKey: string; x: number; y: number }): number {
   const lost = readCorpse(state.flags)?.gold ?? 0;
@@ -29,7 +29,7 @@ export function dropGold(state: SaveData, at: { mapKey: string; x: number; y: nu
   return lost;
 }
 
-/** The upiór is beaten: the złoty comes back. Returns the amount. */
+/** The upiór is beaten: the grosze come back. Returns the amount. */
 export function recoverGold(state: SaveData): number {
   const corpse = readCorpse(state.flags);
   delete state.flags[CORPSE_FLAG];

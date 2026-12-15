@@ -1,3 +1,4 @@
+import { formatMoney } from "../ui/money";
 import { itemById } from "../battle/content";
 import { DEFAULT_SHOP_ID, shopById, shopLabels, type ShopContent } from "../progression/content";
 import { buy, sell, sellable, type ActionResult } from "../progression/inventory";
@@ -50,7 +51,7 @@ export class ShopScene extends DomPanelScene<ShopStartData> {
     const panel = el("section", "panel shop-panel");
 
     const header = el("header", "panel-header");
-    header.append(el("h2", undefined, shop.name), el("span", "panel-purse", `${shopLabels.purse}: ${state.player.gold} zł`));
+    header.append(el("h2", undefined, shop.name), el("span", "panel-purse", `${shopLabels.purse}: ${formatMoney(state.player.gold)}`));
     panel.append(header);
 
     const tabs = el("div", "panel-tabs");
@@ -71,7 +72,7 @@ export class ShopScene extends DomPanelScene<ShopStartData> {
         const owned = state.inventory[entry.item] ?? 0;
         const affordable = state.player.gold >= entry.price;
         list.append(
-          this.row(item.name, itemSummary(item), owned > 0 ? `${shopLabels.owned}: ${owned}` : "", `${entry.price} zł`, !affordable,
+          this.row(item.name, itemSummary(item), owned > 0 ? `${shopLabels.owned}: ${owned}` : "", formatMoney(entry.price), !affordable,
             actionButton(shopLabels.buy, () => this.report(buy(gameStore, shop.id, entry.item), shopLabels.bought, item.name), {
               secondary: !affordable,
             })),
@@ -84,7 +85,7 @@ export class ShopScene extends DomPanelScene<ShopStartData> {
         const item = itemById.get(entry.itemId);
         if (!item) continue;
         list.append(
-          this.row(item.name, itemSummary(item), `${shopLabels.owned}: ${entry.count}`, `${entry.price} zł`, false,
+          this.row(item.name, itemSummary(item), `${shopLabels.owned}: ${entry.count}`, formatMoney(entry.price), false,
             // Equipped gear stays clickable so the player learns why it can't be sold.
             actionButton(shopLabels.sell, () => this.report(sell(gameStore, shop.id, entry.itemId), shopLabels.sold, item.name), {
               secondary: entry.equipped,

@@ -1,3 +1,4 @@
+import { formatMoney } from "./ui/money";
 import Phaser from "phaser";
 import { encounters, questById, quests } from "./challenge/content";
 import { BattleScene } from "./scenes/BattleScene";
@@ -55,7 +56,7 @@ function refreshHud(): void {
   levelText.textContent = `Poziom ${level()}`;
   xpText.textContent = span === undefined ? `${state.player.xp} XP` : `${currentXp} / ${span} XP`;
   xpBar.style.width = span === undefined ? "100%" : `${(currentXp / span) * 100}%`;
-  goldText.textContent = `${state.player.gold} zł`;
+  goldText.textContent = formatMoney(state.player.gold);
 }
 
 function renderQuestList(): void {

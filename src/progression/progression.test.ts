@@ -172,7 +172,7 @@ describe("equipment", () => {
 });
 
 describe("shop", () => {
-  it("buys with złoty and refuses when the purse is too light", () => {
+  it("buys with grosze and refuses when the purse is too light", () => {
     const store = newStore(50);
     expect(buy(store, SHOP, "topor")).toEqual({ ok: true });
     expect(store.state.player.gold).toBe(5);

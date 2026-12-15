@@ -1,8 +1,8 @@
 {
   "_notes": [
-    "Shops. stock: what the shop sells, at 'price' złoty. buys: what it buys and for how much.",
+    "Shops. stock: what the shop sells, at 'price' grosze. buys: what it buys and for how much.",
     "Anything in stock can also be sold back at sellRate × its price (rounded down). Equipped items cannot be sold; take them off first.",
-    "Area 1 economy: ordinary fights pay 1–8 zł, the leszy 25–40 zł, listening duels pay złoty too. The axe is the key buy for the leszy (weak to topór).",
+    "Area 1 economy: ordinary fights pay 1–8 gr, the leszy 25–40 gr, listening duels pay grosze too. The axe is the key buy for the leszy (weak to topór).",
     "Unsure: 'Sakiewka' (purse) as the label for carried money; 'Najpierw zdejmij ten przedmiot' for 'unequip it first'."
   ],
   "sellRate": 0.5,
@@ -35,7 +35,7 @@
     "sell": "Sprzedaj",
     "purse": "Sakiewka",
     "owned": "Masz",
-    "notEnoughGold": "Za mało złota",
+    "notEnoughGold": "Za mało pieniędzy",
     "bought": "Kupiono",
     "sold": "Sprzedano",
     "unequipFirst": "Najpierw zdejmij ten przedmiot",

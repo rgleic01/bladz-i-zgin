@@ -1,0 +1,9 @@
+{
+  "_notes": [
+    "The game's money is the grosz (pl. grosze/groszy), minted in Kraków from the 14th century, well before the złoty. Amounts are always shown with the abbreviation, so no number agreement is needed (2 grosze / 5 groszy).",
+    "In code the amount is still called 'gold' (SaveData.player.gold); only the display changes here."
+  ],
+  "reviewed": false,
+  "name": "grosz",
+  "short": "gr"
+}

@@ -1,3 +1,4 @@
+import { formatMoney } from "../ui/money";
 import { gainXp } from "../progression/stats";
 import Phaser from "phaser";
 import { parseChallengeId } from "../challenge/registry";
@@ -69,7 +70,7 @@ export class ChallengeScene extends Phaser.Scene {
             gainXp(state, xp);
             state.player.gold += gold;
           });
-          const parts = [xp ? `+${xp} XP` : "", gold ? `+${gold} zł` : ""].filter(Boolean).join(", ");
+          const parts = [xp ? `+${xp} XP` : "", gold ? `+${formatMoney(gold)}` : ""].filter(Boolean).join(", ");
           if (parts) emit(this.game, "ui:notice", parts);
           if (!saved) emit(this.game, "ui:notice", "Nie udało się zapisać postępu w tej przeglądarce.");
         },

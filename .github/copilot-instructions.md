@@ -9,7 +9,7 @@ Tone: grim Slavic folk horror (upiory, strzygi, leszy, bagna, mgła). Atmospheri
 planning any feature. Work on one roadmap item at a time and tick it off when done.
 
 ## Design pillars (summary; details in ROADMAP.md)
-1. Language = power: most złoty, XP and good gear come from language quests.
+1. Language = power: most money (grosze), XP and good gear come from language quests.
 2. Listening first: at least half of all language tasks are listening. Transcripts are a resource.
 3. Battles are pure RPG with no language inside them.
 4. Enemies are visible in the world. No random encounters.

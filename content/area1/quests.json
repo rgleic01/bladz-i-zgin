@@ -1,13 +1,13 @@
 {
   "_notes": [
     "Area 1 'Wieś i Puszcza' (B1) language quests. Schema and quest flow: content/area1/README.md.",
-    "Story: Bartek the woodcutter went into the forest on Tuesday at dawn to fell the old oak where the leszy lives, and never came back. The player learns the village rules (a1-q1, a1-q2), learns the forest paths (a1-q3), pieces together what Bartek did (a1-q4), and finds his letter, which reveals that the leszy fears fire and iron (a1-q5).",
-    "Timeline used in all texts: Monday evening Bartek drinks at the inn; Tuesday at dawn he gets his axe sharpened and leaves; the player arrives three days later (Friday). Keep new content consistent with this.",
+    "Story: Jan the woodcutter went into the forest on Tuesday at dawn to fell the old oak where the leszy lives, and never came back. The player learns the village rules (a1-q1, a1-q2), learns the forest paths (a1-q3), pieces together what Jan did (a1-q4), and finds his letter, which reveals that the leszy fears fire and iron (a1-q5).",
+    "Timeline used in all texts: Monday evening Jan drinks at the inn; Tuesday at dawn he gets his axe sharpened and leaves; the player arrives three days later (Friday). Keep new content consistent with this.",
     "Questions: answers[0] is always the correct answer (the panel shuffles, as in content/quests.json). Listening questions are in English (like content/encounters.json) so they test listening, not reading; reading questions are in Polish (like content/quests.json). Every question has an English 'explanation' shown after answering.",
     "pass = number of correct answers needed to complete the step. Failing lets the player retry the same step (replay audio, slower speed, transcript later).",
     "Map coordinates are tiles (x, y) from content/maps/README.md. Targets for 'directions' steps are deliberately NOT marked in the world; wrongTargets are places a player who misheard would plausibly go.",
     "No line uses a gendered form for the player (silent protagonist).",
-    "Rewards: language quests give 145 złoty and 195 XP in total (plus bonuses and the gate challenge in gate.json), against roughly 80 XP and 50 złoty from all Area 1 battles. Pillar 1: language is the main source of money and XP."
+    "Rewards: language quests give 145 grosze and 195 XP in total (plus bonuses and the gate challenge in gate.json), against roughly 80 XP and 50 grosze from all Area 1 battles. Pillar 1: language is the main source of money and XP."
   ],
   "proposedItems": {
     "_note": "Items these quests hand out that do not exist in content/items.json yet. The developer should add them there (kinds 'charm' and 'quest' are new). Names are Polish UI text.",
@@ -15,7 +15,7 @@
       { "id": "podkowa", "name": "Podkowa na szczęście", "kind": "charm", "_design": "Charm slot. Suggestion: +damage with the żelazo element, or +1 shield damage against boss-leszy. Ties to the starting skill 'Żelazna podkowa'.", "price": 20 },
       { "id": "koszyk", "name": "Koszyk zielarki", "kind": "quest" },
       { "id": "dziurawiec", "name": "Dziurawiec", "kind": "quest" },
-      { "id": "list-bartka", "name": "List Bartka", "kind": "quest", "_design": "Should be re-readable from the inventory or quest log (reading content is in a1-q5)." }
+      { "id": "list-jana", "name": "List Jana", "kind": "quest", "_design": "Should be re-readable from the inventory or quest log (reading content is in a1-q5)." }
     ]
   },
   "quests": [
@@ -27,7 +27,7 @@
       "taskType": "dialogue",
       "skill": "listening",
       "level": "B1",
-      "summary": "First quest, starts automatically when the player talks to the sołtys. He explains what is wrong in the forest, that Bartek is missing, and that the guard won't open the gate without his permission. Four comprehension questions. Teaches: time expressions (od miesiąca, trzy dni temu), the conditional (gdybym był… bym…).",
+      "summary": "First quest, starts automatically when the player talks to the sołtys. He explains what is wrong in the forest, that Jan is missing, and that the guard won't open the gate without his permission. Four comprehension questions. Teaches: time expressions (od miesiąca, trzy dni temu), the conditional (gdybym był… bym…).",
       "requires": { "quests": [], "flags": [] },
       "steps": [
         {
@@ -45,8 +45,8 @@
             {
               "id": "a1-q1-02",
               "voice": "old-man",
-              "text": "Od miesiąca w lesie dzieje się coś złego. Wilki podchodzą pod samą palisadę, a nocą nad bagnami widać błędne ogniki. Trzy dni temu Bartek, nasz drwal, poszedł do puszczy po drewno i do dziś nie wrócił.",
-              "en": "For a month something evil has been happening in the forest. Wolves come right up to the palisade, and at night you can see will-o'-the-wisps over the marshes. Three days ago Bartek, our woodcutter, went into the forest for wood and still hasn't come back.",
+              "text": "Od miesiąca w lesie dzieje się coś złego. Wilki podchodzą pod samą palisadę, a nocą nad bagnami widać błędne ogniki. Trzy dni temu Jan, nasz drwal, poszedł do puszczy po drewno i do dziś nie wrócił.",
+              "en": "For a month something evil has been happening in the forest. Wolves come right up to the palisade, and at night you can see will-o'-the-wisps over the marshes. Three days ago Jan, our woodcutter, went into the forest for wood and still hasn't come back.",
               "reviewed": false
             },
             {
@@ -86,7 +86,7 @@
                 "He understands them",
                 "He thinks they are cowards",
                 "He thinks the road is safe again",
-                "He blames them for what happened to Bartek"
+                "He blames them for what happened to Jan"
               ],
               "explanation": "„Trudno im się dziwić” = it's hard to be surprised at them, i.e. you can hardly blame them. He is on their side.",
               "keyPhrase": "trudno im się dziwić"
@@ -96,7 +96,7 @@
               "lang": "en",
               "prompt": "How is Kasia different from the sołtys?",
               "answers": [
-                "She still believes Bartek will come back",
+                "She still believes Jan will come back",
                 "She has lost hope, just like him",
                 "She wants to go into the forest herself",
                 "She blames the sołtys for closing the gate"
@@ -107,7 +107,7 @@
             {
               "id": "a1-q1-qc",
               "lang": "en",
-              "prompt": "Why isn't the sołtys searching for Bartek himself?",
+              "prompt": "Why isn't the sołtys searching for Jan himself?",
               "answers": [
                 "He is too old for it",
                 "The guard won't let him out",
@@ -133,7 +133,7 @@
           ]
         }
       ],
-      "rewards": { "zloty": 15, "xp": 25, "items": [] },
+      "rewards": { "money": 15, "xp": 25, "items": [] },
       "onComplete": { "setFlags": [], "startQuests": ["a1-q2"] },
       "reviewed": false
     },
@@ -145,7 +145,7 @@
       "taskType": "reading",
       "skill": "reading",
       "level": "B1",
-      "summary": "Read the sołtys's notice on the notice board by the well (17,13), answer 4 questions, then report back to the sołtys, who gives permission to leave (flag a1-gate-open). The notice contains the village rules and hints used later (iron knife, the bog, wolf pelts, Bartek last seen on Tuesday morning). Teaches: notice register (passive-ish 'będzie zamykana', 'niech + 3rd person', 'nie wolno', 'kto…, ten…').",
+      "summary": "Read the sołtys's notice on the notice board by the well (17,13), answer 4 questions, then report back to the sołtys, who gives permission to leave (flag a1-gate-open). The notice contains the village rules and hints used later (iron knife, the bog, wolf pelts, Jan last seen on Tuesday morning). Teaches: notice register (passive-ish 'będzie zamykana', 'niech + 3rd person', 'nie wolno', 'kto…, ten…').",
       "requires": { "quests": ["a1-q1"], "flags": [] },
       "steps": [
         {
@@ -156,8 +156,8 @@
           "reading": {
             "title": "Ogłoszenie sołtysa",
             "level": "B1",
-            "text": "Mieszkańcy wsi i podróżni!\n\nDo odwołania brama w palisadzie będzie zamykana o zachodzie słońca i otwierana dopiero o świcie. Kto zostanie po zmroku za palisadą, musi radzić sobie sam. Strażnik nie otworzy nikomu, nawet jeśli usłyszy znajomy głos.\n\nDo puszczy nie wolno chodzić w pojedynkę. Kto musi iść po drewno albo zioła, niech weźmie ze sobą drugą osobę i żelazny nóż.\n\nNikt nie powinien zbliżać się do bagna w głębi puszczy. Woda jest tam głęboka, a mgła gęsta nawet w południe.\n\nZa każdą wilczą skórę kupiec Dobiesław zapłaci uczciwą cenę.\n\nKto widział drwala Bartka po wtorkowym poranku, niech przyjdzie do mnie. Czeka nagroda.\n\nSołtys Wojciech",
-            "en": "Villagers and travellers! Until further notice the gate in the palisade will be closed at sunset and opened only at dawn. Anyone who stays outside the palisade after dark must fend for themselves. The guard will open to no one, even if he hears a familiar voice. Nobody may go into the forest alone. Whoever has to go for wood or herbs should take a second person and an iron knife. Nobody should go near the bog deep in the forest. The water there is deep, and the mist is thick even at noon. The merchant Dobiesław will pay a fair price for every wolf pelt. Whoever has seen Bartek the woodcutter after Tuesday morning should come to me. A reward awaits. Sołtys Wojciech",
+            "text": "Mieszkańcy wsi i podróżni!\n\nDo odwołania brama w palisadzie będzie zamykana o zachodzie słońca i otwierana dopiero o świcie. Kto zostanie po zmroku za palisadą, musi radzić sobie sam. Strażnik nie otworzy nikomu, nawet jeśli usłyszy znajomy głos.\n\nDo puszczy nie wolno chodzić w pojedynkę. Kto musi iść po drewno albo zioła, niech weźmie ze sobą drugą osobę i żelazny nóż.\n\nNikt nie powinien zbliżać się do bagna w głębi puszczy. Woda jest tam głęboka, a mgła gęsta nawet w południe.\n\nZa każdą wilczą skórę kupiec Dobiesław zapłaci uczciwą cenę.\n\nKto widział drwala Jana po wtorkowym poranku, niech przyjdzie do mnie. Czeka nagroda.\n\nSołtys Wojciech",
+            "en": "Villagers and travellers! Until further notice the gate in the palisade will be closed at sunset and opened only at dawn. Anyone who stays outside the palisade after dark must fend for themselves. The guard will open to no one, even if he hears a familiar voice. Nobody may go into the forest alone. Whoever has to go for wood or herbs should take a second person and an iron knife. Nobody should go near the bog deep in the forest. The water there is deep, and the mist is thick even at noon. The merchant Dobiesław will pay a fair price for every wolf pelt. Whoever has seen Jan the woodcutter after Tuesday morning should come to me. A reward awaits. Sołtys Wojciech",
             "_note": "Text uses \\n\\n for paragraphs; the reading panel must render line breaks. „będzie zamykana / otwierana” (passive future, imperfective because it is a repeated action) is deliberate; please check it reads naturally in a notice.",
             "glossary": [
               { "form": "Do odwołania", "base": "do odwołania", "english": "until further notice" },
@@ -214,14 +214,14 @@
               {
                 "id": "a1-q2-qd",
                 "lang": "pl",
-                "prompt": "Co wiadomo o Bartku z ogłoszenia?",
+                "prompt": "Co wiadomo o Janie z ogłoszenia?",
                 "answers": [
                   "Ostatni raz widziano go we wtorek rano",
                   "Wrócił do wsi we wtorek wieczorem",
                   "We wtorek rano poszedł na bagno",
                   "We wtorek sprzedał kupcowi wilcze skóry"
                 ],
-                "explanation": "The sołtys asks for anyone who saw Bartek „po wtorkowym poranku” (after Tuesday morning), so Tuesday morning is the last time anyone is known to have seen him. The notice says nothing about where he went."
+                "explanation": "The sołtys asks for anyone who saw Jan „po wtorkowym poranku” (after Tuesday morning), so Tuesday morning is the last time anyone is known to have seen him. The notice says nothing about where he went."
               }
             ]
           }
@@ -241,7 +241,7 @@
           ]
         }
       ],
-      "rewards": { "zloty": 20, "xp": 30, "items": [] },
+      "rewards": { "money": 20, "xp": 30, "items": [] },
       "onComplete": { "setFlags": ["a1-gate-open"], "startQuests": [] },
       "reviewed": false
     },
@@ -397,20 +397,20 @@
           ]
         }
       ],
-      "rewards": { "zloty": 30, "xp": 40, "items": [{ "item": "ziola", "count": 3 }] },
-      "perfectBonus": { "zloty": 10, "xp": 10, "_note": "No wrong targets and no transcript used, in both directions steps." },
+      "rewards": { "money": 30, "xp": 40, "items": [{ "item": "ziola", "count": 3 }] },
+      "perfectBonus": { "money": 10, "xp": 10, "_note": "No wrong targets and no transcript used, in both directions steps." },
       "onComplete": { "setFlags": [], "startQuests": [] },
       "reviewed": false
     },
     {
       "id": "a1-q4",
-      "title": "Ostatni wieczór Bartka",
-      "titleEn": "Bartek's last evening",
+      "title": "Ostatni wieczór Jana",
+      "titleEn": "Jan's last evening",
       "giver": "karczmarz",
       "taskType": "dialogue",
       "skill": "listening",
       "level": "B1",
-      "summary": "Investigation in two voiced dialogues. The innkeeper tells what Bartek said on Monday evening (2 questions); he sends you to the blacksmith, who sharpened Bartek's axe on Tuesday at dawn and tells you where the old oak is (2 questions). Then take the horseshoe Bartek left on the anvil (charm reward). Teaches: past tense narration, reported speech (mówili mu, żeby nie ruszał…), aspect (wypić, naostrzyć, zostawić).",
+      "summary": "Investigation in two voiced dialogues. The innkeeper tells what Jan said on Monday evening (2 questions); he sends you to the blacksmith, who sharpened Jan's axe on Tuesday at dawn and tells you where the old oak is (2 questions). Then take the horseshoe Jan left on the anvil (charm reward). Teaches: past tense narration, reported speech (mówili mu, żeby nie ruszał…), aspect (wypić, naostrzyć, zostawić).",
       "requires": { "quests": ["a1-q2"], "flags": [] },
       "steps": [
         {
@@ -421,8 +421,8 @@
             {
               "id": "a1-q4-01",
               "voice": "man-deep",
-              "text": "Bartek? Siedział tu w poniedziałek wieczorem, o, przy tym stole pod oknem. Wypił więcej niż zwykle i mówił za głośno.",
-              "en": "Bartek? He sat here on Monday evening, there, at that table under the window. He drank more than usual and talked too loudly.",
+              "text": "Jan? Siedział tu w poniedziałek wieczorem, o, przy tym stole pod oknem. Wypił więcej niż zwykle i mówił za głośno.",
+              "en": "Jan? He sat here on Monday evening, there, at that table under the window. He drank more than usual and talked too loudly.",
               "reviewed": false
             },
             {
@@ -435,8 +435,8 @@
             {
               "id": "a1-q4-03",
               "voice": "man-deep",
-              "text": "Starzy ludzie mówili mu, żeby nie ruszał tego dębu, bo tam mieszka leszy. A Bartek tylko się śmiał. Powiedział, że leszy to bajka dla dzieci.",
-              "en": "The old folk told him not to touch that oak, because the leszy lives there. And Bartek just laughed. He said the leszy was a fairy tale for children.",
+              "text": "Starzy ludzie mówili mu, żeby nie ruszał tego dębu, bo tam mieszka leszy. A Jan tylko się śmiał. Powiedział, że leszy to bajka dla dzieci.",
+              "en": "The old folk told him not to touch that oak, because the leszy lives there. And Jan just laughed. He said the leszy was a fairy tale for children.",
               "_note": "The leszy as guardian of the forest who punishes those who harm it is a well-known Slavic belief. Linking him to one specific oak is our invention.",
               "reviewed": false
             },
@@ -464,7 +464,7 @@
             {
               "id": "a1-q4-qa",
               "lang": "en",
-              "prompt": "Why did Bartek want to cut down the old oak?",
+              "prompt": "Why did Jan want to cut down the old oak?",
               "answers": [
                 "To sell the timber in town and buy Kasia a house of her own",
                 "To build Kasia a new house out of its wood",
@@ -477,14 +477,14 @@
             {
               "id": "a1-q4-qb",
               "lang": "en",
-              "prompt": "How did Bartek react to the old people's warning?",
+              "prompt": "How did Jan react to the old people's warning?",
               "answers": [
                 "He laughed it off: to him the leszy was a children's story",
                 "He promised them he would leave the oak alone",
                 "He got angry and left the inn",
                 "He asked the innkeeper whether the story was true"
               ],
-              "explanation": "„Bartek tylko się śmiał. Powiedział, że leszy to bajka dla dzieci” = he just laughed and said the leszy was a fairy tale for children.",
+              "explanation": "„Jan tylko się śmiał. Powiedział, że leszy to bajka dla dzieci” = he just laughed and said the leszy was a fairy tale for children.",
               "keyPhrase": "tylko się śmiał"
             }
           ]
@@ -532,14 +532,14 @@
             {
               "id": "a1-q4-qc",
               "lang": "en",
-              "prompt": "What does the horseshoe story tell you about Bartek?",
+              "prompt": "What does the horseshoe story tell you about Jan?",
               "answers": [
                 "He went into the forest without the iron charm meant to protect him",
                 "He took the horseshoe with him for luck",
                 "The blacksmith forgot to give him the horseshoe",
                 "Someone took the horseshoe from the anvil"
               ],
-              "explanation": "„Zostawił ją na kowadle. Leży tam do dziś” = he left it on the anvil, and it's still there. So Bartek went without it.",
+              "explanation": "„Zostawił ją na kowadle. Leży tam do dziś” = he left it on the anvil, and it's still there. So Jan went without it.",
               "keyPhrase": "zostawił ją na kowadle"
             },
             {
@@ -566,15 +566,15 @@
             {
               "id": "a1-q4-08",
               "voice": "man-gruff",
-              "text": "Weź tę podkowę. Bartek jej nie chciał, a tobie może uratuje skórę.",
-              "en": "Take the horseshoe. Bartek didn't want it, and it might save your skin.",
+              "text": "Weź tę podkowę. Jan jej nie chciał, a tobie może uratuje skórę.",
+              "en": "Take the horseshoe. Jan didn't want it, and it might save your skin.",
               "_note": "„uratować komuś skórę” (save someone's skin): I believe this is idiomatic in Polish („ratować skórę”); please check.",
               "reviewed": false
             }
           ]
         }
       ],
-      "rewards": { "zloty": 30, "xp": 40, "items": [{ "item": "podkowa", "count": 1 }] },
+      "rewards": { "money": 30, "xp": 40, "items": [{ "item": "podkowa", "count": 1 }] },
       "onComplete": { "setFlags": [], "startQuests": ["a1-q5"] },
       "reviewed": false
     },
@@ -586,14 +586,14 @@
       "taskType": "reading",
       "skill": "reading",
       "level": "B1",
-      "summary": "In the wolves' clearing, the dead tree (25,13) hides a letter Bartek wrote to Kasia on birch bark. Read it (4 questions), then bring it to the sołtys, who gives you his old axe. The letter tells you the leszy fears fire and iron (its battle weaknesses are ogień, żelazo, topór): language = power. Teaches: past narration with aspect (chodzę w kółko / pobiegłem), 'gdybym nie wrócił', letter conventions (capitalised Ciebie/Twój).",
+      "summary": "In the wolves' clearing, the dead tree (25,13) hides a letter Jan wrote to Kasia on birch bark. Read it (4 questions), then bring it to the sołtys, who gives you his old axe. The letter tells you the leszy fears fire and iron (its battle weaknesses are ogień, żelazo, topór): language = power. Teaches: past narration with aspect (chodzę w kółko / pobiegłem), 'gdybym nie wrócił', letter conventions (capitalised Ciebie/Twój).",
       "requires": { "quests": ["a1-q4"], "flags": ["a1-gate-open"] },
       "steps": [
         {
           "id": "find",
           "kind": "pickup",
           "at": { "map": "forest", "x": 25, "y": 13, "object": "dead tree in the wolves' clearing" },
-          "givesItem": "list-bartka",
+          "givesItem": "list-jana",
           "foundText": "W dziupli suchego drzewa coś bieleje. To kawałek brzozowej kory, zapisany węglem.",
           "foundTextEn": "Something white shows in the hollow of the dead tree. It's a piece of birch bark, written on with charcoal.",
           "_note": "foundText is narration, not voiced. „coś bieleje” (something shows white) is a natural literary verb; gloss it if shown.",
@@ -605,16 +605,16 @@
         {
           "id": "read",
           "kind": "read",
-          "at": { "item": "list-bartka" },
+          "at": { "item": "list-jana" },
           "pass": 3,
           "reading": {
-            "title": "List Bartka",
+            "title": "List Jana",
             "level": "B1",
-            "text": "Kasiu,\n\npiszę węglem na korze brzozy, bo nie mam nic innego. Dobrze, że ksiądz nauczył mnie kiedyś pisać. Nie wiem, czy ten list do Ciebie dotrze.\n\nOd trzech dni chodzę w kółko. Każda ścieżka prowadzi mnie z powrotem do tego samego suchego drzewa. Wczoraj usłyszałem Twój głos za krzakami. Wołałaś mnie po imieniu, ale kiedy tam pobiegłem, nikogo nie było. Teraz wiem, że to nie byłaś Ty.\n\nTen stary dąb ma serce. Kiedy uderzyłem w niego siekierą, z kory popłynął czerwony sok, a cały las zaczął szumieć, chociaż nie było wiatru.\n\nSłyszałem kiedyś, że trzeba założyć ubranie na lewą stronę, żeby leszy przestał zwodzić człowieka. Spróbuję jutro o świcie. Gdybym nie wrócił, nie szukaj mnie w puszczy. Ogień i żelazo – tylko tego on się boi. Żałuję, że nie wziąłem podkowy od Bogdana.\n\nTwój Bartek",
-            "en": "Kasia, I'm writing with charcoal on birch bark, because I have nothing else. Good thing the priest once taught me to write. I don't know if this letter will reach you. For three days I've been walking in circles. Every path leads me back to the same dead tree. Yesterday I heard your voice behind the bushes. You were calling my name, but when I ran there, nobody was there. Now I know it wasn't you. That old oak has a heart. When I struck it with my axe, red sap flowed from the bark, and the whole forest began to rustle, though there was no wind. I once heard that you have to put your clothes on inside out to make the leszy stop leading a person astray. I'll try tomorrow at dawn. If I don't come back, don't look for me in the forest. Fire and iron – that's all he fears. I regret not taking the horseshoe from Bogdan. Your Bartek",
+            "text": "Kasiu,\n\npiszę węglem na korze brzozy, bo nie mam nic innego. Dobrze, że ksiądz nauczył mnie kiedyś pisać. Nie wiem, czy ten list do Ciebie dotrze.\n\nOd trzech dni chodzę w kółko. Każda ścieżka prowadzi mnie z powrotem do tego samego suchego drzewa. Wczoraj usłyszałem Twój głos za krzakami. Wołałaś mnie po imieniu, ale kiedy tam pobiegłem, nikogo nie było. Teraz wiem, że to nie byłaś Ty.\n\nTen stary dąb ma serce. Kiedy uderzyłem w niego siekierą, z kory popłynął czerwony sok, a cały las zaczął szumieć, chociaż nie było wiatru.\n\nSłyszałem kiedyś, że trzeba założyć ubranie na lewą stronę, żeby leszy przestał zwodzić człowieka. Spróbuję jutro o świcie. Gdybym nie wrócił, nie szukaj mnie w puszczy. Ogień i żelazo – tylko tego on się boi. Żałuję, że nie wziąłem podkowy od Bogdana.\n\nTwój Jan",
+            "en": "Kasia, I'm writing with charcoal on birch bark, because I have nothing else. Good thing the priest once taught me to write. I don't know if this letter will reach you. For three days I've been walking in circles. Every path leads me back to the same dead tree. Yesterday I heard your voice behind the bushes. You were calling my name, but when I ran there, nobody was there. Now I know it wasn't you. That old oak has a heart. When I struck it with my axe, red sap flowed from the bark, and the whole forest began to rustle, though there was no wind. I once heard that you have to put your clothes on inside out to make the leszy stop leading a person astray. I'll try tomorrow at dawn. If I don't come back, don't look for me in the forest. Fire and iron – that's all he fears. I regret not taking the horseshoe from Bogdan. Your Jan",
             "_note": [
-              "Folklore: the leszy leading people in circles, and wearing clothes inside out to break the spell, are well-known East/West Slavic beliefs (best documented for the Russian leshy). Presented as something Bartek 'heard', not as fact. Please confirm you're happy with it for a Polish setting.",
-              "Fire and iron as the leszy's fears is a game rule (matches enemies.json weaknesses), framed as Bartek's belief.",
+              "Folklore: the leszy leading people in circles, and wearing clothes inside out to break the spell, are well-known East/West Slavic beliefs (best documented for the Russian leshy). Presented as something Jan 'heard', not as fact. Please confirm you're happy with it for a Polish setting.",
+              "Fire and iron as the leszy's fears is a game rule (matches enemies.json weaknesses), framed as Jan's belief.",
               "A literate woodcutter is unusual for medieval Poland; the letter explains it (the priest taught him). Birch bark as writing material is historically attested in medieval Novgorod, not specifically Poland; plausible enough for a desperate man in a forest.",
               "Capitalised Ciebie/Twój/Ty in a letter follows Polish letter convention. Opening „Kasiu,” followed by a lowercase first word is also standard."
             ],
@@ -638,7 +638,7 @@
               {
                 "id": "a1-q5-qa",
                 "lang": "pl",
-                "prompt": "Dlaczego Bartek nie może wrócić do wsi?",
+                "prompt": "Dlaczego Jan nie może wrócić do wsi?",
                 "answers": [
                   "Bo każda ścieżka prowadzi go w to samo miejsce",
                   "Bo zgubił siekierę przy starym dębie",
@@ -650,19 +650,19 @@
               {
                 "id": "a1-q5-qb",
                 "lang": "pl",
-                "prompt": "Kto naprawdę wołał Bartka zza krzaków?",
+                "prompt": "Kto naprawdę wołał Jana zza krzaków?",
                 "answers": [
                   "Ktoś albo coś, co udawało głos Kasi",
                   "Kasia, która przyszła go szukać",
                   "Ksiądz, który szukał go w lesie",
-                  "Nikt – Bartkowi tylko się to przyśniło"
+                  "Nikt – Janowi tylko się to przyśniło"
                 ],
                 "explanation": "The voice sounded like Kasia's (Twój głos), but nobody was there, and he writes „to nie byłaś Ty” (it wasn't you). So something imitated her. He heard it awake, so it was not a dream."
               },
               {
                 "id": "a1-q5-qc",
                 "lang": "pl",
-                "prompt": "Co Bartek ma na myśli, kiedy pisze, że dąb „ma serce”?",
+                "prompt": "Co Jan ma na myśli, kiedy pisze, że dąb „ma serce”?",
                 "answers": [
                   "Że dąb jest żywy, a las czuje, kiedy ktoś go rani",
                   "Że dąb jest najstarszym drzewem w puszczy",
@@ -674,7 +674,7 @@
               {
                 "id": "a1-q5-qd",
                 "lang": "pl",
-                "prompt": "O co Bartek prosi Kasię?",
+                "prompt": "O co Jan prosi Kasię?",
                 "answers": [
                   "Żeby nie szukała go w puszczy, jeśli on nie wróci",
                   "Żeby przyniosła mu do lasu ogień i żelazo",
@@ -690,7 +690,7 @@
           "id": "report",
           "kind": "talk",
           "npc": "soltys",
-          "takesItem": "list-bartka",
+          "takesItem": "list-jana",
           "lines": [
             {
               "id": "a1-q5-01",
@@ -709,9 +709,9 @@
           ]
         }
       ],
-      "rewards": { "zloty": 50, "xp": 60, "items": [{ "item": "topor", "count": 1 }] },
+      "rewards": { "money": 50, "xp": 60, "items": [{ "item": "topor", "count": 1 }] },
       "onComplete": { "setFlags": ["a1-letter-read"], "startQuests": [] },
-      "_note": "Design: the axe (topór) is also sold by the kupiec for 35 zł. Giving it here means a player who does the language quests reaches the boss with a weapon that hits a weakness.",
+      "_note": "Design: the axe (topór) is also sold by the kupiec for 35 gr. Giving it here means a player who does the language quests reaches the boss with a weapon that hits a weakness.",
       "reviewed": false
     }
   ]

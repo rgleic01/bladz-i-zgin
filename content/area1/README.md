@@ -11,19 +11,19 @@ Every item is `"reviewed": false` until Rob has checked the Polish.
 | `gate.json` | The gate challenge "Próba mgły": intro/outro lines, draw rules, and a bank of 34 items |
 
 ## Story in one paragraph
-Bartek, the village woodcutter, got drunk at the inn on Monday evening and boasted that he would fell the
+Jan, the village woodcutter, got drunk at the inn on Monday evening and boasted that he would fell the
 old oak where the leszy lives. On Tuesday at dawn he had his axe sharpened, left behind the horseshoe the
 blacksmith gave him, and went into the forest. The player arrives three days later. Through the quests
-the player learns the village rules, learns the forest paths, works out what Bartek did, and finds his letter.
+the player learns the village rules, learns the forest paths, works out what Jan did, and finds his letter.
 The letter reveals that the leszy fears **fire and iron**, which are its battle weaknesses. After the
-leszy falls, a mist blocks the way to the marshes. Bartek's tracks lead there (a hook for Area 2).
+leszy falls, a mist blocks the way to the marshes. Jan's tracks lead there (a hook for Area 2).
 
 ## Quest flow
 
 ```
 a1-q1 Złe czasy (sołtys, listening)
   └─► a1-q2 Ogłoszenie przy studni (notice board, reading) ──► flag a1-gate-open (strażnik lets you out)
-        └─► a1-q4 Ostatni wieczór Bartka (karczmarz → kowal, listening) ──► item podkowa
+        └─► a1-q4 Ostatni wieczór Jana (karczmarz → kowal, listening) ──► item podkowa
               └─► a1-q5 List na korze brzozy (forest dead tree, reading; then sołtys) ──► item topor
 a1-q1 └─► a1-q3 Ziele spod kamiennej figury (zielarka, spoken directions; forest part needs a1-gate-open)
 
@@ -36,13 +36,13 @@ gate passed ──► flag a1-gate-passed ──► exit to-bagna unlocks
 | `a1-q1` Złe czasy | sołtys | voiced dialogue + 4 questions | listening | sołtys's house |
 | `a1-q2` Ogłoszenie przy studni | sołtys | read a notice + 4 questions | reading | notice board (17,13) |
 | `a1-q3` Ziele spod kamiennej figury | zielarka | follow spoken directions (2 legs) | listening | graves (3,24); forest figure (12,5) |
-| `a1-q4` Ostatni wieczór Bartka | karczmarz | 2 voiced dialogues + 2+2 questions | listening | karczma, forge, anvil (6,18) |
+| `a1-q4` Ostatni wieczór Jana | karczmarz | 2 voiced dialogues + 2+2 questions | listening | karczma, forge, anvil (6,18) |
 | `a1-q5` List na korze brzozy | (found) → sołtys | read a letter + 4 questions | reading | forest dead tree (25,13) |
 | `a1-gate` Próba mgły | mist | mixed review, 10 items | 6 of 10 listening | forest exit (43,6) |
 
 3 of the 5 quests are listening, and the gate is 60% listening, so the "at least half" rule from pillar 2 holds.
-Rewards: quests give 145 złoty and 195 XP in total (plus 10/10 bonus), the gate gives 60 złoty and 80 XP.
-All Area 1 battles give roughly 80 XP and 50 złoty. The good gear (podkowa, topór) comes from quests (pillar 1).
+Rewards: quests give 145 grosze and 195 XP in total (plus 10/10 bonus), the gate gives 60 grosze and 80 XP.
+All Area 1 battles give roughly 80 XP and 50 grosze. The good gear (podkowa, topór) comes from quests (pillar 1).
 
 ## Schema
 
@@ -101,8 +101,8 @@ A quest is `available` when its `requires` are met and it has not started.
     "summary": "English design summary",
     "requires": { "quests": ["…"], "flags": ["…"] },
     "steps": [ step, … ],                 // played in order
-    "rewards": { "zloty": 15, "xp": 25, "items": [ { "item": "ziola", "count": 3 } ] },
-    "perfectBonus": { "zloty": 10, "xp": 10 },     // optional
+    "rewards": { "money": 15, "xp": 25, "items": [ { "item": "ziola", "count": 3 } ] },
+    "perfectBonus": { "money": 10, "xp": 10 },     // optional
     "onComplete": { "setFlags": ["…"], "startQuests": ["…"] },
     "reviewed": false } ] }
 ```
@@ -152,9 +152,9 @@ On fail: retry straight away with a new draw; missed items feed word mastery (an
 5. **Interactable world tiles**: the quests need interaction at the notice board (17,13), grave (3,24) and the other graves, anvil (6,18), forest figure sides (10,5)/(12,5), dead tree (25,13). Either Tiled objects (e.g. a new `interact` class with an `id` property) or coordinate checks from the content. The map README says unknown classes are rejected, so a new class needs adding to the loader.
 6. **Exit gating**: the strażnik's `blocksExit` on `to-forest`; the `to-bagna` exit opens only with `a1-gate-passed`.
 7. **Gate challenge task**: draw by type, score, intro/outro lines, rewards, retry.
-8. **Items**: add `podkowa` (new kind `charm`), and quest items `koszyk`, `dziurawiec`, `list-bartka` (new kind `quest`, not sellable) to `content/items.json`. `list-bartka` should be re-readable from the inventory.
+8. **Items**: add `podkowa` (new kind `charm`), and quest items `koszyk`, `dziurawiec`, `list-jana` (new kind `quest`, not sellable) to `content/items.json`. `list-jana` should be re-readable from the inventory.
 9. **Quest log**: list titles (`title`, with `titleEn` as a hint), current step, and replay of the step's voiced lines (essential for `directions`).
-10. **Rewards**: grant złoty/XP/items on quest completion; one-off (no farming by replaying).
+10. **Rewards**: grant grosze/XP/items on quest completion; one-off (no farming by replaying).
 11. **Map tweaks (optional, for Rob)**: same neutral herb prop on both sides of the forest figure (10,5) and (12,5), so the right one can't be picked by sight; an old oak in the leszy's clearing; no visible basket at the grave. `ognik` exists in `enemies.json` but is not placed on the forest map; the texts mention ogniki over the marsh, so one by the bog would fit.
 
 ## Conventions for adding content

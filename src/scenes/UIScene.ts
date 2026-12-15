@@ -4,7 +4,7 @@ import { SceneKey } from "./keys";
 
 /**
  * HUD drawn above the World at screen scale (its camera is not zoomed).
- * Runs in parallel with World. Level/XP/złoty are still in the DOM header for now;
+ * Runs in parallel with World. Level/XP/grosze are still in the DOM header for now;
  * they move here once the central game state exists.
  */
 export class UIScene extends Phaser.Scene {

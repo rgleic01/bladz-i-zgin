@@ -1,3 +1,4 @@
+import { formatMoney } from "../ui/money";
 import { itemById, STAT_KEYS, type ItemContent } from "../battle/content";
 import { progressionLabels } from "../progression/content";
 import { equip, unequip, useItem, type ActionResult } from "../progression/inventory";
@@ -40,7 +41,7 @@ export class InventoryScene extends DomPanelScene {
     const panel = el("section", "panel inventory-panel");
 
     const header = el("header", "panel-header");
-    header.append(el("h2", undefined, labels.title), el("span", "panel-purse", `${state.player.gold} zł`));
+    header.append(el("h2", undefined, labels.title), el("span", "panel-purse", formatMoney(state.player.gold)));
     panel.append(header);
 
     // Level, XP and stats.

@@ -534,7 +534,7 @@
     "lines": [
       {
         "id": "bies-01",
-        "text": "Słuchaj, nie będę owijał w bawełnę. Masz długi, masz dzieci, dach ci przecieka. A ja mam rozwiązanie. Podpiszesz dziś, to do żniw jesteś czysty. Odsetki? Jakie tam odsetki. Ja liczę w latach, nie w złotówkach.",
+        "text": "Słuchaj, nie będę owijał w bawełnę. Masz długi, masz dzieci, dach ci przecieka. A ja mam rozwiązanie. Podpiszesz dziś, to do żniw jesteś czysty. Odsetki? Jakie tam odsetki. Ja liczę w latach, nie w groszach.",
         "question": "What will the deal actually cost you?",
         "options": [
           "Nothing, since there's no interest",
@@ -543,8 +543,8 @@
           "The repairs to your roof"
         ],
         "answer": "Years of your life",
-        "explanation": "„Ja liczę w latach, nie w złotówkach” = I count in years, not in złoty. „Jakie tam odsetki” = interest? what interest (brushing the question off). „Do żniw jesteś czysty” = you'll be debt-free by harvest. „Nie będę owijał w bawełnę” = I won't beat around the bush.",
-        "keyPhrase": "Ja liczę w latach, nie w złotówkach",
+        "explanation": "„Ja liczę w latach, nie w groszach” = I count in years, not in coins (grosze). „Jakie tam odsetki” = interest? what interest (brushing the question off). „Do żniw jesteś czysty” = you'll be debt-free by harvest. „Nie będę owijał w bawełnę” = I won't beat around the bush.",
+        "keyPhrase": "Ja liczę w latach, nie w groszach",
         "glossary": [
           {
             "form": "owijał w bawełnę",

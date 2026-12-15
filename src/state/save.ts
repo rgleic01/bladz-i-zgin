@@ -42,9 +42,9 @@ export type SaveData = {
     xp: number;
     hp: number;
     stats: { maxHp: number; attack: number; defence: number; speed: number };
-    /** Złoty carried (lost to the upiór on a failed death trial). */
+    /** Grosze carried (lost to the upiór on a failed death trial). */
     gold: number;
-    /** Złoty banked in the skarbiec (never lost). */
+    /** Grosze banked in the skarbiec (never lost). */
     banked: number;
   };
   /** itemId → count. */

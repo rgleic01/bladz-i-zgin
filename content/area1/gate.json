@@ -4,7 +4,7 @@
     "Each attempt draws a fresh set from the bank: 6 listening + 2 vocab + 2 grammar = 10 items, pass with 8 correct (80%, ROADMAP). Listening is always the majority (pillar 2).",
     "Items reuse Area 1 vocabulary and structures: directions and imperatives, time expressions (o świcie, po zmroku, trzy dni temu), the conditional (gdybym…), aspect pairs (pić/wypić, ostrzyć/naostrzyć), 'nie wolno', 'niech', przy/za/do + case.",
     "answers[0] is the correct answer; the panel shuffles. Listening and vocab answers are in English; grammar answers are Polish forms.",
-    "Listening lines are standalone (not tied to the quest timeline), but use the same world: the gate, the bog, the forge, Bartek and Kasia. Mist voices deliberately borrow the villagers' voices, which is meant to be unsettling.",
+    "Listening lines are standalone (not tied to the quest timeline), but use the same world: the gate, the bog, the forge, Jan and Kasia. Mist voices deliberately borrow the villagers' voices, which is meant to be unsettling.",
     "No line uses a gendered form for the player."
   ],
   "id": "a1-gate",
@@ -25,7 +25,7 @@
     "_design": "No penalty beyond time: the player can retry at once with a new draw. Every missed item's keyPhrase / word goes into word mastery (and into Weles's death trial).",
     "retry": "immediate"
   },
-  "rewards": { "zloty": 60, "xp": 80, "items": [{ "item": "miod", "count": 2 }] },
+  "rewards": { "money": 60, "xp": 80, "items": [{ "item": "miod", "count": 2 }] },
   "intro": [
     {
       "id": "a1-gate-intro-01",
@@ -107,15 +107,15 @@
       "line": {
         "id": "a1-gate-l03",
         "voice": "man-deep",
-        "text": "Gdybym wiedział, że Bartek pójdzie sam, zatrzymałbym go siłą.",
-        "en": "If I had known Bartek would go alone, I'd have stopped him by force."
+        "text": "Gdybym wiedział, że Jan pójdzie sam, zatrzymałbym go siłą.",
+        "en": "If I had known Jan would go alone, I'd have stopped him by force."
       },
       "prompt": "What does the speaker tell us?",
       "answers": [
-        "He didn't know Bartek was going alone",
-        "He tried to stop Bartek by force",
-        "He went part of the way with Bartek",
-        "He knew Bartek's plan but said nothing"
+        "He didn't know Jan was going alone",
+        "He tried to stop Jan by force",
+        "He went part of the way with Jan",
+        "He knew Jan's plan but said nothing"
       ],
       "explanation": "„Gdybym wiedział…, zatrzymałbym go” is an unreal conditional: he did NOT know, so he did NOT stop him.",
       "keyPhrase": "Gdybym wiedział",
@@ -329,19 +329,19 @@
       "line": {
         "id": "a1-gate-l14",
         "voice": "man",
-        "text": "Za trzy skóry dam ci dwanaście złotych. Za cztery piętnaście, ani grosza więcej.",
-        "en": "For three pelts I'll give you twelve złoty. For four, fifteen, not a grosz more."
+        "text": "Za trzy skóry dam ci dwanaście groszy. Za cztery piętnaście, ani grosza więcej.",
+        "en": "For three pelts I'll give you twelve grosze. For four, fifteen, not a grosz more."
       },
       "prompt": "How much will he pay for four pelts?",
       "answers": [
-        "15 złoty",
-        "12 złoty",
-        "16 złoty",
-        "20 złoty"
+        "15 groszy",
+        "12 groszy",
+        "16 groszy",
+        "20 groszy"
       ],
       "explanation": "„Za cztery piętnaście” = for four, fifteen. Twelve (dwanaście) is the price for three.",
       "keyPhrase": "Za cztery piętnaście",
-      "_note": "Uses grosz as the small coin. Historically the grosz predates the złoty in Poland, so it is fine as flavour.",
+      "_note": "Money is the grosz everywhere (content/currency.json).",
       "reviewed": false
     },
     {
@@ -357,7 +357,7 @@
       "type": "vocab",
       "prompt": "Co znaczy „o świcie”?",
       "answers": ["at dawn", "at dusk", "at noon", "at midnight"],
-      "explanation": "Świt = dawn. Bartek came to the forge „we wtorek o świcie”. Dusk is „zmrok”.",
+      "explanation": "Świt = dawn. Jan came to the forge „we wtorek o świcie”. Dusk is „zmrok”.",
       "reviewed": false
     },
     {
@@ -382,7 +382,7 @@
       "type": "vocab",
       "prompt": "Co znaczy „kowadło”?",
       "answers": ["anvil", "hammer", "horseshoe", "forge"],
-      "explanation": "Bartek left the horseshoe „na kowadle” (on the anvil). Hammer = młot, horseshoe = podkowa, forge = kuźnia.",
+      "explanation": "Jan left the horseshoe „na kowadle” (on the anvil). Hammer = młot, horseshoe = podkowa, forge = kuźnia.",
       "reviewed": false
     },
     {
@@ -390,7 +390,7 @@
       "type": "vocab",
       "prompt": "Co znaczy „zwodzić”?",
       "answers": ["to lead astray", "to call out", "to follow", "to frighten"],
-      "explanation": "„Żeby leszy przestał zwodzić człowieka” (Bartek's letter).",
+      "explanation": "„Żeby leszy przestał zwodzić człowieka” (Jan's letter).",
       "reviewed": false
     },
     {
@@ -406,7 +406,7 @@
       "type": "vocab",
       "prompt": "Co znaczy „założyć ubranie na lewą stronę”?",
       "answers": ["to put clothes on inside out", "to put clothes on back to front", "to put clothes on the left side", "to put on someone else's clothes"],
-      "explanation": "Na lewą stronę = inside out (Bartek's letter). Back to front is „tył na przód”.",
+      "explanation": "Na lewą stronę = inside out (Jan's letter). Back to front is „tył na przód”.",
       "reviewed": false
     },
     {
@@ -414,7 +414,7 @@
       "type": "vocab",
       "prompt": "Co znaczy „dziupla”?",
       "answers": ["a hollow in a tree", "a root", "bark", "a branch"],
-      "explanation": "Bartek's letter was hidden „w dziupli suchego drzewa”. Bark = kora, root = korzeń, branch = gałąź.",
+      "explanation": "Jan's letter was hidden „w dziupli suchego drzewa”. Bark = kora, root = korzeń, branch = gałąź.",
       "reviewed": false
     },
     {
@@ -492,8 +492,8 @@
     {
       "id": "a1-gate-g08",
       "type": "grammar",
-      "prompt": "Kto widział Bartka, niech ___ do mnie.",
-      "promptEn": "Whoever has seen Bartek should come to me.",
+      "prompt": "Kto widział Jana, niech ___ do mnie.",
+      "promptEn": "Whoever has seen Jan should come to me.",
       "answers": ["przyjdzie", "przyjdź", "przyjść", "przyszedł"],
       "explanation": "„Niech” + 3rd person present/future form: niech przyjdzie. „Przyjdź” is the 2nd person imperative.",
       "reviewed": false
@@ -501,8 +501,8 @@
     {
       "id": "a1-gate-g09",
       "type": "grammar",
-      "prompt": "Bartek nie wziął ___ .",
-      "promptEn": "Bartek didn't take the horseshoe.",
+      "prompt": "Jan nie wziął ___ .",
+      "promptEn": "Jan didn't take the horseshoe.",
       "answers": ["podkowy", "podkowę", "podkową", "podkowie"],
       "explanation": "After a negated verb the direct object goes into the genitive: wziął podkowę → nie wziął podkowy.",
       "reviewed": false
@@ -510,8 +510,8 @@
     {
       "id": "a1-gate-g10",
       "type": "grammar",
-      "prompt": "Od trzech dni Bartek ___ w kółko.",
-      "promptEn": "For three days Bartek has been walking in circles.",
+      "prompt": "Od trzech dni Jan ___ w kółko.",
+      "promptEn": "For three days Jan has been walking in circles.",
       "answers": ["chodzi", "chodził", "pójdzie", "poszedł"],
       "explanation": "„Od trzech dni” + an action still going on now takes the present tense in Polish: chodzi (English uses 'has been walking').",
       "_note": "„chodził” is possible in a past-tense narrative („Od trzech dni chodził w kółko, kiedy…”), so the English promptEn pins it to the present. Check that the item is fair.",

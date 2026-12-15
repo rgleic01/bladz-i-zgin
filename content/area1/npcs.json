@@ -5,7 +5,7 @@
     "The player is a silent protagonist. No line uses a gendered form for the player (no 'byłeś/byłaś', 'gotów/gotowa', 'sam/sama'), so no player-gender setting is needed yet. Keep it that way or add textF variants.",
     "'en' is a review/transcript aid, not shown by default.",
     "states: checked top to bottom, first match wins; when no state matches, the NPC says a random ambient line.",
-    "Personal names (Wojciech, Dobiesław, Maciej, Bogdan, Dobrawa, Jaśko, Bartek, Kasia, Mikołaj) are invented, chosen to sound old-Polish. Złoty as currency is anachronistic for an early-medieval setting (it dates from the late 15th–16th century); accepted as a game convention."
+    "Personal names (Wojciech, Dobiesław, Maciej, Bogdan, Dobrawa, Zbyszko, Jan, Kasia, Mikołaj) are invented, chosen to sound old-Polish. Money is the grosz (content/currency.json). Jan (the missing woodcutter) was renamed from Bartek at Rob's request; the guard was renamed from Jaśko to Zbyszko because Jaśko is a diminutive of Jan."
   ],
   "voices": {
     "old-man": "elderly male, slow, tired (sołtys)",
@@ -78,9 +78,9 @@
             {
               "id": "a1-soltys-st-02",
               "voice": "old-man",
-              "text": "Las ucichł pierwszy raz od miesiąca. Strażnik mówi, że ślady Bartka prowadzą na wschód, w stronę bagien. Jeśli tam pójdziesz, uważaj na siebie.",
-              "en": "The forest has gone quiet for the first time in a month. The guard says Bartek's tracks lead east, towards the marshes. If you go there, take care.",
-              "_note": "Design hook: Bartek's fate is left open and points to Area 2 (Bagna). Change freely.",
+              "text": "Las ucichł pierwszy raz od miesiąca. Strażnik mówi, że ślady Jana prowadzą na wschód, w stronę bagien. Jeśli tam pójdziesz, uważaj na siebie.",
+              "en": "The forest has gone quiet for the first time in a month. The guard says Jan's tracks lead east, towards the marshes. If you go there, take care.",
+              "_note": "Design hook: Jan's fate is left open and points to Area 2 (Bagna). Change freely.",
               "reviewed": false
             }
           ]
@@ -143,8 +143,8 @@
         "cantAfford": {
           "id": "a1-kupiec-shop-poor",
           "voice": "man",
-          "text": "Za mało złotych. Wróć, jak uzbierasz więcej.",
-          "en": "Not enough złoty. Come back when you've saved up more.",
+          "text": "Za mało pieniędzy. Wróć, jak uzbierasz więcej.",
+          "en": "Not enough money. Come back when you've saved up more.",
           "reviewed": false
         },
         "leave": {
@@ -168,7 +168,7 @@
       "name": "Karczmarz Maciej",
       "voice": "man-deep",
       "map": "village",
-      "role": "Innkeeper. Gives a1-q4 (what happened to Bartek). Later: tavern rumours (Phase 4).",
+      "role": "Innkeeper. Gives a1-q4 (what happened to Jan). Later: tavern rumours (Phase 4).",
       "ambient": [
         {
           "id": "a1-karczmarz-amb-01",
@@ -181,8 +181,8 @@
         {
           "id": "a1-karczmarz-amb-02",
           "voice": "man-deep",
-          "text": "Od kiedy Bartek zniknął, ludzie piją więcej, a płacą mniej.",
-          "en": "Since Bartek disappeared, people drink more and pay less.",
+          "text": "Od kiedy Jan zniknął, ludzie piją więcej, a płacą mniej.",
+          "en": "Since Jan disappeared, people drink more and pay less.",
           "reviewed": false
         },
         {
@@ -211,8 +211,8 @@
             {
               "id": "a1-karczmarz-st-01",
               "voice": "man-deep",
-              "text": "Idź do kowala. Jeśli ktoś wie, co Bartek zrobił we wtorek rano, to właśnie on.",
-              "en": "Go to the blacksmith. If anyone knows what Bartek did on Tuesday morning, it's him.",
+              "text": "Idź do kowala. Jeśli ktoś wie, co Jan zrobił we wtorek rano, to właśnie on.",
+              "en": "Go to the blacksmith. If anyone knows what Jan did on Tuesday morning, it's him.",
               "reviewed": false
             }
           ]
@@ -317,7 +317,7 @@
     },
     {
       "id": "straznik",
-      "name": "Strażnik Jaśko",
+      "name": "Strażnik Zbyszko",
       "voice": "guard",
       "map": "village",
       "role": "Gate guard at the east palisade gate (34,14). Blocks the exit to the forest until flag a1-gate-open.",

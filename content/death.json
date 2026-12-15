@@ -1,7 +1,7 @@
 {
   "_notes": [
     "Death (\"Zgiń\"): losing a battle takes the player to Nawia, where Weles tests their listening on lines with words they recently missed.",
-    "Pass: wake at the last kapliczka with everything. Fail: the złoty you carried stays with your corpse at the place you died, and it rises as an upiór; beat it to recover the złoty. Dying again first loses that złoty for good. Banked złoty (skarbiec) is never at risk.",
+    "Pass: wake at the last kapliczka with everything. Fail: the grosze you carried stay with your corpse at the place you died, and it rises as an upiór; beat it to recover them. Dying again first loses them for good. Banked grosze (skarbiec) is never at risk.",
     "trial.lines: how many listening lines Weles plays. trial.hp: points to win (a right answer deals 2, or 1 after buying the transcript early); 4 = two clean right answers.",
     "Labels avoid gendered past-tense verbs (player gender is a later setting). {gold} is replaced with a number.",
     "Unsure: 'odsyła cię z powrotem' vs 'odprawia cię'; whether 'rozsypuje się w proch' is the natural collocation for a destroyed upiór."
@@ -15,9 +15,9 @@
   "upiorEnemy": "upior",
   "labels": {
     "trialPassed": "Weles odsyła cię do świata żywych. Budzisz się przy kapliczce.",
-    "trialFailed": "Twoje złoto zostało przy ciele, a ciało wstaje jako upiór.",
+    "trialFailed": "Twoja sakiewka została przy ciele, a ciało wstaje jako upiór.",
     "noTrial": "Weles przygląda ci się w milczeniu i odsyła cię z powrotem.",
-    "goldRecovered": "Upiór rozsypuje się w proch. Odzyskujesz {gold} zł.",
-    "goldLost": "Złoto przy twoim dawnym ciele przepadło na zawsze."
+    "goldRecovered": "Upiór rozsypuje się w proch. Odzyskujesz {gold} gr.",
+    "goldLost": "Sakiewka przy twoim dawnym ciele przepadła na zawsze."
   }
 }

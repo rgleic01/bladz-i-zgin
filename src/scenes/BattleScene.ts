@@ -1,3 +1,4 @@
+import { formatMoney } from "../ui/money";
 import Phaser from "phaser";
 import { battleContent, battleSpriteSheets, damageTypeById, itemById, type BattleLabels, type SpriteRef } from "../battle/content";
 import { Battle, type ActorRef, type BattleEvent, type PlayerAction } from "../battle/engine";
@@ -546,7 +547,7 @@ export class BattleScene extends Phaser.Scene {
     const title = { won: this.labels.won, lost: this.labels.lost, fled: this.labels.fled }[result.outcome];
     const lines: string[] = [];
     if (result.outcome === "won") {
-      lines.push(`${this.labels.reward}: +${result.xp} XP, +${result.gold} zł`);
+      lines.push(`${this.labels.reward}: +${result.xp} XP, +${formatMoney(result.gold)}`);
       const loot = Object.entries(result.loot).map(([id, count]) => `${itemById.get(id)?.name ?? id}${count > 1 ? ` ×${count}` : ""}`);
       if (loot.length > 0) lines.push(`${this.labels.loot}: ${loot.join(", ")}`);
     }

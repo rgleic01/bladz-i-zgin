@@ -7,7 +7,7 @@ quests and open-world activities, and the language work is what makes you strong
 
 ## Design pillars (read before every feature)
 
-1. **Language = power.** Most złoty, XP and all good gear come from language quests.
+1. **Language = power.** Most money (grosze), XP and all good gear come from language quests.
    Battles give little XP and some loot. You cannot grind past the language.
 2. **Listening first.** At least half of all language tasks are listening tasks.
    NPCs are voiced. Text transcripts are a resource, not a default.
@@ -64,7 +64,7 @@ Battle (inspired by classic JRPG "weakness / break" systems; use our own names a
 Progression
 - [x] Levels and stats (HP, attack, defence, speed)
       → XP curve + base stats per level in `content/progression.json`; `src/progression/stats.ts` derives level and effective stats (level + equipped bonuses) from xp. Level-up raises current HP by the max HP gained and shows "Poziom X!" on the battle result.
-- [x] Inventory + equipment (weapon, armour, charm), shop in the village (prices in złoty)
+- [x] Inventory + equipment (weapon, armour, charm), shop in the village (prices in grosze)
       → Bonuses in `content/items.json`, kupiec stock/prices in `content/shop.json`, actions in `src/progression/inventory.ts`, panels `ShopScene`/`InventoryScene` (I in the world; `?shop`, `?inventory`). Weapon rule: you attack with the EQUIPPED weapon; the bow is a sidearm, always usable if owned, never equipped. Buying armour/charm for an empty slot equips it. Equipped items can't be sold.
 - [ ] Quest log
 
@@ -81,11 +81,11 @@ Death ("Zgiń")
 - [x] On death: player enters Nawia; Weles offers a listening trial built from recently missed words
       → `src/death/`, `content/death.json`. Challenge `nawia:trial`: a listening duel with lines that contain recently missed words (then due, then any met words); no trial for a player who has met no words.
 - [x] Pass → respawn at last kapliczka with everything
-- [x] Fail → respawn at last kapliczka; carried złoty stays with the corpse, which rises as an upiór
-      at the death spot (stats scaled from the player's gear); defeat it to recover the złoty;
-      die again first → złoty lost permanently
+- [x] Fail → respawn at last kapliczka; carried grosze stay with the corpse, which rises as an upiór
+      at the death spot (stats scaled from the player's gear); defeat it to recover the grosze;
+      die again first → grosze lost permanently
       → Corpse kept in flag `corpse`; upiór enemy `upior` has fixed stats for now (scaling from gear: TODO once equipment lands).
-- [ ] Skarbiec in the village: bank złoty to protect it
+- [ ] Skarbiec in the village: bank grosze to protect them
 - [ ] XP, items and quest progress are never lost
 
 ## Phase 2: Real audio
