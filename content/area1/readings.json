@@ -1,1 +1,2418 @@
-{ "reviewed": false, "_notes": ["Notice-board and found readings (schema: SIDE.md)."], "board": { "perRun": 4 }, "readings": [] }
+{
+  "reviewed": false,
+  "_notes": [
+    "Notice-board and found readings (schema: SIDE.md). 13 board readings (notices, chronicle entries, songs) and 7 chest finds (letters, herbal, bestiary, legend, diary).",
+    "Board texts mix seasons (harvest, Corpus Christi, St Bartholomew's fair); four are drawn at random per run, so two may sit together that do not match the same week.",
+    "Recurring invented minor names: widow Marta and her son Staszek, old Marcin (charcoal burner, storyteller), Zalesie (a neighbouring village), carpenter Grzegorz, miller Wawrzyniec, farmer Piotr."
+  ],
+  "board": {
+    "perRun": 4
+  },
+  "readings": [
+    {
+      "id": "a1-r-song-01",
+      "kind": "song",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 18
+      },
+      "reviewed": false,
+      "_note": "Song verses are my own, in a folk style (loose rhymes boru/wieczoru, końca/słońca, lesie/niesie). Check the verse reads naturally.",
+      "reading": {
+        "title": "Lament pastuszka",
+        "level": "B1",
+        "text": "Mały Staszek, pastuszek z końca wsi, od trzech dni śpiewa przy studni tę samą piosenkę. Ksiądz ją spisał, bo chłopiec nie umie pisać.\n\nPasłem owce nad strumykiem,\npod olchami, w zimnym cieniu.\nZasnąłem z pasterskim kijem\nna mchu, przy szarym kamieniu.\n\nPrzyszła mgła od strony boru,\nbiała, cicha i bez końca.\nWołałem je do wieczoru,\naż nie było widać słońca.\n\nSłyszałem dzwonek z daleka,\ngdzieś za dębem, w ciemnym lesie.\nCzy to moja owca czeka,\nczy coś innego dzwonek niesie?\n\nZginęło pięć owiec: cztery białe i jedna czarna z rozdartym uchem. Tylko czarna miała dzwonek na szyi. Kto je znajdzie, niech przyprowadzi je do chaty wdowy Marty, matki Staszka. Wdowa nie ma pieniędzy na nagrodę, ale obiecuje upiec dla znalazcy bochenek chleba.",
+        "en": "Little Staszek, the shepherd boy from the end of the village, has been singing the same song by the well for three days. The priest wrote it down, because the boy cannot write.\n\nI grazed the sheep by the stream, / under the alders, in the cold shade. / I fell asleep with my shepherd's staff / on the moss, by a grey stone.\n\nThe mist came from the pine forest, / white, silent and endless. / I called them until evening, / until the sun could no longer be seen.\n\nI heard a bell far away, / somewhere beyond the oak, in the dark forest. / Is it my sheep waiting, / or is something else carrying the bell?\n\nFive sheep are lost: four white and one black with a torn ear. Only the black one had a bell round its neck. Whoever finds them, let them bring them to the hut of the widow Marta, Staszek's mother. The widow has no money for a reward, but promises to bake a loaf of bread for the finder.",
+        "glossary": [
+          {
+            "form": "pastuszek",
+            "base": "pastuszek",
+            "english": "shepherd boy"
+          },
+          {
+            "form": "spisał",
+            "base": "spisywać / spisać",
+            "english": "to write down"
+          },
+          {
+            "form": "olchami",
+            "base": "olcha",
+            "english": "alder (tree)"
+          },
+          {
+            "form": "Zasnąłem",
+            "base": "zasypiać / zasnąć",
+            "english": "to fall asleep"
+          },
+          {
+            "form": "boru",
+            "base": "bór",
+            "english": "(pine) forest"
+          },
+          {
+            "form": "dzwonek",
+            "base": "dzwonek",
+            "english": "(small) bell"
+          },
+          {
+            "form": "rozdartym",
+            "base": "rozdarty",
+            "english": "torn"
+          },
+          {
+            "form": "wdowy",
+            "base": "wdowa",
+            "english": "widow"
+          },
+          {
+            "form": "upiec",
+            "base": "piec / upiec",
+            "english": "to bake"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-song-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego piosenkę zapisał ksiądz, a nie Staszek?",
+            "answers": [
+              "Bo Staszek nie potrafi pisać",
+              "Bo Staszek nie pamięta wszystkich słów",
+              "Bo ksiądz chciał nauczyć Staszka pisać",
+              "Bo Staszek śpiewa ją tylko w kościele"
+            ],
+            "explanation": "The text says „chłopiec nie umie pisać” (the boy cannot write), so someone else had to write the song down.",
+            "keyPhrase": "chłopiec nie umie pisać"
+          },
+          {
+            "id": "a1-r-song-01-q2",
+            "lang": "pl",
+            "prompt": "Jak doszło do tego, że owce zginęły?",
+            "answers": [
+              "Pastuszek zasnął, a potem nadeszła gęsta mgła",
+              "Pastuszek zasnął, a owce przeszły na drugi brzeg strumyka",
+              "Mgła nadeszła, kiedy pastuszek prowadził owce do lasu",
+              "Pastuszek usłyszał dzwonek i poszedł za nim do lasu"
+            ],
+            "explanation": "First „Zasnąłem… na mchu” (I fell asleep on the moss), then „Przyszła mgła od strony boru” (the mist came from the forest). He called the sheep until evening, but they did not come back.",
+            "keyPhrase": "Przyszła mgła od strony boru"
+          },
+          {
+            "id": "a1-r-song-01-q3",
+            "lang": "pl",
+            "prompt": "Czego boi się pastuszek w ostatniej zwrotce?",
+            "answers": [
+              "Że to nie owca dzwoni dzwonkiem w lesie",
+              "Że czarna owca zgubiła dzwonek w lesie",
+              "Że nie znajdzie drogi do starego dębu",
+              "Że owce zostaną w lesie do wieczoru"
+            ],
+            "explanation": "Only the black sheep had the bell, but he asks „czy coś innego dzwonek niesie?” (or is something else carrying the bell?). He fears something in the forest is using the bell to lure him.",
+            "keyPhrase": "czy coś innego dzwonek niesie?"
+          },
+          {
+            "id": "a1-r-song-01-q4",
+            "lang": "pl",
+            "prompt": "Na co może liczyć osoba, która przyprowadzi owce?",
+            "answers": [
+              "Na świeży chleb od wdowy",
+              "Na kilka groszy od wdowy",
+              "Na piosenkę zaśpiewaną przez Staszka",
+              "Na nagrodę od sołtysa"
+            ],
+            "explanation": "„Wdowa nie ma pieniędzy na nagrodę, ale obiecuje upiec dla znalazcy bochenek chleba”: no money, but a loaf of bread.",
+            "keyPhrase": "nie ma pieniędzy na nagrodę"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-01",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 18
+      },
+      "reviewed": false,
+      "_note": "Prices are invented for the game, not historical. „garniec” is an old volume measure; check it reads naturally with honey.",
+      "reading": {
+        "title": "Dzień targowy",
+        "level": "B1",
+        "text": "W najbliższą sobotę na placu przy studni odbędzie się dzień targowy. Stragany można rozstawiać od świtu, a handel kończy się, kiedy zadzwoni dzwon na nieszpory.\n\nKupiec Dobiesław ogłasza ceny na ten dzień. Bochenek chleba kosztuje jeden grosz, a garniec miodu sześć groszy. Za kurę trzeba zapłacić trzy grosze, a za tuzin jaj jeden grosz. Sól jest w tym roku droga: woreczek kosztuje cztery grosze, bo wozy z solą rzadko docierają do nas przez puszczę.\n\nKto chce sprzedać własne towary, płaci sołtysowi dwa grosze za miejsce. Wdowy i sieroty nie płacą nic.\n\nPrzypominamy, że na targu nie wolno sprzedawać mięsa zwierząt znalezionych martwych w lesie. W zeszłym miesiącu dwie rodziny ciężko zachorowały po takim zakupie.\n\nNie wolno też płacić monetami znalezionymi w lesie albo przy bagnie. Ksiądz mówi, że takie pieniądze przynoszą nieszczęście, i kupiec ich nie przyjmie.",
+        "en": "Next Saturday there will be a market day on the square by the well. Stalls may be set up from dawn, and trading ends when the bell rings for vespers.\n\nThe merchant Dobiesław announces the prices for the day. A loaf of bread costs one grosz and a pot of honey six grosze. A hen costs three grosze, a dozen eggs one grosz. Salt is dear this year: a small bag costs four grosze, because salt carts rarely get through the forest to us.\n\nAnyone who wants to sell their own goods pays the sołtys two grosze for a place. Widows and orphans pay nothing.\n\nWe remind you that the meat of animals found dead in the forest may not be sold at the market. Last month two families fell seriously ill after such a purchase.\n\nNor may anyone pay with coins found in the forest or by the bog. The priest says such money brings misfortune, and the merchant will not accept it.",
+        "glossary": [
+          {
+            "form": "Stragany",
+            "base": "stragan",
+            "english": "market stall"
+          },
+          {
+            "form": "rozstawiać",
+            "base": "rozstawiać / rozstawić",
+            "english": "to set up"
+          },
+          {
+            "form": "nieszpory",
+            "base": "nieszpory",
+            "english": "vespers (evening prayer)"
+          },
+          {
+            "form": "garniec",
+            "base": "garniec",
+            "english": "an old measure, a pot of a few litres"
+          },
+          {
+            "form": "tuzin",
+            "base": "tuzin",
+            "english": "dozen"
+          },
+          {
+            "form": "docierają",
+            "base": "docierać / dotrzeć",
+            "english": "to reach, get through"
+          },
+          {
+            "form": "sieroty",
+            "base": "sierota",
+            "english": "orphan"
+          },
+          {
+            "form": "zachorowały",
+            "base": "chorować / zachorować",
+            "english": "to fall ill"
+          },
+          {
+            "form": "nieszczęście",
+            "base": "nieszczęście",
+            "english": "misfortune"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-01-q1",
+            "lang": "pl",
+            "prompt": "Ile zapłaci ktoś, kto kupi kurę i bochenek chleba?",
+            "answers": [
+              "Cztery grosze",
+              "Trzy grosze",
+              "Pięć groszy",
+              "Siedem groszy"
+            ],
+            "explanation": "A hen costs „trzy grosze” and a loaf „jeden grosz”: 3 + 1 = 4 grosze.",
+            "keyPhrase": "Za kurę trzeba zapłacić trzy grosze"
+          },
+          {
+            "id": "a1-r-notice-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego sól jest w tym roku droga?",
+            "answers": [
+              "Bo trudno ją dowieźć do wsi",
+              "Bo trudno ją przechować we wsi",
+              "Bo kupiec ma jej w tym roku za mało miejsca",
+              "Bo sprzedaje się ją tylko w dzień targowy"
+            ],
+            "explanation": "„Wozy z solą rzadko docierają do nas przez puszczę”: the carts rarely get through the forest, so salt is scarce and dear.",
+            "keyPhrase": "wozy z solą rzadko docierają do nas przez puszczę"
+          },
+          {
+            "id": "a1-r-notice-01-q3",
+            "lang": "pl",
+            "prompt": "Kto może sprzedawać na targu, nie płacąc za miejsce?",
+            "answers": [
+              "Wdowa, która sprzedaje własne płótno",
+              "Kupiec, który sprzedaje sól i miód",
+              "Każdy, kto rozstawi stragan o świcie",
+              "Gospodarz, który sprzedaje mniej niż tuzin jaj"
+            ],
+            "explanation": "Selling your own goods costs two grosze, but „Wdowy i sieroty nie płacą nic” (widows and orphans pay nothing).",
+            "keyPhrase": "Wdowy i sieroty nie płacą nic"
+          },
+          {
+            "id": "a1-r-notice-01-q4",
+            "lang": "pl",
+            "prompt": "Kiedy kupiec odmówi przyjęcia zapłaty?",
+            "answers": [
+              "Gdy ktoś płaci monetami znalezionymi przy bagnie",
+              "Gdy ktoś płaci po dzwonie na nieszpory",
+              "Gdy ktoś płaci za mięso z lasu",
+              "Gdy ktoś płaci starymi monetami z miasta"
+            ],
+            "explanation": "„Nie wolno też płacić monetami znalezionymi w lesie albo przy bagnie… kupiec ich nie przyjmie.” Old coins as such are not a problem; where they were found is.",
+            "keyPhrase": "kupiec ich nie przyjmie"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-02",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 20
+      },
+      "reviewed": false,
+      "_note": "Folk belief linked millers with night spirits and devils working the mill; kept vague on purpose. St Michael's day (29 September) as a date marker.",
+      "reading": {
+        "title": "Nowe opłaty u młynarza",
+        "level": "B1",
+        "text": "Ja, młynarz Wawrzyniec, ogłaszam, że od świętego Michała zmieniam opłaty za mielenie zboża.\n\nDo tej pory brałem dla siebie co szesnastą miarę mąki. Teraz będę brał co dwunastą. Wiem, że ludzie będą narzekać, ale w zeszłym miesiącu woda zabrała mi koło młyńskie i musiałem zapłacić cieślom za nowe.\n\nKto nie chce oddawać mąki, może zapłacić pieniędzmi: grosz za każdy worek żyta i półtora grosza za worek pszenicy. Pszenica jest twardsza i dłużej się ją miele.\n\nMielę tylko za dnia. Proszę nie stukać do młyna po zmroku, nawet jeśli komuś bardzo się spieszy. Nocą młyn należy do kogo innego, a ja nie wtrącam się w cudze sprawy.\n\nDzieciom zabraniam bawić się przy stawie. Woda przy kole jest głęboka i zimna, a w trzcinach coś się ostatnio rusza.\n\nWawrzyniec, młynarz",
+        "en": "I, Wawrzyniec the miller, announce that from St Michael's day I am changing my charges for grinding grain.\n\nUntil now I kept every sixteenth measure of flour for myself. Now I will keep every twelfth. I know people will complain, but last month the water took my mill wheel and I had to pay the carpenters for a new one.\n\nAnyone who does not want to give up flour may pay in money: a grosz for each sack of rye and a grosz and a half for a sack of wheat. Wheat is harder and takes longer to grind.\n\nI grind only by day. Please do not knock at the mill after dark, even if you are in a great hurry. At night the mill belongs to someone else, and I do not meddle in other people's business.\n\nI forbid children to play by the pond. The water by the wheel is deep and cold, and something has been moving in the reeds lately.\n\nWawrzyniec, miller",
+        "glossary": [
+          {
+            "form": "mielenie",
+            "base": "mielenie (mleć / zemleć)",
+            "english": "grinding, milling"
+          },
+          {
+            "form": "miarę",
+            "base": "miara",
+            "english": "measure"
+          },
+          {
+            "form": "narzekać",
+            "base": "narzekać",
+            "english": "to complain"
+          },
+          {
+            "form": "koło młyńskie",
+            "base": "koło młyńskie",
+            "english": "mill wheel"
+          },
+          {
+            "form": "cieślom",
+            "base": "cieśla",
+            "english": "carpenter"
+          },
+          {
+            "form": "żyta",
+            "base": "żyto",
+            "english": "rye"
+          },
+          {
+            "form": "pszenicy",
+            "base": "pszenica",
+            "english": "wheat"
+          },
+          {
+            "form": "wtrącam się",
+            "base": "wtrącać się / wtrącić się",
+            "english": "to meddle, interfere"
+          },
+          {
+            "form": "trzcinach",
+            "base": "trzcina",
+            "english": "reed"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-02-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego młynarz podnosi opłaty?",
+            "answers": [
+              "Bo musiał zapłacić za nowe koło młyńskie",
+              "Bo musiał zapłacić cieślom za nowy staw",
+              "Bo pszenica jest w tym roku twardsza niż zwykle",
+              "Bo ludzie przynoszą mu więcej zboża niż dawniej"
+            ],
+            "explanation": "„Woda zabrała mi koło młyńskie i musiałem zapłacić cieślom za nowe”: he had to pay for a new mill wheel.",
+            "keyPhrase": "musiałem zapłacić cieślom za nowe"
+          },
+          {
+            "id": "a1-r-notice-02-q2",
+            "lang": "pl",
+            "prompt": "Co w praktyce oznacza zmiana z co szesnastej na co dwunastą miarę?",
+            "answers": [
+              "Młynarz zatrzyma dla siebie więcej mąki niż dotąd",
+              "Młynarz zatrzyma dla siebie mniej mąki niż dotąd",
+              "Ludzie dostaną z powrotem więcej mąki niż dotąd",
+              "Młynarz zemle dziennie więcej worków niż dotąd"
+            ],
+            "explanation": "One measure in twelve is a bigger share than one in sixteen, so the miller keeps more flour and people get less back.",
+            "keyPhrase": "Teraz będę brał co dwunastą"
+          },
+          {
+            "id": "a1-r-notice-02-q3",
+            "lang": "pl",
+            "prompt": "Ile zapłaci ktoś za zmielenie dwóch worków żyta i dwóch worków pszenicy?",
+            "answers": [
+              "Pięć groszy",
+              "Cztery grosze",
+              "Trzy grosze",
+              "Sześć groszy"
+            ],
+            "explanation": "Rye: „grosz za każdy worek” (2 × 1 = 2); wheat: „półtora grosza za worek” (2 × 1.5 = 3). Together 5 grosze.",
+            "keyPhrase": "półtora grosza za worek pszenicy"
+          },
+          {
+            "id": "a1-r-notice-02-q4",
+            "lang": "pl",
+            "prompt": "Co młynarz daje do zrozumienia, pisząc o nocy?",
+            "answers": [
+              "Że nocą w młynie rządzi ktoś obcy i lepiej się w to nie mieszać",
+              "Że nocą młyn należy do sołtysa i trzeba go pytać o zgodę",
+              "Że nocą śpi i nie chce, żeby go budzono",
+              "Że nocą miele zboże tylko dla siebie"
+            ],
+            "explanation": "„Nocą młyn należy do kogo innego, a ja nie wtrącam się w cudze sprawy”: someone (or something) else owns the mill at night, and he keeps out of it.",
+            "keyPhrase": "Nocą młyn należy do kogo innego"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-03",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 18
+      },
+      "reviewed": false,
+      "_note": "Invents a daughter (Agnieszka) for kowal Bogdan; drop or rename if it clashes with later plans. The belief about evil powers on the wedding night is generic, not a specific documented custom. Mentions harvest (season).",
+      "reading": {
+        "title": "Zapowiedź wesela",
+        "level": "B1",
+        "text": "Z woli rodziców i z błogosławieństwem księdza ogłasza się, że Agnieszka, córka kowala Bogdana, wyjdzie za mąż za Mikołaja, syna bartnika z Zalesia.\n\nŚlub odbędzie się w kościele w pierwszą niedzielę po żniwach, a wesele potrwa trzy dni w karczmie u Macieja. Zaproszona jest cała wieś. Kto ma skrzypce albo dudy, niech przyjdzie z instrumentem, bo muzykanci z miasta w tym roku do nas nie dojadą.\n\nJeśli ktoś zna powód, dla którego ten ślub nie powinien się odbyć, musi powiedzieć o tym księdzu przed trzecią zapowiedzią. Później będzie za późno.\n\nMatka panny młodej prosi gospodynie o pomoc przy pieczeniu kołacza. Potrzeba też mąki, jaj i masła. Kto przyniesie coś na wesele, będzie mile widziany przy stole.\n\nPrzed oczepinami nikt nie może wychodzić z karczmy do lasu. Zielarka Dobrawa przypomina, że w noc weselną złe moce lubią kraść szczęście młodej parze.",
+        "en": "By the will of the parents and with the priest's blessing it is announced that Agnieszka, daughter of Bogdan the blacksmith, will marry Mikołaj, son of the forest beekeeper from Zalesie.\n\nThe wedding will take place in the church on the first Sunday after the harvest, and the feast will last three days at Maciej's inn. The whole village is invited. Anyone who has a fiddle or bagpipes should come with the instrument, because the musicians from the town will not make it to us this year.\n\nIf anyone knows a reason why this marriage should not take place, they must tell the priest before the third reading of the banns. After that it will be too late.\n\nThe bride's mother asks the housewives for help baking the wedding loaf. Flour, eggs and butter are also needed. Whoever brings something for the wedding will be welcome at the table.\n\nBefore the capping ceremony nobody may leave the inn for the forest. Dobrawa the herbwoman reminds everyone that on a wedding night evil powers like to steal the young couple's luck.",
+        "glossary": [
+          {
+            "form": "błogosławieństwem",
+            "base": "błogosławieństwo",
+            "english": "blessing"
+          },
+          {
+            "form": "wyjdzie za mąż",
+            "base": "wychodzić / wyjść za mąż",
+            "english": "to marry (of a woman)"
+          },
+          {
+            "form": "bartnika",
+            "base": "bartnik",
+            "english": "forest beekeeper (wild hives in trees)"
+          },
+          {
+            "form": "dudy",
+            "base": "dudy",
+            "english": "bagpipes"
+          },
+          {
+            "form": "zapowiedzią",
+            "base": "zapowiedź",
+            "english": "banns (announcement of a marriage in church)"
+          },
+          {
+            "form": "panny młodej",
+            "base": "panna młoda",
+            "english": "bride"
+          },
+          {
+            "form": "kołacza",
+            "base": "kołacz",
+            "english": "wedding loaf"
+          },
+          {
+            "form": "mile widziany",
+            "base": "mile widziany",
+            "english": "welcome"
+          },
+          {
+            "form": "oczepinami",
+            "base": "oczepiny",
+            "english": "capping ceremony (the bride's wreath is replaced with a married woman's cap)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-03-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego goście są proszeni o przyniesienie instrumentów?",
+            "answers": [
+              "Bo muzykanci z miasta nie przyjadą na wesele",
+              "Bo muzykanci z miasta przyjadą dopiero trzeciego dnia",
+              "Bo muzykanci z miasta grają tylko w kościele",
+              "Bo kowal chce, żeby każdy gość zagrał przy oczepinach"
+            ],
+            "explanation": "„Muzykanci z miasta w tym roku do nas nie dojadą”: the town musicians will not come, so the guests must play themselves.",
+            "keyPhrase": "muzykanci z miasta w tym roku do nas nie dojadą"
+          },
+          {
+            "id": "a1-r-notice-03-q2",
+            "lang": "pl",
+            "prompt": "Do kiedy i u kogo można jeszcze zatrzymać ten ślub?",
+            "answers": [
+              "Do trzeciej zapowiedzi, u księdza",
+              "Do trzeciej zapowiedzi, u kowala",
+              "Do pierwszej niedzieli po żniwach, u księdza",
+              "Do oczepin, u matki panny młodej"
+            ],
+            "explanation": "„Musi powiedzieć o tym księdzu przed trzecią zapowiedzią. Później będzie za późno.”",
+            "keyPhrase": "przed trzecią zapowiedzią"
+          },
+          {
+            "id": "a1-r-notice-03-q3",
+            "lang": "pl",
+            "prompt": "Kto przygotowuje kołacz?",
+            "answers": [
+              "Matka panny młodej z pomocą gospodyń",
+              "Matka pana młodego z pomocą gospodyń",
+              "Karczmarz Maciej z pomocą kowala",
+              "Gospodynie z Zalesia z pomocą bartnika"
+            ],
+            "explanation": "„Matka panny młodej prosi gospodynie o pomoc przy pieczeniu kołacza”: the bride's mother, helped by the village housewives.",
+            "keyPhrase": "Matka panny młodej prosi gospodynie o pomoc"
+          },
+          {
+            "id": "a1-r-notice-03-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego goście nie powinni wychodzić do lasu przed oczepinami?",
+            "answers": [
+              "Bo wierzy się, że złe moce mogą zaszkodzić młodej parze",
+              "Bo wierzy się, że w lesie czekają muzykanci z miasta",
+              "Bo karczmarz zamyka drzwi aż do oczepin",
+              "Bo wierzy się, że złe moce kradną jedzenie z wesela"
+            ],
+            "explanation": "Dobrawa warns that „w noc weselną złe moce lubią kraść szczęście młodej parze”: it is the couple's luck that is at risk, not the food.",
+            "keyPhrase": "złe moce lubią kraść szczęście młodej parze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-04",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 20
+      },
+      "reviewed": false,
+      "_note": "Blessing of water on Holy Saturday is a real tradition. The priest is left unnamed on purpose.",
+      "reading": {
+        "title": "Przestroga od księdza",
+        "level": "B1",
+        "text": "Drodzy parafianie!\n\nDoszło do mnie, że niektórzy z was znowu zostawiają na skraju lasu miski z kaszą i mlekiem. Mówicie, że to dla duchów, które pilnują drzew. Przypominam, że chrześcijanin nie składa ofiar w lesie. Lepiej dać tę kaszę głodnym dzieciom wdowy Marty.\n\nWiem, że czasy są trudne i że ludzie się boją. Ja też słyszę nocą wycie, które nie brzmi jak wilk. Ale strach nie jest powodem, żeby wracać do starych zwyczajów.\n\nKto szuka ochrony, niech przyjdzie w niedzielę na mszę, a w Wielką Sobotę po święconą wodę. Dzwon będzie bił każdego wieczoru o zmroku, żeby ci, którzy są jeszcze w polu, wiedzieli, że czas wracać.\n\nNie mogę jednak nikomu zabronić noszenia przy sobie żelaza. Kowal Bogdan powiedział mi, że w tym miesiącu wykuł więcej podków niż przez cały poprzedni rok. Niech tak będzie. Żelazo nie jest grzechem.\n\nWasz proboszcz",
+        "en": "Dear parishioners!\n\nIt has come to my ears that some of you are again leaving bowls of groats and milk at the edge of the forest. You say it is for the spirits that guard the trees. I remind you that a Christian does not make offerings in the forest. Better to give those groats to the widow Marta's hungry children.\n\nI know times are hard and people are afraid. I too hear howling at night that does not sound like a wolf. But fear is no reason to go back to the old customs.\n\nWhoever seeks protection should come to Mass on Sunday, and for holy water on Holy Saturday. The bell will ring every evening at dusk, so that those still in the fields know it is time to come back.\n\nI cannot, however, forbid anyone to carry iron. Bogdan the blacksmith told me that this month he has forged more horseshoes than in the whole of last year. So be it. Iron is no sin.\n\nYour parish priest",
+        "glossary": [
+          {
+            "form": "parafianie",
+            "base": "parafianin",
+            "english": "parishioner"
+          },
+          {
+            "form": "skraju",
+            "base": "skraj",
+            "english": "edge"
+          },
+          {
+            "form": "składa ofiar",
+            "base": "składać / złożyć ofiarę",
+            "english": "to make an offering"
+          },
+          {
+            "form": "wycie",
+            "base": "wycie (wyć)",
+            "english": "howling"
+          },
+          {
+            "form": "zwyczajów",
+            "base": "zwyczaj",
+            "english": "custom"
+          },
+          {
+            "form": "święconą",
+            "base": "święcony",
+            "english": "blessed, holy"
+          },
+          {
+            "form": "zabronić",
+            "base": "zabraniać / zabronić",
+            "english": "to forbid"
+          },
+          {
+            "form": "wykuł",
+            "base": "wykuwać / wykuć",
+            "english": "to forge"
+          },
+          {
+            "form": "grzechem",
+            "base": "grzech",
+            "english": "sin"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-04-q1",
+            "lang": "pl",
+            "prompt": "Co ksiądz radzi zrobić z kaszą, którą ludzie zostawiają w lesie?",
+            "answers": [
+              "Oddać ją dzieciom, które nie mają co jeść",
+              "Przynieść ją w niedzielę do kościoła",
+              "Zostawić ją przy studni, a nie w lesie",
+              "Oddać ją kowalowi w zamian za podkowy"
+            ],
+            "explanation": "„Lepiej dać tę kaszę głodnym dzieciom wdowy Marty”: give it to hungry children instead.",
+            "keyPhrase": "głodnym dzieciom wdowy Marty"
+          },
+          {
+            "id": "a1-r-notice-04-q2",
+            "lang": "pl",
+            "prompt": "Jak ksiądz odnosi się do strachu mieszkańców?",
+            "answers": [
+              "Rozumie go, ale uważa, że nie usprawiedliwia starych zwyczajów",
+              "Rozumie go i pozwala na stare zwyczaje, dopóki trwa zło",
+              "Nie rozumie go, bo sam nigdy nie słyszał nic dziwnego",
+              "Śmieje się z niego i mówi, że to tylko wilki"
+            ],
+            "explanation": "He admits „Ja też słyszę nocą wycie, które nie brzmi jak wilk”, but adds „strach nie jest powodem, żeby wracać do starych zwyczajów”.",
+            "keyPhrase": "strach nie jest powodem"
+          },
+          {
+            "id": "a1-r-notice-04-q3",
+            "lang": "pl",
+            "prompt": "Po co dzwon będzie bił każdego wieczoru?",
+            "answers": [
+              "Żeby ludzie z pól wiedzieli, że pora wracać",
+              "Żeby ludzie z pól wiedzieli, że zaczyna się msza",
+              "Żeby strażnik wiedział, że pora zamknąć bramę",
+              "Żeby ludzie w domach wiedzieli, że pora gasić ogień"
+            ],
+            "explanation": "„Żeby ci, którzy są jeszcze w polu, wiedzieli, że czas wracać.”",
+            "keyPhrase": "wiedzieli, że czas wracać"
+          },
+          {
+            "id": "a1-r-notice-04-q4",
+            "lang": "pl",
+            "prompt": "Co wynika z ostatniego akapitu?",
+            "answers": [
+              "Wielu ludzi we wsi zaopatruje się teraz w żelazo",
+              "Ludzie we wsi przestali kupować podkowy u kowala",
+              "Ksiądz zakazał przynoszenia żelaza do kościoła",
+              "Kowal ma w tym roku mniej pracy niż zwykle"
+            ],
+            "explanation": "The blacksmith forged „więcej podków niż przez cały poprzedni rok”: people are arming themselves with iron, and the priest tolerates it.",
+            "keyPhrase": "więcej podków niż przez cały poprzedni rok"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-song-02",
+      "kind": "song",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 20
+      },
+      "reviewed": false,
+      "_note": "Verse is my own. Południca: a spirit in white who appears in fields at noon during harvest and harms those working then; that part is well attested. „Żnijcie” is the imperative of żąć; please check.",
+      "reading": {
+        "title": "Przyśpiewka żniwna",
+        "level": "B1",
+        "text": "Sołtys Wojciech szuka rąk do pracy przy żniwach. Zaczynamy w poniedziałek, jeśli nie będzie padać. Kto przyjdzie z własnym sierpem, dostanie dwa grosze dziennie, a kto bez sierpa, tylko jeden, bo sierp trzeba mu będzie pożyczyć. Każdy żniwiarz dostanie też obiad: kaszę ze skwarkami i kwaśne mleko.\n\nPracujemy od rana do zmroku, ale w samo południe wszyscy odpoczywają w cieniu. Nikt nie zostaje wtedy w polu, nawet jeśli zboże już się sypie. Starzy wiedzą dlaczego, a młodym niech wystarczy przyśpiewka, której uczą się od matek:\n\nŻnijcie, żnijcie od rana,\npóki rosa jeszcze lśni.\nW samo południe biała pani\nw żytniej miedzy cicho śpi.\n\nNie budźcie jej, nie wołajcie,\nsierpy kładźcie w cień.\nKto zostanie z nią na polu,\ntemu się zakończy dzień.\n\nZbieramy się przy krzyżu na rozstajach o wschodzie słońca.",
+        "en": "Sołtys Wojciech is looking for hands for the harvest. We start on Monday, if it does not rain. Whoever comes with their own sickle gets two grosze a day, and whoever comes without one only one grosz, because a sickle will have to be lent to them. Every reaper also gets a meal: groats with cracklings and soured milk.\n\nWe work from morning until dusk, but at high noon everyone rests in the shade. Nobody stays in the field then, even if the grain is already falling from the ears. The old know why, and for the young let this little song, which they learn from their mothers, be enough:\n\nReap, reap from the morning, / while the dew still shines. / At high noon the white lady / sleeps quietly in the balk of rye.\n\nDo not wake her, do not call, / lay your sickles in the shade. / Whoever stays with her in the field, / for them the day will end.\n\nWe gather at the cross at the crossroads at sunrise.",
+        "glossary": [
+          {
+            "form": "żniwach",
+            "base": "żniwa",
+            "english": "harvest"
+          },
+          {
+            "form": "sierpem",
+            "base": "sierp",
+            "english": "sickle"
+          },
+          {
+            "form": "żniwiarz",
+            "base": "żniwiarz",
+            "english": "reaper"
+          },
+          {
+            "form": "skwarkami",
+            "base": "skwarki",
+            "english": "cracklings (fried bits of pork fat)"
+          },
+          {
+            "form": "sypie",
+            "base": "sypać się",
+            "english": "to fall, spill (of ripe grain)"
+          },
+          {
+            "form": "przyśpiewka",
+            "base": "przyśpiewka",
+            "english": "short folk song, ditty"
+          },
+          {
+            "form": "rosa",
+            "base": "rosa",
+            "english": "dew"
+          },
+          {
+            "form": "miedzy",
+            "base": "miedza",
+            "english": "balk, strip of grass between fields"
+          },
+          {
+            "form": "rozstajach",
+            "base": "rozstaje",
+            "english": "crossroads"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-song-02-q1",
+            "lang": "pl",
+            "prompt": "Ile zarobi przez trzy dni ktoś, kto nie ma własnego sierpa?",
+            "answers": [
+              "Trzy grosze i obiad każdego dnia",
+              "Sześć groszy i obiad każdego dnia",
+              "Trzy grosze, ale bez obiadu",
+              "Sześć groszy, ale musi oddać sierp"
+            ],
+            "explanation": "Without a sickle „tylko jeden” grosz a day (3 × 1 = 3), and „każdy żniwiarz dostanie też obiad”.",
+            "keyPhrase": "a kto bez sierpa, tylko jeden"
+          },
+          {
+            "id": "a1-r-song-02-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego żniwiarze bez sierpa dostają mniej?",
+            "answers": [
+              "Bo trzeba im pożyczyć narzędzie",
+              "Bo trzeba im kupić nowe narzędzie",
+              "Bo pracują tylko do południa",
+              "Bo jedzą więcej niż inni"
+            ],
+            "explanation": "„Bo sierp trzeba mu będzie pożyczyć”: the lent sickle is paid for out of their wage.",
+            "keyPhrase": "bo sierp trzeba mu będzie pożyczyć"
+          },
+          {
+            "id": "a1-r-song-02-q3",
+            "lang": "pl",
+            "prompt": "Przed czym naprawdę ostrzega przyśpiewka?",
+            "answers": [
+              "Przed istotą, która pojawia się w polu w południe",
+              "Przed istotą, która pojawia się w polu o zmroku",
+              "Przed upałem, który w południe niszczy zboże",
+              "Przed kobietą, która kradnie żniwiarzom sierpy"
+            ],
+            "explanation": "The „biała pani” who is in the rye „w samo południe” is the południca, the noon spirit of the fields. Whoever stays with her, „temu się zakończy dzień”.",
+            "keyPhrase": "W samo południe biała pani"
+          },
+          {
+            "id": "a1-r-song-02-q4",
+            "lang": "pl",
+            "prompt": "Co oznacza zdanie „Starzy wiedzą dlaczego”?",
+            "answers": [
+              "Starsi znają niebezpieczeństwo, ale wolą nie mówić o nim wprost",
+              "Starsi nie muszą odpoczywać w południe",
+              "Starsi nie wierzą w przyśpiewki matek",
+              "Starsi pracują w południe zamiast młodych"
+            ],
+            "explanation": "The old know the reason for the noon rest but do not name it; the young get only a song that hints at it.",
+            "keyPhrase": "Starzy wiedzą dlaczego"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-05",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 20
+      },
+      "reviewed": false,
+      "_note": "„Strażnicy” (watchmen) and „do strażnicy” (to the watchhouse) appear in the same text on purpose; check it does not confuse more than it teaches.",
+      "reading": {
+        "title": "Zasady nocnej straży",
+        "level": "B1",
+        "text": "Od tego tygodnia każdy dom we wsi wystawia jednego mężczyznę do nocnej straży. Kolejność ustala sołtys, a lista wisi w karczmie u Macieja.\n\nStrażnicy pilnują palisady od zmroku do pierwszego piania koguta. Chodzą zawsze we dwóch i zawsze z pochodnią. Ogień ma płonąć przez całą noc, nawet jeśli wiatr jest silny i trzeba go co chwilę poprawiać.\n\nStrażnik nie odpowiada na wołanie zza palisady. Nawet jeśli woła go żona, matka albo dziecko, ma najpierw zawołać Zbyszka spod bramy. Tylko Zbyszko decyduje, czy bramę otworzyć. Prawdziwy sąsiad poczeka do świtu i nic mu się nie stanie.\n\nKto zaśnie na straży, zapłaci karę: trzy grosze na naprawę palisady. Kto zaśnie drugi raz, będzie przez tydzień nosił wodę dla całej wsi.\n\nWdowy, które nie mają synów, mogą zamiast tego dać do strażnicy drewno na ogień albo smołę do pochodni.\n\nSołtys Wojciech",
+        "en": "From this week every house in the village sends one man to the night watch. The sołtys sets the order, and the list hangs in Maciej's inn.\n\nThe watchmen guard the palisade from dusk until the first cockcrow. They always go in twos and always with a torch. The fire must burn all night, even if the wind is strong and it needs tending every moment.\n\nA watchman does not answer calls from beyond the palisade. Even if his wife, mother or child is calling, he must first call Zbyszko from the gate. Only Zbyszko decides whether to open the gate. A real neighbour will wait until dawn and come to no harm.\n\nWhoever falls asleep on watch pays a fine: three grosze for repairing the palisade. Whoever falls asleep a second time will carry water for the whole village for a week.\n\nWidows who have no sons may instead give firewood or pitch for the torches to the watchhouse.\n\nSołtys Wojciech",
+        "glossary": [
+          {
+            "form": "wystawia",
+            "base": "wystawiać / wystawić",
+            "english": "to put forward, provide (a person)"
+          },
+          {
+            "form": "Kolejność",
+            "base": "kolejność",
+            "english": "order, rota"
+          },
+          {
+            "form": "piania koguta",
+            "base": "pianie koguta",
+            "english": "cockcrow"
+          },
+          {
+            "form": "pochodnią",
+            "base": "pochodnia",
+            "english": "torch"
+          },
+          {
+            "form": "płonąć",
+            "base": "płonąć",
+            "english": "to burn"
+          },
+          {
+            "form": "zaśnie",
+            "base": "zasypiać / zasnąć",
+            "english": "to fall asleep"
+          },
+          {
+            "form": "karę",
+            "base": "kara",
+            "english": "fine, penalty"
+          },
+          {
+            "form": "do strażnicy",
+            "base": "strażnica",
+            "english": "watchhouse"
+          },
+          {
+            "form": "smołę",
+            "base": "smoła",
+            "english": "pitch, tar"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-05-q1",
+            "lang": "pl",
+            "prompt": "Co powinien zrobić strażnik, który usłyszy zza palisady głos własnej żony?",
+            "answers": [
+              "Zawołać Zbyszka i zostawić mu decyzję",
+              "Otworzyć bramę, jeśli dobrze zna ten głos",
+              "Zawołać sołtysa i zostawić mu decyzję",
+              "Odpowiedzieć jej i kazać jej czekać do świtu"
+            ],
+            "explanation": "„Nawet jeśli woła go żona… ma najpierw zawołać Zbyszka… Tylko Zbyszko decyduje.” And he must not answer the voice at all.",
+            "keyPhrase": "Tylko Zbyszko decyduje"
+          },
+          {
+            "id": "a1-r-notice-05-q2",
+            "lang": "pl",
+            "prompt": "Co sugeruje zdanie „Prawdziwy sąsiad poczeka do świtu”?",
+            "answers": [
+              "Że głos za palisadą może nie należeć do człowieka",
+              "Że sąsiedzi często wracają do wsi po zmroku",
+              "Że sąsiad może przeczekać noc w karczmie",
+              "Że głos za palisadą to zwykle głos sąsiada"
+            ],
+            "explanation": "A real (prawdziwy) neighbour can wait; something that only sounds like a neighbour will not. The rule protects against voices that imitate people.",
+            "keyPhrase": "Prawdziwy sąsiad poczeka do świtu"
+          },
+          {
+            "id": "a1-r-notice-05-q3",
+            "lang": "pl",
+            "prompt": "Co czeka strażnika, który zaśnie na straży drugi raz?",
+            "answers": [
+              "Tydzień noszenia wody dla całej wsi",
+              "Kolejne trzy grosze kary na palisadę",
+              "Tydzień pilnowania bramy razem ze Zbyszkiem",
+              "Tydzień naprawiania palisady"
+            ],
+            "explanation": "First time: three grosze. „Kto zaśnie drugi raz, będzie przez tydzień nosił wodę dla całej wsi.”",
+            "keyPhrase": "będzie przez tydzień nosił wodę"
+          },
+          {
+            "id": "a1-r-notice-05-q4",
+            "lang": "pl",
+            "prompt": "Jak wdowa bez synów może wypełnić swój obowiązek?",
+            "answers": [
+              "Dostarczając to, co podtrzymuje ogień",
+              "Płacąc trzy grosze na naprawę palisady",
+              "Nosząc wodę dla strażników przez tydzień",
+              "Pilnując bramy razem ze Zbyszkiem"
+            ],
+            "explanation": "She may give „drewno na ogień albo smołę do pochodni”: both keep the fires burning.",
+            "keyPhrase": "drewno na ogień albo smołę do pochodni"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-06",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 20
+      },
+      "reviewed": false,
+      "_note": "„basior” is an adult male wolf; calling it the pack leader is a simplification. Prices match the game's wolf-pelt economy only loosely; adjust to items.json if needed.",
+      "reading": {
+        "title": "Nagroda za wilcze skóry",
+        "level": "B1",
+        "text": "Kupiec Dobiesław ogłasza, że do odwołania płaci za wilcze skóry więcej niż zwykle. Za skórę młodego wilka daje dziesięć groszy, a za skórę dorosłego piętnaście. Za skórę basiora, czyli przywódcy watahy, zapłaci aż dwadzieścia groszy.\n\nSkóra musi być cała, bez dziur po strzałach i bez śladów zębów innych zwierząt. Za skórę podartą kupiec zapłaci połowę ceny. Starych skór, zjedzonych przez mole, nie kupuje wcale.\n\nWilki podchodzą w tym roku pod samą palisadę. W zeszłym tygodniu porwały dwie owce z zagrody za kuźnią, a ich ślady prowadziły prosto do puszczy. Myśliwi mówią, że wilki uciekają z głębi lasu, jakby coś je stamtąd wygnało.\n\nKto wybiera się na polowanie, niech nie idzie w pojedynkę i niech wraca przed zmrokiem. Żadna skóra nie jest warta życia.\n\nDobiesław, kupiec",
+        "en": "The merchant Dobiesław announces that until further notice he pays more than usual for wolf pelts. For the pelt of a young wolf he gives ten grosze, and for that of a grown wolf fifteen. For the pelt of a basior, the leader of the pack, he will pay as much as twenty grosze.\n\nThe pelt must be whole, without arrow holes and without the tooth marks of other animals. For a torn pelt the merchant pays half price. Old pelts eaten by moths he does not buy at all.\n\nThis year the wolves come right up to the palisade. Last week they took two sheep from the pen behind the forge, and their tracks led straight into the forest. The hunters say the wolves are fleeing from deep in the forest, as if something had driven them out.\n\nWhoever goes hunting should not go alone and should come back before dusk. No pelt is worth a life.\n\nDobiesław, merchant",
+        "glossary": [
+          {
+            "form": "basiora",
+            "base": "basior",
+            "english": "male wolf, pack leader"
+          },
+          {
+            "form": "watahy",
+            "base": "wataha",
+            "english": "pack (of wolves)"
+          },
+          {
+            "form": "podartą",
+            "base": "podarty",
+            "english": "torn"
+          },
+          {
+            "form": "mole",
+            "base": "mól",
+            "english": "moth"
+          },
+          {
+            "form": "podchodzą",
+            "base": "podchodzić / podejść",
+            "english": "to come up to, approach"
+          },
+          {
+            "form": "porwały",
+            "base": "porywać / porwać",
+            "english": "to snatch, carry off"
+          },
+          {
+            "form": "zagrody",
+            "base": "zagroda",
+            "english": "pen, enclosure"
+          },
+          {
+            "form": "wygnało",
+            "base": "wyganiać / wygnać",
+            "english": "to drive out"
+          },
+          {
+            "form": "polowanie",
+            "base": "polowanie",
+            "english": "hunt"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-06-q1",
+            "lang": "pl",
+            "prompt": "Ile kupiec zapłaci za podartą skórę dorosłego wilka?",
+            "answers": [
+              "Siedem i pół grosza",
+              "Piętnaście groszy",
+              "Dziesięć groszy",
+              "Pięć groszy"
+            ],
+            "explanation": "A grown wolf's pelt is worth „piętnaście”, and „za skórę podartą kupiec zapłaci połowę ceny”: half of 15 is 7.5.",
+            "keyPhrase": "połowę ceny"
+          },
+          {
+            "id": "a1-r-notice-06-q2",
+            "lang": "pl",
+            "prompt": "Za którą skórę kupiec zapłaci najwięcej?",
+            "answers": [
+              "Za skórę wilka, który prowadzi watahę",
+              "Za skórę najstarszego wilka w watasze",
+              "Za skórę młodego wilka bez żadnej dziury",
+              "Za skórę wilka złapanego pod palisadą"
+            ],
+            "explanation": "„Za skórę basiora, czyli przywódcy watahy, zapłaci aż dwadzieścia groszy”: the pack leader's pelt.",
+            "keyPhrase": "przywódcy watahy"
+          },
+          {
+            "id": "a1-r-notice-06-q3",
+            "lang": "pl",
+            "prompt": "Co według myśliwych jest dziwne w zachowaniu wilków?",
+            "answers": [
+              "Wyglądają, jakby uciekały przed czymś z głębi puszczy",
+              "Wyglądają, jakby szukały czegoś w głębi puszczy",
+              "Porywają owce, ale ich nie zjadają",
+              "Przestały podchodzić pod palisadę"
+            ],
+            "explanation": "„Wilki uciekają z głębi lasu, jakby coś je stamtąd wygnało”: something deeper in the forest is driving them out.",
+            "keyPhrase": "jakby coś je stamtąd wygnało"
+          },
+          {
+            "id": "a1-r-notice-06-q4",
+            "lang": "pl",
+            "prompt": "Jaki jest cel ostatniego akapitu?",
+            "answers": [
+              "Przestrzec, żeby nikt nie ryzykował życia dla zarobku",
+              "Zachęcić, żeby polować także po zmroku",
+              "Przestrzec, żeby nikt nie sprzedawał skór innym kupcom",
+              "Przypomnieć, żeby polować tylko na młode wilki"
+            ],
+            "explanation": "„Żadna skóra nie jest warta życia”: hunt in company, come back before dark, and do not die for money.",
+            "keyPhrase": "Żadna skóra nie jest warta życia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-07",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 20
+      },
+      "reviewed": false,
+      "_note": "Mentions Jan not returning; fits after a1-q2 (the board opens after it). Invents carpenter Grzegorz.",
+      "reading": {
+        "title": "Most przy młynie",
+        "level": "B1",
+        "text": "Wielka woda po ostatnich ulewach zniszczyła most przy młynie. Dwie belki pękły, a środek mostu wisi teraz nad rzeką tylko na jednym słupie. Nie wolno po nim przechodzić ani przejeżdżać wozem. W zeszły czwartek wóz z sianem o mało nie wpadł do wody.\n\nDo naprawy potrzeba co najmniej sześciu silnych mężczyzn i dwóch par wołów. Zaczniemy, kiedy woda opadnie, prawdopodobnie za tydzień. Każdy, kto pomoże, będzie zwolniony z dwóch nocy na straży. Cieśla Grzegorz zapłaci też po groszu dziennie tym, którzy przyniosą własne siekiery.\n\nDrewno weźmiemy z pni ściętych w zeszłym roku na skraju lasu. Do puszczy po nowe nikt nie pójdzie. Wszyscy wiedzą, że drwal Jan stamtąd nie wrócił.\n\nDo czasu naprawy do młyna trzeba chodzić naokoło, przez bród przy trzech wierzbach. Dzieci nie mogą przechodzić przez bród bez dorosłych.\n\nSołtys Wojciech i cieśla Grzegorz",
+        "en": "High water after the recent downpours has wrecked the bridge by the mill. Two beams have cracked, and the middle of the bridge now hangs over the river on a single post. Nobody may walk or drive a cart over it. Last Thursday a hay cart almost fell into the water.\n\nThe repair needs at least six strong men and two pairs of oxen. We will start when the water goes down, probably in a week. Everyone who helps will be excused two nights of watch. Grzegorz the carpenter will also pay a grosz a day to those who bring their own axes.\n\nWe will take the timber from trunks felled last year at the edge of the forest. Nobody will go into the forest for new ones. Everyone knows that Jan the woodcutter did not come back from there.\n\nUntil the repair, the way to the mill is the long way round, through the ford by the three willows. Children may not cross the ford without adults.\n\nSołtys Wojciech and Grzegorz the carpenter",
+        "glossary": [
+          {
+            "form": "ulewach",
+            "base": "ulewa",
+            "english": "downpour"
+          },
+          {
+            "form": "belki",
+            "base": "belka",
+            "english": "beam"
+          },
+          {
+            "form": "pękły",
+            "base": "pękać / pęknąć",
+            "english": "to crack, break"
+          },
+          {
+            "form": "słupie",
+            "base": "słup",
+            "english": "post, pillar"
+          },
+          {
+            "form": "wołów",
+            "base": "wół",
+            "english": "ox"
+          },
+          {
+            "form": "opadnie",
+            "base": "opadać / opaść",
+            "english": "to go down, fall"
+          },
+          {
+            "form": "zwolniony",
+            "base": "zwalniać / zwolnić (z czegoś)",
+            "english": "to excuse, exempt (from something)"
+          },
+          {
+            "form": "naokoło",
+            "base": "naokoło",
+            "english": "the long way round"
+          },
+          {
+            "form": "bród",
+            "base": "bród",
+            "english": "ford"
+          },
+          {
+            "form": "wierzbach",
+            "base": "wierzba",
+            "english": "willow"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-07-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego nie wolno przechodzić przez most?",
+            "answers": [
+              "Bo jego środek trzyma się tylko na jednym słupie",
+              "Bo jego środek wpadł już do rzeki",
+              "Bo woda zabrała oba jego słupy",
+              "Bo wóz z sianem złamał mu dwie belki"
+            ],
+            "explanation": "„Środek mostu wisi teraz nad rzeką tylko na jednym słupie.” The hay cart only almost fell in (o mało nie wpadł); the flood broke the beams.",
+            "keyPhrase": "tylko na jednym słupie"
+          },
+          {
+            "id": "a1-r-notice-07-q2",
+            "lang": "pl",
+            "prompt": "Od czego zależy początek naprawy?",
+            "answers": [
+              "Od tego, czy poziom wody się obniży",
+              "Od tego, czy zbierze się sześciu ludzi z siekierami",
+              "Od tego, czy cieśla przywiezie drewno z puszczy",
+              "Od tego, czy sołtys znajdzie dwie pary wołów"
+            ],
+            "explanation": "„Zaczniemy, kiedy woda opadnie”: when the water goes down.",
+            "keyPhrase": "kiedy woda opadnie"
+          },
+          {
+            "id": "a1-r-notice-07-q3",
+            "lang": "pl",
+            "prompt": "Skąd będzie drewno na most i dlaczego?",
+            "answers": [
+              "Ze starych pni przy lesie, bo nikt nie chce iść w głąb puszczy",
+              "Ze świeżych drzew z puszczy, bo stare pnie zgniły",
+              "Ze starych pni przy młynie, bo są najbliżej",
+              "Ze starego wozu z sianem, bo brakuje pni"
+            ],
+            "explanation": "Timber comes from „pni ściętych w zeszłym roku na skraju lasu”, because „do puszczy po nowe nikt nie pójdzie”: Jan never came back.",
+            "keyPhrase": "Do puszczy po nowe nikt nie pójdzie"
+          },
+          {
+            "id": "a1-r-notice-07-q4",
+            "lang": "pl",
+            "prompt": "Ile zarobi pomocnik z własną siekierą za pięć dni pracy, poza zwolnieniem ze straży?",
+            "answers": [
+              "Pięć groszy",
+              "Dziesięć groszy",
+              "Dwa grosze",
+              "Nic, dostanie tylko zwolnienie ze straży"
+            ],
+            "explanation": "„Po groszu dziennie tym, którzy przyniosą własne siekiery”: 5 days × 1 grosz = 5 grosze.",
+            "keyPhrase": "po groszu dziennie"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-chronicle-01",
+      "kind": "chronicle",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 22
+      },
+      "reviewed": false,
+      "_note": "Hints at outsiders interested in the oak; harmless hook, but check it does not clash with later story plans. St John's day = 24 June.",
+      "reading": {
+        "title": "Z kroniki: obcy u bramy",
+        "level": "B1",
+        "text": "Tego roku, w tygodniu po świętym Janie, zapisuję, co następuje.\n\nW środę wieczorem do bramy przyszło trzech obcych. Mówili, że są kupcami z Mazowsza i że zgubili drogę w puszczy. Nie mieli jednak żadnych towarów, a ich konie były czyste, jakby wcale nie szły przez błoto. Strażnik ich wpuścił, bo zaczynało padać.\n\nW karczmie płacili srebrem i dużo pytali: o drogi przez bagna, o to, kto we wsi zna leśne ścieżki, i o stary dąb. Karczmarz Maciej mówi, że żaden z nich nie wypił ani kropli piwa.\n\nRano już ich nie było. Brama była zamknięta, a strażnik przysięga, że nikogo nie wypuszczał. Z obory gospodarza Piotra zniknął czarny kogut.\n\nSołtys postanowił, że od dziś obcy nocują w szopie przy bramie, a nie w karczmie, i że nikt nie odpowiada im na pytania o puszczę. Zapisuję to, żeby ci, którzy przyjdą po nas, wiedzieli.",
+        "en": "This year, in the week after St John's day, I record the following.\n\nOn Wednesday evening three strangers came to the gate. They said they were merchants from Mazovia who had lost their way in the forest. Yet they had no goods, and their horses were clean, as if they had not walked through mud at all. The guard let them in because it was starting to rain.\n\nAt the inn they paid in silver and asked many questions: about the paths across the marshes, about who in the village knows the forest tracks, and about the old oak. Maciej the innkeeper says none of them drank a single drop of beer.\n\nIn the morning they were gone. The gate was shut, and the guard swears he let no one out. A black cockerel disappeared from farmer Piotr's cowshed.\n\nThe sołtys has decided that from today strangers sleep in the shed by the gate, not at the inn, and that nobody answers their questions about the forest. I write this down so that those who come after us may know.",
+        "glossary": [
+          {
+            "form": "następuje",
+            "base": "następować",
+            "english": "to follow"
+          },
+          {
+            "form": "obcych",
+            "base": "obcy",
+            "english": "stranger"
+          },
+          {
+            "form": "towarów",
+            "base": "towar",
+            "english": "goods, wares"
+          },
+          {
+            "form": "błoto",
+            "base": "błoto",
+            "english": "mud"
+          },
+          {
+            "form": "srebrem",
+            "base": "srebro",
+            "english": "silver"
+          },
+          {
+            "form": "kropli",
+            "base": "kropla",
+            "english": "drop"
+          },
+          {
+            "form": "przysięga",
+            "base": "przysięgać / przysiąc",
+            "english": "to swear"
+          },
+          {
+            "form": "obory",
+            "base": "obora",
+            "english": "cowshed"
+          },
+          {
+            "form": "nocują",
+            "base": "nocować",
+            "english": "to stay the night"
+          },
+          {
+            "form": "szopie",
+            "base": "szopa",
+            "english": "shed"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-chronicle-01-q1",
+            "lang": "pl",
+            "prompt": "Co od początku powinno było wzbudzić podejrzenia?",
+            "answers": [
+              "Że podróżni z puszczy mieli czyste konie i żadnych towarów",
+              "Że podróżni z Mazowsza płacili srebrem, a nie groszami",
+              "Że podróżni przyszli do bramy po zmroku i w deszczu",
+              "Że podróżni mieli towary, ale nie chcieli ich sprzedać"
+            ],
+            "explanation": "They claimed to be merchants lost in the forest, yet had „żadnych towarów” and horses that were „czyste, jakby wcale nie szły przez błoto”.",
+            "keyPhrase": "ich konie były czyste"
+          },
+          {
+            "id": "a1-r-chronicle-01-q2",
+            "lang": "pl",
+            "prompt": "Czym obcy interesowali się najbardziej?",
+            "answers": [
+              "Puszczą: drogami, ścieżkami i starym dębem",
+              "Wsią: cenami w karczmie i u kupca",
+              "Ludźmi: tym, kto ma konie i wozy",
+              "Bagnami: tym, kto tam utonął"
+            ],
+            "explanation": "All their questions were about the forest: „o drogi przez bagna, o to, kto we wsi zna leśne ścieżki, i o stary dąb”.",
+            "keyPhrase": "kto we wsi zna leśne ścieżki"
+          },
+          {
+            "id": "a1-r-chronicle-01-q3",
+            "lang": "pl",
+            "prompt": "Co jest najdziwniejsze w ich odejściu?",
+            "answers": [
+              "Zniknęli, chociaż brama była zamknięta",
+              "Zniknęli, chociaż strażnik pilnował ich w szopie",
+              "Wyszli bramą, nie płacąc karczmarzowi",
+              "Odeszli nocą razem z koniem gospodarza Piotra"
+            ],
+            "explanation": "„Brama była zamknięta, a strażnik przysięga, że nikogo nie wypuszczał.” Only a black cockerel went missing, not a horse.",
+            "keyPhrase": "Brama była zamknięta"
+          },
+          {
+            "id": "a1-r-chronicle-01-q4",
+            "lang": "pl",
+            "prompt": "Jaki jest cel nowych zasad sołtysa?",
+            "answers": [
+              "Trzymać obcych z dala od mieszkańców i od wiedzy o lesie",
+              "Trzymać obcych z dala od bramy i od strażnika",
+              "Zarobić na obcych, którzy płacą srebrem",
+              "Zapewnić obcym bezpieczny nocleg w karczmie"
+            ],
+            "explanation": "Strangers now sleep „w szopie przy bramie, a nie w karczmie”, and „nikt nie odpowiada im na pytania o puszczę”.",
+            "keyPhrase": "nikt nie odpowiada im na pytania o puszczę"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-08",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 18
+      },
+      "reviewed": false,
+      "_note": "St Bartholomew (24 August) fairs are a real tradition. Bear-leaders are attested in old Poland; whether one fits a 'medieval' setting precisely is uncertain.",
+      "reading": {
+        "title": "Jarmark za rzeką",
+        "level": "B1",
+        "text": "Za dwa tygodnie, w dniu świętego Bartłomieja, w miasteczku za rzeką odbędzie się wielki jarmark. Przyjadą kupcy z Krakowa i z Rusi, będą sprzedawać sukno, noże, garnki, sól i przyprawy. Będą też kuglarze, niedźwiednik z niedźwiedziem i wróżka, która za grosz czyta z ręki.\n\nSołtys zbiera chętnych na wspólny wyjazd. Wozy wyruszą spod studni dzień wcześniej, przed świtem, bo droga zajmuje prawie cały dzień. Miejsce na wozie kosztuje dwa grosze w obie strony. Kto ma własny wóz, jedzie za darmo, ale musi zabrać na niego dwie osoby.\n\nPojedziemy gościńcem przez pola, a nie skrótem przez las, chociaż to dłuższa droga. Na noc zatrzymamy się w karczmie przy brodzie, pół godziny od miasteczka, a na jarmark wejdziemy rano.\n\nPrzypominam, że na jarmarku łatwo stracić sakiewkę. Złodzieje lubią tłok, a jeszcze bardziej lubią ludzi, którzy pierwszy raz są w mieście.\n\nSołtys Wojciech",
+        "en": "In two weeks, on St Bartholomew's day, there will be a great fair in the little town across the river. Merchants are coming from Kraków and from Ruthenia; they will sell cloth, knives, pots, salt and spices. There will also be jugglers, a bear-leader with his bear, and a fortune-teller who reads palms for a grosz.\n\nThe sołtys is gathering people for a shared trip. The carts will set off from the well the day before, before dawn, because the journey takes almost a whole day. A place on a cart costs two grosze there and back. Whoever has their own cart travels free, but must take two people on it.\n\nWe will go by the highway through the fields, not by the short cut through the forest, although it is the longer way. We will stop for the night at the inn by the ford, half an hour from the town, and go into the fair in the morning.\n\nI remind you that at a fair it is easy to lose your purse. Thieves like a crowd, and they like even more people who are in town for the first time.\n\nSołtys Wojciech",
+        "glossary": [
+          {
+            "form": "jarmark",
+            "base": "jarmark",
+            "english": "fair"
+          },
+          {
+            "form": "sukno",
+            "base": "sukno",
+            "english": "woollen cloth"
+          },
+          {
+            "form": "kuglarze",
+            "base": "kuglarz",
+            "english": "juggler, travelling entertainer"
+          },
+          {
+            "form": "niedźwiednik",
+            "base": "niedźwiednik",
+            "english": "bear-leader (man with a dancing bear)"
+          },
+          {
+            "form": "czyta z ręki",
+            "base": "czytać z ręki",
+            "english": "to read palms"
+          },
+          {
+            "form": "chętnych",
+            "base": "chętny",
+            "english": "willing (person), volunteer"
+          },
+          {
+            "form": "gościńcem",
+            "base": "gościniec",
+            "english": "highway, main road"
+          },
+          {
+            "form": "sakiewkę",
+            "base": "sakiewka",
+            "english": "purse"
+          },
+          {
+            "form": "tłok",
+            "base": "tłok",
+            "english": "crowd, crush"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-08-q1",
+            "lang": "pl",
+            "prompt": "Kiedy wozy wyjadą spod studni?",
+            "answers": [
+              "W przeddzień jarmarku, jeszcze po ciemku",
+              "W dniu jarmarku, jeszcze po ciemku",
+              "W przeddzień jarmarku, zaraz po świcie",
+              "Dwa tygodnie przed jarmarkiem, rano"
+            ],
+            "explanation": "„Wozy wyruszą spod studni dzień wcześniej, przed świtem”: the day before the fair, while it is still dark.",
+            "keyPhrase": "dzień wcześniej, przed świtem"
+          },
+          {
+            "id": "a1-r-notice-08-q2",
+            "lang": "pl",
+            "prompt": "Na jakich warunkach można pojechać za darmo?",
+            "answers": [
+              "Trzeba mieć swój wóz i zabrać na niego dwie osoby",
+              "Trzeba mieć swój wóz i zapłacić dwa grosze",
+              "Trzeba pojechać skrótem przez las",
+              "Trzeba wrócić tego samego dnia"
+            ],
+            "explanation": "„Kto ma własny wóz, jedzie za darmo, ale musi zabrać na niego dwie osoby.”",
+            "keyPhrase": "musi zabrać na niego dwie osoby"
+          },
+          {
+            "id": "a1-r-notice-08-q3",
+            "lang": "pl",
+            "prompt": "Co można wywnioskować z wyboru drogi?",
+            "answers": [
+              "Sołtys uważa las za groźniejszy niż długa podróż",
+              "Sołtys uważa, że droga przez las jest za wąska dla wozów",
+              "Sołtys chce zatrzymać się na noc w lesie",
+              "Sołtys uważa, że gościniec przez pola jest krótszy"
+            ],
+            "explanation": "They take the highway „a nie skrótem przez las, chociaż to dłuższa droga”: he accepts a longer trip to avoid the forest.",
+            "keyPhrase": "chociaż to dłuższa droga"
+          },
+          {
+            "id": "a1-r-notice-08-q4",
+            "lang": "pl",
+            "prompt": "Do kogo jest skierowane ostatnie ostrzeżenie przede wszystkim?",
+            "answers": [
+              "Do ludzi, którzy nie znają miejskiego życia",
+              "Do złodziei, którzy przychodzą na jarmark",
+              "Do kupców z Krakowa i z Rusi",
+              "Do ludzi, którzy jadą własnym wozem"
+            ],
+            "explanation": "Thieves like most „ludzi, którzy pierwszy raz są w mieście”: villagers new to town are the easiest targets.",
+            "keyPhrase": "pierwszy raz są w mieście"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-notice-09",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 18
+      },
+      "reviewed": false,
+      "_note": "Blacksmiths (and barbers) pulling teeth is attested in old Europe; I believe it fits Poland too but am not certain. Dobrawa's hut is placed only vaguely („na skraju wsi”).",
+      "reading": {
+        "title": "Zielarka przyjmuje",
+        "level": "B1",
+        "text": "Zielarka Dobrawa przyjmuje chorych w swojej chacie na skraju wsi we wtorki i w piątki, od rana do południa. W inne dni chodzi po zioła i nie ma jej w domu. W niedziele nie leczy wcale.\n\nZa poradę nie trzeba płacić. Za maść albo napar Dobrawa bierze od jednego do trzech groszy, zależnie od tego, ile ziół potrzeba. Kto nie ma pieniędzy, może przynieść jajka, miód albo len.\n\nZ gorączką i kaszlem najlepiej przyjść od razu, a nie czekać, aż samo minie. Z bólem zęba trzeba iść do kowala, nie do zielarki.\n\nDobrawa nie przyjmuje nikogo po zmroku. Jeśli ktoś usłyszy w nocy jej głos przed swoim domem, niech nie otwiera drzwi. Dobrawa w nocy śpi.\n\nKobiety, które spodziewają się dziecka, mogą przychodzić w każdy dzień tygodnia, także w niedzielę. Dla nich Dobrawa zawsze znajdzie czas.",
+        "en": "Dobrawa the herbwoman sees the sick in her hut at the edge of the village on Tuesdays and Fridays, from morning until noon. On other days she goes out for herbs and is not at home. On Sundays she does not heal at all.\n\nAdvice costs nothing. For an ointment or an infusion Dobrawa takes one to three grosze, depending on how many herbs are needed. Whoever has no money may bring eggs, honey or flax.\n\nWith a fever or a cough it is best to come at once, not to wait for it to pass by itself. With toothache you must go to the blacksmith, not to the herbwoman.\n\nDobrawa sees no one after dark. If anyone hears her voice outside their house at night, they must not open the door. Dobrawa sleeps at night.\n\nWomen who are expecting a child may come on any day of the week, Sunday included. For them Dobrawa will always find time.",
+        "glossary": [
+          {
+            "form": "przyjmuje",
+            "base": "przyjmować / przyjąć",
+            "english": "to see (patients), receive"
+          },
+          {
+            "form": "chorych",
+            "base": "chory",
+            "english": "sick (person)"
+          },
+          {
+            "form": "poradę",
+            "base": "porada",
+            "english": "advice"
+          },
+          {
+            "form": "maść",
+            "base": "maść",
+            "english": "ointment"
+          },
+          {
+            "form": "napar",
+            "base": "napar",
+            "english": "infusion, herbal tea"
+          },
+          {
+            "form": "zależnie od",
+            "base": "zależnie od",
+            "english": "depending on"
+          },
+          {
+            "form": "len",
+            "base": "len",
+            "english": "flax"
+          },
+          {
+            "form": "gorączką",
+            "base": "gorączka",
+            "english": "fever"
+          },
+          {
+            "form": "kaszlem",
+            "base": "kaszel",
+            "english": "cough"
+          },
+          {
+            "form": "spodziewają się dziecka",
+            "base": "spodziewać się dziecka",
+            "english": "to be expecting a baby"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-notice-09-q1",
+            "lang": "pl",
+            "prompt": "Kiedy ktoś z gorączką zastanie Dobrawę w domu?",
+            "answers": [
+              "We wtorek albo w piątek przed południem",
+              "We wtorek albo w piątek po południu",
+              "W każdy dzień oprócz niedzieli",
+              "W piątek albo w niedzielę przed południem"
+            ],
+            "explanation": "„We wtorki i w piątki, od rana do południa”. On other days she is out gathering herbs.",
+            "keyPhrase": "we wtorki i w piątki, od rana do południa"
+          },
+          {
+            "id": "a1-r-notice-09-q2",
+            "lang": "pl",
+            "prompt": "Kto może przyjść do Dobrawy w niedzielę?",
+            "answers": [
+              "Kobieta w ciąży",
+              "Ktoś z wysoką gorączką",
+              "Ktoś, kto nie ma pieniędzy",
+              "Ktoś z bólem zęba"
+            ],
+            "explanation": "„Kobiety, które spodziewają się dziecka” (pregnant women) may come „także w niedzielę”. Everyone else: never on Sunday.",
+            "keyPhrase": "także w niedzielę"
+          },
+          {
+            "id": "a1-r-notice-09-q3",
+            "lang": "pl",
+            "prompt": "Co oznacza ostrzeżenie o głosie w nocy?",
+            "answers": [
+              "Że coś może podszywać się pod zielarkę",
+              "Że zielarka czasem chodzi nocą do chorych",
+              "Że zielarka nie lubi, kiedy ktoś ją budzi",
+              "Że coś może podszywać się pod chorych sąsiadów"
+            ],
+            "explanation": "If you hear her voice at night, do not open: „Dobrawa w nocy śpi”. So the voice is not hers; something is imitating her.",
+            "keyPhrase": "Dobrawa w nocy śpi"
+          },
+          {
+            "id": "a1-r-notice-09-q4",
+            "lang": "pl",
+            "prompt": "Ile najwyżej zapłaci ktoś, kto potrzebuje porady i jednej maści?",
+            "answers": [
+              "Trzy grosze",
+              "Cztery grosze",
+              "Jeden grosz",
+              "Nic, bo porada jest darmowa"
+            ],
+            "explanation": "Advice is free („Za poradę nie trzeba płacić”) and an ointment costs „od jednego do trzech groszy”, so at most 3.",
+            "keyPhrase": "od jednego do trzech groszy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-chronicle-02",
+      "kind": "chronicle",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 22
+      },
+      "reviewed": false,
+      "_note": "Four altars and taking birch twigs home against hail and lightning are real Corpus Christi customs in Poland. The mist here sits at the forest edge, not the marsh; check it does not clash with the mist that appears after the leszy.",
+      "reading": {
+        "title": "Z kroniki: procesja",
+        "level": "B1",
+        "text": "W tym roku procesja na Boże Ciało wyszła z kościoła zaraz po mszy i obeszła całą wieś. Przy czterech ołtarzach, które gospodynie przygotowały przy studni, przy kuźni, przy karczmie i przy bramie, ksiądz czytał Ewangelię. Dziewczynki sypały kwiaty, a chłopcy nieśli chorągwie.\n\nPo ostatnim ołtarzu ludzie zrywali gałązki brzozy, którymi były ozdobione ołtarze. Według starego zwyczaju zanosi się je do domu albo wtyka w ogródki i między zboże, żeby chroniły przed gradem i burzą. Ksiądz tego nie zabrania.\n\nPrzy bramie stało się coś, o czym ludzie mówią do dziś. Kiedy procesja się zbliżyła, mgła, która od rana leżała na skraju puszczy, cofnęła się aż do pierwszych drzew. Gdy ludzie wrócili do kościoła, mgła znowu podeszła pod palisadę.\n\nStarzy mówią, że to znak. Nie wiedzą tylko, czy dobry, czy zły: czy las ustąpił przed modlitwą, czy tylko czekał, aż ludzie odejdą.",
+        "en": "This year the Corpus Christi procession left the church straight after Mass and went round the whole village. At four altars, which the housewives had prepared by the well, by the forge, by the inn and by the gate, the priest read the Gospel. Little girls scattered flowers and boys carried the banners.\n\nAfter the last altar people broke off the birch twigs that decorated the altars. By an old custom they are taken home or stuck into gardens and among the grain, to protect against hail and storms. The priest does not forbid it.\n\nAt the gate something happened that people still talk about. When the procession drew near, the mist that had lain at the edge of the forest since morning drew back as far as the first trees. When people returned to the church, the mist came up to the palisade again.\n\nThe old say it is a sign. They just do not know whether good or bad: whether the forest gave way before the prayer, or only waited for the people to leave.",
+        "glossary": [
+          {
+            "form": "obeszła",
+            "base": "obchodzić / obejść",
+            "english": "to go round"
+          },
+          {
+            "form": "ołtarzach",
+            "base": "ołtarz",
+            "english": "altar"
+          },
+          {
+            "form": "sypały",
+            "base": "sypać",
+            "english": "to scatter, strew"
+          },
+          {
+            "form": "chorągwie",
+            "base": "chorągiew",
+            "english": "(church) banner"
+          },
+          {
+            "form": "gałązki",
+            "base": "gałązka",
+            "english": "twig, small branch"
+          },
+          {
+            "form": "gradem",
+            "base": "grad",
+            "english": "hail"
+          },
+          {
+            "form": "cofnęła się",
+            "base": "cofać się / cofnąć się",
+            "english": "to draw back, retreat"
+          },
+          {
+            "form": "ustąpił",
+            "base": "ustępować / ustąpić",
+            "english": "to give way, yield"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-chronicle-02-q1",
+            "lang": "pl",
+            "prompt": "Po co ludzie zabierali gałązki brzozy z ołtarzy?",
+            "answers": [
+              "Żeby chronić domy i pola przed złą pogodą",
+              "Żeby chronić domy i pola przed mgłą z puszczy",
+              "Żeby ozdobić nimi kościół po mszy",
+              "Żeby oddać je księdzu do poświęcenia"
+            ],
+            "explanation": "The twigs are put in homes and fields „żeby chroniły przed gradem i burzą”: against hail and storms, not mist.",
+            "keyPhrase": "żeby chroniły przed gradem i burzą"
+          },
+          {
+            "id": "a1-r-chronicle-02-q2",
+            "lang": "pl",
+            "prompt": "Jaki jest stosunek księdza do tego zwyczaju?",
+            "answers": [
+              "Toleruje go",
+              "Zakazuje go, ale ludzie go nie słuchają",
+              "Sam go wprowadził wiele lat temu",
+              "Nic o nim nie wie"
+            ],
+            "explanation": "„Ksiądz tego nie zabrania”: he does not forbid it, so he tolerates it.",
+            "keyPhrase": "Ksiądz tego nie zabrania"
+          },
+          {
+            "id": "a1-r-chronicle-02-q3",
+            "lang": "pl",
+            "prompt": "Co stało się z mgłą?",
+            "answers": [
+              "Cofnęła się przed procesją, a potem wróciła",
+              "Cofnęła się przed procesją i już nie wróciła",
+              "Podeszła pod palisadę, kiedy procesja stała przy bramie",
+              "Zniknęła rano, zanim procesja wyszła z kościoła"
+            ],
+            "explanation": "It „cofnęła się aż do pierwszych drzew” when the procession came, and when people went back „mgła znowu podeszła pod palisadę”.",
+            "keyPhrase": "mgła znowu podeszła pod palisadę"
+          },
+          {
+            "id": "a1-r-chronicle-02-q4",
+            "lang": "pl",
+            "prompt": "Czego nie są pewni starzy ludzie?",
+            "answers": [
+              "Czy to, co zrobiła mgła, było dobrym znakiem",
+              "Czy mgła naprawdę cofnęła się przed procesją",
+              "Czy procesja powinna iść aż do bramy",
+              "Czy ksiądz pozwoli zabierać gałązki"
+            ],
+            "explanation": "„Nie wiedzą tylko, czy dobry, czy zły”: they agree it was a sign, but not whether the forest yielded or just waited.",
+            "keyPhrase": "czy dobry, czy zły"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-letter-01",
+      "kind": "letter",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 20,
+        "xp": 28
+      },
+      "reviewed": false,
+      "_note": "Ogniki (błędne ogniki) as souls of the dead who lead travellers astray is attested; 'drowned without confession' is one version among several. „Ciebie” capitalised as in Jan's letter. St Martin's day = 11 November.",
+      "reading": {
+        "title": "List węglarza",
+        "level": "B1",
+        "text": "Droga Zofio,\n\npiszę to w szałasie, przy ogniu, bo w nocy i tak nie mogę spać. Mielerz pali się dobrze i za pięć dni węgiel będzie gotowy. Kupiec z miasta obiecał za niego dobrą cenę, więc zimą nie będziemy głodni.\n\nOd trzech nocy widzę nad bagnem małe światła. Unoszą się nisko nad wodą, gasną i zapalają się gdzie indziej. Stary Marcin, który pali węgiel po drugiej stronie strumienia, mówi, że to ogniki, dusze ludzi, którzy utonęli bez spowiedzi. Mówi, że chcą, żeby ktoś poszedł za nimi.\n\nNie bój się, nie pójdę. Ale wczoraj jedno światło stało długo pod samym szałasem i wyglądało, jakby na mnie patrzyło. Rzuciłem w nie kawałkiem żarzącego się węgla i od razu zniknęło. Może Marcin ma rację, że w tej puszczy ogień jest najlepszą ochroną.\n\nJeśli ten list dotrze do Ciebie przed moim powrotem, ucałuj dzieci. Wrócę przed świętym Marcinem.\n\nTwój Stach",
+        "en": "Dear Zofia,\n\nI am writing this in the hut, by the fire, because I cannot sleep at night anyway. The charcoal kiln is burning well and in five days the charcoal will be ready. The merchant from the town promised a good price for it, so we will not go hungry this winter.\n\nFor three nights I have been seeing small lights over the bog. They float low over the water, go out and light up somewhere else. Old Marcin, who burns charcoal on the other side of the stream, says they are ogniki, the souls of people who drowned without confession. He says they want someone to follow them.\n\nDo not be afraid, I will not go. But yesterday one light stood a long time right by the hut and looked as if it was watching me. I threw a piece of glowing charcoal at it and it vanished at once. Maybe Marcin is right that in this forest fire is the best protection.\n\nIf this letter reaches you before I return, kiss the children for me. I will be back before St Martin's day.\n\nYour Stach",
+        "glossary": [
+          {
+            "form": "szałasie",
+            "base": "szałas",
+            "english": "hut, shelter of branches"
+          },
+          {
+            "form": "Mielerz",
+            "base": "mielerz",
+            "english": "charcoal kiln (a covered pile of burning wood)"
+          },
+          {
+            "form": "węgiel",
+            "base": "węgiel (drzewny)",
+            "english": "(char)coal"
+          },
+          {
+            "form": "Unoszą się",
+            "base": "unosić się",
+            "english": "to float, hover"
+          },
+          {
+            "form": "gasną",
+            "base": "gasnąć / zgasnąć",
+            "english": "to go out (of a light)"
+          },
+          {
+            "form": "utonęli",
+            "base": "tonąć / utonąć",
+            "english": "to drown"
+          },
+          {
+            "form": "spowiedzi",
+            "base": "spowiedź",
+            "english": "confession"
+          },
+          {
+            "form": "żarzącego się",
+            "base": "żarzyć się",
+            "english": "to glow (of embers)"
+          },
+          {
+            "form": "ucałuj",
+            "base": "całować / ucałować",
+            "english": "to kiss"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-letter-01-q1",
+            "lang": "pl",
+            "prompt": "Po co Stach przyszedł do puszczy?",
+            "answers": [
+              "Żeby wypalić węgiel drzewny na sprzedaż",
+              "Żeby wypalić węgiel drzewny dla starego Marcina",
+              "Żeby szukać ogników na bagnach",
+              "Żeby naciąć drewna na opał na zimę"
+            ],
+            "explanation": "„Mielerz pali się dobrze… Kupiec z miasta obiecał za niego dobrą cenę”: he burns charcoal to sell, so the family will not go hungry.",
+            "keyPhrase": "Kupiec z miasta obiecał za niego dobrą cenę"
+          },
+          {
+            "id": "a1-r-letter-01-q2",
+            "lang": "pl",
+            "prompt": "Czego, według Marcina, chcą ogniki?",
+            "answers": [
+              "Zwabić kogoś za sobą",
+              "Odstraszyć ludzi od bagna",
+              "Dostać spowiedź od księdza",
+              "Ogrzać się przy ogniu w szałasie"
+            ],
+            "explanation": "„Mówi, że chcą, żeby ktoś poszedł za nimi”: they want to lead someone after them.",
+            "keyPhrase": "chcą, żeby ktoś poszedł za nimi"
+          },
+          {
+            "id": "a1-r-letter-01-q3",
+            "lang": "pl",
+            "prompt": "Co sprawiło, że światło zniknęło?",
+            "answers": [
+              "Rozżarzony węgiel rzucony w jego stronę",
+              "Woda z bagna, którą Stach je oblał",
+              "Modlitwa, którą Stach odmówił przy ogniu",
+              "Świt, który nadszedł niedługo potem"
+            ],
+            "explanation": "„Rzuciłem w nie kawałkiem żarzącego się węgla i od razu zniknęło.” Hence his thought that fire is the best protection.",
+            "keyPhrase": "od razu zniknęło"
+          },
+          {
+            "id": "a1-r-letter-01-q4",
+            "lang": "pl",
+            "prompt": "Jaki jest nastrój listu?",
+            "answers": [
+              "Stach uspokaja żonę, choć sam jest niespokojny",
+              "Stach jest spokojny, ale żona prosiła go o powrót",
+              "Stach jest przerażony i prosi żonę o pomoc",
+              "Stach żartuje z opowieści starego Marcina"
+            ],
+            "explanation": "He writes „Nie bój się, nie pójdę”, yet he cannot sleep and describes the light that seemed to watch him: reassuring her while uneasy himself.",
+            "keyPhrase": "Nie bój się, nie pójdę"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-recipe-01",
+      "kind": "recipe",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 20,
+        "xp": 25
+      },
+      "reviewed": false,
+      "_note": "Chamomile and lemon balm as calming teas: standard folk use (lemon balm was grown in monastery gardens; I am not sure how common it was in a medieval Polish village). Mugwort (bylica) gathered for Midsummer/St John's eve against evil is attested. Narrator's gender is avoided.",
+      "reading": {
+        "title": "Karta z zielnika",
+        "level": "B1",
+        "text": "Na złe sny i nocny strach\n\nWeź garść suszonych kwiatów rumianku i tyle samo liści melisy. Zalej je kubkiem wrzącej wody, przykryj i odstaw, aż napar przestanie parzyć w palce. Pij powoli przed snem, ale nie więcej niż dwa kubki, bo potem trzeba wstawać w nocy, a w nocy lepiej nie wychodzić z chaty.\n\nJeśli sny wracają, uszyj woreczek z lnu i włóż do niego suszoną bylicę. Połóż go pod poduszkę. Starzy mówią, że bylica zebrana w wigilię świętego Jana i zawieszona nad drzwiami nie wpuszcza do domu złego. Nie wiem, czy to prawda, ale u mnie wisi od czterdziestu lat.\n\nNigdy nie zbieraj ziół na bagnie, nawet jeśli rosną tam piękniejsze niż gdzie indziej. Mój nauczyciel zebrał tam kiedyś kosz kwiatów, które pachniały jak miód. Wszyscy, którzy pili z nich napar, spali przez trzy dni, a potem budzili się, wołając imiona, których nikt nie znał.\n\nTo, co rośnie na bagnie, należy do bagna.",
+        "en": "Against bad dreams and night terror\n\nTake a handful of dried chamomile flowers and the same amount of lemon balm leaves. Pour a cup of boiling water over them, cover and set aside until the infusion no longer burns your fingers. Drink slowly before sleep, but no more than two cups, because then you have to get up in the night, and at night it is better not to leave the hut.\n\nIf the dreams come back, sew a little linen bag and put dried mugwort in it. Place it under the pillow. The old say that mugwort gathered on St John's eve and hung over the door does not let evil into the house. I do not know if that is true, but mine has hung there for forty years.\n\nNever gather herbs in the bog, even if they grow more beautiful there than anywhere else. My teacher once gathered a basket of flowers there that smelled of honey. Everyone who drank an infusion of them slept for three days, and then woke calling out names nobody knew.\n\nWhat grows in the bog belongs to the bog.",
+        "glossary": [
+          {
+            "form": "garść",
+            "base": "garść",
+            "english": "handful"
+          },
+          {
+            "form": "suszonych",
+            "base": "suszony",
+            "english": "dried"
+          },
+          {
+            "form": "rumianku",
+            "base": "rumianek",
+            "english": "chamomile"
+          },
+          {
+            "form": "wrzącej",
+            "base": "wrzący",
+            "english": "boiling"
+          },
+          {
+            "form": "parzyć",
+            "base": "parzyć / sparzyć",
+            "english": "to scald, burn"
+          },
+          {
+            "form": "uszyj",
+            "base": "szyć / uszyć",
+            "english": "to sew"
+          },
+          {
+            "form": "bylicę",
+            "base": "bylica",
+            "english": "mugwort"
+          },
+          {
+            "form": "wigilię",
+            "base": "wigilia",
+            "english": "eve (the day before a feast)"
+          },
+          {
+            "form": "poduszkę",
+            "base": "poduszka",
+            "english": "pillow"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-recipe-01-q1",
+            "lang": "pl",
+            "prompt": "Kiedy napar jest gotowy do picia?",
+            "answers": [
+              "Gdy ostygnie na tyle, że nie parzy",
+              "Gdy woda zacznie wrzeć drugi raz",
+              "Gdy kwiaty opadną na dno kubka",
+              "Gdy ostygnie zupełnie, czyli rano"
+            ],
+            "explanation": "„Odstaw, aż napar przestanie parzyć w palce”: until it no longer burns, i.e. warm, not cold.",
+            "keyPhrase": "aż napar przestanie parzyć w palce"
+          },
+          {
+            "id": "a1-r-recipe-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego nie należy pić więcej niż dwa kubki?",
+            "answers": [
+              "Żeby nie musieć wychodzić z chaty w nocy",
+              "Żeby nie przespać trzech dni",
+              "Żeby sny nie wróciły następnej nocy",
+              "Żeby napar nie przestał działać"
+            ],
+            "explanation": "„Bo potem trzeba wstawać w nocy, a w nocy lepiej nie wychodzić z chaty”: too much tea means going outside at night.",
+            "keyPhrase": "w nocy lepiej nie wychodzić z chaty"
+          },
+          {
+            "id": "a1-r-recipe-01-q3",
+            "lang": "pl",
+            "prompt": "Co autor myśli o bylicy nad drzwiami?",
+            "answers": [
+              "Nie jest pewien, czy działa, ale i tak ją wiesza",
+              "Jest pewien, że działa, bo wisi od lat",
+              "Uważa, że to tylko przesąd starych ludzi",
+              "Wiesza ją tylko w wigilię świętego Jana"
+            ],
+            "explanation": "„Nie wiem, czy to prawda, ale u mnie wisi od czterdziestu lat”: unsure, but not taking chances.",
+            "keyPhrase": "Nie wiem, czy to prawda"
+          },
+          {
+            "id": "a1-r-recipe-01-q4",
+            "lang": "pl",
+            "prompt": "Jaki wniosek płynie z historii nauczyciela?",
+            "answers": [
+              "Rośliny z bagna mogą szkodzić, choć wyglądają pięknie",
+              "Rośliny z bagna pomagają tylko tym, którzy znają ich imiona",
+              "Rośliny z bagna działają silniej, jeśli pachną jak miód",
+              "Rośliny z bagna trzeba suszyć przez trzy dni"
+            ],
+            "explanation": "The beautiful honey-scented flowers made people sleep three days and wake strange. „To, co rośnie na bagnie, należy do bagna.”",
+            "keyPhrase": "To, co rośnie na bagnie, należy do bagna"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-bestiary-01",
+      "kind": "bestiary",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 22,
+        "xp": 28
+      },
+      "reviewed": false,
+      "_note": "Silesian utopiec (utopek): green clothes, red cap, souls kept under upturned pots, helping/harming fishermen and millers: all attested in Silesian lore as far as I know; please double-check the clothing details.",
+      "reading": {
+        "title": "Bestiariusz: utopiec",
+        "level": "B1",
+        "text": "Utopcem staje się dusza człowieka, który utonął, zwłaszcza jeśli nikt potem nie odnalazł jego ciała i nie pochował go po chrześcijańsku. Utopiec mieszka w stawach, rzekach i na bagnach, najchętniej tam, gdzie woda jest ciemna i stoi w miejscu.\n\nZ daleka wygląda jak mały, chudy człowiek albo chłopiec. Z bliska widać, że ma bladą, zielonkawą skórę, a z jego ubrania ciągle kapie woda, nawet w upalny dzień. Na Śląsku mówią, że nosi zielony kubrak i czerwoną czapeczkę.\n\nUtopiec wabi ludzi nad wodę: śmieje się jak dziecko, woła o pomoc albo pokazuje coś błyszczącego w trzcinach. Kto się pochyli nad wodą, tego wciąga na dno. Dusze utopionych trzyma podobno pod odwróconymi garnkami w swoim domu pod wodą.\n\nNie jest jednak całkiem zły. Bywa, że pomaga rybakom, którzy zostawiają mu część połowu, a młynarzom pilnuje koła.\n\nNajlepiej nie chodzić nad wodę w pojedynkę, zwłaszcza po zachodzie słońca.",
+        "en": "A utopiec is what the soul of a drowned person becomes, especially if nobody later found the body and gave it a Christian burial. It lives in ponds, rivers and bogs, preferably where the water is dark and still.\n\nFrom afar it looks like a small, thin man or a boy. Up close you can see that its skin is pale and greenish, and water keeps dripping from its clothes, even on a hot day. In Silesia they say it wears a green coat and a little red cap.\n\nThe utopiec lures people to the water: it laughs like a child, calls for help, or shows something shiny in the reeds. Whoever leans over the water, it pulls to the bottom. It is said to keep the souls of the drowned under upturned pots in its house beneath the water.\n\nYet it is not wholly evil. It sometimes helps fishermen who leave it part of their catch, and guards the wheel for millers.\n\nBest not to go to the water alone, especially after sunset.",
+        "glossary": [
+          {
+            "form": "utonął",
+            "base": "tonąć / utonąć",
+            "english": "to drown"
+          },
+          {
+            "form": "pochował",
+            "base": "chować / pochować",
+            "english": "to bury"
+          },
+          {
+            "form": "zielonkawą",
+            "base": "zielonkawy",
+            "english": "greenish"
+          },
+          {
+            "form": "kapie",
+            "base": "kapać",
+            "english": "to drip"
+          },
+          {
+            "form": "wabi",
+            "base": "wabić / zwabić",
+            "english": "to lure"
+          },
+          {
+            "form": "pochyli",
+            "base": "pochylać się / pochylić się",
+            "english": "to lean over"
+          },
+          {
+            "form": "wciąga",
+            "base": "wciągać / wciągnąć",
+            "english": "to pull in, drag"
+          },
+          {
+            "form": "odwróconymi",
+            "base": "odwrócony",
+            "english": "upturned, turned over"
+          },
+          {
+            "form": "połowu",
+            "base": "połów",
+            "english": "catch (of fish)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-bestiary-01-q1",
+            "lang": "pl",
+            "prompt": "Kto najłatwiej może stać się utopcem?",
+            "answers": [
+              "Topielec, którego ciała nigdy nie odnaleziono",
+              "Topielec, którego pochowano nad rzeką",
+              "Rybak, który nie zostawił utopcowi części połowu",
+              "Młynarz, który nie upilnował koła"
+            ],
+            "explanation": "„Zwłaszcza jeśli nikt potem nie odnalazł jego ciała i nie pochował go”: a drowned person never found or buried.",
+            "keyPhrase": "nikt potem nie odnalazł jego ciała"
+          },
+          {
+            "id": "a1-r-bestiary-01-q2",
+            "lang": "pl",
+            "prompt": "Po czym można poznać utopca z bliska?",
+            "answers": [
+              "Woda kapie z niego nawet wtedy, gdy jest gorąco",
+              "Woda kapie z niego tylko po zachodzie słońca",
+              "Śmieje się jak dziecko, gdy ktoś na niego patrzy",
+              "Ma czerwoną skórę i zieloną czapeczkę"
+            ],
+            "explanation": "„Z jego ubrania ciągle kapie woda, nawet w upalny dzień.” The skin is pale and greenish; the cap is red.",
+            "keyPhrase": "nawet w upalny dzień"
+          },
+          {
+            "id": "a1-r-bestiary-01-q3",
+            "lang": "pl",
+            "prompt": "Jaki wspólny cel mają wszystkie jego sztuczki?",
+            "answers": [
+              "Zwabić człowieka blisko wody",
+              "Wystraszyć człowieka, żeby uciekł od wody",
+              "Zdobyć od człowieka coś błyszczącego",
+              "Poprosić człowieka o pomoc dla dziecka"
+            ],
+            "explanation": "Laughing, calling for help, showing something shiny: all make you come and lean over the water („Utopiec wabi ludzi nad wodę”).",
+            "keyPhrase": "Utopiec wabi ludzi nad wodę"
+          },
+          {
+            "id": "a1-r-bestiary-01-q4",
+            "lang": "pl",
+            "prompt": "Co wynika z przedostatniego akapitu?",
+            "answers": [
+              "Z utopcem można żyć w zgodzie, jeśli się z nim dzieli",
+              "Z utopcem można walczyć, jeśli się ma sieć rybacką",
+              "Utopiec pomaga tylko młynarzom, a rybakom szkodzi",
+              "Utopiec zabiera rybakom cały połów"
+            ],
+            "explanation": "He „pomaga rybakom, którzy zostawiają mu część połowu”: share with him and he helps.",
+            "keyPhrase": "Nie jest jednak całkiem zły"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-bestiary-02",
+      "kind": "bestiary",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 22,
+        "xp": 28
+      },
+      "reviewed": false,
+      "_note": "Two souls/two hearts, double teeth, face-down burial, sickle at the neck (also seen in archaeology) are attested. Poppy seed to make the dead count is known in Polish/Slavic vampire lore but may be more associated with upiór; the bird form links to Latin strix and is less certain. Kept non-graphic on purpose.",
+      "reading": {
+        "title": "Bestiariusz: strzyga",
+        "level": "B1",
+        "text": "Strzyga to człowiek, który rodzi się z dwiema duszami, a według niektórych także z dwoma sercami albo z podwójnym rzędem zębów. Za życia niczym się nie wyróżnia. Bywa tylko blady, mało je i źle śpi, a we śnie jego druga dusza podobno wychodzi z ciała i błąka się po okolicy.\n\nGdy taki człowiek umrze, jedna dusza odchodzi tam, gdzie powinna. Druga zostaje w ciele i nie pozwala mu spokojnie leżeć w grobie. Nocą strzyga wychodzi, czasem w postaci wielkiego ptaka, i odbiera ludziom siły. Ofiara blednie, słabnie i po kilku tygodniach umiera.\n\nNasi przodkowie wiedzieli, jak się bronić. Podejrzanego zmarłego chowano twarzą do ziemi, żeby po przebudzeniu kopał w głąb, a nie w górę. Do trumny sypano mak: strzyga musi policzyć każde ziarenko, zanim wyjdzie, a do świtu nie zdąży. Kładziono też sierp nad szyją.\n\nKto ma w rodzinie strzygę, nie powinien mówić o tym obcym. Ludzie łatwo oskarżają, a trudno im przebaczyć.",
+        "en": "A strzyga is a person born with two souls, and according to some also with two hearts or a double row of teeth. In life it does not stand out at all. It is just sometimes pale, eats little and sleeps badly, and in sleep its second soul is said to leave the body and wander around.\n\nWhen such a person dies, one soul goes where it should. The other stays in the body and does not let it lie quietly in the grave. At night the strzyga goes out, sometimes in the shape of a great bird, and drains people's strength. The victim grows pale, weakens and dies within a few weeks.\n\nOur ancestors knew how to defend themselves. A suspect corpse was buried face down, so that on waking it would dig deeper, not upwards. Poppy seed was poured into the coffin: the strzyga must count every grain before it goes out, and will not finish before dawn. A sickle was also laid over the neck.\n\nWhoever has a strzyga in the family should not tell strangers. People accuse easily, and forgive with difficulty.",
+        "glossary": [
+          {
+            "form": "rzędem",
+            "base": "rząd",
+            "english": "row"
+          },
+          {
+            "form": "wyróżnia",
+            "base": "wyróżniać się / wyróżnić się",
+            "english": "to stand out"
+          },
+          {
+            "form": "błąka się",
+            "base": "błąkać się",
+            "english": "to wander, roam"
+          },
+          {
+            "form": "odbiera",
+            "base": "odbierać / odebrać",
+            "english": "to take away"
+          },
+          {
+            "form": "blednie",
+            "base": "blednąć / zblednąć",
+            "english": "to grow pale"
+          },
+          {
+            "form": "przodkowie",
+            "base": "przodek",
+            "english": "ancestor"
+          },
+          {
+            "form": "trumny",
+            "base": "trumna",
+            "english": "coffin"
+          },
+          {
+            "form": "mak",
+            "base": "mak",
+            "english": "poppy (seed)"
+          },
+          {
+            "form": "oskarżają",
+            "base": "oskarżać / oskarżyć",
+            "english": "to accuse"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-bestiary-02-q1",
+            "lang": "pl",
+            "prompt": "Jak rozpoznać strzygę za życia?",
+            "answers": [
+              "Trudno, bo prawie nie różni się od innych ludzi",
+              "Łatwo, bo ma dwa serca i podwójne zęby",
+              "Łatwo, bo nocą zamienia się w ptaka",
+              "Trudno, bo wychodzi z domu tylko nocą"
+            ],
+            "explanation": "„Za życia niczym się nie wyróżnia”: only small signs (pale, eats little, sleeps badly). The bird shape comes after death.",
+            "keyPhrase": "Za życia niczym się nie wyróżnia"
+          },
+          {
+            "id": "a1-r-bestiary-02-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego zmarła strzyga nie leży spokojnie w grobie?",
+            "answers": [
+              "Bo jedna z jej dusz nie opuściła ciała",
+              "Bo obie jej dusze zostały w ciele",
+              "Bo pochowano ją twarzą do ziemi",
+              "Bo za życia jej dusza błąkała się nocą"
+            ],
+            "explanation": "„Jedna dusza odchodzi… Druga zostaje w ciele i nie pozwala mu spokojnie leżeć w grobie.”",
+            "keyPhrase": "Druga zostaje w ciele"
+          },
+          {
+            "id": "a1-r-bestiary-02-q3",
+            "lang": "pl",
+            "prompt": "Po co sypano mak do trumny?",
+            "answers": [
+              "Żeby strzyga liczyła ziarenka aż do świtu",
+              "Żeby strzyga zasnęła i nie obudziła się do świtu",
+              "Żeby strzyga miała co jeść w grobie",
+              "Żeby rodzina poznała, czy strzyga wyszła z grobu"
+            ],
+            "explanation": "„Strzyga musi policzyć każde ziarenko, zanim wyjdzie, a do świtu nie zdąży”: the counting keeps her busy until dawn.",
+            "keyPhrase": "musi policzyć każde ziarenko"
+          },
+          {
+            "id": "a1-r-bestiary-02-q4",
+            "lang": "pl",
+            "prompt": "Co sugeruje ostatnie zdanie?",
+            "answers": [
+              "Że samo podejrzenie mogło skrzywdzić całą rodzinę",
+              "Że rodzina strzygi zawsze wybacza obcym",
+              "Że obcy najczęściej sami są strzygami",
+              "Że strzygę najłatwiej rozpoznać po rodzinie"
+            ],
+            "explanation": "„Ludzie łatwo oskarżają, a trudno im przebaczyć”: being known as a strzyga's family could bring lasting harm.",
+            "keyPhrase": "Ludzie łatwo oskarżają"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-legend-01",
+      "kind": "legend",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 22,
+        "xp": 28
+      },
+      "reviewed": false,
+      "_note": "Fern flower legend (blooms on Kupała/St John's night, the forest frightens the seeker, the finder may not share the luck) is well attested; the farmhand story echoes Kraszewski's tale but is retold in my own words. Check it fits relic.json's Kwiat paproci.",
+      "reading": {
+        "title": "Legenda o kwiecie paproci",
+        "level": "B1",
+        "text": "…bo kwiat paproci zakwita tylko raz w roku, w najkrótszą noc, kiedy na wzgórzach płoną sobótkowe ognie. Świeci wtedy w głębi puszczy jak mała gwiazda, ale tylko przez chwilę, między północą a pierwszym pianiem koguta.\n\nKto chce go zerwać, musi iść w pojedynkę i nie może się oglądać. Starzy mówią, że las robi wtedy wszystko, żeby człowieka zawrócić. Za plecami słychać kroki i głosy bliskich. Ziemia drży, gałęzie łapią za ręce, a z ciemności patrzą oczy, których nie widać za dnia. Kto się odwróci, traci drogę, a czasem i rozum.\n\nKto jednak zerwie kwiat, temu odtąd wszystko się udaje. Ma pełne skrzynie złota, zdrowie i władzę. Jest tylko jeden warunek: nie wolno mu podzielić się szczęściem z nikim. Ani z matką, ani z żoną, ani z przyjacielem.\n\nW naszej wsi opowiada się o parobku, który znalazł kwiat dawno temu, za czasów pradziadów. Był bogaty jak pan, ale umarł w wielkim, pustym dworze, bez nikogo przy łóżku. Mówią, że w ostatnią noc otworzył okno w stronę puszczy i…",
+        "en": "…for the fern flower blooms only once a year, on the shortest night, when the Midsummer fires burn on the hills. It shines then deep in the forest like a little star, but only for a moment, between midnight and the first cockcrow.\n\nWhoever wants to pick it must go alone and must not look back. The old say the forest then does everything to turn a person back. Behind you there are footsteps and the voices of loved ones. The ground shakes, branches grab at your hands, and from the dark eyes look out that are not seen by day. Whoever turns round loses the way, and sometimes their mind.\n\nBut whoever picks the flower will succeed in everything from then on. They have chests full of gold, health and power. There is only one condition: they may not share their luck with anyone. Not with a mother, not with a wife, not with a friend.\n\nIn our village they tell of a farmhand who found the flower long ago, in our great-grandfathers' time. He was as rich as a lord, but died in a great, empty manor, with nobody by his bed. They say that on his last night he opened the window towards the forest and…",
+        "glossary": [
+          {
+            "form": "zakwita",
+            "base": "zakwitać / zakwitnąć",
+            "english": "to bloom"
+          },
+          {
+            "form": "sobótkowe",
+            "base": "sobótkowy (sobótka)",
+            "english": "Midsummer (fire)"
+          },
+          {
+            "form": "pianiem koguta",
+            "base": "pianie koguta",
+            "english": "cockcrow"
+          },
+          {
+            "form": "zerwać",
+            "base": "zrywać / zerwać",
+            "english": "to pick (a flower)"
+          },
+          {
+            "form": "oglądać",
+            "base": "oglądać się / obejrzeć się",
+            "english": "to look back"
+          },
+          {
+            "form": "zawrócić",
+            "base": "zawracać / zawrócić",
+            "english": "to turn back"
+          },
+          {
+            "form": "rozum",
+            "base": "rozum",
+            "english": "mind, reason"
+          },
+          {
+            "form": "podzielić się",
+            "base": "dzielić się / podzielić się",
+            "english": "to share"
+          },
+          {
+            "form": "parobku",
+            "base": "parobek",
+            "english": "farmhand"
+          },
+          {
+            "form": "pradziadów",
+            "base": "pradziad",
+            "english": "great-grandfather; ancestor"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-legend-01-q1",
+            "lang": "pl",
+            "prompt": "Kiedy można znaleźć kwiat paproci?",
+            "answers": [
+              "Raz w roku, w środku najkrótszej nocy",
+              "Raz w roku, o świcie po najkrótszej nocy",
+              "Każdej nocy, gdy płoną sobótkowe ognie",
+              "Raz w roku, w najdłuższą noc zimy"
+            ],
+            "explanation": "„Tylko raz w roku, w najkrótszą noc… między północą a pierwszym pianiem koguta”: after midnight, before cockcrow.",
+            "keyPhrase": "w najkrótszą noc"
+          },
+          {
+            "id": "a1-r-legend-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego szukający nie może się odwracać?",
+            "answers": [
+              "Bo to, co słychać za plecami, ma go zawrócić z drogi",
+              "Bo za plecami naprawdę idą jego bliscy",
+              "Bo kwiat świeci tylko wtedy, gdy ktoś na niego patrzy",
+              "Bo za plecami ktoś inny chce zerwać kwiat pierwszy"
+            ],
+            "explanation": "„Las robi wtedy wszystko, żeby człowieka zawrócić”: the steps and familiar voices are the forest's tricks. „Kto się odwróci, traci drogę.”",
+            "keyPhrase": "żeby człowieka zawrócić"
+          },
+          {
+            "id": "a1-r-legend-01-q3",
+            "lang": "pl",
+            "prompt": "Jaka jest cena szczęścia z kwiatu paproci?",
+            "answers": [
+              "Samotność, bo szczęściem nie wolno się dzielić",
+              "Zdrowie, bo trzeba je oddać lasowi",
+              "Złoto, bo trzeba je oddać rodzinie",
+              "Rozum, bo kwiat odbiera go każdemu"
+            ],
+            "explanation": "„Nie wolno mu podzielić się szczęściem z nikim. Ani z matką, ani z żoną, ani z przyjacielem.” The price is being alone.",
+            "keyPhrase": "nie wolno mu podzielić się szczęściem z nikim"
+          },
+          {
+            "id": "a1-r-legend-01-q4",
+            "lang": "pl",
+            "prompt": "Co można wywnioskować o losie parobka?",
+            "answers": [
+              "Bogactwo nie dało mu szczęścia",
+              "Bogactwo pozwoliło mu pomóc rodzinie",
+              "Stracił bogactwo przed śmiercią",
+              "Wrócił do wsi i umarł wśród bliskich"
+            ],
+            "explanation": "He was „bogaty jak pan, ale umarł w wielkim, pustym dworze, bez nikogo przy łóżku”: rich, but alone.",
+            "keyPhrase": "bez nikogo przy łóżku"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-chronicle-03",
+      "kind": "chronicle",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 22,
+        "xp": 28
+      },
+      "reviewed": false,
+      "_note": "Leszy traits (looks like an old man, clothes fastened the wrong way, leaves no tracks, can grow taller than trees; turning one's clothes inside out breaks his spell) are attested, mostly from East Slavic lore; the inside-out trick matches Jan's letter in a1-q5. Pilgrimage to St Adalbert's tomb in Gniezno is historical. The narrator is male (a character, not the player).",
+      "reading": {
+        "title": "Z dziennika pielgrzyma",
+        "level": "B1",
+        "text": "Dzień dwunasty mojej drogi do Gniezna, do grobu świętego Wojciecha.\n\nRano zszedłem z gościńca, bo pewna kobieta powiedziała mi, że przez las będzie krócej. Do południa szedłem dobrą ścieżką. Potem ścieżka zaczęła się rozgałęziać, a każda odnoga wyglądała tak samo. Dwa razy wróciłem do tego samego powalonego drzewa z korzeniami w górze.\n\nPod wieczór spotkałem starca z laską. Miał długą siwą brodę i kożuch zapięty na odwrotną stronę, nie tak, jak zapinają go ludzie. Zaproponował, że mnie wyprowadzi. Szedłem za nim długo i dopiero przy strumieniu zobaczyłem, że w błocie zostają tylko moje ślady.\n\nPrzypomniałem sobie, czego uczyła mnie babka. Zdjąłem kaftan, przewróciłem go na lewą stronę i włożyłem z powrotem. Starzec się odwrócił. Przez chwilę był wyższy niż sosny. Potem zaszumiało, jakby przez las przeszła burza, i nikogo już nie było.\n\nO świcie stałem na skraju lasu, sto kroków od gościńca. Odmówiłem trzy pacierze. Kobiety, która wskazała mi drogę, nie będę szukał.",
+        "en": "Day twelve of my journey to Gniezno, to the tomb of St Adalbert.\n\nIn the morning I left the highway, because a certain woman told me it would be shorter through the forest. Until noon I walked a good path. Then the path began to branch, and every fork looked the same. Twice I came back to the same fallen tree with its roots in the air.\n\nTowards evening I met an old man with a staff. He had a long grey beard and a sheepskin coat fastened the wrong way round, not the way people fasten it. He offered to lead me out. I followed him a long time, and only by the stream did I see that in the mud only my own footprints were left.\n\nI remembered what my grandmother had taught me. I took off my jerkin, turned it inside out and put it back on. The old man turned round. For a moment he was taller than the pines. Then there was a roar, as if a storm had passed through the forest, and nobody was there any more.\n\nAt dawn I was standing at the edge of the forest, a hundred paces from the highway. I said three prayers. The woman who showed me the way I will not go looking for.",
+        "glossary": [
+          {
+            "form": "gościńca",
+            "base": "gościniec",
+            "english": "highway, main road"
+          },
+          {
+            "form": "rozgałęziać",
+            "base": "rozgałęziać się / rozgałęzić się",
+            "english": "to branch, fork"
+          },
+          {
+            "form": "odnoga",
+            "base": "odnoga",
+            "english": "fork, branch (of a path)"
+          },
+          {
+            "form": "powalonego",
+            "base": "powalony",
+            "english": "fallen, felled"
+          },
+          {
+            "form": "starca",
+            "base": "starzec",
+            "english": "old man"
+          },
+          {
+            "form": "kożuch",
+            "base": "kożuch",
+            "english": "sheepskin coat"
+          },
+          {
+            "form": "zapięty",
+            "base": "zapinać / zapiąć",
+            "english": "to fasten, button"
+          },
+          {
+            "form": "kaftan",
+            "base": "kaftan",
+            "english": "jerkin, tunic"
+          },
+          {
+            "form": "przewróciłem",
+            "base": "przewracać / przewrócić",
+            "english": "to turn (over); here: inside out"
+          },
+          {
+            "form": "pacierze",
+            "base": "pacierz",
+            "english": "(daily) prayer"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-chronicle-03-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego pielgrzym wszedł do lasu?",
+            "answers": [
+              "Ktoś mu powiedział, że to skrót",
+              "Ktoś mu powiedział, że na gościńcu są zbójcy",
+              "Zgubił gościniec i nie umiał na niego wrócić",
+              "Starzec zaproponował, że pokaże mu drogę"
+            ],
+            "explanation": "„Pewna kobieta powiedziała mi, że przez las będzie krócej.” He met the old man only in the evening.",
+            "keyPhrase": "przez las będzie krócej"
+          },
+          {
+            "id": "a1-r-chronicle-03-q2",
+            "lang": "pl",
+            "prompt": "Co w wyglądzie starca od razu powinno było zaniepokoić pielgrzyma?",
+            "answers": [
+              "Kożuch zapięty inaczej niż u ludzi",
+              "Kożuch przewrócony na lewą stronę",
+              "Długa siwa broda i laska",
+              "Ślady bosych stóp w błocie"
+            ],
+            "explanation": "The coat was „zapięty na odwrotną stronę, nie tak, jak zapinają go ludzie”. It was the pilgrim, not the old man, who later turned his clothes inside out.",
+            "keyPhrase": "nie tak, jak zapinają go ludzie"
+          },
+          {
+            "id": "a1-r-chronicle-03-q3",
+            "lang": "pl",
+            "prompt": "Co pielgrzym odkrył przy strumieniu?",
+            "answers": [
+              "Że starzec nie zostawia śladów",
+              "Że starzec zostawia ślady bosych stóp",
+              "Że on sam nie zostawia śladów",
+              "Że ślady prowadzą z powrotem do powalonego drzewa"
+            ],
+            "explanation": "„W błocie zostają tylko moje ślady”: only his own footprints, so the old man left none.",
+            "keyPhrase": "zostają tylko moje ślady"
+          },
+          {
+            "id": "a1-r-chronicle-03-q4",
+            "lang": "pl",
+            "prompt": "Co sugeruje ostatnie zdanie?",
+            "answers": [
+              "Pielgrzym podejrzewa, że kobieta celowo wysłała go do lasu",
+              "Pielgrzym chce podziękować kobiecie za pomoc",
+              "Pielgrzym nie pamięta, jak wyglądała kobieta",
+              "Pielgrzym boi się, że kobieta zgubiła się w lesie"
+            ],
+            "explanation": "He will not look for „kobiety, która wskazała mi drogę”: he suspects she was in league with the forest, or was something other than a woman.",
+            "keyPhrase": "nie będę szukał"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-r-letter-02",
+      "kind": "letter",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 25,
+        "xp": 30
+      },
+      "reviewed": false,
+      "_note": "Invents a sunken stronghold beyond the marsh as rumour only (attributed to old Marcin, 'podobno'), so it commits the story to nothing. Kowal Bogdan and karczmarz Maciej are said to be illiterate; adjust if later content has them write. Bartosz is from Zalesie, like the bridegroom in a1-r-notice-03.",
+      "reading": {
+        "title": "Skrypt dłużny",
+        "level": "B1",
+        "text": "Ja, Bartosz, syn Jakuba z Zalesia, zaświadczam, że pożyczyłem od kupca Dobiesława czterdzieści groszy. Za te pieniądze kupiłem linę, latarnię, żelazny łom i chleb na trzy dni.\n\nObiecuję oddać dług do świętego Marcina, razem z dziesięcioma groszami za fatygę. Gdybym nie oddał w terminie, kupiec może zabrać mojego konia i wóz. Zastawiam je przed świadkami.\n\nŚwiadkami są karczmarz Maciej i kowal Bogdan, którzy postawili tu swoje znaki, bo pisać nie umieją.\n\nWiem, że ludzie się śmieją. Ale stary Marcin opowiadał mi, że kiedyś za bagnem stał gród i że kiedy ziemia się zapadła, wszystko poszło pod wodę razem ze skarbcem. W suche lata, kiedy woda opada, podobno widać czubki palisady. Tego lata było sucho.\n\nDopisek inną ręką:\n\nBartosz nie wrócił. Konia i wóz oddałem jego matce, bo bez nich nie przeżyje zimy. Dług uważam za spłacony. Od tamtej pory nikt we wsi nie chodzi na bagno szukać skarbów.\n\nDobiesław",
+        "en": "I, Bartosz, son of Jakub of Zalesie, certify that I have borrowed forty grosze from the merchant Dobiesław. With this money I bought a rope, a lantern, an iron crowbar and bread for three days.\n\nI promise to repay the debt by St Martin's day, together with ten grosze for the trouble. Should I not repay on time, the merchant may take my horse and cart. I pledge them before witnesses.\n\nThe witnesses are Maciej the innkeeper and Bogdan the blacksmith, who have set their marks here, because they cannot write.\n\nI know people laugh. But old Marcin told me that once a stronghold stood beyond the marsh, and that when the earth sank, everything went under the water together with the treasury. In dry years, when the water goes down, the tips of the palisade can supposedly be seen. This summer was dry.\n\nAdded in another hand:\n\nBartosz did not come back. I gave the horse and cart to his mother, because without them she will not survive the winter. I consider the debt paid. Since then nobody in the village goes to the marsh looking for treasure.\n\nDobiesław",
+        "glossary": [
+          {
+            "form": "zaświadczam",
+            "base": "zaświadczać / zaświadczyć",
+            "english": "to certify"
+          },
+          {
+            "form": "pożyczyłem",
+            "base": "pożyczać / pożyczyć (od kogoś)",
+            "english": "to borrow (from someone)"
+          },
+          {
+            "form": "łom",
+            "base": "łom",
+            "english": "crowbar"
+          },
+          {
+            "form": "fatygę",
+            "base": "fatyga",
+            "english": "trouble, bother"
+          },
+          {
+            "form": "terminie",
+            "base": "termin",
+            "english": "deadline, due date"
+          },
+          {
+            "form": "Zastawiam",
+            "base": "zastawiać / zastawić",
+            "english": "to pledge (as security)"
+          },
+          {
+            "form": "świadkami",
+            "base": "świadek",
+            "english": "witness"
+          },
+          {
+            "form": "gród",
+            "base": "gród",
+            "english": "fortified settlement, stronghold"
+          },
+          {
+            "form": "skarbcem",
+            "base": "skarbiec",
+            "english": "treasury"
+          },
+          {
+            "form": "Dopisek",
+            "base": "dopisek",
+            "english": "postscript, added note"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a1-r-letter-02-q1",
+            "lang": "pl",
+            "prompt": "Na co Bartosz wydał pożyczone pieniądze?",
+            "answers": [
+              "Na sprzęt i jedzenie na wyprawę",
+              "Na konia i wóz na wyprawę",
+              "Na sprzęt, który kupił u kowala",
+              "Na spłatę starego długu w karczmie"
+            ],
+            "explanation": "„Kupiłem linę, latarnię, żelazny łom i chleb na trzy dni”: gear and food. The horse and cart were already his (he pledged them).",
+            "keyPhrase": "kupiłem linę, latarnię, żelazny łom i chleb na trzy dni"
+          },
+          {
+            "id": "a1-r-letter-02-q2",
+            "lang": "pl",
+            "prompt": "Ile w sumie Bartosz miał oddać kupcowi?",
+            "answers": [
+              "Pięćdziesiąt groszy",
+              "Czterdzieści groszy",
+              "Dziesięć groszy",
+              "Trzydzieści groszy"
+            ],
+            "explanation": "„Czterdzieści groszy” borrowed „razem z dziesięcioma groszami za fatygę”: 40 + 10 = 50.",
+            "keyPhrase": "razem z dziesięcioma groszami za fatygę"
+          },
+          {
+            "id": "a1-r-letter-02-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego Bartosz uważał, że to dobry czas na wyprawę?",
+            "answers": [
+              "Bo susza mogła odsłonić resztki grodu",
+              "Bo deszcze mogły odsłonić resztki grodu",
+              "Bo stary Marcin obiecał pójść z nim na bagno",
+              "Bo przed świętym Marcinem woda zawsze opada"
+            ],
+            "explanation": "„W suche lata, kiedy woda opada, podobno widać czubki palisady. Tego lata było sucho.”",
+            "keyPhrase": "Tego lata było sucho"
+          },
+          {
+            "id": "a1-r-letter-02-q4",
+            "lang": "pl",
+            "prompt": "Co dopisek mówi o kupcu?",
+            "answers": [
+              "Mimo straty okazał rodzinie Bartosza litość",
+              "Zabrał konia, żeby odzyskać choć część pieniędzy",
+              "Wciąż czeka, aż Bartosz wróci i odda dług",
+              "Uważa, że świadkowie powinni spłacić dług Bartosza"
+            ],
+            "explanation": "Though he had the right to the horse and cart, he gave them to the mother „bo bez nich nie przeżyje zimy” and cancelled the debt.",
+            "keyPhrase": "Dług uważam za spłacony"
+          }
+        ]
+      }
+    }
+  ]
+}
