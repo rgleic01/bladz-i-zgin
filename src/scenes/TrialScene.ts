@@ -137,8 +137,9 @@ export class TrialScene extends DomPanelScene<TrialData> {
     stopSpeaking();
     this.playing = false;
     const right = answerTrial(this.trial, picked);
-    recordResult(gameStore, glossaryLemmas(item.glossary), right);
+    // Switch phase before touching the store: a store change re-renders the panel.
     this.phase = { kind: "feedback", item, right, picked };
+    recordResult(gameStore, glossaryLemmas(item.glossary), right);
     this.rerender();
   }
 
@@ -206,7 +207,8 @@ export class TrialScene extends DomPanelScene<TrialData> {
 
   private renderItem(panel: HTMLElement, phase: Extract<Phase, { kind: "item" }>): void {
     const labels = worldContent.trial;
-    const item = currentItem(this.trial)!;
+    const item = currentItem(this.trial);
+    if (!item) return;
     panel.append(this.prompt(item));
     if (this.playing && !this.heardOnce) {
       panel.append(el("p", "trial-listening", labels.listening));
