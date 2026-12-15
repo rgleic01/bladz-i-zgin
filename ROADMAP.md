@@ -26,7 +26,7 @@ quests and open-world activities, and the language work is what makes you strong
 ## Phase 0: Foundations
 Goal: a codebase that can carry a real RPG.
 
-- [ ] Rewrite the "Core loop" section of `.github/copilot-instructions.md` to match these pillars
+- [x] Rewrite the "Core loop" section of `.github/copilot-instructions.md` to match these pillars
 - [x] Choose ONE pixel-art asset family that covers many biomes (16×16 or 32×32, CC0 or credit-only); add CREDITS.md
       → **DawnLike** (16×16, CC-BY 4.0). See CREDITS.md for credit requirements.
 - [x] Adopt the **Tiled** map editor; load `.tmj` maps in Phaser (collision layer, object layer for NPCs, enemies, exits)
@@ -37,8 +37,8 @@ Goal: a codebase that can carry a real RPG.
       → `src/state/`: `gameStore` (single store, atomic `update()`), save v4 with migrations from the old v1–v3 saves; tests via `npm test`.
 - [x] Keep the existing reading/quiz/listening code, but move it into `ChallengeScene` task types
       → Task types in `src/challenge/` (`reading:<questId>`, `listening:<encounterId>`); Tiled NPCs can set a `challenge` property.
-- [ ] Deploy target: Cloudflare Workers static assets (Cloudflare's recommended replacement for Pages; works with a private repo and hosts the LLM proxy later)
-      → Config in repo (`wrangler.toml`, `.node-version`, `npm run check`); setup steps in `docs/DEPLOY.md`. Tick once the first deploy is live.
+- [x] Deploy target: Cloudflare Workers static assets (Cloudflare's recommended replacement for Pages; works with a private repo and hosts the LLM proxy later)
+      → Config in repo (`wrangler.toml`, `.node-version`, `npm run check`); setup steps in `docs/DEPLOY.md`. Live at https://bladz-i-zgin.gleich-rob.workers.dev/
 
 ## Phase 1: Vertical slice, Area 1 "Wieś i Puszcza" (village + forest, B1)
 Goal: 20–30 minutes of play that proves the game is fun. **Do not start Phase 5 until this feels good.**
