@@ -85,11 +85,21 @@ Language (all scaled to B1)
 - [x] Gate = boss defeated + challenge passed → exit unlocks
       → Beating the leszy sets `a1-leszy-defeated`; the bagna exit then opens the gate; passing sets `a1-gate-passed`. Area 2 isn't built, so the open exit shows a notice.
 
+Replayability (every new game draws differently from a run seed; content in `content/area1/`, schema `SIDE.md`)
+- [x] Listening bank with 9 formats beyond plain comprehension: gist, detail, **which word came up**, **which reply makes sense**, **fill the gap**, **what was NOT said**, **who is speaking**, **tone**, **tap events in order**
+      → 208 items (unreviewed). Every trial draws hp + hearts − 1 distinct items, so nothing repeats before it ends. `src/side/`, panel `TrialScene`.
+- [x] Speaking creatures (Południca, Strzyga, Ubożę, Licho, Bies, Kikimora, Boginka) duel with listening; slots per map, which creature stands where is drawn per run
+- [x] Whisper-locked chests: win a short listening trial to open; loot drawn per run (grosze, items, found readings)
+- [x] Relic gauntlet: 3 listening stages in the forest earn the Area 1 relic **Kwiat paproci**. One relic per area; all six open the final place (Phase 5, Zamek)
+- [x] Notice board: 4 of 13 side readings per run after quest a1-q2; 7 more readings can turn up in chests
+- [x] Story quests: 3 versions each (texts, details, questions, some directions targets); one drawn per run
+- [ ] More creatures than slots, so a run doesn't meet every creature (today: 3 village slots / 3 village creatures, 4 / 4 in the forest)
+
 Death ("Zgiń")
 - [x] Kapliczki (wayside shrines) = save points and respawn points
       → Tiled `shrine` objects (village cross, forest stone figure). E/Space: full HP + respawn point (flag `respawn`). The game saves continuously, so a "save point" means where you come back. Losing a battle currently goes straight back there; the Nawia trial below slots in between.
 - [x] On death: player enters Nawia; Weles offers a listening trial built from recently missed words
-      → `src/death/`, `content/death.json`. Challenge `nawia:trial`: a listening duel with lines that contain recently missed words (then due, then any met words); no trial for a player who has met no words.
+      → `src/death/`, `content/death.json`. Weles's trial runs on the listening bank (hp 3, hearts 3, 5 distinct items; items with recently missed words first, then due, then any met words).
 - [x] Pass → respawn at last kapliczka with everything
 - [x] Fail → respawn at last kapliczka; carried grosze stay with the corpse, which rises as an upiór
       at the death spot (stats scaled from the player's gear); defeat it to recover the grosze;
@@ -129,7 +139,9 @@ Death ("Zgiń")
 | 5 | Góry | Tatra mountains | B2 | dialect and colloquial speech, case-based "inscriptions" at the forge |
 | 6 | Zamek | castle | B2+ | court intrigue: irony and implication, NPC interrogation, final review |
 
-Each area: 1 tileset theme, 3–4 enemies + boss, 6–10 quests, a shop tier, a gate challenge.
+Each area: 1 tileset theme, 3–4 enemies + boss, 6–10 quests, a shop tier, a gate challenge,
+a listening bank, speaking creatures, chests, notice-board readings and a **relic gauntlet**.
+The six relics open the final place at the Zamek.
 
 ## Phase 6: Depth and polish
 - [ ] Adaptive difficulty (two correct answers in a row → harder variant; two wrong → easier)
