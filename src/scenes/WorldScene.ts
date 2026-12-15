@@ -1,11 +1,21 @@
 import Phaser from "phaser";
-import { createTiledMap, preloadTiledMap, type MapObject } from "../world/tiledMap";
+import { gameStore } from "../state/store";
+import { worldContent } from "../world/content";
+import { arrivalPoint, containsPoint, exitInfo, type Point } from "../world/exits";
+import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
 import { ASSET } from "./BootScene";
 import { emit, on } from "./events";
 import { SceneKey } from "./keys";
 
-type WorldStartData = { mapKey?: string };
+/**
+ * mapKey: map to load (default: the saved location's map, else content/world.json startMap).
+ * from:   the map the player walked in from (arrive at the exit leading back there).
+ * entry:  object name to arrive at instead.
+ */
+export type WorldStartData = { mapKey?: string; from?: string; entry?: string };
+
+const FADE_MS = 250;
 
 const PLAYER_SPEED = 80;
 const ZOOM = 3;
@@ -13,13 +23,19 @@ const ZOOM = 3;
 const INTERACT_RANGE = 24;
 
 /**
- * Walkable Tiled map. Still a test harness: placeholder player, collisions,
- * camera follow, debug markers for map objects, and E/Space next to an NPC
- * opens a test dialogue followed by a stub challenge.
+ * Walkable Tiled map: player, collisions, camera follow, visible enemies, and exits
+ * to other maps (the scene restarts with the new map, which also brings beaten enemies back).
+ * E/Space next to an NPC still opens a test dialogue followed by a stub challenge.
  * Open with ?world in the URL (optionally ?world=<map-key>).
  */
 export class WorldScene extends Phaser.Scene {
-  private mapKey = "town-test";
+  private mapKey = "";
+  private from?: string;
+  private entry?: string;
+  private exits: MapObject[] = [];
+  /** Exits only fire after the player has stood outside all of them (no bouncing back on arrival). */
+  private exitsArmed = false;
+  private leaving = false;
   private player?: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
@@ -31,7 +47,15 @@ export class WorldScene extends Phaser.Scene {
   }
 
   init(data: WorldStartData): void {
-    this.mapKey = data.mapKey ?? "town-test";
+    const saved = gameStore.state.location;
+    const known = mapKeys();
+    const savedMap = saved && known.includes(saved.mapKey) ? saved.mapKey : undefined;
+    this.mapKey = data.mapKey ?? savedMap ?? worldContent.startMap;
+    this.from = data.from;
+    this.entry = data.entry;
+    this.exits = [];
+    this.exitsArmed = false;
+    this.leaving = false;
   }
 
   preload(): void {
@@ -42,7 +66,9 @@ export class WorldScene extends Phaser.Scene {
     const { tilemap, collision, objects, spawn } = createTiledMap(this, this.mapKey);
 
     this.physics.world.setBounds(0, 0, tilemap.widthInPixels, tilemap.heightInPixels);
-    const player = this.physics.add.sprite(spawn.x + spawn.width / 2, spawn.y + spawn.height / 2, ASSET.playerSheet, 0);
+    const mapSize = { width: tilemap.widthInPixels, height: tilemap.heightInPixels };
+    const start = this.startPoint(objects, mapSize);
+    const player = this.physics.add.sprite(start.x, start.y, ASSET.playerSheet, 0);
     player.setDepth(100);
     player.setCollideWorldBounds(true);
     // Smaller body at the feet so the player can slip past corners.
@@ -51,6 +77,8 @@ export class WorldScene extends Phaser.Scene {
     if (collision) this.physics.add.collider(player, collision);
 
     this.npcs = objects.filter((object) => object.type === "npc");
+    this.exits = objects.filter((object) => object.type === "exit");
+    this.saveLocation(start);
     objects.filter((object) => object.type === "npc" || object.type === "exit").forEach((object) => this.addObjectMarker(object));
 
     // Touching a visible enemy starts a battle over the (paused) world.
@@ -72,7 +100,9 @@ export class WorldScene extends Phaser.Scene {
       fighting = undefined;
       if (outcome === "lost") {
         // Until kapliczki and the death trial exist: wake up at the map's spawn point.
-        player.body.reset(spawn.x + spawn.width / 2, spawn.y + spawn.height / 2);
+        const back = { x: spawn.x + spawn.width / 2, y: spawn.y + spawn.height / 2 };
+        player.body.reset(back.x, back.y);
+        this.saveLocation(back);
       }
     });
 
@@ -81,6 +111,7 @@ export class WorldScene extends Phaser.Scene {
     camera.setZoom(ZOOM);
     camera.setRoundPixels(true);
     camera.startFollow(player, true);
+    camera.fadeIn(FADE_MS);
 
     const keyboard = this.input.keyboard;
     if (!keyboard) throw new Error("Keyboard input is not available.");
@@ -125,6 +156,46 @@ export class WorldScene extends Phaser.Scene {
     const y = Number(cursors.down.isDown || wasd.down.isDown) - Number(cursors.up.isDown || wasd.up.isDown);
     const velocity = new Phaser.Math.Vector2(x, y).normalize().scale(PLAYER_SPEED);
     player.setVelocity(velocity.x, velocity.y);
+    this.checkExits(player);
+  }
+
+  private startPoint(objects: MapObject[], mapSize: { width: number; height: number }): Point {
+    if (this.from || this.entry) return arrivalPoint(objects, mapSize, this.from, this.entry);
+    const saved = gameStore.state.location;
+    if (saved && saved.mapKey === this.mapKey) return { x: saved.x, y: saved.y };
+    return arrivalPoint(objects, mapSize);
+  }
+
+  private saveLocation(point: Point): void {
+    gameStore.update((state) => {
+      state.location = { mapKey: this.mapKey, x: Math.round(point.x), y: Math.round(point.y) };
+    });
+  }
+
+  private checkExits(player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody): void {
+    if (this.leaving) return;
+    const feet = { x: player.body.center.x, y: player.body.center.y };
+    const exit = this.exits.find((candidate) => containsPoint(candidate, feet));
+    if (!exit) {
+      this.exitsArmed = true;
+      return;
+    }
+    if (!this.exitsArmed) return;
+    this.exitsArmed = false;
+    const info = exitInfo(exit, gameStore.state.flags);
+    if (info.locked) {
+      emit(this.game, "ui:notice", worldContent.labels.exitLocked);
+      return;
+    }
+    if (!mapKeys().includes(info.target)) {
+      throw new Error(`Map ${this.mapKey}: exit "${exit.name}" leads to unknown map "${info.target}".`);
+    }
+    this.leaving = true;
+    player.setVelocity(0, 0);
+    player.body.enable = false;
+    const next: WorldStartData = { mapKey: info.target, from: this.mapKey, entry: info.entry };
+    this.cameras.main.fadeOut(FADE_MS);
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart(next));
   }
 
   private interact(): void {
@@ -161,18 +232,5 @@ export class WorldScene extends Phaser.Scene {
       .setStrokeStyle(1, colour, 0.9)
       .setDepth(90);
 
-    if (object.type === "npc") return;
-    const zone = this.add.zone(object.x, object.y, width, height).setOrigin(0);
-    this.physics.add.existing(zone, true);
-    if (!this.player) return;
-    let inside = false;
-    this.physics.add.overlap(this.player, zone, () => {
-      if (inside) return;
-      inside = true;
-      emit(this.game, "ui:status", `${object.type}: ${object.name} ${JSON.stringify(object.properties)}`);
-      this.time.delayedCall(1500, () => {
-        inside = false;
-      });
-    });
   }
 }

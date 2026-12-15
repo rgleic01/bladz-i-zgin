@@ -1,0 +1,11 @@
+{
+  "_notes": [
+    "Labels shown while walking around maps.",
+    "startMap: the map a new game starts on (also used by ?world without a map key when there is no saved location)."
+  ],
+  "reviewed": false,
+  "startMap": "village",
+  "labels": {
+    "exitLocked": "Tędy jeszcze nie przejdziesz."
+  }
+}

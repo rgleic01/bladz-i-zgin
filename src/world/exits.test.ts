@@ -1,0 +1,102 @@
+import { describe, expect, it } from "vitest";
+import { arrivalPoint, containsPoint, exitInfo } from "./exits";
+import type { MapObject } from "./tiledMap";
+
+type RawMap = {
+  width: number;
+  height: number;
+  tilewidth: number;
+  tileheight: number;
+  layers: Array<{
+    name: string;
+    type: string;
+    data?: number[];
+    objects?: Array<{ name: string; class?: string; type?: string; x: number; y: number; width: number; height: number; properties?: Array<{ name: string; value: unknown }> }>;
+  }>;
+};
+
+const files = import.meta.glob<string>("../../content/maps/*.tmj", { eager: true, query: "?raw", import: "default" });
+const maps = new Map<string, RawMap>(
+  Object.entries(files).map(([path, raw]) => [path.replace(/^.*\/|\.tmj$/g, ""), JSON.parse(raw) as RawMap]),
+);
+
+function objectsOf(map: RawMap): MapObject[] {
+  const layer = map.layers.find((candidate) => candidate.name === "Objects");
+  return (layer?.objects ?? []).map((object) => ({
+    type: (object.class ?? object.type ?? "") as MapObject["type"],
+    name: object.name,
+    x: object.x,
+    y: object.y,
+    width: object.width,
+    height: object.height,
+    properties: Object.fromEntries((object.properties ?? []).map((p) => [p.name, p.value as string | number | boolean])),
+  }));
+}
+
+function walkable(map: RawMap, x: number, y: number): boolean {
+  const collision = map.layers.find((layer) => layer.name === "Collision");
+  if (!collision?.data) return true;
+  const column = Math.floor(x / map.tilewidth);
+  const row = Math.floor(y / map.tileheight);
+  return collision.data[row * map.width + column] === 0;
+}
+
+const exit = (properties: MapObject["properties"], x = 0, y = 0): MapObject => ({ type: "exit", name: "e", x, y, width: 16, height: 32, properties });
+
+describe("exitInfo", () => {
+  it("reads target, entry and lock state", () => {
+    expect(exitInfo(exit({ target: "forest" }))).toEqual({ target: "forest", entry: undefined, locked: false });
+    expect(exitInfo(exit({ target: "bagna", locked: "true" })).locked).toBe(true);
+    expect(exitInfo(exit({ target: "bagna", locked: true })).locked).toBe(true);
+    expect(exitInfo(exit({ target: "bagna", locked: "false" })).locked).toBe(false);
+  });
+
+  it("opens a locked exit when its unlock flag is set", () => {
+    const gate = exit({ target: "bagna", locked: true, unlockFlag: "gate:area1" });
+    expect(exitInfo(gate, {}).locked).toBe(true);
+    expect(exitInfo(gate, { "gate:area1": true }).locked).toBe(false);
+  });
+});
+
+describe("arrivalPoint", () => {
+  const size = { width: 640, height: 480 };
+  const spawn: MapObject = { type: "spawn", name: "spawn", x: 100, y: 100, width: 16, height: 16, properties: {} };
+
+  it("arrives just inside the exit that leads back, clear of the exit zone", () => {
+    const east = exit({ target: "forest" }, 624, 240);
+    const point = arrivalPoint([spawn, east], size, "forest");
+    expect(point.y).toBe(256);
+    expect(point.x).toBeLessThan(624);
+    expect(containsPoint(east, point)).toBe(false);
+  });
+
+  it("uses a named entry object, else the spawn", () => {
+    const well: MapObject = { type: "npc", name: "well", x: 300, y: 200, width: 16, height: 16, properties: {} };
+    expect(arrivalPoint([spawn, well], size, "forest", "well")).toEqual({ x: 308, y: 208 });
+    expect(arrivalPoint([spawn], size, "nowhere")).toEqual({ x: 108, y: 108 });
+  });
+});
+
+describe("content/maps exits", () => {
+  for (const [key, map] of maps) {
+    for (const object of objectsOf(map).filter((candidate) => candidate.type === "exit")) {
+      const info = exitInfo(object);
+      if (info.locked) continue;
+      it(`${key} → ${info.target} (${object.name}) leads somewhere walkable`, () => {
+        const target = maps.get(info.target);
+        expect(target, `map "${info.target}" exists`).toBeDefined();
+        if (!target) return;
+        const point = arrivalPoint(
+          objectsOf(target),
+          { width: target.width * target.tilewidth, height: target.height * target.tileheight },
+          key,
+          info.entry,
+        );
+        expect(walkable(target, point.x, point.y), `arrival (${point.x}, ${point.y}) is walkable`).toBe(true);
+        for (const other of objectsOf(target).filter((candidate) => candidate.type === "exit")) {
+          expect(containsPoint(other, point), `arrival is outside exit ${other.name}`).toBe(false);
+        }
+      });
+    }
+  }
+});
