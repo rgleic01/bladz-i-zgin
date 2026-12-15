@@ -59,6 +59,33 @@
       "reviewed": false
     }
   },
+  "labels": {
+    "_note": "UI labels for the gate panel (src/challenge/tasks/gateTask.ts). {n}, {total}, {need}, {answer} are filled in by the code. „Próg zaliczenia: {need} z {total}” avoids number agreement. „Tę próbę już zdano” is impersonal, so no gendered form for the player. Unreviewed.",
+    "typeListening": "Słuchanie",
+    "typeVocab": "Słownictwo",
+    "typeGrammar": "Gramatyka",
+    "showText": "Pokaż tekst",
+    "hideText": "Ukryj tekst",
+    "replay": "Posłuchaj jeszcze raz",
+    "listening": "Słuchaj…",
+    "begin": "Zaczynam próbę",
+    "question": "Pytanie {n} z {total}",
+    "correct": "Dobrze!",
+    "wrong": "Niestety nie. Poprawna odpowiedź: {answer}",
+    "next": "Dalej",
+    "toResult": "Wynik",
+    "passMark": "Próg zaliczenia: {need} z {total}",
+    "passTitle": "Mgła się rozstępuje",
+    "failTitle": "Mgła nie ustępuje",
+    "reward": "Nagroda:",
+    "alreadyPassed": "Tę próbę już zdano, więc tym razem bez nagrody.",
+    "continue": "Idź dalej",
+    "retry": "Spróbuj jeszcze raz",
+    "leave": "Wróć do lasu",
+    "audioError": "Nie udało się odtworzyć nagrania. Spróbuj jeszcze raz albo pokaż tekst.",
+    "noVoice": "W tej przeglądarce nie ma polskiego głosu (pl-PL). Włącz go w ustawieniach systemu albo pokaż tekst.",
+    "reviewed": false
+  },
   "items": [
     {
       "id": "a1-gate-l01",

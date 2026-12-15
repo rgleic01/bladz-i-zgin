@@ -1,0 +1,340 @@
+import { NoPolishVoiceError, speak, stopSpeaking } from "../../audio/speech";
+import { itemById } from "../../battle/content";
+import { escapeHtml } from "../../ui/html";
+import { formatMoney } from "../../ui/money";
+import { recordResult, recordSeen } from "../../words/record";
+import {
+  applyGatePass,
+  drawGateItems,
+  fillLabel,
+  gateById,
+  scoreGate,
+  shuffleWith,
+  type Gate,
+  type GateItem,
+  type GateLine,
+  type GateScore,
+} from "../gateContent";
+import type { TaskContext, TaskFactory } from "../types";
+
+/** Speech rate for the mist voices: a touch slower than normal for B1 listening. */
+const RATE = 0.95;
+
+/**
+ * Area gate challenge, e.g. "gate:a1-gate" ("Próba mgły"). Content id = gate id
+ * (content/<area>/gate.json, loaded by ../gateContent.ts).
+ *
+ * Flow: spoken intro (text hidden behind a toggle) → the drawn items one at a time
+ * (listening items: line plays, replay, transcript only after answering) → score vs
+ * passCorrect. Pass: outro.pass, onPass flags, rewards on the first pass only.
+ * Fail: outro.fail, retry at once with a new draw, or leave (passed: false).
+ *
+ * Word mastery: items with a `words` list (base forms) record them as seen when shown
+ * and correct/missed when answered. The Area 1 bank has none yet, so nothing is recorded.
+ */
+export const gateTask: TaskFactory = (gateId, context) => {
+  const gate = gateById.get(gateId);
+  if (!gate) throw new Error(`Unknown gate challenge: ${gateId}`);
+  const task = new GateTask(gate, context);
+  return { destroy: () => task.destroy() };
+};
+
+type Screen =
+  | { kind: "intro" }
+  | { kind: "item"; index: number; answers: string[]; chosen?: string }
+  | { kind: "result"; score: GateScore; rewarded: boolean };
+
+class GateTask {
+  private items: GateItem[] = [];
+  private results: boolean[] = [];
+  private screen: Screen = { kind: "intro" };
+  private showText = false;
+  private speaking = false;
+  private audioMessage = "";
+  /** Bumped on every new playback or screen, so a stale speech promise is ignored. */
+  private playToken = 0;
+  private destroyed = false;
+
+  constructor(private readonly gate: Gate, private readonly context: TaskContext) {
+    this.newAttempt();
+    this.go({ kind: "intro" });
+  }
+
+  destroy(): void {
+    this.destroyed = true;
+    this.playToken += 1;
+    stopSpeaking();
+  }
+
+  private get labels(): Gate["labels"] {
+    return this.gate.labels;
+  }
+
+  private newAttempt(): void {
+    const previous = new Set(this.items.map((item) => item.id));
+    this.items = drawGateItems(this.gate, Math.random, previous);
+    this.results = [];
+  }
+
+  /** Switches screen, resets per-screen state, and starts the screen's audio. */
+  private go(screen: Screen): void {
+    stopSpeaking();
+    this.playToken += 1;
+    this.screen = screen;
+    this.showText = false;
+    this.audioMessage = "";
+    this.speaking = false;
+    if (screen.kind === "item") {
+      const item = this.items[screen.index];
+      if (item?.words.length) recordSeen(this.context.store, item.words);
+    }
+    this.render();
+    void this.play();
+  }
+
+  /** The lines the current screen speaks (none for vocab/grammar items or after answering). */
+  private screenLines(): GateLine[] {
+    const screen = this.screen;
+    if (screen.kind === "intro") return this.gate.intro;
+    if (screen.kind === "result") return [screen.score.passed ? this.gate.outro.pass : this.gate.outro.fail];
+    const item = this.items[screen.index];
+    return item?.type === "listening" ? [item.line] : [];
+  }
+
+  private async play(): Promise<void> {
+    const lines = this.screenLines();
+    if (lines.length === 0 || this.destroyed) return;
+    stopSpeaking();
+    const token = ++this.playToken;
+    this.speaking = true;
+    this.audioMessage = "";
+    this.render();
+    try {
+      for (const line of lines) {
+        await speak(line.text, { rate: RATE, id: line.id });
+        if (token !== this.playToken) return;
+      }
+    } catch (error) {
+      if (token !== this.playToken || this.destroyed) return;
+      this.audioMessage = error instanceof NoPolishVoiceError ? this.labels.noVoice : this.labels.audioError;
+      console.error("Could not play gate line.", error);
+    }
+    if (token !== this.playToken || this.destroyed) return;
+    this.speaking = false;
+    this.render();
+  }
+
+  private render(): void {
+    if (this.destroyed) return;
+    const screen = this.screen;
+    const body = screen.kind === "intro" ? this.introHtml() : screen.kind === "item" ? this.itemHtml(screen) : this.resultHtml(screen);
+    this.context.root.innerHTML = `<article class="panel battle-panel gate-panel">${body}</article>`;
+    this.bind();
+  }
+
+  private audioMessageHtml(): string {
+    return this.audioMessage ? `<p class="battle-audio-message" role="alert">${escapeHtml(this.audioMessage)}</p>` : "";
+  }
+
+  private linesHtml(lines: GateLine[]): string {
+    if (!this.showText) return "";
+    return `<div class="battle-transcript gate-lines">${lines
+      .map((line) => `<p>${escapeHtml(line.text)}</p><p class="battle-explanation">${escapeHtml(line.en)}</p>`)
+      .join("")}</div>`;
+  }
+
+  private textToggleHtml(): string {
+    return `<button class="button secondary" data-action="toggle-text" aria-pressed="${this.showText}">${escapeHtml(this.showText ? this.labels.hideText : this.labels.showText)}</button>`;
+  }
+
+  private replayHtml(): string {
+    return `<button class="button secondary" data-action="replay" ${this.speaking ? "disabled" : ""}>${escapeHtml(this.labels.replay)}</button>`;
+  }
+
+  private listeningHint(): string {
+    return this.speaking ? `<p class="battle-prompt gate-listening" role="status">${escapeHtml(this.labels.listening)}</p>` : "";
+  }
+
+  private introHtml(): string {
+    return `<div class="meta"><span>${escapeHtml(this.gate.title)}</span><span class="gate-num">${this.items.length}</span></div>
+      <h1>${escapeHtml(this.gate.title)}</h1>
+      ${this.listeningHint()}
+      ${this.audioMessageHtml()}
+      ${this.linesHtml(this.gate.intro)}
+      <div class="button-row battle-controls">
+        ${this.replayHtml()}
+        ${this.textToggleHtml()}
+        <button class="button" data-action="begin">${escapeHtml(this.labels.begin)}</button>
+      </div>`;
+  }
+
+  private itemHtml(screen: Extract<Screen, { kind: "item" }>): string {
+    const item = this.items[screen.index];
+    if (!item) throw new Error(`Gate ${this.gate.id}: no item ${screen.index} in this draw.`);
+    const labels = this.labels;
+    const correctAnswer = item.answers[0];
+    const answered = screen.chosen !== undefined;
+    const typeLabel = { listening: labels.typeListening, vocab: labels.typeVocab, grammar: labels.typeGrammar }[item.type];
+    const counter = fillLabel(labels.question, { n: screen.index + 1, total: this.items.length });
+    const waiting = item.type === "listening" && this.speaking && !answered;
+
+    const answers = screen.answers.map((answer) => {
+      const classes = [
+        "answer",
+        answered && answer === correctAnswer ? "correct" : "",
+        answered && answer === screen.chosen && answer !== correctAnswer ? "incorrect" : "",
+      ].filter(Boolean).join(" ");
+      return `<button class="${classes}" data-answer="${escapeHtml(answer)}" ${answered || waiting ? "disabled" : ""}>${escapeHtml(answer)}</button>`;
+    }).join("");
+
+    const prompt = item.type === "grammar"
+      ? `<p class="question gate-gap">${this.gapHtml(item.prompt, answered ? correctAnswer : undefined)}</p><p class="sub">${escapeHtml(item.promptEn)}</p>`
+      : `<p class="question">${escapeHtml(item.prompt)}</p>`;
+
+    // Listening: the transcript appears after answering, or earlier only when the audio failed.
+    const transcript = item.type === "listening" && (answered || this.showText)
+      ? `<div class="battle-transcript"><p>${highlight(item.line.text, item.keyPhrase)}</p>${answered ? `<p class="battle-explanation">${escapeHtml(item.line.en)}</p>` : ""}</div>`
+      : "";
+    const feedback = answered
+      ? `<p class="battle-feedback ${screen.chosen === correctAnswer ? "correct-feedback" : "incorrect-feedback"}" role="status">${escapeHtml(
+        screen.chosen === correctAnswer ? labels.correct : fillLabel(labels.wrong, { answer: correctAnswer }),
+      )}</p><p class="gate-explanation">${escapeHtml(item.explanation)}</p>`
+      : "";
+    const last = screen.index === this.items.length - 1;
+    const controls = [
+      item.type === "listening" ? this.replayHtml() : "",
+      item.type === "listening" && !answered && this.audioMessage && !this.showText
+        ? `<button class="button secondary" data-action="toggle-text">${escapeHtml(labels.showText)}</button>`
+        : "",
+      answered ? `<button class="button" data-action="next">${escapeHtml(last ? labels.toResult : labels.next)}</button>` : "",
+    ].join("");
+
+    return `<div class="meta"><span>${escapeHtml(this.gate.title)} · ${escapeHtml(typeLabel)}</span><span class="gate-num">${escapeHtml(counter)}</span></div>
+      ${this.listeningHint()}
+      ${this.audioMessageHtml()}
+      ${prompt}
+      <div class="answers">${answers}</div>
+      ${feedback}
+      ${transcript}
+      ${controls ? `<div class="button-row battle-controls">${controls}</div>` : ""}`;
+  }
+
+  private gapHtml(prompt: string, fill?: string): string {
+    const gap = fill === undefined ? `<span class="gate-blank">___</span>` : `<span class="gate-blank filled">${escapeHtml(fill)}</span>`;
+    return prompt.split("___").map(escapeHtml).join(gap);
+  }
+
+  private resultHtml(screen: Extract<Screen, { kind: "result" }>): string {
+    const { score } = screen;
+    const labels = this.labels;
+    const outro = score.passed ? this.gate.outro.pass : this.gate.outro.fail;
+    const rewards = this.gate.rewards;
+    const rewardParts = [
+      rewards.money ? formatMoney(rewards.money) : "",
+      rewards.xp ? `${rewards.xp} XP` : "",
+      ...rewards.items.map(({ item, count }) => `${itemById.get(item)?.name ?? item} ×${count}`),
+    ].filter(Boolean);
+    const rewardLine = !score.passed
+      ? ""
+      : screen.rewarded
+        ? `<p class="gate-reward"><strong>${escapeHtml(labels.reward)}</strong> <span class="gate-num">${escapeHtml(rewardParts.join(", "))}</span></p>`
+        : `<p class="gate-reward muted">${escapeHtml(labels.alreadyPassed)}</p>`;
+    const buttons = score.passed
+      ? `<button class="button" data-action="continue">${escapeHtml(labels.continue)}</button>`
+      : `<button class="button" data-action="retry">${escapeHtml(labels.retry)}</button>
+         <button class="button secondary" data-action="leave">${escapeHtml(labels.leave)}</button>`;
+    return `<div class="meta"><span>${escapeHtml(this.gate.title)}</span><span class="gate-num">${escapeHtml(fillLabel(labels.passMark, { need: this.gate.passCorrect, total: score.total }))}</span></div>
+      <h1>${escapeHtml(score.passed ? labels.passTitle : labels.failTitle)}</h1>
+      <p class="score gate-score ${score.passed ? "passed" : "failed"}">${score.correct} / ${score.total}</p>
+      ${rewardLine}
+      ${this.listeningHint()}
+      ${this.audioMessageHtml()}
+      ${this.linesHtml([outro])}
+      <div class="button-row battle-controls">
+        ${this.replayHtml()}
+        ${this.textToggleHtml()}
+        ${buttons}
+      </div>`;
+  }
+
+  private bind(): void {
+    const root = this.context.root;
+    root.querySelectorAll<HTMLButtonElement>("[data-answer]").forEach((button) => {
+      button.addEventListener("click", () => this.answer(button.dataset.answer));
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-action]").forEach((button) => {
+      button.addEventListener("click", () => this.action(button.dataset.action));
+    });
+  }
+
+  private action(action: string | undefined): void {
+    switch (action) {
+      case "toggle-text":
+        this.showText = !this.showText;
+        this.render();
+        return;
+      case "replay":
+        void this.play();
+        return;
+      case "begin":
+        this.goToItem(0);
+        return;
+      case "next":
+        if (this.screen.kind === "item") this.goToItem(this.screen.index + 1);
+        return;
+      case "retry":
+        this.newAttempt();
+        this.goToItem(0);
+        return;
+      case "continue":
+        this.context.finish({ passed: true });
+        return;
+      case "leave":
+        this.context.finish({ passed: false });
+        return;
+    }
+  }
+
+  private goToItem(index: number): void {
+    const item = this.items[index];
+    if (!item) {
+      this.showResult();
+      return;
+    }
+    this.go({ kind: "item", index, answers: shuffleWith(item.answers, Math.random) });
+  }
+
+  private answer(answer: string | undefined): void {
+    const screen = this.screen;
+    if (screen.kind !== "item" || screen.chosen !== undefined || answer === undefined) return;
+    const item = this.items[screen.index];
+    if (!item) return;
+    const correct = answer === item.answers[0];
+    screen.chosen = answer;
+    this.results[screen.index] = correct;
+    if (item.words.length) recordResult(this.context.store, item.words, correct);
+    stopSpeaking();
+    this.playToken += 1;
+    this.speaking = false;
+    this.showText = false;
+    this.render();
+  }
+
+  private showResult(): void {
+    const score = scoreGate(this.results, this.gate.passCorrect);
+    let rewarded = false;
+    if (score.passed) {
+      this.context.store.update((draft) => {
+        rewarded = applyGatePass(draft, this.gate);
+      });
+      if (rewarded) this.context.grant({ xp: this.gate.rewards.xp, gold: this.gate.rewards.money });
+    }
+    this.go({ kind: "result", score, rewarded });
+  }
+}
+
+function highlight(text: string, phrase: string): string {
+  const start = text.indexOf(phrase);
+  if (start < 0) return escapeHtml(text);
+  return `${escapeHtml(text.slice(0, start))}<mark>${escapeHtml(phrase)}</mark>${escapeHtml(text.slice(start + phrase.length))}`;
+}

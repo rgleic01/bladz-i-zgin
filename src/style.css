@@ -512,3 +512,58 @@ body.challenge-open {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Gate challenge (src/challenge/tasks/gateTask.ts). Numbers use the body font, never the pixel font. */
+.gate-panel .gate-num,
+.gate-score {
+  font-family: Nunito, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-panel .battle-prompt {
+  margin: 14px 0;
+}
+
+.gate-lines p + p.battle-explanation {
+  margin: 2px 0 12px;
+}
+
+.gate-blank {
+  display: inline-block;
+  min-width: 3.5em;
+  border-bottom: 2px solid var(--gold);
+  color: var(--muted);
+  text-align: center;
+}
+
+.gate-blank.filled {
+  color: #fff1cc;
+}
+
+.gate-explanation {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.gate-score.passed {
+  color: #76d2a4;
+}
+
+.gate-reward {
+  margin: 0 0 12px;
+}
+
+.gate-reward.muted {
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .gate-panel .question {
+    font-size: 19px;
+  }
+
+  .gate-panel .battle-controls .button {
+    flex: 1 1 auto;
+  }
+}
