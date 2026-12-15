@@ -1,0 +1,198 @@
+import { gainXp } from "../progression/stats";
+import type { SaveData } from "../state/save";
+import {
+  npcById,
+  questById,
+  quests as allQuests,
+  type DirectionsStep,
+  type NpcState,
+  type Quest,
+  type QuestStatus,
+  type QuestStep,
+  type Spot,
+  type VoicedLine,
+  type WrongTarget,
+} from "./content";
+
+/*
+ * Quest engine: pure functions over the save. A quest's progress is stored in
+ * save.quests[id] = { status: "active" | "done", step }, so no new save fields;
+ * "available" is worked out from `requires`. Mistakes on "directions" steps (for
+ * the perfect-run bonus) are counted in the flag "quest-mistakes:<questId>".
+ */
+
+type State = Readonly<SaveData> | SaveData;
+
+const mistakesFlag = (questId: string) => `quest-mistakes:${questId}`;
+
+export function questStatus(state: State, quest: Quest): QuestStatus {
+  const progress = state.quests[quest.id];
+  if (progress?.status === "done") return "done";
+  if (progress?.status === "active") return "active";
+  const questsDone = quest.requires.quests.every((id) => state.quests[id]?.status === "done");
+  const flagsSet = quest.requires.flags.every((flag) => Boolean(state.flags[flag]));
+  return questsDone && flagsSet ? "available" : "locked";
+}
+
+export function currentStep(state: State, quest: Quest): QuestStep | undefined {
+  const progress = state.quests[quest.id];
+  if (progress?.status !== "active") return undefined;
+  return quest.steps[progress.step ?? 0];
+}
+
+export function activeQuests(state: State): Array<{ quest: Quest; step: QuestStep }> {
+  return allQuests.flatMap((quest) => {
+    const step = currentStep(state, quest);
+    return step ? [{ quest, step }] : [];
+  });
+}
+
+function stateMatches(state: State, npcState: NpcState): boolean {
+  const { when } = npcState;
+  if (when.flag && !state.flags[when.flag]) return false;
+  if (when.flagNot && state.flags[when.flagNot]) return false;
+  if (when.quest) {
+    const quest = questById.get(when.quest);
+    if (!quest) return false;
+    if (when.status && questStatus(state, quest) !== when.status) return false;
+    if (when.step && currentStep(state, quest)?.id !== when.step) return false;
+  }
+  if (npcState.startQuest) {
+    const quest = questById.get(npcState.startQuest);
+    if (!quest || questStatus(state, quest) !== "available") return false;
+  }
+  return true;
+}
+
+export type NpcAction =
+  | { kind: "step"; quest: Quest; step: QuestStep }
+  | { kind: "start"; quest: Quest }
+  | { kind: "lines"; lines: VoicedLine[] }
+  | { kind: "ambient" };
+
+/**
+ * What talking to an NPC does, in this order:
+ * 1. the current step of an active quest that belongs to this NPC (report back, follow-up dialogue),
+ * 2. the NPC's first matching state (start a quest, continue one, or say its lines),
+ * 3. an ambient line.
+ */
+export function npcAction(state: State, npcId: string): NpcAction {
+  for (const { quest, step } of activeQuests(state)) {
+    if ("npc" in step && step.npc === npcId) return { kind: "step", quest, step };
+  }
+  const npc = npcById.get(npcId);
+  for (const npcState of npc?.states ?? []) {
+    if (!stateMatches(state, npcState)) continue;
+    if (npcState.startQuest) return { kind: "start", quest: questById.get(npcState.startQuest)! };
+    if (npcState.continueQuest) {
+      const quest = questById.get(npcState.continueQuest)!;
+      const step = currentStep(state, quest);
+      if (step) return { kind: "step", quest, step };
+    }
+    if (npcState.lines?.length) return { kind: "lines", lines: npcState.lines };
+  }
+  return { kind: "ambient" };
+}
+
+/** Quest marker over an NPC: "!" = has a quest for you, "?" = you have something to do with them. */
+export function npcMarker(state: State, npcId: string): "!" | "?" | undefined {
+  const action = npcAction(state, npcId);
+  if (action.kind === "start") return "!";
+  if (action.kind === "step") return "?";
+  return undefined;
+}
+
+function inSpot(spot: Spot, map: string, tileX: number, tileY: number, reach: number): boolean {
+  if (spot.map !== map) return false;
+  const w = spot.w ?? 1;
+  const h = spot.h ?? 1;
+  return tileX >= spot.x - reach && tileX < spot.x + w + reach && tileY >= spot.y - reach && tileY < spot.y + h + reach;
+}
+
+export type SpotAction =
+  | { kind: "target"; quest: Quest; step: DirectionsStep }
+  | { kind: "wrong"; quest: Quest; step: DirectionsStep; wrong: WrongTarget }
+  | { kind: "read"; quest: Quest; step: Extract<QuestStep, { kind: "read" }> }
+  | { kind: "pickup"; quest: Quest; step: Extract<QuestStep, { kind: "pickup" }> };
+
+/**
+ * What is at a tile for the active quests' current steps.
+ * mode "interact": the player pressed E next to (reach 1 tile) the tile.
+ * mode "enter": the player walked onto the tile (only wrong targets with trigger "enter").
+ */
+export function spotAction(state: State, map: string, tileX: number, tileY: number, mode: "interact" | "enter"): SpotAction | undefined {
+  const reach = mode === "interact" ? 1 : 0;
+  for (const { quest, step } of activeQuests(state)) {
+    if (step.kind === "directions") {
+      if (mode === "interact" && inSpot(step.target, map, tileX, tileY, reach)) return { kind: "target", quest, step };
+      const wrong = step.wrongTargets.find(
+        (candidate) => (candidate.trigger ?? "interact") === mode && inSpot(candidate, map, tileX, tileY, reach),
+      );
+      if (wrong) return { kind: "wrong", quest, step, wrong };
+    }
+    if (mode !== "interact") continue;
+    if (step.kind === "read" && "map" in step.at && inSpot(step.at, map, tileX, tileY, reach)) return { kind: "read", quest, step };
+    if (step.kind === "pickup" && inSpot(step.at, map, tileX, tileY, reach)) return { kind: "pickup", quest, step };
+  }
+  return undefined;
+}
+
+export function startQuest(draft: SaveData, questId: string): void {
+  if (draft.quests[questId]) return;
+  draft.quests[questId] = { status: "active", step: 0 };
+}
+
+export function recordMistake(draft: SaveData, questId: string): void {
+  draft.flags[mistakesFlag(questId)] = Number(draft.flags[mistakesFlag(questId)] ?? 0) + 1;
+}
+
+export function giveItem(draft: SaveData, itemId: string, count = 1): void {
+  draft.inventory[itemId] = (draft.inventory[itemId] ?? 0) + count;
+}
+
+export function takeItem(draft: SaveData, itemId: string): void {
+  const left = (draft.inventory[itemId] ?? 0) - 1;
+  if (left > 0) draft.inventory[itemId] = left;
+  else delete draft.inventory[itemId];
+}
+
+export type QuestCompletion = { quest: Quest; money: number; xp: number; items: Array<{ item: string; count: number }>; perfect: boolean; levelUp?: number };
+
+/**
+ * Finishes the current step: takes/gives its items, moves to the next step,
+ * and completes the quest after the last one. Returns the rewards when it completes.
+ */
+export function finishStep(draft: SaveData, questId: string): QuestCompletion | undefined {
+  const quest = questById.get(questId);
+  const progress = draft.quests[questId];
+  if (!quest || progress?.status !== "active") return undefined;
+  const step = quest.steps[progress.step ?? 0];
+  if (step?.kind === "talk" && step.takesItem) takeItem(draft, step.takesItem);
+  if (step?.kind === "pickup") giveItem(draft, step.givesItem);
+  if (step?.kind === "directions" && step.target.givesItem) giveItem(draft, step.target.givesItem);
+  const next = (progress.step ?? 0) + 1;
+  if (next < quest.steps.length) {
+    progress.step = next;
+    return undefined;
+  }
+  return completeQuest(draft, quest);
+}
+
+function completeQuest(draft: SaveData, quest: Quest): QuestCompletion {
+  draft.quests[quest.id] = { status: "done" };
+  const hadDirections = quest.steps.some((step) => step.kind === "directions");
+  const perfect = Boolean(quest.perfectBonus) && hadDirections && !draft.flags[mistakesFlag(quest.id)];
+  delete draft.flags[mistakesFlag(quest.id)];
+  const money = (quest.rewards.money ?? 0) + (perfect ? (quest.perfectBonus?.money ?? 0) : 0);
+  const xp = (quest.rewards.xp ?? 0) + (perfect ? (quest.perfectBonus?.xp ?? 0) : 0);
+  draft.player.gold += money;
+  const levelUp = xp > 0 ? gainXp(draft, xp) : undefined;
+  const items = quest.rewards.items ?? [];
+  for (const { item, count } of items) giveItem(draft, item, count);
+  for (const flag of quest.onComplete?.setFlags ?? []) draft.flags[flag] = true;
+  for (const id of quest.onComplete?.startQuests ?? []) {
+    const next = questById.get(id);
+    if (next && questStatus(draft, next) === "available") startQuest(draft, id);
+  }
+  return { quest, money, xp, items, perfect, levelUp: levelUp?.to };
+}

@@ -1,6 +1,6 @@
 {
   "_notes": [
-    "All items. kind: weapon | armour | charm | consumable | loot. Prices live in content/shop.json (each shop sets its own).",
+    "All items. kind: weapon | armour | charm | consumable | loot | quest (quest items: given and taken by quests, never sold). Prices live in content/shop.json (each shop sets its own).",
     "Weapons: type is a damage type id from battle.json; hits > 1 means several weaker hits (good for breaking shields).",
     "Equipment slots: a weapon without 'sidearm' goes in the weapon slot, armour in armour, charm in charm.",
     "In battle you attack with the EQUIPPED weapon; a 'sidearm' weapon (the bow) is always usable too if you own it, so it cannot be equipped.",
@@ -18,9 +18,14 @@
 
     { "id": "wilczy-kiel", "name": "Wilczy kieł", "kind": "charm", "bonus": { "attack": 1, "speed": 1 } },
     { "id": "jarzebina", "name": "Korale z jarzębiny", "kind": "charm", "bonus": { "maxHp": 8 } },
+    { "id": "podkowa", "name": "Podkowa na szczęście", "kind": "charm", "bonus": { "defence": 1, "maxHp": 4 } },
 
     { "id": "ziola", "name": "Zioła lecznicze", "kind": "consumable", "heal": 15 },
     { "id": "miod", "name": "Miód pitny", "kind": "consumable", "energy": 3 },
+
+    { "id": "koszyk", "name": "Koszyk zielarki", "kind": "quest" },
+    { "id": "dziurawiec", "name": "Dziurawiec", "kind": "quest" },
+    { "id": "list-jana", "name": "List Jana", "kind": "quest" },
 
     { "id": "wilcza-skora", "name": "Wilcza skóra", "kind": "loot" },
     { "id": "iskra", "name": "Iskra ognika", "kind": "loot" },

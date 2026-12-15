@@ -574,7 +574,7 @@
           ]
         }
       ],
-      "rewards": { "money": 30, "xp": 40, "items": [{ "item": "podkowa", "count": 1 }] },
+      "rewards": { "money": 30, "xp": 40, "items": [], "_note": "The podkowa comes from the anvil pickup step (not also as a reward)." },
       "onComplete": { "setFlags": [], "startQuests": ["a1-q5"] },
       "reviewed": false
     },

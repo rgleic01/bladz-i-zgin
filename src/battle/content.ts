@@ -32,7 +32,8 @@ export type ItemContent =
   | WeaponContent
   | { id: string; name: string; kind: "armour" | "charm"; bonus?: StatBonus }
   | { id: string; name: string; kind: "consumable"; heal?: number; energy?: number }
-  | { id: string; name: string; kind: "loot" };
+  | { id: string; name: string; kind: "loot" }
+  | { id: string; name: string; kind: "quest" };
 
 export type BattleLabels = typeof battleData.labels;
 

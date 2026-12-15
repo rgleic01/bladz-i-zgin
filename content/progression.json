@@ -46,6 +46,7 @@
       "gear": "Rzeczy",
       "items": "Przedmioty",
       "loot": "Łupy",
+      "questItems": "Rzeczy do zadań",
       "close": "Zamknij"
     }
   }
