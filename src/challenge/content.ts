@@ -1,5 +1,6 @@
 import encountersData from "../../content/encounters.json";
 import questsData from "../../content/quests.json";
+import { glossaryLemma } from "../words/mapping";
 import type { Encounter } from "./listeningTypes";
 
 /*
@@ -7,9 +8,14 @@ import type { Encounter } from "./listeningTypes";
  * fail loudly with the id of the bad entry.
  */
 
+/** base is the dictionary form; "" means the form in the text is already the base form. */
 export type GlossaryEntry = { form: string; base: string; english: string };
-/** answers[0] is the correct answer; the panel shuffles them. */
-export type Question = { prompt: string; answers: string[] };
+/**
+ * answers[0] is the correct answer; the panel shuffles them.
+ * words (optional): base forms of the glossary words this question tests, for word
+ * mastery. Without it, glossary words appearing in the prompt or correct answer count.
+ */
+export type Question = { prompt: string; answers: string[]; words?: string[] };
 
 export type Quest = {
   id: string;
@@ -40,6 +46,11 @@ function validate(): void {
     if (quest.questions.length === 0) throw new Error(`Quest ${quest.id} has no questions.`);
     for (const question of quest.questions) {
       if (question.answers.length < 2) throw new Error(`Quest ${quest.id}: a question needs at least two answers.`);
+      for (const word of question.words ?? []) {
+        if (!quest.glossary.some((entry) => glossaryLemma(entry) === word.toLocaleLowerCase("pl"))) {
+          throw new Error(`Quest ${quest.id}: question word "${word}" is not a base form in its glossary.`);
+        }
+      }
     }
   }
   for (const encounter of encounters) {
@@ -49,6 +60,11 @@ function validate(): void {
     for (const line of encounter.lines) {
       if (line.options.length < 2 || !line.options.includes(line.answer) || !line.text.includes(line.keyPhrase)) {
         throw new Error(`Encounter line ${line.id} has invalid answer options or key phrase.`);
+      }
+      for (const entry of line.glossary ?? []) {
+        if (!line.text.toLocaleLowerCase("pl").includes(entry.form.toLocaleLowerCase("pl"))) {
+          throw new Error(`Encounter line ${line.id}: glossary form "${entry.form}" is not in the line.`);
+        }
       }
     }
   }

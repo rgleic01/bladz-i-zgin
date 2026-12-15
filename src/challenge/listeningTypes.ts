@@ -1,3 +1,5 @@
+import type { GlossaryEntry } from "./content";
+
 export type EncounterLine = {
   id: string;
   text: string;
@@ -6,6 +8,8 @@ export type EncounterLine = {
   answer: string;
   explanation: string;
   keyPhrase: string;
+  /** Key words heard in the line; tracked for word mastery (src/words/). */
+  glossary?: GlossaryEntry[];
   reviewed: boolean;
 };
 
