@@ -156,7 +156,7 @@ class GateTask {
   }
 
   private introHtml(): string {
-    return `<div class="meta"><span>${escapeHtml(this.gate.title)}</span><span class="gate-num">${this.items.length}</span></div>
+    return `<div class="meta"><span>${escapeHtml(this.gate.title)}</span><span class="gate-num">${escapeHtml(fillLabel(this.labels.passMark, { need: this.gate.passCorrect, total: this.items.length }))}</span></div>
       <h1>${escapeHtml(this.gate.title)}</h1>
       ${this.listeningHint()}
       ${this.audioMessageHtml()}
@@ -193,7 +193,7 @@ class GateTask {
 
     // Listening: the transcript appears after answering, or earlier only when the audio failed.
     const transcript = item.type === "listening" && (answered || this.showText)
-      ? `<div class="battle-transcript"><p>${highlight(item.line.text, item.keyPhrase)}</p>${answered ? `<p class="battle-explanation">${escapeHtml(item.line.en)}</p>` : ""}</div>`
+      ? `<div class="battle-transcript"><p>${answered ? highlight(item.line.text, item.keyPhrase) : escapeHtml(item.line.text)}</p>${answered ? `<p class="battle-explanation">${escapeHtml(item.line.en)}</p>` : ""}</div>`
       : "";
     const feedback = answered
       ? `<p class="battle-feedback ${screen.chosen === correctAnswer ? "correct-feedback" : "incorrect-feedback"}" role="status">${escapeHtml(
