@@ -81,9 +81,9 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
     G A   R   u
   G         L
     G B   r                    ccc
-   x            O        $  $  ppp
+                O        $  $  ppp
   G   L   A   B p        Z ZZ  ccc  "
-                               ppp
+  x                            ppp
    G                 v      "  ccc
            v cccccc          "
 

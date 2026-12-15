@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { arrivalPoint, containsPoint, exitInfo } from "./exits";
 import type { MapObject } from "./tiledMap";
+import { quests, type Spot } from "../quests/content";
 
 type RawMap = {
   width: number;
@@ -103,4 +104,51 @@ describe("content/maps exits", () => {
       });
     }
   }
+});
+
+describe("quest spots", () => {
+  /** Tiles reachable on foot from the map's spawn point (4-way, Collision layer). */
+  function reachable(map: RawMap): Set<string> {
+    const spawn = objectsOf(map).find((object) => object.type === "spawn");
+    if (!spawn) throw new Error("map has no spawn");
+    const start = [Math.floor(spawn.x / map.tilewidth), Math.floor(spawn.y / map.tileheight)];
+    const seen = new Set([start.join(",")]);
+    const queue = [start];
+    while (queue.length) {
+      const [x, y] = queue.shift()!;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx;
+        const ny = y + dy;
+        const key = `${nx},${ny}`;
+        if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height || seen.has(key)) continue;
+        if (!walkable(map, nx * map.tilewidth, ny * map.tileheight)) continue;
+        seen.add(key);
+        queue.push([nx, ny]);
+      }
+    }
+    return seen;
+  }
+
+  const spots: Array<{ label: string; spot: Spot }> = [];
+  for (const quest of quests) {
+    for (const step of quest.steps) {
+      if (step.kind === "directions") {
+        spots.push({ label: `${quest.id}/${step.id} target`, spot: step.target });
+        step.wrongTargets.forEach((wrong, i) => spots.push({ label: `${quest.id}/${step.id} wrong ${i}`, spot: wrong }));
+      }
+      if ((step.kind === "read" || step.kind === "pickup") && "map" in step.at) spots.push({ label: `${quest.id}/${step.id}`, spot: step.at });
+    }
+  }
+
+  it.each(spots)("$label can be reached on foot", ({ spot }) => {
+    const map = maps.get(spot.map);
+    expect(map, `map ${spot.map}`).toBeDefined();
+    const tiles = reachable(map!);
+    // E reaches spots on or next to the player's tile.
+    const near = [];
+    for (let x = spot.x - 1; x <= spot.x + (spot.w ?? 1); x++) {
+      for (let y = spot.y - 1; y <= spot.y + (spot.h ?? 1); y++) if (tiles.has(`${x},${y}`)) near.push([x, y]);
+    }
+    expect(near.length).toBeGreaterThan(0);
+  });
 });
