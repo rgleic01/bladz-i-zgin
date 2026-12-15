@@ -18,6 +18,23 @@
         "answer": "Left at the old cross, then stay on the path",
         "explanation": "„Przy starym krzyżu skręć w lewo” = turn left at the old cross. She warns you NOT to take the bridge, because it collapsed (zawalił się) last week. „Pół godziny” is how far the village is, not a wait.",
         "keyPhrase": "Przy starym krzyżu skręć w lewo",
+        "glossary": [
+          {
+            "form": "krzyżu",
+            "base": "krzyż",
+            "english": "(wayside) cross"
+          },
+          {
+            "form": "skręć",
+            "base": "skręcić",
+            "english": "to turn"
+          },
+          {
+            "form": "zawalił się",
+            "base": "zawalić się",
+            "english": "to collapse"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -33,6 +50,23 @@
         "answer": "Light a candle",
         "explanation": "„Nie zapalaj świecy” = don't light the candle, because light hurts her eyes. Leaving your shoes outside is something she DOES ask for. (A host who hates light... noted.)",
         "keyPhrase": "nie zapalaj świecy",
+        "glossary": [
+          {
+            "form": "zapalaj",
+            "base": "zapalać",
+            "english": "to light"
+          },
+          {
+            "form": "świecy",
+            "base": "świeca",
+            "english": "candle"
+          },
+          {
+            "form": "progiem",
+            "base": "próg",
+            "english": "threshold"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -48,6 +82,23 @@
         "answer": "She hasn't liked looking at herself for a long time",
         "explanation": "„Od dawna nie lubię na siebie patrzeć” = for a long time I haven't liked looking at myself. Covering mirrors after a death is a real Polish custom, which makes it a tempting guess, but it's not what she said. Also: her husband is back only tomorrow morning („dopiero jutro rano”).",
         "keyPhrase": "Od dawna nie lubię na siebie patrzeć",
+        "glossary": [
+          {
+            "form": "przeszkadzał",
+            "base": "przeszkadzać",
+            "english": "to disturb"
+          },
+          {
+            "form": "lustro",
+            "base": "lustro",
+            "english": "mirror"
+          },
+          {
+            "form": "Zasłoniłam",
+            "base": "zasłonić",
+            "english": "to cover, veil"
+          }
+        ],
         "reviewed": false
       }
     ]
@@ -71,6 +122,23 @@
         "answer": "Follow it downstream to the mill",
         "explanation": "„Idź z prądem” = go with the current, i.e. downstream; „a dojdziesz do młyna” = and you'll reach the mill. Upstream would be „pod prąd”.",
         "keyPhrase": "idź z prądem",
+        "glossary": [
+          {
+            "form": "strumień",
+            "base": "strumień",
+            "english": "stream, brook"
+          },
+          {
+            "form": "prądem",
+            "base": "prąd",
+            "english": "current (of water)"
+          },
+          {
+            "form": "młyna",
+            "base": "młyn",
+            "english": "mill"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -86,6 +154,23 @@
         "answer": "He's gone missing",
         "explanation": "„Szuka go cała wieś” = the whole village is looking for HIM („go” = him, the object). He cut down a birch yesterday, and now he's gone. „Drzew mi nie ruszaj” = don't you touch my trees.",
         "keyPhrase": "szuka go cała wieś",
+        "glossary": [
+          {
+            "form": "drwal",
+            "base": "drwal",
+            "english": "woodcutter"
+          },
+          {
+            "form": "ściął",
+            "base": "ściąć",
+            "english": "to cut down (a tree)"
+          },
+          {
+            "form": "brzozę",
+            "base": "brzoza",
+            "english": "birch"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -101,6 +186,23 @@
         "answer": "Don't answer, because it isn't the leszy",
         "explanation": "„Nie odpowiadaj” = don't answer. And since he doesn't know any names („nie znam żadnych imion”), whoever is calling you by name isn't him. Whistling after dark is out too: „nie gwiżdż”.",
         "keyPhrase": "nie odpowiadaj",
+        "glossary": [
+          {
+            "form": "zmroku",
+            "base": "zmrok",
+            "english": "dusk, nightfall"
+          },
+          {
+            "form": "gwiżdż",
+            "base": "gwizdać",
+            "english": "to whistle"
+          },
+          {
+            "form": "zawoła",
+            "base": "zawołać",
+            "english": "to call (out to)"
+          }
+        ],
         "reviewed": false
       }
     ]
@@ -124,6 +226,23 @@
         "answer": "It's already past sunset, and the price has changed for the worse",
         "explanation": "„Po zachodzie to już inna cena” = after sunset it's a different price. „Chyba się zasiedzieliśmy” = looks like we've sat here too long, so the sun is already down.",
         "keyPhrase": "Chyba się zasiedzieliśmy",
+        "glossary": [
+          {
+            "form": "Przewóz",
+            "base": "przewóz",
+            "english": "ferry crossing"
+          },
+          {
+            "form": "zachodzie",
+            "base": "zachód",
+            "english": "sunset (zachód słońca); west"
+          },
+          {
+            "form": "zasiedzieliśmy",
+            "base": "zasiedzieć się",
+            "english": "to stay too long"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -139,6 +258,23 @@
         "answer": "He describes your brother himself, and he's wearing his hat",
         "explanation": "He claims „takiego nie widziałem” (I haven't seen anyone like that), yet HE supplies the description (tall, red-haired, scar over the eye) and says „ten jego kapelusz całkiem mi pasuje” (that hat of his suits me nicely).",
         "keyPhrase": "ten jego kapelusz",
+        "glossary": [
+          {
+            "form": "przeprawiał się",
+            "base": "przeprawiać się",
+            "english": "to cross (a river)"
+          },
+          {
+            "form": "blizną",
+            "base": "blizna",
+            "english": "scar"
+          },
+          {
+            "form": "kapelusz",
+            "base": "kapelusz",
+            "english": "hat"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -154,6 +290,28 @@
         "answer": "Cross by the footbridge and don't look back, whatever happens",
         "explanation": "„Idź przy kładce, tam jest najpłycej” = go by the footbridge, it's shallowest there. „Nie oglądaj się, choćby nie wiem co” = don't look back, no matter what. „Niby woda niska” = the water only SEEMS low, which is why he advises against the ford.",
         "keyPhrase": "Tylko się nie oglądaj",
+        "glossary": [
+          {
+            "form": "bród",
+            "base": "bród",
+            "english": "ford"
+          },
+          {
+            "form": "ulewie",
+            "base": "ulewa",
+            "english": "downpour"
+          },
+          {
+            "form": "kładce",
+            "base": "kładka",
+            "english": "footbridge"
+          },
+          {
+            "form": "oglądaj",
+            "base": "oglądać się",
+            "english": "to look back"
+          }
+        ],
         "reviewed": false
       }
     ]
@@ -177,6 +335,23 @@
         "answer": "They are never seen again",
         "explanation": "„Potem już nikt ich nie widzi” = after that, nobody sees them any more. „Koło jedenastej” is when everyone else left the field. „Ty to masz zdrowie” = you've got some stamina (said with an edge).",
         "keyPhrase": "potem już nikt ich nie widzi",
+        "glossary": [
+          {
+            "form": "żar",
+            "base": "żar",
+            "english": "scorching heat"
+          },
+          {
+            "form": "kosić",
+            "base": "kosić",
+            "english": "to mow, scythe"
+          },
+          {
+            "form": "południe",
+            "base": "południe",
+            "english": "noon; south"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -192,6 +367,23 @@
         "answer": "You stay with her until evening",
         "explanation": "„Nie zgadniesz, zostaniesz ze mną do wieczora” = guess wrong and you stay with me till evening, and „wieczór dziś będzie długi”. (The riddle's answer: a hole, dziura.)",
         "keyPhrase": "zostaniesz ze mną do wieczora",
+        "glossary": [
+          {
+            "form": "Zagadka",
+            "base": "zagadka",
+            "english": "riddle"
+          },
+          {
+            "form": "Zgadniesz",
+            "base": "zgadnąć",
+            "english": "to guess"
+          },
+          {
+            "form": "puszczę",
+            "base": "puścić",
+            "english": "to let go"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -207,6 +399,24 @@
         "answer": "Her way to the neighbour's goes through the field at noon",
         "explanation": "She went „do sąsiadki po mąkę” (to the neighbour's for flour), but „do sąsiadki idzie się przez pole”: the way there goes through the field, at noon. „Puszczać mimo uszu” = to let it go in one ear and out the other.",
         "keyPhrase": "do sąsiadki idzie się przez pole",
+        "glossary": [
+          {
+            "form": "sąsiadki",
+            "base": "sąsiadka",
+            "english": "neighbour (woman)"
+          },
+          {
+            "form": "mąkę",
+            "base": "mąka",
+            "english": "flour"
+          },
+          {
+            "form": "mimo uszu",
+            "base": "puszczać mimo uszu",
+            "english": "to ignore, let go in one ear and out the other"
+          }
+        ],
+        "_notes": "Glossary: base form given as the idiom „puszczać mimo uszu” (text has „puszczasz wszystko mimo uszu”); check that this is the clearest headword.",
         "reviewed": false
       }
     ]
@@ -230,6 +440,23 @@
         "answer": "They buried him before dusk instead of after",
         "explanation": "„Kamień, owszem, był” = the stone was there, sure. The mistake: „zakopał mnie przed zmierzchem, a nie po” = buried me before dusk, not after. „Drobiazg, a jaka różnica” = a small thing, but what a difference.",
         "keyPhrase": "przed zmierzchem, a nie po",
+        "glossary": [
+          {
+            "form": "pochowacie",
+            "base": "pochować",
+            "english": "to bury (the dead)"
+          },
+          {
+            "form": "zakopał",
+            "base": "zakopać",
+            "english": "to bury, dig in"
+          },
+          {
+            "form": "zmierzchem",
+            "base": "zmierzch",
+            "english": "dusk, twilight"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -245,6 +472,24 @@
         "answer": "You're only apologising because your cows started dying",
         "explanation": "„Szkoda tylko, że dopiero teraz” = pity it's only now, „kiedy krowy zaczęły ci padać jedna po drugiej” = when your cows started dying one after another („padać” is the verb for animals dying). „Gdyby nie krowy” = if it weren't for the cows.",
         "keyPhrase": "Gdyby nie krowy",
+        "glossary": [
+          {
+            "form": "Przeprosiny",
+            "base": "przeprosiny",
+            "english": "apology"
+          },
+          {
+            "form": "padać",
+            "base": "padać",
+            "english": "to die (of livestock); to fall"
+          },
+          {
+            "form": "udawałbyś",
+            "base": "udawać",
+            "english": "to pretend"
+          }
+        ],
+        "_notes": "Glossary: „padać” used of livestock dying; check the English gloss.",
         "reviewed": false
       },
       {
@@ -260,6 +505,23 @@
         "answer": "He may simply be waiting for the right moment",
         "explanation": "„Chyba że na coś czekam” = unless I'm waiting for something, which undoes his reassuring logic („gdybym chciał…, zrobiłbym to dawno temu”). Note „na coś” (something), not „na kogoś” (someone).",
         "keyPhrase": "Chyba że na coś czekam",
+        "glossary": [
+          {
+            "form": "zamierzam",
+            "base": "zamierzać",
+            "english": "to intend"
+          },
+          {
+            "form": "straszyć",
+            "base": "straszyć",
+            "english": "to frighten, haunt"
+          },
+          {
+            "form": "Posiedzę",
+            "base": "posiedzieć",
+            "english": "to sit (for a while)"
+          }
+        ],
         "reviewed": false
       }
     ]
@@ -283,6 +545,29 @@
         "answer": "Years of your life",
         "explanation": "„Ja liczę w latach, nie w złotówkach” = I count in years, not in złoty. „Jakie tam odsetki” = interest? what interest (brushing the question off). „Do żniw jesteś czysty” = you'll be debt-free by harvest. „Nie będę owijał w bawełnę” = I won't beat around the bush.",
         "keyPhrase": "Ja liczę w latach, nie w złotówkach",
+        "glossary": [
+          {
+            "form": "owijał w bawełnę",
+            "base": "owijać w bawełnę",
+            "english": "to beat about the bush"
+          },
+          {
+            "form": "długi",
+            "base": "dług",
+            "english": "debt"
+          },
+          {
+            "form": "przecieka",
+            "base": "przeciekać",
+            "english": "to leak"
+          },
+          {
+            "form": "Odsetki",
+            "base": "odsetki",
+            "english": "interest (on a loan)"
+          }
+        ],
+        "_notes": "Glossary: „długi” here is the plural of „dług” (debts), not the adjective „długi” (long).",
         "reviewed": false
       },
       {
@@ -298,6 +583,23 @@
         "answer": "By saying everyone else has signed, so refusing will leave you alone and unprepared",
         "explanation": "„Sąsiad już podpisał, ten z młyna też” = the neighbour has already signed, and the miller too. „Głupio by było zostać jedynym…” = it'd be silly to be the only one in the village with no wood or flour for winter. It's social pressure dressed up as „wolny wybór”.",
         "keyPhrase": "Głupio by było zostać jedynym we wsi",
+        "glossary": [
+          {
+            "form": "zmusza",
+            "base": "zmuszać",
+            "english": "to force"
+          },
+          {
+            "form": "podpisał",
+            "base": "podpisać",
+            "english": "to sign"
+          },
+          {
+            "form": "drewna",
+            "base": "drewno",
+            "english": "wood, firewood"
+          }
+        ],
         "reviewed": false
       },
       {
@@ -313,6 +615,28 @@
         "answer": "A claim on whatever you have at home without knowing it",
         "explanation": "„To, czego w domu nie wiesz” = what you don't know you have at home. It's an old folklore bargain in which the thing usually turns out to be a child on the way. He shrugs it off as „stare graty z komórki” (old junk from the shed).",
         "keyPhrase": "oraz to, czego w domu nie wiesz",
+        "glossary": [
+          {
+            "form": "ukrycia",
+            "base": "ukrycie",
+            "english": "hiding (nie mieć nic do ukrycia: to have nothing to hide)"
+          },
+          {
+            "form": "druczkiem",
+            "base": "druczek",
+            "english": "small print"
+          },
+          {
+            "form": "graty",
+            "base": "graty",
+            "english": "junk, old stuff"
+          },
+          {
+            "form": "przejmował",
+            "base": "przejmować się",
+            "english": "to worry (about)"
+          }
+        ],
         "reviewed": false
       }
     ]

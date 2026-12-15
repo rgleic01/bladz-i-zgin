@@ -1,5 +1,7 @@
 import { NoPolishVoiceError, speak, stopSpeaking } from "../../audio/speech";
 import { escapeHtml, shuffle } from "../../ui/html";
+import { glossaryLemmas } from "../../words/mapping";
+import { recordResult, recordSeen } from "../../words/record";
 import { encounterById } from "../content";
 import type { Encounter, EncounterLine, EncounterTier } from "../listeningTypes";
 import type { TaskFactory } from "../types";
@@ -9,6 +11,11 @@ type ListeningDuelOptions = {
   encounter: Encounter;
   onWin: (xp: number, gold: number) => void;
   onLoss: () => void;
+  /** Word-mastery hooks, called with the base forms of the line's glossary words. */
+  words?: {
+    seen: (lemmas: string[]) => void;
+    result: (lemmas: string[], correct: boolean) => void;
+  };
 };
 
 const XP_REWARD = 25;
@@ -20,6 +27,10 @@ const TIER_RATES: Record<EncounterTier, number> = { 1: 0.85, 2: 0.95, 3: 1.05 };
  * Listening task: a creature speaks Polish lines; each right answer wounds it,
  * each wrong one costs a heart. Candles buy replays, slow playback and transcripts.
  * Content id = encounter id in content/encounters.json.
+ *
+ * Word mastery: a line's glossary words are "seen" when the line is first played;
+ * the answer marks them correct or missed. A right answer after buying the
+ * transcript early was reading, not listening, so it only counts as seen.
  */
 export const listeningTask: TaskFactory = (encounterId, context) => {
   const encounter = encounterById.get(encounterId);
@@ -38,6 +49,10 @@ export const listeningTask: TaskFactory = (encounterId, context) => {
       context.notify("Mgła połyka ścieżkę. Coś za tobą wciąż zna twoje imię.");
       context.finish({ passed: false });
     },
+    words: {
+      seen: (lemmas) => recordSeen(context.store, lemmas),
+      result: (lemmas, correct) => recordResult(context.store, lemmas, correct),
+    },
   });
   return { destroy: () => duel.destroy() };
 };
@@ -47,6 +62,7 @@ export class ListeningDuel {
   private readonly encounter: Encounter;
   private readonly onWin: (xp: number, gold: number) => void;
   private readonly onLoss: () => void;
+  private readonly words: ListeningDuelOptions["words"];
   private currentOptions: string[];
   private hp: number;
   private hearts = 3;
@@ -67,9 +83,11 @@ export class ListeningDuel {
     this.encounter = options.encounter;
     this.onWin = options.onWin;
     this.onLoss = options.onLoss;
+    this.words = options.words;
     this.currentOptions = shuffle(this.line.options);
     this.hp = options.encounter.hp;
     this.render();
+    this.recordLineSeen();
     void this.playLine(this.tierRate);
   }
 
@@ -80,6 +98,14 @@ export class ListeningDuel {
 
   private get tierRate(): number {
     return TIER_RATES[this.encounter.tier];
+  }
+
+  private get lineLemmas(): string[] {
+    return glossaryLemmas(this.line.glossary ?? []);
+  }
+
+  private recordLineSeen(): void {
+    this.words?.seen(this.lineLemmas);
   }
 
   private get line(): EncounterLine {
@@ -176,6 +202,7 @@ export class ListeningDuel {
     this.selectedAnswer = answer;
     this.isCorrect = answer === this.line.answer;
     this.hasAnswered = true;
+    if (!this.isCorrect || !this.earlyTranscript) this.words?.result(this.lineLemmas, this.isCorrect);
     if (this.isCorrect) {
       this.hp = Math.max(0, this.hp - (this.earlyTranscript ? CORRECT_DAMAGE / 2 : CORRECT_DAMAGE));
     } else {
@@ -204,6 +231,7 @@ export class ListeningDuel {
     this.selectedAnswer = undefined;
     this.audioMessage = "";
     this.render();
+    this.recordLineSeen();
     void this.playLine(this.tierRate);
   }
 

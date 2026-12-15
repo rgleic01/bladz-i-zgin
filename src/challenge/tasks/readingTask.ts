@@ -1,5 +1,7 @@
 import { isQuestDone } from "../../state/selectors";
 import { escapeHtml, escapeRegExp, shuffle } from "../../ui/html";
+import { glossaryLemma, glossaryLemmas, questionLemmas, untestedOutcome } from "../../words/mapping";
+import { recordResult, recordSeen } from "../../words/record";
 import { questById, type Quest } from "../content";
 import type { TaskContext, TaskFactory } from "../types";
 
@@ -11,11 +13,18 @@ const XP_REPEAT_COMPLETION = 5;
 /**
  * Reading quest: a text with a clickable glossary, then multiple-choice questions.
  * Content id = quest id in content/quests.json.
+ *
+ * Word mastery (src/words/): every glossary word is "seen" when the text is shown;
+ * each answer updates the glossary words that question tests (questionLemmas);
+ * at the end, the score decides for the words no question tested (untestedOutcome).
  */
 export const readingTask: TaskFactory = (questId, context) => {
   const quest = questById.get(questId);
   if (!quest) throw new Error(`Unknown reading quest: ${questId}`);
   const firstAttempt = !isQuestDone(context.store.state, quest.id);
+  /** Glossary words the player clicked: not counted as known on a good score. */
+  const lookedUp = new Set<string>();
+  recordSeen(context.store, glossaryLemmas(quest.glossary));
   renderReading(quest, context);
   return {};
 
@@ -61,6 +70,7 @@ export const readingTask: TaskFactory = (questId, context) => {
       button.addEventListener("click", () => {
         const entry = glossaryByForm.get(matchedForm.toLocaleLowerCase("pl"));
         if (!entry) throw new Error(`Missing glossary entry for: ${matchedForm}`);
+        lookedUp.add(glossaryLemma(entry));
         button.classList.add("seen");
         glossaryBox.replaceChildren();
         const term = document.createElement("strong");
@@ -110,6 +120,7 @@ export const readingTask: TaskFactory = (questId, context) => {
           if (answerButton.textContent === correctAnswer) answerButton.classList.add("correct");
         });
 
+        recordResult(ctx.store, questionLemmas(current.glossary, question), correct);
         if (correct) {
           button.classList.add("correct");
           ctx.grant({ xp: firstAttempt ? XP_FIRST_TRY_ANSWER : XP_REPEAT_ANSWER });
@@ -124,6 +135,9 @@ export const readingTask: TaskFactory = (questId, context) => {
 
   function finishQuest(current: Quest, ctx: TaskContext, score: number): void {
     const xp = firstAttempt ? XP_FIRST_COMPLETION : XP_REPEAT_COMPLETION;
+    const words = untestedOutcome({ glossary: current.glossary, questions: current.questions, score, lookedUp });
+    recordResult(ctx.store, words.correct, true);
+    recordResult(ctx.store, words.missed, false);
     ctx.store.update((state) => {
       state.quests[current.id] = {
         status: "done",
