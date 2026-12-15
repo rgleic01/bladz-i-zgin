@@ -195,9 +195,24 @@
      "y": 240,
      "properties": [
       {
+       "name": "locked",
+       "type": "string",
+       "value": "true"
+      },
+      {
+       "name": "lockedBy",
+       "type": "string",
+       "value": "straznik"
+      },
+      {
        "name": "target",
        "type": "string",
        "value": "forest"
+      },
+      {
+       "name": "unlockFlag",
+       "type": "string",
+       "value": "a1-gate-open"
       }
      ]
     },

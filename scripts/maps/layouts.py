@@ -93,7 +93,8 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 """,
     "objects": [
         ("spawn", "spawn", 19, 15, 1, 1, {}),
-        ("exit", "to-forest", 39, 15, 1, 2, {"target": "forest"}),
+        # Language first: the guard keeps you in the village until quest a1-q2 sets a1-gate-open.
+        ("exit", "to-forest", 39, 15, 1, 2, {"target": "forest", "locked": "true", "unlockFlag": "a1-gate-open", "lockedBy": "straznik"}),
         ("shrine", "kapliczka", 3, 14, 1, 1, {}),  # in front of the wayside cross (3,13)
         ("npc", "soltys", 10, 8, 1, 1, {"npc": "soltys"}),
         ("npc", "kupiec", 18, 8, 1, 1, {"npc": "kupiec"}),

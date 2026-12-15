@@ -24,7 +24,7 @@ Test a map in the browser: run `npm run dev` and open `/?world=<map-key>`
 | `spawn` | Where the player appears. Exactly one per map. | none |
 | `npc` | NPC position. | `npc`: NPC id in content (planned); `challenge`: e.g. `listening:strzyga`, started after talking (test wiring) |
 | `enemy` | Visible wandering enemy. | `enemy`: enemy id (planned) |
-| `exit` | Walking into it loads another map. You arrive just inside the exit there that leads back (or at the object named by `entry`). | `target`: map key (required). `entry`: object name in the target map (optional). `locked`: `true` = closed, shows a notice. `unlockFlag`: save flag that opens a locked exit (optional) |
+| `exit` | Walking into it loads another map. You arrive just inside the exit there that leads back (or at the object named by `entry`). | `target`: map key (required). `entry`: object name in the target map (optional). `locked`: `true` = closed, shows a notice. `unlockFlag`: save flag that opens a locked exit (optional). `lockedBy`: npc id whose `blocksExit` line (content/area1/npcs.json) is spoken instead of the generic notice (optional) |
 | `shrine` | Kapliczka. E/Space next to it: full HP, and it becomes the respawn point after a lost battle. Place it on a walkable tile in front of the shrine prop. | none (its name identifies it) |
 
 Unknown classes are rejected with an error, so typos show up straight away.

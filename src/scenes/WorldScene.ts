@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { speak } from "../audio/speech";
 import { deathContent } from "../death/content";
 import { dropGold, readCorpse, recoverGold } from "../death/corpse";
 import { pickTrialLines } from "../death/trial";
@@ -6,6 +7,7 @@ import { effectiveStats } from "../progression/stats";
 import { gameStore } from "../state/store";
 import { worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
+import { exitBlockLine } from "../world/npcContent";
 import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
 import { ASSET, PLAYER_FACINGS, type Facing } from "./BootScene";
@@ -276,7 +278,14 @@ export class WorldScene extends Phaser.Scene {
     this.exitsArmed = false;
     const info = exitInfo(exit, gameStore.state.flags);
     if (info.locked) {
-      emit(this.game, "ui:notice", worldContent.labels.exitLocked);
+      // An NPC may guard the exit (Tiled property lockedBy = npc id): it says its line aloud.
+      const guard = exit.properties.lockedBy ? exitBlockLine(String(exit.properties.lockedBy), exit.name, gameStore.state.flags) : undefined;
+      if (guard) {
+        emit(this.game, "ui:notice", `${guard.speaker}: ${guard.line.text}`);
+        void speak(guard.line.text, { rate: 0.9, id: guard.line.id }).catch(() => undefined);
+      } else {
+        emit(this.game, "ui:notice", worldContent.labels.exitLocked);
+      }
       return;
     }
     if (!mapKeys().includes(info.target)) {

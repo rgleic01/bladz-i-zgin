@@ -80,7 +80,9 @@ describe("arrivalPoint", () => {
 describe("content/maps exits", () => {
   for (const [key, map] of maps) {
     for (const object of objectsOf(map).filter((candidate) => candidate.type === "exit")) {
-      const info = exitInfo(object);
+      // Exits that a flag can open are tested as if open; permanently locked ones are skipped.
+      const allFlagsSet = new Proxy({}, { get: () => true });
+      const info = exitInfo(object, allFlagsSet);
       if (info.locked) continue;
       it(`${key} → ${info.target} (${object.name}) leads somewhere walkable`, () => {
         const target = maps.get(info.target);

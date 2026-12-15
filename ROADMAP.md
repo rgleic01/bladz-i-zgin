@@ -62,6 +62,10 @@ Battle (inspired by classic JRPG "weakness / break" systems; use our own names a
 - [x] Rewards: small XP, loot drops
       → Engine `src/battle/engine.ts`, content in `content/{battle,enemies,items}.json`, balance guard `src/battle/balance.test.ts`. Test any fight at `/?battle=<enemyId>`; starting fights from the world is the "visible enemies" item.
 
+Language before battles (design rule): the village has no enemies, and the guard Zbyszko keeps the forest
+exit locked (flag `a1-gate-open`) until the notice-board reading quest a1-q2 is done. XP from the quests
+brings the player to about level 3, which the leszy is tuned for.
+
 Progression
 - [x] Levels and stats (HP, attack, defence, speed)
       → XP curve + base stats per level in `content/progression.json`; `src/progression/stats.ts` derives level and effective stats (level + equipped bonuses) from xp. Level-up raises current HP by the max HP gained and shows "Poziom X!" on the battle result.
