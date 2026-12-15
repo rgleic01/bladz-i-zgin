@@ -3,19 +3,20 @@
     "Game voice → Google Cloud Text-to-Speech voice. Every line in /content names one of these voices; `npm run audio` renders each line into public/audio (docs/AUDIO.md).",
     "name: a Google pl-PL voice (`npm run audio -- --list-voices` shows them). pitch: semitones, -20..20. speakingRate: 0.25..4 (1 = normal).",
     "Changing a voice's settings regenerates all of its lines on the next run (file names hash the settings).",
-    "PROVISIONAL: the voice names below are a first guess, to be checked with --list-voices and by ear (`npm run audio -- --sample`). No Polish child voice exists, so 'child' is a female voice pitched up; 'creature' is pitched down and slowed."
+    "Google's pl-PL voices (checked 2026-12-15): 30 Chirp3-HD (most natural; speakingRate works, pitch is refused, so leave pitch out), plus Standard-F/G and Wavenet-F/G (pitch works).",
+    "Chirp3-HD voices were picked by Google's one-word style labels (e.g. Gacrux 'mature', Algenib 'gravelly', Fenrir 'excitable'); confirm by ear. No Polish child voice exists: 'child' is Leda ('youthful'); if it sounds too adult, try Wavenet-F with pitch +5. 'creature' is a pitched-down, slowed Wavenet voice on purpose: a little unnatural suits spirits."
   ],
   "provider": "google",
   "languageCode": "pl-PL",
   "voices": {
-    "old-man":   { "name": "pl-PL-Wavenet-C", "pitch": -3, "speakingRate": 0.88 },
-    "old-woman": { "name": "pl-PL-Wavenet-E", "pitch": -3, "speakingRate": 0.9 },
-    "man":       { "name": "pl-PL-Wavenet-B", "pitch": 0,  "speakingRate": 1.0 },
-    "man-deep":  { "name": "pl-PL-Wavenet-C", "pitch": -5, "speakingRate": 0.95 },
-    "man-gruff": { "name": "pl-PL-Wavenet-B", "pitch": -4, "speakingRate": 1.05 },
-    "guard":     { "name": "pl-PL-Wavenet-B", "pitch": 2,  "speakingRate": 1.05 },
-    "woman":     { "name": "pl-PL-Wavenet-A", "pitch": 0,  "speakingRate": 1.0 },
-    "child":     { "name": "pl-PL-Wavenet-D", "pitch": 6,  "speakingRate": 1.05 },
-    "creature":  { "name": "pl-PL-Wavenet-E", "pitch": -8, "speakingRate": 0.8 }
+    "old-man":   { "name": "pl-PL-Chirp3-HD-Enceladus", "speakingRate": 0.9 },
+    "old-woman": { "name": "pl-PL-Chirp3-HD-Gacrux", "speakingRate": 0.92 },
+    "man":       { "name": "pl-PL-Chirp3-HD-Achird", "speakingRate": 1.0 },
+    "man-deep":  { "name": "pl-PL-Chirp3-HD-Algieba", "speakingRate": 0.95 },
+    "man-gruff": { "name": "pl-PL-Chirp3-HD-Algenib", "speakingRate": 1.0 },
+    "guard":     { "name": "pl-PL-Chirp3-HD-Fenrir", "speakingRate": 1.05 },
+    "woman":     { "name": "pl-PL-Chirp3-HD-Sulafat", "speakingRate": 1.0 },
+    "child":     { "name": "pl-PL-Chirp3-HD-Leda", "speakingRate": 1.05 },
+    "creature":  { "name": "pl-PL-Wavenet-F", "pitch": -5, "speakingRate": 0.85 }
   }
 }

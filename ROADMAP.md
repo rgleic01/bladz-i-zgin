@@ -113,9 +113,10 @@ Death ("Zgiń")
       → `src/death/neverLost.test.ts` walks a death (lost battle, then trial passed / failed / none, then a reload). WorldScene settles every death through `settleDeath()`. Only consumables used in the fight and, on a failed trial, the carried grosze go.
 
 ## Phase 2: Real audio
-- [ ] Script: read all voiced lines from `/content` → generate MP3s with a neural Polish TTS (Azure or Google free tier) → `/public/audio/{id}.mp3`
-      → Built, waiting for a Google key: `npm run audio` (`scripts/audio/`, setup in `docs/AUDIO.md`). Files are named by a hash of text + voice settings and listed in `public/audio/manifest.json`; the game looks lines up by voice + text, so lines need no ids. 456 lines, ~38,000 characters. Tick once the audio is generated and committed.
+- [x] Script: read all voiced lines from `/content` → generate MP3s with a neural Polish TTS (Google) → `/public/audio/`
+      → `npm run audio` (`scripts/audio/`, setup in `docs/AUDIO.md`). Files are named by a hash of text + voice settings and listed in `public/audio/manifest.json`; the game looks lines up by voice + text, so lines need no ids. All 456 Area 1 lines rendered (~38,000 characters, 15 MB). After editing a line, rerun `npm run audio` and commit `public/audio/`.
 - [ ] Several voices (old woman, child, guard, creature); voice chosen per NPC in content
+      → 9 voices in `content/voices.json` (7 Chirp3-HD; creature = pitched-down Wavenet). Chosen by Google's style labels; tick once Rob has approved them by ear.
 - [ ] Playback controls: replay, 0.75× speed, transcript (costs a candle)
 - [ ] Ambient sound + music per area (CC0 sources); battle music
 

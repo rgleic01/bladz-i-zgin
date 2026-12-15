@@ -5,6 +5,7 @@
 //   npm run audio                      generate what's missing, remove unused files
 //   npm run audio -- --dry-run         show what would happen; no requests, no changes
 //   npm run audio -- --limit 5         generate at most 5 new files (try it out)
+//   npm run audio -- --voice creature  only lines in that voice (combine with --limit)
 //   npm run audio -- --list-voices     list Google's pl-PL voices
 //   npm run audio -- --sample "Tekst"  render one text in every game voice to audio-samples/
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -64,7 +65,8 @@ async function synthesize(text, settings, languageCode) {
   const { audioContent } = await request("text:synthesize", {
     input: { text },
     voice: { languageCode, name: settings.name },
-    audioConfig: { audioEncoding: "MP3", pitch: settings.pitch ?? 0, speakingRate: settings.speakingRate ?? 1 },
+    // Chirp3-HD voices refuse any pitch parameter, so send pitch only when it is set.
+    audioConfig: { audioEncoding: "MP3", speakingRate: settings.speakingRate ?? 1, ...(settings.pitch ? { pitch: settings.pitch } : {}) },
   });
   return Buffer.from(audioContent, "base64");
 }
@@ -103,11 +105,13 @@ async function main() {
 
   mkdirSync(outDir, { recursive: true });
   const planned = lines.map((line) => ({ ...line, file: audioFileName(line, config.voices[line.voice]) }));
-  const missing = planned.filter((line) => !existsSync(join(outDir, line.file)));
+  const onlyVoice = option("--voice");
+  const rendered = planned.filter((line) => existsSync(join(outDir, line.file))).length;
+  const missing = planned.filter((line) => !existsSync(join(outDir, line.file)) && (!onlyVoice || line.voice === onlyVoice));
   const limit = option("--limit") ? Number(option("--limit")) : Infinity;
   const toMake = missing.slice(0, limit);
   const characters = toMake.reduce((sum, line) => sum + line.text.length, 0);
-  console.log(`${lines.length} lines: ${planned.length - missing.length} already rendered, ${toMake.length} to generate (${characters} characters).`);
+  console.log(`${lines.length} lines: ${rendered} already rendered, ${toMake.length} to generate now${onlyVoice ? ` (voice ${onlyVoice})` : ""} (${characters} characters).`);
 
   if (flag("--dry-run")) {
     for (const line of toMake.slice(0, 20)) console.log(`  + ${line.file}  ${line.text.slice(0, 60)}`);
