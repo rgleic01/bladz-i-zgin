@@ -102,39 +102,46 @@ export function npcMarker(state: State, npcId: string): "!" | "?" | undefined {
   return undefined;
 }
 
-function inSpot(spot: Spot, map: string, tileX: number, tileY: number, reach: number): boolean {
-  if (spot.map !== map) return false;
-  const w = spot.w ?? 1;
-  const h = spot.h ?? 1;
-  return tileX >= spot.x - reach && tileX < spot.x + w + reach && tileY >= spot.y - reach && tileY < spot.y + h + reach;
+/** Tile distance (Chebyshev) from a tile to a spot area; Infinity on another map. */
+function spotDistance(spot: Spot, map: string, tileX: number, tileY: number): number {
+  if (spot.map !== map) return Infinity;
+  const dx = Math.max(spot.x - tileX, 0, tileX - (spot.x + (spot.w ?? 1) - 1));
+  const dy = Math.max(spot.y - tileY, 0, tileY - (spot.y + (spot.h ?? 1) - 1));
+  return Math.max(dx, dy);
 }
 
-export type SpotAction =
+type SpotFound =
   | { kind: "target"; quest: Quest; step: DirectionsStep }
   | { kind: "wrong"; quest: Quest; step: DirectionsStep; wrong: WrongTarget }
   | { kind: "read"; quest: Quest; step: Extract<QuestStep, { kind: "read" }> }
   | { kind: "pickup"; quest: Quest; step: Extract<QuestStep, { kind: "pickup" }> };
+export type SpotAction = SpotFound & { distance: number; spot: Spot };
 
 /**
- * What is at a tile for the active quests' current steps.
- * mode "interact": the player pressed E next to (reach 1 tile) the tile.
+ * The nearest quest spot for the active quests' current steps.
+ * mode "interact": the player pressed E; spots on or next to (1 tile) the player's tile count.
  * mode "enter": the player walked onto the tile (only wrong targets with trigger "enter").
+ * On a tie the right target wins over a wrong one.
  */
 export function spotAction(state: State, map: string, tileX: number, tileY: number, mode: "interact" | "enter"): SpotAction | undefined {
   const reach = mode === "interact" ? 1 : 0;
+  const found: SpotAction[] = [];
+  const consider = (spot: Spot, action: SpotFound) => {
+    const distance = spotDistance(spot, map, tileX, tileY);
+    if (distance <= reach) found.push({ ...action, distance, spot });
+  };
   for (const { quest, step } of activeQuests(state)) {
     if (step.kind === "directions") {
-      if (mode === "interact" && inSpot(step.target, map, tileX, tileY, reach)) return { kind: "target", quest, step };
-      const wrong = step.wrongTargets.find(
-        (candidate) => (candidate.trigger ?? "interact") === mode && inSpot(candidate, map, tileX, tileY, reach),
-      );
-      if (wrong) return { kind: "wrong", quest, step, wrong };
+      if (mode === "interact") consider(step.target, { kind: "target", quest, step });
+      for (const wrong of step.wrongTargets) {
+        if ((wrong.trigger ?? "interact") === mode) consider(wrong, { kind: "wrong", quest, step, wrong });
+      }
     }
     if (mode !== "interact") continue;
-    if (step.kind === "read" && "map" in step.at && inSpot(step.at, map, tileX, tileY, reach)) return { kind: "read", quest, step };
-    if (step.kind === "pickup" && inSpot(step.at, map, tileX, tileY, reach)) return { kind: "pickup", quest, step };
+    if (step.kind === "read" && "map" in step.at) consider(step.at, { kind: "read", quest, step });
+    if (step.kind === "pickup") consider(step.at, { kind: "pickup", quest, step });
   }
-  return undefined;
+  return found.sort((a, b) => a.distance - b.distance || Number(a.kind === "wrong") - Number(b.kind === "wrong"))[0];
 }
 
 export function startQuest(draft: SaveData, questId: string): void {

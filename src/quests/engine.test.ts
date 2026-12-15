@@ -69,7 +69,9 @@ describe("spots", () => {
 
     startQuest(save, "a1-q3");
     expect(spotAction(save, "village", 3, 23, "interact")).toMatchObject({ kind: "target" });
-    expect(spotAction(save, "village", 2, 22, "interact")).toMatchObject({ kind: "wrong" });
+    // Standing on the wrong grave beats the right one a tile away.
+    expect(spotAction(save, "village", 2, 22, "interact")).toMatchObject({ kind: "wrong", distance: 0 });
+    expect(spotAction(save, "village", 2, 23, "interact")).toMatchObject({ kind: "target", distance: 1 });
   });
 
   it("gives and takes items, and pays the perfect bonus only without mistakes", () => {

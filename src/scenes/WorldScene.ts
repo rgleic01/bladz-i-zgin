@@ -329,11 +329,17 @@ export class WorldScene extends Phaser.Scene {
   private interact(): void {
     const player = this.player;
     if (!player) return;
+    // A quest spot (e.g. the herb next to the forest kapliczka) wins when it is nearer than the shrine.
+    const feet = tileOf(player.body.center.x, player.body.center.y);
     const shrine = this.shrines.find((candidate) => {
       const centre = objectCentre(candidate);
       return Phaser.Math.Distance.Between(player.x, player.y, centre.x, centre.y) <= INTERACT_RANGE;
     });
-    if (shrine) {
+    const spot = this.quests?.spotNear(feet.x, feet.y);
+    const fromPlayer = (x: number, y: number) => Phaser.Math.Distance.Between(player.x, player.y, x, y);
+    const shrineDistance = shrine ? fromPlayer(objectCentre(shrine).x, objectCentre(shrine).y) : Infinity;
+    const spotDistance = spot ? fromPlayer((spot.spot.x + (spot.spot.w ?? 1) / 2) * 16, (spot.spot.y + (spot.spot.h ?? 1) / 2) * 16) : Infinity;
+    if (shrine && spotDistance >= shrineDistance) {
       this.rest(shrine);
       return;
     }
@@ -348,7 +354,6 @@ export class WorldScene extends Phaser.Scene {
     );
     player.setVelocity(0, 0);
     if (!npc) {
-      const feet = tileOf(player.body.center.x, player.body.center.y);
       this.quests?.interactAt(feet.x, feet.y);
       return;
     }

@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { itemById } from "../battle/content";
 import { npcById, type Npc, type Quest, type QuestStep } from "../quests/content";
-import { currentStep, finishStep, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion } from "../quests/engine";
+import { currentStep, finishStep, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
@@ -64,6 +64,11 @@ export class QuestDirector {
         else this.sayAmbient(npc);
         return true;
     }
+  }
+
+  /** The quest spot E would use from this tile, if any. */
+  spotNear(tileX: number, tileY: number): SpotAction | undefined {
+    return spotAction(gameStore.state, this.mapKey, tileX, tileY, "interact");
   }
 
   /** E with no NPC in reach: a quest spot next to the player's tile. */
