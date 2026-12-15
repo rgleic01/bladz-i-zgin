@@ -38,3 +38,16 @@ The player found B1 reading too easy. Default to upper-B2 texts. Questions shoul
 
 ## Known issues from the prototype (index.html)
 - The level display in the HUD sometimes showed the wrong number (1 → 8 → 3 → 4, with a garbled 8), probably a rendering glitch with the pixel font. Use a reliable font for numbers.
+
+## Visual style
+Inspired by the "HD-2D" look (Octopath Traveler): pixel-art sprites and tiles
+rendered with modern post-processing so scenes look like lit miniature dioramas.
+- Low-res pixel art (16x16 or 32x32 tiles), scaled up with pixelArt: true
+- Phaser FX: tilt-shift / bokeh depth-of-field, bloom on light sources,
+  vignette, flickering point lights (candles, torches, will-o'-wisps)
+- Palette: muted, cold, foggy (moss green, slate, bone, rust), with warm
+  firelight as the only saturated colour
+- Battles: side-view, turn-based, party on the right, enemies on the left
+- Use only free/CC0 asset packs or our own art. Never copy assets, names,
+  or UI from Octopath Traveler itself. Credit asset packs in CREDITS.md
+- Build in stages: placeholder art first, effects layered on later

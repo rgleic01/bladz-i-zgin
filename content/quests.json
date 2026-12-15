@@ -1,0 +1,132 @@
+[
+  {
+    "id": "kukuczka",
+    "name": "Schronisko w Tatrach",
+    "who": "Stary przewodnik",
+    "level": 1,
+    "icon": "mtn",
+    "title": "Nie jesteś drugi",
+    "text": "Jerzy Kukuczka urodził się w 1948 roku w Katowicach i zaczynał od wspinaczki w Tatrach. W latach osiemdziesiątych stał się jednym z najsłynniejszych himalaistów świata. Rywalizował wtedy z Włochem Reinholdem Messnerem o to, kto pierwszy zdobędzie wszystkie czternaście ośmiotysięczników. Messner wygrał ten wyścig w 1986 roku, ale Kukuczka dokonał tego w niecałe osiem lat, czyli znacznie szybciej. Co więcej, na większość szczytów wszedł nowymi drogami, a cztery z nich zdobył zimą, kiedy zimowe wejścia były jeszcze zupełną nowością. Gdy Kukuczka skompletował Koronę Himalajów, Messner wysłał mu słynną wiadomość: „Nie jesteś drugi. Jesteś wielki”. Polak zginął w 1989 roku na południowej ścianie Lhotse, kiedy pękła lina, której używał.",
+    "glossary": [
+      { "form": "himalaistów", "base": "himalaista", "english": "Himalayan climber" },
+      { "form": "ośmiotysięczników", "base": "ośmiotysięcznik", "english": "8,000 m peak" },
+      { "form": "Rywalizował", "base": "rywalizować", "english": "to compete" },
+      { "form": "wyścig", "base": "", "english": "race" },
+      { "form": "dokonał", "base": "dokonać", "english": "to achieve" },
+      { "form": "znacznie", "base": "", "english": "considerably, much" },
+      { "form": "szczytów", "base": "szczyt", "english": "summit, peak" },
+      { "form": "zginął", "base": "zginąć", "english": "to die (in an accident)" },
+      { "form": "pękła", "base": "pęknąć", "english": "to snap, crack" },
+      { "form": "lina", "base": "", "english": "rope" }
+    ],
+    "questions": [
+      { "prompt": "Z kim rywalizował Kukuczka?", "answers": ["z Reinholdem Messnerem", "z Krzysztofem Wielickim", "z Leszkiem Cichym", "z Wandą Rutkiewicz"] },
+      { "prompt": "Ile czasu zajęło Kukuczce zdobycie wszystkich ośmiotysięczników?", "answers": ["niecałe osiem lat", "czternaście lat", "dokładnie dziesięć lat", "jeden sezon"] },
+      { "prompt": "Co napisał do niego Messner?", "answers": ["„Nie jesteś drugi. Jesteś wielki”", "„Następnym razem wygrasz”", "„Spotkajmy się w Tatrach”", "„Gratuluję drugiego miejsca”"] },
+      { "prompt": "Co się stało w 1989 roku?", "answers": ["Kukuczka zginął na Lhotse", "Kukuczka wygrał wyścig z Messnerem", "Kukuczka wszedł zimą na K2", "Kukuczka zakończył karierę"] }
+    ]
+  },
+  {
+    "id": "krasnale",
+    "name": "Rynek we Wrocławiu",
+    "who": "Krasnal Papa",
+    "level": 1,
+    "icon": "gnome",
+    "title": "Krasnale i komuna",
+    "text": "Jeśli spacerujesz po Wrocławiu, prędzej czy później natkniesz się na krasnala. Te małe figurki z brązu stoją przy kawiarniach, bankach i przystankach, a jest ich już kilkaset. Mało kto wie, że ich historia zaczęła się od polityki. W latach osiemdziesiątych działał we Wrocławiu ruch Pomarańczowa Alternatywa, który walczył z komunistyczną władzą za pomocą humoru. Jego członkowie malowali krasnale na murach w miejscach, gdzie milicja zamalowała antyrządowe hasła. Organizowali też absurdalne happeningi, na przykład marsze w czapkach krasnoludków. Trudno było aresztować ludzi, którzy domagali się praw dla krasnoludków! Pierwsza figurka upamiętniająca ten ruch stanęła na ulicy Świdnickiej w 2001 roku. Dziś krasnale są symbolem miasta, a turyści polują na nie z mapą w ręku.",
+    "glossary": [
+      { "form": "natkniesz się", "base": "natknąć się na", "english": "to come across" },
+      { "form": "figurki", "base": "figurka", "english": "figurine" },
+      { "form": "z brązu", "base": "", "english": "made of bronze" },
+      { "form": "władzą", "base": "władza", "english": "the authorities" },
+      { "form": "zamalowała", "base": "zamalować", "english": "to paint over" },
+      { "form": "hasła", "base": "hasło", "english": "slogan" },
+      { "form": "domagali się", "base": "domagać się", "english": "to demand" },
+      { "form": "upamiętniająca", "base": "upamiętniać", "english": "to commemorate" },
+      { "form": "polują", "base": "polować", "english": "to hunt" }
+    ],
+    "questions": [
+      { "prompt": "Z czego są zrobione krasnale?", "answers": ["z brązu", "z drewna", "z plastiku", "z kamienia"] },
+      { "prompt": "Czym była Pomarańczowa Alternatywa?", "answers": ["ruchem, który walczył z władzą za pomocą humoru", "partią komunistyczną", "firmą produkującą figurki", "klubem turystycznym"] },
+      { "prompt": "Gdzie członkowie ruchu malowali krasnale?", "answers": ["tam, gdzie milicja zamalowała hasła", "na budynkach banków", "w kawiarniach", "na przystankach"] },
+      { "prompt": "Kiedy stanęła pierwsza figurka?", "answers": ["w 2001 roku", "w latach osiemdziesiątych", "w 1989 roku", "w zeszłym roku"] }
+    ]
+  },
+  {
+    "id": "kopernik",
+    "name": "Wieża w Toruniu",
+    "who": "Astronom",
+    "level": 2,
+    "icon": "scope",
+    "title": "Wstrzymał Słońce",
+    "text": "Mikołaj Kopernik urodził się w 1473 roku w Toruniu. Studiował w Krakowie, a potem we Włoszech, gdzie uczył się prawa, medycyny i astronomii. Większość życia spędził jednak na Warmii, gdzie pracował jako kanonik, lekarz i administrator. Astronomią zajmował się po godzinach. Jego najważniejsze dzieło, „O obrotach sfer niebieskich”, ukazało się w 1543 roku, w roku jego śmierci. Kopernik twierdził w nim, że to nie Słońce krąży wokół Ziemi, lecz Ziemia wokół Słońca. Dziś wydaje się to oczywiste, ale wtedy był to pomysł rewolucyjny. Ciekawostka: Kopernik zajmował się też ekonomią. Opisał zjawisko, które później nazwano prawem Kopernika-Greshama: gorszy pieniądz wypiera z obiegu lepszy.",
+    "glossary": [
+      { "form": "kanonik", "base": "", "english": "canon (church official)" },
+      { "form": "po godzinach", "base": "", "english": "after hours" },
+      { "form": "dzieło", "base": "", "english": "(major) work" },
+      { "form": "ukazało się", "base": "ukazać się", "english": "to be published" },
+      { "form": "twierdził", "base": "twierdzić", "english": "to claim" },
+      { "form": "krąży", "base": "krążyć", "english": "to orbit, circle" },
+      { "form": "zjawisko", "base": "", "english": "phenomenon" },
+      { "form": "wypiera", "base": "wypierać", "english": "to push out" },
+      { "form": "obiegu", "base": "obieg", "english": "circulation" }
+    ],
+    "questions": [
+      { "prompt": "Gdzie urodził się Kopernik?", "answers": ["w Toruniu", "w Krakowie", "we Włoszech", "na Warmii"] },
+      { "prompt": "Czym zajmował się zawodowo przez większość życia?", "answers": ["był kanonikiem, lekarzem i administratorem", "był profesorem astronomii w Krakowie", "był kupcem w Toruniu", "był nadwornym astrologiem króla"] },
+      { "prompt": "Co twierdził Kopernik?", "answers": ["że Ziemia krąży wokół Słońca", "że Słońce krąży wokół Ziemi", "że Ziemia jest płaska", "że gwiazdy krążą wokół Księżyca"] },
+      { "prompt": "Co mówi prawo Kopernika-Greshama?", "answers": ["gorszy pieniądz wypiera z obiegu lepszy", "lepszy pieniądz zawsze wygrywa", "pieniądz traci wartość zimą", "złoto jest warte więcej niż srebro"] }
+    ]
+  },
+  {
+    "id": "ai",
+    "name": "Laboratorium",
+    "who": "Zaniepokojona badaczka",
+    "level": 2,
+    "icon": "chip",
+    "title": "Maszyny, które myślą",
+    "text": "Jeszcze kilkanaście lat temu sztuczna inteligencja kojarzyła się głównie z filmami science fiction. Dziś korzystamy z niej na co dzień: tłumaczy teksty, pisze kod i pomaga w nauce języków. Postęp jest tak szybki, że część naukowców zaczęła bić na alarm. Ich zdaniem systemy, które przewyższą ludzi we wszystkich dziedzinach, mogą powstać jeszcze w tej dekadzie, a nikt nie wie, jak zagwarantować, że będą działać zgodnie z naszymi interesami. Ten problem nazywa się po angielsku „alignment”, co można przetłumaczyć jako „zgodność wartości”. Inni eksperci uważają te obawy za przesadzone i podkreślają korzyści, na przykład w medycynie. Jedno jest pewne: debata o przyszłości sztucznej inteligencji dopiero się zaczyna.",
+    "glossary": [
+      { "form": "kojarzyła się", "base": "kojarzyć się z", "english": "to be associated with" },
+      { "form": "na co dzień", "base": "", "english": "every day, routinely" },
+      { "form": "bić na alarm", "base": "", "english": "to sound the alarm" },
+      { "form": "przewyższą", "base": "przewyższyć", "english": "to surpass" },
+      { "form": "dziedzinach", "base": "dziedzina", "english": "field, domain" },
+      { "form": "zagwarantować", "base": "", "english": "to guarantee" },
+      { "form": "obawy", "base": "obawa", "english": "fear, concern" },
+      { "form": "przesadzone", "base": "przesadzony", "english": "exaggerated" },
+      { "form": "korzyści", "base": "korzyść", "english": "benefit" }
+    ],
+    "questions": [
+      { "prompt": "Do czego dziś używamy sztucznej inteligencji według tekstu?", "answers": ["do tłumaczenia, pisania kodu i nauki języków", "tylko do gier komputerowych", "głównie do kręcenia filmów", "do prognozowania pogody"] },
+      { "prompt": "Czego obawia się część naukowców?", "answers": ["że nie wiemy, jak sprawić, by systemy działały zgodnie z naszymi interesami", "że komputery staną się za drogie", "że ludzie przestaną oglądać filmy", "że postęp się zatrzyma"] },
+      { "prompt": "Jak można przetłumaczyć „alignment”?", "answers": ["zgodność wartości", "sztuczna inteligencja", "szybki postęp", "bezpieczeństwo danych"] },
+      { "prompt": "Co podkreślają inni eksperci?", "answers": ["korzyści, na przykład w medycynie", "że AI nie istnieje", "że debata się skończyła", "że trzeba zakazać komputerów"] }
+    ]
+  },
+  {
+    "id": "k2",
+    "name": "Baza pod K2",
+    "who": "Lodowy Wojownik",
+    "level": 3,
+    "icon": "snow",
+    "title": "Lodowi Wojownicy",
+    "text": "W latach osiemdziesiątych polscy himalaiści byli najlepsi na świecie w jednej konkretnej dziedzinie: we wspinaczce zimowej. Nazywano ich „Lodowymi Wojownikami”. To Polacy dokonali pierwszego zimowego wejścia na ośmiotysięcznik: 17 lutego 1980 roku Krzysztof Wielicki i Leszek Cichy stanęli na szczycie Mount Everestu. Potem przyszły kolejne zimowe sukcesy, między innymi na Manaslu, Dhaulagiri i Cho Oyu. Najdłużej opierał się K2, uważany za najtrudniejszą górę świata. Polacy próbowali go zdobyć zimą kilka razy, ale bez powodzenia. Ostatecznie w styczniu 2021 roku na szczycie stanęła grupa Nepalczyków. Dla wielu Polaków była to radość pomieszana z odrobiną żalu.",
+    "glossary": [
+      { "form": "wspinaczce", "base": "wspinaczka", "english": "climbing" },
+      { "form": "Wojownikami", "base": "wojownik", "english": "warrior" },
+      { "form": "wejścia", "base": "wejście", "english": "ascent" },
+      { "form": "opierał się", "base": "opierać się", "english": "to resist" },
+      { "form": "uważany", "base": "uważany za", "english": "considered (to be)" },
+      { "form": "bez powodzenia", "base": "", "english": "without success" },
+      { "form": "pomieszana", "base": "pomieszany", "english": "mixed" },
+      { "form": "żalu", "base": "żal", "english": "regret" }
+    ],
+    "questions": [
+      { "prompt": "Jak nazywano polskich himalaistów?", "answers": ["Lodowymi Wojownikami", "Królami Tatr", "Śnieżnymi Lwami", "Orłami Himalajów"] },
+      { "prompt": "Kto jako pierwszy wszedł zimą na Mount Everest?", "answers": ["Krzysztof Wielicki i Leszek Cichy", "Jerzy Kukuczka i Reinhold Messner", "grupa Nepalczyków", "Wanda Rutkiewicz"] },
+      { "prompt": "Który ośmiotysięcznik najdłużej opierał się zimowym wejściom?", "answers": ["K2", "Manaslu", "Cho Oyu", "Mount Everest"] },
+      { "prompt": "Kto zdobył K2 zimą?", "answers": ["grupa Nepalczyków w 2021 roku", "Polacy w 1980 roku", "Kukuczka w 1987 roku", "nikt, to wciąż się nie udało"] }
+    ]
+  }
+]

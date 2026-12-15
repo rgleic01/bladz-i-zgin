@@ -1,237 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Szlak Słów</title>
-<meta name="claude:search" content="A small browser RPG for learning Polish at B1–B2 level. You travel between five places on a map, read short Polish texts about mountaineering, Wrocław, Copernicus, AI and winter climbing, tap words for translations, answer comprehension questions for XP and gold, then fight the words you looked up in vocabulary battles. Pixel-style title, glacier blue and Polish red colours, level bar, hearts and gold.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#dcecf3,#0e2128);--card:light-dark(#ffffff,#16303a);--ink:light-dark(#0f2a33,#e3f1f6);--mute:light-dark(#4d6a74,#9bb9c3);--red:#e4372c;--gold:#e8a417;--line:light-dark(#b9d3dd,#25465277);--ok:#1f9a62}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.px{font-family:"Pixelify Sans",Nunito,sans-serif;line-height:1.05;margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-header{background:var(--ink);color:var(--bg);padding:14px 0}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-header h1{font-size:34px;letter-spacing:.5px}
-header h1 span{color:var(--red)}
-.hud{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-weight:800}
-.bar{width:140px;height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--red);transition:width .4s}
-.hearts{color:var(--red);letter-spacing:2px;font-size:20px}
-.coin{color:var(--gold)}
-</style>
-<header><div class="wrap">
-  <h1>Szlak <span>Słów</span></h1>
-  <div class="hud">
-    <span class="px" id="lvl">Poziom 1</span>
-    <span class="bar" title="XP"><i id="xpbar" style="width:0"></i></span>
-    <span id="xptxt">0 / 100 XP</span>
-    <span class="hearts" id="hearts">♥♥♥</span>
-    <span class="coin" id="gold">0 zł</span>
-  </div>
-</div></header>
-
-<style>
-main{padding:22px 0 60px}
-.intro{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
-.intro h2{font-size:30px}
-.intro p{margin:0;color:var(--mute)}
-.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
-.loc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;transition:transform .15s}
-.loc:hover:not([disabled]){transform:translateY(-2px);border-color:var(--red)}
-.loc[disabled]{opacity:.55;cursor:not-allowed}
-.loc svg{width:84px;height:84px}
-.loc h3{font-size:21px;margin-bottom:4px}
-.loc small{display:block;color:var(--mute);font-size:14px}
-.tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--bg)}
-.tag.done{background:var(--ok);color:#fff}
-.arena{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px}
-.arena h3{font-size:24px}
-.arena p{margin:4px 0 0;opacity:.8}
-.btn{border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:800;background:var(--red);color:#fff}
-.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-</style>
-<main class="wrap" id="view"></main>
-
-<style>
-.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:22px}
-.panel h2{font-size:30px;margin-bottom:6px}
-.sub{color:var(--mute);margin:0 0 14px}
-.text{font-size:18px;line-height:1.75}
-.w{border:0;background:none;padding:0 1px;border-bottom:2px dotted var(--red);font-weight:700}
-.w.seen{background:#e4372c22}
-.gloss{position:sticky;bottom:12px;margin-top:16px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;min-height:52px}
-.gloss b{color:#ffb4ae}
-.q{font-size:21px;font-weight:800;margin:6px 0 14px}
-.opts{display:grid;gap:10px}
-.opt{text-align:start;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:48px;font-weight:600}
-.opt:hover:not([disabled]){border-color:var(--red)}
-.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.wrong{background:var(--red);border-color:var(--red);color:#fff}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute);font-size:15px;font-weight:700}
-.big{font-size:44px;color:var(--red)}
-.mon{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin:8px 0 18px}
-.mon svg{width:120px;height:120px}
-.mon .word{font-family:"Pixelify Sans",sans-serif;font-size:38px}
-.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
-.toast.on{opacity:1}
-.note{font-size:13px;color:var(--mute);margin-top:18px}
-</style>
-<div class="toast" id="toast"></div>
-
-<script>
-{
-const QUESTS=[
-{id:'kukuczka',name:'Schronisko w Tatrach',who:'Stary przewodnik',lvl:1,icon:'mtn',title:'Nie jesteś drugi',
-text:'Jerzy Kukuczka urodził się w 1948 roku w Katowicach i zaczynał od wspinaczki w Tatrach. W latach osiemdziesiątych stał się jednym z najsłynniejszych himalaistów świata. Rywalizował wtedy z Włochem Reinholdem Messnerem o to, kto pierwszy zdobędzie wszystkie czternaście ośmiotysięczników. Messner wygrał ten wyścig w 1986 roku, ale Kukuczka dokonał tego w niecałe osiem lat, czyli znacznie szybciej. Co więcej, na większość szczytów wszedł nowymi drogami, a cztery z nich zdobył zimą, kiedy zimowe wejścia były jeszcze zupełną nowością. Gdy Kukuczka skompletował Koronę Himalajów, Messner wysłał mu słynną wiadomość: „Nie jesteś drugi. Jesteś wielki”. Polak zginął w 1989 roku na południowej ścianie Lhotse, kiedy pękła lina, której używał.',
-gloss:[['himalaistów','himalaista','Himalayan climber'],['ośmiotysięczników','ośmiotysięcznik','8,000 m peak'],['Rywalizował','rywalizować','to compete'],['wyścig','','race'],['dokonał','dokonać','to achieve'],['znacznie','','considerably, much'],['szczytów','szczyt','summit, peak'],['zginął','zginąć','to die (in an accident)'],['pękła','pęknąć','to snap, crack'],['lina','','rope']],
-qs:[['Z kim rywalizował Kukuczka?','z Reinholdem Messnerem','z Krzysztofem Wielickim','z Leszkiem Cichym','z Wandą Rutkiewicz'],
-['Ile czasu zajęło Kukuczce zdobycie wszystkich ośmiotysięczników?','niecałe osiem lat','czternaście lat','dokładnie dziesięć lat','jeden sezon'],
-['Co napisał do niego Messner?','„Nie jesteś drugi. Jesteś wielki”','„Następnym razem wygrasz”','„Spotkajmy się w Tatrach”','„Gratuluję drugiego miejsca”'],
-['Co się stało w 1989 roku?','Kukuczka zginął na Lhotse','Kukuczka wygrał wyścig z Messnerem','Kukuczka wszedł zimą na K2','Kukuczka zakończył karierę']]},
-{id:'krasnale',name:'Rynek we Wrocławiu',who:'Krasnal Papa',lvl:1,icon:'gnome',title:'Krasnale i komuna',
-text:'Jeśli spacerujesz po Wrocławiu, prędzej czy później natkniesz się na krasnala. Te małe figurki z brązu stoją przy kawiarniach, bankach i przystankach, a jest ich już kilkaset. Mało kto wie, że ich historia zaczęła się od polityki. W latach osiemdziesiątych działał we Wrocławiu ruch Pomarańczowa Alternatywa, który walczył z komunistyczną władzą za pomocą humoru. Jego członkowie malowali krasnale na murach w miejscach, gdzie milicja zamalowała antyrządowe hasła. Organizowali też absurdalne happeningi, na przykład marsze w czapkach krasnoludków. Trudno było aresztować ludzi, którzy domagali się praw dla krasnoludków! Pierwsza figurka upamiętniająca ten ruch stanęła na ulicy Świdnickiej w 2001 roku. Dziś krasnale są symbolem miasta, a turyści polują na nie z mapą w ręku.',
-gloss:[['natkniesz się','natknąć się na','to come across'],['figurki','figurka','figurine'],['z brązu','','made of bronze'],['władzą','władza','the authorities'],['zamalowała','zamalować','to paint over'],['hasła','hasło','slogan'],['domagali się','domagać się','to demand'],['upamiętniająca','upamiętniać','to commemorate'],['polują','polować','to hunt']],
-qs:[['Z czego są zrobione krasnale?','z brązu','z drewna','z plastiku','z kamienia'],
-['Czym była Pomarańczowa Alternatywa?','ruchem, który walczył z władzą za pomocą humoru','partią komunistyczną','firmą produkującą figurki','klubem turystycznym'],
-['Gdzie członkowie ruchu malowali krasnale?','tam, gdzie milicja zamalowała hasła','na budynkach banków','w kawiarniach','na przystankach'],
-['Kiedy stanęła pierwsza figurka?','w 2001 roku','w latach osiemdziesiątych','w 1989 roku','w zeszłym roku']]},
-{id:'kopernik',name:'Wieża w Toruniu',who:'Astronom',lvl:2,icon:'scope',title:'Wstrzymał Słońce',
-text:'Mikołaj Kopernik urodził się w 1473 roku w Toruniu. Studiował w Krakowie, a potem we Włoszech, gdzie uczył się prawa, medycyny i astronomii. Większość życia spędził jednak na Warmii, gdzie pracował jako kanonik, lekarz i administrator. Astronomią zajmował się po godzinach. Jego najważniejsze dzieło, „O obrotach sfer niebieskich”, ukazało się w 1543 roku, w roku jego śmierci. Kopernik twierdził w nim, że to nie Słońce krąży wokół Ziemi, lecz Ziemia wokół Słońca. Dziś wydaje się to oczywiste, ale wtedy był to pomysł rewolucyjny. Ciekawostka: Kopernik zajmował się też ekonomią. Opisał zjawisko, które później nazwano prawem Kopernika-Greshama: gorszy pieniądz wypiera z obiegu lepszy.',
-gloss:[['kanonik','','canon (church official)'],['po godzinach','','after hours'],['dzieło','','(major) work'],['ukazało się','ukazać się','to be published'],['twierdził','twierdzić','to claim'],['krąży','krążyć','to orbit, circle'],['zjawisko','','phenomenon'],['wypiera','wypierać','to push out'],['obiegu','obieg','circulation']],
-qs:[['Gdzie urodził się Kopernik?','w Toruniu','w Krakowie','we Włoszech','na Warmii'],
-['Czym zajmował się zawodowo przez większość życia?','był kanonikiem, lekarzem i administratorem','był profesorem astronomii w Krakowie','był kupcem w Toruniu','był nadwornym astrologiem króla'],
-['Co twierdził Kopernik?','że Ziemia krąży wokół Słońca','że Słońce krąży wokół Ziemi','że Ziemia jest płaska','że gwiazdy krążą wokół Księżyca'],
-['Co mówi prawo Kopernika-Greshama?','gorszy pieniądz wypiera z obiegu lepszy','lepszy pieniądz zawsze wygrywa','pieniądz traci wartość zimą','złoto jest warte więcej niż srebro']]},
-{id:'ai',name:'Laboratorium',who:'Zaniepokojona badaczka',lvl:2,icon:'chip',title:'Maszyny, które myślą',
-text:'Jeszcze kilkanaście lat temu sztuczna inteligencja kojarzyła się głównie z filmami science fiction. Dziś korzystamy z niej na co dzień: tłumaczy teksty, pisze kod i pomaga w nauce języków. Postęp jest tak szybki, że część naukowców zaczęła bić na alarm. Ich zdaniem systemy, które przewyższą ludzi we wszystkich dziedzinach, mogą powstać jeszcze w tej dekadzie, a nikt nie wie, jak zagwarantować, że będą działać zgodnie z naszymi interesami. Ten problem nazywa się po angielsku „alignment”, co można przetłumaczyć jako „zgodność wartości”. Inni eksperci uważają te obawy za przesadzone i podkreślają korzyści, na przykład w medycynie. Jedno jest pewne: debata o przyszłości sztucznej inteligencji dopiero się zaczyna.',
-gloss:[['kojarzyła się','kojarzyć się z','to be associated with'],['na co dzień','','every day, routinely'],['bić na alarm','','to sound the alarm'],['przewyższą','przewyższyć','to surpass'],['dziedzinach','dziedzina','field, domain'],['zagwarantować','','to guarantee'],['obawy','obawa','fear, concern'],['przesadzone','przesadzony','exaggerated'],['korzyści','korzyść','benefit']],
-qs:[['Do czego dziś używamy sztucznej inteligencji według tekstu?','do tłumaczenia, pisania kodu i nauki języków','tylko do gier komputerowych','głównie do kręcenia filmów','do prognozowania pogody'],
-['Czego obawia się część naukowców?','że nie wiemy, jak sprawić, by systemy działały zgodnie z naszymi interesami','że komputery staną się za drogie','że ludzie przestaną oglądać filmy','że postęp się zatrzyma'],
-['Jak można przetłumaczyć „alignment”?','zgodność wartości','sztuczna inteligencja','szybki postęp','bezpieczeństwo danych'],
-['Co podkreślają inni eksperci?','korzyści, na przykład w medycynie','że AI nie istnieje','że debata się skończyła','że trzeba zakazać komputerów']]},
-{id:'k2',name:'Baza pod K2',who:'Lodowy Wojownik',lvl:3,icon:'snow',title:'Lodowi Wojownicy',
-text:'W latach osiemdziesiątych polscy himalaiści byli najlepsi na świecie w jednej konkretnej dziedzinie: we wspinaczce zimowej. Nazywano ich „Lodowymi Wojownikami”. To Polacy dokonali pierwszego zimowego wejścia na ośmiotysięcznik: 17 lutego 1980 roku Krzysztof Wielicki i Leszek Cichy stanęli na szczycie Mount Everestu. Potem przyszły kolejne zimowe sukcesy, między innymi na Manaslu, Dhaulagiri i Cho Oyu. Najdłużej opierał się K2, uważany za najtrudniejszą górę świata. Polacy próbowali go zdobyć zimą kilka razy, ale bez powodzenia. Ostatecznie w styczniu 2021 roku na szczycie stanęła grupa Nepalczyków. Dla wielu Polaków była to radość pomieszana z odrobiną żalu.',
-gloss:[['wspinaczce','wspinaczka','climbing'],['Wojownikami','wojownik','warrior'],['wejścia','wejście','ascent'],['opierał się','opierać się','to resist'],['uważany','uważany za','considered (to be)'],['bez powodzenia','','without success'],['pomieszana','pomieszany','mixed'],['żalu','żal','regret']],
-qs:[['Jak nazywano polskich himalaistów?','Lodowymi Wojownikami','Królami Tatr','Śnieżnymi Lwami','Orłami Himalajów'],
-['Kto jako pierwszy wszedł zimą na Mount Everest?','Krzysztof Wielicki i Leszek Cichy','Jerzy Kukuczka i Reinhold Messner','grupa Nepalczyków','Wanda Rutkiewicz'],
-['Który ośmiotysięcznik najdłużej opierał się zimowym wejściom?','K2','Manaslu','Cho Oyu','Mount Everest'],
-['Kto zdobył K2 zimą?','grupa Nepalczyków w 2021 roku','Polacy w 1980 roku','Kukuczka w 1987 roku','nikt, to wciąż się nie udało']]}
-];
-const ICONS={
-mtn:'<svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#bfe0ec"/><path d="M6 72 32 26l14 22 8-12 24 36z" fill="#2d4f5c"/><path d="M32 26l7 11-7-3-6 5zM54 36l5 8-5-2-4 3z" fill="#fff"/><circle cx="64" cy="18" r="7" fill="#e8a417"/></svg>',
-gnome:'<svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#f3d6c9"/><path d="M42 8 26 40h32z" fill="#e4372c"/><circle cx="42" cy="46" r="11" fill="#f2c4a0"/><path d="M28 50c4 18 24 18 28 0-6 6-22 6-28 0z" fill="#fff"/><rect x="30" y="62" width="24" height="14" rx="4" fill="#8a5a2b"/><circle cx="38" cy="45" r="2" fill="#0f2a33"/><circle cx="46" cy="45" r="2" fill="#0f2a33"/></svg>',
-scope:'<svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#1c2f55"/><circle cx="18" cy="16" r="2" fill="#fff"/><circle cx="66" cy="24" r="1.6" fill="#fff"/><circle cx="58" cy="12" r="1.2" fill="#fff"/><circle cx="66" cy="60" r="10" fill="#e8a417"/><rect x="14" y="40" width="40" height="12" rx="4" transform="rotate(-28 34 46)" fill="#c9a76b"/><path d="M34 52l-10 22M34 52l10 22" stroke="#c9a76b" stroke-width="3"/></svg>',
-chip:'<svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#d9e6ff"/><rect x="24" y="24" width="36" height="36" rx="6" fill="#0f2a33"/><path d="M32 18v6M42 18v6M52 18v6M32 60v6M42 60v6M52 60v6M18 32h6M18 42h6M18 52h6M60 32h6M60 42h6M60 52h6" stroke="#0f2a33" stroke-width="3"/><circle cx="36" cy="40" r="3" fill="#e4372c"/><circle cx="48" cy="40" r="3" fill="#e4372c"/><path d="M35 50h14" stroke="#fff" stroke-width="2.5"/></svg>',
-snow:'<svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#eef6fb"/><path d="M4 76 30 34l12 16 12-24 26 50z" fill="#8fb3c4"/><path d="M42 12v30M29 19l26 16M55 19 29 35" stroke="#2d7fa6" stroke-width="3" stroke-linecap="round"/></svg>'};
-const KEY='szlak-slow-v1';
-const fresh=()=>({xp:0,gold:10,hearts:3,done:{},words:{}});
-let S=fresh();
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.xp==='number')S=Object.assign(fresh(),s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const lvl=()=>1+Math.floor(S.xp/100);
-const $=id=>document.getElementById(id);
-const view=$('view');
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-let tt;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
-function hud(){const L=lvl(),x=S.xp%100;$('lvl').textContent='Poziom '+L;$('xpbar').style.width=x+'%';$('xptxt').textContent=x+' / 100 XP';$('hearts').textContent='♥'.repeat(S.hearts)+'♡'.repeat(3-S.hearts);$('gold').textContent=S.gold+' zł'}
-function gain(xp,g){const before=lvl();S.xp+=xp;S.gold+=g;if(lvl()>before){S.hearts=3;toast('Awans! Poziom '+lvl()+'. Nowe miejsca na mapie.')}save();hud()}
-const pool=()=>Object.keys(S.words);
-
-function map(){
-  const L=lvl(),n=pool().length;
-  view.innerHTML=`<div class="intro"><h2>Mapa</h2><p>Wybierz miejsce. Kliknij podkreślone słowa, żeby je przetłumaczyć.</p></div>
-  <div class="map">${QUESTS.map((q,i)=>{const lock=L<q.lvl,d=S.done[q.id];return `<button class="loc" data-q="${i}" ${lock?'disabled':''}>${ICONS[q.icon]}<span><h3>${q.name}</h3><small>${q.who}: „${q.title}”</small><span class="tag ${d!=null?'done':''}">${lock?'Od poziomu '+q.lvl:d!=null?'Ukończono · '+d+'/4':'Nowe zadanie'}</span></span></button>`}).join('')}</div>
-  <div class="arena"><div><h3>Arena słów</h3><p>${n?n+' '+(n===1?'słowo czeka':'słów czeka')+' na walkę. Pokonaj każde dwa razy, żeby je opanować.':'Słowa, które przetłumaczysz albo przy których się pomylisz, pojawią się tutaj jako przeciwnicy.'}</p></div>
-  <div class="row" style="margin:0"><button class="btn" id="fight" ${n?'':'disabled'}>Walcz</button><button class="btn alt" id="heal" ${S.hearts<3&&S.gold>=10?'':'disabled'}>Herbata z sokiem (+♥, 10 zł)</button></div></div>
-  <p class="note">Postęp zapisuje się w tej przeglądarce. <button class="w" id="reset" style="font-weight:600">Zacznij od nowa</button></p>`;
-  view.querySelectorAll('.loc').forEach(b=>b.onclick=()=>read(+b.dataset.q));
-  $('fight').onclick=battle;
-  $('heal').onclick=()=>{S.gold-=10;S.hearts++;save();hud();map()};
-  $('reset').onclick=()=>{if($('reset').dataset.c){S=fresh();save();hud();map()}else{$('reset').dataset.c=1;$('reset').textContent='Na pewno? Kliknij jeszcze raz'}};
-}
-
-function addWord(q,g){const k=g[0].toLowerCase();if(!S.words[k])S.words[k]={pl:g[0],lem:g[1],en:g[2],str:0};save()}
-
-function read(i){
-  const q=QUESTS[i];let t=q.text;
-  q.gloss.forEach((g,k)=>{t=t.replace(new RegExp('(?<![\\p{L}])('+esc(g[0])+')(?![\\p{L}])','iu'),'\u0001'+k+'\u0002$1\u0003')});
-  t=t.replace(/\u0001(\d+)\u0002([^\u0003]*)\u0003/g,(m,k,w)=>`<button class="w" data-k="${k}">${w}</button>`);
-  view.innerHTML=`<div class="panel"><div class="meta"><span>${q.name} · ${q.who}</span><span>Poziom B1–B2</span></div>
-  <h2>${q.title}</h2><p class="sub">Przeczytaj tekst. Potem cztery pytania.</p>
-  <div class="text">${t}</div>
-  <div class="gloss" id="gl">Kliknij podkreślone słowo, żeby zobaczyć tłumaczenie.</div>
-  <div class="row"><button class="btn" id="go">Do pytań</button><button class="btn alt" id="back">Mapa</button></div></div>`;
-  view.querySelectorAll('.w').forEach(b=>b.onclick=()=>{const g=q.gloss[b.dataset.k];b.classList.add('seen');$('gl').innerHTML=`<b>${g[0]}</b>${g[1]?' ('+g[1]+')':''}: ${g[2]}`;addWord(q,g)});
-  $('go').onclick=()=>quiz(i,0,0);$('back').onclick=map;
-  window.scrollTo(0,0);
-}
-
-function quiz(i,n,score){
-  const q=QUESTS[i],first=S.done[q.id]==null;
-  if(n>=q.qs.length){
-    const bonus=first?20:5;gain(bonus,first?5:1);
-    S.done[q.id]=Math.max(S.done[q.id]||0,score);save();
-    view.innerHTML=`<div class="panel"><h2>Zadanie ukończone</h2><p class="big px">${score} / 4</p><p>${score===4?'Bezbłędnie! ':''}${q.who} daje ci nagrodę: +${bonus} XP${first?', +5 zł':''}.</p>${pool().length?'<p class="sub">Słowa z tego tekstu czekają na ciebie na Arenie.</p>':''}<div class="row"><button class="btn" id="back">Wróć na mapę</button>${pool().length?'<button class="btn alt" id="ar">Arena słów</button>':''}</div></div>`;
-    $('back').onclick=map;if($('ar'))$('ar').onclick=battle;return}
-  const [txt,...ans]=q.qs[n],opts=shuffle(ans);
-  view.innerHTML=`<div class="panel"><div class="meta"><span>${q.title}</span><span>Pytanie ${n+1} / 4</span></div>
-  <p class="q">${txt}</p><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div>
-  <div class="row"><button class="btn alt" id="peek">Wróć do tekstu</button></div></div>`;
-  $('peek').onclick=()=>{const v=view.innerHTML;read(i);$('go').textContent='Wróć do pytania';$('go').onclick=()=>quiz(i,n,score)};
-  view.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const ok=b.textContent===ans[0];
-    view.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.textContent===ans[0])o.classList.add('right')});
-    if(ok){gain(first?15:3,first?3:0);toast(first?'+15 XP, +3 zł':'+3 XP')}
-    else{b.classList.add('wrong');addWord(q,q.gloss[Math.floor(Math.random()*q.gloss.length)]);toast('Pudło. Nowe słowo na Arenie.')}
-    setTimeout(()=>quiz(i,n+1,score+(ok?1:0)),1100)});
-}
-
-const ALL=QUESTS.flatMap(q=>q.gloss.map(g=>g[2]));
-function monster(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const hue=h%360,e=3+(h%3);
-  return `<svg viewBox="0 0 120 120"><path d="M20 100c-8-40 10-80 40-80s48 40 40 80c-10-8-14 6-20-2s-14 8-20 0-12 8-20 2-12 6-20 0z" fill="hsl(${hue} 60% 55%)"/>${e>3?`<circle cx="60" cy="34" r="6" fill="#fff"/><circle cx="60" cy="34" r="3" fill="#0f2a33"/>`:''}<circle cx="45" cy="52" r="9" fill="#fff"/><circle cx="75" cy="52" r="9" fill="#fff"/><circle cx="47" cy="54" r="4" fill="#0f2a33"/><circle cx="73" cy="54" r="4" fill="#0f2a33"/><path d="M42 74q18 ${h%2?12:-8} 36 0" stroke="#0f2a33" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}
-
-function battle(){
-  const keys=shuffle(pool()).slice(0,5);if(!keys.length)return map();
-  if(S.hearts<1)S.hearts=1;
-  let idx=0,won=0;
-  const turn=()=>{
-    if(idx>=keys.length||S.hearts<1){
-      const lost=S.hearts<1;if(lost)S.hearts=1;save();hud();
-      view.innerHTML=`<div class="panel"><h2>${lost?'Musisz się wycofać':'Arena oczyszczona'}</h2><p>Pokonane słowa: ${won} z ${idx}.</p>${lost?'<p class="sub">Odpocznij i spróbuj jeszcze raz. Słowa poczekają.</p>':''}<div class="row"><button class="btn" id="back">Mapa</button>${pool().length?'<button class="btn alt" id="again">Jeszcze raz</button>':''}</div></div>`;
-      $('back').onclick=map;if($('again'))$('again').onclick=battle;return}
-    const w=S.words[keys[idx]];
-    const opts=shuffle([w.en,...shuffle(ALL.filter(e=>e!==w.en)).slice(0,3)]);
-    view.innerHTML=`<div class="panel"><div class="meta"><span>Arena słów</span><span>Przeciwnik ${idx+1} / ${keys.length}</span></div>
-    <div class="mon">${monster(w.pl)}<div><div class="word">${w.pl}</div><div class="sub">${w.lem?'forma podstawowa: '+w.lem+' · ':''}siła ${2-w.str}</div></div></div>
-    <p class="q">Co to znaczy?</p><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div></div>`;
-    view.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-      const ok=b.textContent===w.en;
-      view.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.textContent===w.en)o.classList.add('right')});
-      if(ok){won++;w.str++;if(w.str>=2){delete S.words[keys[idx]];gain(10,2);toast('Słowo opanowane! +10 XP')}else{gain(4,1);toast('Trafienie! +4 XP')}}
-      else{b.classList.add('wrong');S.hearts--;save();hud();toast('Au! Tracisz serce.')}
-      idx++;setTimeout(turn,1000)});
-  };
-  turn();
-}
-
-hud();map();
-}
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101f25" />
+    <title>Błądź i Zgiń — Szlak Słów</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <div class="brand">Szlak <span>Słów</span></div>
+        <div class="hud" aria-label="Postęp gracza">
+          <strong id="level">Poziom 1</strong>
+          <div class="xp-track" aria-label="Postęp doświadczenia">
+            <span id="xp-bar"></span>
+          </div>
+          <span id="xp-text">0 / 100 XP</span>
+          <span id="notice" role="status" aria-live="polite"></span>
+        </div>
+      </header>
+      <main>
+        <section id="map-screen">
+          <div class="intro">
+            <div>
+              <p class="eyebrow">Dziennik wędrowca</p>
+              <h1>Mapa</h1>
+            </div>
+            <p>Wybierz szlak i posłuchaj opowieści ukrytych w polskich słowach.</p>
+          </div>
+          <div class="map-frame">
+            <div id="world-map" aria-label="Interaktywna mapa świata"></div>
+          </div>
+          <div id="quest-list" class="quest-list" aria-label="Dostępne zadania"></div>
+          <p class="map-note">Ukończ zadania, aby zdobywać doświadczenie i odblokowywać dalsze szlaki.</p>
+        </section>
+        <section id="quest-screen" hidden aria-live="polite"></section>
+      </main>
+      <footer>Wędrówka przez język polski. Postęp zapisuje się w tej przeglądarce.</footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
