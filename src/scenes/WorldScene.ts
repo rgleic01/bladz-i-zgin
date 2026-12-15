@@ -93,6 +93,7 @@ export class WorldScene extends Phaser.Scene {
     };
     keyboard.on("keydown-E", () => this.interact());
     keyboard.on("keydown-SPACE", () => this.interact());
+    keyboard.on("keydown-I", () => this.scene.launch(SceneKey.Inventory, { returnTo: SceneKey.World })); // inventory (progression)
     // Keys released while an overlay had the keyboard would otherwise stay "down".
     this.events.on(Phaser.Scenes.Events.RESUME, () => keyboard.resetKeys());
 

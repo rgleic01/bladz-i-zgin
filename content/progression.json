@@ -6,7 +6,7 @@
     "On a level-up the current HP rises by the maxHp gained; it is not a full heal.",
     "Growth is gentle on purpose: damage is subtractive (attack + power − defence), so +1 defence or attack is worth a lot against Area 1 enemies.",
     "Labels: {level} is replaced by the number. Unsure: 'Szybkość' (speed) and 'Życie' (HP) as stat names; 'PŻ' (punkty życia) is another common choice in Polish games.",
-    "Inventory labels unsure: 'Załóż' (put on) is used for weapons too; 'Zawsze pod ręką' (always at hand) marks the bow, usable in every fight without equipping."
+    "Inventory labels unsure: 'Załóż' (put on) is used for weapons too; 'Zawsze pod ręką' (always at hand) marks the bow, usable in every fight without equipping; 'Moc' for a weapon's power."
   ],
   "levels": [
     { "level": 1, "xp": 0, "maxHp": 30, "attack": 5, "defence": 3, "speed": 5 },
@@ -39,6 +39,7 @@
       "use": "Użyj",
       "equipped": "Założone",
       "sidearm": "Zawsze pod ręką",
+      "power": "Moc",
       "battleOnly": "Tylko w walce",
       "fullHp": "Masz pełne zdrowie",
       "nextLevel": "Do następnego poziomu",

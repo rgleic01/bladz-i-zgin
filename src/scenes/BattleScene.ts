@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { battleContent, battleSpriteSheets, damageTypeById, itemById, type BattleLabels, type SpriteRef } from "../battle/content";
 import { Battle, type ActorRef, type BattleEvent, type PlayerAction } from "../battle/engine";
 import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit } from "../battle/session";
+import { progressionLabels } from "../progression/content";
 import { gameStore } from "../state/store";
 import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
 import { emit } from "./events";
@@ -540,6 +541,8 @@ export class BattleScene extends Phaser.Scene {
 
   private showResult(): void {
     const result = this.battle.result;
+    // Saved as soon as the result shows, so closing the tab here keeps the rewards.
+    const summary = applyBattleResult(gameStore, result);
     const title = { won: this.labels.won, lost: this.labels.lost, fled: this.labels.fled }[result.outcome];
     const lines: string[] = [];
     if (result.outcome === "won") {
@@ -547,12 +550,26 @@ export class BattleScene extends Phaser.Scene {
       const loot = Object.entries(result.loot).map(([id, count]) => `${itemById.get(id)?.name ?? id}${count > 1 ? ` ×${count}` : ""}`);
       if (loot.length > 0) lines.push(`${this.labels.loot}: ${loot.join(", ")}`);
     }
+    const levelUp = summary.levelUp;
+    const panelHeight = levelUp ? 250 : 190;
     const panel = this.add.container(W / 2, H / 2).setDepth(60);
-    panel.add(this.add.rectangle(0, 0, 440, 190, 0x10191c, 0.95).setStrokeStyle(2, 0xc3a97a));
-    panel.add(this.add.text(0, -58, title, { fontFamily: FONT, fontSize: "32px", fontStyle: "bold", color: result.outcome === "won" ? "#e8a417" : "#eaf3f3" }).setOrigin(0.5));
-    panel.add(this.add.text(0, -6, lines.join("\n"), { fontFamily: FONT, fontSize: "17px", color: "#eaf3f3", align: "center" }).setOrigin(0.5));
+    panel.add(this.add.rectangle(0, 0, 440, panelHeight, 0x10191c, 0.95).setStrokeStyle(2, 0xc3a97a));
+    panel.add(this.add.text(0, -panelHeight / 2 + 37, title, { fontFamily: FONT, fontSize: "32px", fontStyle: "bold", color: result.outcome === "won" ? "#e8a417" : "#eaf3f3" }).setOrigin(0.5));
+    panel.add(this.add.text(0, levelUp ? -44 : -6, lines.join("\n"), { fontFamily: FONT, fontSize: "17px", color: "#eaf3f3", align: "center" }).setOrigin(0.5));
+    if (levelUp) {
+      const stats = progressionLabels.stats;
+      const changes = (["maxHp", "attack", "defence", "speed"] as const)
+        .filter((key) => levelUp.after[key] !== levelUp.before[key])
+        .map((key) => `${stats[key]} ${levelUp.after[key]}`);
+      const heading = this.add
+        .text(0, 6, progressionLabels.levelUp.replace("{level}", String(levelUp.to)), { fontFamily: FONT, fontSize: "26px", fontStyle: "bold", color: "#e8a417", stroke: "#10191c", strokeThickness: 4 })
+        .setOrigin(0.5);
+      panel.add(heading);
+      panel.add(this.add.text(0, 38, changes.join("  ·  "), { fontFamily: FONT, fontSize: "15px", color: "#d8e2de", align: "center" }).setOrigin(0.5));
+      this.tweens.add({ targets: heading, scale: { from: 0.6, to: 1 }, duration: 380, ease: "Back.easeOut" });
+    }
     const button = this.add
-      .text(0, 62, `▶ ${this.labels.continue}`, { fontFamily: FONT, fontSize: "19px", fontStyle: "bold", color: "#e8a417" })
+      .text(0, panelHeight / 2 - 33, `▶ ${this.labels.continue}`, { fontFamily: FONT, fontSize: "19px", fontStyle: "bold", color: "#e8a417" })
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
     panel.add(button);
@@ -561,7 +578,6 @@ export class BattleScene extends Phaser.Scene {
     const finish = (): void => {
       if (done) return;
       done = true;
-      applyBattleResult(gameStore, result);
       emit(this.game, "battle:ended", this.data_.enemyId, result.outcome);
       if (this.data_.returnTo) {
         this.scene.resume(this.data_.returnTo);

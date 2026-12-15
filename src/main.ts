@@ -4,7 +4,9 @@ import { BattleScene } from "./scenes/BattleScene";
 import { BootScene, type BootTarget } from "./scenes/BootScene";
 import { ChallengeScene } from "./scenes/ChallengeScene";
 import { DialogueScene } from "./scenes/DialogueScene";
+import { InventoryScene } from "./scenes/InventoryScene";
 import { SceneKey } from "./scenes/keys";
+import { ShopScene } from "./scenes/ShopScene";
 import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
 import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan } from "./state/selectors";
@@ -328,7 +330,8 @@ const gameInstance = new Phaser.Game({
   },
   physics: { default: "arcade", arcade: { debug: false } },
   // Order = draw order: overlays last. Boot picks the first real scene.
-  // Dev routes: ?world[=<map-key>] (Tiled map test), ?battle=<enemyId> (battle test).
+  // Dev routes: ?world[=<map-key>] (Tiled map test), ?battle=<enemyId> (battle test),
+  // ?shop[=<shopId>] and ?inventory (open those panels over the start scene).
   scene: [
     new BootScene(bootTarget),
     new WorldMapScene(openQuest, openBattle),
@@ -338,6 +341,8 @@ const gameInstance = new Phaser.Game({
     BattleScene,
     DialogueScene,
     ChallengeScene,
+    ShopScene,
+    InventoryScene,
   ],
 });
 // Dev-only handle for debugging in the browser console and automated checks.
@@ -350,4 +355,6 @@ gameInstance.events.on("challenge:closed", refreshMap);
 gameInstance.events.once("ready", () => {
   const scene = gameInstance.scene.getScene(SceneKey.WorldMap);
   if (scene instanceof WorldMapScene) worldMapScene = scene;
+  if (params.has("shop")) gameInstance.scene.start(SceneKey.Shop, { shopId: params.get("shop") || undefined });
+  else if (params.has("inventory")) gameInstance.scene.start(SceneKey.Inventory, {});
 });
