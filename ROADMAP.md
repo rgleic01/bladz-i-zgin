@@ -108,7 +108,8 @@ Death ("Zgiń")
       die again first → grosze lost permanently
       → Corpse kept in flag `corpse`; upiór enemy `upior` has fixed stats for now (scaling from gear: TODO once equipment lands).
 - [ ] Skarbiec in the village: bank grosze to protect them
-- [ ] XP, items and quest progress are never lost
+- [x] XP, items and quest progress are never lost
+      → `src/death/neverLost.test.ts` walks a death (lost battle, then trial passed / failed / none, then a reload). WorldScene settles every death through `settleDeath()`. Only consumables used in the fight and, on a failed trial, the carried grosze go.
 
 ## Phase 2: Real audio
 - [ ] Script: read all voiced lines from `/content` → generate MP3s with a neural Polish TTS (Azure or Google free tier) → `/public/audio/{id}.mp3`

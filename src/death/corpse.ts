@@ -37,3 +37,16 @@ export function recoverGold(state: SaveData): number {
   state.player.gold += corpse.gold;
   return corpse.gold;
 }
+
+/** How Weles's trial went: passed, failed, or not held (a new player who has met no words). */
+export type TrialOutcome = "passed" | "failed" | "none";
+
+/**
+ * Settles a death after the Nawia trial. Only a failed trial costs anything, and
+ * only the carried grosze (dropped at the corpse). XP, items, equipment, quest
+ * progress, flags, words and banked grosze are never touched. Returns grosze lost
+ * for good (an older corpse's).
+ */
+export function settleDeath(state: SaveData, outcome: TrialOutcome, at: { mapKey: string; x: number; y: number }): number {
+  return outcome === "failed" ? dropGold(state, at) : 0;
+}

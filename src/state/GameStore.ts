@@ -1,3 +1,4 @@
+import { syncPlayer } from "../progression/stats";
 import { LEGACY_KEYS, SAVE_KEY, SaveError, migrate, migrateLegacy, newSave, type SaveData } from "./save";
 
 /** The part of the Web Storage API the store needs (localStorage in the game, a fake in tests). */
@@ -29,6 +30,8 @@ export class GameStore {
     private readonly now: () => number = Date.now,
   ) {
     const { save, outcome } = this.load();
+    // Level stats and the HP cap depend on content (levels, gear bonuses), which the save module doesn't know.
+    syncPlayer(save);
     this.current = save;
     this.loadOutcome = outcome;
     if (outcome.kind !== "loaded") this.persist();

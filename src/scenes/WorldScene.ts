@@ -2,7 +2,7 @@ import { SideDirector, sideSheets } from "../world/SideDirector";
 import Phaser from "phaser";
 import { speak } from "../audio/speech";
 import { deathContent } from "../death/content";
-import { dropGold, readCorpse, recoverGold } from "../death/corpse";
+import { readCorpse, recoverGold, settleDeath } from "../death/corpse";
 import { pickNawiaItems } from "../death/trial";
 import { bank as sideBank } from "../side/content";
 import { itemsNeeded } from "../side/trial";
@@ -177,6 +177,7 @@ export class WorldScene extends Phaser.Scene {
       const rule = deathContent.trial.listening;
       const items = pickNawiaItems(gameStore.state.words, Date.now(), sideBank, itemsNeeded(rule), Math.random);
       if (items.length < itemsNeeded(rule)) {
+        gameStore.update((state) => void settleDeath(state, "none", { mapKey: this.mapKey, ...deathSpot }));
         this.respawn(deathContent.labels.noTrial);
         return;
       }
@@ -189,14 +190,14 @@ export class WorldScene extends Phaser.Scene {
         noRetry: true,
         onDone: (result) => {
           if (this.leaving) return;
+          let lost = 0;
+          gameStore.update((state) => {
+            lost = settleDeath(state, result === "won" ? "passed" : "failed", { mapKey: this.mapKey, ...spot });
+          });
           if (result === "won") {
             this.respawn(deathContent.labels.trialPassed);
             return;
           }
-          let lost = 0;
-          gameStore.update((state) => {
-            lost = dropGold(state, { mapKey: this.mapKey, ...spot });
-          });
           this.respawn([deathContent.labels.trialFailed, lost > 0 ? deathContent.labels.goldLost : ""].filter(Boolean).join(" "));
         },
       };

@@ -65,7 +65,7 @@ describe("migrations", () => {
     const repaired = migrate(JSON.parse(JSON.stringify(damaged)), NOW);
     expect(repaired.player.xp).toBe(250);
     expect(repaired.player.gold).toBe(0);
-    expect(repaired.player.hp).toBe(repaired.player.stats.maxHp);
+    expect(repaired.player.hp).toBe(999); // capped by GameStore on load (below), where gear is known
     expect(repaired.inventory).toEqual({ potion: 2 });
     expect(repaired.quests).toEqual({ a: { status: "done", bestScore: 4 } });
     expect(repaired.equipment).toEqual({ weapon: "miecz" });
@@ -94,6 +94,17 @@ describe("GameStore", () => {
     expect(storage.getItem("szlak-slow-v3")).toBe(legacy);
     // Next load reads the new key.
     expect(new GameStore(storage, () => NOW).loadOutcome).toEqual({ kind: "loaded" });
+  });
+
+  it("caps HP on load at the effective maximum, gear included", () => {
+    const storage = new FakeStorage();
+    const save = newSave(NOW);
+    save.inventory = { przeszywanica: 1 };
+    save.equipment = { armour: "przeszywanica" }; // +6 max HP over the level-1 base of 30
+    storage.setItem(SAVE_KEY, JSON.stringify({ ...save, player: { ...save.player, hp: 36 } }));
+    expect(new GameStore(storage, () => NOW).state.player.hp).toBe(36);
+    storage.setItem(SAVE_KEY, JSON.stringify({ ...save, player: { ...save.player, hp: 999 } }));
+    expect(new GameStore(storage, () => NOW).state.player.hp).toBe(36);
   });
 
   it("backs up an unreadable save before starting over", () => {

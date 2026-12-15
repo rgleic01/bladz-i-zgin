@@ -159,7 +159,8 @@ function sanitize(value: Record<string, unknown>, now: number): SaveData {
     speed: count(stats.speed, BASE_STATS.speed),
   };
   save.player.xp = count(player.xp, 0);
-  save.player.hp = Math.min(count(player.hp, save.player.stats.maxHp), save.player.stats.maxHp);
+  // No upper cap here: the maximum depends on equipped gear (effectiveStats), which syncPlayer() and the battle setup enforce.
+  save.player.hp = count(player.hp, save.player.stats.maxHp);
   save.player.gold = count(player.gold, 0);
   save.player.banked = count(player.banked, 0);
 
