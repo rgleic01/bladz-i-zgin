@@ -9,10 +9,30 @@ export type SpriteRef = { sheet: string; frame: number };
 export type DamageTypeDef = { id: string; name: string; kind: "weapon" | "element"; color: string };
 export type EnemyContent = EnemyDef & { sprite: SpriteRef; companions?: string[] };
 
+export type StatKey = "maxHp" | "attack" | "defence" | "speed";
+export type Stats = Record<StatKey, number>;
+export const STAT_KEYS: readonly StatKey[] = ["maxHp", "attack", "defence", "speed"];
+
+/** Stat changes while an item is equipped (see content/items.json). */
+export type StatBonus = Partial<Stats>;
+
+export type WeaponContent = {
+  id: string;
+  name: string;
+  kind: "weapon";
+  type: string;
+  power: number;
+  hits?: number;
+  /** Always usable in battle if owned (the bow); never goes in the weapon slot. */
+  sidearm?: boolean;
+  bonus?: StatBonus;
+};
+
 export type ItemContent =
-  | { id: string; name: string; kind: "weapon"; type: string; power: number; hits?: number; price: number }
-  | { id: string; name: string; kind: "consumable"; heal?: number; energy?: number; price: number }
-  | { id: string; name: string; kind: "loot"; price: number };
+  | WeaponContent
+  | { id: string; name: string; kind: "armour" | "charm"; bonus?: StatBonus }
+  | { id: string; name: string; kind: "consumable"; heal?: number; energy?: number }
+  | { id: string; name: string; kind: "loot" };
 
 export type BattleLabels = typeof battleData.labels;
 
@@ -58,7 +78,17 @@ function validate(): void {
   for (const id of Object.keys(battleContent.player.starterItems)) if (!itemById.has(id)) fail(`starter item ${id} is not defined`);
   for (const item of itemById.values()) {
     if (item.kind === "weapon" && !damageTypeById.has(item.type)) fail(`weapon ${item.id} has unknown damage type ${item.type}`);
+    if ("bonus" in item && item.bonus) {
+      for (const [key, value] of Object.entries(item.bonus)) {
+        if (!STAT_KEYS.includes(key as StatKey) || !Number.isInteger(value)) fail(`item ${item.id} has a bad bonus ${key}`);
+      }
+    }
   }
+  const starterMain = battleContent.player.starterWeapons.filter((id) => {
+    const item = itemById.get(id);
+    return item?.kind === "weapon" && !item.sidearm;
+  });
+  if (starterMain.length === 0) fail("the starter weapons need one weapon that is not a sidearm");
   for (const enemy of enemyById.values()) {
     if (enemy.hp <= 0 || enemy.shield <= 0) fail(`enemy ${enemy.id} needs positive hp and shield`);
     if (enemy.attacks.length === 0) fail(`enemy ${enemy.id} has no attacks`);

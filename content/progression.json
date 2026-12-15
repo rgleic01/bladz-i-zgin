@@ -1,0 +1,51 @@
+{
+  "_notes": [
+    "Levels: xp is the TOTAL xp needed to reach that level. Stats are the character's base stats at that level, before equipment bonuses.",
+    "Level 1 must match a fresh character (src/battle/balance.test.ts guards level-1 fights). The level-3 row is used by the 'level 3 with shop gear beats the leszy' check.",
+    "Area 1 is worth roughly 400–500 XP (reading quests ~80 each, battles 5–40), so a player leaves it around level 3–4.",
+    "On a level-up the current HP rises by the maxHp gained; it is not a full heal.",
+    "Growth is gentle on purpose: damage is subtractive (attack + power − defence), so +1 defence or attack is worth a lot against Area 1 enemies.",
+    "Labels: {level} is replaced by the number. Unsure: 'Szybkość' (speed) and 'Życie' (HP) as stat names; 'PŻ' (punkty życia) is another common choice in Polish games.",
+    "Inventory labels unsure: 'Załóż' (put on) is used for weapons too; 'Zawsze pod ręką' (always at hand) marks the bow, usable in every fight without equipping."
+  ],
+  "levels": [
+    { "level": 1, "xp": 0, "maxHp": 30, "attack": 5, "defence": 3, "speed": 5 },
+    { "level": 2, "xp": 100, "maxHp": 34, "attack": 6, "defence": 3, "speed": 5 },
+    { "level": 3, "xp": 250, "maxHp": 38, "attack": 6, "defence": 4, "speed": 6 },
+    { "level": 4, "xp": 450, "maxHp": 42, "attack": 7, "defence": 4, "speed": 6 },
+    { "level": 5, "xp": 700, "maxHp": 46, "attack": 7, "defence": 5, "speed": 7 },
+    { "level": 6, "xp": 1000, "maxHp": 50, "attack": 8, "defence": 5, "speed": 7 },
+    { "level": 7, "xp": 1400, "maxHp": 54, "attack": 8, "defence": 6, "speed": 8 },
+    { "level": 8, "xp": 1900, "maxHp": 58, "attack": 9, "defence": 6, "speed": 8 },
+    { "level": 9, "xp": 2500, "maxHp": 62, "attack": 9, "defence": 7, "speed": 9 },
+    { "level": 10, "xp": 3200, "maxHp": 66, "attack": 10, "defence": 7, "speed": 9 }
+  ],
+  "labels": {
+    "level": "Poziom",
+    "levelUp": "Poziom {level}!",
+    "maxLevel": "Najwyższy poziom",
+    "stats": {
+      "maxHp": "Życie",
+      "attack": "Atak",
+      "defence": "Obrona",
+      "speed": "Szybkość"
+    },
+    "inventory": {
+      "title": "Ekwipunek",
+      "slots": { "weapon": "Broń", "armour": "Zbroja", "charm": "Talizman" },
+      "empty": "—",
+      "equip": "Załóż",
+      "unequip": "Zdejmij",
+      "use": "Użyj",
+      "equipped": "Założone",
+      "sidearm": "Zawsze pod ręką",
+      "battleOnly": "Tylko w walce",
+      "fullHp": "Masz pełne zdrowie",
+      "nextLevel": "Do następnego poziomu",
+      "gear": "Rzeczy",
+      "items": "Przedmioty",
+      "loot": "Łupy",
+      "close": "Zamknij"
+    }
+  }
+}

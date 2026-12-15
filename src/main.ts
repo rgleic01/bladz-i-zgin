@@ -7,7 +7,7 @@ import { DialogueScene } from "./scenes/DialogueScene";
 import { SceneKey } from "./scenes/keys";
 import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
-import { isQuestDone, level as levelOf, questBestScore, XP_PER_LEVEL, xpIntoLevel } from "./state/selectors";
+import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan } from "./state/selectors";
 import { gameStore } from "./state/store";
 import { escapeHtml } from "./ui/html";
 import "./style.css";
@@ -49,9 +49,10 @@ function level(): number {
 function refreshHud(): void {
   const state = gameStore.state;
   const currentXp = xpIntoLevel(state);
+  const span = xpLevelSpan(state);
   levelText.textContent = `Poziom ${level()}`;
-  xpText.textContent = `${currentXp} / ${XP_PER_LEVEL} XP`;
-  xpBar.style.width = `${(currentXp / XP_PER_LEVEL) * 100}%`;
+  xpText.textContent = span === undefined ? `${state.player.xp} XP` : `${currentXp} / ${span} XP`;
+  xpBar.style.width = span === undefined ? "100%" : `${(currentXp / span) * 100}%`;
   goldText.textContent = `${state.player.gold} zł`;
 }
 
