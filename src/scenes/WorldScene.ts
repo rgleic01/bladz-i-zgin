@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { createTiledMap, preloadTiledMap, type MapObject } from "../world/tiledMap";
+import { WorldEnemies } from "../world/WorldEnemies";
 import { ASSET } from "./BootScene";
 import { emit, on } from "./events";
 import { SceneKey } from "./keys";
@@ -23,6 +24,7 @@ export class WorldScene extends Phaser.Scene {
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
   private npcs: MapObject[] = [];
+  private enemies?: WorldEnemies;
 
   constructor() {
     super(SceneKey.World);
@@ -49,7 +51,30 @@ export class WorldScene extends Phaser.Scene {
     if (collision) this.physics.add.collider(player, collision);
 
     this.npcs = objects.filter((object) => object.type === "npc");
-    objects.filter((object) => object.type !== "spawn").forEach((object) => this.addObjectMarker(object));
+    objects.filter((object) => object.type === "npc" || object.type === "exit").forEach((object) => this.addObjectMarker(object));
+
+    // Touching a visible enemy starts a battle over the (paused) world.
+    let fighting: Phaser.GameObjects.Sprite | undefined;
+    this.enemies = new WorldEnemies(
+      this,
+      player,
+      collision,
+      objects,
+      (enemy, sprite) => {
+        fighting = sprite;
+        player.setVelocity(0, 0);
+        this.scene.launch(SceneKey.Battle, { enemyId: enemy.id, returnTo: SceneKey.World });
+      },
+      this.mapKey,
+    );
+    on(this, "battle:ended", (_enemyId, outcome) => {
+      if (fighting) this.enemies?.settle(fighting, outcome);
+      fighting = undefined;
+      if (outcome === "lost") {
+        // Until kapliczki and the death trial exist: wake up at the map's spawn point.
+        player.body.reset(spawn.x + spawn.width / 2, spawn.y + spawn.height / 2);
+      }
+    });
 
     const camera = this.cameras.main;
     camera.setBounds(0, 0, tilemap.widthInPixels, tilemap.heightInPixels);
@@ -89,7 +114,8 @@ export class WorldScene extends Phaser.Scene {
     this.time.delayedCall(0, () => emit(this.game, "ui:status", `map: ${this.mapKey}`));
   }
 
-  update(): void {
+  update(time: number): void {
+    this.enemies?.update(time);
     const player = this.player;
     const cursors = this.cursors;
     const wasd = this.wasd;
@@ -128,7 +154,7 @@ export class WorldScene extends Phaser.Scene {
   private addObjectMarker(object: MapObject): void {
     const width = Math.max(object.width, 16);
     const height = Math.max(object.height, 16);
-    const colour = { exit: 0xe8a417, npc: 0x9bb9c3, enemy: 0xa43d37, spawn: 0xffffff }[object.type];
+    const colour = object.type === "exit" ? 0xe8a417 : 0x9bb9c3;
     this.add
       .rectangle(object.x, object.y, width, height)
       .setOrigin(0)

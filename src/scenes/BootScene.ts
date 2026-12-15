@@ -1,4 +1,6 @@
 import Phaser from "phaser";
+import { battleSpriteSheets } from "../battle/content";
+import { loadCharacterSheets, useNearestFilter } from "../world/sprites";
 import { SceneKey } from "./keys";
 
 export const ASSET = {
@@ -23,10 +25,13 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 16,
       frameHeight: 16,
     });
+    // Player and enemy sheets, used on maps and in battles.
+    loadCharacterSheets(this, battleSpriteSheets());
   }
 
   create(): void {
     this.textures.get(ASSET.playerSheet).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    useNearestFilter(this, battleSpriteSheets());
 
     if (this.target.scene === SceneKey.World) {
       this.scene.start(SceneKey.World, { mapKey: this.target.mapKey });

@@ -48,6 +48,7 @@ World
 - [ ] Avatar with 4-direction walk animation, collisions, camera follow
 - [ ] NPCs with voiced dialogue (TTS for now), interact key, quest markers
 - [ ] Visible wandering enemies; touching one starts a battle; defeated enemies respawn on area re-entry
+      → Done except re-entry: enemies come from Tiled `enemy` objects, wander, start battles; beaten ones vanish. They return when the map scene restarts, which needs map exits (not built yet).
 
 Battle (inspired by classic JRPG "weakness / break" systems; use our own names and UI)
 - [x] Side-view, turn-based. Turn order shown on screen

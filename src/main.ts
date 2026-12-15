@@ -332,8 +332,9 @@ const gameInstance = new Phaser.Game({
     new BootScene(bootTarget),
     new WorldMapScene(openQuest, openBattle),
     WorldScene,
-    BattleScene,
     UIScene,
+    // Above the world HUD: a battle covers the whole screen.
+    BattleScene,
     DialogueScene,
     ChallengeScene,
   ],

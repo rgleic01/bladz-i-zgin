@@ -137,6 +137,40 @@
                  "width":16,
                  "x":256,
                  "y":48
+                },
+                {
+                 "height":16,
+                 "id":4,
+                 "name":"wilki",
+                 "properties":[
+                        {
+                         "name":"enemy",
+                         "type":"string",
+                         "value":"wilk"
+                        }],
+                 "rotation":0,
+                 "type":"enemy",
+                 "visible":true,
+                 "width":16,
+                 "x":128,
+                 "y":208
+                },
+                {
+                 "height":16,
+                 "id":5,
+                 "name":"ognik",
+                 "properties":[
+                        {
+                         "name":"enemy",
+                         "type":"string",
+                         "value":"ognik"
+                        }],
+                 "rotation":0,
+                 "type":"enemy",
+                 "visible":true,
+                 "width":16,
+                 "x":32,
+                 "y":192
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -145,7 +179,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":4,
+ "nextobjectid":6,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

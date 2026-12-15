@@ -3,6 +3,7 @@ import { battleContent, battleSpriteSheets, damageTypeById, itemById, type Battl
 import { Battle, type ActorRef, type BattleEvent, type PlayerAction } from "../battle/engine";
 import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit } from "../battle/session";
 import { gameStore } from "../state/store";
+import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
 import { emit } from "./events";
 import { SceneKey } from "./keys";
 
@@ -69,21 +70,11 @@ export class BattleScene extends Phaser.Scene {
   }
 
   preload(): void {
-    const base = `${import.meta.env.BASE_URL}assets/dawnlike/`;
-    for (const sheet of battleSpriteSheets()) {
-      for (const frameSheet of [sheet, animationPartner(sheet)]) {
-        if (!this.textures.exists(sheetKey(frameSheet))) {
-          this.load.spritesheet(sheetKey(frameSheet), base + frameSheet, { frameWidth: 16, frameHeight: 16 });
-        }
-      }
-    }
+    loadCharacterSheets(this, battleSpriteSheets());
   }
 
   create(): void {
-    for (const sheet of battleSpriteSheets()) {
-      this.textures.get(sheetKey(sheet)).setFilter(Phaser.Textures.FilterMode.NEAREST);
-      this.textures.get(sheetKey(animationPartner(sheet))).setFilter(Phaser.Textures.FilterMode.NEAREST);
-    }
+    useNearestFilter(this, battleSpriteSheets());
     if (this.data_.returnTo) this.scene.pause(this.data_.returnTo);
 
     ensureStarterKit(gameStore);
@@ -166,17 +157,7 @@ export class BattleScene extends Phaser.Scene {
 
   private makeSprite(ref: SpriteRef, x: number, y: number, scale: number): Phaser.GameObjects.Sprite {
     const sprite = this.add.sprite(x, y, sheetKey(ref.sheet), ref.frame).setScale(scale);
-    // DawnLike sheets come in pairs (…0.png / …1.png): alternate them for a 2-frame idle.
-    let alt = false;
-    this.time.addEvent({
-      delay: 450,
-      loop: true,
-      callback: () => {
-        if (!sprite.active) return;
-        alt = !alt;
-        sprite.setTexture(sheetKey(alt ? animationPartner(ref.sheet) : ref.sheet), ref.frame);
-      },
-    });
+    animateIdle(this, sprite, ref);
     return sprite;
   }
 
@@ -594,15 +575,6 @@ export class BattleScene extends Phaser.Scene {
     this.input.keyboard?.once("keydown-ENTER", finish);
     this.input.keyboard?.once("keydown-SPACE", finish);
   }
-}
-
-function sheetKey(sheet: string): string {
-  return `dawnlike:${sheet}`;
-}
-
-/** Characters/Dog0.png ↔ Characters/Dog1.png */
-function animationPartner(sheet: string): string {
-  return sheet.replace(/0\.png$/, "1.png");
 }
 
 function entryText(entry: MenuEntry): string {
