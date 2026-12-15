@@ -4,63 +4,63 @@
     "weaknesses: damage type ids from battle.json, hidden until the player hits them. shield: weakness hits needed to break.",
     "companions: extra enemies that join the fight (e.g. wolves hunt in pairs).",
     "sprite: a 16×16 frame in a DawnLike sheet under public/assets/dawnlike (frame = row × 8 + column).",
-    "Stats are a first draft; tune after playtesting. The leszy's weaknesses are reachable with the starting skills (Pochodnia, Żelazna podkowa); the axe comes from the shop."
+    "Stats are tuned by src/battle/balance.test.ts (win-rate bands for a fresh level-1 character); retune after playtesting. The leszy's weaknesses are reachable with the starting skills (Pochodnia, Żelazna podkowa); the axe comes from the shop."
   ],
   "enemies": [
     {
       "id": "wilk",
       "name": "Wilk",
-      "sprite": { "sheet": "Characters/Dog0.png", "frame": 8 },
-      "hp": 20, "attack": 2, "defence": 1, "speed": 9, "shield": 2,
+      "sprite": {"sheet": "Characters/Dog0.png", "frame": 8},
+      "hp": 24, "attack": 3, "defence": 1, "speed": 9, "shield": 2,
       "weaknesses": ["luk", "ogien"],
       "attacks": [
-        { "name": "Ugryzienie", "type": "kly", "power": 4, "weight": 3 },
-        { "name": "Szarpnięcie", "type": "kly", "power": 6, "weight": 1 }
+        {"name": "Ugryzienie", "type": "kly", "power": 4, "weight": 3},
+        {"name": "Szarpnięcie", "type": "kly", "power": 6, "weight": 1}
       ],
       "companions": ["wilk"],
       "xp": 5, "gold": [1, 4],
-      "loot": [{ "item": "wilcza-skora", "chance": 0.5 }]
+      "loot": [{"item": "wilcza-skora", "chance": 0.5}]
     },
     {
       "id": "ognik",
       "name": "Błędny ognik",
-      "sprite": { "sheet": "Characters/Elemental0.png", "frame": 34 },
-      "hp": 16, "attack": 4, "defence": 0, "speed": 14, "shield": 2,
+      "sprite": {"sheet": "Characters/Elemental0.png", "frame": 34},
+      "hp": 22, "attack": 9, "defence": 1, "speed": 14, "shield": 2,
       "weaknesses": ["swiatlo", "wlocznia", "srebro"],
       "attacks": [
-        { "name": "Oparzenie", "type": "ogien", "power": 4, "weight": 2 },
-        { "name": "Mamienie", "type": "swiatlo", "power": 3, "weight": 1 }
+        {"name": "Oparzenie", "type": "ogien", "power": 4, "weight": 2},
+        {"name": "Mamienie", "type": "swiatlo", "power": 3, "weight": 1}
       ],
       "xp": 5, "gold": [1, 4],
-      "loot": [{ "item": "iskra", "chance": 0.4 }]
+      "loot": [{"item": "iskra", "chance": 0.4}]
     },
     {
       "id": "utopiec",
       "name": "Utopiec",
-      "sprite": { "sheet": "Characters/Undead0.png", "frame": 18 },
+      "sprite": {"sheet": "Characters/Undead0.png", "frame": 18},
       "hp": 38, "attack": 4, "defence": 2, "speed": 6, "shield": 3,
       "weaknesses": ["ogien", "topor", "zelazo"],
       "attacks": [
-        { "name": "Duszenie", "type": "woda", "power": 6, "weight": 2 },
-        { "name": "Wciągnięcie w toń", "type": "woda", "power": 9, "weight": 1 }
+        {"name": "Duszenie", "type": "woda", "power": 6, "weight": 2},
+        {"name": "Wciągnięcie w toń", "type": "woda", "power": 9, "weight": 1}
       ],
       "xp": 10, "gold": [4, 8],
-      "loot": [{ "item": "rybia-luska", "chance": 0.5 }, { "item": "ziola", "chance": 0.3 }]
+      "loot": [{"item": "rybia-luska", "chance": 0.5}, {"item": "ziola", "chance": 0.3}]
     },
     {
       "id": "boss-leszy",
       "name": "Leszy",
-      "sprite": { "sheet": "Characters/Plant0.png", "frame": 0 },
+      "sprite": {"sheet": "Characters/Plant0.png", "frame": 0},
       "boss": true,
-      "hp": 90, "attack": 3, "defence": 3, "speed": 8, "shield": 5,
+      "hp": 50, "attack": 2, "defence": 3, "speed": 8, "shield": 4,
       "actionsPerRound": 2,
       "weaknesses": ["topor", "ogien", "zelazo"],
       "attacks": [
-        { "name": "Uderzenie konarem", "type": "drewno", "power": 5, "weight": 3 },
-        { "name": "Gniew puszczy", "type": "drewno", "power": 9, "weight": 1 }
+        {"name": "Uderzenie konarem", "type": "drewno", "power": 5, "weight": 3},
+        {"name": "Gniew puszczy", "type": "drewno", "power": 9, "weight": 1}
       ],
       "xp": 40, "gold": [25, 40],
-      "loot": [{ "item": "serce-debu", "chance": 1 }, { "item": "ziola", "chance": 0.5 }]
+      "loot": [{"item": "serce-debu", "chance": 1}, {"item": "ziola", "chance": 0.5}]
     }
   ]
 }

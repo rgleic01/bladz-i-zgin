@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { encounters, questById, quests } from "./challenge/content";
 import { BattleScene } from "./scenes/BattleScene";
-import { BootScene } from "./scenes/BootScene";
+import { BootScene, type BootTarget } from "./scenes/BootScene";
 import { ChallengeScene } from "./scenes/ChallengeScene";
 import { DialogueScene } from "./scenes/DialogueScene";
 import { SceneKey } from "./scenes/keys";
@@ -307,7 +307,14 @@ showLoadNotice();
 refreshHud();
 renderQuestList();
 let worldMapScene: WorldMapScene | undefined;
-const worldParam = new URLSearchParams(window.location.search).get("world");
+const params = new URLSearchParams(window.location.search);
+const worldParam = params.get("world");
+const battleParam = params.get("battle");
+const bootTarget: BootTarget = battleParam
+  ? { scene: SceneKey.Battle, enemyId: battleParam }
+  : worldParam === null
+    ? { scene: SceneKey.WorldMap }
+    : { scene: SceneKey.World, mapKey: worldParam || undefined };
 const gameInstance = new Phaser.Game({
   type: Phaser.AUTO,
   parent: "world-map",
@@ -320,16 +327,11 @@ const gameInstance = new Phaser.Game({
   },
   physics: { default: "arcade", arcade: { debug: false } },
   // Order = draw order: overlays last. Boot picks the first real scene.
-  // ?world (or ?world=<map-key>) boots straight into the Tiled map test scene.
+  // Dev routes: ?world[=<map-key>] (Tiled map test), ?battle=<enemyId> (battle test).
   scene: [
-    new BootScene(
-      worldParam === null
-        ? { scene: SceneKey.WorldMap }
-        : { scene: SceneKey.World, mapKey: worldParam || undefined },
-    ),
+    new BootScene(bootTarget),
     new WorldMapScene(openQuest, openBattle),
     WorldScene,
-    // Placeholder art for the Phase 1 side-view RPG battle; not started anywhere yet.
     BattleScene,
     UIScene,
     DialogueScene,

@@ -50,12 +50,13 @@ World
 - [ ] Visible wandering enemies; touching one starts a battle; defeated enemies respawn on area re-entry
 
 Battle (inspired by classic JRPG "weakness / break" systems; use our own names and UI)
-- [ ] Side-view, turn-based. Turn order shown on screen
-- [ ] Player actions: Attack (weapon type), Skill (costs energy), Item, Defend, Flee
-- [ ] Damage types: weapons (miecz, topór, włócznia, łuk) + elements (ogień, srebro, żelazo, światło)
-- [ ] Enemies have hidden weaknesses, revealed when hit; a shield counter breaks after N weakness hits → enemy stunned one turn, takes extra damage
-- [ ] 3 enemy types + 1 boss (e.g. wilkołak or leszy)
-- [ ] Rewards: small XP, loot drops
+- [x] Side-view, turn-based. Turn order shown on screen
+- [x] Player actions: Attack (weapon type), Skill (costs energy), Item, Defend, Flee
+- [x] Damage types: weapons (miecz, topór, włócznia, łuk) + elements (ogień, srebro, żelazo, światło)
+- [x] Enemies have hidden weaknesses, revealed when hit; a shield counter breaks after N weakness hits → enemy stunned one turn, takes extra damage
+- [x] 3 enemy types + 1 boss (e.g. wilkołak or leszy)
+- [x] Rewards: small XP, loot drops
+      → Engine `src/battle/engine.ts`, content in `content/{battle,enemies,items}.json`, balance guard `src/battle/balance.test.ts`. Test any fight at `/?battle=<enemyId>`; starting fights from the world is the "visible enemies" item.
 
 Progression
 - [ ] Levels and stats (HP, attack, defence, speed)

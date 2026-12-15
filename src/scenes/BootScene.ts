@@ -7,7 +7,9 @@ export const ASSET = {
 
 export type BootTarget =
   | { scene: typeof SceneKey.World; mapKey?: string }
-  | { scene: typeof SceneKey.WorldMap };
+  | { scene: typeof SceneKey.WorldMap }
+  /** Dev route ?battle=<enemyId>: straight into a battle. */
+  | { scene: typeof SceneKey.Battle; enemyId: string };
 
 /** Loads assets shared by several scenes, then starts the first real scene. */
 export class BootScene extends Phaser.Scene {
@@ -28,6 +30,8 @@ export class BootScene extends Phaser.Scene {
 
     if (this.target.scene === SceneKey.World) {
       this.scene.start(SceneKey.World, { mapKey: this.target.mapKey });
+    } else if (this.target.scene === SceneKey.Battle) {
+      this.scene.start(SceneKey.Battle, { enemyId: this.target.enemyId });
     } else {
       this.scene.start(SceneKey.WorldMap);
     }

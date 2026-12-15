@@ -11,6 +11,8 @@ export type GameEvents = {
   "ui:notice": [text: string];
   /** A dialogue overlay finished. */
   "dialogue:closed": [npcId: string];
+  /** A battle finished and its result was saved. */
+  "battle:ended": [enemyId: string, outcome: "won" | "lost" | "fled"];
   /** A challenge overlay finished. passed is false if it was abandoned. */
   "challenge:closed": [challengeId: string, passed: boolean];
 };

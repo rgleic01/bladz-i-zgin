@@ -1,130 +1,614 @@
+import Phaser from "phaser";
+import { battleContent, battleSpriteSheets, damageTypeById, itemById, type BattleLabels, type SpriteRef } from "../battle/content";
+import { Battle, type ActorRef, type BattleEvent, type PlayerAction } from "../battle/engine";
+import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit } from "../battle/session";
+import { gameStore } from "../state/store";
+import { emit } from "./events";
 import { SceneKey } from "./keys";
 
-type BattleStartData = {
-  creatureName: string;
-  hp: number;
+export type BattleStartData = {
+  enemyId: string;
+  /** Scene to pause during the battle and resume after. Omitted for the ?battle= dev route. */
+  returnTo?: SceneKey;
 };
 
+const W = 960;
+const H = 540;
+const FONT = "Nunito, sans-serif";
+const STEP_MS = 420;
+const DIM = "#5d7177";
+
+type MenuEntry = { label: string; detail?: string; enabled: boolean; run: () => void };
+
+type EnemyView = {
+  sprite: Phaser.GameObjects.Sprite;
+  hpBar: Phaser.GameObjects.Rectangle;
+  hpText: Phaser.GameObjects.Text;
+  shieldText: Phaser.GameObjects.Text;
+  weakTexts: Phaser.GameObjects.Text[];
+  ui: Phaser.GameObjects.Container;
+  home: { x: number; y: number };
+};
+
+/**
+ * Side-view turn-based battle: enemies left, player right (ROADMAP Phase 1).
+ * Rules live in battle/engine.ts; this scene only renders and collects input.
+ */
 export class BattleScene extends Phaser.Scene {
-  private hpBar?: Phaser.GameObjects.Rectangle;
-  private hpText?: Phaser.GameObjects.Text;
-  private maxHp = 1;
-  private currentHp = 1;
+  private battle!: Battle;
+  private data_!: BattleStartData;
+  private labels!: BattleLabels;
+  private enemyViews: EnemyView[] = [];
+  private playerSprite!: Phaser.GameObjects.Sprite;
+  private playerHpBar!: Phaser.GameObjects.Rectangle;
+  private playerHpText!: Phaser.GameObjects.Text;
+  private energyPips: Phaser.GameObjects.Rectangle[] = [];
+  private turnStrip!: Phaser.GameObjects.Container;
+  private banner!: Phaser.GameObjects.Text;
+  private menu!: Phaser.GameObjects.Container;
+  private menuEntries: MenuEntry[] = [];
+  private menuTexts: Phaser.GameObjects.Text[] = [];
+  private menuIndex = 0;
+  private menuStack: (() => MenuEntry[])[] = [];
+  private targeting?: { onPick: (target: number) => void; index: number };
+  private targetMarker!: Phaser.GameObjects.Text;
+  private busy = false;
 
   constructor() {
     super(SceneKey.Battle);
   }
 
-  create(data: BattleStartData): void {
-    this.maxHp = data.hp;
-    this.currentHp = data.hp;
-    this.drawBackdrop();
-    this.drawCharacters();
-    this.add.text(480, 48, data.creatureName, {
-      color: "#f0d7c2",
-      fontFamily: "Nunito, sans-serif",
-      fontSize: "30px",
-      fontStyle: "bold",
-      stroke: "#10191c",
-      strokeThickness: 6,
-    }).setOrigin(0.5);
-    this.add.rectangle(480, 91, 250, 12, 0x18272a).setStrokeStyle(1, 0x849391);
-    this.hpBar = this.add.rectangle(357, 91, 244, 8, 0xa43d37).setOrigin(0, 0.5);
-    this.hpText = this.add.text(480, 112, `${this.currentHp} / ${this.maxHp}`, {
-      color: "#d8e2de",
-      fontFamily: "Nunito, sans-serif",
-      fontSize: "14px",
-      fontStyle: "bold",
-    }).setOrigin(0.5);
-    this.add.text(250, 460, "CREATURE", {
-      color: "#9bb9c3",
-      fontFamily: "Nunito, sans-serif",
-      fontSize: "13px",
-      fontStyle: "bold",
-      letterSpacing: 2,
-    }).setOrigin(0.5);
-    this.add.text(710, 460, "YOU", {
-      color: "#9bb9c3",
-      fontFamily: "Nunito, sans-serif",
-      fontSize: "13px",
-      fontStyle: "bold",
-      letterSpacing: 2,
-    }).setOrigin(0.5);
+  init(data: BattleStartData): void {
+    this.data_ = data;
+    this.labels = battleContent.labels;
+    this.enemyViews = [];
+    this.energyPips = [];
+    this.menuStack = [];
+    this.targeting = undefined;
+    this.busy = false;
   }
 
-  setCreatureHp(hp: number): void {
-    this.currentHp = Math.max(0, hp);
-    if (!this.hpBar || !this.hpText) return;
-    this.hpBar.width = 244 * (this.currentHp / this.maxHp);
-    this.hpText.setText(`${this.currentHp} / ${this.maxHp}`);
+  preload(): void {
+    const base = `${import.meta.env.BASE_URL}assets/dawnlike/`;
+    for (const sheet of battleSpriteSheets()) {
+      for (const frameSheet of [sheet, animationPartner(sheet)]) {
+        if (!this.textures.exists(sheetKey(frameSheet))) {
+          this.load.spritesheet(sheetKey(frameSheet), base + frameSheet, { frameWidth: 16, frameHeight: 16 });
+        }
+      }
+    }
+  }
+
+  create(): void {
+    for (const sheet of battleSpriteSheets()) {
+      this.textures.get(sheetKey(sheet)).setFilter(Phaser.Textures.FilterMode.NEAREST);
+      this.textures.get(sheetKey(animationPartner(sheet))).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    }
+    if (this.data_.returnTo) this.scene.pause(this.data_.returnTo);
+
+    ensureStarterKit(gameStore);
+    this.battle = new Battle(buildBattleSetup(this.data_.enemyId, gameStore.state));
+
+    this.drawBackdrop();
+    this.createEnemies();
+    this.createPlayer();
+    this.turnStrip = this.add.container(0, 0);
+    this.banner = this.add
+      .text(W / 2, 96, "", { fontFamily: FONT, fontSize: "30px", fontStyle: "bold", color: "#f0d7c2", stroke: "#10191c", strokeThickness: 6 })
+      .setOrigin(0.5)
+      .setDepth(50);
+    this.targetMarker = this.add
+      .text(0, 0, "▼", { fontFamily: FONT, fontSize: "22px", color: "#e8a417", stroke: "#10191c", strokeThickness: 4 })
+      .setOrigin(0.5)
+      .setVisible(false)
+      .setDepth(40);
+    this.menu = this.add.container(690, 338).setDepth(30);
+
+    const keyboard = this.input.keyboard;
+    // Capture so arrows/Space drive the menu instead of scrolling the page.
+    keyboard?.addCapture("UP,DOWN,LEFT,RIGHT,SPACE,ENTER,BACKSPACE");
+    keyboard?.on("keydown-UP", () => this.moveCursor(-1));
+    keyboard?.on("keydown-DOWN", () => this.moveCursor(1));
+    keyboard?.on("keydown-LEFT", () => this.moveCursor(-1));
+    keyboard?.on("keydown-RIGHT", () => this.moveCursor(1));
+    keyboard?.on("keydown-ENTER", () => this.confirm());
+    keyboard?.on("keydown-SPACE", () => this.confirm());
+    keyboard?.on("keydown-ESC", () => this.back());
+    keyboard?.on("keydown-BACKSPACE", () => this.back());
+
+    void this.play(this.battle.start());
+  }
+
+  // ---- layout -------------------------------------------------------------
+
+  private createEnemies(): void {
+    const enemies = encounterEnemies(this.data_.enemyId);
+    const slots = [[{ x: 250, y: 250 }], [{ x: 200, y: 185 }, { x: 320, y: 345 }], [{ x: 190, y: 160 }, { x: 330, y: 270 }, { x: 190, y: 385 }]][
+      Math.min(enemies.length, 3) - 1
+    ];
+    enemies.forEach((enemy, index) => {
+      const home = slots[index] ?? { x: 250, y: 250 };
+      // DawnLike creatures face left; flip them to face the player on the right.
+      const sprite = this.makeSprite(enemy.sprite, home.x, home.y, enemy.boss ? 8 : 5).setFlipX(true);
+      sprite.setInteractive({ useHandCursor: true }).on("pointerdown", () => this.pickTarget(index));
+      const ui = this.add.container(home.x, home.y + (enemy.boss ? 78 : 52));
+      const name = this.add.text(0, 0, enemy.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3", stroke: "#10191c", strokeThickness: 4 }).setOrigin(0.5, 0);
+      const hpBack = this.add.rectangle(-60, 24, 120, 8, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);
+      const hpBar = this.add.rectangle(-60, 24, 120, 8, 0xa43d37).setOrigin(0, 0.5);
+      const hpText = this.add.text(66, 24, "", { fontFamily: FONT, fontSize: "12px", color: "#d8e2de" }).setOrigin(0, 0.5);
+      const shieldText = this.add
+        .text(-74, 24, "", { fontFamily: FONT, fontSize: "14px", fontStyle: "bold", color: "#10191c", backgroundColor: "#9bb9c3", padding: { x: 5, y: 1 } })
+        .setOrigin(1, 0.5);
+      const weakTexts = enemy.weaknesses.map((_, slot, all) =>
+        this.add
+          .text((slot - (all.length - 1) / 2) * 66, 42, "?", { fontFamily: FONT, fontSize: "13px", fontStyle: "bold", color: DIM, backgroundColor: "#0e1a1d", padding: { x: 6, y: 2 } })
+          .setOrigin(0.5, 0),
+      );
+      ui.add([name, hpBack, hpBar, hpText, shieldText, ...weakTexts]);
+      this.enemyViews.push({ sprite, hpBar, hpText, shieldText, weakTexts, ui, home });
+    });
+    this.refreshEnemies();
+  }
+
+  private createPlayer(): void {
+    this.playerSprite = this.makeSprite(battleContent.player.sprite, 760, 220, 5).setFlipX(true);
+    const x = 690;
+    this.add.text(x, 272, battleContent.player.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3" });
+    this.add.rectangle(x, 300, 160, 10, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);
+    this.playerHpBar = this.add.rectangle(x, 300, 160, 10, 0x1f9a62).setOrigin(0, 0.5);
+    this.playerHpText = this.add.text(x + 168, 300, "", { fontFamily: FONT, fontSize: "13px", color: "#d8e2de" }).setOrigin(0, 0.5);
+    this.add.text(x, 318, this.labels.energy, { fontFamily: FONT, fontSize: "11px", color: "#9bb9c3" });
+    for (let pip = 0; pip < this.battle.player.maxEnergy; pip += 1) {
+      this.energyPips.push(this.add.rectangle(x + 60 + pip * 16, 325, 11, 11, 0xe8a417).setOrigin(0, 0.5));
+    }
+    this.refreshPlayer();
+  }
+
+  private makeSprite(ref: SpriteRef, x: number, y: number, scale: number): Phaser.GameObjects.Sprite {
+    const sprite = this.add.sprite(x, y, sheetKey(ref.sheet), ref.frame).setScale(scale);
+    // DawnLike sheets come in pairs (…0.png / …1.png): alternate them for a 2-frame idle.
+    let alt = false;
+    this.time.addEvent({
+      delay: 450,
+      loop: true,
+      callback: () => {
+        if (!sprite.active) return;
+        alt = !alt;
+        sprite.setTexture(sheetKey(alt ? animationPartner(ref.sheet) : ref.sheet), ref.frame);
+      },
+    });
+    return sprite;
   }
 
   private drawBackdrop(): void {
-    const graphics = this.add.graphics();
-    graphics.fillGradientStyle(0x10252b, 0x10252b, 0x263e40, 0x263e40);
-    graphics.fillRect(0, 0, 960, 540);
-    graphics.fillStyle(0x111d20, 0.9);
-    graphics.fillPoints([
-      new Phaser.Geom.Point(0, 310),
-      new Phaser.Geom.Point(150, 240),
-      new Phaser.Geom.Point(290, 315),
-      new Phaser.Geom.Point(450, 225),
-      new Phaser.Geom.Point(660, 300),
-      new Phaser.Geom.Point(820, 220),
-      new Phaser.Geom.Point(960, 300),
-      new Phaser.Geom.Point(960, 540),
-      new Phaser.Geom.Point(0, 540),
-    ], true);
-    graphics.fillStyle(0x0b1417, 0.72);
-    graphics.fillRect(0, 480, 960, 60);
-    graphics.fillStyle(0x020708, 0.16);
-    graphics.fillRect(0, 0, 76, 540);
-    graphics.fillRect(884, 0, 76, 540);
-    graphics.fillRect(0, 0, 960, 36);
-
-    const fog = this.add.ellipse(400, 390, 520, 90, 0xb9c9c4, 0.09);
-    this.tweens.add({
-      targets: fog,
-      x: 550,
-      alpha: 0.16,
-      duration: 5200,
-      yoyo: true,
-      repeat: -1,
-      ease: "Sine.easeInOut",
-    });
-    const light = this.add.circle(512, 445, 15, 0xe8a417, 0.8);
-    this.tweens.add({
-      targets: light,
-      alpha: { from: 0.45, to: 0.95 },
-      scale: { from: 0.9, to: 1.12 },
-      duration: 180,
-      yoyo: true,
-      repeat: -1,
-      repeatDelay: 100,
-    });
-    this.add.circle(512, 445, 32, 0xe8a417, 0.12);
+    const g = this.add.graphics();
+    g.fillGradientStyle(0x0d1d21, 0x0d1d21, 0x223836, 0x223836);
+    g.fillRect(0, 0, W, H);
+    g.fillStyle(0x111d20, 0.9);
+    g.fillPoints(
+      [
+        [0, 300], [150, 235], [290, 305], [450, 220], [660, 290], [820, 215], [960, 290], [960, 540], [0, 540],
+      ].map(([x, y]) => new Phaser.Geom.Point(x, y)),
+      true,
+    );
+    g.fillStyle(0x0b1417, 0.75);
+    g.fillRect(0, 470, W, 70);
+    const fog = this.add.ellipse(380, 420, 560, 90, 0xb9c9c4, 0.08);
+    this.tweens.add({ targets: fog, x: 560, alpha: 0.15, duration: 5200, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+    const light = this.add.circle(520, 452, 12, 0xe8a417, 0.8);
+    this.add.circle(520, 452, 30, 0xe8a417, 0.12);
+    this.tweens.add({ targets: light, alpha: { from: 0.45, to: 0.95 }, scale: { from: 0.9, to: 1.12 }, duration: 180, yoyo: true, repeat: -1, repeatDelay: 100 });
   }
 
-  private drawCharacters(): void {
-    const creature = this.add.container(250, 335);
-    creature.add([
-      this.add.ellipse(0, 42, 138, 30, 0x091214, 0.8),
-      this.add.ellipse(0, 0, 94, 135, 0x182326, 1),
-      this.add.circle(0, -72, 39, 0x293638, 1),
-      this.add.triangle(-26, -100, -16, -15, 5, 0, 0x293638, 1),
-      this.add.triangle(27, -100, -5, 0, 17, -15, 0x293638, 1),
-      this.add.circle(-13, -74, 4, 0xe8a417, 0.9),
-      this.add.circle(13, -74, 4, 0xe8a417, 0.9),
-    ]);
+  // ---- refresh ------------------------------------------------------------
 
-    const player = this.add.container(710, 345);
-    player.add([
-      this.add.ellipse(0, 42, 105, 25, 0x091214, 0.75),
-      this.add.ellipse(0, 0, 64, 106, 0x536d6b, 1),
-      this.add.circle(0, -65, 26, 0xd4b89d, 1),
-      this.add.rectangle(0, -93, 52, 9, 0x242e31, 1),
-      this.add.rectangle(0, -102, 39, 13, 0x384849, 1),
-      this.add.rectangle(39, 4, 10, 78, 0x9b7850, 1).setAngle(-20),
-    ]);
+  private refreshEnemies(): void {
+    this.battle.enemies.forEach((enemy, index) => {
+      const view = this.enemyViews[index];
+      if (!view) return;
+      view.hpBar.width = 120 * (enemy.hp / enemy.def.hp);
+      view.hpText.setText(`${enemy.hp}`);
+      view.shieldText.setText(enemy.broken ? "✕" : `${enemy.shield}`);
+      view.shieldText.setBackgroundColor(enemy.broken ? "#a43d37" : "#9bb9c3");
+      enemy.weaknesses.forEach((type, slot) => {
+        const text = view.weakTexts[slot];
+        const def = type ? damageTypeById.get(type) : undefined;
+        text?.setText(def ? def.name : "?").setColor(def ? def.color : DIM);
+      });
+    });
   }
+
+  private refreshPlayer(): void {
+    const p = this.battle.player;
+    this.playerHpBar.width = 160 * (p.hp / p.maxHp);
+    this.playerHpBar.setFillStyle(p.hp / p.maxHp < 0.3 ? 0xa43d37 : 0x1f9a62);
+    this.playerHpText.setText(`${p.hp} / ${p.maxHp}`);
+    this.energyPips.forEach((pip, index) => pip.setFillStyle(index < p.energy ? 0xe8a417 : 0x2a3a3d));
+  }
+
+  private refreshTurnStrip(): void {
+    this.turnStrip.removeAll(true);
+    const label = this.add.text(20, 14, `${this.labels.round} ${this.battle.currentRound}`, { fontFamily: FONT, fontSize: "13px", fontStyle: "bold", color: "#9bb9c3" });
+    this.turnStrip.add(label);
+    let x = 110;
+    this.battle.upcoming(8).forEach((actor, index) => {
+      const isPlayer = actor === "player";
+      const name = isPlayer ? battleContent.player.name : (this.battle.enemies[actor]?.def.name ?? "?");
+      const tag = this.add.text(x, 12, name, {
+        fontFamily: FONT,
+        fontSize: "13px",
+        fontStyle: "bold",
+        color: isPlayer ? "#10191c" : "#eaf3f3",
+        backgroundColor: isPlayer ? "#e8a417" : "#3a2a28",
+        padding: { x: 7, y: 3 },
+      });
+      if (index === 0) tag.setScale(1.12);
+      this.turnStrip.add(tag);
+      x += tag.displayWidth + 8;
+    });
+  }
+
+  // ---- event playback -----------------------------------------------------
+
+  private async play(events: BattleEvent[]): Promise<void> {
+    this.busy = true;
+    this.hideMenu();
+    for (const event of events) await this.show(event);
+    this.refreshTurnStrip();
+    this.busy = false;
+    if (this.battle.outcome) this.showResult();
+    else if (this.battle.isPlayerTurn) this.openMenu(() => this.rootMenu());
+  }
+
+  private async show(event: BattleEvent): Promise<void> {
+    switch (event.type) {
+      case "round":
+      case "energy":
+        this.refreshPlayer();
+        this.refreshTurnStrip();
+        return;
+      case "turn":
+        this.refreshTurnStrip();
+        if (event.actor === "player") this.flash(this.labels.yourTurn, "#e8a417");
+        return;
+      case "use":
+        this.flash(event.name, typeColor(event.damageType));
+        await this.lunge(event.actor);
+        return;
+      case "damage":
+        this.floatNumber(event.target, `−${event.amount}`, event.weakness ? "#e8a417" : "#ffffff");
+        this.hitFlash(event.target);
+        this.refreshEnemies();
+        this.refreshPlayer();
+        await this.wait(STEP_MS * 0.6);
+        return;
+      case "reveal":
+        this.refreshEnemies();
+        this.flash(this.labels.weakness, "#e8a417");
+        await this.wait(STEP_MS);
+        return;
+      case "shield":
+        this.refreshEnemies();
+        return;
+      case "break":
+        this.refreshEnemies();
+        this.cameras.main.shake(260, 0.012);
+        this.flash(this.labels.break, "#ffb4ae", 38);
+        this.enemyViews[event.enemy]?.sprite.setTint(0x8899aa);
+        await this.wait(STEP_MS * 1.4);
+        return;
+      case "stunned":
+        this.floatNumber(event.enemy, this.labels.stunned, "#9bb9c3");
+        await this.wait(STEP_MS);
+        return;
+      case "recover":
+        this.enemyViews[event.enemy]?.sprite.clearTint();
+        this.refreshEnemies();
+        this.floatNumber(event.enemy, this.labels.recover, "#9bb9c3");
+        await this.wait(STEP_MS);
+        return;
+      case "defeated":
+        if (event.target !== "player") {
+          const view = this.enemyViews[event.target];
+          if (view) this.tweens.add({ targets: [view.sprite, view.ui], alpha: 0, duration: 500 });
+        }
+        await this.wait(STEP_MS);
+        return;
+      case "heal":
+        this.floatNumber("player", `+${event.amount}`, "#76d2a4");
+        this.refreshPlayer();
+        await this.wait(STEP_MS);
+        return;
+      case "defend":
+        this.flash(this.labels.defend, "#9bb9c3");
+        await this.wait(STEP_MS * 0.6);
+        return;
+      case "flee":
+        if (!event.success) {
+          this.flash(this.labels.fleeFailed, "#ffb4ae");
+          await this.wait(STEP_MS);
+        }
+        return;
+      case "end":
+        return;
+    }
+  }
+
+  private flash(text: string, color: string, size = 30): void {
+    this.tweens.killTweensOf(this.banner);
+    this.banner.setText(text).setColor(color).setFontSize(size).setAlpha(1).setScale(1);
+    this.tweens.add({ targets: this.banner, alpha: 0, delay: 700, duration: 400 });
+  }
+
+  private async lunge(actor: ActorRef): Promise<void> {
+    const sprite = actor === "player" ? this.playerSprite : this.enemyViews[actor]?.sprite;
+    if (!sprite) return;
+    const dx = actor === "player" ? -40 : 40;
+    await new Promise<void>((resolve) =>
+      this.tweens.add({ targets: sprite, x: sprite.x + dx, duration: 120, yoyo: true, ease: "Quad.easeOut", onComplete: () => resolve() }),
+    );
+    await this.wait(STEP_MS * 0.3);
+  }
+
+  private hitFlash(target: ActorRef): void {
+    const sprite = target === "player" ? this.playerSprite : this.enemyViews[target]?.sprite;
+    if (!sprite) return;
+    this.tweens.add({ targets: sprite, alpha: 0.25, duration: 70, yoyo: true, repeat: 1 });
+  }
+
+  private floatNumber(target: ActorRef, text: string, color: string): void {
+    const sprite = target === "player" ? this.playerSprite : this.enemyViews[target]?.sprite;
+    if (!sprite) return;
+    const label = this.add
+      .text(sprite.x, sprite.y - sprite.displayHeight / 2 - 6, text, { fontFamily: FONT, fontSize: "22px", fontStyle: "bold", color, stroke: "#10191c", strokeThickness: 5 })
+      .setOrigin(0.5)
+      .setDepth(45);
+    this.tweens.add({ targets: label, y: label.y - 34, alpha: 0, delay: 350, duration: 650, onComplete: () => label.destroy() });
+  }
+
+  private wait(ms: number): Promise<void> {
+    return new Promise((resolve) => this.time.delayedCall(ms, resolve));
+  }
+
+  // ---- menu ---------------------------------------------------------------
+
+  private rootMenu(): MenuEntry[] {
+    const p = this.battle.player;
+    const anyItems = this.itemEntries().length > 0;
+    return [
+      { label: this.labels.attack, enabled: true, run: () => this.openMenu(() => this.weaponMenu()) },
+      { label: this.labels.skill, detail: `${p.energy}`, enabled: true, run: () => this.openMenu(() => this.skillMenu()) },
+      { label: this.labels.item, enabled: anyItems, run: () => this.openMenu(() => this.itemEntries()) },
+      { label: this.labels.defend, enabled: true, run: () => this.submit({ kind: "defend" }) },
+      {
+        label: this.labels.flee,
+        detail: this.canFlee() ? undefined : this.labels.cannotFlee,
+        enabled: this.canFlee(),
+        run: () => this.submit({ kind: "flee" }),
+      },
+    ];
+  }
+
+  private weaponMenu(): MenuEntry[] {
+    return buildBattleSetup(this.data_.enemyId, gameStore.state).player.weapons.map((weapon) => ({
+      label: weapon.name,
+      detail: damageTypeById.get(weapon.type)?.name,
+      enabled: true,
+      run: () => this.chooseTarget((target) => this.submit({ kind: "attack", weaponId: weapon.id, target })),
+    }));
+  }
+
+  private skillMenu(): MenuEntry[] {
+    const energy = this.battle.player.energy;
+    return battleContent.player.skills.map((id) => {
+      const skill = battleContent.skills.find((candidate) => candidate.id === id);
+      if (!skill) throw new Error(`Unknown skill ${id}`);
+      const cost = skill.cost ?? 0;
+      return {
+        label: skill.name,
+        detail: `${damageTypeById.get(skill.type)?.name ?? ""} · ${cost}`,
+        enabled: cost <= energy,
+        run: () => this.chooseTarget((target) => this.submit({ kind: "skill", skillId: skill.id, target })),
+      };
+    });
+  }
+
+  private itemEntries(): MenuEntry[] {
+    return Object.keys(gameStore.state.inventory)
+      .filter((id) => itemById.get(id)?.kind === "consumable" && this.battle.itemCount(id) > 0)
+      .map((id) => ({
+        label: itemById.get(id)?.name ?? id,
+        detail: `×${this.battle.itemCount(id)}`,
+        enabled: true,
+        run: () => this.submit({ kind: "item", itemId: id }),
+      }));
+  }
+
+  private canFlee(): boolean {
+    return !encounterEnemies(this.data_.enemyId).some((enemy) => enemy.boss);
+  }
+
+  private openMenu(build: () => MenuEntry[]): void {
+    this.menuStack.push(build);
+    this.renderMenu(build());
+  }
+
+  private renderMenu(entries: MenuEntry[]): void {
+    this.targeting = undefined;
+    this.targetMarker.setVisible(false);
+    this.menu.removeAll(true);
+    this.menuEntries = entries;
+    this.menuIndex = Math.max(0, entries.findIndex((entry) => entry.enabled));
+    const height = 24 + entries.length * 30 + (this.menuStack.length > 1 ? 30 : 0);
+    this.menu.add(this.add.rectangle(0, 0, 250, height, 0x10191c, 0.92).setOrigin(0).setStrokeStyle(2, 0xc3a97a));
+    this.menuTexts = entries.map((entry, index) => {
+      const text = this.add
+        .text(16, 12 + index * 30, entryText(entry), { fontFamily: FONT, fontSize: "17px", color: entry.enabled ? "#eaf3f3" : DIM })
+        .setInteractive({ useHandCursor: entry.enabled });
+      text.on("pointerover", () => entry.enabled && this.setCursor(index));
+      text.on("pointerdown", () => {
+        if (!entry.enabled || this.busy) return;
+        this.setCursor(index);
+        entry.run();
+      });
+      this.menu.add(text);
+      return text;
+    });
+    if (this.menuStack.length > 1) {
+      const back = this.add
+        .text(16, 12 + entries.length * 30, `← ${this.labels.back}`, { fontFamily: FONT, fontSize: "15px", color: "#9bb9c3" })
+        .setInteractive({ useHandCursor: true })
+        .on("pointerdown", () => this.back());
+      this.menu.add(back);
+    }
+    this.menu.setVisible(true);
+    this.setCursor(this.menuIndex);
+  }
+
+  private setCursor(index: number): void {
+    this.menuIndex = index;
+    this.menuTexts.forEach((text, i) => {
+      const entry = this.menuEntries[i];
+      text.setText(`${i === index ? "▶ " : "  "}${entryText(entry)}`);
+      text.setColor(!entry.enabled ? DIM : i === index ? "#e8a417" : "#eaf3f3");
+    });
+  }
+
+  private moveCursor(delta: number): void {
+    if (this.busy) return;
+    if (this.targeting) {
+      const alive = this.aliveTargets();
+      const at = alive.indexOf(this.targeting.index);
+      this.targeting.index = alive[(at + delta + alive.length) % alive.length];
+      this.placeTargetMarker();
+      return;
+    }
+    if (!this.menu.visible || this.menuEntries.length === 0) return;
+    let index = this.menuIndex;
+    for (let step = 0; step < this.menuEntries.length; step += 1) {
+      index = (index + delta + this.menuEntries.length) % this.menuEntries.length;
+      if (this.menuEntries[index].enabled) break;
+    }
+    this.setCursor(index);
+  }
+
+  private confirm(): void {
+    if (this.busy) return;
+    if (this.targeting) {
+      this.targeting.onPick(this.targeting.index);
+      return;
+    }
+    const entry = this.menuEntries[this.menuIndex];
+    if (this.menu.visible && entry?.enabled) entry.run();
+  }
+
+  private back(): void {
+    if (this.busy) return;
+    if (this.targeting) {
+      this.targeting = undefined;
+      this.targetMarker.setVisible(false);
+      const current = this.menuStack[this.menuStack.length - 1];
+      if (current) this.renderMenu(current());
+      return;
+    }
+    if (this.menuStack.length <= 1) return;
+    this.menuStack.pop();
+    const previous = this.menuStack[this.menuStack.length - 1];
+    if (previous) this.renderMenu(previous());
+  }
+
+  private aliveTargets(): number[] {
+    return this.battle.enemies.flatMap((enemy, index) => (enemy.alive ? [index] : []));
+  }
+
+  private chooseTarget(onPick: (target: number) => void): void {
+    const alive = this.aliveTargets();
+    if (alive.length === 1) {
+      onPick(alive[0]);
+      return;
+    }
+    this.targeting = { onPick, index: alive[0] };
+    this.flash(this.labels.chooseTarget, "#eaf3f3", 22);
+    this.placeTargetMarker();
+  }
+
+  private pickTarget(index: number): void {
+    if (this.busy || !this.targeting || !this.battle.enemies[index]?.alive) return;
+    this.targeting.onPick(index);
+  }
+
+  private placeTargetMarker(): void {
+    const view = this.targeting ? this.enemyViews[this.targeting.index] : undefined;
+    if (!view) return;
+    this.targetMarker.setPosition(view.sprite.x, view.sprite.y - view.sprite.displayHeight / 2 - 18).setVisible(true);
+  }
+
+  private hideMenu(): void {
+    this.menu.setVisible(false);
+    this.targetMarker.setVisible(false);
+  }
+
+  private submit(action: PlayerAction): void {
+    if (this.busy || !this.battle.isPlayerTurn) return;
+    this.targeting = undefined;
+    this.menuStack = [];
+    void this.play(this.battle.act(action));
+  }
+
+  // ---- end ----------------------------------------------------------------
+
+  private showResult(): void {
+    const result = this.battle.result;
+    const title = { won: this.labels.won, lost: this.labels.lost, fled: this.labels.fled }[result.outcome];
+    const lines: string[] = [];
+    if (result.outcome === "won") {
+      lines.push(`${this.labels.reward}: +${result.xp} XP, +${result.gold} zł`);
+      const loot = Object.entries(result.loot).map(([id, count]) => `${itemById.get(id)?.name ?? id}${count > 1 ? ` ×${count}` : ""}`);
+      if (loot.length > 0) lines.push(`${this.labels.loot}: ${loot.join(", ")}`);
+    }
+    const panel = this.add.container(W / 2, H / 2).setDepth(60);
+    panel.add(this.add.rectangle(0, 0, 440, 190, 0x10191c, 0.95).setStrokeStyle(2, 0xc3a97a));
+    panel.add(this.add.text(0, -58, title, { fontFamily: FONT, fontSize: "32px", fontStyle: "bold", color: result.outcome === "won" ? "#e8a417" : "#eaf3f3" }).setOrigin(0.5));
+    panel.add(this.add.text(0, -6, lines.join("\n"), { fontFamily: FONT, fontSize: "17px", color: "#eaf3f3", align: "center" }).setOrigin(0.5));
+    const button = this.add
+      .text(0, 62, `▶ ${this.labels.continue}`, { fontFamily: FONT, fontSize: "19px", fontStyle: "bold", color: "#e8a417" })
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true });
+    panel.add(button);
+
+    let done = false;
+    const finish = (): void => {
+      if (done) return;
+      done = true;
+      applyBattleResult(gameStore, result);
+      emit(this.game, "battle:ended", this.data_.enemyId, result.outcome);
+      if (this.data_.returnTo) {
+        this.scene.resume(this.data_.returnTo);
+        this.scene.stop();
+      } else {
+        // Dev route (?battle=…): fight again.
+        this.scene.restart(this.data_);
+      }
+    };
+    button.on("pointerdown", finish);
+    this.input.keyboard?.once("keydown-ENTER", finish);
+    this.input.keyboard?.once("keydown-SPACE", finish);
+  }
+}
+
+function sheetKey(sheet: string): string {
+  return `dawnlike:${sheet}`;
+}
+
+/** Characters/Dog0.png ↔ Characters/Dog1.png */
+function animationPartner(sheet: string): string {
+  return sheet.replace(/0\.png$/, "1.png");
+}
+
+function entryText(entry: MenuEntry): string {
+  return entry.detail ? `${entry.label}  ·  ${entry.detail}` : entry.label;
+}
+
+function typeColor(type: string | undefined): string {
+  return (type && damageTypeById.get(type)?.color) || "#f0d7c2";
 }
