@@ -25,6 +25,7 @@ import { ASSET, PLAYER_FACINGS, type Facing } from "./BootScene";
 import { emit, on } from "./events";
 import { SceneKey } from "./keys";
 import { letterReady } from "./LetterScene";
+import { bookReady } from "./BookScene";
 
 /**
  * mapKey: map to load (default: the saved location's map, else content/world.json startMap).
@@ -242,6 +243,9 @@ export class WorldScene extends Phaser.Scene {
     keyboard.on("keydown-I", () => this.scene.launch(SceneKey.Inventory, { returnTo: SceneKey.World })); // inventory (progression)
     keyboard.on("keydown-L", () => {
       if (letterReady()) this.scene.launch(SceneKey.Letter, { returnTo: SceneKey.World });
+    });
+    keyboard.on("keydown-K", () => {
+      if (bookReady()) this.scene.launch(SceneKey.Book, { returnTo: SceneKey.World });
     });
     // Keys released while an overlay had the keyboard would otherwise stay "down".
     this.events.on(Phaser.Scenes.Events.RESUME, () => keyboard.resetKeys());

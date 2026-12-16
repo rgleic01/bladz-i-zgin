@@ -9,6 +9,8 @@ import { gameStore } from "../state/store";
 import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
 import { emit } from "./events";
 import { SceneKey } from "./keys";
+import { bookLabels, unlockedSpells } from "../codex/book";
+import { bookReady } from "./BookScene";
 
 export type BattleStartData = {
   enemyId: string;
@@ -38,6 +40,10 @@ type EnemyView = {
  * Side-view turn-based battle: enemies left, player right (ROADMAP Phase 1).
  * Rules live in battle/engine.ts; this scene only renders and collects input.
  */
+/** Where the action menu sits when it fits; renderMenu moves it up/left when it doesn't. */
+const MENU_X = 690;
+const MENU_Y = 338;
+
 export class BattleScene extends Phaser.Scene {
   private battle!: Battle;
   private data_!: BattleStartData;
@@ -109,7 +115,7 @@ export class BattleScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setVisible(false)
       .setDepth(40);
-    this.menu = this.add.container(690, 338).setDepth(30);
+    this.menu = this.add.container(MENU_X, MENU_Y).setDepth(30);
 
     const keyboard = this.input.keyboard;
     // Capture so arrows/Space drive the menu instead of scrolling the page.
@@ -441,12 +447,12 @@ export class BattleScene extends Phaser.Scene {
 
   private skillMenu(): MenuEntry[] {
     const energy = this.battle.player.energy;
-    return battleContent.player.skills.map((id) => {
-      const skill = battleContent.skills.find((candidate) => candidate.id === id);
-      if (!skill) throw new Error(`Unknown skill ${id}`);
+    // The battle's own list: the base skills plus spells unlocked in the Księga Słów (src/codex/book.ts).
+    const spellIds = new Set(unlockedSpells(gameStore.state).map((spell) => spell.id));
+    return this.battle.skills.map((skill) => {
       const cost = skill.cost ?? 0;
       return {
-        label: skill.name,
+        label: spellIds.has(skill.id) && bookReady() ? `${skill.name} · ${bookLabels.spellTag}` : skill.name,
         detail: `${damageTypeById.get(skill.type)?.name ?? ""} · ${cost}`,
         enabled: cost <= energy,
         run: () => this.chooseTarget((target) => this.submit({ kind: "skill", skillId: skill.id, target })),
@@ -483,7 +489,8 @@ export class BattleScene extends Phaser.Scene {
     this.menuEntries = entries;
     this.menuIndex = Math.max(0, entries.findIndex((entry) => entry.enabled));
     const height = 24 + entries.length * 30;
-    this.menu.add(this.add.rectangle(0, 0, 250, height, 0x10191c, 0.92).setOrigin(0).setStrokeStyle(2, 0xc3a97a));
+    const frame = this.add.rectangle(0, 0, 250, height, 0x10191c, 0.92).setOrigin(0).setStrokeStyle(2, 0xc3a97a);
+    this.menu.add(frame);
     this.menuTexts = entries.map((entry, index) => {
       const text = this.add
         .text(16, 12 + index * 30, entryText(entry), { fontFamily: FONT, fontSize: "17px", color: entry.enabled ? "#eaf3f3" : DIM })
@@ -497,6 +504,10 @@ export class BattleScene extends Phaser.Scene {
       this.menu.add(text);
       return text;
     });
+    // Long lists (Księga spells) grow upwards and wide labels widen the box, so it stays on screen.
+    const width = Math.max(250, ...this.menuTexts.map((text) => text.width + 52)); // + room for the "▶ " cursor
+    frame.setSize(width, height);
+    this.menu.setPosition(Math.min(MENU_X, this.scale.width - 8 - width), Math.min(MENU_Y, this.scale.height - 8 - height));
     this.menu.setVisible(true);
     this.setCursor(this.menuIndex);
   }

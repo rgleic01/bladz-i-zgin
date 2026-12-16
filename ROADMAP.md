@@ -132,9 +132,9 @@ and Area 2 on, lines may use masculine forms (*byłeś, sam, gotów*). **Main st
 variants. **Fetch/task quests** may have variants drawn per run. **Weles's narration** uses simple Polish.
 
 - [ ] **The letter** (§5.2, S): a key item from the start, ~120 words, each word blurred until its lemma is mastered; "List: 43%" in the inventory; the Area 4 lines stay locked until their story flag; the last word („synku”) clears last
-      → Plan: `docs/plans/letter-and-book.md`. Content skeleton: `content/letter.json` (`_spec`).
+      → Plan: `docs/plans/letter-and-book.md`. Code done: save v5 `codex` (words inscribed at box 3, sticky), `src/codex/letter.ts`, `LetterScene` (L, inventory row, toast, English-per-line setting; dev `?letter`). Hidden in play until `content/letter.json` has Rob's Polish (brief: `docs/plans/polish-brief-letter-book.md`); then add L to help.json and tick.
 - [ ] **Księga Słów** (§5.3, M): mastered words fill themed sets of 5–8; a full set unlocks a Zaklęcie (a battle skill or a passive)
-      → Plan: `docs/plans/letter-and-book.md`. Content skeleton: `content/book.json` (`_spec`).
+      → Code done: `src/codex/book.ts`, `BookScene` (K, inventory, toasts; dev `?book`), spells in the battle menu, passives in `effectiveStats`, `shieldHits` in the engine, leszy cap ≤ 80% with spells (`balance.test.ts`). Hidden until `content/book.json` has Rob's sets; then add K to help.json and tick. Area 1 passives should avoid defence (+1 defence alone takes the leszy from 47% to 92%).
 - [ ] **Area-scoped creatures** (§6, S): creature items and lines get an `area` field; the creature-slot test runs per area
 - [ ] **Level-up perks** (§5.1, S): every 2 levels, choose 1 of 2 perks (e.g. +1 candle per trial, +10% damage against shields)
 - [ ] **Weles's bargain** (§5.8, S): on death, pass the Nawia trial for free by giving up one mastered word: it drops back in spaced repetition and blurs again in the letter and the Księga

@@ -147,6 +147,11 @@ export class Battle {
   private finished: BattleOutcome | undefined;
   private rewards?: Pick<BattleResult, "xp" | "gold" | "loot">;
 
+  /** The player's skills in this battle (base skills plus unlocked spells). */
+  get skills(): readonly AttackDef[] {
+    return this.setup.player.skills;
+  }
+
   constructor(setup: BattleSetup, rng: Rng = Math.random) {
     if (setup.enemies.length === 0) throw new Error("A battle needs at least one enemy.");
     this.setup = setup;

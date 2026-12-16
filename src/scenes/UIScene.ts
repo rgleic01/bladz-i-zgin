@@ -5,6 +5,8 @@ import { SceneKey } from "./keys";
 import { gameStore } from "../state/store";
 import { letter, letterLemmas } from "../codex/letter";
 import { letterReady } from "./LetterScene";
+import { bookLabels, bookSets, bookView } from "../codex/book";
+import { bookReady } from "./BookScene";
 
 /**
  * HUD drawn above the World at screen scale (its camera is not zoomed).
@@ -70,13 +72,21 @@ export class UIScene extends Phaser.Scene {
   /** A toast when a newly inscribed word clears something in the letter. */
   private watchCodex(): void {
     const letterWords = letterLemmas(letter);
+    const bookWords = new Set(bookSets.flatMap((set) => set.words));
     let known = new Set(Object.keys(gameStore.state.codex.inscribed));
     const unsubscribe = gameStore.subscribe((state) => {
       const now = Object.keys(state.codex.inscribed);
       const added = now.filter((lemma) => !known.has(lemma));
       known = new Set(now);
-      if (letterReady() && added.some((lemma) => letterWords.has(lemma)) && !this.pending.includes(letter.labels.toast)) {
-        this.pending.push(letter.labels.toast);
+      const queue = (text: string): void => {
+        if (!this.pending.includes(text)) this.pending.push(text);
+      };
+      if (added.length === 0) return;
+      if (letterReady() && added.some((lemma) => letterWords.has(lemma))) queue(letter.labels.toast);
+      if (bookReady() && added.some((lemma) => bookWords.has(lemma))) {
+        queue(bookLabels.newWord);
+        // A set whose last word just came in: its spell is unlocked.
+        if (bookView(state).some((view) => view.complete && view.set.words.some((lemma) => added.includes(lemma)))) queue(bookLabels.unlocked);
       }
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, unsubscribe);

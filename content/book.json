@@ -19,7 +19,8 @@
       "spell.kind 'skill': added to the player's battle skills. skill.type is a damage type id from battle.json; power and cost as in battle.json skills; shieldHits (default 1) = shield points one hit removes.",
       "spell.kind 'passive': bonus uses the item 'bonus' shape (maxHp, attack, defence, speed), added to effective stats.",
       "Set and spell ids are ASCII kebab-case; spell ids must not clash with battle.json skill ids.",
-      "The numbers below are placeholders; balance.test.ts will cap the leszy win rate with every Area 1 spell unlocked."
+      "The numbers below are placeholders; balance.test.ts will cap the leszy win rate with every Area 1 spell unlocked.",
+      "Area 1 passives: avoid defence (+1 defence alone takes the leszy fight from 47% to 92%); maxHp is the safe choice."
     ],
     "labels": {
       "title": "the book's name, „Księga Słów” (WORLD_PLAN), on the panel heading",
@@ -70,7 +71,7 @@
         "name": "TODO_PL",
         "nameEn": "TODO_EN",
         "kind": "passive",
-        "bonus": { "defence": 1 },
+        "bonus": { "maxHp": 4 },
         "lore": "TODO_PL"
       }
     }

@@ -258,3 +258,26 @@
 .letter-gloss strong { color: var(--gold); }
 .letter-setting { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
 @keyframes letter-clear { from { filter: blur(4px); opacity: 0.3; } to { filter: none; opacity: 1; } }
+
+/* Księga Słów (BookScene). */
+.book-sets { display: grid; gap: 12px; }
+.book-set { padding: 12px 14px; border: 1px solid var(--line, #31474d); border-radius: 4px; }
+.book-set.complete { border-color: var(--gold); }
+.book-set.new { box-shadow: 0 0 14px rgba(232, 164, 23, 0.5); }
+.book-set-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.book-set-head h3 { margin: 0; font-size: 18px; }
+.book-set-head small, .book-spell small { color: var(--muted); font-weight: 400; }
+.book-progress { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+.book-words { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; list-style: none; }
+.book-word { display: grid; gap: 2px; min-width: 84px; padding: 6px 8px; border: 1px solid var(--line, #31474d); border-radius: 3px; }
+.book-word small { color: var(--muted); font-size: 12px; }
+.book-word.unmet { opacity: 0.5; }
+.book-word.inscribed { border-color: rgba(232, 164, 23, 0.6); }
+.book-word.new strong { color: var(--gold); }
+.book-pips { display: flex; gap: 3px; }
+.book-pips span { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--muted); }
+.book-pips span.on { background: var(--gold); border-color: var(--gold); }
+.book-spell { display: grid; gap: 2px; padding-top: 8px; border-top: 1px dashed var(--line, #31474d); opacity: 0.6; }
+.book-spell.unlocked { opacity: 1; }
+.book-spell p { margin: 4px 0 0; font-size: 14px; }
+.book-effect { font-variant-numeric: tabular-nums; }

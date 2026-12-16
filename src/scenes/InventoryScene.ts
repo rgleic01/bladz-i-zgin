@@ -12,6 +12,8 @@ import { byCategory, categoryLabel } from "../progression/categories";
 import { SceneKey } from "./keys";
 import { letter, letterView } from "../codex/letter";
 import { letterReady } from "./LetterScene";
+import { bookLabels } from "../codex/book";
+import { bookReady } from "./BookScene";
 
 const labels = progressionLabels.inventory;
 
@@ -81,6 +83,18 @@ export class InventoryScene extends DomPanelScene {
           const returnTo = this.startData.returnTo;
           this.close();
           this.scene.launch(SceneKey.Letter, { returnTo });
+        }),
+      );
+      panel.append(row);
+    }
+    if (bookReady()) {
+      const row = el("div", "item-row book-row");
+      row.append(
+        el("strong", undefined, bookLabels.title),
+        actionButton(bookLabels.title, () => {
+          const returnTo = this.startData.returnTo;
+          this.close();
+          this.scene.launch(SceneKey.Book, { returnTo });
         }),
       );
       panel.append(row);
