@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import atmosphere from "../../content/atmosphere.json";
-import { tileableNoise } from "./atmosphere";
+import { tileableNoise } from "./noise";
 
 describe("atmosphere", () => {
   it("fog noise wraps at the edges, so the fog tiles without seams", () => {
