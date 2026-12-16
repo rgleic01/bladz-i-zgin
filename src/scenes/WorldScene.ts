@@ -11,6 +11,7 @@ import { bank as sideBank } from "../side/content";
 import { itemsNeeded } from "../side/trial";
 import type { TrialData } from "./TrialScene";
 import { effectiveStats } from "../progression/stats";
+import { playNow } from "../state/playClock";
 import { gameStore } from "../state/store";
 import { mapArea, worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
@@ -203,7 +204,7 @@ export class WorldScene extends Phaser.Scene {
       };
       // Nawia: Weles tests your listening, starting with words you recently missed.
       const rule = deathContent.trial.listening;
-      const items = pickNawiaItems(gameStore.state.words, Date.now(), sideBank, itemsNeeded(rule), Math.random);
+      const items = pickNawiaItems(gameStore.state.words, Date.now(), sideBank, itemsNeeded(rule), Math.random, playNow(gameStore));
       if (items.length < itemsNeeded(rule)) {
         wake(deathContent.labels.noTrial, settle("none"));
         return;
