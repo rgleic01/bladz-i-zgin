@@ -186,7 +186,9 @@ chests, notice-board readings, ~8 names of the dead, campfire talks for each act
 **relic gauntlet**. The six relics open the final place at the Zamek.
 
 **Area 2 groundwork (2026-12-16):** enemies + the Wodnik tuned for the hero + Jan (`balance.test.ts`, "Area 2"),
-first-draft map `bagna` (`scripts/maps/layouts.py`; kapliczka, stilt hamlet, mere, drowned chapel; atmosphere). Note: every
+first-draft map `bagna` (`scripts/maps/layouts.py`; kapliczka, stilt hamlet, mere, drowned chapel; atmosphere). Listening bank:
+format `dictation` (type what you hear, Polish letter buttons) and `lang` for the answer ramp are in; bank A part 1 (30 items) in
+`content/area2/listening/a.json`, voiced. Practice: school drills only draw from areas reached; dev route `?drill=<format>&area=<n>`. Note: every
 Area 2 fight is unwinnable alone, so the swamp's enemies must sit beyond where Jan is found (or the first stretch gets lighter
 ones). Still to come: Area 2's story quests, listening bank, creatures, chests, relic, gate (Próba trzcin), music.
 

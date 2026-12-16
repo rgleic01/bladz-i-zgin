@@ -13,13 +13,13 @@ Area 2 listening bank, file A (`content/area2/listening/a.json`), from the conte
 ## Steps
 - [x] Bank code: `dictation` format (diacritics count, case/punctuation don't; `accept`) and `lang` ("pl": no English help line under the prompt)
 - [x] Trial panel: dictation text field + Polish letter buttons + „Sprawdź”; no "show text" for dictation; school drill „Dyktando”
-- [x] School drills draw only from areas reached (`reachedArea`: flag a<N>-gate-passed), so Area 2 items don't leak into Area 1 practice
-- [x] Part 1 copied to `content/area2/listening/a.json`; validates, `npm test` passes
-- [ ] Polish check of part 1 (flag issues in `_note`, don't silently rewrite)
-- [ ] Try the dictation panel in the browser (school drill after `a1-gate-passed`, or a dev route)
-- [ ] Audio for the new lines (`npm run audio`), commit `public/audio/`
-- [ ] Tick progress in ROADMAP (Area 2 groundwork note)
-- [ ] When part 2 arrives: append items 31–60, revalidate, audio
+- [x] School drills draw only from areas reached (`reachedArea`: flag a<N>-gate-passed); drills with no items there are hidden
+- [x] Part 1 in `content/area2/listening/a.json` (30 items, unreviewed); Polish read through, nothing new to flag
+- [x] Checked in headless Chrome via dev route `?drill=dictation&area=2` (driver: playwright-core + system Chrome, in the scratchpad)
+- [x] Audio rendered (48 lines) and pushed in two batches (push limit), manifest last
+- [ ] When part 2 arrives (items 31–60, only an `items` array): append to a.json, `npm test`, `npm run audio`, push audio in batches < 900 KB
+- [ ] Then rounds 2–3 (b.json, c.json), round 4 creatures… (brief: `docs/plans/polish-brief-area2.md`)
 
 ## Notes
-- Dictation is not implemented anywhere yet (the gate rejects it too; only comments mention it).
+- The gate (`src/challenge/gate.ts`) still rejects `dictation` items; add it there when Area 2's gate (Próba trzcin) is built.
+- A drill with fewer items than a trial needs tops up with other formats (existing draw fallback); fine once the bank is full.
