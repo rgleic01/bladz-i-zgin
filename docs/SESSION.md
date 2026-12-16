@@ -18,13 +18,11 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
   to areas reached, dev route `?drill=<format>&area=<n>` (checked in headless Chrome: playwright-core + system Chrome).
 
 ## Next
-- [x] Round 2 part 1: `b.json` items 1–30 in, voiced, pushed (ids continue A's numbering; 11 overheard; difficulty 8/15/7).
-- [ ] Round 2 part 2: prompt given to Rob 2026-12-16; waiting. Needs: gist 4 (013–016), detail 4 (013–016), heard 3 (012–014),
-      response 3 (010–012), gap 3 (010–012), notSaid 2 (009–010), who 3 (008–010), tone 2 (007–008), sequence 2 (007–008),
-      dictation 4 (011–014); difficulty 7/15/8; ≥4 overheard.
+- [x] Round 2: bank B `b.json`, 60 items (unreviewed), voiced, pushed. Ids continue A's numbering (C continues from B: gist-017, detail-017, heard-015, response-013, gap-013, notSaid-011, who-011, tone-009, sequence-009, dict-015).
+- [ ] Round 3: bank C (`c.json`), two parts of 30; give Rob the prompt for part 1.
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
-- [ ] Later: round 3 (c.json), round 4 creatures, ... ; the gate must accept `dictation` when Próba trzcin is built.
+- [ ] Later: round 4 creatures, ... ; the gate must accept `dictation` when Próba trzcin is built.
 
 ## Notes
 - A drill with fewer items than a trial needs tops up with other formats (existing draw fallback); fine once the bank is full.
