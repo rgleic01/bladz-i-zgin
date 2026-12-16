@@ -64,6 +64,8 @@ export type PlayerSetup = {
   skills: AttackDef[];
   /** Consumables carried, with counts. */
   items: { def: ItemDef; count: number }[];
+  /** Level-up perks: extra damage (fractions) on weak hits / against broken enemies, extra healing from items. */
+  modifiers?: { weaknessDamage?: number; brokenDamage?: number; healing?: number };
 };
 
 export type BattleSetup = {
@@ -343,7 +345,8 @@ export class Battle {
         events.push({ type: "use", actor: "player", name: item.name });
         if (item.heal) {
           const before = this.playerHp;
-          this.playerHp = Math.min(player.maxHp, this.playerHp + item.heal);
+          const heal = Math.round(item.heal * (1 + (player.modifiers?.healing ?? 0)));
+          this.playerHp = Math.min(player.maxHp, this.playerHp + heal);
           events.push({ type: "heal", amount: this.playerHp - before, hp: this.playerHp });
         }
         if (item.energy) {
@@ -379,7 +382,9 @@ export class Battle {
     }
     const hits = Math.max(1, attack.hits ?? 1);
     for (let hit = 0; hit < hits && enemy.hp > 0; hit += 1) {
-      const amount = this.damage(attack.power + this.setup.player.attack, enemy.def.defence, {
+      const mods = this.setup.player.modifiers;
+      const bonus = 1 + (weak ? (mods?.weaknessDamage ?? 0) : 0) + (enemy.broken ? (mods?.brokenDamage ?? 0) : 0);
+      const amount = this.damage((attack.power + this.setup.player.attack) * bonus, enemy.def.defence, {
         weak,
         broken: enemy.broken,
         defending: false,

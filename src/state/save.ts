@@ -8,7 +8,7 @@
  *   3. add a test with a real-looking old save in save.test.ts.
  */
 
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 export const SAVE_KEY = "bladz-i-zgin:save";
 /** Keys used by the prototype and the first Vite builds (save versions 1–3). */
 export const LEGACY_KEYS = ["szlak-slow-v3", "szlak-slow-v2", "szlak-slow-v1"] as const;
@@ -69,6 +69,8 @@ export type SaveData = {
   flags: Record<string, boolean | number | string>;
   words: Record<string, WordMastery>;
   codex: Codex;
+  /** Level-up perks chosen: perk id → when (ms). src/progression/perks.ts. */
+  perks: Record<string, number>;
   /** Last kapliczka / position to respawn at; null = map default spawn. */
   location: { mapKey: string; x: number; y: number } | null;
   counters: { battlesWon: number };
@@ -88,6 +90,7 @@ export function newSave(now: number): SaveData {
     flags: {},
     words: {},
     codex: newCodex(),
+    perks: {},
     location: null,
     counters: { battlesWon: 0 },
     createdAt: now,
@@ -147,6 +150,8 @@ const MIGRATIONS: Record<number, Migration> = {
     }
     return { ...old, codex: { ...newCodex(), inscribed } };
   },
+  // v6 adds the chosen level-up perks.
+  5: (old) => ({ ...old, perks: {} }),
 };
 
 export class SaveError extends Error {}
@@ -234,6 +239,8 @@ function sanitize(value: Record<string, unknown>, now: number): SaveData {
   save.codex.letterSeenAt = count(codex.letterSeenAt, 0);
   save.codex.bookSeenAt = count(codex.bookSeenAt, 0);
   if (typeof codex.letterEnglish === "boolean") save.codex.letterEnglish = codex.letterEnglish;
+
+  for (const [id, at] of entries(value.perks)) if (id && isCount(at)) save.perks[id] = at;
 
   const location = value.location;
   if (isRecord(location) && typeof location.mapKey === "string" && isFiniteNumber(location.x) && isFiniteNumber(location.y)) {

@@ -1,3 +1,4 @@
+import { trialPerks } from "../progression/perks";
 import { burnCandle, playbackLabels, revealCost, showTextLabel, SLOW_RATE } from "../progression/candles";
 import { NoPolishVoiceError, speak, stopSpeaking } from "../audio/speech";
 import { bank } from "../side/content";
@@ -31,6 +32,8 @@ export type TrialData = PanelStartData & {
   freeText?: boolean;
   /** A lost trial ends; no second try (Nawia). */
   noRetry?: boolean;
+  /** Level-up perks (extra hearts, free text looks) count: creatures, chests and relic stages only, never Nawia or practice. */
+  perks?: boolean;
   /** Called after the player wins, before the win screen; returns the reward text to show. */
   onWin?: () => string | undefined;
   onDone: (outcome: TrialOutcome) => void;
@@ -59,6 +62,8 @@ export class TrialScene extends DomPanelScene<TrialData> {
   private showIntroText = false;
   private outcome: TrialOutcome = "left";
   private attempted = new Set<string>();
+  /** Free text looks left in this trial (perk "freeTranscript"). */
+  private freeReveals = 0;
 
   constructor() {
     super(SceneKey.Trial);
@@ -85,7 +90,9 @@ export class TrialScene extends DomPanelScene<TrialData> {
 
   private newTrial(data: TrialData): void {
     const source = data.items && this.attempted.size === 0 ? data.items : bank;
-    this.trial = startTrial(source, { hp: data.hp, hearts: data.hearts, draw: data.items ? {} : data.draw }, Math.random, this.attempted);
+    const perks = trialPerks(gameStore.state, data.perks === true && !data.freeText);
+    this.freeReveals = perks.freeReveals;
+    this.trial = startTrial(source, { hp: data.hp, hearts: data.hearts + perks.extraHearts, draw: data.items ? {} : data.draw }, Math.random, this.attempted);
     for (const item of this.trial.items) this.attempted.add(item.id);
   }
 
@@ -259,7 +266,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
   }
 
   private itemRevealCost() {
-    return revealCost(gameStore.state, { free: this.startData.freeText, penaltyAllowed: false });
+    return revealCost(gameStore.state, { free: this.startData.freeText || this.freeReveals > 0, penaltyAllowed: false });
   }
 
   /** Shows the Polish before answering: free in practice, else one candle; disabled without one. */
@@ -269,6 +276,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
       if (cost === "unavailable") return;
       phase.textShown = true;
       if (cost === "candle") burnCandle(gameStore);
+      else if (cost === "free" && !this.startData.freeText) this.freeReveals -= 1;
       this.rerender();
     }, { secondary: true, disabled: cost === "unavailable" });
   }

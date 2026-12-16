@@ -265,7 +265,8 @@ export class SideDirector {
   // ---- shared -------------------------------------------------------------------
 
   private trial(data: Omit<TrialData, "returnTo">): void {
-    this.scene.scene.launch(SceneKey.Trial, { ...data, returnTo: SceneKey.World });
+    // Creature, chest and relic trials: level-up perks (extra hearts, free text looks) apply.
+    this.scene.scene.launch(SceneKey.Trial, { ...data, perks: true, returnTo: SceneKey.World });
   }
 
   /** For the trial's win screen, which adds "Nagroda:" itself. */

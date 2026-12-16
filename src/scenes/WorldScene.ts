@@ -27,6 +27,7 @@ import { ASSET, PLAYER_FACINGS, type Facing } from "./BootScene";
 import { emit, on } from "./events";
 import { SceneKey } from "./keys";
 import { letterReady } from "./LetterScene";
+import { pendingOffer } from "../progression/perks";
 import { bookReady } from "./BookScene";
 
 /**
@@ -269,6 +270,9 @@ export class WorldScene extends Phaser.Scene {
     });
     // Keys released while an overlay had the keyboard would otherwise stay "down".
     this.events.on(Phaser.Scenes.Events.RESUME, () => keyboard.resetKeys());
+    // A level-up perk choice waits (after a battle or a quest panel closes, or on arrival).
+    this.events.on(Phaser.Scenes.Events.RESUME, () => this.offerPerks());
+    this.offerPerks();
 
     on(this, "dialogue:closed", (npcId) => {
       // Test wiring until NPCs and quests come from content in Phase 1:
@@ -396,6 +400,14 @@ export class WorldScene extends Phaser.Scene {
     const next: WorldStartData = { mapKey: info.target, from: this.mapKey, entry: info.entry };
     this.cameras.main.fadeOut(FADE_MS);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart(next));
+  }
+
+  /** Opens the perk choice if one waits and nothing else is open. Nothing while perks.json is a draft. */
+  private offerPerks(): void {
+    this.time.delayedCall(400, () => {
+      if (!this.scene.isActive() || this.scene.isActive(SceneKey.Dialogue) || document.body.classList.contains("challenge-open")) return;
+      if (pendingOffer(gameStore.state)) this.scene.launch(SceneKey.Perk, { returnTo: SceneKey.World });
+    });
   }
 
   private interact(): void {

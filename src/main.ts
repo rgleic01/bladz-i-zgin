@@ -16,6 +16,7 @@ import { BookScene } from "./scenes/BookScene";
 import { WelesBargainScene } from "./scenes/WelesBargainScene";
 import { deathContent } from "./death/content";
 import { bargainCandidates } from "./death/bargain";
+import { PerkScene } from "./scenes/PerkScene";
 import { SceneKey } from "./scenes/keys";
 import { ShopScene } from "./scenes/ShopScene";
 import { BankScene } from "./scenes/BankScene";
@@ -352,7 +353,7 @@ const gameInstance = new Phaser.Game({
   physics: { default: "arcade", arcade: { debug: false } },
   // Order = draw order: overlays last. Boot picks the first real scene.
   // Dev routes: ?world=<map-key> (start on that map), ?map (the prototype quest map), ?battle=<enemyId> (battle test),
-  // ?shop[=<shopId>], ?inventory, ?bank, ?letter, ?book and ?weles (open those panels over the start scene).
+  // ?shop[=<shopId>], ?inventory, ?bank, ?letter, ?book, ?weles and ?perks (open those panels over the start scene).
   scene: [
     new BootScene(bootTarget),
     new WorldMapScene(openQuest, openBattle),
@@ -373,6 +374,7 @@ const gameInstance = new Phaser.Game({
     LetterScene,
     BookScene,
     WelesBargainScene,
+    PerkScene,
   ],
 });
 // Dev-only handle for debugging in the browser console and automated checks.
@@ -414,4 +416,5 @@ gameInstance.events.once("ready", () => {
       onPaid: (lemma: string) => console.info("weles: paid", lemma),
     });
   }
+  else if (params.has("perks")) gameInstance.scene.start(SceneKey.Perk, {});
 });
