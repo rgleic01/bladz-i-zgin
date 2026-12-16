@@ -28,7 +28,12 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
       add afterQuest when the story quests exist), single line breaks kept in readings. Checked in headless Chrome.
       Not placed yet: the chest readings (inscription, chronicle, prayer: round 7 chest loot) and Jan's 3 notes (fixed
       places along his trail, round 8). notice-02 has a review `_note` (the „Wdowy nie poczekają” line).
-- [ ] Round 6: the gate „Próba trzcin”. Give Rob the prompt (brief §Round 6). Code: the gate must accept `dictation`.
+- [x] Round 6: gate „Próba trzcin” (`content/area2/gate.json`, unreviewed), on bagna's east exit after `a2-wodnik-defeated`.
+      Code: gates load per area (`area*/gate.json`), gate dictation items (`isGateAnswerCorrect`). Checked in headless Chrome
+      (open it with `game.scene.getScene("World").scene.launch("Challenge", {challengeId: "gate:a2-gate", returnTo: "World"})`;
+      the `?challenge=` dev route is broken: it waits for the old WorldMap scene). Pass line has a review `_note` („a nim”).
+- [ ] Round 7: relic gauntlet „Gliniany garnek” + chests. Give Rob the prompt (brief §Round 7). Chest loot should include
+      the chest readings (a2-r-inscription-01, chronicle-01, prayer-01); NOT Jan's notes (round 8).
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
 - [ ] Later: rounds 7–9 (relic and chests, quests and NPCs, review).
