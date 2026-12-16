@@ -18,8 +18,10 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
   to areas reached, dev route `?drill=<format>&area=<n>` (checked in headless Chrome: playwright-core + system Chrome).
 
 ## Next
-- [ ] Round 2: bank B (`b.json`), two parts of 30. Give Rob the prompt (model it on the part 2 prompt: exact format counts,
-      ids from 001, difficulty 15/30/15, ≥15 overheard, lang rule, topics not yet covered in a.json).
+- [x] Round 2 part 1: `b.json` items 1–30 in, voiced, pushed (ids continue A's numbering; 11 overheard; difficulty 8/15/7).
+- [ ] Round 2 part 2: prompt given to Rob 2026-12-16; waiting. Needs: gist 4 (013–016), detail 4 (013–016), heard 3 (012–014),
+      response 3 (010–012), gap 3 (010–012), notSaid 2 (009–010), who 3 (008–010), tone 2 (007–008), sequence 2 (007–008),
+      dictation 4 (011–014); difficulty 7/15/8; ≥4 overheard.
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
 - [ ] Later: round 3 (c.json), round 4 creatures, ... ; the gate must accept `dictation` when Próba trzcin is built.
