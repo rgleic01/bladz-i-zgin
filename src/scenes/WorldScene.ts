@@ -13,6 +13,7 @@ import type { TrialData } from "./TrialScene";
 import { effectiveStats } from "../progression/stats";
 import { playNow } from "../state/playClock";
 import { gameStore } from "../state/store";
+import { Atmosphere } from "../world/atmosphere";
 import { campfireLabels, dueTalk, markOffered, recordTalk, talkForm, type TalkOutcome } from "../party/campfire";
 import { mapArea, worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
@@ -87,6 +88,8 @@ export class WorldScene extends Phaser.Scene {
   private enemies?: WorldEnemies;
   /** Only on the prolog road. */
   private prolog?: PrologDirector;
+  /** Darkness, lights, fog and camera effects (content/atmosphere.json). */
+  private atmosphere?: Atmosphere;
 
   constructor() {
     super(SceneKey.World);
@@ -124,6 +127,7 @@ export class WorldScene extends Phaser.Scene {
     const player = this.physics.add.sprite(start.x, start.y, ASSET.playerSheet, 0);
     player.setDepth(100);
     player.setCollideWorldBounds(true);
+    this.atmosphere = new Atmosphere(this, this.mapKey, mapSize, player);
     // Smaller body at the feet so the player can slip past corners.
     player.body.setSize(10, 8).setOffset(3, 8);
     this.player = player;
@@ -337,8 +341,9 @@ export class WorldScene extends Phaser.Scene {
     });
   }
 
-  update(time: number): void {
+  update(time: number, delta: number): void {
     this.enemies?.update(time);
+    this.atmosphere?.update(time, delta);
     const player = this.player;
     const cursors = this.cursors;
     const wasd = this.wasd;

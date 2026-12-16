@@ -155,6 +155,7 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
 
 ## Phase 3: The look
 - [ ] Phaser FX: vignette, bloom on light sources, tilt-shift/bokeh, fog layers
+      → First pass 2026-12-16: `src/world/atmosphere.ts` + `content/atmosphere.json` (per map: darkness with lights cut out, additive glow, two drifting fog layers from generated noise, vignette + desaturation). Waiting on Rob's look before going further (bloom, tilt-shift, day/night).
 - [ ] 2D lighting: torches, candles, will-o'-wisps; day/night tint
 - [ ] Weather per area: mist, rain, snow
 - [ ] Battle backgrounds per biome; hit flashes, screen shake, break effect

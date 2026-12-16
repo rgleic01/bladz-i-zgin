@@ -1,0 +1,32 @@
+{
+  "_notes": [
+    "Per-map look (ROADMAP Phase 3): darkness with light cut out, warm glow on light sources, drifting fog, camera vignette and colour. src/world/atmosphere.ts.",
+    "darkness: 0 = none, 1 = black outside the lights. fog: 0 = none. vignette: 0 = none. saturation: −1 = grey, 0 = as drawn.",
+    "lights: tile coordinates (x, y) and a kind from `kinds`. Kind: radius in pixels, glow colour (only warm firelight is saturated; wisps are cold), flicker 0–1, drift = how far it wanders (pixels)."
+  ],
+  "kinds": {
+    "candle": { "radius": 30, "color": "#ffb04a", "glow": 0.55, "flicker": 0.18 },
+    "fire": { "radius": 52, "color": "#ff8a3d", "glow": 0.6, "flicker": 0.25 },
+    "window": { "radius": 22, "color": "#e8a417", "glow": 0.35, "flicker": 0.06 },
+    "wisp": { "radius": 22, "color": "#b8f0d0", "glow": 0.5, "flicker": 0.3, "drift": 14 }
+  },
+  "player": { "radius": 56 },
+  "maps": {
+    "village": {
+      "darkness": 0.32, "darknessColor": "#0b1418", "fog": 0.14, "vignette": 0.3, "saturation": -0.12,
+      "lights": [
+        { "x": 2, "y": 13, "kind": "candle" }, { "x": 4, "y": 13, "kind": "candle" },
+        { "x": 6, "y": 18, "kind": "fire" },
+        { "x": 27, "y": 12, "kind": "window" }, { "x": 9, "y": 11, "kind": "window" }, { "x": 18, "y": 11, "kind": "window" }
+      ]
+    },
+    "forest": {
+      "darkness": 0.42, "darknessColor": "#071013", "fog": 0.24, "vignette": 0.42, "saturation": -0.22,
+      "lights": [
+        { "x": 10, "y": 4, "kind": "candle" }, { "x": 12, "y": 4, "kind": "candle" },
+        { "x": 31, "y": 25, "kind": "wisp" }, { "x": 35, "y": 26, "kind": "wisp" }
+      ]
+    },
+    "prolog": { "darkness": 0.25, "darknessColor": "#101a1d", "fog": 0.3, "vignette": 0.45, "saturation": -0.3, "lights": [] }
+  }
+}
