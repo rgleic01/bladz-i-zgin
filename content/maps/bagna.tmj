@@ -355,6 +355,50 @@
        "value": "boss-wodnik"
       }
      ]
+    },
+    {
+     "height": 16,
+     "id": 11,
+     "name": "kanal",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 64
+    },
+    {
+     "height": 16,
+     "id": 12,
+     "name": "laka",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 416,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 13,
+     "name": "sadzawka",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 672,
+     "y": 160
+    },
+    {
+     "height": 16,
+     "id": 14,
+     "name": "trzciny",
+     "rotation": 0,
+     "type": "creature",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 336
     }
    ],
    "opacity": 1,
@@ -365,7 +409,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 11,
+ "nextobjectid": 15,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

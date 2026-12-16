@@ -279,7 +279,7 @@ BAGNA = {
     "palette": "forest",  # cold undergrowth, grey earth: the marsh reuses the forest's ground for now
     # Area 2 "Bagna" (WORLD_PLAN §3.2): west entrance from the forest, kapliczka (stone figure), a channel with a
     # bridge, the stilt hamlet (two huts, north), the mere, and the drowned chapel on an island (south-east),
-    # reached by a boardwalk where the Wodnik waits by his pots. Creatures, chests and the relic come with Area 2 content.
+    # reached by a boardwalk where the Wodnik waits by his pots. Chests and the relic come with Area 2 content.
     # 0         1         2         3         4
     # 012345678901234567890123456789012345678901234567
     "terrain": """
@@ -362,5 +362,10 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
         ("enemy", "topielica-brzeg", 30, 16, 1, 1, {"enemy": "topielica"}),
         ("enemy", "stary-utopiec-sadzawka", 33, 12, 1, 1, {"enemy": "stary-utopiec"}),
         ("enemy", "boss-wodnik", 40, 17, 1, 1, {"enemy": "boss-wodnik"}),
+        # Speaking creatures: 4 slots for 6 Area 2 creatures (content/area2/creatures.json), drawn per run.
+        ("creature", "kanal", 19, 4, 1, 1, {}),          # by the channel, south of the hamlet path
+        ("creature", "laka", 26, 8, 1, 1, {}),           # the meadow between the channel and the hamlet
+        ("creature", "sadzawka", 42, 10, 1, 1, {}),      # east of the mere
+        ("creature", "trzciny", 13, 21, 1, 1, {}),       # the south-west reeds
     ],
 }

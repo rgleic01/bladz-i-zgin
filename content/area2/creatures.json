@@ -1,0 +1,432 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 2 speaking creatures (schema: content/area1/SIDE.md). Three new (rusalka, dziwozona, wiedzma-z-trzcin) and three returning with their Area 1 ids (kikimora, boginka, licho); the returning ones recognise the player and get new lines. Their own items are in listening/creatures.json (a2-l-cr-<id>-NN).",
+    "hp 3–4, hearts 3; each creature has exactly 6 own items, so hp + hearts − 1 ≤ 6. formats and difficulty list what its own items use.",
+    "Rewards are a little above Area 1 (20–35 grosze, 25–40 XP, one or two items from content/items.json).",
+    "From Area 2 on, creatures may use masculine forms for the player (Słuchałeś, byłeś, będziesz miał). Folklore kept to well-attested details; the reed witch is the game's own figure and its lore says so.",
+    "Sprites: Rusałka Undead0 50 (pale long-haired maiden), Dziwożona Humanoid0 184 (hunched hooded hag), Wiedźma z trzcin Humanoid0 192 (leafy reed figure); the returning kikimora, boginka and licho keep their Area 1 sprites. None reuse an enemy or NPC frame.",
+    "4 creature slots on bagna for 6 creatures (scripts/maps/layouts.py), so a run never meets them all."
+  ],
+  "creatures": [
+    {
+      "id": "rusalka",
+      "name": "Rusałka",
+      "nameEn": "the drowned maiden",
+      "sprite": {
+        "sheet": "Characters/Undead0.png",
+        "frame": 50
+      },
+      "voice": "creature",
+      "maps": [
+        "bagna"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "tone",
+        "heard",
+        "gist",
+        "gap",
+        "dictation",
+        "notSaid"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "water",
+        "night",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Cicho… Słyszysz? To ja śpiewam. Chodź bliżej, nad samą wodę.",
+          "en": "Hush… Do you hear? That's me singing. Come closer, right down to the water."
+        },
+        {
+          "voice": "creature",
+          "text": "Posłuchaj mojej piosenki do końca. Jeśli zrozumiesz każde słowo, puszczę cię. Jeśli nie… zatańczysz ze mną.",
+          "en": "Listen to my song to the end. If you understand every word, I'll let you go. If not… you'll dance with me."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Słuchałeś i nie poszedłeś za głosem. Rzadki z ciebie człowiek. Idź, zanim zmienię zdanie.",
+          "en": "You listened and didn't follow the voice. You're a rare one. Go, before I change my mind."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Ładnie tańczysz… Szkoda, że tak krótko. Wróć, kiedy księżyc będzie pełny.",
+          "en": "You dance nicely… Pity it's so short. Come back when the moon is full."
+        }
+      ],
+      "reward": {
+        "money": 30,
+        "xp": 35,
+        "items": [
+          {
+            "item": "mosiezny-pierscien",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "Rusałki are water spirits of Slavic folklore, often said to be the souls of young women who drowned or died before their weddings. On summer nights they sing and dance by the water and lure young men, who may be drawn into the dance until they die or are pulled under.",
+      "_note": "Her lines may be voiced half-sung. The bride who drowned before her wedding is the common Slavic picture; regional versions differ.",
+      "reviewed": false
+    },
+    {
+      "id": "dziwozona",
+      "name": "Dziwożona",
+      "nameEn": "the changeling hag",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 184
+      },
+      "voice": "creature",
+      "maps": [
+        "bagna"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "who",
+        "response",
+        "tone",
+        "detail",
+        "dictation",
+        "sequence"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "family",
+        "creature",
+        "night"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Patrzcie, kto przyszedł. Chłop. Szkoda, wolę matki: one tak ładnie płaczą.",
+          "en": "Look who's come. A man. Pity, I prefer mothers: they cry so prettily."
+        },
+        {
+          "voice": "creature",
+          "text": "Odpowiadaj szybko. Jak się pomylisz, dam ci do noszenia moje dziecko. Ciężkie jest, oj, ciężkie.",
+          "en": "Answer quickly. If you get it wrong, I'll give you my baby to carry. It's heavy, oh, it's heavy."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Hm. Bystry jesteś, jak na chłopa. Idź. Ale kołyski w tej osadzie i tak są moje.",
+          "en": "Hm. Sharp, for a man. Go. But the cradles in this hamlet are mine all the same."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Ha! Nawet matka lepiej by słuchała. Zmykaj, zanim ci coś podmienię.",
+          "en": "Ha! Even a mother would listen better. Off with you, before I swap something of yours."
+        }
+      ],
+      "reward": {
+        "money": 30,
+        "xp": 35,
+        "items": [
+          {
+            "item": "woskowy-amulet",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The dziwożona (also called mamuna) is a wild woman of Polish and Slovak folklore who lives in forests, marshes and by water. She was feared for stealing unbaptised babies and leaving her own misshapen child, a changeling (odmieniec), in their place.",
+      "reviewed": false
+    },
+    {
+      "id": "wiedzma-z-trzcin",
+      "name": "Wiedźma z trzcin",
+      "nameEn": "the reed witch",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 192
+      },
+      "voice": "creature",
+      "maps": [
+        "bagna"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "notSaid",
+        "heard",
+        "gap",
+        "response",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "creature",
+        "trade",
+        "rumour"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Chcesz coś wiedzieć? Wszyscy, którzy tu przychodzą, czegoś chcą.",
+          "en": "You want to know something? Everyone who comes here wants something."
+        },
+        {
+          "voice": "creature",
+          "text": "Ja też coś chcę. Zagadka za zagadkę, sekret za sekret. Słuchaj dobrze, bo powtarzam tylko raz… no, może dwa.",
+          "en": "I want something too. A riddle for a riddle, a secret for a secret. Listen well, because I only say it once… well, maybe twice."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Dobrze. Masz uszy i głowę. Weź to i pamiętaj: nic za darmo.",
+          "en": "Good. You've got ears and a head. Take this, and remember: nothing is free."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Za mało słuchasz, za dużo chcesz. Wróć, kiedy będziesz miał czym zapłacić.",
+          "en": "You listen too little and want too much. Come back when you have something to pay with."
+        }
+      ],
+      "reward": {
+        "money": 35,
+        "xp": 40,
+        "items": [
+          {
+            "item": "srebrny-denar",
+            "count": 2
+          }
+        ]
+      },
+      "lore": "The reed witch is the game's own figure, built on the marsh witches and wise women of Slavic tales who sell knowledge for a price. In folk belief a witch could take something you can't see, such as a cow's milk or a household's luck, in return for her help.",
+      "_note": "Not a named figure of Polish folklore; the lore says so. „powtarzam tylko raz… no, może dwa” nods to the replay button.",
+      "reviewed": false
+    },
+    {
+      "id": "kikimora",
+      "name": "Kikimora",
+      "nameEn": "the Kikimora",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 168
+      },
+      "voice": "creature",
+      "maps": [
+        "bagna"
+      ],
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "sequence",
+        "heard",
+        "notSaid",
+        "detail",
+        "gist",
+        "dictation"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "tags": [
+        "creature",
+        "work",
+        "marsh"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty? Tutaj pytania są trudniejsze… Siadaj na kępie, tylko nie zamocz mi przędzy.",
+          "en": "You again? The questions are harder here… Sit on the tussock, just don't get my yarn wet."
+        },
+        {
+          "voice": "creature",
+          "text": "Przeniosłam się na bagna. Tutaj zamiast przędzy plączę ludziom sieci. Słuchaj, co ci opowiem.",
+          "en": "I've moved to the marshes. Here, instead of yarn, I tangle people's nets. Listen to what I'll tell you."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Znowu wszystko po kolei! Ty mi chyba plączesz szyki. Masz, weź coś na drogę.",
+          "en": "Everything in order again! You must be tangling up my plans. Here, take something for the road."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Poplątane, poplątane! Na bagnach plącze się łatwiej niż w lesie. Idź, póki widzisz drogę.",
+          "en": "Tangled, tangled! In the marshes things tangle more easily than in the forest. Go, while you can still see the road."
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "xp": 25,
+        "items": [
+          {
+            "item": "nalewka",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The kikimora is a female spirit of Slavic folklore who spins and tangles thread at night and troubles sleepers. Some tales keep her behind the stove, others in the marshes, where she is at home among reeds and nets.",
+      "_note": "„plątać komuś szyki” (to thwart someone's plans, lit. tangle their ranks) is an idiom, a pun on her tangling. [Code session review] (1) The standard idioms are „(po)krzyżować komuś szyki” or „pomieszać komuś szyki”; „plątać szyki” is not a set phrase, so the pun may just sound wrong. (2) Intro 1 says „nie zamocz mi przędzy”, but intro 2 and a2-l-cr-kikimora-02 say she has no yarn on the marsh: one of them should change.",
+      "reviewed": false
+    },
+    {
+      "id": "boginka",
+      "name": "Boginka",
+      "nameEn": "the river spirit",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 145
+      },
+      "voice": "creature",
+      "maps": [
+        "bagna"
+      ],
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "response",
+        "detail",
+        "who"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "tags": [
+        "water",
+        "creature",
+        "family"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "To znowu ty? Tutaj, na bagnach, pytania są trudniejsze. Woda stoi i każde słowo słychać dwa razy.",
+          "en": "You again? Here in the marshes the questions are harder. The water stands still and every word is heard twice."
+        },
+        {
+          "voice": "creature",
+          "text": "Nad rzeką byłeś grzeczny. Zobaczymy, czy tutaj też będziesz.",
+          "en": "At the river you were polite. We'll see if you are here too."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Grzeczny, tak jak pamiętam. Woda i tutaj cię nie weźmie. Idź.",
+          "en": "Polite, just as I remember. The water won't take you here either. Go."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Źle… Tutaj woda jest głębsza niż w rzece. Odejdź od brzegu i wróć, kiedy ochłoniesz.",
+          "en": "Wrong… Here the water is deeper than in the river. Step back from the shore and come back when you've cooled down."
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "xp": 25,
+        "items": [
+          {
+            "item": "rybia-luska",
+            "count": 2
+          }
+        ]
+      },
+      "lore": "Boginki are female water spirits of Polish folklore who live by rivers, lakes and marshes. At night they beat their washing with wooden bats, and they were feared for stealing newborns and leaving changelings in their place.",
+      "reviewed": false
+    },
+    {
+      "id": "licho",
+      "name": "Licho",
+      "nameEn": "the Licho",
+      "sprite": {
+        "sheet": "Characters/Elemental0.png",
+        "frame": 40
+      },
+      "voice": "creature",
+      "maps": [
+        "bagna"
+      ],
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "tone",
+        "notSaid",
+        "gist",
+        "gap"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "tags": [
+        "creature",
+        "rumour",
+        "marsh"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty? No to wiedz, że tutaj pytania są trudniejsze. A mówiłem, że pójdę za tobą.",
+          "en": "You again? Well, know that the questions are harder here. And I did say I'd follow you."
+        },
+        {
+          "voice": "creature",
+          "text": "Na bagnach jest mi dobrze. Mokro, ciemno i każdy się potyka. Słuchaj uważnie, bo dalej bardzo lubię kłamać.",
+          "en": "I like it in the marshes. Wet, dark, and everyone stumbles. Listen carefully, because I'm still very fond of lying."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Znowu przegrałem? Licho nie śpi, ale chyba się starzeje. Idź, tylko patrz pod nogi.",
+          "en": "Lost again? The Licho never sleeps, but it must be getting old. Go, just watch your step."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Słyszysz, ale dalej nie rozumiesz. Nic się nie zmieniło. Trochę nieszczęścia zostanie z tobą na dłużej.",
+          "en": "You hear, but you still don't understand. Nothing has changed. A little misfortune will stay with you a while longer."
+        }
+      ],
+      "reward": {
+        "money": 25,
+        "xp": 30,
+        "items": [
+          {
+            "item": "podkowa",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "Licho is the Slavic spirit of misfortune; the Polish saying „Licho nie śpi” (the Licho never sleeps) warns that bad luck is always waiting. East Slavic tales picture it as a one-eyed creature that follows its victims.",
+      "_note": "Reward is the lucky horseshoe (podkowa, a charm) as a joke from the spirit of bad luck; if a charm is too strong a duel reward, use srebrny-denar as in Area 1. The intro recalls its Area 1 lose line („pójdzie za tobą trochę nieszczęścia”).",
+      "reviewed": false
+    }
+  ]
+}
