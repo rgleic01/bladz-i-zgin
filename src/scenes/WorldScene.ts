@@ -308,6 +308,7 @@ export class WorldScene extends Phaser.Scene {
       if (quest && step) this.time.delayedCall(50, () => this.quests?.replay(quest, step));
     });
     keyboard.on("keydown-I", () => this.scene.launch(SceneKey.Inventory, { returnTo: SceneKey.World })); // inventory (progression)
+    keyboard.on("keydown-T", () => this.scene.launch(SceneKey.Stats, { returnTo: SceneKey.World })); // progress / stats
     keyboard.on("keydown-L", () => {
       if (letterReady()) this.scene.launch(SceneKey.Letter, { returnTo: SceneKey.World });
     });

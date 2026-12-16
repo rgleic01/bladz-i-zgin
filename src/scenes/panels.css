@@ -288,3 +288,14 @@
 .weles-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .weles-stakes { color: var(--gold); }
 
+
+/* Stats screen (StatsScene) */
+.stats-panel .stats-block { margin: 0.8rem 0 1rem; }
+.stats-panel h3 { margin: 0 0 0.3rem; }
+.stats-en { color: #8fa3a8; font-weight: normal; font-size: 0.8em; }
+.stats-facts { display: grid; grid-template-columns: max-content auto; gap: 0.2rem 1.2rem; margin: 0.3rem 0; }
+.stats-facts dd { margin: 0; font-family: Nunito, sans-serif; font-variant-numeric: tabular-nums; }
+.stats-chart { display: flex; align-items: flex-end; gap: 4px; height: 70px; padding: 4px; background: #0e1a1d; border: 1px solid #2c3d41; }
+.stats-bar { flex: 1; background: #e8a417; min-height: 2px; }
+.stats-bar.empty { background: #2a3a3d; }
+.stats-chart-label { margin: 0.5rem 0 0.2rem; font-size: 0.85em; color: #9bb9c3; }

@@ -17,6 +17,7 @@ import { WelesBargainScene } from "./scenes/WelesBargainScene";
 import { deathContent } from "./death/content";
 import { welesPrice, welesTakes } from "./death/bargain";
 import { PerkScene } from "./scenes/PerkScene";
+import { StatsScene } from "./scenes/StatsScene";
 import { SceneKey } from "./scenes/keys";
 import { ShopScene } from "./scenes/ShopScene";
 import { BankScene } from "./scenes/BankScene";
@@ -379,6 +380,7 @@ const gameInstance = new Phaser.Game({
     BookScene,
     WelesBargainScene,
     PerkScene,
+    StatsScene,
   ],
 });
 // Dev-only handle for debugging in the browser console and automated checks.
@@ -437,4 +439,5 @@ gameInstance.events.once("ready", () => {
     });
   }
   else if (params.has("perks")) gameInstance.scene.start(SceneKey.Perk, {});
+  else if (params.has("stats")) gameInstance.scene.start(SceneKey.Stats, {});
 });

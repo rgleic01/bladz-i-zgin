@@ -1,3 +1,4 @@
+import { recordAnswer } from "../../progression/answerLog";
 import { NoPolishVoiceError, speak, stopSpeaking } from "../../audio/speech";
 import { escapeHtml, shuffle } from "../../ui/html";
 import { glossaryLemmas } from "../../words/mapping";
@@ -15,6 +16,8 @@ type ListeningDuelOptions = {
   words?: {
     seen: (lemmas: string[]) => void;
     result: (lemmas: string[], correct: boolean) => void;
+    /** Every answer, for the stats (answerLog). */
+    answered?: (correct: boolean) => void;
   };
 };
 
@@ -52,6 +55,7 @@ export const listeningTask: TaskFactory = (encounterId, context) => {
     words: {
       seen: (lemmas) => recordSeen(context.store, lemmas),
       result: (lemmas, correct) => recordResult(context.store, lemmas, correct),
+      answered: (correct) => recordAnswer(context.store, "listen", correct),
     },
   });
   return { destroy: () => duel.destroy() };
@@ -203,6 +207,7 @@ export class ListeningDuel {
     this.isCorrect = answer === this.line.answer;
     this.hasAnswered = true;
     if (!this.isCorrect || !this.earlyTranscript) this.words?.result(this.lineLemmas, this.isCorrect);
+    this.words?.answered?.(this.isCorrect);
     if (this.isCorrect) {
       this.hp = Math.max(0, this.hp - (this.earlyTranscript ? CORRECT_DAMAGE / 2 : CORRECT_DAMAGE));
     } else {

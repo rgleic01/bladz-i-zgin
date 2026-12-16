@@ -18,6 +18,7 @@ export const SceneKey = {
   Book: "Book",
   WelesBargain: "WelesBargain",
   Perk: "Perk",
+  Stats: "Stats",
   /** Legacy quest-node map from the prototype; replaced by World in Phase 1. */
   WorldMap: "WorldMap",
 } as const;

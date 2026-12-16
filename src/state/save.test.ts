@@ -186,6 +186,34 @@ describe("migrations", () => {
     expect(save.flags["weles-debt:a1"]).toBe(1);
   });
 
+  it("migrates a v8 save to an empty answer log, keeping the party", () => {
+    const v8 = {
+      ...JSON.parse(JSON.stringify(newSave(NOW))),
+      version: 8,
+      party: { members: ["jan"], trust: { jan: 2 }, talks: { "jan-01": NOW }, lastTalkPlayMs: 60_000 },
+      counters: { battlesWon: 3, playMs: 900_000 },
+    };
+    delete v8.answers;
+    const save = migrate(v8, NOW);
+    expect(save.version).toBe(SAVE_VERSION);
+    expect(save.answers).toEqual({});
+    expect(save.party).toEqual(v8.party);
+  });
+
+  it("keeps valid answer days and repairs broken ones", () => {
+    const damaged = {
+      ...newSave(NOW),
+      answers: {
+        "2026-12-15": { listen: { right: 3, total: 4 }, read: { right: 9, total: 2 } },
+        "yesterday": { listen: { right: 1, total: 1 } },
+        "2026-12-16": "x",
+      },
+    };
+    expect(migrate(JSON.parse(JSON.stringify(damaged)), NOW).answers).toEqual({
+      "2026-12-15": { listen: { right: 3, total: 4 }, read: { right: 2, total: 2 } },
+    });
+  });
+
   it("keeps a valid party and repairs a broken one", () => {
     const damaged = {
       ...newSave(NOW),

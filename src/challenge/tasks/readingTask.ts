@@ -1,3 +1,4 @@
+import { recordAnswer } from "../../progression/answerLog";
 import { isQuestDone } from "../../state/selectors";
 import { escapeHtml, escapeRegExp, shuffle } from "../../ui/html";
 import { glossaryLemma, glossaryLemmas, questionLemmas, untestedOutcome } from "../../words/mapping";
@@ -121,6 +122,7 @@ export const readingTask: TaskFactory = (questId, context) => {
         });
 
         recordResult(ctx.store, questionLemmas(current.glossary, question), correct);
+        recordAnswer(ctx.store, "read", correct);
         if (correct) {
           button.classList.add("correct");
           ctx.grant({ xp: firstAttempt ? XP_FIRST_TRY_ANSWER : XP_REPEAT_ANSWER });

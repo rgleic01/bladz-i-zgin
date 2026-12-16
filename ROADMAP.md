@@ -202,7 +202,8 @@ in the same item.** Each item gets a data field for its answer language (Polish 
 - [ ] Adaptive difficulty (two correct answers in a row → harder variant; two wrong → easier)
 - [ ] Bestiary (creature lore in Polish to read)
 - [ ] Hide the DawnLike "Platino" sprite somewhere in the game as an easter egg (license request, see CREDITS.md)
-- [ ] Stats screen: listening accuracy over time, words mastered
+- [x] Stats screen: listening accuracy over time, words mastered
+      → T opens „Postępy” (`StatsScene`, dev `?stats`): listening and reading accuracy (14-day chart, last 7 days, all time), words met/mastered/inscribed/due, play time. Answers logged per day by skill from save v9 (`src/progression/answerLog.ts`); earlier answers weren't logged. Labels in `content/stats.json` are Claude's Polish, unreviewed.
 - [ ] Settings: text speed, volume (no gender setting: the player is Mieszko, male)
 
 ---

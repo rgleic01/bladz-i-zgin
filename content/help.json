@@ -29,6 +29,7 @@
         { "keys": "I", "text": "Ekwipunek", "en": "Inventory" },
         { "keys": "L", "text": "List od matki", "en": "Your mother's letter" },
         { "keys": "K", "text": "Księga Słów", "en": "The Book of Words" },
+        { "keys": "T", "text": "Postępy: słuchanie, czytanie, słowa", "en": "Progress: listening, reading, words", "_note": "Unreviewed (Claude)." },
         { "keys": "H", "text": "Pomoc", "en": "This help" },
         { "keys": "M", "text": "Włączanie i wyłączanie dźwięku", "en": "Sound on or off" },
         { "keys": "Esc", "text": "Zamknięcie okna", "en": "Close a window" }

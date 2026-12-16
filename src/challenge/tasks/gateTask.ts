@@ -1,3 +1,4 @@
+import { recordAnswer } from "../../progression/answerLog";
 import { NoPolishVoiceError, speak, stopSpeaking } from "../../audio/speech";
 import { itemById } from "../../battle/content";
 import { playbackLabels, SLOW_RATE } from "../../progression/candles";
@@ -320,6 +321,7 @@ class GateTask {
     screen.chosen = answer;
     this.results[screen.index] = correct;
     if (item.words.length) recordResult(this.context.store, item.words, correct);
+    if (item.type === "listening") recordAnswer(this.context.store, "listen", correct);
     stopSpeaking();
     this.playToken += 1;
     this.speaking = false;

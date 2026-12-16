@@ -1,3 +1,4 @@
+import { recordAnswer } from "../progression/answerLog";
 import { encounters } from "../challenge/content";
 import type { EncounterLine } from "../challenge/listeningTypes";
 import { ListeningDuel } from "../challenge/tasks/ListeningDuel";
@@ -57,6 +58,7 @@ export const nawiaTask: TaskFactory = (_contentId, context) => {
     words: {
       seen: (lemmas) => recordSeen(context.store, lemmas),
       result: (lemmas, correct) => recordResult(context.store, lemmas, correct),
+      answered: (correct) => recordAnswer(context.store, "listen", correct),
     },
   });
   return { destroy: () => duel.destroy() };

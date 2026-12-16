@@ -1,0 +1,40 @@
+{
+  "_notes": [
+    "Labels for the stats screen (T). Polish written by Claude, unreviewed: check the wording. Each label has its English under `en`."
+  ],
+  "reviewed": false,
+  "labels": {
+    "title": "Postępy",
+    "listening": "Słuchanie",
+    "reading": "Czytanie",
+    "last7": "ostatnie 7 dni",
+    "allTime": "od początku",
+    "chart": "Ostatnie 14 dni",
+    "noAnswers": "jeszcze brak odpowiedzi",
+    "answers": "odpowiedzi",
+    "words": "Słowa",
+    "wordsMet": "poznane",
+    "wordsMastered": "opanowane",
+    "wordsDue": "do powtórki",
+    "inscribed": "w liście i Księdze",
+    "playTime": "Czas gry",
+    "battlesWon": "Wygrane walki"
+  },
+  "en": {
+    "title": "Progress",
+    "listening": "Listening",
+    "reading": "Reading",
+    "last7": "last 7 days",
+    "allTime": "all time",
+    "chart": "Last 14 days",
+    "noAnswers": "no answers yet",
+    "answers": "answers",
+    "words": "Words",
+    "wordsMet": "met",
+    "wordsMastered": "mastered",
+    "wordsDue": "due for review",
+    "inscribed": "in the letter and the Księga",
+    "playTime": "Play time",
+    "battlesWon": "Battles won"
+  }
+}

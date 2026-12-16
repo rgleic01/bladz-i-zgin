@@ -8,7 +8,7 @@
  *   3. add a test with a real-looking old save in save.test.ts.
  */
 
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 export const SAVE_KEY = "bladz-i-zgin:save";
 /** Keys used by the prototype and the first Vite builds (save versions 1–3). */
 export const LEGACY_KEYS = ["szlak-slow-v3", "szlak-slow-v2", "szlak-slow-v1"] as const;
@@ -64,6 +64,11 @@ export type Party = {
   lastTalkPlayMs: number;
 };
 
+/** Right and total answers. */
+export type Tally = { right: number; total: number };
+/** One day's answers by skill (src/progression/answerLog.ts), for the stats screen. */
+export type DayAnswers = { listen: Tally; read: Tally };
+
 export type SaveData = {
   version: typeof SAVE_VERSION;
   player: {
@@ -86,6 +91,8 @@ export type SaveData = {
   /** Level-up perks chosen: perk id → when (ms). src/progression/perks.ts. */
   perks: Record<string, number>;
   party: Party;
+  /** Answers per local day ("YYYY-MM-DD"), by skill: listening accuracy over time. */
+  answers: Record<string, DayAnswers>;
   /** Last kapliczka / position to respawn at; null = map default spawn. */
   location: { mapKey: string; x: number; y: number } | null;
   counters: {
@@ -111,6 +118,7 @@ export function newSave(now: number): SaveData {
     codex: newCodex(),
     perks: {},
     party: newParty(),
+    answers: {},
     location: null,
     counters: { battlesWon: 0, playMs: 0 },
     createdAt: now,
@@ -180,6 +188,8 @@ const MIGRATIONS: Record<number, Migration> = {
   6: (old) => ({ ...old, counters: { ...(isRecord(old.counters) ? old.counters : {}), playMs: 0 } }),
   // v8 adds the party (companions, trust, campfire talks): nobody has joined yet.
   7: (old) => ({ ...old, party: newParty() }),
+  // v9 adds the per-day answer log; earlier answers weren't logged by skill, so it starts empty.
+  8: (old) => ({ ...old, answers: {} }),
 };
 
 export class SaveError extends Error {}
@@ -278,6 +288,16 @@ function sanitize(value: Record<string, unknown>, now: number): SaveData {
   for (const [id, trust] of entries(party.trust)) if (id && isCount(trust)) save.party.trust[id] = Math.floor(trust);
   for (const [id, at] of entries(party.talks)) if (id && isCount(at)) save.party.talks[id] = at;
   save.party.lastTalkPlayMs = count(party.lastTalkPlayMs, 0);
+
+  for (const [day, raw] of entries(value.answers)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !isRecord(raw)) continue;
+    const tally = (t: unknown): Tally => {
+      const rec = isRecord(t) ? t : {};
+      const total = Math.floor(count(rec.total, 0));
+      return { right: Math.min(total, Math.floor(count(rec.right, 0))), total };
+    };
+    save.answers[day] = { listen: tally(raw.listen), read: tally(raw.read) };
+  }
 
   const location = value.location;
   if (isRecord(location) && typeof location.mapKey === "string" && isFiniteNumber(location.x) && isFiniteNumber(location.y)) {

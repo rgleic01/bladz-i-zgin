@@ -1,3 +1,4 @@
+import { recordAnswer } from "../progression/answerLog";
 import { NoPolishVoiceError, speak, stopSpeaking } from "../audio/speech";
 import type { GlossaryEntry } from "../challenge/content";
 import type { Question, Reading, VoicedLine } from "../quests/content";
@@ -267,6 +268,9 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     phase.picked = option;
     const lemmas = questionLemmas(this.glossary(), question);
     if (lemmas.length) recordResult(gameStore, lemmas, right);
+    // Stats: a reading's questions count as reading, a voiced step's as listening.
+    const skill = this.startData.reading ? "read" : (this.startData.lines ?? []).length ? "listen" : undefined;
+    if (skill) recordAnswer(gameStore, skill, right);
     this.rerender();
   }
 

@@ -1,3 +1,4 @@
+import { recordAnswer } from "../progression/answerLog";
 import { trialPerks } from "../progression/perks";
 import { burnCandle, playbackLabels, revealCost, showTextLabel, SLOW_RATE } from "../progression/candles";
 import { NoPolishVoiceError, speak, stopSpeaking } from "../audio/speech";
@@ -149,6 +150,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
     // Switch phase before touching the store: a store change re-renders the panel.
     this.phase = { kind: "feedback", item, right, picked };
     recordResult(gameStore, glossaryLemmas(item.glossary), right);
+    recordAnswer(gameStore, "listen", right);
     this.rerender();
   }
 
