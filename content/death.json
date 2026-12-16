@@ -28,6 +28,27 @@
       ]
     }
   },
+  "bargain": {
+    "_spec": {
+      "what": "Weles's bargain (WORLD_PLAN §5.8): on death, before the trial, Weles offers to let the player skip it in exchange for one word they have mastered. The word blurs again in the letter, leaves its Księga set (a complete set loses its spell until the word is relearnt) and must be learnt again. Shown only once this block has no TODO_PL.",
+      "needed_from_rob": [
+        "offer: 2 voiced lines (voice 'creature'), simple Polish (A2–B1, Rob's rule for Weles): the offer itself, e.g. „Oddaj mi jedno słowo, a oddam ci sakiewkę.” (WORLD_PLAN), and a short warning that a given word is gone until learnt again.",
+        "taken: 1 voiced line after he takes the word: cold, satisfied.",
+        "en: an English translation for every line.",
+        "labels (Polish UI): trial = button 'take the trial', bargain = button 'give him a word', choose = heading over the word choices, inLetter = tag 'in the letter', inBook = tag 'in the Księga: {set}' ({set} is replaced by the set's name), breaksSpell = warning 'you lose the spell {spell}' ({spell} replaced), back = button back to the two choices, wokeUp = the notice after waking at the kapliczka."
+      ],
+      "constraints": ["Weles speaks in simple Polish.", "Address the player without gendered forms in past tense (Area 1 rule), or use masculine forms (the player is male)."],
+      "code_assumes": ["choices: how many inscribed words Weles offers (drawn at random); the player picks one. No bargain when the player has no inscribed word.", "The bargain counts as a passed trial: the player wakes at the kapliczka with everything."]
+    },
+    "reviewed": false,
+    "choices": 3,
+    "offer": [
+      { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" },
+      { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }
+    ],
+    "taken": [{ "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }],
+    "labels": { "trial": "TODO_PL", "bargain": "TODO_PL", "choose": "TODO_PL", "inLetter": "TODO_PL", "inBook": "TODO_PL", "breaksSpell": "TODO_PL", "back": "TODO_PL", "wokeUp": "TODO_PL" }
+  },
   "upiorEnemy": "upior",
   "labels": {
     "trialPassed": "Weles odsyła cię do świata żywych. Budzisz się przy kapliczce.",

@@ -5,6 +5,8 @@ import { speak } from "../audio/speech";
 import { deathContent } from "../death/content";
 import { readCorpse, recoverGold, settleDeath } from "../death/corpse";
 import { pickNawiaItems } from "../death/trial";
+import { bargainCandidates, bargainReady } from "../death/bargain";
+import type { WelesBargainData } from "./WelesBargainScene";
 import { bank as sideBank } from "../side/content";
 import { itemsNeeded } from "../side/trial";
 import type { TrialData } from "./TrialScene";
@@ -205,7 +207,25 @@ export class WorldScene extends Phaser.Scene {
           this.respawn([deathContent.labels.trialFailed, lost > 0 ? deathContent.labels.goldLost : ""].filter(Boolean).join(" "));
         },
       };
-      this.scene.launch(SceneKey.Trial, { ...trial, returnTo: SceneKey.World });
+      const startTrial = (): void => void this.scene.launch(SceneKey.Trial, { ...trial, returnTo: SceneKey.World });
+      // Weles's bargain: skip the trial by giving him one inscribed word (src/death/bargain.ts).
+      const bargain = deathContent.bargain;
+      const candidates = bargainReady(bargain) ? bargainCandidates(gameStore.state, bargain.choices, Math.random) : [];
+      if (!bargainReady(bargain) || candidates.length === 0) {
+        startTrial();
+        return;
+      }
+      const offer: Omit<WelesBargainData, "returnTo"> = {
+        content: bargain,
+        candidates,
+        onTrial: startTrial,
+        onPaid: () => {
+          if (this.leaving) return;
+          gameStore.update((state) => void settleDeath(state, "passed", { mapKey: this.mapKey, ...spot }));
+          this.respawn(bargain.labels.wokeUp);
+        },
+      };
+      this.scene.launch(SceneKey.WelesBargain, { ...offer, returnTo: SceneKey.World });
     });
 
     const camera = this.cameras.main;

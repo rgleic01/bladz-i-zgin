@@ -281,3 +281,10 @@
 .book-spell.unlocked { opacity: 1; }
 .book-spell p { margin: 4px 0 0; font-size: 14px; }
 .book-effect { font-variant-numeric: tabular-nums; }
+
+/* Weles's bargain (WelesBargainScene). */
+.weles-line { margin: 0 0 10px; font-size: 18px; font-style: italic; }
+.weles-line small { display: block; color: var(--muted); font-size: 14px; font-style: normal; }
+.weles-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.weles-stakes { color: var(--gold); }
+.weles-panel > .button.secondary { margin-top: 12px; }

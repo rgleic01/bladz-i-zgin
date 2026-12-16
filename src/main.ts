@@ -13,6 +13,9 @@ import { DialogueScene } from "./scenes/DialogueScene";
 import { InventoryScene } from "./scenes/InventoryScene";
 import { LetterScene } from "./scenes/LetterScene";
 import { BookScene } from "./scenes/BookScene";
+import { WelesBargainScene } from "./scenes/WelesBargainScene";
+import { deathContent } from "./death/content";
+import { bargainCandidates } from "./death/bargain";
 import { SceneKey } from "./scenes/keys";
 import { ShopScene } from "./scenes/ShopScene";
 import { BankScene } from "./scenes/BankScene";
@@ -349,7 +352,7 @@ const gameInstance = new Phaser.Game({
   physics: { default: "arcade", arcade: { debug: false } },
   // Order = draw order: overlays last. Boot picks the first real scene.
   // Dev routes: ?world=<map-key> (start on that map), ?map (the prototype quest map), ?battle=<enemyId> (battle test),
-  // ?shop[=<shopId>], ?inventory, ?bank, ?letter and ?book (open those panels over the start scene).
+  // ?shop[=<shopId>], ?inventory, ?bank, ?letter, ?book and ?weles (open those panels over the start scene).
   scene: [
     new BootScene(bootTarget),
     new WorldMapScene(openQuest, openBattle),
@@ -369,6 +372,7 @@ const gameInstance = new Phaser.Game({
     BankScene,
     LetterScene,
     BookScene,
+    WelesBargainScene,
   ],
 });
 // Dev-only handle for debugging in the browser console and automated checks.
@@ -400,4 +404,14 @@ gameInstance.events.once("ready", () => {
   else if (params.has("bank")) gameInstance.scene.start(SceneKey.Bank, {});
   else if (params.has("letter")) gameInstance.scene.start(SceneKey.Letter, {});
   else if (params.has("book")) gameInstance.scene.start(SceneKey.Book, {});
+  else if (params.has("weles") && deathContent.bargain) {
+    // Dev: Weles's bargain with the save's inscribed words; choices only log.
+    const candidates = bargainCandidates(gameStore.state, deathContent.bargain.choices, Math.random);
+    gameInstance.scene.start(SceneKey.WelesBargain, {
+      content: deathContent.bargain,
+      candidates,
+      onTrial: () => console.info("weles: trial"),
+      onPaid: (lemma: string) => console.info("weles: paid", lemma),
+    });
+  }
 });

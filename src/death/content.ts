@@ -1,6 +1,7 @@
 import deathJson from "../../content/death.json";
 import { enemyById } from "../battle/content";
 import type { BankLine } from "../side/listening";
+import type { BargainContent } from "./bargain";
 
 export type DeathContent = {
   trial: {
@@ -9,6 +10,7 @@ export type DeathContent = {
     hp: number;
     listening: { hp: number; hearts: number; intro: BankLine[]; win: BankLine[]; lose: BankLine[] };
   };
+  bargain?: BargainContent;
   upiorEnemy: string;
   labels: Record<"trialPassed" | "trialFailed" | "noTrial" | "goldRecovered" | "goldLost", string>;
 };
