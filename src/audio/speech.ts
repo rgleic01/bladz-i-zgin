@@ -1,3 +1,5 @@
+import { sound } from "./sound";
+
 type SpeakOptions = {
   rate: number;
   /** The line's voice from content (e.g. "old-woman"); picks the recording made in that voice. */
@@ -54,6 +56,7 @@ let currentAudio: HTMLAudioElement | undefined;
 
 /** Stops any line that is playing (audio file or browser speech). */
 export function stopSpeaking(): void {
+  sound.speechReset();
   currentAudio?.pause();
   currentAudio = undefined;
   window.speechSynthesis?.cancel();
@@ -108,7 +111,16 @@ export async function recordingFor(text: string, voice?: string): Promise<string
 }
 
 /** Plays a line: its recording from public/audio if there is one, else the browser's Polish voice. */
-export async function speak(text: string, { rate, voice }: SpeakOptions): Promise<void> {
+export async function speak(text: string, options: SpeakOptions): Promise<void> {
+  const token = sound.speechStart();
+  try {
+    await speakLine(text, options);
+  } finally {
+    sound.speechEnd(token);
+  }
+}
+
+async function speakLine(text: string, { rate, voice }: SpeakOptions): Promise<void> {
   const url = await recordingFor(text, voice);
   if (url) {
     try {

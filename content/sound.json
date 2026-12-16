@@ -1,0 +1,90 @@
+{
+  "_notes": [
+    "Music and ambience. `npm run music` renders every track below to public/music/ (looping MP3s, our own synthesis) and writes public/music/manifest.json; commit both. See docs/AUDIO.md.",
+    "Music tracks arrange a tune from content/music/tunes.json: each pass plays the whole tune once in one voice, then restBeats of drone only. Voices: fiddle, lowstrings, flute. Notes are scientific pitch names (G2, Eb3).",
+    "drum.hits: [beat within the bar, strength 0–1]. Fermatas in the tune are held longer, so drums suit tunes without fermatas mid-way.",
+    "Ambience tracks are layers of synthesized sound: wind, birds, owl, drips, bell. perMinute is an average; times are drawn from a fixed seed, so a render is repeatable.",
+    "maps: what plays on each Tiled map (key = map file name). battle: the default battle track, and per-enemy overrides (bosses). volume: the mix; duck = music and ambience level while a voiced line plays (listening first)."
+  ],
+  "tracks": {
+    "a1-village": {
+      "kind": "music",
+      "tune": "hej-wolki-moje",
+      "tempo": 54,
+      "passes": [
+        { "voice": "fiddle", "octave": 0, "gain": 0.55 },
+        { "voice": "flute", "octave": 0, "gain": 0.5 }
+      ],
+      "restBeats": 8,
+      "drone": { "notes": ["G2", "D3"], "gain": 0.22 },
+      "bell": { "note": "G3", "atBeats": [0], "gain": 0.18 },
+      "reverb": 0.45
+    },
+    "a1-forest": {
+      "kind": "music",
+      "tune": "wyrzundzaj-sie",
+      "tempo": 58,
+      "passes": [
+        { "voice": "flute", "octave": 0, "gain": 0.55 },
+        { "voice": "lowstrings", "octave": -1, "gain": 0.5 }
+      ],
+      "restBeats": 10,
+      "drone": { "notes": ["E2", "B2"], "gain": 0.25 },
+      "reverb": 0.55
+    },
+    "a1-battle": {
+      "kind": "music",
+      "tune": "panie-muzykancie",
+      "tempo": 176,
+      "passes": [
+        { "voice": "fiddle", "octave": 0, "gain": 0.55 },
+        { "voice": "fiddle", "octave": 1, "gain": 0.45 }
+      ],
+      "restBeats": 0,
+      "drone": { "notes": ["D3", "A3"], "gain": 0.2 },
+      "drum": { "beatsPerBar": 3, "hits": [[0, 1], [1, 0.45], [2, 0.6]], "gain": 0.7 },
+      "reverb": 0.25
+    },
+    "a1-boss": {
+      "kind": "music",
+      "tune": "bzicem-kunia",
+      "tempo": 84,
+      "passes": [
+        { "voice": "lowstrings", "octave": -1, "gain": 0.6 },
+        { "voice": "fiddle", "octave": 0, "gain": 0.5 }
+      ],
+      "restBeats": 2,
+      "drone": { "notes": ["C2", "G2", "Db3"], "gain": 0.24 },
+      "drum": { "beatsPerBar": 2, "hits": [[0, 1], [0.75, 0.35], [1, 0.8]], "gain": 0.8 },
+      "reverb": 0.35
+    },
+    "a1-village-amb": {
+      "kind": "ambience",
+      "seconds": 60,
+      "layers": [
+        { "type": "wind", "gain": 0.3, "low": 250, "high": 700 },
+        { "type": "birds", "perMinute": 9, "gain": 0.1 },
+        { "type": "bell", "note": "A3", "perMinute": 0.5, "gain": 0.09 }
+      ]
+    },
+    "a1-forest-amb": {
+      "kind": "ambience",
+      "seconds": 60,
+      "layers": [
+        { "type": "wind", "gain": 0.4, "low": 350, "high": 1100 },
+        { "type": "owl", "perMinute": 2, "gain": 0.12 },
+        { "type": "drips", "perMinute": 16, "gain": 0.06 },
+        { "type": "birds", "perMinute": 3, "gain": 0.06 }
+      ]
+    }
+  },
+  "maps": {
+    "village": { "music": "a1-village", "ambience": "a1-village-amb" },
+    "forest": { "music": "a1-forest", "ambience": "a1-forest-amb" }
+  },
+  "battle": {
+    "default": "a1-battle",
+    "enemies": { "boss-leszy": "a1-boss" }
+  },
+  "volume": { "music": 0.45, "ambience": 0.6, "duck": 0.3 }
+}

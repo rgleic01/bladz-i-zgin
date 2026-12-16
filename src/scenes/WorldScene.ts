@@ -1,5 +1,6 @@
 import { SideDirector, sideSheets } from "../world/SideDirector";
 import Phaser from "phaser";
+import { sound, tracksForMap } from "../audio/sound";
 import { speak } from "../audio/speech";
 import { deathContent } from "../death/content";
 import { readCorpse, recoverGold, settleDeath } from "../death/corpse";
@@ -101,6 +102,7 @@ export class WorldScene extends Phaser.Scene {
 
   create(): void {
     const { tilemap, collision, objects } = createTiledMap(this, this.mapKey);
+    sound.setScene(tracksForMap(this.mapKey));
 
     this.physics.world.setBounds(0, 0, tilemap.widthInPixels, tilemap.heightInPixels);
     const mapSize = { width: tilemap.widthInPixels, height: tilemap.heightInPixels };

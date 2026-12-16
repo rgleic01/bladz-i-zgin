@@ -180,6 +180,10 @@ make our own arrangements (see "How the music is made").
   „Pieśń o Świetle” sets our own six verses to it. Every area's music quotes fragments of it, and only
   the finale plays it whole, with all six areas' instruments together. Each relic, when picked up, plays
   its verse.
+- **Still needed:** reliable notation for „Bogurodzica” from a public-domain edition (no free
+  transcription was found online yet). Until then, Area 1's boss theme uses a forest tune.
+- **Area 1 (built):** four Kurpie tunes from Skierkowski's „Puszcza Kurpiowska w pieśni” (1928); see
+  CREDITS.md. Two more from the same set are kept for later („A chtóz tam puka”, „Niech Jezus Chrystus”).
 - **Area themes:** one traditional tune per area, from that region's folk music. 19th-century collections
   such as Oskar Kolberg's „Lud” are a good source of melodies, but take the *tune* only, never a modern
   edition's arrangement. Each choice gets a note in CREDITS.md saying where the melody comes from.

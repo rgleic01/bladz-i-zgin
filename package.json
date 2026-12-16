@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check": "npm test && npm run build",
-    "audio": "node scripts/audio/generate.mjs"
+    "audio": "node scripts/audio/generate.mjs",
+    "music": "node scripts/music/render.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

@@ -19,6 +19,7 @@ import { WorldScene } from "./scenes/WorldScene";
 import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan } from "./state/selectors";
 import { gameStore } from "./state/store";
 import { ensureRunSeed } from "./side/run";
+import { installSoundControls } from "./audio/soundControls";
 import { escapeHtml } from "./ui/html";
 import "./style.css";
 
@@ -320,6 +321,7 @@ renderQuestList();
 let worldMapScene: WorldMapScene | undefined;
 // Each new game (and an old save from before seeds) gets the seed that draws this run's side content.
 ensureRunSeed(gameStore);
+installSoundControls(gameStore);
 const params = new URLSearchParams(window.location.search);
 const worldParam = params.get("world");
 const battleParam = params.get("battle");

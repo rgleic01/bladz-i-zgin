@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "tracks": {
+  "a1-village": {
+   "file": "a1-village-723e0e43aa6c.mp3",
+   "seconds": 112.778
+  },
+  "a1-forest": {
+   "file": "a1-forest-3b3f3deeecb7.mp3",
+   "seconds": 107.586
+  },
+  "a1-battle": {
+   "file": "a1-battle-dc8bef07e7a8.mp3",
+   "seconds": 33.75
+  },
+  "a1-boss": {
+   "file": "a1-boss-8ff8b5976796.mp3",
+   "seconds": 41.714
+  },
+  "a1-village-amb": {
+   "file": "a1-village-amb-1734e16951aa.mp3",
+   "seconds": 60
+  },
+  "a1-forest-amb": {
+   "file": "a1-forest-amb-86860e9869fe.mp3",
+   "seconds": 60
+  }
+ }
+}

@@ -120,7 +120,8 @@ Death ("Zgiń")
       → 9 voices in `content/voices.json` (8 Chirp3-HD; creature = pitched-down Wavenet), approved by Rob by ear.
 - [x] Playback controls: replay, 0.75× speed, transcript (costs a candle)
       → Replay and „Wolniej” (0.75×, `content/playback.json`) in quests, trials and the gate. Showing the text before answering: free in the parish school; else burns a candle (`swieca`, kupiec 3 gr; `src/progression/candles.ts`); with none, quests charge the perfect bonus (listen steps now too, and replays from the quest log) and trials disable it. The gate never shows text before answering. TODO after Rob's review: candles in chest loot and as quest rewards.
-- [ ] Ambient sound + music per area; battle music. Music = our own arrangements of public-domain tunes, rendered by script (see `docs/WORLD_PLAN.md` §5); ambience synthesized or CC0
+- [x] Ambient sound + music per area; battle music. Music = our own arrangements of public-domain tunes, rendered by script (see `docs/WORLD_PLAN.md` §5); ambience synthesized or CC0
+      → Area 1 done: village and forest music + ambience, battle music, the Leszy's own theme, from four Kurpie folk tunes (Skierkowski 1928). `npm run music` (`scripts/music/`, `content/sound.json`, `content/music/tunes.json`; docs/AUDIO.md). Voiced lines duck the music; M mutes. Each new area adds its tracks to sound.json. TODO: notation for „Bogurodzica” (the leitmotif) from a public-domain edition.
 
 ## Phase 3: The look
 - [ ] Phaser FX: vignette, bloom on light sources, tilt-shift/bokeh, fog layers

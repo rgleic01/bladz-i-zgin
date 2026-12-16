@@ -47,3 +47,29 @@ change there re-renders all of that voice's lines on the next full run.
 
 If Google answers that API keys are not allowed for this API, the script needs a service
 account instead; ask for that change rather than loosening the key.
+
+# Music and ambience
+
+Music and ambience are synthesized by our own script, so there are no samples and no licences. Tunes are
+public-domain melodies stored as LilyPond notation in `content/music/tunes.json` (with their source).
+`content/sound.json` arranges them (voices, drone, drum, reverb), defines ambience layers (wind, birds, owl,
+drips, bell), and says what plays on each map and in battle (bosses can have their own track).
+
+```
+npm run music                          # render what changed, remove unused files
+npm run music -- --dry-run             # what would be rendered
+npm run music -- --only a1-boss --force   # render one track again
+```
+
+Needs `lame` (`brew install lame`). Output: looping MP3s in `public/music/` plus `manifest.json`
+(track id → file, exact loop length). File names hash the arrangement, the tune and the bitrate, so an
+edit renders only that track. Commit `public/music/` with the content change; pushes over about 1 MB
+fail here, so push large renders in batches under 900 KB, the manifest last.
+
+In the game (`src/audio/sound.ts`): sound starts on the first click or key press (browsers block it
+before that); maps crossfade; battles switch to battle music and back; every voiced line ducks music and
+ambience to `volume.duck` (listening first); **M** mutes (kept in the save flag `sound-muted`).
+
+To add a tune: paste a LilyPond melody in the subset `scripts/music/lily.mjs` reads (`\relative`, note
+names, octave marks, durations, dots, ties, `\times`, grace notes, `\fermata`), cite its source, and
+check `npm test` (every tune must parse).

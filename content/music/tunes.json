@@ -1,0 +1,39 @@
+{
+  "_notes": [
+    "Traditional Kurpie folk melodies (Puszcza Zielona), public domain. Transcribed by Fr. Władysław Skierkowski in „Puszcza Kurpiowska w pieśni”, part 1 (Płock, 1928); he died in 1941, so the transcriptions are public domain too.",
+    "Notation (LilyPond, \\relative) copied from the Polish Wikipedia article „Sześć pieśni kurpiowskich”, which quotes these six melodies from Skierkowski. Only the bare melodies are used; our arrangements are made by scripts/music (npm run music).",
+    "To add a tune: paste a LilyPond melody using the same subset (scripts/music/lily.mjs) and cite its source here."
+  ],
+  "tunes": {
+    "hej-wolki-moje": {
+      "title": "Hej, wółki moje",
+      "source": "Skierkowski 1928, no. 45, p. 39",
+      "lily": "\\relative c' {\\key g \\major \\time 3/4 \\tempo \"Largo\" 4 = 63 \\autoBeamOff d2 fis4 g4 b4 g4 c4 c4 a8[(g16 a16)] fis4 d2 g4 b4 b8[(c8)] d4 a8[(b8)] c8[(b8)] g2.\\fermata a4 d4.(cis8) d8[(a8)] b8[(fis8)] g4 c4 c4 a8[(g16 a16)] fis4 d2 fis8 g8 d'8[(b8)] c8 b8 g2\\fermata g8\\pp r8 \\bar \"|.\"}"
+    },
+    "a-chtoz-tam-puka": {
+      "title": "A chtóz tam puka",
+      "source": "Skierkowski 1928, no. 29, p. 28–29",
+      "lily": "\\relative c'' {\\key e \\major \\time 4/4 \\tempo \"Larghetto\" 4 = 96 \\autoBeamOff b4 b8 ais8 b4 fis4 e8 gis8 b8 a8 fis2 b4 b8 ais8 b4 fis4 e8 gis8 b8 a8 fis2 fis4 fis8 b8 a4 fis4 e8 dis8 e8 fis8 gis4 e4 fis4 fis8 gis8 a4 cis4 b8 ais8 b8 gis8 e4.\\fermata e8 \\bar \"|.\"}"
+    },
+    "niech-jezus-chrystus": {
+      "title": "Niech Jezus Chrystus",
+      "source": "Skierkowski 1928, no. 65, p. 51",
+      "lily": "\\relative c'' {\\key f \\major \\time 3/4 \\tempo \"Larghetto\" 4 = 96 \\autoBeamOff c4 d8 bes8 c8 a8 f8 f8 g8 bes8 a8 f8 c'4 d8 bes8 c8 a8 f8 f8 g8 bes8 a8 f8 c'4 c8 c8 c8 a8 bes8 c8 d2 c4 d8 bes8 a8 c8 g8 g16[(e16)] f2 \\bar \"|.\"}"
+    },
+    "bzicem-kunia": {
+      "title": "Bzicem kunia",
+      "source": "Skierkowski 1928, no. 39, p. 35",
+      "lily": "\\relative c'' {\\key c \\minor \\time 2/4 \\tempo \"Largo\" 4 = 46 \\autoBeamOff c16 [(bes)] g [(as] bes4) c \\acciaccatura d8 c8 [(bes16 c)] g8 bes4. c16 [(bes)] g [(as] bes4) c \\acciaccatura d8 c8 [(bes16 c)] g8 f4. \\fermata f4 g bes c8 [(bes)] c16 [(bes g as)] bes4 \\fermata c4. bes8 c8 [(g16 as)] bes4 g4. \\fermata g8 \\bar \"|.\"}"
+    },
+    "wyrzundzaj-sie": {
+      "title": "Wyrzundzaj się, dziwce moje",
+      "source": "Skierkowski 1928, no. 19, p. 23",
+      "lily": "\\relative c' {\\key e \\minor \\time 4/4 \\tempo \"Largo\" 4 = 69 d4 e4 g4 e4 b'8(g8) a2 \\times 2/3 {g8(a8 g8)} e1\\fermata g4 a8(g8) b4. e,8 a16(g8.) a2 g4 a2. r4 d,4 e4 g4 e4 b'8(g8) a4.(g16) a16 g8(e8) e1\\fermata \\bar \"|.\"}"
+    },
+    "panie-muzykancie": {
+      "title": "Panie muzykancie, prosim zagrać walca",
+      "source": "Skierkowski 1928, no. 17, p. 22",
+      "lily": "\\relative c'' {\\key c \\major \\time 3/4 \\tempo \"Presto\" 4 = 184 a4 g4 f4 a4 a4 g4 a4 g4 d4 g4 g4 f4 a4 g4 f4 a4 a4 g4 a4 g4 d4 g4 g4 f4 a2 g4 f4(g4) e4 d4(f4) g4 d4(f4) g4 a2 g4 f4(g4) d4 d4(f4 g4) f4 d2\\fermata \\bar \"|.\"}"
+    }
+  }
+}

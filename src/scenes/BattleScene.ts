@@ -1,5 +1,6 @@
 import { formatMoney } from "../ui/money";
 import Phaser from "phaser";
+import { sound } from "../audio/sound";
 import { battleContent, battleSpriteSheets, damageTypeById, itemById, type BattleLabels, type SpriteRef } from "../battle/content";
 import { Battle, type ActorRef, type BattleEvent, type PlayerAction } from "../battle/engine";
 import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit } from "../battle/session";
@@ -84,6 +85,8 @@ export class BattleScene extends Phaser.Scene {
   create(): void {
     useNearestFilter(this, battleSpriteSheets());
     if (this.data_.returnTo) this.scene.pause(this.data_.returnTo);
+    sound.enterBattle(this.data_.enemyId);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sound.leaveBattle());
 
     ensureStarterKit(gameStore);
     this.battle = new Battle(buildBattleSetup(this.data_.enemyId, gameStore.state));

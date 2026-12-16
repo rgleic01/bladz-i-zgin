@@ -28,6 +28,7 @@
         { "keys": "Q", "text": "Dziennik zadań", "en": "Quest log" },
         { "keys": "I", "text": "Ekwipunek", "en": "Inventory" },
         { "keys": "H", "text": "Pomoc", "en": "This help" },
+        { "keys": "M", "text": "Wyciszenie dźwięku", "en": "Mute or unmute sound", "_note": "New, not yet reviewed." },
         { "keys": "Esc", "text": "Zamknięcie okna", "en": "Close a window" }
       ]
     },
