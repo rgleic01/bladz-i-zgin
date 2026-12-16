@@ -1,5 +1,7 @@
 import { SchoolScene } from "./scenes/SchoolScene";
-import { TrialScene } from "./scenes/TrialScene";
+import { TrialScene, type TrialData } from "./scenes/TrialScene";
+import { schoolContent } from "./side/school";
+import type { ListeningFormat } from "./side/listening";
 import { HelpScene } from "./scenes/HelpScene";
 import { QuestLogScene } from "./scenes/QuestLogScene";
 import { QuestPanelScene } from "./scenes/QuestPanelScene";
@@ -440,4 +442,20 @@ gameInstance.events.once("ready", () => {
   }
   else if (params.has("perks")) gameInstance.scene.start(SceneKey.Perk, {});
   else if (params.has("stats")) gameInstance.scene.start(SceneKey.Stats, {});
+  else if (import.meta.env.DEV && params.has("drill")) {
+    // Dev: a practice trial of one listening format from one area, e.g. ?drill=dictation&area=2.
+    const rule = schoolContent.trial;
+    const area = Number(params.get("area")) || undefined;
+    gameInstance.scene.start(SceneKey.Trial, {
+      name: params.get("drill") ?? "",
+      intro: rule.intro,
+      win: rule.win,
+      lose: rule.lose,
+      hp: rule.hp,
+      hearts: rule.hearts,
+      draw: { formats: [params.get("drill") as ListeningFormat], area },
+      freeText: true,
+      onDone: (outcome) => console.info("drill:", outcome),
+    } satisfies TrialData);
+  }
 });
