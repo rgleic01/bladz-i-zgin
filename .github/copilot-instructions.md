@@ -1,7 +1,7 @@
 # Błądź i Zgiń: project guide
 
 ## What this is
-A dark, medieval-Poland, turn-based RPG for learning Polish (B1 → B2+). The player is an
+A dark, medieval-Poland, turn-based RPG for learning Polish (B1 → lower C1). The player is an
 adult learner, a native English speaker, whose top priority is LISTENING comprehension.
 Tone: grim Slavic folk horror (upiory, strzygi, leszy, bagna, mgła). Atmospheric, never gory for its own sake.
 
@@ -14,7 +14,7 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
 3. Battles are pure RPG with no language inside them.
 4. Enemies are visible in the world. No random encounters.
 5. Areas are gated by a boss AND a language challenge on that area's material.
-6. Difficulty rises area by area, from B1 to upper-B2.
+6. Difficulty rises area by area, from B1 to lower C1. Story, monsters and areas: docs/WORLD_PLAN.md.
 7. Content is data: Polish text lives only in `/content` JSON, never in code.
 
 ## Tech

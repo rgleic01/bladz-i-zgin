@@ -16,7 +16,7 @@ quests and open-world activities, and the language work is what makes you strong
 4. **Enemies are visible** in the world and can be avoided. No random encounters.
 5. **Gated areas:** to leave an area you must beat its boss AND pass a language challenge
    that reviews that area's vocabulary and grammar.
-6. **Difficulty rises area by area,** from B1 in the first village to upper-B2 at the castle.
+6. **Difficulty rises area by area,** from B1 in the first village to lower C1 at the castle.
 7. **Tone:** grim Slavic folk horror, medieval Poland. Atmospheric, not gory.
 8. **Content is data:** areas, quests, enemies, items and language tasks live in JSON in
    `/content`. Code never hard-codes Polish text.
@@ -120,7 +120,7 @@ Death ("Zgiń")
       → 9 voices in `content/voices.json` (8 Chirp3-HD; creature = pitched-down Wavenet), approved by Rob by ear.
 - [x] Playback controls: replay, 0.75× speed, transcript (costs a candle)
       → Replay and „Wolniej” (0.75×, `content/playback.json`) in quests, trials and the gate. Showing the text before answering: free in the parish school; else burns a candle (`swieca`, kupiec 3 gr; `src/progression/candles.ts`); with none, quests charge the perfect bonus (listen steps now too, and replays from the quest log) and trials disable it. The gate never shows text before answering. TODO after Rob's review: candles in chest loot and as quest rewards.
-- [ ] Ambient sound + music per area (CC0 sources); battle music
+- [ ] Ambient sound + music per area; battle music. Music = our own arrangements of public-domain tunes, rendered by script (see `docs/WORLD_PLAN.md` §5); ambience synthesized or CC0
 
 ## Phase 3: The look
 - [ ] Phaser FX: vignette, bloom on light sources, tilt-shift/bokeh, fog layers
@@ -137,7 +137,7 @@ Death ("Zgiń")
 - [ ] All LLM output is checked against a JSON schema; bad output is discarded
 
 ## Phase 5: The world (one area at a time, repeating the Phase 1 pattern)
-Proposal under review: `docs/WORLD_PLAN.md` (story arc, monster roster per biome, B1 → C1 language plan, sound and look per area).
+The full plan for every area (story arc and clue trail, monster roster per biome, B1 → lower C1, music and look): `docs/WORLD_PLAN.md`.
 
 | # | Area | Biome | Level | New language tasks introduced |
 |---|------|-------|-------|-------------------------------|
@@ -146,7 +146,7 @@ Proposal under review: `docs/WORLD_PLAN.md` (story arc, monster roster per biome
 | 3 | Gościniec i Miasteczko | fields, market town | B2− | town crier (numbers, dates, prices), haggling, verbs of motion |
 | 4 | Wybrzeże | Baltic coast, Hanseatic port | B2 | fast/connected speech, letters and contracts, aspect choices |
 | 5 | Góry | Tatra mountains | B2 | dialect and colloquial speech, case-based "inscriptions" at the forge |
-| 6 | Zamek | castle | B2+ | court intrigue: irony and implication, NPC interrogation, final review |
+| 6 | Zamek | castle | lower C1 | court intrigue: irony and implication, NPC interrogation, final review |
 
 Each area: 1 tileset theme, 3–4 enemies + boss, 6–10 quests, a shop tier, a gate challenge,
 a listening bank, speaking creatures, chests, notice-board readings and a **relic gauntlet**.
