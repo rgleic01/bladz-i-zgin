@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "Listening bank part b: heard, gap and response items, no creature-specific items.",
     "Voices: the pedlar, miller, shepherd, apprentice and neighbour use 'man'; the hunter and ferryman 'man-gruff'; the priest and beekeeper 'old-man'; the drunk 'man-deep' (also the karczmarz's voice).",
@@ -48,7 +48,7 @@
         "food"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-002",
@@ -56,8 +56,8 @@
       "lines": [
         {
           "voice": "man-deep",
-          "text": "Stary Maciek znowu pije od rana. Nie nalewaj mu więcej.",
-          "en": "Old Maciek has been drinking again since morning. Don't pour him any more."
+          "text": "Stary Franek znowu pije od rana. Nie nalewaj mu więcej.",
+          "en": "Old Franek has been drinking again since morning. Don't pour him any more."
         }
       ],
       "options": [
@@ -86,7 +86,7 @@
         "feelings"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-003",
@@ -123,7 +123,7 @@
         "forest"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-004",
@@ -162,7 +162,7 @@
         "time"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-005",
@@ -200,7 +200,7 @@
         "numbers"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-006",
@@ -243,7 +243,7 @@
         "animals"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-007",
@@ -281,7 +281,7 @@
         "night"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-008",
@@ -324,7 +324,7 @@
         "water"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-009",
@@ -367,7 +367,7 @@
         "night"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-010",
@@ -410,7 +410,7 @@
         "feelings"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-011",
@@ -447,7 +447,7 @@
         "weather"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-012",
@@ -491,7 +491,7 @@
         "weather"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-013",
@@ -534,7 +534,7 @@
         "faith"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-014",
@@ -573,7 +573,7 @@
         "danger"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-015",
@@ -611,7 +611,7 @@
         "rumour"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-016",
@@ -650,7 +650,7 @@
         "numbers"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-017",
@@ -688,7 +688,7 @@
         "time"
       ],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Clock hours in a medieval village are a simplification (bells marked the canonical hours); kept because times are core B1 listening."
     },
     {
@@ -732,7 +732,7 @@
         "rumour"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-019",
@@ -775,7 +775,7 @@
         "work"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-020",
@@ -813,7 +813,7 @@
         "work"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-021",
@@ -857,7 +857,7 @@
         "family"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-022",
@@ -902,7 +902,7 @@
         "creature"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-023",
@@ -945,7 +945,7 @@
         "creature"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-024",
@@ -993,7 +993,7 @@
         "village"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-heard-025",
@@ -1041,7 +1041,7 @@
         "numbers"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-001",
@@ -1080,7 +1080,7 @@
         "time"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-002",
@@ -1119,7 +1119,7 @@
         "danger"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-003",
@@ -1158,7 +1158,7 @@
         "time"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-004",
@@ -1198,7 +1198,7 @@
         "family"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-005",
@@ -1237,7 +1237,7 @@
         "family"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-006",
@@ -1275,7 +1275,7 @@
         "trade"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-007",
@@ -1314,7 +1314,7 @@
         "time"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-008",
@@ -1322,7 +1322,7 @@
       "lines": [
         {
           "voice": "man-gruff",
-          "text": "Naostrzyłem mu topór we wtorek o świcie.",
+          "text": "Naostrzyłem mu siekierę we wtorek o świcie.",
           "en": "I sharpened his axe on Tuesday at dawn."
         }
       ],
@@ -1333,9 +1333,9 @@
         "Naostrzę"
       ],
       "answer": "Naostrzyłem",
-      "gapText": "___ mu topór we wtorek o świcie.",
+      "gapText": "___ mu siekierę we wtorek o świcie.",
       "explanation": "„Naostrzyłem” – the smith speaks about himself (-łem = I, past) and the prefix „na-” makes it a finished job. Naostrzył is he; ostrzyłem without „na-” is the unfinished aspect (was sharpening); naostrzę is future.",
-      "keyPhrase": "Naostrzyłem mu topór",
+      "keyPhrase": "Naostrzyłem mu siekierę",
       "glossary": [
         {
           "form": "naostrzyłem",
@@ -1343,8 +1343,8 @@
           "english": "to sharpen"
         },
         {
-          "form": "topór",
-          "base": "topór",
+          "form": "siekierę",
+          "base": "siekiera",
           "english": "axe"
         },
         {
@@ -1358,7 +1358,7 @@
         "time"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-009",
@@ -1397,7 +1397,7 @@
         "numbers"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-010",
@@ -1442,7 +1442,7 @@
         "time"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-011",
@@ -1481,7 +1481,7 @@
         "work"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-012",
@@ -1520,7 +1520,7 @@
         "danger"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-013",
@@ -1560,7 +1560,7 @@
         "family"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-014",
@@ -1600,7 +1600,7 @@
         "work"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-015",
@@ -1645,7 +1645,7 @@
         "faith"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-016",
@@ -1689,7 +1689,7 @@
         "feelings"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-017",
@@ -1729,7 +1729,7 @@
         "danger"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-018",
@@ -1772,7 +1772,7 @@
         "work"
       ],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Speaker is the blacksmith's apprentice; the 'man' voice is used because there is no young-male voice except 'guard'."
     },
     {
@@ -1812,7 +1812,7 @@
         "work"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-020",
@@ -1851,7 +1851,7 @@
         "directions"
       ],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Pilgrims. Saint Stanisław's relics lie in Wawel Cathedral in Kraków; 'grób' is used loosely for his shrine."
     },
     {
@@ -1873,7 +1873,7 @@
       "answer": "kufel",
       "gapText": "Jeszcze jeden ___ i idę do domu, słowo daję.",
       "explanation": "„Jeszcze jeden kufel” – the basic form, matching „jeden”. Kufla is genitive (the „e” drops out), kuflem instrumental, kufle plural.",
-      "keyPhrase": "jeszcze jeden kufel",
+      "keyPhrase": "Jeszcze jeden kufel",
       "glossary": [
         {
           "form": "kufel",
@@ -1891,7 +1891,7 @@
         "food"
       ],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "A drunk at the inn; 'man-deep' is the karczmarz's voice, so the TTS script may want a different voice here."
     },
     {
@@ -1938,7 +1938,7 @@
         "rumour"
       ],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Folk belief that animals speak with a human voice on Christmas Eve and that hearing them brings death is widely recorded; Rob may want to check the wording."
     },
     {
@@ -1983,7 +1983,7 @@
         "rumour"
       ],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Village gossip, deliberately false: the story fact (Jan went into the forest) still holds."
     },
     {
@@ -1997,8 +1997,8 @@
         },
         {
           "voice": "old-man",
-          "text": "Bo umarła stara Jagna. Pogrzeb będzie pojutrze.",
-          "en": "Because old Jagna has died. The funeral will be the day after tomorrow."
+          "text": "Bo umarła stara Jadwiga. Pogrzeb będzie pojutrze.",
+          "en": "Because old Jadwiga has died. The funeral will be the day after tomorrow."
         }
       ],
       "options": [
@@ -2008,7 +2008,7 @@
         "po południu"
       ],
       "answer": "pojutrze",
-      "gapText": "Bo umarła stara Jagna. Pogrzeb będzie ___.",
+      "gapText": "Bo umarła stara Jadwiga. Pogrzeb będzie ___.",
       "explanation": "„Pogrzeb będzie pojutrze” – pojutrze (the day after tomorrow) is jutro with „po-” in front, so listen for that extra syllable. „Po południu” (in the afternoon) starts with the same sound.",
       "keyPhrase": "Pogrzeb będzie pojutrze",
       "glossary": [
@@ -2034,7 +2034,7 @@
         "time"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gap-025",
@@ -2080,7 +2080,7 @@
         "danger"
       ],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "The hunter speaks to a group (pilgrims), so the plural 'będziecie szli' does not gender the player."
     },
     {
@@ -2118,7 +2118,7 @@
         "trade"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-002",
@@ -2156,7 +2156,7 @@
         "village"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-003",
@@ -2194,7 +2194,7 @@
         "directions"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-004",
@@ -2233,7 +2233,7 @@
         "directions"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-005",
@@ -2271,7 +2271,7 @@
         "village"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-006",
@@ -2314,7 +2314,7 @@
         "work"
       ],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-007",
@@ -2352,7 +2352,7 @@
         "work"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-008",
@@ -2390,7 +2390,7 @@
         "numbers"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-009",
@@ -2433,7 +2433,7 @@
         "village"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-010",
@@ -2471,7 +2471,7 @@
         "time"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-011",
@@ -2508,7 +2508,7 @@
         "health"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-012",
@@ -2552,7 +2552,7 @@
         "night"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-013",
@@ -2589,7 +2589,7 @@
         "faith"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-014",
@@ -2628,7 +2628,7 @@
         "food"
       ],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "'Bóg zapłać' as thanks for food is traditional and still used in villages; check it does not read as too archaic for a B1 learner."
     },
     {
@@ -2672,7 +2672,7 @@
         "forest"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-016",
@@ -2710,7 +2710,7 @@
         "trade"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-017",
@@ -2753,7 +2753,7 @@
         "danger"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-018",
@@ -2791,7 +2791,7 @@
         "family"
       ],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "'Z Bogiem' as a reply to 'Niech cię Bóg prowadzi' is natural; 'babciu' is a familiar address for an old woman, not necessarily one's grandmother."
     },
     {
@@ -2836,7 +2836,7 @@
         "work"
       ],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-020",
@@ -2884,7 +2884,7 @@
         "rumour"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-021",
@@ -2928,7 +2928,7 @@
         "danger"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-022",
@@ -2936,18 +2936,18 @@
       "lines": [
         {
           "voice": "woman",
-          "text": "Przyjdziesz jutro na pogrzeb? Stara Jagna nie miała nikogo.",
-          "en": "Will you come to the funeral tomorrow? Old Jagna had nobody."
+          "text": "Przyjdziesz jutro na pogrzeb? Stara Jadwiga nie miała nikogo.",
+          "en": "Will you come to the funeral tomorrow? Old Jadwiga had nobody."
         }
       ],
       "options": [
         "Przyjdę. Niech ktoś z nią będzie.",
         "Przyszła na pogrzeb wczoraj.",
-        "Tak, Jagna ma dużo dzieci.",
+        "Tak, Jadwiga ma dużo dzieci.",
         "Na wesele przyjdę chętnie."
       ],
       "answer": "Przyjdę. Niech ktoś z nią będzie.",
-      "explanation": "„Przyjdziesz?” (will you come?) is answered „Przyjdę.” „Przyszła… wczoraj” is someone else in the past, „Jagna ma dużo dzieci” contradicts „nie miała nikogo”, and „wesele” is a wedding, not a funeral.",
+      "explanation": "„Przyjdziesz?” (will you come?) is answered „Przyjdę.” „Przyszła… wczoraj” is someone else in the past, „Jadwiga ma dużo dzieci” contradicts „nie miała nikogo”, and „wesele” is a wedding, not a funeral.",
       "keyPhrase": "Przyjdziesz jutro na pogrzeb?",
       "glossary": [
         {
@@ -2967,7 +2967,7 @@
         "time"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-023",
@@ -3005,7 +3005,7 @@
         "feelings"
       ],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "A drunk at the inn. 'Ty mnie szanujesz?' is a well-known drunk's line in Polish; 'man-deep' is the karczmarz's voice, a different voice may suit the audio better."
     },
     {
@@ -3014,8 +3014,8 @@
       "lines": [
         {
           "voice": "man-gruff",
-          "text": "Wilki zeszły z gór. W nocy były już pod wsią.",
-          "en": "The wolves have come down from the mountains. At night they were already near the village."
+          "text": "Wilki wyszły z puszczy. W nocy były już pod wsią.",
+          "en": "The wolves have come out of the forest. At night they were already near the village."
         },
         {
           "voice": "guard",
@@ -3024,24 +3024,24 @@
         },
         {
           "voice": "man-gruff",
-          "text": "Zamknąć bydło na noc. A ty pomożesz mi postawić sidła?",
+          "text": "Zamknąć bydło na noc. A ty pomożesz mi zastawić sidła?",
           "en": "Shut the cattle in for the night. And you, will you help me set the snares?"
         }
       ],
       "options": [
-        "Pomogę. Gdzie je stawiamy?",
-        "Postawił je wczoraj wieczorem.",
+        "Pomogę. Gdzie je zastawiamy?",
+        "Zastawił je wczoraj wieczorem.",
         "Bydło zamknęli rano.",
-        "Wilki zeszły z gór?"
+        "Wilki wyszły z puszczy?"
       ],
-      "answer": "Pomogę. Gdzie je stawiamy?",
+      "answer": "Pomogę. Gdzie je zastawiamy?",
       "explanation": "The last question is to you: „Pomożesz mi?” – „Pomogę” and a practical question fit. The other replies are about someone else, about the cattle, or just echo the news.",
-      "keyPhrase": "pomożesz mi postawić sidła",
+      "keyPhrase": "pomożesz mi zastawić sidła",
       "glossary": [
         {
-          "form": "zeszły",
-          "base": "schodzić / zejść",
-          "english": "to come down"
+          "form": "wyszły",
+          "base": "wychodzić / wyjść",
+          "english": "to come out"
         },
         {
           "form": "bydło",
@@ -3061,7 +3061,7 @@
         "work"
       ],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-response-025",
@@ -3105,7 +3105,7 @@
         "forest"
       ],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Pilgrims to Gniezno (shrine of Saint Wojciech/Adalbert) is historically accurate."
     }
   ]

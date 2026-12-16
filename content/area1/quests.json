@@ -40,28 +40,28 @@
               "voice": "old-man",
               "text": "A, wędrowiec. Dawno nikt obcy nie przyszedł do naszej wsi. Ludzie boją się drogi przez puszczę i trudno im się dziwić.",
               "en": "Ah, a traveller. No stranger has come to our village for a long time. People are afraid of the road through the forest, and you can hardly blame them.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q1-02",
               "voice": "old-man",
               "text": "Od miesiąca w lesie dzieje się coś złego. Wilki podchodzą pod samą palisadę, a nocą nad bagnami widać błędne ogniki. Trzy dni temu Jan, nasz drwal, poszedł do puszczy po drewno i do dziś nie wrócił.",
               "en": "For a month something evil has been happening in the forest. Wolves come right up to the palisade, and at night you can see will-o'-the-wisps over the marshes. Three days ago Jan, our woodcutter, went into the forest for wood and still hasn't come back.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q1-03",
               "voice": "old-man",
               "text": "Jego żona, Kasia, codziennie czeka przy bramie. Ja straciłem już nadzieję, ale ona nie chce o tym słyszeć. Gdybym był młodszy, sam bym go szukał.",
               "en": "His wife, Kasia, waits by the gate every day. I have lost hope already, but she won't hear of it. If I were younger, I would look for him myself.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q1-04",
               "voice": "old-man",
               "text": "Strażnik nikogo nie wypuszcza za bramę bez mojej zgody. Dam ci ją, ale najpierw przeczytaj ogłoszenie na tablicy przy studni. Nie chcę potem słyszeć, że nikt cię nie ostrzegał.",
               "en": "The guard lets nobody out through the gate without my permission. I'll give it to you, but first read the notice on the board by the well. I don't want to hear later that nobody warned you.",
-              "reviewed": false
+              "reviewed": true
             }
           ],
           "glossary": [
@@ -139,22 +139,22 @@
                   "voice": "old-man",
                   "text": "Witaj, wędrowcze. Rzadko kto do nas teraz zagląda. Kupcy omijają naszą wieś, odkąd droga przez puszczę stała się niebezpieczna.",
                   "en": "Welcome, traveller. Hardly anyone looks in on us these days. The merchants have avoided our village since the road through the forest became dangerous.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q1-02-v1",
                   "voice": "old-man",
                   "text": "Od kilku tygodni w lesie ucichły ptaki, a krowy wracają z pastwiska niespokojne. Trzy dni temu Jan, nasz drwal, poszedł do puszczy i przepadł bez śladu.",
                   "en": "For several weeks the birds in the forest have been silent, and the cows come back from the pasture restless. Three days ago Jan, our woodcutter, went into the forest and vanished without a trace.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q1-03-v1",
                   "voice": "old-man",
-                  "text": "Kasia, jego żona, co wieczór zapala świecę przy krzyżu i modli się o jego powrót. Ludzie już szepczą o pogrzebie, ale ja nie mam serca jej tego mówić. Sam bym go szukał, ale od zimy chodzę o lasce.",
+                  "text": "Kasia, jego żona, co wieczór zapala świecę przy krzyżu i modli się o jego powrót. Ludzie już szepczą o pogrzebie, ale ja nie mam serca jej tego powiedzieć. Sam bym go szukał, ale od zimy chodzę o lasce.",
                   "en": "Kasia, his wife, lights a candle by the cross every evening and prays for his return. People are already whispering about a funeral, but I don't have the heart to tell her. I'd look for him myself, but since the winter I've been walking with a stick.",
                   "_note": "„chodzić o lasce” (to walk with a stick) is, I believe, the standard phrase; please check.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q1-04-v1",
@@ -162,7 +162,7 @@
                   "text": "Za bramę wyjdziesz tylko za moją zgodą, strażnik zna moje rozkazy. Ale zanim ci jej udzielę, przeczytaj, co napisałem na tablicy przy studni. Lepiej wiedzieć, w co się człowiek pakuje.",
                   "en": "You'll only get out through the gate with my permission; the guard knows my orders. But before I give it to you, read what I wrote on the board by the well. Better to know what you're getting into.",
                   "_note": "„w co się człowiek pakuje” (impersonal 'człowiek' = one) avoids a gendered form for the player. Colloquial; I believe it is natural.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "glossary": [
@@ -204,8 +204,8 @@
                     "That Jan went into the forest without telling anyone",
                     "That the candle she lights by the cross keeps going out"
                   ],
-                  "explanation": "People „szepczą o pogrzebie” (whisper about a funeral), and he „nie ma serca jej tego mówić” (doesn't have the heart to tell her). A funeral means they think Jan is dead.",
-                  "keyPhrase": "nie mam serca jej tego mówić"
+                  "explanation": "People „szepczą o pogrzebie” (whisper about a funeral), and he „nie ma serca jej tego powiedzieć” (doesn't have the heart to tell her). A funeral means they think Jan is dead.",
+                  "keyPhrase": "nie mam serca jej tego powiedzieć"
                 },
                 {
                   "id": "a1-q1-qc-v1",
@@ -234,7 +234,7 @@
                   "keyPhrase": "Lepiej wiedzieć, w co się człowiek pakuje"
                 }
               ],
-              "reviewed": false
+              "reviewed": true
             },
             {
               "lines": [
@@ -243,7 +243,7 @@
                   "voice": "old-man",
                   "text": "Ktoś obcy? I to pieszo, przez puszczę? Albo masz dużo odwagi, albo mało rozumu. Od tygodni nikt nie odważył się przejść tą drogą.",
                   "en": "A stranger? And on foot, through the forest? Either you have a lot of courage or very little sense. For weeks nobody has dared to take that road.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q1-02-v2",
@@ -251,21 +251,21 @@
                   "text": "Od miesiąca każdego ranka nad puszczą wisi mgła, a w nocy słychać wycie, jakiego nie wydaje żaden wilk. Trzy dni temu nasz drwal Jan wyszedł do lasu i już nie wrócił.",
                   "en": "For a month a mist has hung over the forest every morning, and at night you can hear a howling that no wolf makes. Three days ago our woodcutter Jan went out into the forest and never came back.",
                   "_note": "„wycie, jakiego nie wydaje żaden wilk” (a howl no wolf makes): I believe „wydawać (dźwięk)” is natural here; please check.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q1-03-v2",
                   "voice": "old-man",
                   "text": "Jego żona, Kasia, chciała iść go szukać, sama, w nocy. Ledwo ją zatrzymaliśmy przy bramie. Gdybym miał dwadzieścia lat mniej, poszedłbym z nią, ale w moim wieku daleko bym nie zaszedł.",
                   "en": "His wife, Kasia, wanted to go looking for him, alone, at night. We barely stopped her at the gate. If I were twenty years younger, I'd have gone with her, but at my age I wouldn't get far.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q1-04-v2",
                   "voice": "old-man",
                   "text": "Dlatego strażnik nie wypuści nikogo bez mojej zgody, ciebie też nie. Najpierw przeczytaj ogłoszenie na tablicy przy studni. Potem wróć do mnie, to porozmawiamy.",
                   "en": "That's why the guard won't let anyone out without my permission, you included. First read the notice on the board by the well. Then come back to me and we'll talk.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "glossary": [
@@ -335,14 +335,14 @@
                   "keyPhrase": "w moim wieku daleko bym nie zaszedł"
                 }
               ],
-              "reviewed": false
+              "reviewed": true
             }
           ]
         }
       ],
       "rewards": { "money": 15, "xp": 25, "items": [] },
       "onComplete": { "setFlags": [], "startQuests": ["a1-q2"] },
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-q2",
@@ -507,13 +507,13 @@
                   }
                 ]
               },
-              "reviewed": false
+              "reviewed": true
             },
             {
               "reading": {
                 "title": "Zarządzenie sołtysa",
                 "level": "B1",
-                "text": "Do wszystkich, którzy są we wsi!\n\nPo pierwsze: brama w palisadzie jest otwarta tylko od świtu do zmierzchu. Kto spóźni się choćby chwilę, spędzi noc pod gołym niebem. Proszę nie stukać i nie wołać strażnika. I tak nie otworzy.\n\nPo drugie: nikt nie chodzi do puszczy bez towarzysza. Kto idzie po drewno, niech zabierze ze sobą żelazną siekierę albo nóż i wróci przed zmrokiem.\n\nPo trzecie: kto zobaczy nad bagnem światełka, niech za nimi nie idzie. Bagno jest głębokie, a kto w nie wejdzie, ten już nie wyjdzie.\n\nPo czwarte: wilki podchodzą coraz bliżej. Za każdą wilczą skórę kupiec Dobiesław dobrze zapłaci.\n\nNa koniec: drwal Jan nie wrócił z lasu. Ostatni raz widziano go we wtorek rano. Kto coś wie, niech przyjdzie do mnie, choćby to była drobnostka.\n\nSołtys Wojciech",
+                "text": "Do wszystkich, którzy są we wsi!\n\nPo pierwsze: brama w palisadzie jest otwarta tylko od świtu do zmierzchu. Kto spóźni się choćby o chwilę, spędzi noc pod gołym niebem. Proszę nie stukać i nie wołać strażnika. I tak nie otworzy.\n\nPo drugie: nikt nie chodzi do puszczy bez towarzysza. Kto idzie po drewno, niech zabierze ze sobą żelazną siekierę albo nóż i wróci przed zmrokiem.\n\nPo trzecie: kto zobaczy nad bagnem światełka, niech za nimi nie idzie. Bagno jest głębokie, a kto w nie wejdzie, ten już nie wyjdzie.\n\nPo czwarte: wilki podchodzą coraz bliżej. Za każdą wilczą skórę kupiec Dobiesław dobrze zapłaci.\n\nNa koniec: drwal Jan nie wrócił z lasu. Ostatni raz widziano go we wtorek rano. Kto coś wie, niech przyjdzie do mnie, choćby to była drobnostka.\n\nSołtys Wojciech",
                 "en": "To everyone in the village! First: the gate in the palisade is open only from dawn to dusk. Whoever is late, even by a moment, will spend the night under the open sky. Please do not knock or call the guard. He won't open anyway. Second: nobody goes into the forest without a companion. Whoever goes for wood should take an iron axe or knife and come back before dark. Third: whoever sees little lights over the bog must not follow them. The bog is deep, and whoever walks into it will not come out. Fourth: the wolves are coming ever closer. The merchant Dobiesław will pay well for every wolf pelt. Finally: Jan the woodcutter has not come back from the forest. He was last seen on Tuesday morning. Whoever knows something should come to me, even if it's a small thing. Sołtys Wojciech",
                 "_note": "Numbered „Po pierwsze… Na koniec” notice style. „I tak nie otworzy” (he won't open anyway) is colloquial for a notice; I think it suits the sołtys. The lights over the bog are the błędne ogniki the zielarka warns about.",
                 "glossary": [
@@ -581,7 +581,7 @@
                   }
                 ]
               },
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -595,7 +595,7 @@
               "voice": "old-man",
               "text": "Przeczytane? To dobrze. Strażnik już wie, że może cię wypuścić. Tylko pamiętaj, co tam napisałem, zwłaszcza o bramie.",
               "en": "Read it? Good. The guard already knows he can let you out. Just remember what I wrote there, especially about the gate.",
-              "reviewed": false
+              "reviewed": true
             }
           ],
           "variants": [
@@ -606,10 +606,10 @@
                   "voice": "old-man",
                   "text": "Przeczytane? Dobrze. Strażnik już wie, że może cię wypuścić. I pamiętaj: jeśli w lesie ktoś zawoła cię po imieniu, nie odpowiadaj. Nawet jeśli głos wyda ci się znajomy.",
                   "en": "Read it? Good. The guard already knows he can let you out. And remember: if someone in the forest calls you by name, don't answer. Even if the voice seems familiar.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
-              "reviewed": false
+              "reviewed": true
             },
             {
               "lines": [
@@ -619,17 +619,17 @@
                   "text": "Przeczytane? To dobrze. Strażnik może cię już wypuścić. Tylko nie idź za światełkami nad bagnem, choćby nie wiem jak pięknie świeciły.",
                   "en": "Read it? Good. The guard can let you out now. Just don't follow the little lights over the bog, however beautifully they shine.",
                   "_note": "„choćby nie wiem jak” (no matter how) is colloquial; I believe it is natural.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
-              "reviewed": false
+              "reviewed": true
             }
           ]
         }
       ],
       "rewards": { "money": 20, "xp": 30, "items": [] },
       "onComplete": { "setFlags": ["a1-gate-open"], "startQuests": [] },
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-q3",
@@ -653,7 +653,7 @@
               "voice": "old-woman",
               "text": "Potrzebuję pomocy, a moje nogi już nie te. Wczoraj byłam na grobie męża i zostawiłam tam koszyk. Przyniesiesz mi go?",
               "en": "I need help, and my legs aren't what they used to be. Yesterday I was at my husband's grave and I left my basket there. Will you bring it to me?",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q3-02",
@@ -661,14 +661,14 @@
               "text": "Cmentarz jest na zachodnim końcu wsi, przy drewnianym krzyżu. Idź główną drogą od studni, aż dojdziesz do krzyża. Groby będą po twojej lewej stronie.",
               "en": "The graveyard is at the west end of the village, by the wooden cross. Walk along the main road from the well until you reach the cross. The graves will be on your left.",
               "_note": "Walking west from the well, 'left' = south, and the graves are south of the road (y18–24). Correct on the current map.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q3-03",
               "voice": "old-woman",
               "text": "Mój mąż leży w ostatnim grobie, najdalej od drogi. Nie pomyl go z grobem pod suchym drzewem. Tam leży stary Mikołaj, a on nie lubi, jak ktoś mu przeszkadza.",
               "en": "My husband lies in the last grave, the furthest from the road. Don't mix it up with the grave under the dead tree. Old Mikołaj lies there, and he doesn't like being disturbed.",
-              "reviewed": false
+              "reviewed": true
             }
           ],
           "target": {
@@ -703,7 +703,7 @@
                   "voice": "old-woman",
                   "text": "Dobrze, że jesteś. Wczoraj byłam na grobie męża i zapomniałam koszyka. Wróciłam bez niego, a stare nogi drugi raz tam nie pójdą. Przyniesiesz mi go?",
                   "en": "Good that you're here. Yesterday I was at my husband's grave and forgot my basket. I came back without it, and my old legs won't go there a second time. Will you bring it to me?",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q3-02-v1",
@@ -711,7 +711,7 @@
                   "text": "Groby są na zachodnim końcu wsi, za kuźnią Bogdana. Idź od studni drogą w stronę krzyża. Kiedy miniesz kowadło, spójrz w lewo.",
                   "en": "The graves are at the west end of the village, past Bogdan's forge. Walk from the well along the road towards the cross. When you pass the anvil, look to your left.",
                   "_note": "Map check: walking west on the road (y15–16), the anvil (6,18) and the graves (x2–4, y18–24) are on the left (south). The graves are west of the forge (x5–11). Correct.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q3-03-v1",
@@ -719,7 +719,7 @@
                   "text": "Mój mąż leży tuż przy ścianie kuźni. Nie w tym grobie przy samej drodze, tylko w następnym. Bogdan mówi, że czasem słyszy przez ścianę, jak ktoś puka. Głupstwa gada.",
                   "en": "My husband lies right by the wall of the forge. Not the grave by the road, the next one. Bogdan says he sometimes hears someone knocking through the wall. He talks nonsense.",
                   "_note": "Target (4,20) is the grave against the forge's west wall (5,20); the grave by the road is (4,18).",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "target": {
@@ -753,7 +753,7 @@
                 {"form": "puka", "base": "pukać / zapukać", "english": "to knock"},
                 {"form": "Głupstwa gada", "base": "gadać głupstwa", "english": "he talks nonsense"}
               ],
-              "reviewed": false
+              "reviewed": true
             },
             {
               "lines": [
@@ -762,7 +762,7 @@
                   "voice": "old-woman",
                   "text": "Pomożesz starej kobiecie? Wczoraj wieczorem siedziałam przy grobie męża i zostawiłam tam koszyk. Zrobiło się ciemno, więc wróciłam bez niego.",
                   "en": "Will you help an old woman? Yesterday evening I sat by my husband's grave and left my basket there. It got dark, so I came back without it.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q3-02-v2",
@@ -770,7 +770,7 @@
                   "text": "Cmentarz znajdziesz na zachodnim krańcu wsi. Od studni idź drogą prosto, aż zobaczysz drewniany krzyż ze świecami. Krzyż będzie po prawej, a groby po lewej.",
                   "en": "You'll find the graveyard at the west edge of the village. From the well go straight along the road until you see a wooden cross with candles. The cross will be on your right, and the graves on your left.",
                   "_note": "Map check: walking west on the road, the cross (3,13) is north = right, the graves (x2–4, y18–24) south = left. Correct.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q3-03-v2",
@@ -778,7 +778,7 @@
                   "text": "Szukaj suchego drzewa. Mój mąż leży tuż obok niego, w grobie od strony drogi. Za drzewem jest jeszcze jeden grób, ale to nie jego. Tam nikogo nie budź.",
                   "en": "Look for the dead tree. My husband lies right beside it, in the grave on the road side. Beyond the tree there's one more grave, but it isn't his. Don't wake anybody there.",
                   "_note": "Target (2,22) is just north of the dead tree (2,23), i.e. the side facing the road; (3,24) is beyond the tree.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "target": {
@@ -810,7 +810,7 @@
                 {"form": "Za drzewem", "base": "za + instrumental", "english": "beyond, behind (the tree)"},
                 {"form": "budź", "base": "budzić / obudzić", "english": "to wake"}
               ],
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -826,7 +826,7 @@
               "text": "Mój koszyk! Dziękuję. A teraz prawdziwe zadanie. Potrzebuję dziurawca. Ludzie mówią, że chroni przed złymi duchami, a ja wiem, że dobrze goi rany.",
               "en": "My basket! Thank you. And now the real task. I need St John's wort. People say it protects against evil spirits, and I know it heals wounds well.",
               "_note": "Dziurawiec (St John's wort) was traditionally used on wounds and was believed to drive away evil spirits (ziele świętojańskie). Both are presented as folk belief. Flowering time (summer) is not mentioned anywhere, so there is no season clash.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -841,14 +841,14 @@
               "text": "Rośnie w puszczy, przy kamiennej figurze. Wyjdź bramą i idź ścieżką prosto na wschód. Zanim dojdziesz do mostku na strumieniu, zobaczysz wąską ścieżkę w lewo. Skręć w nią i idź na północ, aż do polany.",
               "en": "It grows in the forest, by the stone figure. Go out through the gate and follow the path straight east. Before you reach the little bridge over the stream, you'll see a narrow path to the left. Turn onto it and go north, as far as the clearing.",
               "_note": "Map check: forest main path y15–16 runs east; the branch north is at x≈9–11, before the bridge (18–19,15–16). Walking east, left = north. Correct.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q3-06",
               "voice": "old-woman",
               "text": "Na polanie stoi kamienna figura, a przy niej palą się świece. Dziurawiec rośnie po wschodniej stronie figury, tam, gdzie rano najpierw pada słońce. Po drugiej stronie rośnie coś podobnego, ale tego nie zrywaj.",
               "en": "In the clearing there's a stone figure with candles burning by it. The St John's wort grows on the east side of the figure, where the sun falls first in the morning. On the other side something similar grows, but don't pick that.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q3-07",
@@ -856,7 +856,7 @@
               "text": "Jeśli zobaczysz wodę albo wilka na ścieżce, to znaczy, że skręt do figury został już za tobą. Wróć wtedy kawałek.",
               "en": "If you see water or a wolf on the path, it means the turning to the figure is already behind you. Then go back a little.",
               "_note": "Map check: the wolf 'wilk-path' stands at (13,16), east of the branch; the stream is at x≈18. Both are past the turning. „skręt … został za tobą” — I believe this is natural; please check.",
-              "reviewed": false
+              "reviewed": true
             }
           ],
           "target": {
@@ -892,7 +892,7 @@
                   "text": "Dziurawiec rośnie w puszczy, przy kamiennej figurze. Za bramą idź główną ścieżką na wschód. Niedługo zobaczysz wąską ścieżkę, która odchodzi w lewo, na północ. Idź nią, aż wyjdziesz na polanę.",
                   "en": "St John's wort grows in the forest, by the stone figure. Beyond the gate, follow the main path east. Soon you'll see a narrow path branching off to the left, to the north. Follow it until you come out into a clearing.",
                   "_note": "Map check: as in the original, the branch north is at x≈9–11, before the bridge; walking east, left = north.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q3-06-v1",
@@ -900,15 +900,15 @@
                   "text": "Na polanie stoi kamienna figura. Dziurawiec rośnie po jej zachodniej stronie, tam, gdzie słońce zagląda dopiero po południu. Po wschodniej stronie rośnie podobne ziele, ale ono tylko szkodzi.",
                   "en": "In the clearing stands a stone figure. The St John's wort grows on its west side, where the sun only reaches in the afternoon. On the east side a similar herb grows, but that one only does harm.",
                   "_note": "Target is the WEST flower tile (10,5) in this variant. The west side of something gets the sun in the afternoon/evening; „zagląda dopiero po południu” is meant as that hint.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q3-07-v1",
                   "voice": "old-woman",
-                  "text": "Nie idź za daleko główną ścieżką. Jeśli usłyszysz szum strumienia, to znaczy, że skręt już minął. Zawróć wtedy i szukaj go po prawej ręce.",
+                  "text": "Nie idź za daleko główną ścieżką. Jeśli usłyszysz szum strumienia, to znaczy, że skręt jest już za tobą. Zawróć wtedy i szukaj go po prawej ręce.",
                   "en": "Don't go too far along the main path. If you hear the stream rushing, it means you've passed the turning. Then turn back and look for it on your right.",
                   "_note": "Walking back west, the branch north is on the right. Correct. „skręt już minął” (the turning has passed) is used loosely for 'you've passed the turning'; „skręt został za tobą” is the alternative if this sounds odd.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "target": {
@@ -941,7 +941,7 @@
                 {"form": "Zawróć", "base": "zawracać / zawrócić", "english": "to turn back"},
                 {"form": "po prawej ręce", "base": "po prawej ręce", "english": "on your right"}
               ],
-              "reviewed": false
+              "reviewed": true
             },
             {
               "lines": [
@@ -950,7 +950,7 @@
                   "voice": "old-woman",
                   "text": "Za bramą idź ścieżką na wschód, w stronę strumienia. Ale do wody nie dochodź. Trochę wcześniej po lewej stronie zaczyna się wąska ścieżka na północ. Ona zaprowadzi cię na polanę z kamienną figurą.",
                   "en": "Beyond the gate, follow the path east, towards the stream. But don't go as far as the water. A little before it, on the left, a narrow path starts, heading north. It will take you to the clearing with the stone figure.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q3-06-v2",
@@ -958,7 +958,7 @@
                   "text": "Kiedy dojdziesz tą ścieżką do figury, dziurawiec będzie rósł po twojej prawej ręce. Po lewej rośnie coś bardzo podobnego. Tego nie dotykaj, bo od tego ziela puchną ręce.",
                   "en": "When you reach the figure along that path, the St John's wort will be growing on your right. On the left grows something very similar. Don't touch that, because that herb makes your hands swell.",
                   "_note": "Coming up the path from the south, the player faces north, so right = east = (12,5), as in the original. The swelling herb is invented; no real plant is named.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q3-07-v2",
@@ -966,7 +966,7 @@
                   "text": "Uważaj na wilka. Zwykle stoi na głównej ścieżce, kawałek za skrętem. Jeśli go spotkasz, to znaczy, że skręt jest już za tobą.",
                   "en": "Watch out for the wolf. It usually stands on the main path, a little past the turning. If you meet it, it means the turning is already behind you.",
                   "_note": "Map check: the wolf 'wilk-path' is at (13,16), just east of the branch (x≈9–11). Correct.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "target": {
@@ -996,7 +996,7 @@
                 {"form": "puchną", "base": "puchnąć / spuchnąć", "english": "to swell"},
                 {"form": "kawałek za skrętem", "base": "kawałek za (czymś)", "english": "a little way past the turning"}
               ],
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -1012,7 +1012,7 @@
               "text": "Tak, to on. Dobrze słuchasz, nie to co młodzi z naszej wsi. Weź te zioła. W lesie przydadzą ci się bardziej niż mnie.",
               "en": "Yes, that's it. You listen well, unlike the young ones in our village. Take these herbs. You'll need them in the forest more than I will.",
               "_note": "„nie to co młodzi” (unlike the young ones) is colloquial; I believe it is natural.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         }
@@ -1020,7 +1020,7 @@
       "rewards": { "money": 30, "xp": 40, "items": [{ "item": "ziola", "count": 3 }] },
       "perfectBonus": { "money": 10, "xp": 10, "_note": "No wrong targets and no transcript used, in both directions steps." },
       "onComplete": { "setFlags": [], "startQuests": [] },
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-q4",
@@ -1043,14 +1043,14 @@
               "voice": "man-deep",
               "text": "Jan? Siedział tu w poniedziałek wieczorem, o, przy tym stole pod oknem. Wypił więcej niż zwykle i mówił za głośno.",
               "en": "Jan? He sat here on Monday evening, there, at that table under the window. He drank more than usual and talked too loudly.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q4-02",
               "voice": "man-deep",
               "text": "Opowiadał, że w głębi puszczy, za polaną z wilkami, rośnie stary dąb, największy w całej okolicy. Chciał go ściąć i sprzedać drewno w mieście. Mówił, że wtedy wreszcie kupi Kasi własny dom.",
               "en": "He was saying that deep in the forest, beyond the wolves' clearing, there's an old oak, the biggest in the whole area. He wanted to cut it down and sell the wood in town. He said that then he'd finally buy Kasia a house of her own.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q4-03",
@@ -1058,14 +1058,14 @@
               "text": "Starzy ludzie mówili mu, żeby nie ruszał tego dębu, bo tam mieszka leszy. A Jan tylko się śmiał. Powiedział, że leszy to bajka dla dzieci.",
               "en": "The old folk told him not to touch that oak, because the leszy lives there. And Jan just laughed. He said the leszy was a fairy tale for children.",
               "_note": "The leszy as guardian of the forest who punishes those who harm it is a well-known Slavic belief. Linking him to one specific oak is our invention.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q4-04",
               "voice": "man-deep",
               "text": "Rano poszedł jeszcze do kowala, po siekierę. Zapytaj Bogdana, może on wie coś więcej.",
               "en": "In the morning he also went to the blacksmith, for his axe. Ask Bogdan, maybe he knows more.",
-              "reviewed": false
+              "reviewed": true
             }
           ],
           "glossary": [
@@ -1116,14 +1116,14 @@
                   "voice": "man-deep",
                   "text": "Jan? Był tu w poniedziałek, przyszedł zaraz po zachodzie słońca. Zamówił kubek miodu pitnego, potem drugi i trzeci. A zwykle wypijał jedno piwo i szedł do domu.",
                   "en": "Jan? He was here on Monday, came in right after sunset. He ordered a cup of mead, then a second and a third. And usually he'd drink one beer and go home.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-02-v1",
                   "voice": "man-deep",
                   "text": "Mówił wszystkim, że ma długi u kupca Dobiesława i że jeden dąb wystarczy, żeby je spłacić. Chodziło mu o ten stary dąb za polaną z wilkami, największy w okolicy.",
                   "en": "He told everyone he owed money to the merchant Dobiesław and that one oak would be enough to pay it off. He meant the old oak beyond the wolves' clearing, the biggest one around.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-03-v1",
@@ -1131,7 +1131,7 @@
                   "text": "Zielarka Dobrawa siedziała przy ogniu i wszystko słyszała. Powiedziała mu, że tego drzewa pilnuje leszy i że puszcza nie wybacza. A Jan na to, że jego siekiera jest ostrzejsza niż pazury jakiegoś leszego.",
                   "en": "Dobrawa the herbwoman was sitting by the fire and heard everything. She told him the leszy guards that tree and that the forest does not forgive. And Jan answered that his axe was sharper than the claws of any leszy.",
                   "_note": "„A Jan na to, że…” (and Jan replied that…) is a colloquial elliptic construction; I believe it is natural. „leszy” declines like an adjective (leszego).",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-04-v1",
@@ -1139,7 +1139,7 @@
                   "text": "Wyszedł, kiedy zamykałem. Mówił, że rano jeszcze zajdzie do kowala naostrzyć siekierę. Bogdan pewnie wie więcej.",
                   "en": "He left when I was closing. He said that in the morning he'd drop in at the blacksmith's to have his axe sharpened. Bogdan probably knows more.",
                   "_note": "„zajdzie do kowala naostrzyć siekierę” – strictly Bogdan sharpens it; colloquially „naostrzyć siekierę u kowala” is fine. Please check.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "glossary": [
@@ -1184,7 +1184,7 @@
                   "keyPhrase": "jego siekiera jest ostrzejsza"
                 }
               ],
-              "reviewed": false
+              "reviewed": true
             },
             {
               "lines": [
@@ -1193,7 +1193,7 @@
                   "voice": "man-deep",
                   "text": "Jan był tu w poniedziałek wieczorem. Siedział z Bartkiem, pastuchem, przy piecu i grali w kości. Jan przegrywał, a im więcej przegrywał, tym więcej pił.",
                   "en": "Jan was here on Monday evening. He sat by the stove with Bartek, the shepherd, and they played dice. Jan was losing, and the more he lost, the more he drank.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-02-v2",
@@ -1201,7 +1201,7 @@
                   "text": "W końcu założył się z Bartkiem, że zetnie stary dąb za polaną z wilkami. Ten, o którym starzy mówią, że należy do leszego. Kto przegra, stawia całej wsi beczkę piwa.",
                   "en": "In the end he bet Bartek that he'd cut down the old oak beyond the wolves' clearing. The one the old folk say belongs to the leszy. Whoever lost would stand the whole village a barrel of beer.",
                   "_note": "„stawiać (komuś) piwo” = to buy someone a beer (treat). Dice (kości) are period-appropriate.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-03-v2",
@@ -1209,14 +1209,14 @@
                   "text": "Zrobiło się cicho. Nikt się nie śmiał. Tylko stara Jagna przeżegnała się i wyszła bez słowa. A Jan krzyczał za nią, że w sobotę cała wieś będzie piła jego piwo.",
                   "en": "It went quiet. Nobody laughed. Only old Jagna crossed herself and left without a word. And Jan shouted after her that on Saturday the whole village would be drinking his beer.",
                   "_note": "Jagna is a new minor character (an old villager), mentioned only here.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-04-v2",
                   "voice": "man-deep",
                   "text": "Rano, zanim słońce wstało, poszedł z siekierą do kowala. Porozmawiaj z Bogdanem.",
                   "en": "In the morning, before the sun was up, he went to the blacksmith with his axe. Talk to Bogdan.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "glossary": [
@@ -1260,7 +1260,7 @@
                   "keyPhrase": "Zrobiło się cicho"
                 }
               ],
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -1274,14 +1274,14 @@
               "voice": "man-gruff",
               "text": "Tak, był tu we wtorek o świcie. Naostrzyłem mu siekierę, chociaż nie podobało mi się, do czego mu była potrzebna.",
               "en": "Yes, he was here on Tuesday at dawn. I sharpened his axe, though I didn't like what he needed it for.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q4-06",
               "voice": "man-gruff",
               "text": "Dałem mu też podkowę na szczęście. Żelazo chroni przed złem, tak zawsze mówiła moja matka. Ale on się roześmiał i zostawił ją na kowadle. Leży tam do dziś.",
               "en": "I also gave him a horseshoe for luck. Iron protects against evil, my mother always said. But he burst out laughing and left it on the anvil. It's still lying there.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q4-07",
@@ -1289,7 +1289,7 @@
               "text": "Jeśli pójdziesz go szukać, pamiętaj: do starego dębu prowadzi ścieżka na północny wschód od polany z wilkami. Na południe od polany jest tylko bagno.",
               "en": "If you go looking for him, remember: the path to the old oak runs north-east from the wolves' clearing. South of the clearing there's only the bog.",
               "_note": "Map check: from the wolf clearing (~28,15) a path runs north-east to the leszy's clearing (~37,6) and another south to the bog (29–37,24–27). Correct. There is no oak prop in the leszy's clearing yet; the developer could add one.",
-              "reviewed": false
+              "reviewed": true
             }
           ],
           "glossary": [
@@ -1340,14 +1340,14 @@
                   "text": "Przyszedł we wtorek, jeszcze przed świtem. Walił w drzwi, aż wstałem. Chciał, żebym naostrzył mu siekierę, i to od razu.",
                   "en": "He came on Tuesday, before dawn. He hammered on the door until I got up. He wanted me to sharpen his axe, and right away.",
                   "_note": "„przed świtem” (before dawn) keeps the timeline of Tuesday at dawn.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-06-v1",
                   "voice": "man-gruff",
                   "text": "Naostrzyłem. Potem położyłem przed nim podkowę. Powiedziałem: weź, żelazo odpędza zło. Spojrzał na nią, machnął ręką i wyszedł. Podkowa została na kowadle.",
                   "en": "I sharpened it. Then I put a horseshoe in front of him. I said: take it, iron drives evil away. He looked at it, waved it off and left. The horseshoe stayed on the anvil.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-07-v1",
@@ -1355,7 +1355,7 @@
                   "text": "Jeśli go szukasz, idź na polanę z wilkami, a stamtąd ścieżką na północny wschód. Nie schodź na południe, tam jest tylko bagno. Miejsce leszego poznasz po wielkich grzybach.",
                   "en": "If you're looking for him, go to the wolves' clearing, and from there take the path north-east. Don't go down south, there's only the bog there. You'll recognise the leszy's place by the giant mushrooms.",
                   "_note": "Map check: the leszy's clearing (~33–42, 2–9) has giant toadstool props (m) at (34,3), (40,3), (33,8), (41,8). If those props move, change this line.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "glossary": [
@@ -1400,7 +1400,7 @@
                   "keyPhrase": "poznasz po wielkich grzybach"
                 }
               ],
-              "reviewed": false
+              "reviewed": true
             },
             {
               "lines": [
@@ -1410,14 +1410,14 @@
                   "text": "Był tu we wtorek o świcie. Trzeźwy, ale blady jak ściana. Mówił niewiele. Położył siekierę na stole i kazał ją naostrzyć.",
                   "en": "He was here on Tuesday at dawn. Sober, but white as a sheet. He said little. He put his axe on the table and told me to sharpen it.",
                   "_note": "„blady jak ściana” = white as a sheet (literally 'pale as a wall'), a standard Polish simile.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-06-v2",
                   "voice": "man-gruff",
                   "text": "Kiedy skończyłem, dałem mu podkowę na drogę. Każdy w tej wsi ma coś żelaznego nad drzwiami. Ale on odłożył ją na kowadło i powiedział, że wystarczy mu siekiera.",
                   "en": "When I'd finished, I gave him a horseshoe for the road. Everyone in this village has something iron over the door. But he put it down on the anvil and said his axe was enough for him.",
-                  "reviewed": false
+                  "reviewed": true
                 },
                 {
                   "id": "a1-q4-07-v2",
@@ -1425,7 +1425,7 @@
                   "text": "Do starego dębu idzie się tak: najpierw na polanę z wilkami, potem w lewo, ścieżką na północny wschód. Ścieżka w prawo, na południe, prowadzi tylko na bagno, a stamtąd nikt nie wraca.",
                   "en": "This is the way to the old oak: first to the wolves' clearing, then left, along the path north-east. The path to the right, south, leads only to the bog, and nobody comes back from there.",
                   "_note": "Map check: arriving at the wolves' clearing (~28,15) from the bridge, the player faces east, so the north-east path is on the left and the south path to the bog is on the right. Correct.",
-                  "reviewed": false
+                  "reviewed": true
                 }
               ],
               "glossary": [
@@ -1469,7 +1469,7 @@
                   "keyPhrase": "potem w lewo, ścieżką na północny wschód"
                 }
               ],
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -1485,14 +1485,14 @@
               "text": "Weź tę podkowę. Jan jej nie chciał, a tobie może uratuje skórę.",
               "en": "Take the horseshoe. Jan didn't want it, and it might save your skin.",
               "_note": "„uratować komuś skórę” (save someone's skin): I believe this is idiomatic in Polish („ratować skórę”); please check.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         }
       ],
       "rewards": { "money": 30, "xp": 40, "items": [], "_note": "The podkowa comes from the anvil pickup step (not also as a reward)." },
       "onComplete": { "setFlags": [], "startQuests": ["a1-q5"] },
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-q5",
@@ -1529,7 +1529,7 @@
                 {"form": "przyciśnięty", "base": "przyciskać / przycisnąć", "english": "pressed down, held down"},
                 {"form": "węglem", "base": "węgiel", "english": "charcoal (also: coal)"}
               ],
-              "reviewed": false
+              "reviewed": true
             },
             {
               "foundText": "W pień suchego drzewa ktoś wbił nóż. Pod ostrzem tkwi kawałek brzozowej kory, zapisany węglem.",
@@ -1541,7 +1541,7 @@
                 {"form": "tkwi", "base": "tkwić", "english": "to be stuck, sit fast"},
                 {"form": "zapisany", "base": "zapisywać / zapisać", "english": "written on"}
               ],
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -1706,7 +1706,7 @@
                   }
                 ]
               },
-              "reviewed": false
+              "reviewed": true
             },
             {
               "reading": {
@@ -1788,7 +1788,7 @@
                   }
                 ]
               },
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -1803,14 +1803,14 @@
               "voice": "old-man",
               "text": "Pokaż… Biedna Kasia. Nie powiem jej wszystkiego, przynajmniej jeszcze nie.",
               "en": "Show me… Poor Kasia. I won't tell her everything, at least not yet.",
-              "reviewed": false
+              "reviewed": true
             },
             {
               "id": "a1-q5-02",
               "voice": "old-man",
-              "text": "Weź mój stary topór. Mnie już się nie przyda, a tobie może uratuje życie. I znajdź ten dąb, zanim puszcza weźmie kogoś jeszcze.",
+              "text": "Weź mój stary topór. Mnie już się nie przyda, a tobie może uratuje życie. I znajdź ten dąb, zanim puszcza zabierze kogoś jeszcze.",
               "en": "Take my old axe. It's no use to me any more, and it might save your life. And find that oak before the forest takes someone else.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         }
@@ -1818,7 +1818,7 @@
       "rewards": { "money": 50, "xp": 60, "items": [{ "item": "topor", "count": 1 }] },
       "onComplete": { "setFlags": ["a1-letter-read"], "startQuests": [] },
       "_note": "Design: the axe (topór) is also sold by the kupiec for 35 gr. Giving it here means a player who does the language quests reaches the boss with a weapon that hits a weakness.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

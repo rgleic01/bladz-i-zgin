@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "The Area 1 relic gauntlet (schema: SIDE.md). Stage bank items: listening/relic.json (ids a1-l-relic-N-NN).",
     "Folklore: the fern flower blooms once a year on Kupala Night (Noc Kupały, the shortest night, later Saint John's Eve); it brings luck and riches, evil forces guard it and try to frighten the seeker, who must not look back. In J. I. Kraszewski's tale the finder grows rich but cannot share his luck, and his mother dies in poverty. Wreaths floated on water (wianki) belong to the same night.",
@@ -81,5 +81,5 @@
   ],
   "reward": { "money": 60, "xp": 80 },
   "lore": "In Slavic folklore the fern flower blooms for a single moment on Kupala Night, the shortest night of the year. Whoever finds it gains luck and riches, but evil forces guard it and try to frighten the seeker into looking back, and in some tales the finder's fortune cannot be shared with anyone.",
-  "reviewed": false
+  "reviewed": true
 }

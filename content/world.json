@@ -10,12 +10,12 @@
     "questLog: the quest log (Q). Step hints are nouns + a colon so NPC names stay in the nominative.",
     "player.walkSheet: 4×4 sheet of 16×16 frames under public/assets/dawnlike; rows face down, left, right, up; 4 walk frames each."
   ],
-  "reviewed": false,
+  "reviewed": true,
   "startMap": "village",
   "player": { "walkSheet": "Commissions/Rogue.png" },
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",
-    "shrineRest": "Odpoczywasz przy kapliczce. Siły wracają.",
+    "shrineRest": "Odpoczywasz przy kapliczce. Wracają ci siły.",
     "exitUnbuilt": "Za mgłą droga się urywa. Ta część świata jeszcze powstaje."
   },
   "dialogue": {
@@ -46,7 +46,7 @@
     "foundReading": "W skrzyni leży zapisana kartka.",
     "creatureGone": "{name} znika.",
     "relicStage": "Próba {n} z {total}",
-    "relicWon": "Zdobywasz relikwię: {name}!",
+    "relicWon": "Zdobywasz skarb: {name}!",
     "relicLocked": "Coś tu jest, ale jeszcze nie pora."
   },
   "trial": {
@@ -59,9 +59,9 @@
     "prompts": {
       "heard": "Które z tych słów padło?",
       "response": "Co odpowiesz?",
-      "gap": "Jakie słowo padło w luce?",
+      "gap": "Które słowo padło w miejscu luki?",
       "notSaid": "Czego NIE powiedziano?",
-      "sequence": "Ułóż w kolejności, w jakiej padły."
+      "sequence": "Ułóż je w kolejności, w jakiej padły."
     },
     "promptsEn": {
       "heard": "Which of these words came up?",

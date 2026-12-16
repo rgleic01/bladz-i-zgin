@@ -39,14 +39,14 @@
           "voice": "old-man",
           "text": "Kiedyś po zmroku dzieci jeszcze bawiły się przy studni. Teraz nawet psy nie wychodzą z budy.",
           "en": "Children used to play by the well after dark. Now even the dogs won't leave their kennels.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-soltys-amb-02",
           "voice": "old-man",
           "text": "Zboże w tym roku urosło ładnie, ale ludzie boją się wyjść na pole. Mówią, że nocą ktoś chodzi między kłosami.",
           "en": "The grain grew well this year, but people are afraid to go out to the field. They say someone walks between the ears of corn at night.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-soltys-amb-03",
@@ -54,7 +54,7 @@
           "text": "Moja matka mówiła, że puszcza zawsze upomni się o swoje. Nie wierzyłem jej. Dziś już nie jestem pewien.",
           "en": "My mother used to say the forest always comes back for what is its own. I didn't believe her. Today I'm not so sure.",
           "_note": "„upomnieć się o swoje” (to claim what's yours) used of the forest: I believe it sounds natural and proverb-like, but it is not a fixed proverb. Please check.",
-          "reviewed": false
+          "reviewed": true
         }
       ],
       "states": [
@@ -70,7 +70,7 @@
               "voice": "old-man",
               "text": "Ogłoszenie wisi na tablicy przy studni. Przeczytaj je uważnie, potem porozmawiamy.",
               "en": "The notice hangs on the board by the well. Read it carefully, then we'll talk.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -83,7 +83,7 @@
               "text": "Las ucichł pierwszy raz od miesiąca. Strażnik mówi, że ślady Jana prowadzą na wschód, w stronę bagien. Jeśli tam pójdziesz, uważaj na siebie.",
               "en": "The forest has gone quiet for the first time in a month. The guard says Jan's tracks lead east, towards the marshes. If you go there, take care.",
               "_note": "Design hook: Jan's fate is left open and points to Area 2 (Bagna). Change freely.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         }
@@ -102,21 +102,21 @@
           "voice": "man",
           "text": "Kupuję wilcze skóry, rybie łuski, wszystko, co przyniesiesz z lasu. Byle nie śmierdziało za bardzo.",
           "en": "I buy wolf pelts, fish scales, anything you bring from the forest. As long as it doesn't stink too much.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-kupiec-amb-02",
           "voice": "man",
           "text": "Kiedyś przyjeżdżali tu kupcy z miasta. Od miesiąca nie widziałem ani jednego wozu.",
           "en": "Merchants used to come here from town. I haven't seen a single cart for a month.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-kupiec-amb-03",
           "voice": "man",
           "text": "Miód pitny? Najlepszy w okolicy. Przynajmniej tak mówi karczmarz, a on się na tym zna.",
           "en": "Mead? The best around. At least that's what the innkeeper says, and he knows about these things.",
-          "reviewed": false
+          "reviewed": true
         }
       ],
       "shop": {
@@ -127,35 +127,35 @@
           "text": "Czego szukasz? Mam zioła, miód, a i broń by się znalazła.",
           "en": "What are you looking for? I've got herbs, mead, and I could find you a weapon too.",
           "_note": "„a i broń by się znalazła” is colloquial (\"and a weapon could be found too\"). I believe it is natural; please check.",
-          "reviewed": false
+          "reviewed": true
         },
         "buy": {
           "id": "a1-kupiec-shop-buy",
           "voice": "man",
           "text": "Dobry wybór. Niech ci dobrze służy.",
           "en": "Good choice. May it serve you well.",
-          "reviewed": false
+          "reviewed": true
         },
         "sell": {
           "id": "a1-kupiec-shop-sell",
           "voice": "man",
           "text": "Hm, niezły towar. Dam ci za to uczciwą cenę.",
           "en": "Hm, not bad. I'll give you a fair price for it.",
-          "reviewed": false
+          "reviewed": true
         },
         "cantAfford": {
           "id": "a1-kupiec-shop-poor",
           "voice": "man",
-          "text": "Za mało pieniędzy. Wróć, jak uzbierasz więcej.",
-          "en": "Not enough money. Come back when you've saved up more.",
-          "reviewed": false
+          "text": "Nie stać cię na to. Wróć, jak uzbierasz więcej.",
+          "en": "You can't afford it. Come back when you've saved up more.",
+          "reviewed": true
         },
         "leave": {
           "id": "a1-kupiec-shop-bye",
           "voice": "man",
           "text": "Uważaj na siebie w lesie.",
           "en": "Take care of yourself in the forest.",
-          "reviewed": false
+          "reviewed": true
         }
       },
       "glossary": [
@@ -180,28 +180,28 @@
           "text": "Siadaj, wędrowcze. Piwo mam słabe, ale przynajmniej zimne.",
           "en": "Sit down, traveller. My beer is weak, but at least it's cold.",
           "_note": "Vocative „wędrowcze” (from wędrowiec) is a slightly old-fashioned, folk touch. Masculine noun, but used generically for a traveller; acceptable for a player of either gender? Please check.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-karczmarz-amb-02",
           "voice": "man-deep",
           "text": "Od kiedy Jan zniknął, ludzie piją więcej, a płacą mniej.",
           "en": "Since Jan disappeared, people drink more and pay less.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-karczmarz-amb-03",
           "voice": "man-deep",
           "text": "Wieczorem przychodzi tu pół wsi. Każdy ma swoją historię o lesie, a każda jest straszniejsza od poprzedniej.",
           "en": "Half the village comes here in the evening. Everyone has a story about the forest, and each one is scarier than the last.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-karczmarz-amb-04",
           "voice": "man-deep",
           "text": "Kiedyś grała tu muzyka do północy. Teraz zamykam drzwi, zanim zajdzie słońce.",
           "en": "There used to be music here until midnight. Now I lock the door before the sun goes down.",
-          "reviewed": false
+          "reviewed": true
         }
       ],
       "states": [
@@ -217,7 +217,7 @@
               "voice": "man-deep",
               "text": "Idź do kowala. Jeśli ktoś wie, co Jan zrobił we wtorek rano, to właśnie on.",
               "en": "Go to the blacksmith. If anyone knows what Jan did on Tuesday morning, it's him.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         }
@@ -237,7 +237,7 @@
           "text": "Wiesz, co się mówi? Kuj żelazo, póki gorące. Więc nie gadaj, tylko podaj mi młot.",
           "en": "You know what they say? Strike while the iron is hot. So stop talking and pass me the hammer.",
           "_note": "„Kuj żelazo, póki gorące” is a standard Polish proverb.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-kowal-amb-02",
@@ -245,14 +245,14 @@
           "text": "Wilk boi się ognia, a złe moce boją się żelaza. Dlatego każdy w tej wsi ma coś żelaznego nad drzwiami.",
           "en": "Wolves fear fire, and evil powers fear iron. That's why everyone in this village has something iron over the door.",
           "_note": "Iron (e.g. a horseshoe over the door) as protection against evil is a widespread European/Slavic belief. Kept general on purpose.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-kowal-amb-03",
           "voice": "man-gruff",
           "text": "Topór kupisz u Dobiesława, ale ostrzyć przychodź do mnie. On zna się na pieniądzach, nie na stali.",
           "en": "You can buy an axe from Dobiesław, but come to me to sharpen it. He knows money, not steel.",
-          "reviewed": false
+          "reviewed": true
         }
       ],
       "glossary": [
@@ -284,21 +284,21 @@
           "text": "Mięta na brzuch, rumianek na oczy, a na złe sny… Na złe sny nie ma ziela.",
           "en": "Mint for the stomach, chamomile for the eyes, and for bad dreams… There's no herb for bad dreams.",
           "_note": "Mint for stomach ache and chamomile compresses for sore eyes are common Polish home remedies; presented as her folk practice, not medical advice.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-zielarka-amb-02",
           "voice": "old-woman",
           "text": "Nie depcz mi grządek! Tam rośnie czosnek, a czosnku we wsi nigdy za wiele.",
           "en": "Don't trample my beds! That's garlic growing there, and a village can never have too much garlic.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-zielarka-amb-03",
           "voice": "old-woman",
           "text": "Mój mąż też poszedł kiedyś do lasu po drewno. Wrócił, ale już nie był tym samym człowiekiem.",
           "en": "My husband also went into the forest for wood once. He came back, but he was never the same man.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-zielarka-amb-04",
@@ -306,7 +306,7 @@
           "text": "Kiedy nad bagnem świeci ognik, nie idź za nim. On nie prowadzi do domu.",
           "en": "When a wisp glows over the marsh, don't follow it. It doesn't lead home.",
           "_note": "Błędne ogniki leading travellers astray into marshes is a well-known Polish belief.",
-          "reviewed": false
+          "reviewed": true
         }
       ],
       "glossary": [
@@ -334,14 +334,14 @@
           "voice": "guard",
           "text": "W nocy coś drapało w palisadę. Rano znalazłem ślady. Za duże jak na psa.",
           "en": "Something was scratching at the palisade last night. In the morning I found tracks. Too big for a dog.",
-          "reviewed": false
+          "reviewed": true
         },
         {
           "id": "a1-straznik-amb-02",
           "voice": "guard",
           "text": "Trzy noce z rzędu ktoś wołał mnie po imieniu zza bramy. Nie otworzyłem. I nie otworzę.",
           "en": "Three nights in a row someone called my name from behind the gate. I didn't open. And I won't.",
-          "reviewed": false
+          "reviewed": true
         }
       ],
       "states": [
@@ -354,7 +354,7 @@
               "voice": "guard",
               "text": "Stój! Bez zgody sołtysa nikogo nie wypuszczam za bramę. Takie mam rozkazy.",
               "en": "Stop! Without the sołtys's permission I don't let anyone out through the gate. Those are my orders.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -367,7 +367,7 @@
               "text": "Mówią, że leszy nie żyje. Ale las dalej na nas patrzy. Czuję to.",
               "en": "They say the leszy is dead. But the forest is still watching us. I can feel it.",
               "_note": "Whether a leszy can 'die' is a design choice; folk belief would not settle it. Fine as rumour.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         },
@@ -379,7 +379,7 @@
               "voice": "guard",
               "text": "Sołtys się zgodził, więc idź. Tylko wróć przed zmrokiem, bo potem nie otworzę.",
               "en": "The sołtys agreed, so go. Just come back before dark, because after that I won't open.",
-              "reviewed": false
+              "reviewed": true
             }
           ]
         }
@@ -392,8 +392,8 @@
         { "form": "rozkazy", "base": "rozkaz", "english": "order, command" }
       ]
     },
-    {"id": "bakalarz", "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 129}, "name": "Bakałarz Wit", "voice": "man", "map": "village", "role": "Parish-school teacher at the stone church. Opens the school (szkoła parafialna), where every activity met so far can be replayed by category.", "ambient": [{"id": "a1-bakalarz-amb-01", "voice": "man", "text": "Uczę dzieci liter i rachunków. Kto umie czytać, tego trudniej oszukać.", "en": "I teach children letters and sums. Whoever can read is harder to cheat.", "reviewed": false}, {"id": "a1-bakalarz-amb-02", "voice": "man", "text": "Słowa trzeba powtarzać, inaczej uciekają jak wróble z dachu.", "en": "Words have to be repeated, or they fly off like sparrows from a roof.", "reviewed": false}], "school": {"_note": "Spoken when the school panel opens.", "open": {"id": "a1-bakalarz-school-open", "voice": "man", "text": "Siadaj. Czego dziś posłuchamy, a co przeczytamy?", "en": "Sit down. What shall we listen to today, and what shall we read?", "reviewed": false}}, "states": [], "_note": "Bakałarz: the historical name for a parish-school teacher. Parish schools existed in Polish villages from the 13th century (more common in towns; flag if too generous for a small village). 'Uciekają jak wróble z dachu' is my own image, not a set phrase."},
-    {"id": "skarbnik", "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 99}, "name": "Skarbnik Bogumił", "voice": "old-man", "map": "village", "role": "Keeps the village strongbox in the cellar under the church. Opens the skarbiec: grosze banked there are never lost.", "ambient": [{"id": "a1-skarbnik-amb-01", "voice": "old-man", "text": "Skrzynia stoi w piwnicy pod kościołem. Trzy zamki, trzy klucze, a wszystkie u mnie.", "en": "The chest stands in the cellar under the church. Three locks, three keys, and all of them with me.", "reviewed": false}, {"id": "a1-skarbnik-amb-02", "voice": "old-man", "text": "Umarłym grosze na nic się nie zdadzą. Ale upiór pamięta, co miał w sakiewce.", "en": "Grosze are no use to the dead. But an upiór remembers what it had in its purse.", "reviewed": false}], "bank": {"_note": "Spoken when the skarbiec panel opens.", "open": {"id": "a1-skarbnik-bank-open", "voice": "old-man", "text": "Przynosisz czy zabierasz? Co mi zostawisz, tego nie ruszy ani wilk, ani upiór.", "en": "Are you bringing or taking? What you leave with me, neither wolf nor upiór will touch.", "reviewed": false}}, "glossary": [{"form": "Skrzynia", "base": "skrzynia", "english": "chest, strongbox"}, {"form": "piwnicy", "base": "piwnica", "english": "cellar"}, {"form": "zamki", "base": "zamek", "english": "lock (also: castle)"}, {"form": "na nic się nie zdadzą", "base": "zdać się na nic", "english": "to be of no use"}, {"form": "sakiewce", "base": "sakiewka", "english": "purse, pouch"}, {"form": "zabierasz", "base": "zabierać", "english": "to take away"}, {"form": "nie ruszy", "base": "ruszyć", "english": "to touch (here: won't touch)"}], "states": [], "_note": "Unsure: 'na nic się nie zdadzą' word order (also 'nie zdadzą się na nic'); 'Co mi zostawisz, tego nie ruszy…' (relative 'co … tego' with genitive after negation, I believe correct). 'Skarbnik' is also the mine spirit of Silesian folklore; here it is only the office (treasurer). Name Bogumił is invented, old-Polish sounding."}
+    {"id": "bakalarz", "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 129}, "name": "Bakałarz Wit", "voice": "man", "map": "village", "role": "Parish-school teacher at the stone church. Opens the school (szkoła parafialna), where every activity met so far can be replayed by category.", "ambient": [{"id": "a1-bakalarz-amb-01", "voice": "man", "text": "Uczę dzieci liter i rachunków. Kto umie czytać, tego trudniej oszukać.", "en": "I teach children letters and sums. Whoever can read is harder to cheat.", "reviewed": true}, {"id": "a1-bakalarz-amb-02", "voice": "man", "text": "Słowa trzeba powtarzać, inaczej uciekają jak wróble z dachu.", "en": "Words have to be repeated, or they fly off like sparrows from a roof.", "reviewed": true}], "school": {"_note": "Spoken when the school panel opens.", "open": {"id": "a1-bakalarz-school-open", "voice": "man", "text": "Siadaj. Czego dziś posłuchamy, a co przeczytamy?", "en": "Sit down. What shall we listen to today, and what shall we read?", "reviewed": true}}, "states": [], "_note": "Bakałarz: the historical name for a parish-school teacher. Parish schools existed in Polish villages from the 13th century (more common in towns; flag if too generous for a small village). 'Uciekają jak wróble z dachu' is my own image, not a set phrase."},
+    {"id": "skarbnik", "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 99}, "name": "Skarbnik Bogumił", "voice": "old-man", "map": "village", "role": "Keeps the village strongbox in the cellar under the church. Opens the skarbiec: grosze banked there are never lost.", "ambient": [{"id": "a1-skarbnik-amb-01", "voice": "old-man", "text": "Skrzynia stoi w piwnicy pod kościołem. Trzy zamki, trzy klucze, a wszystkie u mnie.", "en": "The chest stands in the cellar under the church. Three locks, three keys, and all of them with me.", "reviewed": true}, {"id": "a1-skarbnik-amb-02", "voice": "old-man", "text": "Umarłym grosze na nic się nie przydadzą. Ale upiór pamięta, co miał w sakiewce.", "en": "Grosze are no use to the dead. But an upiór remembers what it had in its purse.", "reviewed": true}], "bank": {"_note": "Spoken when the skarbiec panel opens.", "open": {"id": "a1-skarbnik-bank-open", "voice": "old-man", "text": "Przynosisz czy zabierasz? Co mi zostawisz, tego nie ruszy ani wilk, ani upiór.", "en": "Are you bringing or taking? What you leave with me, neither wolf nor upiór will touch.", "reviewed": true}}, "glossary": [{"form": "Skrzynia", "base": "skrzynia", "english": "chest, strongbox"}, {"form": "piwnicy", "base": "piwnica", "english": "cellar"}, {"form": "zamki", "base": "zamek", "english": "lock (also: castle)"}, {"form": "na nic się nie przydadzą", "base": "przydać się (na coś)", "english": "to be of no use"}, {"form": "sakiewce", "base": "sakiewka", "english": "purse, pouch"}, {"form": "zabierasz", "base": "zabierać", "english": "to take away"}, {"form": "nie ruszy", "base": "ruszyć", "english": "to touch (here: won't touch)"}], "states": [], "_note": "Unsure: 'na nic się nie przydadzą' word order (also 'nie zdadzą się na nic'); 'Co mi zostawisz, tego nie ruszy…' (relative 'co … tego' with genitive after negation, I believe correct). 'Skarbnik' is also the mine spirit of Silesian folklore; here it is only the office (treasurer). Name Bogumił is invented, old-Polish sounding."}
   ],
-  "reviewed": false
+  "reviewed": true
 }

@@ -77,9 +77,9 @@ Progression
 
 Language (all scaled to B1)
 - [x] 4–5 quests using 3 task types: **voiced dialogue + comprehension**, **follow spoken directions in the world**, **read a notice/letter**
-      → 5 quests a1-q1…q5 (content drafts, unreviewed). Listening text hidden until "Pokaż tekst"; wrong turns and revealing directions cost the perfect bonus.
+      → 5 quests a1-q1…q5 (reviewed). Listening text hidden until "Pokaż tekst"; wrong turns and revealing directions cost the perfect bonus.
 - [x] Word-mastery tracking (spaced repetition) for every glossary word the player meets
-      → `src/words/` (Leitner boxes 0–5 in `SaveData.words`), hooked into reading and listening tasks; listening lines got key-word glossaries (unreviewed). Inspect at `/?words` or `window.words` (dev).
+      → `src/words/` (Leitner boxes 0–5 in `SaveData.words`), hooked into reading and listening tasks; listening lines got key-word glossaries (reviewed). Inspect at `/?words` or `window.words` (dev).
 - [x] Area gate challenge: a mixed review of Area 1 words and structures; pass threshold e.g. 80%
       → `gate:a1-gate` ("Próba mgły", 8/10), `content/area1/gate.json`. Gate items have no `words` yet, so they don't feed word mastery.
 - [x] Gate = boss defeated + challenge passed → exit unlocks
@@ -87,7 +87,7 @@ Language (all scaled to B1)
 
 Replayability (every new game draws differently from a run seed; content in `content/area1/`, schema `SIDE.md`)
 - [x] Listening bank with 9 formats beyond plain comprehension: gist, detail, **which word came up**, **which reply makes sense**, **fill the gap**, **what was NOT said**, **who is speaking**, **tone**, **tap events in order**
-      → 208 items (unreviewed). Every trial draws hp + hearts − 1 distinct items, so nothing repeats before it ends. `src/side/`, panel `TrialScene`.
+      → 208 items (reviewed). Every trial draws hp + hearts − 1 distinct items, so nothing repeats before it ends. `src/side/`, panel `TrialScene`.
 - [x] Speaking creatures (Południca, Strzyga, Ubożę, Licho, Bies, Kikimora, Boginka) duel with listening; slots per map, which creature stands where is drawn per run
 - [x] Whisper-locked chests: win a short listening trial to open; loot drawn per run (grosze, items, found readings)
 - [x] Relic gauntlet: 3 listening stages in the forest earn the Area 1 relic **Kwiat paproci**. One relic per area; all six open the final place (Phase 5, Zamek)

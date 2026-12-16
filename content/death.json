@@ -8,7 +8,7 @@
     "Unsure: 'Posłuchaj tego, czego nie dosłyszysz za życia' (future perfective as 'fail to hear' — maybe 'czego nie dosłyszano'?); 'po drugiej stronie rzeki' (Nawia across a river is a common modern retelling, not certain in sources).",
     "Unsure: 'odsyła cię z powrotem' vs 'odprawia cię'; whether 'rozsypuje się w proch' is the natural collocation for a destroyed upiór."
   ],
-  "reviewed": false,
+  "reviewed": true,
   "trial": {
     "name": "Weles",
     "lines": 3,
@@ -18,7 +18,7 @@
       "hearts": 3,
       "intro": [
         { "voice": "creature", "text": "Jesteś w Nawii, po drugiej stronie rzeki. Tu nikt nie mówi dwa razy tego samego.", "en": "You are in Nawia, on the other side of the river. Here no one says the same thing twice." },
-        { "voice": "creature", "text": "Posłuchaj tego, czego nie dosłyszysz za życia. Kto słucha, ten wraca.", "en": "Listen to what you failed to hear in life. Whoever listens, returns." }
+        { "voice": "creature", "text": "Posłuchaj tego, co umknęło ci za życia. Kto słucha, ten wraca.", "en": "Listen to what slipped past you in life. Whoever listens, returns." }
       ],
       "win": [
         { "voice": "creature", "text": "Słuchasz lepiej, niż się spodziewałem. Wracaj do żywych.", "en": "You listen better than I expected. Go back to the living." }

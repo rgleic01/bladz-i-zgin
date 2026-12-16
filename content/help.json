@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "How-to-play screen (H). Each line has the Polish text and an English gloss shown smaller under it.",
     "Keys are shown as written; 'Spacja' and 'Esc' are the usual Polish names of the keys.",
@@ -27,7 +27,7 @@
         { "keys": "E / Spacja", "text": "Rozmowa, podnoszenie rzeczy, odpoczynek przy kapliczce", "en": "Talk, pick things up, rest at a shrine" },
         { "keys": "Q", "text": "Dziennik zadań", "en": "Quest log" },
         { "keys": "I", "text": "Ekwipunek", "en": "Inventory" },
-        { "keys": "H", "text": "Ta pomoc", "en": "This help" },
+        { "keys": "H", "text": "Pomoc", "en": "This help" },
         { "keys": "Esc", "text": "Zamknięcie okna", "en": "Close a window" }
       ]
     },
@@ -47,7 +47,7 @@
       "title": "Walka",
       "en": "Battle",
       "items": [
-        { "text": "Potwory widać na mapie i krążą po okolicy. Walka zaczyna się, gdy na któregoś wpadniesz, więc możesz je też omijać.", "en": "Monsters are visible on the map and roam around. A fight starts when you bump into one, so you can also go around them." },
+        { "text": "Potwory są widoczne na mapie i krążą po okolicy. Walka zaczyna się, gdy na któregoś wpadniesz, więc możesz je też omijać.", "en": "Monsters are visible on the map and roam around. A fight starts when you bump into one, so you can also go around them." },
         { "keys": "Strzałki, Enter", "text": "Wybór akcji: atak, umiejętności, przedmioty, obrona, ucieczka.", "en": "Choose an action: attack, skills, items, defend, flee." },
         { "text": "Każdy potwór ma słabości. Trafiaj w nie, żeby przełamać jego tarczę i go ogłuszyć.", "en": "Every monster has weaknesses. Hit them to break its shield and stun it." },
         { "text": "Umiejętności kosztują energię. Obrona zmniejsza obrażenia.", "en": "Skills cost energy. Defending reduces damage." }

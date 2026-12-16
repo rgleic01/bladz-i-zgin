@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "Listening items written for the speaking creatures in creatures.json, in each creature's voice and formats. Each creature has at least hp + hearts − 1 own items, so a duel is all its own.",
     "The player is never addressed with a gendered form; creatures may use gendered forms about themselves. The Licho and the ubożę (both neuter nouns) speak of themselves in the masculine (doradziłem, mieszkałem, przyszedłem): check this sounds natural."
@@ -9,8 +9,8 @@
       "id": "a1-l-cr-poludnica-01",
       "format": "detail",
       "lines": [
-        { "voice": "creature", "text": "Wczoraj trzy kobiety żęły na tym polu. Dwie uciekły do wsi, kiedy usłyszały dzwon na południe.", "en": "Yesterday three women were reaping in this field. Two ran off to the village when they heard the noon bell." },
-        { "voice": "creature", "text": "Trzecia została, bo chciała skończyć snopek. Już jej nie ma.", "en": "The third stayed, because she wanted to finish the sheaf. She's gone now." }
+        { "voice": "creature", "text": "Wczoraj trzy kobiety żęły na tym polu. Dwie uciekły do wsi, kiedy zadzwonili na południe.", "en": "Yesterday three women were reaping in this field. Two ran off to the village when the noon bell rang." },
+        { "voice": "creature", "text": "Trzecia została, bo chciała dokończyć snop. Już jej nie ma.", "en": "The third stayed, because she wanted to finish the sheaf. She's gone now." }
       ],
       "question": "How many women were still in the field at noon?",
       "options": ["One", "Two", "Three", "None"],
@@ -19,26 +19,26 @@
       "keyPhrase": "Trzecia została",
       "glossary": [
         { "form": "żęły", "base": "żąć / zżąć", "english": "to reap (with a sickle)" },
-        { "form": "snopek", "base": "snopek", "english": "small sheaf" },
-        { "form": "dzwon", "base": "dzwon", "english": "bell" }
+        { "form": "snop", "base": "snop", "english": "sheaf" },
+        { "form": "zadzwonili", "base": "dzwonić / zadzwonić", "english": "to ring (zadzwonili na południe = the noon bell rang)" }
       ],
       "tags": ["field", "work", "numbers"],
       "difficulty": 1,
       "creature": "poludnica",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-poludnica-02",
       "format": "who",
       "lines": [
         { "voice": "creature", "text": "Zgadnij, o kim mówię. Wstaje przed świtem i ostrzy kosę na kamieniu.", "en": "Guess who I'm talking about. He gets up before dawn and sharpens his scythe on a stone." },
-        { "voice": "creature", "text": "Cały dzień kładzie trawę na łące, a wraca dopiero po ciemku. W niedzielę jego kosa wisi w stodole.", "en": "All day he lays the grass down in the meadow, and only comes back after dark. On Sundays his scythe hangs in the barn." }
+        { "voice": "creature", "text": "Cały dzień ścina trawę na łące, a wraca dopiero po ciemku. W niedzielę jego kosa wisi w stodole.", "en": "All day he cuts the grass in the meadow, and only comes back after dark. On Sundays his scythe hangs in the barn." }
       ],
       "question": "Who is the Południca describing?",
       "options": ["A mower cutting hay", "A blacksmith who sharpens tools", "A shepherd in the meadow", "A carpenter building a barn"],
       "answer": "A mower cutting hay",
-      "explanation": "He sharpens „kosę” (a scythe) and „kładzie trawę na łące” (lays the grass down in the meadow): he mows hay. Sharpening alone could suggest a blacksmith, but the meadow work cannot.",
-      "keyPhrase": "kładzie trawę na łące",
+      "explanation": "He sharpens „kosę” (a scythe) and „ścina trawę na łące” (cuts the grass in the meadow): he mows hay. Sharpening alone could suggest a blacksmith, but the meadow work cannot.",
+      "keyPhrase": "ścina trawę na łące",
       "glossary": [
         { "form": "ostrzy", "base": "ostrzyć / naostrzyć", "english": "to sharpen" },
         { "form": "kosę", "base": "kosa", "english": "scythe" },
@@ -48,7 +48,7 @@
       "tags": ["field", "work"],
       "difficulty": 1,
       "creature": "poludnica",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-poludnica-03",
@@ -69,7 +69,7 @@
       "tags": ["field", "weather", "health"],
       "difficulty": 2,
       "creature": "poludnica",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-poludnica-04",
@@ -91,13 +91,13 @@
       "tags": ["field", "time", "family"],
       "difficulty": 2,
       "creature": "poludnica",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-poludnica-05",
       "format": "who",
       "lines": [
-        { "voice": "creature", "text": "Teraz zgadnij, kogo widzę każdego dnia. Przed południem wychodzi z chaty z dzbanem i chustą pełną chleba.", "en": "Now guess whom I see every day. Before noon she leaves the cottage with a jug and a cloth full of bread." },
+        { "voice": "creature", "text": "Teraz zgadnij, kogo widzę każdego dnia. Przed południem wychodzi z chaty z dzbanem i chlebem zawiniętym w chustę.", "en": "Now guess whom I see every day. Before noon she leaves the cottage with a jug and some bread wrapped in a cloth." },
         { "voice": "creature", "text": "Idzie miedzą do żniwiarzy, czeka, aż zjedzą, i wraca do domu z pustym dzbanem.", "en": "She walks along the balk to the reapers, waits for them to eat, and goes home with an empty jug." }
       ],
       "question": "Who is the Południca talking about?",
@@ -108,12 +108,12 @@
       "glossary": [
         { "form": "dzbanem", "base": "dzban", "english": "jug" },
         { "form": "żniwiarzy", "base": "żniwiarz", "english": "reaper, harvester" },
-        { "form": "chustą", "base": "chusta", "english": "cloth, shawl" }
+        { "form": "chustę", "base": "chusta", "english": "cloth, shawl" }
       ],
       "tags": ["field", "food", "work"],
       "difficulty": 2,
       "creature": "poludnica",
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -136,7 +136,7 @@
       "tags": ["night", "creature", "danger"],
       "difficulty": 2,
       "creature": "strzyga",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-strzyga-02",
@@ -155,19 +155,19 @@
       "tags": ["village", "night", "directions"],
       "difficulty": 2,
       "creature": "strzyga",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-strzyga-03",
       "format": "heard",
       "lines": [
-        { "voice": "creature", "text": "Pochowali mnie twarzą do ziemi, z sierpem pod głową. Myśleli, że to wystarczy.", "en": "They buried me face down, with a sickle under my head. They thought that would be enough." }
+        { "voice": "creature", "text": "Pochowali mnie twarzą do ziemi, z sierpem na szyi. Myśleli, że to wystarczy.", "en": "They buried me face down, with a sickle across my neck. They thought that would be enough." }
       ],
       "question": "Które z tych słów padło?",
       "options": ["sierpem", "sercem", "sierpniem", "cieniem"],
       "answer": "sierpem",
-      "explanation": "„z sierpem pod głową”: with a sickle (sierp) under her head. A sickle in the grave was meant to keep a strzyga from rising.",
-      "keyPhrase": "z sierpem pod głową",
+      "explanation": "„z sierpem na szyi”: with a sickle (sierp) across her neck. A sickle in the grave was meant to keep a strzyga from rising.",
+      "keyPhrase": "z sierpem na szyi",
       "glossary": [
         { "form": "Pochowali", "base": "chować / pochować", "english": "to bury" },
         { "form": "sierpem", "base": "sierp", "english": "sickle" },
@@ -176,8 +176,8 @@
       "tags": ["night", "faith", "creature"],
       "difficulty": 2,
       "creature": "strzyga",
-      "_note": "Face-down burial and sickles in graves are documented anti-vampire burial customs in Poland (e.g. archaeological finds); here the sickle is 'under the head', a simplification.",
-      "reviewed": false
+      "_note": "Face-down burial and sickles in graves are documented anti-vampire burial customs in Poland (e.g. archaeological finds); here the sickle lies across the neck, as in the documented finds.",
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-strzyga-04",
@@ -201,7 +201,7 @@
       "difficulty": 3,
       "creature": "strzyga",
       "_note": "Poppy seed scattered against revenants (they must count the seeds) is a Slavic belief; check it suits Polish practice.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-strzyga-05",
@@ -220,7 +220,7 @@
       "tags": ["night", "food"],
       "difficulty": 2,
       "creature": "strzyga",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-strzyga-06",
@@ -243,7 +243,7 @@
       "tags": ["night", "work", "creature"],
       "difficulty": 3,
       "creature": "strzyga",
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -263,7 +263,7 @@
       "tags": ["village", "food"],
       "difficulty": 1,
       "creature": "uboze",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-uboze-02",
@@ -273,9 +273,9 @@
         { "voice": "child", "text": "W dzbanku jest najwięcej, ale tam zagląda żona.", "en": "There's most in the jug, but his wife looks in there." }
       ],
       "question": "How much does the farmer keep in his boot and under his pillow together?",
-      "options": ["15 grosze", "10 grosze", "5 grosze", "20 grosze"],
-      "answer": "15 grosze",
-      "explanation": "„Dziesięć groszy w bucie, pięć pod poduszką”: 10 + 5 = 15 grosze. The jug holds the rest, an amount never given.",
+      "options": ["15 groszy", "10 groszy", "5 groszy", "20 groszy"],
+      "answer": "15 groszy",
+      "explanation": "„Dziesięć groszy w bucie, pięć pod poduszką”: 10 + 5 = 15 groszy. The jug holds the rest, an amount never given.",
       "keyPhrase": "Dziesięć groszy w bucie, pięć pod poduszką",
       "glossary": [
         { "form": "chowa", "base": "chować / schować", "english": "to hide, put away" },
@@ -285,7 +285,7 @@
       "tags": ["village", "numbers", "family"],
       "difficulty": 1,
       "creature": "uboze",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-uboze-03",
@@ -306,7 +306,7 @@
       "tags": ["village", "night"],
       "difficulty": 1,
       "creature": "uboze",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-uboze-04",
@@ -326,7 +326,7 @@
       "tags": ["village", "food", "family"],
       "difficulty": 2,
       "creature": "uboze",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-uboze-05",
@@ -349,7 +349,7 @@
       "difficulty": 2,
       "creature": "uboze",
       "_note": "„Kiedy tu przyszedłem”: the ubożę refers to itself as masculine here; the noun ubożę is neuter, so check this sounds natural.",
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -371,7 +371,7 @@
       "tags": ["forest", "directions", "danger"],
       "difficulty": 2,
       "creature": "licho",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-licho-02",
@@ -383,7 +383,7 @@
       "question": "Czego NIE powiedziano?",
       "options": ["The merchant lost his money in the bog", "The Licho suggested a shortcut", "A wheel got stuck in the mud", "The merchant walked back to the village"],
       "answer": "The merchant lost his money in the bog",
-      "explanation": "The Licho „doradził skrót”, „koło utknęło w błocie” and the merchant „wrócił do wsi na piechotę”. Nothing is said about his money.",
+      "explanation": "The Licho „Doradziłem mu skrót”, „koło utknęło w błocie” and the merchant „wrócił do wsi na piechotę”. Nothing is said about his money.",
       "keyPhrase": "Koło utknęło w błocie",
       "glossary": [
         { "form": "Doradziłem", "base": "doradzać / doradzić", "english": "to advise" },
@@ -395,7 +395,7 @@
       "tags": ["forest", "trade", "danger"],
       "difficulty": 2,
       "creature": "licho",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-licho-03",
@@ -418,7 +418,7 @@
       "tags": ["forest", "creature", "rumour"],
       "difficulty": 2,
       "creature": "licho",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-licho-04",
@@ -440,14 +440,14 @@
       "tags": ["forest", "danger", "numbers"],
       "difficulty": 3,
       "creature": "licho",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-licho-05",
       "format": "notSaid",
       "lines": [
         { "voice": "creature", "text": "Kiedyś mieszkałem we wsi, za piecem u młynarza. Dobrze mi tam było.", "en": "I used to live in the village, behind the miller's stove. I was well off there." },
-        { "voice": "creature", "text": "Potem młyn się spalił, żona młynarza zachorowała, a krowy przestały dawać mleko. Wtedy przegonili mnie do lasu.", "en": "Then the mill burned down, the miller's wife fell ill, and the cows stopped giving milk. That's when they drove me out into the forest." }
+        { "voice": "creature", "text": "Potem młyn się spalił, żona młynarza zachorowała, a krowy przestały dawać mleko. Wtedy wygnali mnie do lasu.", "en": "Then the mill burned down, the miller's wife fell ill, and the cows stopped giving milk. That's when they drove me out into the forest." }
       ],
       "question": "Czego NIE powiedziano?",
       "options": ["The miller fell ill", "The Licho once lived in the miller's house", "The mill burned down", "The cows stopped giving milk"],
@@ -458,12 +458,12 @@
         { "form": "młynarza", "base": "młynarz", "english": "miller" },
         { "form": "spalił", "base": "palić się / spalić się", "english": "to burn down" },
         { "form": "zachorowała", "base": "chorować / zachorować", "english": "to fall ill" },
-        { "form": "przegonili", "base": "przeganiać / przegonić", "english": "to drive away" }
+        { "form": "wygnali", "base": "wyganiać / wygnać", "english": "to drive out" }
       ],
       "tags": ["village", "rumour", "health"],
       "difficulty": 3,
       "creature": "licho",
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -485,7 +485,7 @@
       "tags": ["forest", "water", "danger"],
       "difficulty": 2,
       "creature": "bies",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-bies-02",
@@ -507,7 +507,7 @@
       "tags": ["forest", "creature", "feelings"],
       "difficulty": 2,
       "creature": "bies",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-bies-03",
@@ -529,7 +529,7 @@
       "tags": ["forest", "faith", "food"],
       "difficulty": 2,
       "creature": "bies",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-bies-04",
@@ -551,7 +551,7 @@
       "tags": ["forest", "directions", "danger"],
       "difficulty": 3,
       "creature": "bies",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-bies-05",
@@ -572,7 +572,7 @@
       "tags": ["forest", "animals", "creature"],
       "difficulty": 2,
       "creature": "bies",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-bies-06",
@@ -595,7 +595,7 @@
       "tags": ["forest", "creature"],
       "difficulty": 3,
       "creature": "bies",
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -605,7 +605,7 @@
         { "voice": "creature", "text": "Najpierw przyszła mgła. Potem zgasło ognisko pastuchów.", "en": "First came the mist. Then the herdsmen's fire went out." },
         { "voice": "creature", "text": "A na końcu krowy same poszły w stronę bagna. Nikt ich nie zatrzymał.", "en": "And in the end the cows walked off towards the bog on their own. Nobody stopped them." }
       ],
-      "question": "Ułóż w kolejności, w jakiej padły.",
+      "question": "Ułóż je w kolejności, w jakiej padły.",
       "options": ["The mist came", "The herdsmen's fire went out", "The cows walked towards the bog"],
       "explanation": "„Najpierw przyszła mgła” (first), „Potem zgasło ognisko” (then), „A na końcu krowy… poszły w stronę bagna” (finally).",
       "keyPhrase": "Najpierw przyszła mgła",
@@ -617,7 +617,7 @@
       "tags": ["water", "animals", "night"],
       "difficulty": 1,
       "creature": "kikimora",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-kikimora-02",
@@ -638,7 +638,7 @@
       "tags": ["night", "village", "creature"],
       "difficulty": 2,
       "creature": "kikimora",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-kikimora-03",
@@ -660,16 +660,16 @@
       "tags": ["water", "village", "feelings"],
       "difficulty": 1,
       "creature": "kikimora",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-kikimora-04",
       "format": "sequence",
       "lines": [
         { "voice": "creature", "text": "Wczoraj wieczorem przyszła tu dziewczyna z wiadrem. Nabrała wody i wtedy usłyszała mój śmiech.", "en": "Yesterday evening a girl came here with a bucket. She drew some water, and then she heard my laughter." },
-        { "voice": "creature", "text": "Upuściła wiadro i uciekła. Wiadro do dziś pływa w trzcinach.", "en": "She dropped the bucket and ran. The bucket is floating in the reeds to this day." }
+        { "voice": "creature", "text": "Upuściła wiadro i uciekła. Wiadro wciąż pływa w trzcinach.", "en": "She dropped the bucket and ran. The bucket is still floating in the reeds." }
       ],
-      "question": "Ułóż w kolejności, w jakiej padły.",
+      "question": "Ułóż je w kolejności, w jakiej padły.",
       "options": ["A girl came with a bucket", "She drew water", "She heard laughter", "She dropped the bucket and ran"],
       "explanation": "„przyszła… z wiadrem”, „Nabrała wody”, „wtedy usłyszała mój śmiech”, „Upuściła wiadro i uciekła”.",
       "keyPhrase": "Upuściła wiadro i uciekła",
@@ -681,7 +681,7 @@
       "tags": ["water", "night"],
       "difficulty": 2,
       "creature": "kikimora",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-kikimora-05",
@@ -702,7 +702,7 @@
       "tags": ["water", "animals", "time"],
       "difficulty": 2,
       "creature": "kikimora",
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -722,14 +722,14 @@
       "tags": ["water", "work"],
       "difficulty": 1,
       "creature": "boginka",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-boginka-02",
       "format": "detail",
       "lines": [
         { "voice": "creature", "text": "Co noc piorę tu chusty. Siedem białych i jedną czarną.", "en": "Every night I wash cloths here. Seven white ones and one black one." },
-        { "voice": "creature", "text": "Czarną zawsze piorę na końcu, bo jest najcięższa od wody.", "en": "I always wash the black one last, because it's the heaviest with water." }
+        { "voice": "creature", "text": "Czarną zawsze piorę na końcu, bo mokra waży najwięcej.", "en": "I always wash the black one last, because it weighs the most when wet." }
       ],
       "question": "How many cloths does she wash each night altogether?",
       "options": ["Eight", "Seven", "One", "Nine"],
@@ -739,12 +739,12 @@
       "glossary": [
         { "form": "piorę", "base": "prać / uprać", "english": "to wash (clothes)" },
         { "form": "chusty", "base": "chusta", "english": "cloth, shawl" },
-        { "form": "najcięższa", "base": "ciężki", "english": "heaviest" }
+        { "form": "waży", "base": "ważyć", "english": "to weigh" }
       ],
       "tags": ["water", "numbers", "night"],
       "difficulty": 1,
       "creature": "boginka",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-boginka-03",
@@ -766,7 +766,7 @@
       "tags": ["water", "family", "work"],
       "difficulty": 2,
       "creature": "boginka",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-boginka-04",
@@ -785,7 +785,7 @@
       "tags": ["water", "trade", "directions"],
       "difficulty": 2,
       "creature": "boginka",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-cr-boginka-05",
@@ -807,7 +807,7 @@
       "tags": ["water", "night", "numbers"],
       "difficulty": 2,
       "creature": "boginka",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

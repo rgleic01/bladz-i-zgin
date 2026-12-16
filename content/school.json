@@ -1,13 +1,13 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "The parish school (szkoła parafialna) in the stone church, kept by the bakałarz (content/area1/npcs.json). Every activity met so far can be replayed here, by category. Practice pays no grosze; words still count for word mastery.",
     "categories: tabs. drills: practice trials drawn from the listening bank (formats as in content/area1/SIDE.md). review: items with words due for review or recently missed.",
     "Unsure: 'Nikt się nie rodzi uczony' (a common saying is 'Nikt nie rodzi się mistrzem'); 'Teksty, które już znasz' vs 'Znane teksty'."
   ],
   "title": "Szkoła parafialna",
-  "intro": "Tu możesz powtórzyć wszystko, czego już się uczysz. Ćwiczenia nie dają groszy, ale słowa zostają w głowie.",
-  "introEn": "Here you can go over everything you're learning. Practice pays no grosze, but the words stick.",
+  "intro": "Tu możesz powtórzyć wszystko, co już znasz. Ćwiczenia nie dają groszy, ale słowa zostają w głowie.",
+  "introEn": "Here you can go over everything you already know. Practice pays no grosze, but the words stick.",
   "close": "Zamknij",
   "practice": "Ćwicz",
   "replay": "Posłuchaj",
@@ -47,6 +47,6 @@
     "hearts": 3,
     "intro": [{ "voice": "man", "text": "Posłuchaj uważnie, a potem odpowiadaj. Nie spiesz się.", "en": "Listen carefully, then answer. Take your time." }],
     "win": [{ "voice": "man", "text": "Dobrze. Na dziś wystarczy, ale jutro powtórzymy.", "en": "Good. That's enough for today, but tomorrow we'll go over it again." }],
-    "lose": [{ "voice": "man", "text": "Jeszcze raz, powoli. Nikt się nie rodzi uczony.", "en": "Once more, slowly. Nobody is born learned." }]
+    "lose": [{ "voice": "man", "text": "Jeszcze raz, powoli. Nikt się mistrzem nie rodzi.", "en": "Once more, slowly. Nobody is born a master." }]
   }
 }

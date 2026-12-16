@@ -32,14 +32,14 @@
       "voice": "creature",
       "text": "Mgła nie przepuszcza nikogo, kto nie umie słuchać.",
       "en": "The mist lets no one through who cannot listen.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-intro-02",
       "voice": "creature",
       "text": "Słuchaj więc głosów z lasu. Jeśli je zrozumiesz, droga się otworzy.",
       "en": "So listen to the voices of the forest. If you understand them, the way will open.",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "outro": {
@@ -48,7 +48,7 @@
       "voice": "creature",
       "text": "Słyszysz las. Możesz iść dalej. Bagna już czekają.",
       "en": "You hear the forest. You may go on. The marshes are waiting.",
-      "reviewed": false
+      "reviewed": true
     },
     "fail": {
       "id": "a1-gate-fail",
@@ -56,7 +56,7 @@
       "text": "Jeszcze błądzisz. Wracaj do lasu i słuchaj uważniej.",
       "en": "You are still wandering. Go back to the forest and listen more carefully.",
       "_note": "„błądzić” echoes the game title (Błądź i Zgiń).",
-      "reviewed": false
+      "reviewed": true
     }
   },
   "labels": {
@@ -84,7 +84,7 @@
     "leave": "Wróć do lasu",
     "audioError": "Nie udało się odtworzyć nagrania. Spróbuj jeszcze raz albo pokaż tekst.",
     "noVoice": "W tej przeglądarce nie ma polskiego głosu (pl-PL). Włącz go w ustawieniach systemu albo pokaż tekst.",
-    "reviewed": false
+    "reviewed": true
   },
   "items": [
     {
@@ -105,7 +105,7 @@
       ],
       "explanation": "„Nie prowadzi do domu, tylko w głęboką wodę” = it doesn't lead home, only into deep water.",
       "keyPhrase": "nie prowadzi do domu, tylko w głęboką wodę",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l02",
@@ -126,7 +126,7 @@
       "explanation": "„Poczeka do świtu, choćby nie wiem jak prosił” = will wait till dawn, no matter how much he begs.",
       "keyPhrase": "choćby nie wiem jak prosił",
       "_note": "„choćby nie wiem jak prosił” is colloquial but standard; it is above B1, so the question hinges on „poczeka do świtu”, which is B1.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l03",
@@ -147,7 +147,7 @@
       "explanation": "„Gdybym wiedział…, zatrzymałbym go” is an unreal conditional: he did NOT know, so he did NOT stop him.",
       "keyPhrase": "Gdybym wiedział",
       "_note": "Polish uses the same conditional for present and past unreal situations; context makes it past here. Translation 'If I had known' is correct.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l04",
@@ -167,7 +167,7 @@
       ],
       "explanation": "„Nóż na wszelki wypadek” = the knife just in case. The bread is „na drogę” (for the road).",
       "keyPhrase": "na wszelki wypadek",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l05",
@@ -188,7 +188,7 @@
       "explanation": "„Ktoś tam może patrzeć na ciebie” = someone there may be looking at you. The last option sounds like folklore, but she doesn't say it.",
       "keyPhrase": "Ktoś tam może patrzeć na ciebie",
       "_note": "„Jak będziesz przechodzić” (będziesz + infinitive) is used on purpose: it is gender-neutral, unlike „będziesz przechodził/przechodziła”.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l06",
@@ -208,7 +208,7 @@
       ],
       "explanation": "„Wypił” (perfective: drank up), „wyszedł bez słowa” (left without a word), „nawet nie zapłacił” (didn't even pay).",
       "keyPhrase": "wyszedł bez słowa",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l07",
@@ -228,7 +228,7 @@
       ],
       "explanation": "„Naostrzę ci do jutra rana” = I'll have it sharpened by tomorrow morning; „wcześniej nie dam rady” = I can't manage it earlier.",
       "keyPhrase": "do jutra rana",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l08",
@@ -248,7 +248,7 @@
       ],
       "explanation": "„Nie wolno mi wychodzić za palisadę. Ale ty możesz mnie wyprowadzić” = I'm not allowed out, but you can take me out. (A child in the mist asking to be led out… don't.)",
       "keyPhrase": "ty możesz mnie wyprowadzić",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l09",
@@ -268,7 +268,7 @@
       ],
       "explanation": "„Wszystkie ścieżki prowadzą… w to samo miejsce. Do mnie” = all paths lead to the same place: to me.",
       "keyPhrase": "w to samo miejsce. Do mnie",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l10",
@@ -288,7 +288,7 @@
       ],
       "explanation": "„Idź wzdłuż strumienia, aż dojdziesz do starego młyna” = walk along the stream until you reach the old mill. You ask for directions at the mill, not at the crossroads.",
       "keyPhrase": "wzdłuż strumienia",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l11",
@@ -308,7 +308,7 @@
       ],
       "explanation": "He promised to come back for supper, and the soup has stood there „już trzeci dzień” (for the third day now): he hasn't come back, and she is still waiting.",
       "keyPhrase": "już trzeci dzień",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l12",
@@ -328,7 +328,7 @@
       ],
       "explanation": "„Wczoraj o świcie” = yesterday at dawn; „szedł w stronę bagien” = he was walking towards the marshes.",
       "keyPhrase": "w stronę bagien",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l13",
@@ -348,7 +348,7 @@
       ],
       "explanation": "„Nie odpowiadaj. Najpierw zobacz, kto to jest” = don't answer; first see who it is.",
       "keyPhrase": "nie odpowiadaj",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-l14",
@@ -369,7 +369,7 @@
       "explanation": "„Za cztery piętnaście” = for four, fifteen. Twelve (dwanaście) is the price for three.",
       "keyPhrase": "Za cztery piętnaście",
       "_note": "Money is the grosz everywhere (content/currency.json).",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v01",
@@ -377,7 +377,7 @@
       "prompt": "Co znaczy „w pojedynkę”?",
       "answers": ["alone, on one's own", "in a group", "in a hurry", "in secret"],
       "explanation": "„Do puszczy nie wolno chodzić w pojedynkę” (the sołtys's notice).",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v02",
@@ -385,7 +385,7 @@
       "prompt": "Co znaczy „o świcie”?",
       "answers": ["at dawn", "at dusk", "at noon", "at midnight"],
       "explanation": "Świt = dawn. Jan came to the forge „we wtorek o świcie”. Dusk is „zmrok”.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v03",
@@ -394,7 +394,7 @@
       "answers": ["to turn back", "to turn left", "to go round something", "to stop and wait"],
       "explanation": "Zawrócić = to turn back, go back the way you came.",
       "_note": "„zawrócić” is not used in the quest texts (they use „wróć”); it is a related directions word. Swap for „wrócić” if strict recall is wanted.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v04",
@@ -402,7 +402,7 @@
       "prompt": "Co znaczy „ostrzegać”?",
       "answers": ["to warn", "to sharpen", "to guard", "to promise"],
       "explanation": "Ostrzegać = to warn („nikt cię nie ostrzegał”). Careful: „ostrzyć” = to sharpen. They look alike but are different verbs.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v05",
@@ -410,7 +410,7 @@
       "prompt": "Co znaczy „kowadło”?",
       "answers": ["anvil", "hammer", "horseshoe", "forge"],
       "explanation": "Jan left the horseshoe „na kowadle” (on the anvil). Hammer = młot, horseshoe = podkowa, forge = kuźnia.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v06",
@@ -418,7 +418,7 @@
       "prompt": "Co znaczy „zwodzić”?",
       "answers": ["to lead astray", "to call out", "to follow", "to frighten"],
       "explanation": "„Żeby leszy przestał zwodzić człowieka” (Jan's letter).",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v07",
@@ -426,7 +426,7 @@
       "prompt": "Co znaczy „na wszelki wypadek”?",
       "answers": ["just in case", "by accident", "in every case", "at the last moment"],
       "explanation": "Na wszelki wypadek = just in case. By accident = przypadkiem.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v08",
@@ -434,7 +434,7 @@
       "prompt": "Co znaczy „założyć ubranie na lewą stronę”?",
       "answers": ["to put clothes on inside out", "to put clothes on back to front", "to put clothes on the left side", "to put on someone else's clothes"],
       "explanation": "Na lewą stronę = inside out (Jan's letter). Back to front is „tył na przód”.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v09",
@@ -442,7 +442,7 @@
       "prompt": "Co znaczy „dziupla”?",
       "answers": ["a hollow in a tree", "a root", "bark", "a branch"],
       "explanation": "Jan's letter was hidden „w dziupli suchego drzewa”. Bark = kora, root = korzeń, branch = gałąź.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-v10",
@@ -450,7 +450,7 @@
       "prompt": "Co znaczy „zmrok”?",
       "answers": ["dusk", "dawn", "fog", "frost"],
       "explanation": "„Po zmroku” = after dark (the notice; the guard: „wróć przed zmrokiem”).",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g01",
@@ -459,7 +459,7 @@
       "promptEn": "If I were younger, I would look for him myself.",
       "answers": ["bym", "by", "byś", "będę"],
       "explanation": "Conditional, 1st person singular: „(ja) bym szukał”. „By” is 3rd person, „byś” 2nd person.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g02",
@@ -468,7 +468,7 @@
       "promptEn": "I left the basket by my husband's grave.",
       "answers": ["grobie", "grób", "grobem", "grobu"],
       "explanation": "„Przy” always takes the locative: przy grobie.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g03",
@@ -477,7 +477,7 @@
       "promptEn": "Go straight on until you reach the little bridge.",
       "answers": ["mostku", "mostek", "mostkiem", "moście"],
       "explanation": "„Do” takes the genitive: do mostku (mostek → mostku).",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g04",
@@ -487,7 +487,7 @@
       "answers": ["studnią", "studnię", "studni", "studnia"],
       "explanation": "„Za” for a place (where?) takes the instrumental: za studnią. „Za studnię” (accusative) is for movement (where to?), e.g. „schowaj się za studnię”.",
       "_note": "Static location → instrumental; motion → accusative. I believe this is right and is a key B1 point, but check the example sentence sounds natural.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g05",
@@ -496,7 +496,7 @@
       "promptEn": "The blacksmith promises he will sharpen the axe by tomorrow morning.",
       "answers": ["naostrzy", "będzie naostrzyć", "naostrzył", "ostrzył"],
       "explanation": "A finished result by a deadline needs the perfective future: naostrzy. Perfective verbs have no „będzie + infinitive” future. Past forms don't fit „do jutra”.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g06",
@@ -505,7 +505,7 @@
       "promptEn": "Kasia waited by the gate all day.",
       "answers": ["czekała", "czekał", "czekało", "czekali"],
       "explanation": "Past tense agrees with the subject's gender: Kasia (feminine) → czekała.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g07",
@@ -514,7 +514,7 @@
       "promptEn": "Nobody may go into the forest alone.",
       "answers": ["chodzić", "chodzi", "chodź", "chodzisz"],
       "explanation": "„Nie wolno” is followed by an infinitive: nie wolno chodzić.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g08",
@@ -523,16 +523,16 @@
       "promptEn": "Whoever has seen Jan should come to me.",
       "answers": ["przyjdzie", "przyjdź", "przyjść", "przyszedł"],
       "explanation": "„Niech” + 3rd person present/future form: niech przyjdzie. „Przyjdź” is the 2nd person imperative.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g09",
       "type": "grammar",
-      "prompt": "Jan nie wziął ___ .",
+      "prompt": "Jan nie wziął ___.",
       "promptEn": "Jan didn't take the horseshoe.",
       "answers": ["podkowy", "podkowę", "podkową", "podkowie"],
       "explanation": "After a negated verb the direct object goes into the genitive: wziął podkowę → nie wziął podkowy.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-gate-g10",
@@ -542,8 +542,8 @@
       "answers": ["chodzi", "chodził", "pójdzie", "poszedł"],
       "explanation": "„Od trzech dni” + an action still going on now takes the present tense in Polish: chodzi (English uses 'has been walking').",
       "_note": "„chodził” is possible in a past-tense narrative („Od trzech dni chodził w kółko, kiedy…”), so the English promptEn pins it to the present. Check that the item is fair.",
-      "reviewed": false
+      "reviewed": true
     }
   ],
-  "reviewed": false
+  "reviewed": true
 }

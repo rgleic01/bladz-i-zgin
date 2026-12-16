@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "Listening items for the relic gauntlet stages in relic.json (a1-relic-1 by the stream, a1-relic-2 at the crossroads, a1-relic-3 in the fern glade). Each stage has at least hp + hearts − 1 = 5 own items.",
     "Kupala Night folklore used: the shortest night, girls floating wreaths (wianki) on the water, the flower blooming for a moment at midnight, voices and terrors meant to make the seeker look back, and a finder who grows rich but cannot share the luck (after J. I. Kraszewski's tale)."
@@ -9,7 +9,7 @@
       "id": "a1-l-relic-1-01",
       "format": "heard",
       "lines": [
-        { "voice": "creature", "text": "Szłam tędy tej samej nocy, sto lat temu. Miałam wianek na głowie i świecę w ręku.", "en": "I walked this way on this same night, a hundred years ago. I had a wreath on my head and a candle in my hand." }
+        { "voice": "creature", "text": "Szłam tędy w taką samą noc, sto lat temu. Miałam wianek na głowie i świecę w ręku.", "en": "I walked this way on a night just like this, a hundred years ago. I had a wreath on my head and a candle in my hand." }
       ],
       "question": "Które z tych słów padło?",
       "options": ["wianek", "wianki", "wieniec", "wiatrak"],
@@ -24,7 +24,7 @@
       "tags": ["water", "night", "time"],
       "difficulty": 1,
       "creature": "a1-relic-1",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-1-02",
@@ -46,7 +46,7 @@
       "tags": ["water", "night", "faith"],
       "difficulty": 2,
       "creature": "a1-relic-1",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-1-03",
@@ -69,7 +69,7 @@
       "tags": ["night", "time", "faith"],
       "difficulty": 2,
       "creature": "a1-relic-1",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-1-04",
@@ -90,7 +90,7 @@
       "tags": ["water", "family", "feelings"],
       "difficulty": 2,
       "creature": "a1-relic-1",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-1-05",
@@ -112,7 +112,7 @@
       "tags": ["water", "feelings"],
       "difficulty": 2,
       "creature": "a1-relic-1",
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -132,7 +132,7 @@
       "tags": ["forest", "directions", "night"],
       "difficulty": 2,
       "creature": "a1-relic-2",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-2-02",
@@ -154,7 +154,7 @@
       "tags": ["forest", "danger", "rumour"],
       "difficulty": 2,
       "creature": "a1-relic-2",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-2-03",
@@ -177,7 +177,7 @@
       "tags": ["forest", "family", "night"],
       "difficulty": 2,
       "creature": "a1-relic-2",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-2-04",
@@ -199,7 +199,7 @@
       "tags": ["forest", "faith", "danger"],
       "difficulty": 2,
       "creature": "a1-relic-2",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-2-05",
@@ -218,7 +218,7 @@
       "tags": ["forest", "trade", "directions"],
       "difficulty": 2,
       "creature": "a1-relic-2",
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -243,7 +243,7 @@
       "difficulty": 3,
       "creature": "a1-relic-3",
       "_note": "Follows the plot of Kraszewski's „Kwiat paproci” (the finder's mother dies in poverty); the details are simplified.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-3-02",
@@ -265,7 +265,7 @@
       "tags": ["forest", "night", "danger"],
       "difficulty": 2,
       "creature": "a1-relic-3",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-3-03",
@@ -274,7 +274,7 @@
         { "voice": "creature", "text": "Najpierw narysuj wokół siebie koło. Potem czekaj w środku do północy i nie wychodź, choćby nie wiem co.", "en": "First draw a circle around yourself. Then wait inside it until midnight and don't step out, no matter what." },
         { "voice": "creature", "text": "Kiedy kwiat zakwitnie, zerwij go szybko i wracaj, nie oglądając się za siebie.", "en": "When the flower blooms, pick it quickly and go back without looking behind you." }
       ],
-      "question": "Ułóż w kolejności, w jakiej padły.",
+      "question": "Ułóż je w kolejności, w jakiej padły.",
       "options": ["Draw a circle around yourself", "Wait inside it until midnight", "Pick the flower quickly", "Go back without looking behind you"],
       "explanation": "„Najpierw narysuj… koło”, „Potem czekaj w środku do północy”, „Kiedy kwiat zakwitnie, zerwij go szybko”, „wracaj, nie oglądając się za siebie”.",
       "keyPhrase": "Najpierw narysuj wokół siebie koło",
@@ -288,19 +288,19 @@
       "difficulty": 2,
       "creature": "a1-relic-3",
       "_note": "The protective circle drawn around the seeker appears in some retellings, not all.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-3-04",
       "format": "gist",
       "lines": [
         { "voice": "creature", "text": "Myślisz, że kwiat to nagroda? To próba.", "en": "You think the flower is a reward? It's a test." },
-        { "voice": "creature", "text": "Złoto może dostać każdy głupiec. Ale tylko mądry wie, co z nim zrobić, zanim złoto zrobi coś z nim.", "en": "Any fool can get gold. But only a wise man knows what to do with it before the gold does something to him." }
+        { "voice": "creature", "text": "Złoto może dostać każdy głupiec. Ale tylko mądry wie, co z nim zrobić, zanim złoto coś z nim zrobi.", "en": "Any fool can get gold. But only a wise man knows what to do with it before the gold does something to him." }
       ],
       "question": "What is the Czart's main point?",
       "options": ["The flower tests what the finder does with riches", "Only fools ever find the flower", "The gold is cursed and must be thrown away", "The flower rewards cleverness with more gold"],
       "answer": "The flower tests what the finder does with riches",
-      "explanation": "„To próba” (it's a test): anyone can get gold, but the wise know „co z nim zrobić, zanim złoto zrobi coś z nim” (what to do with it before it changes them).",
+      "explanation": "„To próba” (it's a test): anyone can get gold, but the wise know „co z nim zrobić, zanim złoto coś z nim zrobi” (what to do with it before it changes them).",
       "keyPhrase": "To próba",
       "glossary": [
         { "form": "nagroda", "base": "nagroda", "english": "reward" },
@@ -310,7 +310,7 @@
       "tags": ["forest", "feelings"],
       "difficulty": 3,
       "creature": "a1-relic-3",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-3-05",
@@ -333,18 +333,18 @@
       "tags": ["forest", "family", "night"],
       "difficulty": 2,
       "creature": "a1-relic-3",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-relic-3-06",
       "format": "sequence",
       "lines": [
         { "voice": "creature", "text": "Patrz. Najpierw gasną świetliki. Potem milkną żaby na bagnie.", "en": "Look. First the fireflies go out. Then the frogs in the bog fall silent." },
-        { "voice": "creature", "text": "A teraz, między paprociami, zapala się małe, czerwone światło.", "en": "And now, among the ferns, a small red light is kindling." }
+        { "voice": "creature", "text": "A teraz, między paprociami, zapala się małe czerwone światło.", "en": "And now, among the ferns, a small red light is kindling." }
       ],
-      "question": "Ułóż w kolejności, w jakiej padły.",
+      "question": "Ułóż je w kolejności, w jakiej padły.",
       "options": ["The fireflies go out", "The frogs fall silent", "A small red light appears among the ferns"],
-      "explanation": "„Najpierw gasną świetliki”, „Potem milkną żaby”, „A teraz… zapala się małe, czerwone światło”.",
+      "explanation": "„Najpierw gasną świetliki”, „Potem milkną żaby”, „A teraz… zapala się małe czerwone światło”.",
       "keyPhrase": "Najpierw gasną świetliki",
       "glossary": [
         { "form": "gasną", "base": "gasnąć / zgasnąć", "english": "to go out (of a light)" },
@@ -355,7 +355,7 @@
       "tags": ["forest", "night", "animals"],
       "difficulty": 3,
       "creature": "a1-relic-3",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

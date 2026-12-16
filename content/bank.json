@@ -5,7 +5,7 @@
     "{gold} is replaced by an amount such as '12 gr'.",
     "Unsure: 'Wpłać' / 'Wypłać' are the modern banking verbs (pay in / withdraw); 'Złóż' / 'Odbierz' would sound older. Kept the modern pair because they are the useful words to learn."
   ],
-  "reviewed": false,
+  "reviewed": true,
   "amounts": [10, 50],
   "labels": {
     "title": "Skarbiec",

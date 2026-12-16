@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "Whisper-locked chests (schema: SIDE.md). The lock draws from the general listening bank (items without a creature).",
     "New items for the loot: suszone-grzyby, nalewka, gromnica (consumables); srebrny-denar, woskowy-amulet, bursztyn, mosiezny-pierscien (loot). The new loot only sells once content/shop.json lists it under the kupiec's 'buys' (suggested: srebrny-denar 12, woskowy-amulet 6, bursztyn 15, mosiezny-pierscien 8); the new consumables could join his 'stock' (suggested: suszone-grzyby 5, nalewka 18, gromnica 10).",
@@ -15,13 +15,13 @@
     "difficulty": [1, 2],
     "intro": [
       { "voice": "creature", "text": "Kto otwiera cudzą skrzynię, musi najpierw posłuchać.", "en": "Whoever opens someone else's chest must listen first." },
-      { "voice": "creature", "text": "Zamek szepcze… Usłysz, co mówi, a wieko się podniesie.", "en": "The lock whispers… Hear what it says, and the lid will rise." }
+      { "voice": "creature", "text": "Zamek szepcze… Zrozum, co mówi, a wieko się podniesie.", "en": "The lock whispers… Understand what it says, and the lid will rise." }
     ],
     "win": [
       { "voice": "creature", "text": "Słyszysz dobrze… Bierz, co znajdziesz, i nie budź tego, kto tu śpi.", "en": "You hear well… Take what you find, and don't wake whoever sleeps here." }
     ],
     "lose": [
-      { "voice": "creature", "text": "Nie… nie to słowo. Zamek zasypia znowu. Spróbuj jeszcze raz.", "en": "No… not that word. The lock falls asleep again. Try once more." }
+      { "voice": "creature", "text": "Nie… nie to słowo. Zamek znów zasypia. Spróbuj jeszcze raz.", "en": "No… not that word. The lock falls asleep again. Try once more." }
     ]
   },
   "rolls": 2,

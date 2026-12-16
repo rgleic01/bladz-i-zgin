@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "Speaking creatures (schema: SIDE.md). Their own bank items are in listening/creatures.json (ids a1-l-cr-<creature>-NN).",
     "Folklore kept to well-attested details; anything shakier is flagged in _note on the creature.",
@@ -26,11 +26,11 @@
         { "voice": "creature", "text": "Dobrze słuchasz… Idź więc, zanim cienie się wydłużą.", "en": "You listen well… Go, then, before the shadows grow long." }
       ],
       "lose": [
-        { "voice": "creature", "text": "Upał zmącił ci głowę. Wróć, gdy znów wybije południe.", "en": "The heat has clouded your head. Come back when noon strikes again." }
+        { "voice": "creature", "text": "Upał zamącił ci w głowie. Wróć, gdy znów wybije południe.", "en": "The heat has clouded your head. Come back when noon strikes again." }
       ],
       "reward": { "money": 15, "xp": 20, "items": [{ "item": "ziola", "count": 1 }] },
       "lore": "The Południca is a field spirit of Polish and wider Slavic folklore: a tall woman in white who walks the fields at noon during the harvest. She stops people with questions or riddles and punishes those who answer wrongly, or who work through the midday heat.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "strzyga",
@@ -46,7 +46,7 @@
       "tags": ["night", "creature", "danger"],
       "intro": [
         { "voice": "creature", "text": "Ciii… Nie krzycz. We wsi wszyscy śpią, a ja nie śpię nigdy.", "en": "Shhh… Don't shout. Everyone in the village is asleep, and I never sleep." },
-        { "voice": "creature", "text": "Mam dwie dusze. Jedna umarła, a druga wciąż jest głodna. Porozmawiaj ze mną do pierwszego koguta.", "en": "I have two souls. One died, and the other is still hungry. Talk with me until the first cockcrow." }
+        { "voice": "creature", "text": "Mam dwie dusze. Jedna umarła, a druga wciąż jest głodna. Porozmawiaj ze mną do pierwszego piania koguta.", "en": "I have two souls. One died, and the other is still hungry. Talk with me until the first cockcrow." }
       ],
       "win": [
         { "voice": "creature", "text": "Kogut pieje… Twój głos jest dla mnie za jasny. Wracam pod ziemię.", "en": "The cock is crowing… Your voice is too bright for me. I'm going back under the earth." }
@@ -57,7 +57,7 @@
       "reward": { "money": 25, "xp": 30, "items": [{ "item": "gromnica", "count": 1 }] },
       "lore": "In Polish folklore a strzyga is someone born with two souls (often said to have two hearts or two rows of teeth). When they die, only one soul leaves; the other rises at night and preys on the living. Her name is linked to the Latin strix, a night bird, and some tales have her fly as an owl.",
       "_note": "The owl form: the strix etymology is well attested, owl-shaped strzygi less so; it only justifies the sprite and could be dropped from the lore.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "uboze",
@@ -84,7 +84,7 @@
       "reward": { "money": 20, "xp": 15 },
       "lore": "The ubożę is a small Polish house spirit that lives behind the stove or under the floor. Families left it food, such as kasza or milk, so it would bring prosperity; a neglected ubożę turns to mischief.",
       "_note": "Voice 'child' for a small spirit. The ubożę's self-references avoid past-tense forms, since its grammatical gender is unclear (the noun is neuter).",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "licho",
@@ -111,7 +111,7 @@
       "reward": { "money": 20, "xp": 25, "items": [{ "item": "srebrny-denar", "count": 1 }] },
       "lore": "Licho is the Slavic spirit of misfortune; the Polish saying „Licho nie śpi” (the Licho never sleeps) warns that bad luck is always waiting. East Slavic tales picture it as a one-eyed creature.",
       "_note": "The one-eyed Licho (Лихо одноглазое) is mainly East Slavic; in Polish folklore licho is a vaguer evil or bad-luck spirit. The proverb „Licho nie śpi” is solid.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "bies",
@@ -133,12 +133,12 @@
         { "voice": "creature", "text": "Masz dobre uszy… Za dobre. Idź, zanim zmienię zdanie.", "en": "You have good ears… Too good. Go, before I change my mind." }
       ],
       "lose": [
-        { "voice": "creature", "text": "Kto nie słucha, ten błądzi. A kto błądzi, ten jest mój. Przyjdź jeszcze.", "en": "Whoever doesn't listen goes astray. And whoever goes astray is mine. Come again." }
+        { "voice": "creature", "text": "Kto nie słucha, ten błądzi. A kto błądzi, ten jest mój. Przyjdź jeszcze raz.", "en": "Whoever doesn't listen goes astray. And whoever goes astray is mine. Come again." }
       ],
       "reward": { "money": 25, "xp": 30, "items": [{ "item": "woskowy-amulet", "count": 1 }] },
       "lore": "In old Polish, bies is simply a demon or evil spirit, a word older than the Christian devil. Forest tales tell of such spirits leading travellers off the path.",
       "_note": "Bies is a generic word for a demon; the 'leads travellers astray' role is shared by many forest spirits and kept vague on purpose.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "kikimora",
@@ -165,7 +165,7 @@
       "reward": { "money": 10, "xp": 20, "items": [{ "item": "suszone-grzyby", "count": 2 }] },
       "lore": "The kikimora is a female spirit of Slavic folklore who spins and tangles thread at night and troubles sleepers. Some tales keep her behind the stove, others in the marshes.",
       "_note": "The house kikimora is mainly East Slavic; the marsh kikimora is known in Polish but partly popularised by modern fantasy. Lore kept to spinning and night mischief.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "boginka",
@@ -191,7 +191,7 @@
       ],
       "reward": { "money": 15, "xp": 20, "items": [{ "item": "bursztyn", "count": 1 }] },
       "lore": "Boginki are female water spirits of Polish folklore who live by rivers and lakes. At night they beat their washing with wooden bats, and they were feared for stealing newborns and leaving changelings in their place.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

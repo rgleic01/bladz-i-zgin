@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "Bank A: gist, detail, notSaid, who, tone, sequence (no creature-specific items). Schema: content/area1/SIDE.md.",
     "Speakers are anonymous villagers and travellers, not the named NPCs of npcs.json, so the story facts are never contradicted. Stach (the drunk) appears in gist-010 and tone-004 on purpose.",
@@ -24,7 +24,7 @@
       ],
       "tags": ["village", "water"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-002",
@@ -45,7 +45,7 @@
       ],
       "tags": ["animals", "night", "danger"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-003",
@@ -65,7 +65,7 @@
       ],
       "tags": ["family", "forest", "time"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-004",
@@ -86,7 +86,7 @@
       ],
       "tags": ["village", "faith"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-005",
@@ -109,7 +109,7 @@
       ],
       "tags": ["village", "rumour", "family"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-006",
@@ -129,7 +129,7 @@
       ],
       "tags": ["faith", "food", "village"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-007",
@@ -151,7 +151,7 @@
       ],
       "tags": ["water", "weather", "trade"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-008",
@@ -172,7 +172,7 @@
       ],
       "tags": ["night", "rumour", "feelings"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-009",
@@ -193,7 +193,7 @@
       ],
       "tags": ["forest", "danger", "animals"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-010",
@@ -215,7 +215,7 @@
       ],
       "tags": ["rumour", "field", "creature"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-011",
@@ -238,14 +238,14 @@
       ],
       "tags": ["family", "trade", "animals"],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "St Martin's day (11 Nov) as a day for settling debts and rents is a widespread European custom; kept vague on purpose."
     },
     {
       "id": "a1-l-gist-012",
       "format": "gist",
       "lines": [
-        { "voice": "old-man", "text": "Pszczoły wszystko wiedzą pierwsze. Kiedy umarł mój ojciec, poszedłem do uli i powiedziałem im to na głos, tak jak trzeba. Sąsiad się śmiał i swoim nie powiedział. Wiosną nie miał już ani jednego roju.", "en": "Bees know everything first. When my father died, I went to the hives and told them out loud, as it should be done. My neighbour laughed and didn't tell his. By spring he didn't have a single swarm left." }
+        { "voice": "old-man", "text": "Pszczołom trzeba mówić o wszystkim. Kiedy umarł mój ojciec, poszedłem do uli i powiedziałem im to na głos, tak jak trzeba. Sąsiad się śmiał i swoim nie powiedział. Wiosną nie miał już ani jednego roju.", "en": "Bees must be told everything. When my father died, I went to the hives and told them out loud, as it should be done. My neighbour laughed and didn't tell his. By spring he didn't have a single swarm left." }
       ],
       "question": "What is the beekeeper's point?",
       "options": ["Bees must be told of a death, or they will leave", "Bees can sense a death before it happens", "His neighbour stole his swarms in spring", "Bees die when their keeper dies"],
@@ -259,7 +259,7 @@
       ],
       "tags": ["animals", "faith", "rumour"],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "'Telling the bees' about a death is documented in Polish and wider European folk custom, but Rob may want to check it is well attested in Poland."
     },
     {
@@ -281,7 +281,7 @@
       ],
       "tags": ["village", "time", "night"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-gist-014",
@@ -303,7 +303,7 @@
       ],
       "tags": ["work", "forest", "night"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -325,7 +325,7 @@
       ],
       "tags": ["trade", "numbers"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-002",
@@ -346,7 +346,7 @@
       ],
       "tags": ["health", "numbers"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-003",
@@ -366,7 +366,7 @@
       ],
       "tags": ["time", "numbers", "trade"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-004",
@@ -387,7 +387,7 @@
       ],
       "tags": ["animals", "directions", "water"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-005",
@@ -409,7 +409,7 @@
       ],
       "tags": ["trade", "food", "numbers", "faith"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-006",
@@ -430,7 +430,7 @@
       ],
       "tags": ["work", "time", "food"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-007",
@@ -438,12 +438,12 @@
       "lines": [
         { "voice": "woman", "text": "Ile za przewóz?", "en": "How much for the crossing?" },
         { "voice": "man-gruff", "text": "Grosz od głowy. Za wóz trzy, a za konia jeszcze dwa.", "en": "A grosz a head. Three for a cart, and two more for a horse." },
-        { "voice": "woman", "text": "Nas jest dwoje i mamy tylko konia, bez wozu.", "en": "There are two of us, and we only have a horse, no cart." }
+        { "voice": "woman", "text": "Jest nas dwoje i mamy tylko konia, bez wozu.", "en": "There are two of us, and we only have a horse, no cart." }
       ],
       "question": "How much will they pay for the crossing?",
       "options": ["4 grosze", "3 grosze", "5 groszy", "7 groszy"],
       "answer": "4 grosze",
-      "explanation": "„Grosz od głowy” × two people („Nas jest dwoje”) = 2, plus „za konia jeszcze dwa” = 4. No cart, so no „trzy”.",
+      "explanation": "„Grosz od głowy” × two people („Jest nas dwoje”) = 2, plus „za konia jeszcze dwa” = 4. No cart, so no „trzy”.",
       "keyPhrase": "Grosz od głowy",
       "glossary": [
         { "form": "od głowy", "base": "od głowy", "english": "per head, per person" },
@@ -452,7 +452,7 @@
       ],
       "tags": ["water", "trade", "numbers"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-008",
@@ -472,14 +472,14 @@
       ],
       "tags": ["animals", "time", "faith"],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "The grazing season 'from St Wojciech (23 Apr) to St Michael (29 Sep)' follows the highland custom as I know it; please check."
     },
     {
       "id": "a1-l-detail-009",
       "format": "detail",
       "lines": [
-        { "voice": "woman", "text": "Do bartnika? Idź prosto aż do kapliczki, potem w lewo, ścieżką między polami. Jego chata stoi ostatnia, ta z ulami za płotem.", "en": "To the beekeeper's? Go straight on as far as the wayside shrine, then left, along the path between the fields. His hut is the last one, the one with hives behind the fence." }
+        { "voice": "woman", "text": "Do bartnika? Idź prosto aż do kapliczki, potem w lewo, ścieżką między polami. Jego chata stoi na samym końcu, ta z ulami za płotem.", "en": "To the beekeeper's? Go straight on as far as the wayside shrine, then left, along the path between the fields. His hut is at the very end, the one with hives behind the fence." }
       ],
       "question": "Which way after the shrine?",
       "options": ["Left, along the path between the fields", "Right, along the path between the fields", "Left, along the road by the forest", "Straight on, past the last hut"],
@@ -494,7 +494,7 @@
       ],
       "tags": ["directions", "village"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-010",
@@ -518,7 +518,7 @@
       ],
       "tags": ["trade", "numbers", "village"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-011",
@@ -538,7 +538,7 @@
       ],
       "tags": ["faith", "numbers", "time"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-012",
@@ -561,7 +561,7 @@
       ],
       "tags": ["forest", "animals", "directions", "danger"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-detail-013",
@@ -582,7 +582,7 @@
       ],
       "tags": ["faith", "family", "numbers"],
       "difficulty": 1,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "The empty place at the Wigilia table is a real Polish custom, but I'm not sure how far back it goes; it may be later than the game's medieval setting."
     },
     {
@@ -605,7 +605,7 @@
       ],
       "tags": ["family", "time", "faith"],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Oczepiny were often held late on the first night rather than on a fixed day; here it's one family's plan, so no general claim is made."
     },
 
@@ -613,11 +613,11 @@
       "id": "a1-l-notSaid-001",
       "format": "notSaid",
       "lines": [
-        { "voice": "old-woman", "text": "Nie chodź na bagna po zmroku. Tam świecą ogniki i wołają ludzi po imieniu. Kto pójdzie za światłem, ten już nie wraca.", "en": "Don't go to the marsh after dark. Wisps glow there and call people by name. Whoever follows the light never comes back." }
+        { "voice": "old-woman", "text": "Nie chodź na bagna po zmroku. Tam świecą ogniki i wołają ludzi po imieniu. Kto pójdzie za światłem, ten już nie wróci.", "en": "Don't go to the marsh after dark. Wisps glow there and call people by name. Whoever follows the light never comes back." }
       ],
       "options": ["Lights glow on the marsh", "They call people by their names", "Those who follow the light don't come back", "The lights only appear in autumn"],
       "answer": "The lights only appear in autumn",
-      "explanation": "She says „świecą ogniki”, „wołają ludzi po imieniu” and „Kto pójdzie za światłem, ten już nie wraca”, but says nothing about a season.",
+      "explanation": "She says „świecą ogniki”, „wołają ludzi po imieniu” and „Kto pójdzie za światłem, ten już nie wróci”, but says nothing about a season.",
       "keyPhrase": "wołają ludzi po imieniu",
       "glossary": [
         { "form": "bagna", "base": "bagno", "english": "marsh, bog" },
@@ -627,7 +627,7 @@
       ],
       "tags": ["night", "water", "danger", "creature"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-002",
@@ -647,7 +647,7 @@
       ],
       "tags": ["trade"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-003",
@@ -667,7 +667,7 @@
       ],
       "tags": ["night", "family", "danger", "weather"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-004",
@@ -688,15 +688,15 @@
       ],
       "tags": ["trade", "family", "food"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-005",
       "format": "notSaid",
       "lines": [
-        { "voice": "old-man", "text": "Na Zaduszki przyjdźcie wszyscy na cmentarz. Zapalimy światła na grobach i pomodlimy się za tych, co odeszli. A kto ma chleb, niech zostawi kawałek dla ubogich przy bramie.", "en": "On All Souls' Day come to the cemetery, all of you. We will light lights on the graves and pray for those who have passed away. And whoever has bread, let them leave a piece for the poor by the gate." }
+        { "voice": "old-man", "text": "Na Zaduszki przyjdźcie wszyscy na cmentarz. Zapalimy świece na grobach i pomodlimy się za tych, co odeszli. A kto ma chleb, niech zostawi kawałek dla ubogich przy bramie.", "en": "On All Souls' Day come to the cemetery, all of you. We will light candles on the graves and pray for those who have passed away. And whoever has bread, let them leave a piece for the poor by the gate." }
       ],
-      "options": ["Everyone should come to the cemetery", "Lights will be lit on the graves", "Bread can be left for the poor at the gate", "Food should be left on the graves for the dead"],
+      "options": ["Everyone should come to the cemetery", "Candles will be lit on the graves", "Bread can be left for the poor at the gate", "Food should be left on the graves for the dead"],
       "answer": "Food should be left on the graves for the dead",
       "explanation": "The bread is „dla ubogich przy bramie” (for the poor at the gate), not for the dead on the graves. The rest was said.",
       "keyPhrase": "dla ubogich przy bramie",
@@ -708,7 +708,7 @@
       ],
       "tags": ["faith"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-006",
@@ -728,7 +728,7 @@
       ],
       "tags": ["creature", "night", "rumour"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-007",
@@ -749,7 +749,7 @@
       ],
       "tags": ["work", "trade", "forest"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-008",
@@ -769,7 +769,7 @@
       ],
       "tags": ["health", "family", "faith"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-009",
@@ -790,7 +790,7 @@
       ],
       "tags": ["water", "creature", "faith", "work"],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Millers placating a water spirit with offerings appears in Polish folklore; the bread-and-salt detail is my invention for this one family."
     },
     {
@@ -799,7 +799,7 @@
       "lines": [
         { "voice": "woman", "text": "Masło po ile?", "en": "How much is the butter?" },
         { "voice": "old-woman", "text": "Trzy grosze za osełkę. Świeże, dziś rano robione.", "en": "Three grosze a pat. Fresh, made this morning." },
-        { "voice": "man", "text": "Trzy? Na targu w Opatowie dają po dwa.", "en": "Three? At the market in Opatów they sell it for two." },
+        { "voice": "man", "text": "Trzy? Na targu w Opatowie sprzedają po dwa.", "en": "Three? At the market in Opatów they sell it for two." },
         { "voice": "old-woman", "text": "To idź do Opatowa. Tylko pamiętaj, że to dwa dni drogi.", "en": "Then go to Opatów. Just remember it's two days' walk." }
       ],
       "options": ["The butter costs three grosze a pat", "It was made this morning", "Someone says it's cheaper in another town", "The seller lowers her price to two grosze"],
@@ -814,7 +814,7 @@
       ],
       "tags": ["trade", "food", "numbers"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-011",
@@ -837,7 +837,7 @@
       ],
       "tags": ["work", "village", "danger", "numbers"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-012",
@@ -856,18 +856,18 @@
       ],
       "tags": ["weather", "field", "water"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-notSaid-013",
       "format": "notSaid",
       "lines": [
-        { "voice": "man", "text": "Idziemy do Krakowa, do grobu świętego Stanisława. Żona ślubowała, kiedy syn wyzdrowiał.", "en": "We're going to Kraków, to the tomb of St Stanisław. My wife made a vow when our son got better." },
+        { "voice": "man", "text": "Idziemy do Krakowa, do grobu świętego Stanisława. Żona ślubowała pielgrzymkę, jeśli syn wyzdrowieje. I wyzdrowiał.", "en": "We're going to Kraków, to the tomb of St Stanisław. My wife vowed a pilgrimage if our son got better. And he did." },
         { "voice": "woman", "text": "Idziemy boso od samego domu. Już trzeci tydzień w drodze.", "en": "We've walked barefoot all the way from home. This is our third week on the road." }
       ],
-      "options": ["They are going to Kraków", "The wife made a vow when their son recovered", "They have walked barefoot for three weeks", "Their son is walking with them"],
+      "options": ["They are going to Kraków", "The wife vowed a pilgrimage if their son recovered", "They have walked barefoot for three weeks", "Their son is walking with them"],
       "answer": "Their son is walking with them",
-      "explanation": "The son recovered („syn wyzdrowiał”), but nothing says he is with them. The rest was said.",
+      "explanation": "The son recovered („I wyzdrowiał”), but nothing says he is with them. The rest was said.",
       "keyPhrase": "Żona ślubowała",
       "glossary": [
         { "form": "grobu", "base": "grób", "english": "tomb, grave" },
@@ -877,7 +877,7 @@
       ],
       "tags": ["faith", "family"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -899,7 +899,7 @@
       ],
       "tags": ["work", "village"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-002",
@@ -919,7 +919,7 @@
       ],
       "tags": ["water"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-003",
@@ -939,7 +939,7 @@
       ],
       "tags": ["family", "animals"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-004",
@@ -962,7 +962,7 @@
       ],
       "tags": ["health", "faith"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-005",
@@ -985,13 +985,13 @@
       ],
       "tags": ["trade", "danger", "village"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-006",
       "format": "who",
       "lines": [
-        { "voice": "woman", "text": "Gdzie byłeś cały dzień? Kury nienakarmione, woda nienoszona!", "en": "Where have you been all day? The hens not fed, no water carried!" },
+        { "voice": "woman", "text": "Gdzie byłeś cały dzień? Kury nienakarmione, wody nie ma!", "en": "Where have you been all day? The hens not fed, no water in the house!" },
         { "voice": "child", "text": "U Stasia. Jego ojciec pokazywał nam, jak się robi ule z pnia.", "en": "At Staś's. His father was showing us how to make hives out of a log." },
         { "voice": "woman", "text": "Ule. A kto mi pomoże przy praniu? Ul?", "en": "Hives. And who's going to help me with the washing? A hive?" }
       ],
@@ -1009,7 +1009,7 @@
       ],
       "tags": ["family", "work", "animals"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-007",
@@ -1031,7 +1031,7 @@
       ],
       "tags": ["village", "night", "trade"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-008",
@@ -1054,29 +1054,29 @@
       ],
       "tags": ["family", "feelings", "faith"],
       "difficulty": 3,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "The saying about rain as the bride's tears is presented as hearsay ('Mówili'); I'm not sure it's an attested Polish saying."
     },
     {
       "id": "a1-l-who-009",
       "format": "who",
       "lines": [
-        { "voice": "man", "text": "Z każdego dziesiątego snopa jeden idzie dla parafii. Nie patrz tak na mnie, nie ja to wymyśliłem. Liczyłem twoje snopy dwa razy i wyszło sześćdziesiąt, więc sześć biorę na wóz.", "en": "From every ten sheaves, one goes to the parish. Don't look at me like that, I didn't make it up. I counted your sheaves twice and got sixty, so I'm taking six onto the cart." }
+        { "voice": "man", "text": "Co dziesiąty snop idzie dla parafii. Nie patrz tak na mnie, nie ja to wymyśliłem. Liczyłem twoje snopy dwa razy i wyszło sześćdziesiąt, więc sześć biorę na wóz.", "en": "Every tenth sheaf goes to the parish. Don't look at me like that, I didn't make it up. I counted your sheaves twice and got sixty, so I'm taking six onto the cart." }
       ],
       "question": "Who is speaking?",
       "options": ["A man collecting the church tithe from a farmer", "A thief loading sheaves onto his cart", "A farmer selling grain to the priest", "A lord's steward collecting rent in coin"],
       "answer": "A man collecting the church tithe from a farmer",
-      "explanation": "„Z każdego dziesiątego snopa jeden idzie dla parafii”: one sheaf in ten for the parish, which is the tithe. „nie ja to wymyśliłem” shows he is only doing his job.",
-      "keyPhrase": "jeden idzie dla parafii",
+      "explanation": "„Co dziesiąty snop idzie dla parafii”: one sheaf in ten for the parish, which is the tithe. „nie ja to wymyśliłem” shows he is only doing his job.",
+      "keyPhrase": "Co dziesiąty snop idzie dla parafii",
       "glossary": [
-        { "form": "snopa", "base": "snop", "english": "sheaf" },
+        { "form": "snop", "base": "snop", "english": "sheaf" },
         { "form": "parafii", "base": "parafia", "english": "parish" },
         { "form": "wymyśliłem", "base": "wymyślać / wymyślić", "english": "to invent, make up" },
         { "form": "wóz", "base": "wóz", "english": "cart" }
       ],
       "tags": ["faith", "field", "numbers"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-010",
@@ -1096,7 +1096,7 @@
       ],
       "tags": ["family", "feelings"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-011",
@@ -1119,19 +1119,19 @@
       ],
       "tags": ["faith", "time", "water"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-012",
       "format": "who",
       "lines": [
         { "voice": "man", "text": "Mówię ci, jestem tylko wędrownym cieślą. Szukam roboty przy nowym kościele.", "en": "I'm telling you, I'm just a travelling carpenter. I'm looking for work on the new church." },
-        { "voice": "guard", "text": "Cieślą? A ręce masz gładkie jak panna. I czemu pytałeś w karczmie, gdzie sołtys trzyma skrzynię z podatkiem?", "en": "A carpenter? Your hands are as smooth as a girl's. And why were you asking at the inn where the village head keeps the tax chest?" }
+        { "voice": "guard", "text": "Cieślą? A ręce masz gładkie jak u panny. I czemu pytałeś w karczmie, gdzie sołtys trzyma skrzynię z podatkiem?", "en": "A carpenter? Your hands are as smooth as a girl's. And why were you asking at the inn where the village head keeps the tax chest?" }
       ],
       "question": "Who does the guard suspect the stranger really is?",
       "options": ["A thief after the tax money", "A spy sent by a neighbouring lord", "A carpenter who has lost his tools", "A tax collector in disguise"],
       "answer": "A thief after the tax money",
-      "explanation": "Smooth hands („ręce masz gładkie jak panna”) mean he isn't a carpenter, and he asked „gdzie sołtys trzyma skrzynię z podatkiem”: the guard thinks he means to steal it.",
+      "explanation": "Smooth hands („ręce masz gładkie jak u panny”) mean he isn't a carpenter, and he asked „gdzie sołtys trzyma skrzynię z podatkiem”: the guard thinks he means to steal it.",
       "keyPhrase": "gdzie sołtys trzyma skrzynię z podatkiem",
       "glossary": [
         { "form": "cieślą", "base": "cieśla", "english": "carpenter" },
@@ -1141,7 +1141,7 @@
       ],
       "tags": ["village", "danger", "rumour"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-who-013",
@@ -1162,7 +1162,7 @@
       ],
       "tags": ["animals", "field", "danger"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -1183,7 +1183,7 @@
       ],
       "tags": ["forest", "danger", "night", "creature"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-002",
@@ -1203,7 +1203,7 @@
       ],
       "tags": ["trade"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-003",
@@ -1223,7 +1223,7 @@
       ],
       "tags": ["family", "animals", "feelings"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-004",
@@ -1243,7 +1243,7 @@
       ],
       "tags": ["trade", "village"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-005",
@@ -1264,7 +1264,7 @@
       ],
       "tags": ["family", "feelings"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-006",
@@ -1284,7 +1284,7 @@
       ],
       "tags": ["danger", "directions", "creature"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-007",
@@ -1306,7 +1306,7 @@
       ],
       "tags": ["rumour", "village", "trade"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-008",
@@ -1328,7 +1328,7 @@
       ],
       "tags": ["family", "weather", "field", "feelings"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-009",
@@ -1349,7 +1349,7 @@
       ],
       "tags": ["trade", "danger", "feelings"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-010",
@@ -1370,7 +1370,7 @@
       ],
       "tags": ["faith", "food", "feelings"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-011",
@@ -1392,7 +1392,7 @@
       ],
       "tags": ["night", "danger", "village", "feelings"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-012",
@@ -1413,29 +1413,29 @@
       ],
       "tags": ["food", "village", "feelings", "weather"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-tone-013",
       "format": "tone",
       "lines": [
         { "voice": "child", "text": "Babciu, ja nie jadłem miodu z garnka. Naprawdę.", "en": "Grandma, I didn't eat the honey from the pot. Really." },
-        { "voice": "old-woman", "text": "Wiem, wiem. Pewnie myszy. Bardzo dziwne myszy, co zostawiają lepkie palce na drzwiach.", "en": "I know, I know. Mice, probably. Very strange mice, that leave sticky fingerprints on the door." }
+        { "voice": "old-woman", "text": "Wiem, wiem. Pewnie myszy. Bardzo dziwne myszy, co zostawiają na drzwiach ślady lepkich palców.", "en": "I know, I know. Mice, probably. Very strange mice, that leave sticky fingerprints on the door." }
       ],
       "question": "How does the grandmother react?",
       "options": ["Amused: she knows the child is lying", "Angry and about to punish the child", "She believes the child completely", "Worried about mice in the house"],
       "answer": "Amused: she knows the child is lying",
-      "explanation": "„Pewnie myszy” is said with a smile: „Bardzo dziwne myszy, co zostawiają lepkie palce” shows she knows exactly who it was.",
+      "explanation": "„Pewnie myszy” is said with a smile: „Bardzo dziwne myszy, co zostawiają na drzwiach ślady lepkich palców” shows she knows exactly who it was.",
       "keyPhrase": "Bardzo dziwne myszy",
       "glossary": [
         { "form": "miodu", "base": "miód", "english": "honey" },
         { "form": "garnka", "base": "garnek", "english": "pot" },
         { "form": "myszy", "base": "mysz", "english": "mouse" },
-        { "form": "lepkie", "base": "lepki", "english": "sticky" }
+        { "form": "lepkich", "base": "lepki", "english": "sticky" }
       ],
       "tags": ["family", "food"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
 
     {
@@ -1454,7 +1454,7 @@
       ],
       "tags": ["work", "village"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-002",
@@ -1472,7 +1472,7 @@
       ],
       "tags": ["trade", "family", "time"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-003",
@@ -1490,7 +1490,7 @@
       ],
       "tags": ["animals", "field", "forest"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-004",
@@ -1509,7 +1509,7 @@
       ],
       "tags": ["health", "food"],
       "difficulty": 1,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-005",
@@ -1528,7 +1528,7 @@
       ],
       "tags": ["forest", "animals", "faith"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-006",
@@ -1549,7 +1549,7 @@
       ],
       "tags": ["family", "village"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-007",
@@ -1568,7 +1568,7 @@
       ],
       "tags": ["night", "danger", "village"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-008",
@@ -1587,7 +1587,7 @@
       ],
       "tags": ["trade", "directions", "numbers"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-009",
@@ -1608,7 +1608,7 @@
       ],
       "tags": ["forest", "night", "creature", "work"],
       "difficulty": 2,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-010",
@@ -1626,7 +1626,7 @@
       ],
       "tags": ["family", "time", "health"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-011",
@@ -1645,7 +1645,7 @@
       ],
       "tags": ["night", "creature", "rumour", "water"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-012",
@@ -1667,16 +1667,16 @@
       ],
       "tags": ["animals", "rumour", "health"],
       "difficulty": 3,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "a1-l-sequence-013",
       "format": "sequence",
       "lines": [
-        { "voice": "old-man", "text": "W niedzielę po mszy będzie chrzest dziecka Wawrzyńców. W środę Popielec, więc od środy pościmy. A w przyszłą sobotę proszę mężczyzn do naprawy dachu kościoła.", "en": "On Sunday after Mass there will be the baptism of the Wawrzyniecs' child. On Wednesday it's Ash Wednesday, so from Wednesday we fast. And next Saturday I ask the men to help repair the church roof." }
+        { "voice": "old-man", "text": "W niedzielę po mszy będzie chrzest dziecka Wawrzyńca. W środę Popielec, więc od środy pościmy. A w przyszłą sobotę proszę mężczyzn o pomoc przy naprawie dachu kościoła.", "en": "On Sunday after Mass there will be the baptism of Wawrzyniec's child. On Wednesday it's Ash Wednesday, so from Wednesday we fast. And next Saturday I ask the men to help repair the church roof." }
       ],
       "options": ["A baptism after Sunday Mass", "The fast begins on Ash Wednesday", "The men are asked to repair the church roof"],
-      "explanation": "„W niedzielę po mszy… chrzest”, „W środę Popielec… pościmy”, „w przyszłą sobotę… naprawy dachu kościoła”.",
+      "explanation": "„W niedzielę po mszy… chrzest”, „W środę Popielec… pościmy”, „w przyszłą sobotę… o pomoc przy naprawie dachu kościoła”.",
       "keyPhrase": "od środy pościmy",
       "glossary": [
         { "form": "chrzest", "base": "chrzest", "english": "baptism" },
@@ -1686,7 +1686,7 @@
       ],
       "tags": ["faith", "time"],
       "difficulty": 2,
-      "reviewed": false,
+      "reviewed": true,
       "_note": "'dziecka Wawrzyńców' = the Wawrzyniec family's child (family named after the father); please check this form sounds natural."
     }
   ]

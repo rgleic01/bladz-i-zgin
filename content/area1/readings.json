@@ -1,5 +1,5 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "_notes": [
     "Notice-board and found readings (schema: SIDE.md). 13 board readings (notices, chronicle entries, songs) and 7 chest finds (letters, herbal, bestiary, legend, diary).",
     "Board texts mix seasons (harvest, Corpus Christi, St Bartholomew's fair); four are drawn at random per run, so two may sit together that do not match the same week.",
@@ -18,12 +18,12 @@
         "money": 12,
         "xp": 18
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Song verses are my own, in a folk style (loose rhymes boru/wieczoru, końca/słońca, lesie/niesie). Check the verse reads naturally.",
       "reading": {
         "title": "Lament pastuszka",
         "level": "B1",
-        "text": "Mały Staszek, pastuszek z końca wsi, od trzech dni śpiewa przy studni tę samą piosenkę. Ksiądz ją spisał, bo chłopiec nie umie pisać.\n\nPasłem owce nad strumykiem,\npod olchami, w zimnym cieniu.\nZasnąłem z pasterskim kijem\nna mchu, przy szarym kamieniu.\n\nPrzyszła mgła od strony boru,\nbiała, cicha i bez końca.\nWołałem je do wieczoru,\naż nie było widać słońca.\n\nSłyszałem dzwonek z daleka,\ngdzieś za dębem, w ciemnym lesie.\nCzy to moja owca czeka,\nczy coś innego dzwonek niesie?\n\nZginęło pięć owiec: cztery białe i jedna czarna z rozdartym uchem. Tylko czarna miała dzwonek na szyi. Kto je znajdzie, niech przyprowadzi je do chaty wdowy Marty, matki Staszka. Wdowa nie ma pieniędzy na nagrodę, ale obiecuje upiec dla znalazcy bochenek chleba.",
+        "text": "Mały Staszek, pastuszek z końca wsi, od trzech dni śpiewa przy studni tę samą piosenkę. Ksiądz ją spisał, bo chłopiec nie umie pisać.\n\nPasłem owce nad strumykiem,\npod olchami, w zimnym cieniu.\nZasnąłem z pasterskim kijem\nna mchu, przy szarym kamieniu.\n\nPrzyszła mgła od strony boru,\nbiała, cicha i bez końca.\nWołałem je do wieczoru,\naż nie było widać słońca.\n\nSłyszałem dzwonek z daleka,\ngdzieś za dębem, w ciemnym lesie.\nCzy to moja owca czeka,\nczy coś innego dzwonek niesie?\n\nZginęło pięć owiec: cztery białe i jedna czarna z rozdartym uchem. Tylko czarna miała dzwonek na szyi. Kto je znajdzie, niech je przyprowadzi do chaty wdowy Marty, matki Staszka. Wdowa nie ma pieniędzy na nagrodę, ale obiecuje upiec dla znalazcy bochenek chleba.",
         "en": "Little Staszek, the shepherd boy from the end of the village, has been singing the same song by the well for three days. The priest wrote it down, because the boy cannot write.\n\nI grazed the sheep by the stream, / under the alders, in the cold shade. / I fell asleep with my shepherd's staff / on the moss, by a grey stone.\n\nThe mist came from the pine forest, / white, silent and endless. / I called them until evening, / until the sun could no longer be seen.\n\nI heard a bell far away, / somewhere beyond the oak, in the dark forest. / Is it my sheep waiting, / or is something else carrying the bell?\n\nFive sheep are lost: four white and one black with a torn ear. Only the black one had a bell round its neck. Whoever finds them, let them bring them to the hut of the widow Marta, Staszek's mother. The widow has no money for a reward, but promises to bake a loaf of bread for the finder.",
         "glossary": [
           {
@@ -137,7 +137,7 @@
         "money": 12,
         "xp": 18
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Prices are invented for the game, not historical. „garniec” is an old volume measure; check it reads naturally with honey.",
       "reading": {
         "title": "Dzień targowy",
@@ -212,7 +212,7 @@
             "answers": [
               "Bo trudno ją dowieźć do wsi",
               "Bo trudno ją przechować we wsi",
-              "Bo kupiec ma jej w tym roku za mało miejsca",
+              "Bo kupiec chce na niej więcej zarobić",
               "Bo sprzedaje się ją tylko w dzień targowy"
             ],
             "explanation": "„Wozy z solą rzadko docierają do nas przez puszczę”: the carts rarely get through the forest, so salt is scarce and dear.",
@@ -256,7 +256,7 @@
         "money": 14,
         "xp": 20
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Folk belief linked millers with night spirits and devils working the mill; kept vague on purpose. St Michael's day (29 September) as a date marker.",
       "reading": {
         "title": "Nowe opłaty u młynarza",
@@ -347,7 +347,7 @@
               "Trzy grosze",
               "Sześć groszy"
             ],
-            "explanation": "Rye: „grosz za każdy worek” (2 × 1 = 2); wheat: „półtora grosza za worek” (2 × 1.5 = 3). Together 5 grosze.",
+            "explanation": "Rye: „grosz za każdy worek” (2 × 1 = 2); wheat: „półtora grosza za worek” (2 × 1.5 = 3). Together 5 groszy.",
             "keyPhrase": "półtora grosza za worek pszenicy"
           },
           {
@@ -375,7 +375,7 @@
         "money": 12,
         "xp": 18
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Invents a daughter (Agnieszka) for kowal Bogdan; drop or rename if it clashes with later plans. The belief about evil powers on the wedding night is generic, not a specific documented custom. Mentions harvest (season).",
       "reading": {
         "title": "Zapowiedź wesela",
@@ -494,12 +494,12 @@
         "money": 14,
         "xp": 20
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Blessing of water on Holy Saturday is a real tradition. The priest is left unnamed on purpose.",
       "reading": {
         "title": "Przestroga od księdza",
         "level": "B1",
-        "text": "Drodzy parafianie!\n\nDoszło do mnie, że niektórzy z was znowu zostawiają na skraju lasu miski z kaszą i mlekiem. Mówicie, że to dla duchów, które pilnują drzew. Przypominam, że chrześcijanin nie składa ofiar w lesie. Lepiej dać tę kaszę głodnym dzieciom wdowy Marty.\n\nWiem, że czasy są trudne i że ludzie się boją. Ja też słyszę nocą wycie, które nie brzmi jak wilk. Ale strach nie jest powodem, żeby wracać do starych zwyczajów.\n\nKto szuka ochrony, niech przyjdzie w niedzielę na mszę, a w Wielką Sobotę po święconą wodę. Dzwon będzie bił każdego wieczoru o zmroku, żeby ci, którzy są jeszcze w polu, wiedzieli, że czas wracać.\n\nNie mogę jednak nikomu zabronić noszenia przy sobie żelaza. Kowal Bogdan powiedział mi, że w tym miesiącu wykuł więcej podków niż przez cały poprzedni rok. Niech tak będzie. Żelazo nie jest grzechem.\n\nWasz proboszcz",
+        "text": "Drodzy parafianie!\n\nDoszły mnie słuchy, że niektórzy z was znowu zostawiają na skraju lasu miski z kaszą i mlekiem. Mówicie, że to dla duchów, które pilnują drzew. Przypominam, że chrześcijanin nie składa ofiar w lesie. Lepiej dać tę kaszę głodnym dzieciom wdowy Marty.\n\nWiem, że czasy są trudne i że ludzie się boją. Ja też słyszę nocą wycie, które nie brzmi jak wilk. Ale strach nie jest powodem, żeby wracać do starych zwyczajów.\n\nKto szuka ochrony, niech przyjdzie w niedzielę na mszę, a w Wielką Sobotę po święconą wodę. Dzwon będzie bił każdego wieczoru o zmroku, żeby ci, którzy są jeszcze w polu, wiedzieli, że czas wracać.\n\nNie mogę jednak nikomu zabronić noszenia przy sobie żelaza. Kowal Bogdan powiedział mi, że w tym miesiącu wykuł więcej podków niż przez cały poprzedni rok. Niech tak będzie. Żelazo nie jest grzechem.\n\nWasz proboszcz",
         "en": "Dear parishioners!\n\nIt has come to my ears that some of you are again leaving bowls of groats and milk at the edge of the forest. You say it is for the spirits that guard the trees. I remind you that a Christian does not make offerings in the forest. Better to give those groats to the widow Marta's hungry children.\n\nI know times are hard and people are afraid. I too hear howling at night that does not sound like a wolf. But fear is no reason to go back to the old customs.\n\nWhoever seeks protection should come to Mass on Sunday, and for holy water on Holy Saturday. The bell will ring every evening at dusk, so that those still in the fields know it is time to come back.\n\nI cannot, however, forbid anyone to carry iron. Bogdan the blacksmith told me that this month he has forged more horseshoes than in the whole of last year. So be it. Iron is no sin.\n\nYour parish priest",
         "glossary": [
           {
@@ -613,12 +613,12 @@
         "money": 14,
         "xp": 20
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Verse is my own. Południca: a spirit in white who appears in fields at noon during harvest and harms those working then; that part is well attested. „Żnijcie” is the imperative of żąć; please check.",
       "reading": {
         "title": "Przyśpiewka żniwna",
         "level": "B1",
-        "text": "Sołtys Wojciech szuka rąk do pracy przy żniwach. Zaczynamy w poniedziałek, jeśli nie będzie padać. Kto przyjdzie z własnym sierpem, dostanie dwa grosze dziennie, a kto bez sierpa, tylko jeden, bo sierp trzeba mu będzie pożyczyć. Każdy żniwiarz dostanie też obiad: kaszę ze skwarkami i kwaśne mleko.\n\nPracujemy od rana do zmroku, ale w samo południe wszyscy odpoczywają w cieniu. Nikt nie zostaje wtedy w polu, nawet jeśli zboże już się sypie. Starzy wiedzą dlaczego, a młodym niech wystarczy przyśpiewka, której uczą się od matek:\n\nŻnijcie, żnijcie od rana,\npóki rosa jeszcze lśni.\nW samo południe biała pani\nw żytniej miedzy cicho śpi.\n\nNie budźcie jej, nie wołajcie,\nsierpy kładźcie w cień.\nKto zostanie z nią na polu,\ntemu się zakończy dzień.\n\nZbieramy się przy krzyżu na rozstajach o wschodzie słońca.",
+        "text": "Sołtys Wojciech szuka rąk do pracy przy żniwach. Zaczynamy w poniedziałek, jeśli nie będzie padać. Kto przyjdzie z własnym sierpem, dostanie dwa grosze dziennie, a kto bez sierpa, tylko jeden, bo sierp trzeba mu będzie pożyczyć. Każdy żniwiarz dostanie też obiad: kaszę ze skwarkami i kwaśne mleko.\n\nPracujemy od rana do zmroku, ale w samo południe wszyscy odpoczywają w cieniu. Nikt nie zostaje wtedy w polu, nawet jeśli zboże już się sypie. Starzy wiedzą dlaczego, a młodym niech wystarczy przyśpiewka, której uczą się od matek:\n\nŻnijcie, żnijcie od rana,\npóki rosa jeszcze lśni.\nW samo południe biała pani\nna żytniej miedzy cicho śpi.\n\nNie budźcie jej, nie wołajcie,\nsierpy kładźcie w cień.\nKto zostanie z nią na polu,\ntemu się zakończy dzień.\n\nZbieramy się przy krzyżu na rozstajach o wschodzie słońca.",
         "en": "Sołtys Wojciech is looking for hands for the harvest. We start on Monday, if it does not rain. Whoever comes with their own sickle gets two grosze a day, and whoever comes without one only one grosz, because a sickle will have to be lent to them. Every reaper also gets a meal: groats with cracklings and soured milk.\n\nWe work from morning until dusk, but at high noon everyone rests in the shade. Nobody stays in the field then, even if the grain is already falling from the ears. The old know why, and for the young let this little song, which they learn from their mothers, be enough:\n\nReap, reap from the morning, / while the dew still shines. / At high noon the white lady / sleeps quietly in the balk of rye.\n\nDo not wake her, do not call, / lay your sickles in the shade. / Whoever stays with her in the field, / for them the day will end.\n\nWe gather at the cross at the crossroads at sunrise.",
         "glossary": [
           {
@@ -732,7 +732,7 @@
         "money": 14,
         "xp": 20
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "„Strażnicy” (watchmen) and „do strażnicy” (to the watchhouse) appear in the same text on purpose; check it does not confuse more than it teaches.",
       "reading": {
         "title": "Zasady nocnej straży",
@@ -851,7 +851,7 @@
         "money": 15,
         "xp": 20
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "„basior” is an adult male wolf; calling it the pack leader is a simplification. Prices match the game's wolf-pelt economy only loosely; adjust to items.json if needed.",
       "reading": {
         "title": "Nagroda za wilcze skóry",
@@ -970,7 +970,7 @@
         "money": 15,
         "xp": 20
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Mentions Jan not returning; fits after a1-q2 (the board opens after it). Invents carpenter Grzegorz.",
       "reading": {
         "title": "Most przy młynie",
@@ -1079,7 +1079,7 @@
               "Dwa grosze",
               "Nic, dostanie tylko zwolnienie ze straży"
             ],
-            "explanation": "„Po groszu dziennie tym, którzy przyniosą własne siekiery”: 5 days × 1 grosz = 5 grosze.",
+            "explanation": "„Po groszu dziennie tym, którzy przyniosą własne siekiery”: 5 days × 1 grosz = 5 groszy.",
             "keyPhrase": "po groszu dziennie"
           }
         ]
@@ -1094,13 +1094,13 @@
         "money": 16,
         "xp": 22
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Hints at outsiders interested in the oak; harmless hook, but check it does not clash with later story plans. St John's day = 24 June.",
       "reading": {
         "title": "Z kroniki: obcy u bramy",
         "level": "B1",
-        "text": "Tego roku, w tygodniu po świętym Janie, zapisuję, co następuje.\n\nW środę wieczorem do bramy przyszło trzech obcych. Mówili, że są kupcami z Mazowsza i że zgubili drogę w puszczy. Nie mieli jednak żadnych towarów, a ich konie były czyste, jakby wcale nie szły przez błoto. Strażnik ich wpuścił, bo zaczynało padać.\n\nW karczmie płacili srebrem i dużo pytali: o drogi przez bagna, o to, kto we wsi zna leśne ścieżki, i o stary dąb. Karczmarz Maciej mówi, że żaden z nich nie wypił ani kropli piwa.\n\nRano już ich nie było. Brama była zamknięta, a strażnik przysięga, że nikogo nie wypuszczał. Z obory gospodarza Piotra zniknął czarny kogut.\n\nSołtys postanowił, że od dziś obcy nocują w szopie przy bramie, a nie w karczmie, i że nikt nie odpowiada im na pytania o puszczę. Zapisuję to, żeby ci, którzy przyjdą po nas, wiedzieli.",
-        "en": "This year, in the week after St John's day, I record the following.\n\nOn Wednesday evening three strangers came to the gate. They said they were merchants from Mazovia who had lost their way in the forest. Yet they had no goods, and their horses were clean, as if they had not walked through mud at all. The guard let them in because it was starting to rain.\n\nAt the inn they paid in silver and asked many questions: about the paths across the marshes, about who in the village knows the forest tracks, and about the old oak. Maciej the innkeeper says none of them drank a single drop of beer.\n\nIn the morning they were gone. The gate was shut, and the guard swears he let no one out. A black cockerel disappeared from farmer Piotr's cowshed.\n\nThe sołtys has decided that from today strangers sleep in the shed by the gate, not at the inn, and that nobody answers their questions about the forest. I write this down so that those who come after us may know.",
+        "text": "Tego roku, w tygodniu po świętym Janie, zapisuję, co następuje.\n\nW środę wieczorem do bramy przyszło trzech obcych. Mówili, że są kupcami z Mazowsza i że zgubili drogę w puszczy. Nie mieli jednak żadnych towarów, a ich konie były czyste, jakby wcale nie szły przez błoto. Strażnik ich wpuścił, bo zaczynało padać.\n\nW karczmie płacili srebrem i dużo pytali: o drogi przez bagna, o to, kto we wsi zna leśne ścieżki, i o stary dąb. Karczmarz Maciej mówi, że żaden z nich nie wypił ani kropli piwa.\n\nRano już ich nie było. Brama była zamknięta, a strażnik przysięga, że nikogo nie wypuszczał. Z kurnika gospodarza Piotra zniknął czarny kogut.\n\nSołtys postanowił, że od dziś obcy nocują w szopie przy bramie, a nie w karczmie, i że nikt nie odpowiada im na pytania o puszczę. Zapisuję to, żeby ci, którzy przyjdą po nas, wiedzieli.",
+        "en": "This year, in the week after St John's day, I record the following.\n\nOn Wednesday evening three strangers came to the gate. They said they were merchants from Mazovia who had lost their way in the forest. Yet they had no goods, and their horses were clean, as if they had not walked through mud at all. The guard let them in because it was starting to rain.\n\nAt the inn they paid in silver and asked many questions: about the paths across the marshes, about who in the village knows the forest tracks, and about the old oak. Maciej the innkeeper says none of them drank a single drop of beer.\n\nIn the morning they were gone. The gate was shut, and the guard swears he let no one out. A black cockerel disappeared from farmer Piotr's henhouse.\n\nThe sołtys has decided that from today strangers sleep in the shed by the gate, not at the inn, and that nobody answers their questions about the forest. I write this down so that those who come after us may know.",
         "glossary": [
           {
             "form": "następuje",
@@ -1138,9 +1138,9 @@
             "english": "to swear"
           },
           {
-            "form": "obory",
-            "base": "obora",
-            "english": "cowshed"
+            "form": "kurnika",
+            "base": "kurnik",
+            "english": "henhouse"
           },
           {
             "form": "nocują",
@@ -1218,13 +1218,13 @@
         "money": 12,
         "xp": 18
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "St Bartholomew (24 August) fairs are a real tradition. Bear-leaders are attested in old Poland; whether one fits a 'medieval' setting precisely is uncertain.",
       "reading": {
         "title": "Jarmark za rzeką",
         "level": "B1",
-        "text": "Za dwa tygodnie, w dniu świętego Bartłomieja, w miasteczku za rzeką odbędzie się wielki jarmark. Przyjadą kupcy z Krakowa i z Rusi, będą sprzedawać sukno, noże, garnki, sól i przyprawy. Będą też kuglarze, niedźwiednik z niedźwiedziem i wróżka, która za grosz czyta z ręki.\n\nSołtys zbiera chętnych na wspólny wyjazd. Wozy wyruszą spod studni dzień wcześniej, przed świtem, bo droga zajmuje prawie cały dzień. Miejsce na wozie kosztuje dwa grosze w obie strony. Kto ma własny wóz, jedzie za darmo, ale musi zabrać na niego dwie osoby.\n\nPojedziemy gościńcem przez pola, a nie skrótem przez las, chociaż to dłuższa droga. Na noc zatrzymamy się w karczmie przy brodzie, pół godziny od miasteczka, a na jarmark wejdziemy rano.\n\nPrzypominam, że na jarmarku łatwo stracić sakiewkę. Złodzieje lubią tłok, a jeszcze bardziej lubią ludzi, którzy pierwszy raz są w mieście.\n\nSołtys Wojciech",
-        "en": "In two weeks, on St Bartholomew's day, there will be a great fair in the little town across the river. Merchants are coming from Kraków and from Ruthenia; they will sell cloth, knives, pots, salt and spices. There will also be jugglers, a bear-leader with his bear, and a fortune-teller who reads palms for a grosz.\n\nThe sołtys is gathering people for a shared trip. The carts will set off from the well the day before, before dawn, because the journey takes almost a whole day. A place on a cart costs two grosze there and back. Whoever has their own cart travels free, but must take two people on it.\n\nWe will go by the highway through the fields, not by the short cut through the forest, although it is the longer way. We will stop for the night at the inn by the ford, half an hour from the town, and go into the fair in the morning.\n\nI remind you that at a fair it is easy to lose your purse. Thieves like a crowd, and they like even more people who are in town for the first time.\n\nSołtys Wojciech",
+        "text": "Za dwa tygodnie, w dniu świętego Bartłomieja, w miasteczku za rzeką odbędzie się wielki jarmark. Przyjadą kupcy z Krakowa i z Rusi, będą sprzedawać sukno, noże, garnki, sól i przyprawy. Będą też kuglarze, niedźwiednik z niedźwiedziem i wróżka, która za grosz czyta z ręki.\n\nZbieram chętnych na wspólny wyjazd. Wozy wyruszą spod studni dzień wcześniej, przed świtem, bo droga zajmuje prawie cały dzień. Miejsce na wozie kosztuje dwa grosze w obie strony. Kto ma własny wóz, jedzie za darmo, ale musi zabrać na niego dwie osoby.\n\nPojedziemy gościńcem przez pola, a nie skrótem przez las, chociaż to dłuższa droga. Na noc zatrzymamy się w karczmie przy brodzie, pół godziny od miasteczka, a na jarmark wejdziemy rano.\n\nPrzypominam, że na jarmarku łatwo stracić sakiewkę. Złodzieje lubią tłok, a jeszcze bardziej lubią ludzi, którzy pierwszy raz są w mieście.\n\nSołtys Wojciech",
+        "en": "In two weeks, on St Bartholomew's day, there will be a great fair in the little town across the river. Merchants are coming from Kraków and from Ruthenia; they will sell cloth, knives, pots, salt and spices. There will also be jugglers, a bear-leader with his bear, and a fortune-teller who reads palms for a grosz.\n\nI am gathering people for a shared trip. The carts will set off from the well the day before, before dawn, because the journey takes almost a whole day. A place on a cart costs two grosze there and back. Whoever has their own cart travels free, but must take two people on it.\n\nWe will go by the highway through the fields, not by the short cut through the forest, although it is the longer way. We will stop for the night at the inn by the ford, half an hour from the town, and go into the fair in the morning.\n\nI remind you that at a fair it is easy to lose your purse. Thieves like a crowd, and they like even more people who are in town for the first time.\n\nSołtys Wojciech",
         "glossary": [
           {
             "form": "jarmark",
@@ -1337,7 +1337,7 @@
         "money": 12,
         "xp": 18
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Blacksmiths (and barbers) pulling teeth is attested in old Europe; I believe it fits Poland too but am not certain. Dobrawa's hut is placed only vaguely („na skraju wsi”).",
       "reading": {
         "title": "Zielarka przyjmuje",
@@ -1461,7 +1461,7 @@
         "money": 16,
         "xp": 22
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Four altars and taking birch twigs home against hail and lightning are real Corpus Christi customs in Poland. The mist here sits at the forest edge, not the marsh; check it does not clash with the mist that appears after the leszy.",
       "reading": {
         "title": "Z kroniki: procesja",
@@ -1575,7 +1575,7 @@
         "money": 20,
         "xp": 28
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Ogniki (błędne ogniki) as souls of the dead who lead travellers astray is attested; 'drowned without confession' is one version among several. „Ciebie” capitalised as in Jan's letter. St Martin's day = 11 November.",
       "reading": {
         "title": "List węglarza",
@@ -1694,13 +1694,13 @@
         "money": 20,
         "xp": 25
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Chamomile and lemon balm as calming teas: standard folk use (lemon balm was grown in monastery gardens; I am not sure how common it was in a medieval Polish village). Mugwort (bylica) gathered for Midsummer/St John's eve against evil is attested. Narrator's gender is avoided.",
       "reading": {
         "title": "Karta z zielnika",
         "level": "B1",
-        "text": "Na złe sny i nocny strach\n\nWeź garść suszonych kwiatów rumianku i tyle samo liści melisy. Zalej je kubkiem wrzącej wody, przykryj i odstaw, aż napar przestanie parzyć w palce. Pij powoli przed snem, ale nie więcej niż dwa kubki, bo potem trzeba wstawać w nocy, a w nocy lepiej nie wychodzić z chaty.\n\nJeśli sny wracają, uszyj woreczek z lnu i włóż do niego suszoną bylicę. Połóż go pod poduszkę. Starzy mówią, że bylica zebrana w wigilię świętego Jana i zawieszona nad drzwiami nie wpuszcza do domu złego. Nie wiem, czy to prawda, ale u mnie wisi od czterdziestu lat.\n\nNigdy nie zbieraj ziół na bagnie, nawet jeśli rosną tam piękniejsze niż gdzie indziej. Mój nauczyciel zebrał tam kiedyś kosz kwiatów, które pachniały jak miód. Wszyscy, którzy pili z nich napar, spali przez trzy dni, a potem budzili się, wołając imiona, których nikt nie znał.\n\nTo, co rośnie na bagnie, należy do bagna.",
-        "en": "Against bad dreams and night terror\n\nTake a handful of dried chamomile flowers and the same amount of lemon balm leaves. Pour a cup of boiling water over them, cover and set aside until the infusion no longer burns your fingers. Drink slowly before sleep, but no more than two cups, because then you have to get up in the night, and at night it is better not to leave the hut.\n\nIf the dreams come back, sew a little linen bag and put dried mugwort in it. Place it under the pillow. The old say that mugwort gathered on St John's eve and hung over the door does not let evil into the house. I do not know if that is true, but mine has hung there for forty years.\n\nNever gather herbs in the bog, even if they grow more beautiful there than anywhere else. My teacher once gathered a basket of flowers there that smelled of honey. Everyone who drank an infusion of them slept for three days, and then woke calling out names nobody knew.\n\nWhat grows in the bog belongs to the bog.",
+        "text": "Na złe sny i nocny strach\n\nWeź garść suszonych kwiatów rumianku i tyle samo liści melisy. Zalej je kubkiem wrzącej wody, przykryj i odstaw, aż napar przestanie parzyć w język. Pij powoli przed snem, ale nie więcej niż dwa kubki, bo potem trzeba wstawać w nocy, a w nocy lepiej nie wychodzić z chaty.\n\nJeśli sny wracają, uszyj woreczek z lnu i włóż do niego suszoną bylicę. Połóż go pod poduszkę. Starzy mówią, że bylica zebrana w wigilię świętego Jana i zawieszona nad drzwiami nie wpuszcza do domu złego. Nie wiem, czy to prawda, ale u mnie wisi od czterdziestu lat.\n\nNigdy nie zbieraj ziół na bagnie, nawet jeśli rosną tam piękniejsze niż gdzie indziej. Mój nauczyciel zebrał tam kiedyś kosz kwiatów, które pachniały jak miód. Wszyscy, którzy pili z nich napar, spali przez trzy dni, a potem budzili się, wołając imiona, których nikt nie znał.\n\nTo, co rośnie na bagnie, należy do bagna.",
+        "en": "Against bad dreams and night terror\n\nTake a handful of dried chamomile flowers and the same amount of lemon balm leaves. Pour a cup of boiling water over them, cover and set aside until the infusion no longer scalds your tongue. Drink slowly before sleep, but no more than two cups, because then you have to get up in the night, and at night it is better not to leave the hut.\n\nIf the dreams come back, sew a little linen bag and put dried mugwort in it. Place it under the pillow. The old say that mugwort gathered on St John's eve and hung over the door does not let evil into the house. I do not know if that is true, but mine has hung there for forty years.\n\nNever gather herbs in the bog, even if they grow more beautiful there than anywhere else. My teacher once gathered a basket of flowers there that smelled of honey. Everyone who drank an infusion of them slept for three days, and then woke calling out names nobody knew.\n\nWhat grows in the bog belongs to the bog.",
         "glossary": [
           {
             "form": "garść",
@@ -1759,8 +1759,8 @@
               "Gdy kwiaty opadną na dno kubka",
               "Gdy ostygnie zupełnie, czyli rano"
             ],
-            "explanation": "„Odstaw, aż napar przestanie parzyć w palce”: until it no longer burns, i.e. warm, not cold.",
-            "keyPhrase": "aż napar przestanie parzyć w palce"
+            "explanation": "„Odstaw, aż napar przestanie parzyć w język”: until it no longer burns, i.e. warm, not cold.",
+            "keyPhrase": "aż napar przestanie parzyć w język"
           },
           {
             "id": "a1-r-recipe-01-q2",
@@ -1813,7 +1813,7 @@
         "money": 22,
         "xp": 28
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Silesian utopiec (utopek): green clothes, red cap, souls kept under upturned pots, helping/harming fishermen and millers: all attested in Silesian lore as far as I know; please double-check the clothing details.",
       "reading": {
         "title": "Bestiariusz: utopiec",
@@ -1932,13 +1932,13 @@
         "money": 22,
         "xp": 28
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Two souls/two hearts, double teeth, face-down burial, sickle at the neck (also seen in archaeology) are attested. Poppy seed to make the dead count is known in Polish/Slavic vampire lore but may be more associated with upiór; the bird form links to Latin strix and is less certain. Kept non-graphic on purpose.",
       "reading": {
         "title": "Bestiariusz: strzyga",
         "level": "B1",
-        "text": "Strzyga to człowiek, który rodzi się z dwiema duszami, a według niektórych także z dwoma sercami albo z podwójnym rzędem zębów. Za życia niczym się nie wyróżnia. Bywa tylko blady, mało je i źle śpi, a we śnie jego druga dusza podobno wychodzi z ciała i błąka się po okolicy.\n\nGdy taki człowiek umrze, jedna dusza odchodzi tam, gdzie powinna. Druga zostaje w ciele i nie pozwala mu spokojnie leżeć w grobie. Nocą strzyga wychodzi, czasem w postaci wielkiego ptaka, i odbiera ludziom siły. Ofiara blednie, słabnie i po kilku tygodniach umiera.\n\nNasi przodkowie wiedzieli, jak się bronić. Podejrzanego zmarłego chowano twarzą do ziemi, żeby po przebudzeniu kopał w głąb, a nie w górę. Do trumny sypano mak: strzyga musi policzyć każde ziarenko, zanim wyjdzie, a do świtu nie zdąży. Kładziono też sierp nad szyją.\n\nKto ma w rodzinie strzygę, nie powinien mówić o tym obcym. Ludzie łatwo oskarżają, a trudno im przebaczyć.",
-        "en": "A strzyga is a person born with two souls, and according to some also with two hearts or a double row of teeth. In life it does not stand out at all. It is just sometimes pale, eats little and sleeps badly, and in sleep its second soul is said to leave the body and wander around.\n\nWhen such a person dies, one soul goes where it should. The other stays in the body and does not let it lie quietly in the grave. At night the strzyga goes out, sometimes in the shape of a great bird, and drains people's strength. The victim grows pale, weakens and dies within a few weeks.\n\nOur ancestors knew how to defend themselves. A suspect corpse was buried face down, so that on waking it would dig deeper, not upwards. Poppy seed was poured into the coffin: the strzyga must count every grain before it goes out, and will not finish before dawn. A sickle was also laid over the neck.\n\nWhoever has a strzyga in the family should not tell strangers. People accuse easily, and forgive with difficulty.",
+        "text": "Strzyga to człowiek, który rodzi się z dwiema duszami, a według niektórych także z dwoma sercami albo z podwójnym rzędem zębów. Za życia niczym się nie wyróżnia. Bywa tylko blady, mało je i źle śpi, a we śnie jego druga dusza podobno wychodzi z ciała i błąka się po okolicy.\n\nGdy taki człowiek umrze, jedna dusza odchodzi tam, gdzie powinna. Druga zostaje w ciele i nie pozwala mu spokojnie leżeć w grobie. Nocą strzyga wychodzi, czasem w postaci wielkiego ptaka, i odbiera ludziom siły. Ofiara blednie, słabnie i po kilku tygodniach umiera.\n\nNasi przodkowie wiedzieli, jak się bronić. Podejrzanego zmarłego chowano twarzą do ziemi, żeby po przebudzeniu kopał w głąb, a nie w górę. Do trumny sypano mak: strzyga musi policzyć każde ziarenko, zanim wyjdzie, a do świtu nie zdąży. Kładziono też sierp na szyi.\n\nKto ma w rodzinie strzygę, nie powinien mówić o tym obcym. Ludzie łatwo oskarżają, a niełatwo przebaczają.",
+        "en": "A strzyga is a person born with two souls, and according to some also with two hearts or a double row of teeth. In life it does not stand out at all. It is just sometimes pale, eats little and sleeps badly, and in sleep its second soul is said to leave the body and wander around.\n\nWhen such a person dies, one soul goes where it should. The other stays in the body and does not let it lie quietly in the grave. At night the strzyga goes out, sometimes in the shape of a great bird, and drains people's strength. The victim grows pale, weakens and dies within a few weeks.\n\nOur ancestors knew how to defend themselves. A suspect corpse was buried face down, so that on waking it would dig deeper, not upwards. Poppy seed was poured into the coffin: the strzyga must count every grain before it goes out, and will not finish before dawn. A sickle was also laid across the neck.\n\nWhoever has a strzyga in the family should not tell strangers. People accuse easily, and forgive with difficulty.",
         "glossary": [
           {
             "form": "rzędem",
@@ -2051,7 +2051,7 @@
         "money": 22,
         "xp": 28
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Fern flower legend (blooms on Kupała/St John's night, the forest frightens the seeker, the finder may not share the luck) is well attested; the farmhand story echoes Kraszewski's tale but is retold in my own words. Check it fits relic.json's Kwiat paproci.",
       "reading": {
         "title": "Legenda o kwiecie paproci",
@@ -2175,12 +2175,12 @@
         "money": 22,
         "xp": 28
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Leszy traits (looks like an old man, clothes fastened the wrong way, leaves no tracks, can grow taller than trees; turning one's clothes inside out breaks his spell) are attested, mostly from East Slavic lore; the inside-out trick matches Jan's letter in a1-q5. Pilgrimage to St Adalbert's tomb in Gniezno is historical. The narrator is male (a character, not the player).",
       "reading": {
         "title": "Z dziennika pielgrzyma",
         "level": "B1",
-        "text": "Dzień dwunasty mojej drogi do Gniezna, do grobu świętego Wojciecha.\n\nRano zszedłem z gościńca, bo pewna kobieta powiedziała mi, że przez las będzie krócej. Do południa szedłem dobrą ścieżką. Potem ścieżka zaczęła się rozgałęziać, a każda odnoga wyglądała tak samo. Dwa razy wróciłem do tego samego powalonego drzewa z korzeniami w górze.\n\nPod wieczór spotkałem starca z laską. Miał długą siwą brodę i kożuch zapięty na odwrotną stronę, nie tak, jak zapinają go ludzie. Zaproponował, że mnie wyprowadzi. Szedłem za nim długo i dopiero przy strumieniu zobaczyłem, że w błocie zostają tylko moje ślady.\n\nPrzypomniałem sobie, czego uczyła mnie babka. Zdjąłem kaftan, przewróciłem go na lewą stronę i włożyłem z powrotem. Starzec się odwrócił. Przez chwilę był wyższy niż sosny. Potem zaszumiało, jakby przez las przeszła burza, i nikogo już nie było.\n\nO świcie stałem na skraju lasu, sto kroków od gościńca. Odmówiłem trzy pacierze. Kobiety, która wskazała mi drogę, nie będę szukał.",
+        "text": "Dzień dwunasty mojej drogi do Gniezna, do grobu świętego Wojciecha.\n\nRano zszedłem z gościńca, bo pewna kobieta powiedziała mi, że przez las będzie krócej. Do południa szedłem dobrą ścieżką. Potem ścieżka zaczęła się rozgałęziać, a każda odnoga wyglądała tak samo. Dwa razy wróciłem do tego samego powalonego drzewa z korzeniami w górze.\n\nPod wieczór spotkałem starca z laską. Miał długą siwą brodę i kożuch zapięty odwrotnie, nie tak, jak zapinają go ludzie. Zaproponował, że mnie wyprowadzi. Szedłem za nim długo i dopiero przy strumieniu zobaczyłem, że w błocie zostają tylko moje ślady.\n\nPrzypomniałem sobie, czego uczyła mnie babka. Zdjąłem kaftan, przewróciłem go na lewą stronę i włożyłem z powrotem. Starzec się odwrócił. Przez chwilę był wyższy niż sosny. Potem zaszumiało, jakby przez las przeszła burza, i nikogo już nie było.\n\nO świcie stałem na skraju lasu, sto kroków od gościńca. Odmówiłem trzy pacierze. Kobiety, która wskazała mi drogę, nie będę szukał.",
         "en": "Day twelve of my journey to Gniezno, to the tomb of St Adalbert.\n\nIn the morning I left the highway, because a certain woman told me it would be shorter through the forest. Until noon I walked a good path. Then the path began to branch, and every fork looked the same. Twice I came back to the same fallen tree with its roots in the air.\n\nTowards evening I met an old man with a staff. He had a long grey beard and a sheepskin coat fastened the wrong way round, not the way people fasten it. He offered to lead me out. I followed him a long time, and only by the stream did I see that in the mud only my own footprints were left.\n\nI remembered what my grandmother had taught me. I took off my jerkin, turned it inside out and put it back on. The old man turned round. For a moment he was taller than the pines. Then there was a roar, as if a storm had passed through the forest, and nobody was there any more.\n\nAt dawn I was standing at the edge of the forest, a hundred paces from the highway. I said three prayers. The woman who showed me the way I will not go looking for.",
         "glossary": [
           {
@@ -2299,7 +2299,7 @@
         "money": 25,
         "xp": 30
       },
-      "reviewed": false,
+      "reviewed": true,
       "_note": "Invents a sunken stronghold beyond the marsh as rumour only (attributed to old Marcin, 'podobno'), so it commits the story to nothing. Kowal Bogdan and karczmarz Maciej are said to be illiterate; adjust if later content has them write. Bartosz is from Zalesie, like the bridegroom in a1-r-notice-03.",
       "reading": {
         "title": "Skrypt dłużny",
