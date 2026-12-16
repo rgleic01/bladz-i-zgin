@@ -213,3 +213,62 @@ TTTTTTTTTTTTTPPPPPPPwwPPPPPPPPPPPPPPPPPPPPPP
         ("relic", "relikwia-3", 31, 28, 1, 1, {"stage": "3"}),
     ],
 }
+
+
+PROLOG = {
+    "key": "prolog",
+    "palette": "forest",
+    # „Granica” (content/prolog.json, WORLD_PLAN §3.3): a misty forest road east to the village palisade.
+    # Trigger strips across the road play the voices in order; the gate trigger starts Zbyszko's scene.
+    # The gate is an open gap in the palisade (x 94, y 7-9); the scene starts before the player reaches it.
+    "terrain": """
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPHPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPHPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPHPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.PPPP..PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPHPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP........PP.P..PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.PPP..PPPPPPPPPPHHHHHH
+PP.PPPPPPPPPPPPPPPPPPPPP.PPP......,,,,,,,,,......P.PPPPPPPPPPPPPPPPPPPPPPPPP..P.P...PPPPP.P.PPH.....
+P..PPPPPPPPPPPPPPPPPPPP..P.P,,,,,,,,,,,,,,,,,,,,,...P.PPPPPPPPPPPPPPPPP.P.....,,,,,,..........H.....
+P,,.....PP.PPPPPPP...P.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,P.....P.P..P.PP.....P,,,,,,,,,,,,,,,,,,,,,.....
+P,,,,,,,..PP..PP..,,,,,,,,,,,,,,,,.........,,,,,,,,,,,,,,,,....P....,,,,,,,,,,,,,,,,,,,,,,,,,,,.....
+P,,,,,,,,,,,,,,,,,,,,,,,,,,,.....P.PP..PP.P....PP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,....P.,,,,,,,,,,,.....
+P..,,,,,,,,,,,,,,,,,,,,.P...PP.P.PPPPPPPPPPP.P.P.....,,,,,,,,,,,,,,,,,,,,,....PP..............H.....
+PPP..P..,,,,,,,,,,...P..PPPPPPPPPPPPPPPPPPPPPPPPPP..P..PP..,,,,,,,,,....P.PP..PPPPPPPPPPPPPPPPH.....
+PPPP.PPPP....PPP.....P.PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.PPP....P....PP.PPPPPPPPPPPPPPPPPPPPPPPHHHHHH
+PPPPPPPPPP..PP.PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP..PP.PPPPPPPPPPPPPPPPPPPPPPPPPPPPHPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPHPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPHPPPPP
+""",
+    "props": """
+
+
+
+
+
+
+                        "                        ox                          x      "   "
+                                                                     v@
+            "
+                            @                 @
+                       "  o     @                                           "o        "
+    "                                                "                      x
+                 v                                     "
+           @  v
+
+
+""",
+    "objects": [
+        ("spawn", "spawn", 2, 8, 1, 1, {}),
+        ("trigger", "prolog-1", 6, 2, 1, 12, {}),
+        ("trigger", "prolog-2", 14, 2, 1, 12, {}),
+        ("trigger", "follower-1", 22, 2, 1, 12, {}),
+        ("trigger", "prolog-3", 30, 2, 1, 12, {}),
+        ("trigger", "prolog-4", 38, 2, 1, 12, {}),
+        ("trigger", "follower-2", 46, 2, 1, 12, {}),
+        ("trigger", "prolog-5", 54, 2, 1, 12, {}),
+        ("trigger", "prolog-6", 62, 2, 1, 12, {}),
+        ("trigger", "follower-3", 70, 2, 1, 12, {}),
+        ("trigger", "prolog-7", 78, 2, 1, 12, {}),
+        ("trigger", "gate", 89, 5, 2, 7, {"guardX": "95", "guardY": "8"}),  # Zbyszko waits inside the gate
+    ],
+}

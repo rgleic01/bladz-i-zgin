@@ -24,6 +24,8 @@ import { HELP_SEEN_FLAG, helpContent } from "./HelpScene";
 import { enemyById } from "../battle/content";
 import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
+import { PROLOG_SPEED, PrologDirector } from "../world/PrologDirector";
+import { prologContent, startingMap } from "../prolog/content";
 import { ASSET, PLAYER_FACINGS, type Facing } from "./BootScene";
 import { emit, on } from "./events";
 import { SceneKey } from "./keys";
@@ -82,6 +84,8 @@ export class WorldScene extends Phaser.Scene {
   private side?: SideDirector;
   private quests?: QuestDirector;
   private enemies?: WorldEnemies;
+  /** Only on the prolog road. */
+  private prolog?: PrologDirector;
 
   constructor() {
     super(SceneKey.World);
@@ -91,8 +95,11 @@ export class WorldScene extends Phaser.Scene {
     const saved = gameStore.state.location;
     const known = mapKeys();
     const savedMap = saved && known.includes(saved.mapKey) ? saved.mapKey : undefined;
-    this.mapKey = data.mapKey ?? savedMap ?? worldContent.startMap;
-    this.from = data.from;
+    // A new game starts on the prolog road, unless it was played (or its text isn't in yet).
+    const start = startingMap(data.mapKey ?? savedMap ?? worldContent.startMap, gameStore.state.flags);
+    this.mapKey = start.mapKey;
+    this.from = data.from ?? start.from;
+    this.prolog = undefined;
     this.entry = data.entry;
     this.respawning = data.respawn ?? false;
     this.pendingNotice = data.notice;
@@ -139,7 +146,15 @@ export class WorldScene extends Phaser.Scene {
     }
     this.quests = new QuestDirector(this, this.mapKey, npcSprites);
     this.side = new SideDirector(this, this.mapKey, objects);
-    const drawnBySide = new Set(["creature", "chest", "relic"]);
+    if (this.mapKey === prologContent.map) {
+      this.prolog = new PrologDirector(this, player, objects, (next) => {
+        this.leaving = true;
+        player.body.enable = false;
+        this.cameras.main.fadeOut(1200);
+        this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart({ mapKey: next.map, from: next.from }));
+      });
+    }
+    const drawnBySide = new Set(["creature", "chest", "relic", "trigger"]);
     objects
       .filter((object) => object.type !== "spawn" && object.type !== "enemy" && !drawnBySide.has(object.type) && !(object.type === "npc" && npcById.has(String(object.properties.npc ?? object.name))))
       .forEach((object) => this.addObjectMarker(object));
@@ -329,9 +344,11 @@ export class WorldScene extends Phaser.Scene {
 
     const x = Number(cursors.right.isDown || wasd.right.isDown) - Number(cursors.left.isDown || wasd.left.isDown);
     const y = Number(cursors.down.isDown || wasd.down.isDown) - Number(cursors.up.isDown || wasd.up.isDown);
-    const velocity = new Phaser.Math.Vector2(x, y).normalize().scale(PLAYER_SPEED);
+    const frozen = this.prolog?.frozen || this.leaving;
+    const velocity = new Phaser.Math.Vector2(x, y).normalize().scale(frozen ? 0 : this.prolog ? PROLOG_SPEED : PLAYER_SPEED);
     player.setVelocity(velocity.x, velocity.y);
-    this.animateWalk(player, x, y);
+    this.animateWalk(player, frozen ? 0 : x, frozen ? 0 : y);
+    this.prolog?.update({ x: player.body.center.x, y: player.body.center.y });
     const feet = tileOf(player.body.center.x, player.body.center.y);
     this.quests?.onTile(feet.x, feet.y);
     this.checkExits(player);

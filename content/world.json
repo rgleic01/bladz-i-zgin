@@ -1,7 +1,7 @@
 {
   "_notes": [
     "Labels shown while walking around maps.",
-    "startMap: the map a new game starts on (also used by ?world without a map key when there is no saved location).",
+    "startMap: the map a new game starts on (also used by ?world without a map key when there is no saved location). It is the prolog road; once the prolog is done, or while content/prolog.json still has TODO_PL, the game goes to the prolog's `arrive` map instead.",
     "labels.exitUnbuilt: shown at an open exit whose map does not exist yet (e.g. the bagna).",
     "labels.shrineRest is shown when the player rests at a kapliczka (heals, becomes the respawn point). Second person present, so it fits any player gender. Unsure whether 'Siły wracają.' sounds natural here.",
     "dialogue/quests: labels for the quest dialogue panel and quest notices. {placeholders} are filled in by the game. Unsure: 'Oddajesz: {item}' for handing an item over.",
@@ -12,8 +12,8 @@
     "player.walkSheet: 4×4 sheet of 16×16 frames under public/assets/dawnlike; rows face down, left, right, up; 4 walk frames each."
   ],
   "reviewed": true,
-  "startMap": "village",
-  "mapAreas": { "village": 1, "forest": 1, "town-test": 1 },
+  "startMap": "prolog",
+  "mapAreas": { "prolog": 1, "village": 1, "forest": 1, "town-test": 1 },
   "player": { "walkSheet": "Commissions/Rogue.png" },
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",

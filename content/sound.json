@@ -73,6 +73,7 @@
     }
   },
   "maps": {
+    "prolog": { "ambience": "a1-forest-amb" },
     "village": { "music": "a1-village" },
     "forest": { "music": "a1-forest", "ambience": "a1-forest-amb" }
   },

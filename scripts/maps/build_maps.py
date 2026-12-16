@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the Area 1 Tiled maps (village + forest) from ASCII layouts.
 
-    python3 scripts/maps/build_maps.py          # writes content/maps/village.tmj and forest.tmj
+    python3 scripts/maps/build_maps.py          # writes content/maps/village.tmj, forest.tmj and prolog.tmj
+    python3 scripts/maps/build_maps.py prolog   # only the named maps
 
 Standard library only. Each map is two ASCII grids of the same size:
 
@@ -433,7 +434,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
     if types.count("spawn") != 1:
         raise SystemExit(f"{key}: needs exactly one spawn, found {types.count('spawn')}")
     for obj_type, *_ in objects:
-        if obj_type not in ("spawn", "npc", "enemy", "exit", "shrine", "creature", "chest", "relic"):
+        if obj_type not in ("spawn", "npc", "enemy", "exit", "shrine", "creature", "chest", "relic", "trigger"):
             raise SystemExit(f"{key}: invalid object type {obj_type}")
     spawn = next(o for o in objects if o[0] == "spawn")
     sx, sy = spawn[2], spawn[3]
@@ -451,7 +452,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
     problems = []
     for obj_type, name, x, y, w, h, _ in objects:
         cells = [(cx, cy) for cx in range(x, x + w) for cy in range(y, y + h)]
-        if obj_type in ("exit", "enemy", "spawn", "shrine", "creature", "chest", "relic"):
+        if obj_type in ("exit", "enemy", "spawn", "shrine", "creature", "chest", "relic", "trigger"):
             ok = any(cell in seen for cell in cells)
         else:  # npc: may stand on a blocked cell if a free neighbour is reachable
             ok = any(
@@ -472,7 +473,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
 
 sys.dont_write_bytecode = True  # no __pycache__ next to the layouts
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from layouts import FOREST, VILLAGE  # noqa: E402
+from layouts import FOREST, PROLOG, VILLAGE  # noqa: E402
 
 
 def to_json(tiled_map: dict) -> str:
@@ -494,7 +495,10 @@ def to_json(tiled_map: dict) -> str:
 
 
 def main() -> None:
-    for spec in (VILLAGE, FOREST):
+    wanted = set(sys.argv[1:])
+    for spec in (VILLAGE, FOREST, PROLOG):
+        if wanted and spec["key"] not in wanted:
+            continue
         out = MAPS_DIR / f"{spec['key']}.tmj"
         out.write_text(to_json(build(spec)))
         print(f"wrote {out.relative_to(ROOT)}")

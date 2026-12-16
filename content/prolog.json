@@ -26,6 +26,8 @@
     "Zbyszko's lines avoid gendered forms, so they'd also pass Area 1's rule. His last line sends the player to the sołtys, which leads into a1-q1."
   ],
   "reviewed": false,
+  "map": "prolog",
+  "arrive": { "map": "village", "from": "forest" },
   "title": { "text": "Granica", "en": "The Border" },
   "whispers": [
     { "voice": "old-man", "text": "Tędy… nie, tędy już szedłem. W tej mgle wszędzie jest tak samo.", "en": "This way… no, I've already been this way. In this mist everything looks the same." },
