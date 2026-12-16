@@ -1687,7 +1687,7 @@
       "tags": ["faith", "time"],
       "difficulty": 2,
       "reviewed": true,
-      "_note": "'dziecka Wawrzyńców' = the Wawrzyniec family's child (family named after the father); please check this form sounds natural."
+      "_note": "Reviewed: now 'dziecka Wawrzyńca'. Same Wawrzyniec as the miller in readings.json and the sow owner in notSaid-004."
     }
   ]
 }

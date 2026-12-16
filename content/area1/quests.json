@@ -1191,15 +1191,15 @@
                 {
                   "id": "a1-q4-01-v2",
                   "voice": "man-deep",
-                  "text": "Jan był tu w poniedziałek wieczorem. Siedział z Bartkiem, pastuchem, przy piecu i grali w kości. Jan przegrywał, a im więcej przegrywał, tym więcej pił.",
-                  "en": "Jan was here on Monday evening. He sat by the stove with Bartek, the shepherd, and they played dice. Jan was losing, and the more he lost, the more he drank.",
+                  "text": "Jan był tu w poniedziałek wieczorem. Siedział z Wojtkiem, pastuchem, przy piecu i grali w kości. Jan przegrywał, a im więcej przegrywał, tym więcej pił.",
+                  "en": "Jan was here on Monday evening. He sat by the stove with Wojtek, the shepherd, and they played dice. Jan was losing, and the more he lost, the more he drank.",
                   "reviewed": true
                 },
                 {
                   "id": "a1-q4-02-v2",
                   "voice": "man-deep",
-                  "text": "W końcu założył się z Bartkiem, że zetnie stary dąb za polaną z wilkami. Ten, o którym starzy mówią, że należy do leszego. Kto przegra, stawia całej wsi beczkę piwa.",
-                  "en": "In the end he bet Bartek that he'd cut down the old oak beyond the wolves' clearing. The one the old folk say belongs to the leszy. Whoever lost would stand the whole village a barrel of beer.",
+                  "text": "W końcu założył się z Wojtkiem, że zetnie stary dąb za polaną z wilkami. Ten, o którym starzy mówią, że należy do leszego. Kto przegra, stawia całej wsi beczkę piwa.",
+                  "en": "In the end he bet Wojtek that he'd cut down the old oak beyond the wolves' clearing. The one the old folk say belongs to the leszy. Whoever lost would stand the whole village a barrel of beer.",
                   "_note": "„stawiać (komuś) piwo” = to buy someone a beer (treat). Dice (kości) are period-appropriate.",
                   "reviewed": true
                 },
@@ -1241,7 +1241,7 @@
                     "A barrel of beer for the whole village",
                     "The money Jan had lost at dice",
                     "The timber from the old oak",
-                    "A barrel of beer for Bartek alone"
+                    "A barrel of beer for Wojtek alone"
                   ],
                   "explanation": "„Kto przegra, stawia całej wsi beczkę piwa” = whoever loses buys the whole village a barrel of beer.",
                   "keyPhrase": "stawia całej wsi beczkę piwa"

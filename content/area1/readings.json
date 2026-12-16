@@ -3,7 +3,7 @@
   "_notes": [
     "Notice-board and found readings (schema: SIDE.md). 13 board readings (notices, chronicle entries, songs) and 7 chest finds (letters, herbal, bestiary, legend, diary).",
     "Board texts mix seasons (harvest, Corpus Christi, St Bartholomew's fair); four are drawn at random per run, so two may sit together that do not match the same week.",
-    "Recurring invented minor names: widow Marta and her son Staszek, old Marcin (charcoal burner, storyteller), Zalesie (a neighbouring village), carpenter Grzegorz, miller Wawrzyniec, farmer Piotr."
+    "Recurring invented minor names: widow Marta and her son Staszek, old Marcin (charcoal burner, storyteller), Zalesie (a neighbouring village), carpenter Grzegorz, miller Wawrzyniec (also the pig owner and new father in listening/a.json), farmer Piotr. Names are kept unique across Area 1: the a1-q4 shepherd is Wojtek, the notice-03 bridegroom Tomasz, the letter-01 charcoal burner Józek."
   ],
   "board": {
     "perRun": 4
@@ -380,8 +380,8 @@
       "reading": {
         "title": "Zapowiedź wesela",
         "level": "B1",
-        "text": "Z woli rodziców i z błogosławieństwem księdza ogłasza się, że Agnieszka, córka kowala Bogdana, wyjdzie za mąż za Mikołaja, syna bartnika z Zalesia.\n\nŚlub odbędzie się w kościele w pierwszą niedzielę po żniwach, a wesele potrwa trzy dni w karczmie u Macieja. Zaproszona jest cała wieś. Kto ma skrzypce albo dudy, niech przyjdzie z instrumentem, bo muzykanci z miasta w tym roku do nas nie dojadą.\n\nJeśli ktoś zna powód, dla którego ten ślub nie powinien się odbyć, musi powiedzieć o tym księdzu przed trzecią zapowiedzią. Później będzie za późno.\n\nMatka panny młodej prosi gospodynie o pomoc przy pieczeniu kołacza. Potrzeba też mąki, jaj i masła. Kto przyniesie coś na wesele, będzie mile widziany przy stole.\n\nPrzed oczepinami nikt nie może wychodzić z karczmy do lasu. Zielarka Dobrawa przypomina, że w noc weselną złe moce lubią kraść szczęście młodej parze.",
-        "en": "By the will of the parents and with the priest's blessing it is announced that Agnieszka, daughter of Bogdan the blacksmith, will marry Mikołaj, son of the forest beekeeper from Zalesie.\n\nThe wedding will take place in the church on the first Sunday after the harvest, and the feast will last three days at Maciej's inn. The whole village is invited. Anyone who has a fiddle or bagpipes should come with the instrument, because the musicians from the town will not make it to us this year.\n\nIf anyone knows a reason why this marriage should not take place, they must tell the priest before the third reading of the banns. After that it will be too late.\n\nThe bride's mother asks the housewives for help baking the wedding loaf. Flour, eggs and butter are also needed. Whoever brings something for the wedding will be welcome at the table.\n\nBefore the capping ceremony nobody may leave the inn for the forest. Dobrawa the herbwoman reminds everyone that on a wedding night evil powers like to steal the young couple's luck.",
+        "text": "Z woli rodziców i z błogosławieństwem księdza ogłasza się, że Agnieszka, córka kowala Bogdana, wyjdzie za mąż za Tomasza, syna bartnika z Zalesia.\n\nŚlub odbędzie się w kościele w pierwszą niedzielę po żniwach, a wesele potrwa trzy dni w karczmie u Macieja. Zaproszona jest cała wieś. Kto ma skrzypce albo dudy, niech przyjdzie z instrumentem, bo muzykanci z miasta w tym roku do nas nie dojadą.\n\nJeśli ktoś zna powód, dla którego ten ślub nie powinien się odbyć, musi powiedzieć o tym księdzu przed trzecią zapowiedzią. Później będzie za późno.\n\nMatka panny młodej prosi gospodynie o pomoc przy pieczeniu kołacza. Potrzeba też mąki, jaj i masła. Kto przyniesie coś na wesele, będzie mile widziany przy stole.\n\nPrzed oczepinami nikt nie może wychodzić z karczmy do lasu. Zielarka Dobrawa przypomina, że w noc weselną złe moce lubią kraść szczęście młodej parze.",
+        "en": "By the will of the parents and with the priest's blessing it is announced that Agnieszka, daughter of Bogdan the blacksmith, will marry Tomasz, son of the forest beekeeper from Zalesie.\n\nThe wedding will take place in the church on the first Sunday after the harvest, and the feast will last three days at Maciej's inn. The whole village is invited. Anyone who has a fiddle or bagpipes should come with the instrument, because the musicians from the town will not make it to us this year.\n\nIf anyone knows a reason why this marriage should not take place, they must tell the priest before the third reading of the banns. After that it will be too late.\n\nThe bride's mother asks the housewives for help baking the wedding loaf. Flour, eggs and butter are also needed. Whoever brings something for the wedding will be welcome at the table.\n\nBefore the capping ceremony nobody may leave the inn for the forest. Dobrawa the herbwoman reminds everyone that on a wedding night evil powers like to steal the young couple's luck.",
         "glossary": [
           {
             "form": "błogosławieństwem",
@@ -1580,8 +1580,8 @@
       "reading": {
         "title": "List węglarza",
         "level": "B1",
-        "text": "Droga Zofio,\n\npiszę to w szałasie, przy ogniu, bo w nocy i tak nie mogę spać. Mielerz pali się dobrze i za pięć dni węgiel będzie gotowy. Kupiec z miasta obiecał za niego dobrą cenę, więc zimą nie będziemy głodni.\n\nOd trzech nocy widzę nad bagnem małe światła. Unoszą się nisko nad wodą, gasną i zapalają się gdzie indziej. Stary Marcin, który pali węgiel po drugiej stronie strumienia, mówi, że to ogniki, dusze ludzi, którzy utonęli bez spowiedzi. Mówi, że chcą, żeby ktoś poszedł za nimi.\n\nNie bój się, nie pójdę. Ale wczoraj jedno światło stało długo pod samym szałasem i wyglądało, jakby na mnie patrzyło. Rzuciłem w nie kawałkiem żarzącego się węgla i od razu zniknęło. Może Marcin ma rację, że w tej puszczy ogień jest najlepszą ochroną.\n\nJeśli ten list dotrze do Ciebie przed moim powrotem, ucałuj dzieci. Wrócę przed świętym Marcinem.\n\nTwój Stach",
-        "en": "Dear Zofia,\n\nI am writing this in the hut, by the fire, because I cannot sleep at night anyway. The charcoal kiln is burning well and in five days the charcoal will be ready. The merchant from the town promised a good price for it, so we will not go hungry this winter.\n\nFor three nights I have been seeing small lights over the bog. They float low over the water, go out and light up somewhere else. Old Marcin, who burns charcoal on the other side of the stream, says they are ogniki, the souls of people who drowned without confession. He says they want someone to follow them.\n\nDo not be afraid, I will not go. But yesterday one light stood a long time right by the hut and looked as if it was watching me. I threw a piece of glowing charcoal at it and it vanished at once. Maybe Marcin is right that in this forest fire is the best protection.\n\nIf this letter reaches you before I return, kiss the children for me. I will be back before St Martin's day.\n\nYour Stach",
+        "text": "Droga Zofio,\n\npiszę to w szałasie, przy ogniu, bo w nocy i tak nie mogę spać. Mielerz pali się dobrze i za pięć dni węgiel będzie gotowy. Kupiec z miasta obiecał za niego dobrą cenę, więc zimą nie będziemy głodni.\n\nOd trzech nocy widzę nad bagnem małe światła. Unoszą się nisko nad wodą, gasną i zapalają się gdzie indziej. Stary Marcin, który pali węgiel po drugiej stronie strumienia, mówi, że to ogniki, dusze ludzi, którzy utonęli bez spowiedzi. Mówi, że chcą, żeby ktoś poszedł za nimi.\n\nNie bój się, nie pójdę. Ale wczoraj jedno światło stało długo pod samym szałasem i wyglądało, jakby na mnie patrzyło. Rzuciłem w nie kawałkiem żarzącego się węgla i od razu zniknęło. Może Marcin ma rację, że w tej puszczy ogień jest najlepszą ochroną.\n\nJeśli ten list dotrze do Ciebie przed moim powrotem, ucałuj dzieci. Wrócę przed świętym Marcinem.\n\nTwój Józek",
+        "en": "Dear Zofia,\n\nI am writing this in the hut, by the fire, because I cannot sleep at night anyway. The charcoal kiln is burning well and in five days the charcoal will be ready. The merchant from the town promised a good price for it, so we will not go hungry this winter.\n\nFor three nights I have been seeing small lights over the bog. They float low over the water, go out and light up somewhere else. Old Marcin, who burns charcoal on the other side of the stream, says they are ogniki, the souls of people who drowned without confession. He says they want someone to follow them.\n\nDo not be afraid, I will not go. But yesterday one light stood a long time right by the hut and looked as if it was watching me. I threw a piece of glowing charcoal at it and it vanished at once. Maybe Marcin is right that in this forest fire is the best protection.\n\nIf this letter reaches you before I return, kiss the children for me. I will be back before St Martin's day.\n\nYour Józek",
         "glossary": [
           {
             "form": "szałasie",
@@ -1633,7 +1633,7 @@
           {
             "id": "a1-r-letter-01-q1",
             "lang": "pl",
-            "prompt": "Po co Stach przyszedł do puszczy?",
+            "prompt": "Po co Józek przyszedł do puszczy?",
             "answers": [
               "Żeby wypalić węgiel drzewny na sprzedaż",
               "Żeby wypalić węgiel drzewny dla starego Marcina",
@@ -1662,8 +1662,8 @@
             "prompt": "Co sprawiło, że światło zniknęło?",
             "answers": [
               "Rozżarzony węgiel rzucony w jego stronę",
-              "Woda z bagna, którą Stach je oblał",
-              "Modlitwa, którą Stach odmówił przy ogniu",
+              "Woda z bagna, którą Józek je oblał",
+              "Modlitwa, którą Józek odmówił przy ogniu",
               "Świt, który nadszedł niedługo potem"
             ],
             "explanation": "„Rzuciłem w nie kawałkiem żarzącego się węgla i od razu zniknęło.” Hence his thought that fire is the best protection.",
@@ -1674,10 +1674,10 @@
             "lang": "pl",
             "prompt": "Jaki jest nastrój listu?",
             "answers": [
-              "Stach uspokaja żonę, choć sam jest niespokojny",
-              "Stach jest spokojny, ale żona prosiła go o powrót",
-              "Stach jest przerażony i prosi żonę o pomoc",
-              "Stach żartuje z opowieści starego Marcina"
+              "Józek uspokaja żonę, choć sam jest niespokojny",
+              "Józek jest spokojny, ale żona prosiła go o powrót",
+              "Józek jest przerażony i prosi żonę o pomoc",
+              "Józek żartuje z opowieści starego Marcina"
             ],
             "explanation": "He writes „Nie bój się, nie pójdę”, yet he cannot sleep and describes the light that seemed to watch him: reassuring her while uneasy himself.",
             "keyPhrase": "Nie bój się, nie pójdę"
