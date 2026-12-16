@@ -8,7 +8,7 @@
  *   3. add a test with a real-looking old save in save.test.ts.
  */
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 export const SAVE_KEY = "bladz-i-zgin:save";
 /** Keys used by the prototype and the first Vite builds (save versions 1–3). */
 export const LEGACY_KEYS = ["szlak-slow-v3", "szlak-slow-v2", "szlak-slow-v1"] as const;
@@ -36,6 +36,20 @@ export type WordMastery = {
   lastSeen: number;
 };
 
+/** The letter and Księga Słów (src/codex/). */
+export type Codex = {
+  /**
+   * lemma → when it first reached INSCRIBE_LEVEL (ms). Sticky: a later miss resets the word's
+   * review box but keeps it here; only Weles's bargain takes a word back.
+   */
+  inscribed: Record<string, number>;
+  /** When the letter / the Księga was last opened; words inscribed later show as new. */
+  letterSeenAt: number;
+  bookSeenAt: number;
+  /** Setting: tap a fully revealed line of the letter to see it in English. */
+  letterEnglish: boolean;
+};
+
 export type SaveData = {
   version: typeof SAVE_VERSION;
   player: {
@@ -54,6 +68,7 @@ export type SaveData = {
   /** Story and world flags, e.g. "boss:leszy-defeated": true. */
   flags: Record<string, boolean | number | string>;
   words: Record<string, WordMastery>;
+  codex: Codex;
   /** Last kapliczka / position to respawn at; null = map default spawn. */
   location: { mapKey: string; x: number; y: number } | null;
   counters: { battlesWon: number };
@@ -72,12 +87,20 @@ export function newSave(now: number): SaveData {
     quests: {},
     flags: {},
     words: {},
+    codex: newCodex(),
     location: null,
     counters: { battlesWon: 0 },
     createdAt: now,
     updatedAt: now,
   };
 }
+
+export function newCodex(): Codex {
+  return { inscribed: {}, letterSeenAt: 0, bookSeenAt: 0, letterEnglish: true };
+}
+
+/** Box a word must reach once to be inscribed in the codex (about 1–2 days of play). */
+export const INSCRIBE_LEVEL = 3;
 
 // ---------------------------------------------------------------------------
 // Legacy (versions 1–3): { xp, done: {questId: score}, gold?, battlesWon? }
@@ -115,6 +138,14 @@ const MIGRATIONS: Record<number, Migration> = {
     save.counters.battlesWon = legacy.battlesWon;
     for (const [id, score] of Object.entries(legacy.done)) save.quests[id] = { status: "done", bestScore: score };
     return save;
+  },
+  // v5 adds the codex: words already at INSCRIBE_LEVEL count as inscribed, shown as new on first look.
+  4: (old) => {
+    const inscribed: Record<string, number> = {};
+    for (const [lemma, word] of entries(old.words)) {
+      if (isRecord(word) && isCount(word.box) && word.box >= INSCRIBE_LEVEL) inscribed[lemma] = count(word.lastSeen, 0);
+    }
+    return { ...old, codex: { ...newCodex(), inscribed } };
   },
 };
 
@@ -197,6 +228,12 @@ function sanitize(value: Record<string, unknown>, now: number): SaveData {
       lastSeen: count(word.lastSeen, 0),
     };
   }
+
+  const codex = isRecord(value.codex) ? value.codex : {};
+  for (const [lemma, at] of entries(codex.inscribed)) if (lemma && isCount(at)) save.codex.inscribed[lemma] = at;
+  save.codex.letterSeenAt = count(codex.letterSeenAt, 0);
+  save.codex.bookSeenAt = count(codex.bookSeenAt, 0);
+  if (typeof codex.letterEnglish === "boolean") save.codex.letterEnglish = codex.letterEnglish;
 
   const location = value.location;
   if (isRecord(location) && typeof location.mapKey === "string" && isFiniteNumber(location.x) && isFiniteNumber(location.y)) {

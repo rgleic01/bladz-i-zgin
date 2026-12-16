@@ -39,7 +39,7 @@ describe("corpse", () => {
 describe("pickTrialLines", () => {
   const line = (id: string) => ({ id }) as EncounterLine;
   const lines = new Map(["a1", "b1", "c1", "d1"].map((id) => [id, line(id)]));
-  const info = (lemma: string, lineIds: string[]): [string, WordInfo] => [lemma, { lemma, forms: [], english: [], challenges: [], lines: lineIds }];
+  const info = (lemma: string, lineIds: string[]): [string, WordInfo] => [lemma, { lemma, forms: [], english: [], challenges: [], lines: lineIds, areas: [] }];
   const catalog = new Map([info("most", ["a1"]), info("krzyż", ["b1"]), info("wilk", ["c1"]), info("las", ["d1", "a1"])]);
   const word = (box: number, wrong: number, lastSeen: number, due = 0) => ({ box, due, seen: 1, correct: 0, wrong, lastSeen });
 

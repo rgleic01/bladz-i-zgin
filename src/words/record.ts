@@ -1,4 +1,5 @@
 import type { GameStore } from "../state/GameStore";
+import { inscribe } from "../codex/inscribe";
 import { applyResult, applySeen } from "./mastery";
 
 /*
@@ -18,5 +19,9 @@ export function recordSeen(store: GameStore, lemmas: Iterable<string>, now = Dat
 export function recordResult(store: GameStore, lemmas: Iterable<string>, correct: boolean, now = Date.now()): void {
   const list = [...lemmas];
   if (list.length === 0) return;
-  store.update((state) => applyResult(state.words, list, correct, now));
+  store.update((state) => {
+    applyResult(state.words, list, correct, now);
+    // A word that reached the inscribe level is written into the letter and the Księga (src/codex/).
+    if (correct) inscribe(state, list, now);
+  });
 }

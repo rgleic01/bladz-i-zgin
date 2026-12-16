@@ -71,6 +71,50 @@ describe("migrations", () => {
     expect(repaired.equipment).toEqual({ weapon: "miecz" });
   });
 
+  it("migrates a v4 save, inscribing the words already at the inscribe level", () => {
+    const day = 86_400_000;
+    const v4 = {
+      version: 4,
+      player: { xp: 320, hp: 28, stats: { maxHp: 38, attack: 7, defence: 4, speed: 5 }, gold: 41, banked: 30 },
+      inventory: { ziola: 2, swieca: 1, topor: 1 },
+      equipment: { weapon: "topor" },
+      quests: { "a1-q1": { status: "done", bestScore: 4 }, "a1-q2": { status: "active" } },
+      flags: { "run-seed": 12345, "a1-gate-open": true },
+      words: {
+        mgła: { box: 0, due: NOW, seen: 3, correct: 1, wrong: 1, lastSeen: NOW - 2 * day },
+        bagno: { box: 2, due: NOW + day, seen: 4, correct: 2, wrong: 0, lastSeen: NOW - day },
+        pochodnia: { box: 3, due: NOW + 3 * day, seen: 5, correct: 3, wrong: 0, lastSeen: NOW - 3 * day },
+        "wracać / wrócić": { box: 5, due: NOW + 21 * day, seen: 9, correct: 6, wrong: 1, lastSeen: NOW - 4 * day },
+      },
+      location: { mapKey: "village", x: 120, y: 88 },
+      counters: { battlesWon: 7 },
+      createdAt: NOW - 10 * day,
+      updatedAt: NOW - day,
+    };
+    const save = migrate(JSON.parse(JSON.stringify(v4)), NOW);
+    expect(save.version).toBe(SAVE_VERSION);
+    expect(save.codex).toEqual({
+      inscribed: { pochodnia: NOW - 3 * day, "wracać / wrócić": NOW - 4 * day },
+      letterSeenAt: 0,
+      bookSeenAt: 0,
+      letterEnglish: true,
+    });
+    // Everything else survives untouched.
+    expect(save.words.bagno?.box).toBe(2);
+    expect(save.player.banked).toBe(30);
+    expect(save.flags["run-seed"]).toBe(12345);
+    expect(save.quests["a1-q2"]).toEqual({ status: "active" });
+  });
+
+  it("gives a new save an empty codex and repairs a broken one", () => {
+    expect(newSave(NOW).codex).toEqual({ inscribed: {}, letterSeenAt: 0, bookSeenAt: 0, letterEnglish: true });
+    const damaged = { ...newSave(NOW), codex: { inscribed: { dom: 5, zły: -1, inny: "x" }, letterSeenAt: "soon", letterEnglish: 1 } };
+    const repaired = migrate(JSON.parse(JSON.stringify(damaged)), NOW);
+    expect(repaired.codex).toEqual({ inscribed: { dom: 5 }, letterSeenAt: 0, bookSeenAt: 0, letterEnglish: true });
+    const missing = migrate({ ...newSave(NOW), codex: undefined }, NOW);
+    expect(missing.codex.inscribed).toEqual({});
+  });
+
   it("refuses saves from a newer game version", () => {
     expect(() => migrate({ version: SAVE_VERSION + 1 }, NOW)).toThrow(/newer version/);
   });
