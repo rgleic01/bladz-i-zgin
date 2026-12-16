@@ -47,6 +47,7 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
   Content is marked `"reviewed": true` once Rob has checked it.
 
 ## Working style
+- Read `docs/SESSION.md` at the start of a session and keep it current after every step (sessions can die mid-task).
 - Small steps. After each feature, run the game and check it works before moving on.
 - Commit after every working change with a clear message.
 - Push to `main` after each working change once `npm run check` passes; no need to ask first (Rob, 2026-12-16).
