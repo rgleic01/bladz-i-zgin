@@ -221,6 +221,16 @@
      "y": 224,
      "properties": [
       {
+       "name": "challenge",
+       "type": "string",
+       "value": "gate:a2-gate"
+      },
+      {
+       "name": "challengeRequires",
+       "type": "string",
+       "value": "a2-wodnik-defeated"
+      },
+      {
        "name": "locked",
        "type": "string",
        "value": "true"

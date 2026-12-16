@@ -354,8 +354,9 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
     "objects": [
         ("spawn", "spawn", 2, 6, 1, 1, {}),
         ("exit", "to-forest", 0, 6, 1, 2, {"target": "forest"}),
-        # Area 3 gate: comes with Area 2's gate challenge (Próba trzcin).
-        ("exit", "to-gosciniec", 47, 14, 1, 2, {"target": "gosciniec", "locked": "true", "unlockFlag": "a2-gate-passed"}),
+        # Area 3 gate: Area 2's gate challenge „Próba trzcin” (content/area2/gate.json), once the Wodnik is beaten.
+        ("exit", "to-gosciniec", 47, 14, 1, 2, {"target": "gosciniec", "locked": "true", "unlockFlag": "a2-gate-passed",
+                                                 "challenge": "gate:a2-gate", "challengeRequires": "a2-wodnik-defeated"}),
         ("shrine", "kapliczka", 8, 11, 1, 1, {}),  # in front of the stone figure (8,10)
         ("enemy", "zmije-polana", 15, 9, 1, 1, {"enemy": "zmija-bagienna"}),
         ("enemy", "blotnik-kaluze", 14, 17, 1, 1, {"enemy": "blotnik"}),

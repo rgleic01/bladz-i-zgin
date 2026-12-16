@@ -1,0 +1,699 @@
+{
+  "_notes": [
+    "Area 2 gate challenge („Próba trzcin”). After the Wodnik falls, the reeds close over the eastern road to the gościniec. They whisper; the player must understand them, and write some of it down, to pass. Schema: content/area1/README.md, plus the new dictation item type.",
+    "Each attempt draws 4 listening + 3 dictation + 1 vocab + 2 grammar = 10 items; pass with 8 correct. Listening and dictation together are 7 of 10.",
+    "Dictation items: one line, 4–10 words; the player types it; capitals and punctuation don't count, diacritics do (as in the Area 2 listening bank). answer = the line's text; accept is empty.",
+    "Items review Area 2's own material without copying its lines: the knock code, the ferry until dusk, eel and peat prices, the mist rules and the candle, the bell lost by the shore, the reeds' singing, swapped children, the reed witch's price, peat until the first frosts. Grammar tests motion prepositions + case (na wyspę, nad wodę, z łódki), the perfective future and the conditional, and aspect (stukał).",
+    "answers[0] is the correct answer; the panel shuffles. Listening and vocab answers are in English; grammar answers are Polish forms.",
+    "From Area 2 on, masculine forms for the player are fine (odwróciłbyś, poszedł, zabłądziłeś). Story hints stay small: no pots, no „pan, który nie umiera”, no drowned elder, no bargain."
+  ],
+  "id": "a2-gate",
+  "area": "bagna",
+  "title": "Próba trzcin",
+  "titleEn": "The trial of the reeds",
+  "level": "B1+",
+  "location": {
+    "map": "bagna",
+    "x": 47,
+    "y": 14,
+    "w": 1,
+    "h": 2,
+    "exit": "to-gosciniec"
+  },
+  "requires": {
+    "flags": [
+      "a2-wodnik-defeated"
+    ],
+    "quests": []
+  },
+  "draw": {
+    "listening": 4,
+    "dictation": 3,
+    "vocab": 1,
+    "grammar": 2
+  },
+  "passCorrect": 8,
+  "onPass": {
+    "setFlags": [
+      "a2-gate-passed"
+    ],
+    "unlockExit": "to-gosciniec"
+  },
+  "onFail": {
+    "_design": "No penalty beyond time: the player can retry at once with a new draw. Every missed item's keyPhrase / word goes into word mastery (and into Weles's death trial).",
+    "retry": "immediate"
+  },
+  "rewards": {
+    "money": 80,
+    "xp": 100,
+    "items": [
+      {
+        "item": "miod",
+        "count": 2
+      },
+      {
+        "item": "gromnica",
+        "count": 1
+      }
+    ]
+  },
+  "intro": [
+    {
+      "id": "a2-gate-intro-01",
+      "voice": "creature",
+      "text": "Szszsz… Trzciny nie przepuszczą nikogo, kto nie umie słuchać.",
+      "en": "Shhhh… The reeds will let no one through who cannot listen.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-intro-02",
+      "voice": "creature",
+      "text": "Słuchaj, co szepczą bagna, i zapisz, co usłyszysz. Jeśli się pomylisz, trzciny zamkną drogę.",
+      "en": "Listen to what the marshes whisper, and write down what you hear. If you get it wrong, the reeds will close the road.",
+      "reviewed": false
+    }
+  ],
+  "outro": {
+    "pass": {
+      "id": "a2-gate-pass",
+      "voice": "creature",
+      "text": "Słyszysz bagna. Trzciny się rozchylają. Dalej prowadzi gościniec, a nim dojdziesz do miasteczka.",
+      "en": "You hear the marshes. The reeds part. Beyond them runs the high road, and along it you'll reach the market town.",
+      "_note": "[Code session review] „a nim dojdziesz do miasteczka”: „nim” can be heard as the old „zanim” (before). „którym dojdziesz do miasteczka” would be unambiguous.",
+      "reviewed": false
+    },
+    "fail": {
+      "id": "a2-gate-fail",
+      "voice": "creature",
+      "text": "Zabłądziłeś w trzcinach. Wracaj na bagna i słuchaj uważniej.",
+      "en": "You got lost in the reeds. Go back to the marshes and listen more carefully.",
+      "_note": "„Zabłądziłeś” (masculine) echoes the game's title, Błądź.",
+      "reviewed": false
+    }
+  },
+  "labels": {
+    "_note": "UI labels for the gate panel (src/challenge/tasks/gateTask.ts). Copied from Area 1, with passTitle, failTitle and leave reworded for the reeds, plus typeDictation, check and typed for the new dictation items ({answer} = what the player typed). Unreviewed.",
+    "typeListening": "Słuchanie",
+    "typeVocab": "Słownictwo",
+    "typeGrammar": "Gramatyka",
+    "showText": "Pokaż tekst",
+    "hideText": "Ukryj tekst",
+    "replay": "Posłuchaj jeszcze raz",
+    "listening": "Słuchaj…",
+    "begin": "Zaczynam próbę",
+    "question": "Pytanie {n} z {total}",
+    "correct": "Dobrze!",
+    "wrong": "Niestety nie. Poprawna odpowiedź: {answer}",
+    "next": "Dalej",
+    "toResult": "Wynik",
+    "passMark": "Próg zaliczenia: {need} z {total}",
+    "passTitle": "Trzciny się rozstępują",
+    "failTitle": "Trzciny nie puszczają",
+    "reward": "Nagroda:",
+    "alreadyPassed": "Tę próbę już zdano, więc tym razem bez nagrody.",
+    "continue": "Idź dalej",
+    "retry": "Spróbuj jeszcze raz",
+    "leave": "Wróć na bagna",
+    "audioError": "Nie udało się odtworzyć nagrania. Spróbuj jeszcze raz albo pokaż tekst.",
+    "noVoice": "W tej przeglądarce nie ma polskiego głosu (pl-PL). Włącz go w ustawieniach systemu albo pokaż tekst.",
+    "reviewed": false,
+    "typeDictation": "Dyktando",
+    "check": "Sprawdź",
+    "typed": "Twój zapis: {answer}"
+  },
+  "items": [
+    {
+      "id": "a2-gate-d01",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d01",
+        "voice": "old-man",
+        "text": "Stukaj w pal trzy razy i czekaj na odpowiedź.",
+        "en": "Knock on the post three times and wait for the answer."
+      },
+      "answer": "Stukaj w pal trzy razy i czekaj na odpowiedź.",
+      "accept": [],
+      "explanation": "„Trzy” starts with the cluster trz- (t + a sound like sz). „Odpowiedź” ends in dź, which sounds like ć at the end of a word.",
+      "keyPhrase": "trzy razy",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d02",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d02",
+        "voice": "man",
+        "text": "Węgorze wędzimy w dymie z olchy.",
+        "en": "We smoke the eels in alder smoke."
+      },
+      "answer": "Węgorze wędzimy w dymie z olchy.",
+      "accept": [],
+      "explanation": "Two nasal ę sounds that are easy to miss: „Węgorze” and „wędzimy”. „Węgorze” has rz, which sounds like ż.",
+      "keyPhrase": "Węgorze wędzimy",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d03",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d03",
+        "voice": "woman",
+        "text": "Przewoźnik nie pływa po zmroku, nawet za podwójną zapłatę.",
+        "en": "The ferryman doesn't sail after dark, not even for double pay."
+      },
+      "answer": "Przewoźnik nie pływa po zmroku, nawet za podwójną zapłatę.",
+      "accept": [],
+      "explanation": "„Przewoźnik” has prz- and ź; „podwójną zapłatę” ends in -ą then -ę: listen for both nasals.",
+      "keyPhrase": "podwójną zapłatę",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d04",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d04",
+        "voice": "old-woman",
+        "text": "Zostaw świecę w oknie, zanim przyjdzie mgła.",
+        "en": "Leave the candle in the window before the mist comes."
+      },
+      "answer": "Zostaw świecę w oknie, zanim przyjdzie mgła.",
+      "accept": [],
+      "explanation": "„Świecę”: a soft ś at the start and a nasal -ę at the end. „Przyjdzie” has prz- and a soft dzie.",
+      "keyPhrase": "Zostaw świecę w oknie",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d05",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d05",
+        "voice": "old-man",
+        "text": "Nie odpowiadaj, kiedy woła cię głos z wody.",
+        "en": "Don't answer when a voice from the water calls you."
+      },
+      "answer": "Nie odpowiadaj, kiedy woła cię głos z wody.",
+      "accept": [],
+      "explanation": "„Cię” is written with ci and ę, though the ę is barely heard. „Woła” has ł, which sounds like an English w.",
+      "keyPhrase": "woła cię głos z wody",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d06",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d06",
+        "voice": "man-gruff",
+        "text": "Szukaliśmy go przez trzy dni wśród trzcin.",
+        "en": "We searched for him for three days among the reeds."
+      },
+      "answer": "Szukaliśmy go przez trzy dni wśród trzcin.",
+      "accept": [],
+      "explanation": "A lot of hissing: sz in „Szukaliśmy”, ś in „-liśmy” and „wśród”, and the trz- cluster twice in „trzy” and „trzcin”.",
+      "keyPhrase": "wśród trzcin",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d07",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d07",
+        "voice": "man",
+        "text": "Popłyniemy na wyspę, jeśli mgła opadnie.",
+        "en": "We'll sail to the island if the mist lifts."
+      },
+      "answer": "Popłyniemy na wyspę, jeśli mgła opadnie.",
+      "accept": [],
+      "explanation": "Two perfective futures: „popłyniemy” and „opadnie”. „Na wyspę” ends in nasal -ę (na + accusative for motion).",
+      "keyPhrase": "Popłyniemy na wyspę",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d08",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d08",
+        "voice": "woman",
+        "text": "Wrócił dopiero rano, cały mokry i blady.",
+        "en": "He only came back in the morning, soaked through and pale."
+      },
+      "answer": "Wrócił dopiero rano, cały mokry i blady.",
+      "accept": [],
+      "explanation": "„Wrócił” has ó (sounds like u) and ends in -ł; „dopiero” means 'only (as late as)'.",
+      "keyPhrase": "Wrócił dopiero rano",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d09",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d09",
+        "voice": "man-gruff",
+        "text": "Gdybym miał łódź, przewiózłbym cię przez jezioro.",
+        "en": "If I had a boat, I'd take you across the lake."
+      },
+      "answer": "Gdybym miał łódź, przewiózłbym cię przez jezioro.",
+      "accept": [],
+      "explanation": "A long conditional: „przewiózłbym” (prze-wióz-ł-bym), with ó and ź. „Łódź” ends in dź, which sounds like ć.",
+      "keyPhrase": "przewiózłbym cię przez jezioro",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d10",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d10",
+        "voice": "old-woman",
+        "text": "Codziennie zarzucał sieci, a dziś ani razu nie zarzucił.",
+        "en": "Every day he cast his nets, and today not once did he cast them."
+      },
+      "answer": "Codziennie zarzucał sieci, a dziś ani razu nie zarzucił.",
+      "accept": [],
+      "explanation": "An aspect pair heard side by side: „zarzucał” (kept casting, every day) and „nie zarzucił” (didn't cast, not even once). Both have rz.",
+      "keyPhrase": "ani razu nie zarzucił",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d11",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d11",
+        "voice": "man",
+        "text": "Rybacy wracają z jeziora z pustymi sieciami.",
+        "en": "The fishermen are coming back from the lake with empty nets."
+      },
+      "answer": "Rybacy wracają z jeziora z pustymi sieciami.",
+      "accept": [],
+      "explanation": "„Wracają” ends in -ą (it can sound like -om). „Z jeziora z pustymi” has two short z's that run into the next word.",
+      "keyPhrase": "wracają z jeziora",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d12",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d12",
+        "voice": "guard",
+        "text": "Wyjdź z chaty i przejdź po kładce na drugi brzeg.",
+        "en": "Go out of the hut and cross the boardwalk to the other shore."
+      },
+      "answer": "Wyjdź z chaty i przejdź po kładce na drugi brzeg.",
+      "accept": [],
+      "explanation": "Two prefixed commands, wy-jdź and prze-jdź, both ending in dź (sounds like ć). „Brzeg” has rz and ends in a g that sounds like k.",
+      "keyPhrase": "przejdź po kładce",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d13",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d13",
+        "voice": "old-woman",
+        "text": "Dziwożona zabiera dzieci, które śpią same.",
+        "en": "The dziwożona takes children who sleep alone."
+      },
+      "answer": "Dziwożona zabiera dzieci, które śpią same.",
+      "accept": [],
+      "explanation": "„Dziwożona” has dzi and ż; „śpią” starts with ś and ends in nasal -ą.",
+      "keyPhrase": "dzieci, które śpią same",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-d14",
+      "type": "dictation",
+      "line": {
+        "id": "a2-gate-d14",
+        "voice": "woman",
+        "text": "Wiedźma z trzcin chce za sekret twój najlepszy sen.",
+        "en": "The reed witch wants your best dream in exchange for a secret."
+      },
+      "answer": "Wiedźma z trzcin chce za sekret twój najlepszy sen.",
+      "accept": [],
+      "explanation": "„Wiedźma” has dź; „trzcin” the trz- cluster; „najlepszy” the sz sound. „Sen” is short: s, e, n.",
+      "keyPhrase": "twój najlepszy sen",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l01",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l01",
+        "voice": "man",
+        "text": "Na wyspę zawiozę cię za pięć groszy, ale wracamy przed zmrokiem. Jeśli się spóźnisz, śpisz przy kaplicy.",
+        "en": "I'll take you to the island for five grosze, but we come back before dark. If you're late, you sleep by the chapel."
+      },
+      "prompt": "What happens if the passenger comes back late?",
+      "answers": [
+        "He spends the night by the chapel",
+        "He pays double for the way back",
+        "The ferryman waits for him into the night",
+        "He has to swim back to the shore"
+      ],
+      "explanation": "„Jeśli się spóźnisz, śpisz przy kaplicy” = if you're late, you sleep by the chapel.",
+      "keyPhrase": "śpisz przy kaplicy",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l02",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l02",
+        "voice": "old-man",
+        "text": "Jak ktoś zastuka w pal tylko raz, nie otwieraj. Swoi stukają trzy razy.",
+        "en": "If someone knocks on the post just once, don't open. Our own people knock three times."
+      },
+      "prompt": "How do you know a knock comes from one of your own?",
+      "answers": [
+        "They knock three times",
+        "They knock only once",
+        "They knock and call your name",
+        "They knock twice"
+      ],
+      "explanation": "„Swoi stukają trzy razy” = our own people knock three times. A single knock means don't open.",
+      "keyPhrase": "Swoi stukają trzy razy",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l03",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l03",
+        "voice": "woman",
+        "text": "Świeże węgorze są po osiem groszy, ale wędzone wytrzymają do wiosny. Dlatego biorę wędzone, choć są droższe.",
+        "en": "Fresh eels are eight grosze each, but smoked ones will keep till spring. That's why I take smoked ones, though they cost more."
+      },
+      "prompt": "Why does she buy smoked eels?",
+      "answers": [
+        "They will keep until spring",
+        "They are cheaper than fresh ones",
+        "The fresh ones are sold out",
+        "Her husband prefers them"
+      ],
+      "explanation": "„Wędzone wytrzymają do wiosny… Dlatego biorę wędzone, choć są droższe” = they keep till spring, so she takes them although they cost more.",
+      "keyPhrase": "wędzone wytrzymają do wiosny",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l04",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l04",
+        "voice": "old-woman",
+        "text": "Kiedy mgła podchodzi pod chaty, zapalamy świecę w oknie. Nie dla nas, tylko dla tych, co jeszcze są na wodzie.",
+        "en": "When the mist comes up to the huts, we light a candle in the window. Not for ourselves, but for those still out on the water."
+      },
+      "prompt": "Who is the candle in the window for?",
+      "answers": [
+        "Those still out on the water",
+        "The people inside the hut",
+        "The dead on the island",
+        "The children asleep inside"
+      ],
+      "explanation": "„Nie dla nas, tylko dla tych, co jeszcze są na wodzie” = not for us, but for those still on the water.",
+      "keyPhrase": "dla tych, co jeszcze są na wodzie",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l05",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l05",
+        "voice": "man-gruff",
+        "text": "Mój brat poszedł wieczorem nad trzciny, bo usłyszał śpiew. Rano znaleźliśmy tylko jego czapkę.",
+        "en": "My brother went down to the reeds in the evening, because he heard singing. In the morning we found only his cap."
+      },
+      "prompt": "What drew the brother to the reeds?",
+      "answers": [
+        "He heard singing",
+        "He was looking for his cap",
+        "He went fishing at dusk",
+        "He heard someone crying"
+      ],
+      "explanation": "„Bo usłyszał śpiew” = because he heard singing. The cap is what they found afterwards.",
+      "keyPhrase": "bo usłyszał śpiew",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l06",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l06",
+        "voice": "man",
+        "text": "Torf możesz kopać na łące za groblą do pierwszych mrozów. Potem łąka należy tylko do właściciela.",
+        "en": "You may dig peat on the meadow beyond the causeway until the first frosts. After that the meadow belongs to the owner alone."
+      },
+      "prompt": "Until when may anyone dig peat on the meadow?",
+      "answers": [
+        "Until the first frosts",
+        "Until the spring thaw",
+        "Until the owner says no",
+        "Only after the first frosts"
+      ],
+      "explanation": "„Do pierwszych mrozów” = until the first frosts; after that, only the owner.",
+      "keyPhrase": "do pierwszych mrozów",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l07",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l07",
+        "voice": "old-man",
+        "text": "Dzwon zatonął przy samym brzegu, kiedy pękła lina. Od tamtej pory nikt go nie wyciągnął.",
+        "en": "The bell sank right by the shore, when the rope snapped. Since then nobody has pulled it out."
+      },
+      "prompt": "Why did the bell sink?",
+      "answers": [
+        "The rope snapped close to the shore",
+        "The boat carrying it overturned",
+        "Someone threw it into the lake",
+        "The water rose around the chapel"
+      ],
+      "explanation": "„Zatonął przy samym brzegu, kiedy pękła lina” = it sank right by the shore when the rope snapped.",
+      "keyPhrase": "kiedy pękła lina",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l08",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l08",
+        "voice": "woman",
+        "text": "Nie zostawiaj dziecka samego, nawet na chwilę. Matka z końca kładki zostawiła i do dziś mówi, że to nie jej córka.",
+        "en": "Don't leave a child alone, not even for a moment. The mother at the end of the boardwalk did, and to this day she says it isn't her daughter."
+      },
+      "prompt": "What does the other mother believe happened?",
+      "answers": [
+        "Her baby was swapped for another",
+        "Her daughter ran away to the reeds",
+        "Her daughter fell from the boardwalk",
+        "Her baby was taken by the water"
+      ],
+      "explanation": "„Do dziś mówi, że to nie jej córka” = she still says it isn't her daughter: she believes the child was swapped.",
+      "keyPhrase": "to nie jej córka",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l09",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l09",
+        "voice": "guard",
+        "text": "Jeśli zobaczysz na pomoście dwa ogniska, nie śpij. To znaczy, że ktoś obcy płynie przez jezioro.",
+        "en": "If you see two fires on the jetty, don't sleep. It means a stranger is coming across the lake."
+      },
+      "prompt": "What do two fires on the jetty mean?",
+      "answers": [
+        "A stranger is coming across the lake",
+        "All is well in the hamlet",
+        "Two watchmen are on duty",
+        "Someone has fallen into the water"
+      ],
+      "explanation": "„To znaczy, że ktoś obcy płynie przez jezioro” = a stranger is crossing the lake.",
+      "keyPhrase": "ktoś obcy płynie przez jezioro",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-l10",
+      "type": "listening",
+      "line": {
+        "id": "a2-gate-l10",
+        "voice": "woman",
+        "text": "Gdybyś poszedł do wiedźmy z trzcin, zapłaciłbyś jej wspomnieniem, nie srebrem. Nikt stąd nie poszedł do niej drugi raz.",
+        "en": "If you went to the reed witch, you'd pay her with a memory, not with silver. Nobody from here has gone to her a second time."
+      },
+      "prompt": "What does the witch take as payment?",
+      "answers": [
+        "A memory",
+        "Silver",
+        "A name carved on bark",
+        "A night's sleep"
+      ],
+      "explanation": "„Zapłaciłbyś jej wspomnieniem, nie srebrem” = you'd pay her with a memory, not silver.",
+      "keyPhrase": "zapłaciłbyś jej wspomnieniem",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-v01",
+      "type": "vocab",
+      "prompt": "Co znaczy „pomost”?",
+      "answers": [
+        "jetty, landing stage",
+        "bridge over a river",
+        "floor of a hut",
+        "fence round a yard"
+      ],
+      "explanation": "„Wartownik pali na pomoście jedno ognisko” (the night-watch notice): the wooden platform at the water's edge.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-v02",
+      "type": "vocab",
+      "prompt": "Co znaczy „więcierz”?",
+      "answers": [
+        "wicker fish trap",
+        "fishing rod",
+        "smokehouse",
+        "fishing net"
+      ],
+      "explanation": "„Więcierze na węgorze stawiam przy starej wierzbie” (the hamlet's eel-fisher). A net (sieć) is a different thing.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-v03",
+      "type": "vocab",
+      "prompt": "Co znaczy „przewoźnik”?",
+      "answers": [
+        "ferryman",
+        "carter, carrier",
+        "fisherman",
+        "watchman"
+      ],
+      "explanation": "„Przewoźnik nie pływa po zmroku”: the man who takes people across the water. A carter carries goods by road.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-v04",
+      "type": "vocab",
+      "prompt": "Co znaczy „zabłądzić”?",
+      "answers": [
+        "to get lost",
+        "to make a mistake",
+        "to wander about freely",
+        "to fall asleep"
+      ],
+      "explanation": "„Trzech kupców zabłądziło we mgle” (three merchants got lost in the mist). Same root as błąd (mistake) and the game's title, Błądź.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-v05",
+      "type": "vocab",
+      "prompt": "Co znaczy „roztopy”?",
+      "answers": [
+        "thaw",
+        "flood",
+        "the first frosts",
+        "heavy rain"
+      ],
+      "explanation": "„Po roztopach znowu przyjdzie woda pod chaty” (after the thaw, the water comes up to the huts again): the thaw itself, not the flood that follows.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-v06",
+      "type": "vocab",
+      "prompt": "Co znaczy „odmieniec”?",
+      "answers": [
+        "changeling",
+        "stranger, outsider",
+        "orphan",
+        "drowned child"
+      ],
+      "explanation": "„Karmiła mojego odmieńca” (the dziwożona): the creature's own child, left in place of a stolen baby. A stranger is obcy.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-g01",
+      "type": "grammar",
+      "prompt": "Jutro popłyniemy na ___ z kaplicą.",
+      "promptEn": "Tomorrow we'll sail to the island with the chapel.",
+      "answers": [
+        "wyspę",
+        "wyspie",
+        "wyspy",
+        "wyspą"
+      ],
+      "explanation": "Motion onto a place: na + accusative („na wyspę”). „Na wyspie” (locative) would mean being there already.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-g02",
+      "type": "grammar",
+      "prompt": "Dzieci nie mogą chodzić same nad ___.",
+      "promptEn": "Children may not go down to the water on their own.",
+      "answers": [
+        "wodę",
+        "wodą",
+        "wody",
+        "wodzie"
+      ],
+      "explanation": "Motion towards the water: nad + accusative („nad wodę”). „Nad wodą” (instrumental) is where you are, not where you go.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-g03",
+      "type": "grammar",
+      "prompt": "Jeśli mgła opadnie, jutro rano ___ na wyspę.",
+      "promptEn": "If the mist lifts, tomorrow morning I'll sail out to the island.",
+      "answers": [
+        "popłynę",
+        "płynę",
+        "płynąłem",
+        "popłynąłbym"
+      ],
+      "explanation": "A single future event after „jeśli… opadnie” takes the perfective future: „popłynę”. „Płynę” is present, „płynąłem” past, „popłynąłbym” conditional.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-g04",
+      "type": "grammar",
+      "prompt": "Gdybyś usłyszał głos z wody, ___ się?",
+      "promptEn": "If you heard a voice from the water, would you turn round?",
+      "answers": [
+        "odwróciłbyś",
+        "odwrócisz",
+        "odwróciłbym",
+        "odwracasz"
+      ],
+      "explanation": "After „gdybyś usłyszał” the answer is a conditional for you: „odwróciłbyś się”. „Odwróciłbym” is I would; „odwrócisz” is a plain future.",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-g05",
+      "type": "grammar",
+      "prompt": "Przynieś mi wiosło z ___.",
+      "promptEn": "Bring me the oar from the boat.",
+      "answers": [
+        "łódki",
+        "łódkę",
+        "łódką",
+        "łódce"
+      ],
+      "explanation": "z (out of) + genitive: „z łódki”. „Łódkę” is accusative, „łódką” instrumental, „łódce” locative (w łódce, in the boat).",
+      "reviewed": false
+    },
+    {
+      "id": "a2-gate-g06",
+      "type": "grammar",
+      "prompt": "Przez całą noc ___ w pal, ale nikt nie odpowiedział.",
+      "promptEn": "All night long he kept knocking on the post, but nobody answered.",
+      "answers": [
+        "stukał",
+        "stuknął",
+        "stuknie",
+        "stuka"
+      ],
+      "explanation": "„Przez całą noc” (all night) needs the imperfective past for an action that went on and on: „stukał”. „Stuknął” is a single knock; „stuknie” future; „stuka” present.",
+      "reviewed": false
+    }
+  ],
+  "reviewed": false
+}

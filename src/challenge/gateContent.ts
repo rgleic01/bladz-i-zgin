@@ -1,6 +1,6 @@
-import a1GateData from "../../content/area1/gate.json";
 import { itemById } from "../battle/content";
 import type { SaveData } from "../state/save";
+import { normalise } from "../side/listening";
 
 /*
  * Area gate challenges ("Próba mgły" etc.): typed loader, validation, and the pure
@@ -8,7 +8,7 @@ import type { SaveData } from "../state/save";
  * content/area1/README.md. The UI is src/challenge/tasks/gateTask.ts.
  */
 
-export const GATE_ITEM_TYPES = ["listening", "vocab", "grammar"] as const;
+export const GATE_ITEM_TYPES = ["listening", "dictation", "vocab", "grammar"] as const;
 export type GateItemType = (typeof GATE_ITEM_TYPES)[number];
 
 /** A voiced line: audio from /audio/{id}.mp3, else browser speech. */
@@ -25,6 +25,8 @@ type GateItemBase = {
 };
 export type GateItem =
   | (GateItemBase & { type: "listening"; line: GateLine; keyPhrase: string })
+  /** Type what you hear: answers[0] is the line's text (accept: other right spellings); no options shown. */
+  | (GateItemBase & { type: "dictation"; line: GateLine; keyPhrase: string; accept: string[] })
   | (GateItemBase & { type: "vocab" })
   | (GateItemBase & { type: "grammar"; promptEn: string });
 
@@ -33,7 +35,10 @@ export const GATE_LABEL_KEYS = [
   "question", "correct", "wrong", "next", "toResult", "passMark", "passTitle", "failTitle", "reward",
   "alreadyPassed", "continue", "retry", "leave", "audioError", "noVoice",
 ] as const;
-export type GateLabels = Record<(typeof GATE_LABEL_KEYS)[number], string>;
+/** Labels only gates with dictation items need. */
+export const GATE_DICTATION_LABEL_KEYS = ["typeDictation", "check", "typed"] as const;
+export type GateLabels = Record<(typeof GATE_LABEL_KEYS)[number], string> &
+  Partial<Record<(typeof GATE_DICTATION_LABEL_KEYS)[number], string>>;
 
 export type Gate = {
   id: string;
@@ -109,6 +114,25 @@ export function parseGate(raw: unknown): Gate {
     const data = object(value, `items[${index}]`);
     const id = text(data.id, `items[${index}].id`);
     const where = `item ${id}`;
+    if (data.type === "dictation") {
+      const voiced = line(data.line, `${where} line`);
+      if (voiced.id !== id) fail(`${where}: line.id must equal the item id (got "${voiced.id}")`);
+      const answer = text(data.answer, `${where} answer`);
+      if (normalise(answer) !== normalise(voiced.text)) fail(`${where}: answer must be the line's text`);
+      const keyPhrase = text(data.keyPhrase, `${where} keyPhrase`);
+      if (!voiced.text.includes(keyPhrase)) fail(`${where}: keyPhrase "${keyPhrase}" is not in the line text`);
+      return {
+        id,
+        type: "dictation",
+        prompt: "",
+        answers: [answer],
+        accept: strings(data.accept, `${where} accept`),
+        explanation: text(data.explanation, `${where} explanation`),
+        words: strings(data.words, `${where} words`),
+        line: voiced,
+        keyPhrase,
+      };
+    }
     const answers = Array.isArray(data.answers) ? data.answers.map((answer, n) => text(answer, `${where} answers[${n}]`)) : [];
     if (answers.length !== 4) fail(`${where} needs exactly 4 answers (answers[0] is the correct one)`);
     if (new Set(answers).size !== answers.length) fail(`${where} has duplicate answers`);
@@ -178,6 +202,9 @@ export function parseGate(raw: unknown): Gate {
 
   const labelsData = object(raw.labels, "labels");
   const labels = Object.fromEntries(GATE_LABEL_KEYS.map((key) => [key, text(labelsData[key], `labels.${key}`)])) as GateLabels;
+  if (items.some((item) => item.type === "dictation")) {
+    for (const key of GATE_DICTATION_LABEL_KEYS) labels[key] = text(labelsData[key], `labels.${key} (needed for dictation items)`);
+  }
 
   return {
     id: gateId,
@@ -195,7 +222,8 @@ export function parseGate(raw: unknown): Gate {
   };
 }
 
-export const gates: Gate[] = [parseGate(a1GateData)];
+const gateFiles = import.meta.glob("../../content/area*/gate.json", { eager: true, import: "default" });
+export const gates: Gate[] = Object.keys(gateFiles).sort().map((path) => parseGate(gateFiles[path]));
 export const gateById = new Map(gates.map((gate) => [gate.id, gate]));
 
 /** A random number in [0, 1), like Math.random. */
@@ -238,6 +266,13 @@ export function drawGateItems(gate: Pick<Gate, "draw" | "items">, rng: Rng, avoi
 }
 
 export type GateScore = { correct: number; total: number; passed: boolean };
+
+/** Is this answer right? Dictation compares the typed text (case, punctuation and spacing ignored; diacritics count). */
+export function isGateAnswerCorrect(item: GateItem, answer: string): boolean {
+  if (item.type !== "dictation") return answer === item.answers[0];
+  const typed = normalise(answer);
+  return [item.answers[0], ...item.accept].some((text) => normalise(text) === typed);
+}
 
 /** Scores an attempt from one right/wrong result per item. */
 export function scoreGate(results: readonly boolean[], passCorrect: number): GateScore {

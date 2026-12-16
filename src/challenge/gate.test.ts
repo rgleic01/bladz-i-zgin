@@ -1,3 +1,4 @@
+import a2Raw from "../../content/area2/gate.json";
 import { describe, expect, it } from "vitest";
 import a1GateData from "../../content/area1/gate.json";
 import { newSave } from "../state/save";
@@ -23,14 +24,14 @@ describe("gate content", () => {
     const gate = gateById.get("a1-gate");
     expect(gate).toBeDefined();
     expect(gate?.items).toHaveLength(34);
-    expect(gate?.draw).toEqual({ listening: 6, vocab: 2, grammar: 2 });
+    expect(gate?.draw).toEqual({ listening: 6, dictation: 0, vocab: 2, grammar: 2 });
     expect(parseChallengeId("gate:a1-gate").contentId).toBe("a1-gate");
   });
 
   it("rejects an unknown item type", () => {
     const data = raw();
-    data.items[0].type = "dictation";
-    expect(() => parseGate(data)).toThrow(/a1-gate-l01 has unknown type "dictation"/);
+    data.items[0].type = "essay";
+    expect(() => parseGate(data)).toThrow(/a1-gate-l01 has unknown type "essay"/);
   });
 
   it("rejects items without exactly 4 answers", () => {
@@ -130,7 +131,7 @@ describe("gate draw and score", () => {
   });
 
   it("falls back to avoided items when a type runs short", () => {
-    const small = { draw: { listening: 2, vocab: 0, grammar: 0 }, items: gate.items.filter((item) => item.type === "listening").slice(0, 3) };
+    const small = { draw: { listening: 2, dictation: 0, vocab: 0, grammar: 0 }, items: gate.items.filter((item) => item.type === "listening").slice(0, 3) };
     const avoid = new Set([small.items[0].id, small.items[1].id]);
     const drawn = drawGateItems(small, seededRng(1), avoid).map((item) => item.id);
     expect(drawn).toHaveLength(2);
@@ -162,5 +163,28 @@ describe("gate pass", () => {
 
     expect(applyGatePass(save, gate)).toBe(false);
     expect(save.inventory.miod).toBe(honey);
+  });
+});
+
+describe("gate dictation (Area 2)", () => {
+  it("loads the Area 2 gate and checks typed answers like the listening bank", async () => {
+    const { gateById, isGateAnswerCorrect } = await import("./gateContent");
+    const gate = gateById.get("a2-gate");
+    expect(gate).toBeDefined();
+    const item = gate!.items.find((candidate) => candidate.type === "dictation");
+    expect(item).toBeDefined();
+    const text = item!.answers[0];
+    expect(isGateAnswerCorrect(item!, text.toUpperCase().replace(/[.,!?]/g, ""))).toBe(true);
+    const stripped = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+    if (stripped !== text) expect(isGateAnswerCorrect(item!, stripped)).toBe(false);
+    expect(isGateAnswerCorrect(item!, "")).toBe(false);
+  });
+
+  it("rejects a dictation item whose answer isn't its line", async () => {
+    const { parseGate } = await import("./gateContent");
+    const raw = structuredClone(a2Raw) as { items: Array<Record<string, unknown>> };
+    const dictation = raw.items.find((candidate) => candidate.type === "dictation")!;
+    dictation.answer = "Coś zupełnie innego.";
+    expect(() => parseGate(raw)).toThrow(/answer must be the line's text/);
   });
 });

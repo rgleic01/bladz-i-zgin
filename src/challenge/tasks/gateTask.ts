@@ -10,6 +10,7 @@ import {
   drawGateItems,
   fillLabel,
   gateById,
+  isGateAnswerCorrect,
   scoreGate,
   shuffleWith,
   type Gate,
@@ -18,6 +19,9 @@ import {
   type GateScore,
 } from "../gateContent";
 import type { TaskContext, TaskFactory } from "../types";
+import { worldContent } from "../../world/content";
+
+const trialLabels = worldContent.trial;
 
 /** Speech rate for the mist voices: a touch slower than normal for B1 listening. */
 const RATE = 0.95;
@@ -43,7 +47,7 @@ export const gateTask: TaskFactory = (gateId, context) => {
 
 type Screen =
   | { kind: "intro" }
-  | { kind: "item"; index: number; answers: string[]; chosen?: string }
+  | { kind: "item"; index: number; answers: string[]; chosen?: string; typed: string }
   | { kind: "result"; score: GateScore; rewarded: boolean };
 
 class GateTask {
@@ -100,7 +104,7 @@ class GateTask {
     if (screen.kind === "intro") return this.gate.intro;
     if (screen.kind === "result") return [screen.score.passed ? this.gate.outro.pass : this.gate.outro.fail];
     const item = this.items[screen.index];
-    return item?.type === "listening" ? [item.line] : [];
+    return item?.type === "listening" || item?.type === "dictation" ? [item.line] : [];
   }
 
   private async play(rate = RATE): Promise<void> {
@@ -179,11 +183,18 @@ class GateTask {
     const labels = this.labels;
     const correctAnswer = item.answers[0];
     const answered = screen.chosen !== undefined;
-    const typeLabel = { listening: labels.typeListening, vocab: labels.typeVocab, grammar: labels.typeGrammar }[item.type];
+    const rightAnswer = answered && isGateAnswerCorrect(item, screen.chosen!);
+    const typeLabel = {
+      listening: labels.typeListening,
+      dictation: labels.typeDictation ?? labels.typeListening,
+      vocab: labels.typeVocab,
+      grammar: labels.typeGrammar,
+    }[item.type];
     const counter = fillLabel(labels.question, { n: screen.index + 1, total: this.items.length });
-    const waiting = item.type === "listening" && this.speaking && !answered;
+    const voiced = item.type === "listening" || item.type === "dictation";
+    const waiting = voiced && this.speaking && !answered;
 
-    const answers = screen.answers.map((answer) => {
+    const answers = item.type === "dictation" ? this.dictationHtml(screen, answered, waiting) : screen.answers.map((answer) => {
       const classes = [
         "answer",
         answered && answer === correctAnswer ? "correct" : "",
@@ -194,20 +205,22 @@ class GateTask {
 
     const prompt = item.type === "grammar"
       ? `<p class="question gate-gap">${this.gapHtml(item.prompt, answered ? correctAnswer : undefined)}</p><p class="sub">${escapeHtml(item.promptEn)}</p>`
-      : `<p class="question">${escapeHtml(item.prompt)}</p>`;
+      : item.type === "dictation"
+        ? `<p class="question">${escapeHtml(trialLabels.prompts.dictation)}</p><p class="sub">${escapeHtml(trialLabels.promptsEn.dictation)}</p>`
+        : `<p class="question">${escapeHtml(item.prompt)}</p>`;
 
     // Listening: the transcript appears after answering, or earlier only when the audio failed.
-    const transcript = item.type === "listening" && (answered || this.showText)
+    const transcript = voiced && (answered || (item.type === "listening" && this.showText))
       ? `<div class="battle-transcript"><p>${answered ? highlight(item.line.text, item.keyPhrase) : escapeHtml(item.line.text)}</p>${answered ? `<p class="battle-explanation">${escapeHtml(item.line.en)}</p>` : ""}</div>`
       : "";
     const feedback = answered
-      ? `<p class="battle-feedback ${screen.chosen === correctAnswer ? "correct-feedback" : "incorrect-feedback"}" role="status">${escapeHtml(
-        screen.chosen === correctAnswer ? labels.correct : fillLabel(labels.wrong, { answer: correctAnswer }),
-      )}</p><p class="gate-explanation">${escapeHtml(item.explanation)}</p>`
+      ? `<p class="battle-feedback ${rightAnswer ? "correct-feedback" : "incorrect-feedback"}" role="status">${escapeHtml(
+        rightAnswer ? labels.correct : fillLabel(labels.wrong, { answer: correctAnswer }),
+      )}</p>${item.type === "dictation" && labels.typed ? `<p class="gate-typed">${escapeHtml(fillLabel(labels.typed, { answer: screen.chosen?.trim() || "…" }))}</p>` : ""}<p class="gate-explanation">${escapeHtml(item.explanation)}</p>`
       : "";
     const last = screen.index === this.items.length - 1;
     const controls = [
-      item.type === "listening" ? this.replayHtml() : "",
+      voiced ? this.replayHtml() : "",
       item.type === "listening" && !answered && this.audioMessage && !this.showText
         ? `<button class="button secondary" data-action="toggle-text">${escapeHtml(labels.showText)}</button>`
         : "",
@@ -222,6 +235,20 @@ class GateTask {
       ${feedback}
       ${transcript}
       ${controls ? `<div class="button-row battle-controls">${controls}</div>` : ""}`;
+  }
+
+  /** Dictation: a text field (Enter checks), Polish letter buttons and a check button. The typed text survives re-renders. */
+  private dictationHtml(screen: Extract<Screen, { kind: "item" }>, answered: boolean, waiting: boolean): string {
+    if (answered) return "";
+    const disabled = waiting ? "disabled" : "";
+    const letters = trialLabels.letters
+      .map((letter) => `<button class="button secondary trial-letter" data-letter="${escapeHtml(letter)}" ${disabled}>${escapeHtml(letter)}</button>`)
+      .join("");
+    return `<div class="trial-dictation gate-dictation">
+        <input class="trial-dictation-input" type="text" lang="pl" autocomplete="off" spellcheck="false" aria-label="${escapeHtml(this.labels.typeDictation ?? "")}" value="${escapeHtml(screen.typed)}" ${disabled}>
+        <div class="trial-letters">${letters}</div>
+        <div class="button-row"><button class="button" data-action="check" ${disabled}>${escapeHtml(this.labels.check ?? "OK")}</button></div>
+      </div>`;
   }
 
   private gapHtml(prompt: string, fill?: string): string {
@@ -264,6 +291,32 @@ class GateTask {
 
   private bind(): void {
     const root = this.context.root;
+    const input = root.querySelector<HTMLInputElement>(".trial-dictation-input");
+    const screen = this.screen;
+    if (input && screen.kind === "item") {
+      input.addEventListener("input", () => {
+        screen.typed = input.value;
+      });
+      input.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        this.answer(screen.typed);
+      });
+      root.querySelectorAll<HTMLButtonElement>("[data-letter]").forEach((button) => {
+        // Keep the caret in the field: don't take focus on mouse down.
+        button.addEventListener("mousedown", (event) => event.preventDefault());
+        button.addEventListener("click", () => {
+          const start = input.selectionStart ?? input.value.length;
+          input.setRangeText(button.dataset.letter ?? "", start, input.selectionEnd ?? start, "end");
+          screen.typed = input.value;
+          input.focus();
+        });
+      });
+      if (!input.disabled) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    }
     root.querySelectorAll<HTMLButtonElement>("[data-answer]").forEach((button) => {
       button.addEventListener("click", () => this.answer(button.dataset.answer));
     });
@@ -283,6 +336,9 @@ class GateTask {
         return;
       case "slow":
         void this.play(SLOW_RATE);
+        return;
+      case "check":
+        if (this.screen.kind === "item") this.answer(this.screen.typed);
         return;
       case "begin":
         this.goToItem(0);
@@ -309,7 +365,7 @@ class GateTask {
       this.showResult();
       return;
     }
-    this.go({ kind: "item", index, answers: shuffleWith(item.answers, Math.random) });
+    this.go({ kind: "item", index, answers: shuffleWith(item.answers, Math.random), typed: "" });
   }
 
   private answer(answer: string | undefined): void {
@@ -317,11 +373,11 @@ class GateTask {
     if (screen.kind !== "item" || screen.chosen !== undefined || answer === undefined) return;
     const item = this.items[screen.index];
     if (!item) return;
-    const correct = answer === item.answers[0];
+    const correct = isGateAnswerCorrect(item, answer);
     screen.chosen = answer;
     this.results[screen.index] = correct;
     if (item.words.length) recordResult(this.context.store, item.words, correct);
-    if (item.type === "listening") recordAnswer(this.context.store, "listen", correct);
+    if (item.type === "listening" || item.type === "dictation") recordAnswer(this.context.store, "listen", correct);
     stopSpeaking();
     this.playToken += 1;
     this.speaking = false;
