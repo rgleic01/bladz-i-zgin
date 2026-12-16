@@ -137,6 +137,7 @@ Death ("Zgiń")
 - [ ] All LLM output is checked against a JSON schema; bad output is discarded
 
 ## Phase 5: The world (one area at a time, repeating the Phase 1 pattern)
+Proposal under review: `docs/WORLD_PLAN.md` (story arc, monster roster per biome, B1 → C1 language plan, sound and look per area).
 
 | # | Area | Biome | Level | New language tasks introduced |
 |---|------|-------|-------|-------------------------------|
