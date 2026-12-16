@@ -22,7 +22,10 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
 - [x] Round 3: bank C `c.json`, 60 items (unreviewed), voiced, pushed. Area 2 listening bank complete: 180 items, 21 dictations.
 - [x] Round 4: creatures in (`content/area2/creatures.json`, `listening/creatures.json`), sprites picked, 4 slots on bagna,
       voiced, pushed. Checked in headless Chrome: 4 of 6 placed on bagna. Kikimora has a review `_note` (szyki idiom, yarn).
-- [ ] Round 5: readings (12–15). Give Rob the prompt (brief §Round 5).
+- [x] Licho's reward nerfed: podkowa (charm) → srebrny-denar (Rob, 2026-12-16).
+- [ ] Round 5: readings (12–15). Prompt given to Rob 2026-12-16; waiting. Code side when it arrives: `src/side/content.ts`
+      imports only `content/area1/readings.json` (and chests, relic): load `area*/readings.json` like the bank, an Area 2
+      notice board spot on bagna (`world.json` noticeBoard is a single spot: make it per area), chest loot can wait for round 7.
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
 - [ ] Later: round 5 readings, ... ; the gate must accept `dictation` when Próba trzcin is built.

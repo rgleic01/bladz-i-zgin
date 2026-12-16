@@ -419,13 +419,13 @@
         "xp": 30,
         "items": [
           {
-            "item": "podkowa",
+            "item": "srebrny-denar",
             "count": 1
           }
         ]
       },
       "lore": "Licho is the Slavic spirit of misfortune; the Polish saying „Licho nie śpi” (the Licho never sleeps) warns that bad luck is always waiting. East Slavic tales picture it as a one-eyed creature that follows its victims.",
-      "_note": "Reward is the lucky horseshoe (podkowa, a charm) as a joke from the spirit of bad luck; if a charm is too strong a duel reward, use srebrny-denar as in Area 1. The intro recalls its Area 1 lose line („pójdzie za tobą trochę nieszczęścia”).",
+      "_note": "Reward: srebrny-denar (Rob, 2026-12-16: the podkowa charm was too strong for a duel). The intro recalls its Area 1 lose line („pójdzie za tobą trochę nieszczęścia”).",
       "reviewed": false
     }
   ]
