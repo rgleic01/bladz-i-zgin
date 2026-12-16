@@ -185,6 +185,16 @@ chests, notice-board readings, ~8 names of the dead, campfire talks for each act
 Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +
 Loch + the witch trial; Area 4 + Powrót + Pamięć II; Area 5 + Mścisław; Area 6 + the endings + the epilogue.
 
+**Answer language ramp** (Rob, 2026-12-16; to plan in detail before Area 2): comprehension answers move from English
+to Polish gradually, with no difficulty spike. Rule: **never make the passage harder and switch the answers to Polish
+in the same item.** Each item gets a data field for its answer language (Polish text stays in `/content`). Rough shape:
+- Area 1 (B1): English answers, as now.
+- Area 2 (B1+): a mix. Some creatures/items use B1 material with Polish answers; the new B1+ material keeps English answers.
+- Area 3 (B2−): B1+ material in Polish answers; English only for the new B2− material and new task formats.
+- Areas 4–6: Polish answers by default; English only, if at all, for the first items of a brand-new format.
+- Polish answer options are worded one level below the passage, so the answers are never the hard part.
+- Gate challenges and Nawia trials use the answer language the player has already met for that material.
+
 ## Phase 6: Depth and polish
 - [ ] Adaptive difficulty (two correct answers in a row → harder variant; two wrong → easier)
 - [ ] Bestiary (creature lore in Polish to read)
