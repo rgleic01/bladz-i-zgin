@@ -20,14 +20,13 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
 ## Next
 - [x] Round 2: bank B `b.json`, 60 items (unreviewed), voiced, pushed. Ids continue A's numbering (C continues from B: gist-017, detail-017, heard-015, response-013, gap-013, notSaid-011, who-011, tone-009, sequence-009, dict-015).
 - [x] Round 3: bank C `c.json`, 60 items (unreviewed), voiced, pushed. Area 2 listening bank complete: 180 items, 21 dictations.
-- [ ] Round 4: creatures. Prompt given to Rob 2026-12-16; waiting. Writer leaves `sprite` as a placeholder and `maps: ["bagna"]`.
-      Code side when it arrives: pick DawnLike sprites (no reuse of enemy frames; list in area1 creatures.json `_notes`),
-      add creature slots to the bagna layout (`scripts/maps/layouts.py` BAGNA, 3–4 slots, fewer than 6 creatures),
-      rebuild the map (`python3 scripts/maps/build_maps.py bagna`; check it hasn't been hand-edited in Tiled first),
-      check `creatureSlots.test.ts`, audio, push.
+- [x] Round 4: creatures in (`content/area2/creatures.json`, `listening/creatures.json`), sprites picked, 4 slots on bagna,
+      voiced, pushed. Checked in headless Chrome: 4 of 6 placed on bagna. Kikimora has a review `_note` (szyki idiom, yarn).
+- [ ] Round 5: readings (12–15). Give Rob the prompt (brief §Round 5).
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
-- [ ] Later: round 4 creatures, ... ; the gate must accept `dictation` when Próba trzcin is built.
+- [ ] Later: round 5 readings, ... ; the gate must accept `dictation` when Próba trzcin is built.
 
 ## Notes
+- Creature audio is big (slow pitched voice): split pushes by size (< 850 KB per push), manifest last.
 - A drill with fewer items than a trial needs tops up with other formats (existing draw fallback); fine once the bank is full.
