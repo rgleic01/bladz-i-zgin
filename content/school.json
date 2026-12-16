@@ -35,6 +35,7 @@
     "response": { "name": "Co odpowiesz?", "en": "Pick the reply that fits" },
     "heard": { "name": "Które słowo padło?", "en": "Which word came up? (sounds that are easy to mix up)" },
     "gap": { "name": "Luka w zdaniu", "en": "Fill the gap with the exact form you heard" },
+    "dictation": { "name": "Dyktando", "en": "Type what you hear" },
     "review": { "name": "Powtórka słów", "en": "Items with the words you are due to review or recently missed" }
   },
   "sections": {

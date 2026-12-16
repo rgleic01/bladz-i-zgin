@@ -92,7 +92,12 @@ export function creatureKey(id: string, area: number): string {
 }
 
 // Every listening item and creature carries the area of its folder.
-for (const [path, file] of Object.entries(bankFiles)) for (const item of file.items ?? []) item.area = areaOfPath(path);
+for (const [path, file] of Object.entries(bankFiles)) {
+  for (const item of file.items ?? []) {
+    item.area = areaOfPath(path);
+    item.options ??= []; // dictation items have none
+  }
+}
 
 export function validateSide(
   data: { bank: Record<string, BankFile>; creatures: Creature[]; chests: ChestsFile; relic: RelicFile; readings: ReadingsFile },

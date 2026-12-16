@@ -11,9 +11,12 @@ Area 2 listening bank, file A (`content/area2/listening/a.json`), from the conte
 - Part 2/2 (items 31–60): not received yet.
 
 ## Steps
-- [ ] Bank code: `dictation` format (type what you hear; diacritics count, case/punctuation don't; `accept`) and `lang` ("pl"/"en") on items
-- [ ] Trial panel: text input for dictation; Polish question/options when `lang: "pl"`
-- [ ] Validate part 1, save as `content/area2/listening/a.json`, fix/flag problems (Polish issues go in `_notes`/`_note`, not silent edits)
+- [x] Bank code: `dictation` format (diacritics count, case/punctuation don't; `accept`) and `lang` ("pl": no English help line under the prompt)
+- [x] Trial panel: dictation text field + Polish letter buttons + „Sprawdź”; no "show text" for dictation; school drill „Dyktando”
+- [x] School drills draw only from areas reached (`reachedArea`: flag a<N>-gate-passed), so Area 2 items don't leak into Area 1 practice
+- [x] Part 1 copied to `content/area2/listening/a.json`; validates, `npm test` passes
+- [ ] Polish check of part 1 (flag issues in `_note`, don't silently rewrite)
+- [ ] Try the dictation panel in the browser (school drill after `a1-gate-passed`, or a dev route)
 - [ ] Audio for the new lines (`npm run audio`), commit `public/audio/`
 - [ ] Tick progress in ROADMAP (Area 2 groundwork note)
 - [ ] When part 2 arrives: append items 31–60, revalidate, audio

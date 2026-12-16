@@ -4,7 +4,7 @@ import { quests, resolveStep, type ListenStep, type Quest, type ReadStep } from 
 import { questVariant } from "../quests/engine";
 import type { SaveData } from "../state/save";
 import { boardReadings, type BoardReading } from "./content";
-import type { ListeningFormat } from "./listening";
+import type { ListeningFormat, ListeningItem } from "./listening";
 import { sideFlags } from "./plan";
 
 /*
@@ -19,7 +19,7 @@ export type Drill = ListeningFormat | "review";
 
 /** Practice drills per tab (reading has none: it lists texts). */
 export const DRILLS: Record<SchoolCategory, readonly Drill[]> = {
-  listening: ["gist", "detail", "who", "tone", "notSaid", "sequence", "response"],
+  listening: ["gist", "detail", "who", "tone", "notSaid", "sequence", "response", "dictation"],
   vocabulary: ["heard", "review"],
   grammar: ["gap"],
   reading: [],
@@ -62,6 +62,18 @@ function finishedSteps(state: State, quest: Quest): number {
   if (progress?.status === "done") return quest.steps.length;
   if (progress?.status === "active") return progress.step ?? 0;
   return 0;
+}
+
+/** The furthest area the player has reached: area N+1 opens with flag "a<N>-gate-passed". The school drills only draw up to it. */
+export function reachedArea(state: State): number {
+  let area = 1;
+  while (state.flags[`a${area}-gate-passed`] === true) area += 1;
+  return area;
+}
+
+/** A drill shows once the bank has an item of its format in an area the player has reached (dictation: from Area 2). */
+export function drillAvailable(bank: readonly ListeningItem[], drill: Drill, maxArea: number): boolean {
+  return drill === "review" || bank.some((item) => item.format === drill && !item.creature && (item.area ?? 1) <= maxArea);
 }
 
 /** Story conversations with questions the player has been through, in this run's version. */

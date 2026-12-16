@@ -63,16 +63,21 @@
       "response": "Co odpowiesz?",
       "gap": "Które słowo padło w miejscu luki?",
       "notSaid": "Czego NIE powiedziano?",
-      "sequence": "Ułóż je w kolejności, w jakiej padły."
+      "sequence": "Ułóż je w kolejności, w jakiej padły.",
+      "dictation": "Zapisz, co słyszysz."
     },
     "promptsEn": {
       "heard": "Which of these words came up?",
       "response": "What do you answer?",
       "gap": "Which word filled the gap?",
       "notSaid": "What was NOT said?",
-      "sequence": "Tap them in the order they came up."
+      "sequence": "Tap them in the order they came up.",
+      "dictation": "Type what you hear. Capitals and punctuation don't count; Polish letters do."
     },
     "undo": "Cofnij",
+    "check": "Sprawdź",
+    "typed": "Twój zapis: {answer}",
+    "letters": ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"],
     "foe": "Do wygranej",
     "hearts": "Serca",
     "correct": "Dobrze!",

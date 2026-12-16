@@ -1,5 +1,5 @@
 import type { ListeningItem } from "./listening";
-import { drawItems, type DrawRule } from "./listening";
+import { drawItems, normalise, type DrawRule } from "./listening";
 import type { Rng } from "./run";
 
 /*
@@ -32,8 +32,13 @@ export function currentItem(trial: Trial): ListeningItem | undefined {
   return trial.items[trial.index];
 }
 
-/** Is this answer right? sequence: the options in the order tapped. */
+/** Is this answer right? sequence: the options in the order tapped. dictation: the typed text (case, punctuation and spacing ignored; diacritics count). */
 export function isCorrect(item: ListeningItem, answer: string | readonly string[]): boolean {
+  if (item.format === "dictation") {
+    if (typeof answer !== "string") return false;
+    const typed = normalise(answer);
+    return [item.answer ?? "", ...(item.accept ?? [])].some((text) => normalise(text) === typed);
+  }
   if (item.format === "sequence") {
     return Array.isArray(answer) && answer.length === item.options.length && answer.every((option, i) => option === item.options[i]);
   }

@@ -42,7 +42,7 @@ export type TrialData = PanelStartData & {
 
 type Phase =
   | { kind: "intro" }
-  | { kind: "item"; options: string[]; tapped: string[]; textShown?: boolean }
+  | { kind: "item"; options: string[]; tapped: string[]; textShown?: boolean; typed: string }
   | { kind: "feedback"; item: ListeningItem; right: boolean; picked: string | string[] }
   | { kind: "end"; won: boolean; reward?: string };
 
@@ -135,7 +135,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
     if (!item) return;
     this.heardOnce = false;
     const options = shuffleWith(item.options, Math.random);
-    this.phase = { kind: "item", options, tapped: [] };
+    this.phase = { kind: "item", options, tapped: [], typed: "" };
     recordSeen(gameStore, glossaryLemmas(item.glossary));
     this.playItem();
   }
@@ -245,6 +245,8 @@ export class TrialScene extends DomPanelScene<TrialData> {
           this.rerender();
         }, { secondary: true })));
       }
+    } else if (item.format === "dictation") {
+      panel.append(this.dictationField(phase));
     } else {
       if (item.format === "gap" && item.gapText) panel.append(el("p", "trial-gap", item.gapText));
       const answers = el("div", "trial-answers");
@@ -255,16 +257,62 @@ export class TrialScene extends DomPanelScene<TrialData> {
       this.row(
         this.replayButton(() => this.playItem()),
         actionButton(labels.slow, () => this.playItem(SLOW_RATE), { secondary: true, disabled: this.playing }),
-        ...(phase.textShown ? [] : [this.showItemTextButton(phase)]),
+        // Dictation never shows its text before answering: the text is the answer.
+        ...(phase.textShown || item.format === "dictation" ? [] : [this.showItemTextButton(phase)]),
       ),
     );
     if (phase.textShown) {
       const transcript = el("div", "trial-transcript");
       for (const line of item.lines) transcript.append(el("p", "quest-line", line.text));
       panel.append(transcript);
-    } else if (this.itemRevealCost() === "unavailable") {
+    } else if (item.format !== "dictation" && this.itemRevealCost() === "unavailable") {
       panel.append(el("p", "quest-hint", playbackLabels.noCandle));
     }
+  }
+
+  /** Dictation: a text field (Enter checks), buttons for the Polish letters, and a check button. Typed text survives re-renders. */
+  private dictationField(phase: Extract<Phase, { kind: "item" }>): HTMLElement {
+    const labels = worldContent.trial;
+    const wrap = el("div", "trial-dictation");
+    const input = el("input", "trial-dictation-input");
+    input.type = "text";
+    input.value = phase.typed;
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.lang = "pl";
+    input.setAttribute("aria-label", labels.prompts.dictation);
+    const submit = () => this.answer(phase.typed);
+    input.addEventListener("input", () => {
+      phase.typed = input.value;
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submit();
+      }
+    });
+    const letters = el("div", "trial-letters");
+    for (const letter of labels.letters) {
+      const button = actionButton(letter, () => {
+        const start = input.selectionStart ?? input.value.length;
+        const end = input.selectionEnd ?? start;
+        input.setRangeText(letter, start, end, "end");
+        phase.typed = input.value;
+        input.focus();
+      }, { secondary: true });
+      button.classList.add("trial-letter");
+      // Keep the caret in the field: don't take focus on mouse down.
+      button.addEventListener("mousedown", (event) => event.preventDefault());
+      letters.append(button);
+    }
+    wrap.append(input, letters, this.row(actionButton(labels.check, submit)));
+    // Focus the field once it is in the page (after this render, and after re-renders while typing).
+    requestAnimationFrame(() => {
+      if (!input.isConnected || document.activeElement === input || document.activeElement?.tagName === "BUTTON") return;
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    });
+    return wrap;
   }
 
   private itemRevealCost() {
@@ -294,6 +342,9 @@ export class TrialScene extends DomPanelScene<TrialData> {
         const order = el("ol", "trial-sequence");
         for (const option of item.options) order.append(el("li", undefined, option));
         panel.append(order);
+      } else if (item.format === "dictation" && item.answer) {
+        panel.append(el("p", "trial-typed", labels.typed.replace("{answer}", typeof phase.picked === "string" && phase.picked.trim() ? phase.picked : "…")));
+        panel.append(el("p", undefined, labels.rightAnswer.replace("{answer}", item.answer)));
       } else if (item.answer) {
         panel.append(el("p", undefined, labels.rightAnswer.replace("{answer}", item.answer)));
       }
@@ -318,7 +369,8 @@ export class TrialScene extends DomPanelScene<TrialData> {
       wrap.append(el("strong", undefined, item.question));
     } else if (fixed) {
       wrap.append(el("strong", undefined, labels.prompts[fixed]));
-      wrap.append(el("span", "help-en", item.question ?? labels.promptsEn[fixed]));
+      // The answer-language ramp: Polish items get no English help line.
+      if (item.lang !== "pl") wrap.append(el("span", "help-en", item.question ?? labels.promptsEn[fixed]));
     }
     return wrap;
   }

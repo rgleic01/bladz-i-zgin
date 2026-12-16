@@ -29,6 +29,9 @@ export abstract class DomPanelScene<D extends PanelStartData = PanelStartData> e
       this.close();
       return;
     }
+    const target = event.target as HTMLElement | null;
+    // Arrows move the caret inside a text field (dictation), not the button focus.
+    if (target && ["INPUT", "TEXTAREA"].includes(target.tagName)) return;
     if (["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(event.key)) {
       event.preventDefault();
       this.moveFocus(event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1);

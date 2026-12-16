@@ -1,7 +1,7 @@
 import { pickNawiaItems } from "../death/trial";
 import { playNow } from "../state/playClock";
 import { bank } from "../side/content";
-import { DRILLS, knownReadings, knownStories, SCHOOL_CATEGORIES, schoolContent, type Drill, type SchoolCategory } from "../side/school";
+import { DRILLS, drillAvailable, knownReadings, reachedArea, knownStories, SCHOOL_CATEGORIES, schoolContent, type Drill, type SchoolCategory } from "../side/school";
 import { itemsNeeded } from "../side/trial";
 import { gameStore } from "../state/store";
 import { actionButton, DomPanelScene, el, type PanelStartData } from "./DomPanelScene";
@@ -54,7 +54,7 @@ export class SchoolScene extends DomPanelScene<SchoolData> {
     }
     panel.append(tabs);
 
-    const drills = DRILLS[this.tab];
+    const drills = DRILLS[this.tab].filter((drill) => drillAvailable(bank, drill, reachedArea(gameStore.state)));
     if (drills.length) {
       panel.append(el("h3", "panel-subhead", text.sections.drills));
       for (const drill of drills) panel.append(this.row(text.drills[drill].name, text.drills[drill].en, text.practice, () => this.practice(drill)));
@@ -114,7 +114,7 @@ export class SchoolScene extends DomPanelScene<SchoolData> {
       lose: rule.lose,
       hp: rule.hp,
       hearts: rule.hearts,
-      draw: drill === "review" ? {} : { formats: [drill] },
+      draw: drill === "review" ? {} : { formats: [drill], maxArea: reachedArea(gameStore.state) },
       items,
       freeText: true,
       onDone: () => this.reopen(),

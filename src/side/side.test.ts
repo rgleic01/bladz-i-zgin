@@ -46,6 +46,29 @@ describe("listening bank", () => {
     expect(problems.some((p) => p.includes(" d:") && p.includes("needs a question"))).toBe(true);
     expect(problems.some((p) => p.includes(" e:") && p.includes("keyPhrase"))).toBe(true);
   });
+
+  it("checks dictation items and lang", () => {
+    const dictation = (over: Partial<ListeningItem>) =>
+      base({ format: "dictation", options: [], answer: "Kosa wisi w stodole.", accept: [], ...over });
+    expect(validateBank({ f: { items: [dictation({}), base({ id: "y", lang: "pl" })] } }, voices)).toEqual([]);
+    const problems = validateBank(
+      {
+        f: {
+          items: [
+            dictation({ id: "a", answer: "Koza wisi w stodole." }),
+            dictation({ id: "b", options: ["kosa", "koza", "kasza", "kosz"] }),
+            dictation({ id: "c", lines: [base({}).lines[0], base({}).lines[0]] }),
+            base({ id: "d", lang: "de" as "pl" }),
+          ],
+        },
+      },
+      voices,
+    );
+    expect(problems.some((p) => p.includes(" a:") && p.includes("answer must be the line's text"))).toBe(true);
+    expect(problems.some((p) => p.includes(" b:") && p.includes("no options"))).toBe(true);
+    expect(problems.some((p) => p.includes(" c:") && p.includes("exactly one line"))).toBe(true);
+    expect(problems.some((p) => p.includes(" d:") && p.includes("lang"))).toBe(true);
+  });
 });
 
 describe("drawing a trial", () => {
@@ -100,6 +123,17 @@ describe("a trial", () => {
     expect(isCorrect(item, ["a", "b", "c"])).toBe(true);
     expect(isCorrect(item, ["b", "a", "c"])).toBe(false);
   });
+
+  it("checks a dictation by text: case, punctuation and spaces don't count, diacritics do", async () => {
+    const { isCorrect } = await import("./trial");
+    const item = base({ format: "dictation", options: [], answer: "Dzieci już śpią, mów ciszej.", accept: ["Dzieci już śpią. Mów ciszej!"] });
+    expect(isCorrect(item, "dzieci już śpią mów ciszej")).toBe(true);
+    expect(isCorrect(item, "  Dzieci  JUŻ śpią,mów ciszej ")).toBe(true);
+    expect(isCorrect(item, "Dzieci już śpią, mów ciszej.".normalize("NFD"))).toBe(true);
+    expect(isCorrect(item, "dzieci juz spia mow ciszej")).toBe(false);
+    expect(isCorrect(item, "dzieci już śpią mów cicho")).toBe(false);
+    expect(isCorrect(item, ["dzieci"])).toBe(false);
+  });
 });
 
 describe("run plan", () => {
@@ -117,6 +151,20 @@ describe("run plan", () => {
 });
 
 describe("the parish school", () => {
+  it("draws drills only from areas the player has reached", async () => {
+    const { reachedArea, drillAvailable } = await import("./school");
+    const { newSave } = await import("../state/save");
+    const save = newSave(0);
+    expect(reachedArea(save)).toBe(1);
+    const pool = [base({ id: "p1", area: 1 }), base({ id: "p2", area: 2, format: "dictation", options: [], answer: "Kosa wisi w stodole." })];
+    expect(drillAvailable(pool, "dictation", 1)).toBe(false);
+    expect(drillAvailable(pool, "heard", 1)).toBe(true);
+    expect(drawItems(pool, { maxArea: 1 }, 2, seededRng(1)).map((i) => i.id)).toEqual(["p1"]);
+    save.flags["a1-gate-passed"] = true;
+    expect(reachedArea(save)).toBe(2);
+    expect(drillAvailable(pool, "dictation", 2)).toBe(true);
+  });
+
   it("lists only what the player has met, in this run's version", async () => {
     const { knownStories, knownReadings } = await import("./school");
     const { newSave } = await import("../state/save");

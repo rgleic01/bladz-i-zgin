@@ -15,9 +15,14 @@ export type WorldContent = {
     noticeBoard: { map: string; x: number; y: number; afterQuest: string };
   };
   trial: Record<
-    "begin" | "listening" | "replay" | "slow" | "showText" | "hideText" | "undo" | "foe" | "hearts" | "correct" | "wrong" | "rightOrder" | "rightAnswer" | "next" | "won" | "lost" | "reward" | "retry" | "leave",
+    "begin" | "listening" | "replay" | "slow" | "showText" | "hideText" | "undo" | "check" | "typed" | "foe" | "hearts" | "correct" | "wrong" | "rightOrder" | "rightAnswer" | "next" | "won" | "lost" | "reward" | "retry" | "leave",
     string
-  > & { prompts: Record<"heard" | "response" | "gap" | "notSaid" | "sequence", string>; promptsEn: Record<"heard" | "response" | "gap" | "notSaid" | "sequence", string> };
+  > & {
+    prompts: Record<"heard" | "response" | "gap" | "notSaid" | "sequence" | "dictation", string>;
+    promptsEn: Record<"heard" | "response" | "gap" | "notSaid" | "sequence" | "dictation", string>;
+    /** Buttons that type the Polish letters (dictation). */
+    letters: string[];
+  };
   questLog: Record<"title" | "active" | "done" | "none" | "replay" | "readAgain" | "close", string> & {
     steps: Record<"talk" | "listen" | "directions" | "read" | "pickup", string>;
   };

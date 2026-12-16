@@ -7,7 +7,7 @@ import { shuffleWith, type Rng } from "./run";
  * the relic gauntlet and Weles's trial in Nawia.
  */
 
-export const LISTENING_FORMATS = ["gist", "detail", "heard", "response", "gap", "notSaid", "who", "tone", "sequence"] as const;
+export const LISTENING_FORMATS = ["gist", "detail", "heard", "response", "gap", "notSaid", "who", "tone", "sequence", "dictation"] as const;
 export type ListeningFormat = (typeof LISTENING_FORMATS)[number];
 
 /** Formats whose question is written per item (in English, so it tests listening, not reading). */
@@ -24,10 +24,14 @@ export type ListeningItem = {
   lines: BankLine[];
   /** English question; required for gist/detail/who/tone, optional otherwise (a default prompt per format). */
   question?: string;
-  /** 4 options (sequence: 3–4 events in the right order; the panel shuffles). */
+  /** 4 options (sequence: 3–4 events in the right order; the panel shuffles; dictation: none). */
   options: string[];
-  /** The right option (every format but sequence). */
+  /** The right option (every format but sequence); dictation: the line's text exactly. */
   answer?: string;
+  /** dictation: other spellings that also count as right (rare). */
+  accept?: string[];
+  /** Language of the question and options (the answer-language ramp); unset = "en". "pl": no English help under the prompt. */
+  lang?: "pl" | "en";
   /** gap: one line's text with the answer replaced by "___". */
   gapText?: string;
   explanation: string;
@@ -47,9 +51,9 @@ export type ListeningItem = {
 
 export type BankFile = { items: ListeningItem[] };
 
-/** Lowercase, no punctuation, single spaces: for "does this phrase occur in the line". */
+/** Lowercase, no punctuation, single spaces: for "does this phrase occur in the line". Diacritics stay. */
 export function normalise(text: string): string {
-  return ` ${text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+  return ` ${text.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
 }
 
 function includesPhrase(text: string, phrase: string): boolean {
@@ -91,7 +95,17 @@ export function validateBank(files: Record<string, BankFile>, voices: ReadonlySe
         else if (!includesPhrase(allText, entry.form)) fail(`glossary form "${entry.form}" is not in the lines`);
       }
       if (!item.keyPhrase || !includesPhrase(allText, item.keyPhrase)) fail(`keyPhrase "${item.keyPhrase}" is not in the lines`);
+      if (item.lang !== undefined && item.lang !== "pl" && item.lang !== "en") fail('lang must be "pl" or "en"');
       const options = item.options ?? [];
+      if (item.format === "dictation") {
+        if (item.lines?.length !== 1) fail("dictation needs exactly one line");
+        if (options.length) fail("dictation has no options");
+        if (!item.answer || normalise(item.answer) !== normalise(item.lines?.[0]?.text ?? "")) fail("dictation: answer must be the line's text");
+        if (item.accept !== undefined && (!Array.isArray(item.accept) || item.accept.some((text) => typeof text !== "string" || !normalise(text).trim()))) {
+          fail("dictation: accept must be a list of spellings");
+        }
+        continue;
+      }
       if (new Set(options).size !== options.length) fail("options repeat");
       if (item.format === "sequence") {
         if (options.length < 3 || options.length > 4) fail("sequence needs 3–4 options");
@@ -130,6 +144,8 @@ export type DrawRule = {
   creature?: string;
   /** Only items from this area (unset: every area, e.g. the parish school and Weles's trial). */
   area?: number;
+  /** Only items from areas up to this one (the parish school: areas the player has reached). */
+  maxArea?: number;
 };
 
 /**
@@ -144,7 +160,9 @@ export function drawItems(
   rng: Rng,
   avoid: ReadonlySet<string> = new Set(),
 ): ListeningItem[] {
-  const inArea = rule.area === undefined ? bank : bank.filter((item) => (item.area ?? 1) === rule.area);
+  const inArea = bank.filter(
+    (item) => (rule.area === undefined || (item.area ?? 1) === rule.area) && (rule.maxArea === undefined || (item.area ?? 1) <= rule.maxArea),
+  );
   const general = inArea.filter((item) => !item.creature);
   const matches = (item: ListeningItem, strict: boolean) =>
     (!rule.formats || rule.formats.includes(item.format)) &&
