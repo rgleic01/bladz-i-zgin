@@ -32,8 +32,14 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
       Code: gates load per area (`area*/gate.json`), gate dictation items (`isGateAnswerCorrect`). Checked in headless Chrome
       (open it with `game.scene.getScene("World").scene.launch("Challenge", {challengeId: "gate:a2-gate", returnTo: "World"})`;
       the `?challenge=` dev route is broken: it waits for the old WorldMap scene). Pass line has a review `_note` („a nim”).
-- [ ] Round 7: relic gauntlet „Gliniany garnek” + chests. Give Rob the prompt (brief §Round 7). Chest loot should include
-      the chest readings (a2-r-inscription-01, chronicle-01, prayer-01); NOT Jan's notes (round 8).
+- [x] Round 7: relic „Gliniany garnek” (3 stages on bagna; stage 3 inside the chapel, past the Wodnik) with the water verse
+      (`verse` field, spoken after the outro), item `gliniany-garnek`, 3 chests (Szept bagna, loot incl. the chapel readings).
+      Code: relics and chests load per area (`relicByArea`, `chestsByArea`). Checked in headless Chrome.
+      Relic `requires.flags` is empty (open from the start): set it when the story quests exist.
+      Writer suggested a loot item `szklany-paciorek` (Szklany paciorek z dna, sells 8): not added; ask Rob.
+- [ ] Round 8: story quests and the hamlet's people. Give Rob the prompt (brief §Round 8). Biggest round: read the brief,
+      quests.json/npcs.json models, the QuestDirector, Jan joining (party), Jan's 3 notes along his trail, Choice 2,
+      the act ending „Szukają ciebie.”. Then gate the board/relic on quest flags.
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
 - [ ] Later: rounds 7–9 (relic and chests, quests and NPCs, review).
