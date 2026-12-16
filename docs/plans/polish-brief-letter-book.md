@@ -47,6 +47,8 @@ the text fills in over 30+ hours.
 ### Fixed points
 - Line 1 is already there: „Wróć do domu, zanim…” (given: readable from the start). Keep it exactly.
 - The last word of the letter is „synku” ("my son"). It's the last word to clear in the game.
+- The signature „Twoja matka” is already in the file (`signature`), shown below the text. Don't repeat it in the lines;
+  „synku” is the last word of the last line.
 - Never write the player's name. Don't name the mother, the village, or the castle's lord.
 - Masculine forms for the reader are fine (he is a son).
 
@@ -66,7 +68,7 @@ the text fills in over 30+ hours.
      `"wracać / wrócić"`, exactly as in `area1-lemmas.txt`. Nouns in the nominative singular; adjectives in the
      masculine nominative singular.
    - The same form may occur in two lines only if it has the same lemma both times.
-   - Line 1 needs no key words. Every other line needs at least one.
+   - Line 1 needs no key words. Every other line needs at least one; the last line needs one besides „synku”.
 3. **`areas`**: every key lemma → the area (1–6) where the player will learn it. This spreads the letter over the whole game:
    - **Area 1** (B1: village and forest): about 25% of key words. They **must** be lemmas from `area1-lemmas.txt`,
      spelled exactly as there. Words glossed more often (third column) clear sooner.

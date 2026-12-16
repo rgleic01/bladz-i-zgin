@@ -227,3 +227,34 @@
 .trial-transcript mark { background: rgba(232, 164, 23, 0.3); color: inherit; padding: 0 2px; }
 .trial-result { font-size: 22px; }
 .trial-reward { font-weight: 800; color: var(--gold); }
+
+/* The letter (LetterScene). */
+.letter-paper {
+  padding: 18px 22px;
+  border: 1px solid var(--line, #31474d);
+  border-radius: 4px;
+  background: linear-gradient(#e9dfc6, #d8caa6);
+  color: #2b2418;
+  font-size: 19px;
+  line-height: 1.7;
+}
+.letter-line { margin: 0 0 6px; }
+.letter-line-en { margin: -4px 0 8px; color: #5d5240; font-size: 15px; font-style: italic; }
+.letter-blur { filter: blur(4px); user-select: none; opacity: 0.75; }
+.letter-word, .letter-en-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted rgba(43, 36, 24, 0.45);
+  cursor: pointer;
+}
+.letter-word.new { color: #9a4b00; text-shadow: 0 0 8px rgba(232, 164, 23, 0.9); }
+.letter-word.fade-in { animation: letter-clear 1.6s ease-out; }
+.letter-en-toggle { font-size: 12px; font-weight: 800; color: #6b5a3a; text-decoration: none; }
+.letter-signature { margin: 14px 0 0; text-align: right; font-style: italic; }
+.letter-gloss { min-height: 1.5em; margin: 12px 0 4px; color: var(--muted); }
+.letter-gloss strong { color: var(--gold); }
+.letter-setting { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
+@keyframes letter-clear { from { filter: blur(4px); opacity: 0.3; } to { filter: none; opacity: 1; } }

@@ -10,6 +10,8 @@ import { DomPanelScene, actionButton, el, type PanelStartData } from "./DomPanel
 import { itemSummary } from "./itemInfo";
 import { byCategory, categoryLabel } from "../progression/categories";
 import { SceneKey } from "./keys";
+import { letter, letterView } from "../codex/letter";
+import { letterReady } from "./LetterScene";
 
 const labels = progressionLabels.inventory;
 
@@ -66,6 +68,23 @@ export class InventoryScene extends DomPanelScene {
     }
     sheet.append(statList);
     panel.append(sheet);
+
+    // The letter: always carried, never an item to sell or drop.
+    if (letterReady()) {
+      const row = el("div", "item-row letter-row");
+      const info = el("div", "item-info");
+      const percent = letter.labels.percent.replace("{n}", String(letterView(letter, state).percent));
+      info.append(el("strong", undefined, `${letter.itemName} · ${percent}`), el("small", undefined, letter.itemDescription));
+      row.append(
+        info,
+        actionButton(letter.labels.read, () => {
+          const returnTo = this.startData.returnTo;
+          this.close();
+          this.scene.launch(SceneKey.Letter, { returnTo });
+        }),
+      );
+      panel.append(row);
+    }
 
     // Equipment slots.
     const worn = equipped(state);

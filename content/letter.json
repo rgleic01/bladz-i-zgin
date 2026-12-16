@@ -14,9 +14,10 @@
       "Line 1 is given (readable from the start): „Wróć do domu, zanim…” (WORLD_PLAN §2.2). Exactly one line has given: true.",
       "Reads like a mother's longing up to Area 4; the locked line(s) reveal the bait, e.g. „Zamek czeka na ciebie.” (WORLD_PLAN §2.3).",
       "The letter never contains „Mieszko”. Its last word is „synku”; it clears last (finale), after every other word.",
+      "The signature „Twoja matka” is a separate field, always readable, below the text and outside the word count. Don't repeat it in the lines.",
       "Key-word lemmas spread over all six areas, ending with lower-C1 words. Rough guide: Area 1 ~25%, fewer in each later area, but every area has some.",
       "Frame words (every word not in 'words') need no lemma. A frame word shows once at least frameShare (rounded up) of its line's key words are shown.",
-      "Every line except the given one has at least one key word. Every form in 'words' occurs in a line's text (case-insensitive, whole word).",
+      "Every line except the given one has at least one key word; the last line needs one besides „synku”. Every form in 'words' occurs in a line's text (case-insensitive, whole word).",
       "The letter addresses the player as a son (masculine forms are fine here). Natural Polish, „…” quotes, correct diacritics."
     ],
     "code_assumes": [
@@ -56,5 +57,6 @@
   ],
   "words": {},
   "areas": {},
-  "finale": "synku"
+  "finale": "synku",
+  "signature": "Twoja matka"
 }

@@ -1,7 +1,10 @@
 import Phaser from "phaser";
-import { on } from "./events";
+import { emit, on } from "./events";
 import { helpContent } from "./HelpScene";
 import { SceneKey } from "./keys";
+import { gameStore } from "../state/store";
+import { letter, letterLemmas } from "../codex/letter";
+import { letterReady } from "./LetterScene";
 
 /**
  * HUD drawn above the World at screen scale (its camera is not zoomed).
@@ -11,6 +14,8 @@ import { SceneKey } from "./keys";
 export class UIScene extends Phaser.Scene {
   private status?: Phaser.GameObjects.Text;
   private notice?: Phaser.GameObjects.Text;
+  /** Codex toasts waiting for the open panel to close (the HUD is hidden behind DOM panels). */
+  private pending: string[] = [];
 
   constructor() {
     super(SceneKey.UI);
@@ -51,6 +56,7 @@ export class UIScene extends Phaser.Scene {
       if (this.scene.isActive(SceneKey.World)) this.scene.launch(SceneKey.Help, { returnTo: SceneKey.World });
     });
     this.scale.on(Phaser.Scale.Events.RESIZE, (size: Phaser.Structs.Size) => hint.setY(size.height - 10));
+    this.watchCodex();
     on(this, "ui:status", (text) => this.status?.setText(text));
     on(this, "ui:notice", (text) => {
       const notice = this.notice;
@@ -58,6 +64,30 @@ export class UIScene extends Phaser.Scene {
       this.tweens.killTweensOf(notice);
       notice.setText(text).setAlpha(1);
       this.tweens.add({ targets: notice, alpha: 0, delay: 2500, duration: 600 });
+    });
+  }
+
+  /** A toast when a newly inscribed word clears something in the letter. */
+  private watchCodex(): void {
+    const letterWords = letterLemmas(letter);
+    let known = new Set(Object.keys(gameStore.state.codex.inscribed));
+    const unsubscribe = gameStore.subscribe((state) => {
+      const now = Object.keys(state.codex.inscribed);
+      const added = now.filter((lemma) => !known.has(lemma));
+      known = new Set(now);
+      if (letterReady() && added.some((lemma) => letterWords.has(lemma)) && !this.pending.includes(letter.labels.toast)) {
+        this.pending.push(letter.labels.toast);
+      }
+    });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, unsubscribe);
+    this.time.addEvent({
+      delay: 500,
+      loop: true,
+      callback: () => {
+        if (this.pending.length === 0 || document.body.classList.contains("challenge-open")) return;
+        const text = this.pending.shift();
+        if (text) emit(this.game, "ui:notice", text);
+      },
     });
   }
 }

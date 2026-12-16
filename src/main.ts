@@ -11,6 +11,7 @@ import { BootScene, type BootTarget } from "./scenes/BootScene";
 import { ChallengeScene } from "./scenes/ChallengeScene";
 import { DialogueScene } from "./scenes/DialogueScene";
 import { InventoryScene } from "./scenes/InventoryScene";
+import { LetterScene } from "./scenes/LetterScene";
 import { SceneKey } from "./scenes/keys";
 import { ShopScene } from "./scenes/ShopScene";
 import { BankScene } from "./scenes/BankScene";
@@ -347,7 +348,7 @@ const gameInstance = new Phaser.Game({
   physics: { default: "arcade", arcade: { debug: false } },
   // Order = draw order: overlays last. Boot picks the first real scene.
   // Dev routes: ?world=<map-key> (start on that map), ?map (the prototype quest map), ?battle=<enemyId> (battle test),
-  // ?shop[=<shopId>], ?inventory and ?bank (open those panels over the start scene).
+  // ?shop[=<shopId>], ?inventory, ?bank and ?letter (open those panels over the start scene).
   scene: [
     new BootScene(bootTarget),
     new WorldMapScene(openQuest, openBattle),
@@ -365,6 +366,7 @@ const gameInstance = new Phaser.Game({
     TrialScene,
     SchoolScene,
     BankScene,
+    LetterScene,
   ],
 });
 // Dev-only handle for debugging in the browser console and automated checks.
@@ -394,4 +396,5 @@ gameInstance.events.once("ready", () => {
   if (params.has("shop")) gameInstance.scene.start(SceneKey.Shop, { shopId: params.get("shop") || undefined });
   else if (params.has("inventory")) gameInstance.scene.start(SceneKey.Inventory, {});
   else if (params.has("bank")) gameInstance.scene.start(SceneKey.Bank, {});
+  else if (params.has("letter")) gameInstance.scene.start(SceneKey.Letter, {});
 });
