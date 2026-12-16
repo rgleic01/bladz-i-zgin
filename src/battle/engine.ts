@@ -33,6 +33,9 @@ export type AttackDef = {
   shieldHits?: number;
 };
 
+/** A two-person skill: the hero uses it with a standing companion; both pay the cost; both attacks count. */
+export type ComboDef = AttackDef & { with: string; breaks?: boolean };
+
 export type EnemyAttackDef = { name: string; type: DamageTypeId; power: number; weight?: number };
 
 export type EnemyDef = {
@@ -72,10 +75,12 @@ export type PlayerSetup = {
   modifiers?: { weaknessDamage?: number; brokenDamage?: number; healing?: number };
   /** How likely enemies are to pick this member (default 1). */
   threat?: number;
+  /** Combo skills (the hero's; unlocked by trust). */
+  combos?: ComboDef[];
 };
 
 /** A companion (content/companions.json): like the hero, but no items of their own (the bag is shared). */
-export type CompanionSetup = Omit<PlayerSetup, "items" | "modifiers"> & { id: string };
+export type CompanionSetup = Omit<PlayerSetup, "items" | "modifiers" | "combos"> & { id: string };
 
 /** The hero's id among party members. */
 export const HERO = "player";
@@ -98,6 +103,8 @@ export type ActorRef = string | number;
 export type PlayerAction =
   | { kind: "attack"; weaponId: string; target: number }
   | { kind: "skill"; skillId: string; target: number }
+  /** The hero's turn only: a combo with a standing companion. */
+  | { kind: "combo"; comboId: string; target: number }
   /** target: the party member to use it on (default: whoever's turn it is). */
   | { kind: "item"; itemId: string; target?: string }
   | { kind: "defend" }
@@ -188,6 +195,21 @@ export class Battle {
   /** The skills of whoever's turn it is (the hero's: base skills plus unlocked spells). */
   get skills(): readonly AttackDef[] {
     return this.activeMember().def.skills;
+  }
+
+  /** The hero's combos, and whether each can be used now (on the hero's turn, partner standing, both with the energy). */
+  get combos(): { def: ComboDef; partner: string; usable: boolean }[] {
+    return (this.setup.player.combos ?? []).map((def) => {
+      const partner = this.member(def.with);
+      return { def, partner: partner?.def.name ?? def.with, usable: this.comboUsable(def) };
+    });
+  }
+
+  private comboUsable(def: ComboDef): boolean {
+    const hero = this.members[0];
+    const partner = this.member(def.with);
+    const cost = def.cost ?? 0;
+    return this.current === HERO && !!partner && partner.hp > 0 && hero.energy >= cost && partner.energy >= cost;
   }
 
   /** The weapons of whoever's turn it is (the hero's: main weapon, then the bow). */
@@ -432,6 +454,19 @@ export class Battle {
         this.strike(member, skill, action.target, events);
         return;
       }
+      case "combo": {
+        const combo = member.id === HERO ? this.setup.player.combos?.find((candidate) => candidate.id === action.comboId) : undefined;
+        if (!combo) throw new Error(`Unknown combo: ${action.comboId}`);
+        if (!this.comboUsable(combo)) throw new Error(`Combo ${combo.id} cannot be used now.`);
+        const partner = this.member(combo.with) as MemberState;
+        const cost = combo.cost ?? 0;
+        for (const payer of [member, partner]) {
+          payer.energy -= cost;
+          events.push({ type: "energy", actor: payer.id, energy: payer.energy });
+        }
+        this.strike(member, combo, action.target, events, { extraAttack: partner.def.attack, breaks: combo.breaks });
+        return;
+      }
       case "item": {
         const count = this.itemCounts.get(action.itemId) ?? 0;
         const item = this.setup.player.items.find((candidate) => candidate.def.id === action.itemId)?.def;
@@ -469,7 +504,13 @@ export class Battle {
     }
   }
 
-  private strike(member: MemberState, attack: AttackDef, target: number, events: BattleEvent[]): void {
+  private strike(
+    member: MemberState,
+    attack: AttackDef,
+    target: number,
+    events: BattleEvent[],
+    { extraAttack = 0, breaks = false }: { extraAttack?: number; breaks?: boolean } = {},
+  ): void {
     const enemy = this.enemyStates[target];
     if (!enemy || enemy.hp <= 0) throw new Error(`Invalid target: ${target}`);
     events.push({ type: "use", actor: member.id, name: attack.name, damageType: attack.type });
@@ -483,7 +524,7 @@ export class Battle {
     const hits = Math.max(1, attack.hits ?? 1);
     for (let hit = 0; hit < hits && enemy.hp > 0; hit += 1) {
       const bonus = 1 + (weak ? (mods?.weaknessDamage ?? 0) : 0) + (enemy.broken ? (mods?.brokenDamage ?? 0) : 0);
-      const amount = this.damage((attack.power + member.def.attack) * bonus, enemy.def.defence, {
+      const amount = this.damage((attack.power + member.def.attack + extraAttack) * bonus, enemy.def.defence, {
         weak,
         broken: enemy.broken,
         defending: false,
@@ -500,6 +541,13 @@ export class Battle {
         }
       }
       if (enemy.hp === 0) events.push({ type: "defeated", target });
+    }
+    // A breaking combo shatters the shield outright, weakness or not.
+    if (breaks && enemy.hp > 0 && !enemy.broken) {
+      enemy.shield = 0;
+      enemy.broken = true;
+      enemy.brokenUntilRound = this.round + 1;
+      events.push({ type: "shield", enemy: target, shield: 0 }, { type: "break", enemy: target });
     }
   }
 

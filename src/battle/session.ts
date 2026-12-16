@@ -4,6 +4,7 @@ import { baseStats, battleWeapons, effectiveStats, gainXp, levelForXp, slotOf, s
 import { perkEffects } from "../progression/perks";
 import type { SaveData } from "../state/save";
 import { battleContent, companionById, enemyById, itemById, MIRROR_STATS, skillById, type EnemyContent, type MirrorStat, type Stats } from "./content";
+import { partyMembers } from "../party/campfire";
 import type { AttackDef, BattleResult, BattleSetup, CompanionSetup, ItemDef } from "./engine";
 
 /*
@@ -106,8 +107,8 @@ export function companionSetup(id: string, state: DeepReadonly<SaveData>): Compa
   };
 }
 
-/** party: companion ids (content/companions.json), at most 2. */
-export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>, party: readonly string[] = []): BattleSetup {
+/** party: companion ids (content/companions.json), at most 2; default: the party in the save. */
+export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>, party: readonly string[] = partyMembers(state)): BattleSetup {
   const enemies = encounterEnemies(enemyId).map((enemy) => mirrorPlayer(enemy, state));
   // The equipped weapon first, then the bow (a sidearm, always usable if owned).
   const weapons: AttackDef[] = battleWeapons(state).map(({ id, name, type, power, hits }) => ({ id, name, type, power, hits }));
@@ -141,6 +142,8 @@ export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>,
       skills: [...battleContent.player.skills.map((id) => skillById.get(id) as AttackDef), ...unlockedSkills(state)],
       items,
       modifiers: { weaknessDamage: perks.weaknessDamage, brokenDamage: perks.brokenDamage, healing: perks.healing },
+      // Combos with a companion who is here, once trust has unlocked them.
+      combos: battleContent.combos.filter((combo) => party.includes(combo.with) && (!combo.needsFlag || state.flags[combo.needsFlag])),
     },
     companions: party.map((id) => companionSetup(id, state)),
     enemies,

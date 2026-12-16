@@ -13,6 +13,7 @@ import type { TrialData } from "./TrialScene";
 import { effectiveStats } from "../progression/stats";
 import { playNow } from "../state/playClock";
 import { gameStore } from "../state/store";
+import { campfireLabels, dueTalk, markOffered, recordTalk, talkForm, type TalkOutcome } from "../party/campfire";
 import { mapArea, worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
 import { exitBlockLine } from "../world/npcContent";
@@ -21,7 +22,7 @@ import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "..
 import { npcById, npcs as npcContent, questById } from "../quests/content";
 import { currentStep } from "../quests/engine";
 import { HELP_SEEN_FLAG, helpContent } from "./HelpScene";
-import { enemyById } from "../battle/content";
+import { battleContent, companionById, enemyById } from "../battle/content";
 import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
 import { PROLOG_SPEED, PrologDirector } from "../world/PrologDirector";
@@ -373,6 +374,41 @@ export class WorldScene extends Phaser.Scene {
       state.flags[RESPAWN_FLAG] = `${this.mapKey}:${shrine.name}`;
     });
     emit(this.game, "ui:notice", worldContent.labels.shrineRest);
+    this.campfire();
+  }
+
+  /** At a kapliczka a companion may share a story or a note, then ask one question (src/party/campfire.ts). */
+  private campfire(): void {
+    const talk = dueTalk(gameStore.state);
+    if (!talk) return;
+    gameStore.update((state) => markOffered(state));
+    const name = companionById.get(talk.companion)?.name ?? talk.companion;
+    const onDone = ({ completed, passed }: { completed: boolean; passed: boolean }): void => {
+      if (!completed) return; // closed early: it comes back at a later rest
+      let outcome: TalkOutcome = { trust: 0, unlocked: [] };
+      gameStore.update((state) => {
+        outcome = recordTalk(state, talk, passed, Date.now());
+      });
+      if (!passed) {
+        emit(this.game, "ui:notice", campfireLabels.missed.replace("{name}", name));
+        return;
+      }
+      emit(this.game, "ui:notice", campfireLabels.trustUp.replace("{name}", name));
+      for (const flag of outcome.unlocked) {
+        const combo = battleContent.combos.find((candidate) => candidate.needsFlag === flag);
+        if (combo) emit(this.game, "ui:notice", campfireLabels.unlocked.replace("{skill}", combo.name));
+      }
+    };
+    const form = talkForm(gameStore.state, talk);
+    const common = { speaker: name, oneTry: true, onDone, returnTo: SceneKey.World };
+    this.time.delayedCall(400, () =>
+      this.scene.launch(
+        SceneKey.QuestPanel,
+        form.kind === "note"
+          ? { ...common, reading: { ...form.note, questions: [form.question] } }
+          : { ...common, lines: form.lines, hideText: true, questions: [form.question] },
+      ),
+    );
   }
 
   /**

@@ -1,3 +1,4 @@
+import type { DeepReadonly } from "../state/GameStore";
 import { gainXp } from "../progression/stats";
 import { perkEffects } from "../progression/perks";
 import type { SaveData } from "../state/save";
@@ -27,7 +28,7 @@ import {
  * the perfect-run bonus) are counted in the flag "quest-mistakes:<questId>".
  */
 
-type State = Readonly<SaveData> | SaveData;
+type State = DeepReadonly<SaveData> | SaveData;
 
 const mistakesFlag = (questId: string) => `quest-mistakes:${questId}`;
 

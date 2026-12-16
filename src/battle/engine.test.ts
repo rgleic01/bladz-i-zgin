@@ -371,3 +371,33 @@ describe("party", () => {
     expect(() => new Battle(setup({ companions: [companion({ id: "player" })] }))).toThrow(/unique/);
   });
 });
+
+describe("combo skills", () => {
+  const combo = { id: "zelazo-i-ogien", name: "Żelazo i ogień", with: "jan", type: "zelazo", power: 8, cost: 3, breaks: true };
+
+  it("uses both attacks, charges both members and breaks the shield outright", () => {
+    const battle = new Battle(
+      setup({ player: player({ combos: [combo], energy: 3 }), companions: [companion({ energy: 3, speed: 1 })], enemies: [enemy({ hp: 100, shield: 3 })] }),
+      mid,
+    );
+    battle.start();
+    expect(battle.combos[0]).toMatchObject({ partner: "Jan", usable: true });
+    const events = battle.act({ kind: "combo", comboId: combo.id, target: 0 });
+    // (8 power + 2 hero attack + 3 Jan's attack) − 0 defence; zelazo is not a weakness
+    expect(events).toContainEqual({ type: "damage", target: 0, amount: 13, weakness: false, hp: 87 });
+    expect(events).toContainEqual({ type: "energy", actor: "player", energy: 1 });
+    expect(events).toContainEqual({ type: "energy", actor: "jan", energy: 0 });
+    expect(events).toContainEqual({ type: "break", enemy: 0 });
+    expect(battle.enemies[0].broken).toBe(true);
+  });
+
+  it("needs the partner standing and both with the energy, on the hero's turn", () => {
+    const poor = new Battle(setup({ player: player({ combos: [combo] }), companions: [companion({ energy: 0 })] }), mid);
+    poor.start();
+    expect(poor.combos[0].usable).toBe(false);
+    expect(() => poor.act({ kind: "combo", comboId: combo.id, target: 0 })).toThrow(/cannot be used/);
+    const alone = new Battle(setup({ player: player({ combos: [combo], energy: 5 }) }), mid);
+    alone.start();
+    expect(alone.combos[0]).toMatchObject({ partner: "jan", usable: false });
+  });
+});

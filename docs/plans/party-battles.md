@@ -45,9 +45,21 @@ doubles the party's damage and soaks half the hits: the leszy goes from 0% to 10
 tuned for a party (more HP, extra actions, area attacks), or companions made weaker than the hero. Decide
 when Area 2's enemies are designed.
 
+## Trust, campfire talks and combos (built 2026-12-16)
+- **Save v8 `party`:** `members` (party order, at most 2), `trust` per companion, `talks` understood, and
+  `lastTalkPlayMs`. `buildBattleSetup` takes the saved party by default.
+- **Campfire talks** (`src/party/campfire.ts`, `content/campfire.json`): resting at a kapliczka may start the next
+  talk of a party member (in party order), at most one per `gapMinutes` of play. It opens in the quest panel
+  (`oneTry`: no retry). Understood: trust +1, the talk is done, trust flags from `companions.json` `trust` are set.
+  Missed or closed: nothing changes, it comes back. Jan's talks are notes (readings); with flag `a2-jan-voice`
+  (choice 2) a talk's `spoken` version is played as listening instead. Talks and notices holding TODO are skipped.
+  Polish brief: `docs/plans/polish-brief-campfire.md`.
+- **Combo skills** (`battle.json` `combos`): used on the hero's turn, listed in his Skills menu as
+  „<name> · <partner>”. The partner must be standing; **both pay the energy cost** (simpler than spending both turns,
+  and easy to read on screen). Damage adds both attacks; `breaks` shatters the shield outright. Unlocked by a trust flag.
+- **Test route:** `?join=jan&trust=2` puts Jan in the saved party with trust 2 (the combo unlocked).
+
 ## Later (not in this step)
-- **Combo skills** (trust): a skill that needs two members' turns, e.g. Jan + hero „Żelazo i ogień”
-  breaks a shield at once. Hook: a skill with `combo: ["jan"]`, usable when that member is standing
-  and has the energy; spends both turns.
-- **Swap at kapliczki**, party in the save, companion HP carry-over.
+- **Swap at kapliczki** (once there is a third companion), companion HP carry-over.
+- Story hooks for the other trust flags (`trust:jan:quest`, `trust:jan:ending`) in Area 2+ content.
 - Balance bands for Area 2 fights with Jan (Area 1 stays tuned for the hero alone).

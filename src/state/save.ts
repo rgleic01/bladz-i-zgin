@@ -8,7 +8,7 @@
  *   3. add a test with a real-looking old save in save.test.ts.
  */
 
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 export const SAVE_KEY = "bladz-i-zgin:save";
 /** Keys used by the prototype and the first Vite builds (save versions 1–3). */
 export const LEGACY_KEYS = ["szlak-slow-v3", "szlak-slow-v2", "szlak-slow-v1"] as const;
@@ -52,6 +52,18 @@ export type Codex = {
   letterEnglish: boolean;
 };
 
+/** Companions and campfire talks (src/party/, docs/plans/party-battles.md). */
+export type Party = {
+  /** Companions travelling with the hero, in party order (at most 2). */
+  members: string[];
+  /** companion id → trust (Zaufanie) points, from understood campfire talks. */
+  trust: Record<string, number>;
+  /** campfire talk id → when it was understood (ms). Understood talks don't come back. */
+  talks: Record<string, number>;
+  /** counters.playMs when the last talk was offered: talks are spaced out by play time. */
+  lastTalkPlayMs: number;
+};
+
 export type SaveData = {
   version: typeof SAVE_VERSION;
   player: {
@@ -73,6 +85,7 @@ export type SaveData = {
   codex: Codex;
   /** Level-up perks chosen: perk id → when (ms). src/progression/perks.ts. */
   perks: Record<string, number>;
+  party: Party;
   /** Last kapliczka / position to respawn at; null = map default spawn. */
   location: { mapKey: string; x: number; y: number } | null;
   counters: {
@@ -97,11 +110,16 @@ export function newSave(now: number): SaveData {
     words: {},
     codex: newCodex(),
     perks: {},
+    party: newParty(),
     location: null,
     counters: { battlesWon: 0, playMs: 0 },
     createdAt: now,
     updatedAt: now,
   };
+}
+
+export function newParty(): Party {
+  return { members: [], trust: {}, talks: {}, lastTalkPlayMs: 0 };
 }
 
 export function newCodex(): Codex {
@@ -160,6 +178,8 @@ const MIGRATIONS: Record<number, Migration> = {
   5: (old) => ({ ...old, perks: {} }),
   // v7 adds the play clock; existing words stay on the wall clock until their next review sets duePlay.
   6: (old) => ({ ...old, counters: { ...(isRecord(old.counters) ? old.counters : {}), playMs: 0 } }),
+  // v8 adds the party (companions, trust, campfire talks): nobody has joined yet.
+  7: (old) => ({ ...old, party: newParty() }),
 };
 
 export class SaveError extends Error {}
@@ -250,6 +270,14 @@ function sanitize(value: Record<string, unknown>, now: number): SaveData {
   if (typeof codex.letterEnglish === "boolean") save.codex.letterEnglish = codex.letterEnglish;
 
   for (const [id, at] of entries(value.perks)) if (id && isCount(at)) save.perks[id] = at;
+
+  const party = isRecord(value.party) ? value.party : {};
+  if (Array.isArray(party.members)) {
+    for (const id of party.members) if (typeof id === "string" && id && !save.party.members.includes(id) && save.party.members.length < 2) save.party.members.push(id);
+  }
+  for (const [id, trust] of entries(party.trust)) if (id && isCount(trust)) save.party.trust[id] = Math.floor(trust);
+  for (const [id, at] of entries(party.talks)) if (id && isCount(at)) save.party.talks[id] = at;
+  save.party.lastTalkPlayMs = count(party.lastTalkPlayMs, 0);
 
   const location = value.location;
   if (isRecord(location) && typeof location.mapKey === "string" && isFiniteNumber(location.x) && isFiniteNumber(location.y)) {

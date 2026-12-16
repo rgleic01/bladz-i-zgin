@@ -72,6 +72,7 @@ export const battleContent = {
     skills: string[];
   },
   skills: battleData.skills as AttackDef[],
+  combos: (battleData.combos ?? []) as ComboContent[],
   fleeChance: battleData.fleeChance,
   labels: battleData.labels,
 };
@@ -85,7 +86,12 @@ export type CompanionContent = {
   weapon: string;
   skills: string[];
   threat?: number;
+  /** What trust unlocks: the flag is set once trust reaches `at` (src/party/campfire.ts). */
+  trust?: { at: number; flag: string; what?: string }[];
 };
+
+/** A two-person skill (battle.json combos), used on the hero's turn with a standing companion. */
+export type ComboContent = AttackDef & { with: string; needsFlag?: string; breaks?: boolean };
 
 export const companionById = new Map((companionsData.companions as CompanionContent[]).map((companion) => [companion.id, companion]));
 
@@ -127,6 +133,10 @@ function validate(): void {
     return item?.kind === "weapon" && !item.sidearm;
   });
   if (starterMain.length === 0) fail("the starter weapons need one weapon that is not a sidearm");
+  for (const combo of battleContent.combos) {
+    if (!damageTypeById.has(combo.type)) fail(`combo ${combo.id} has unknown damage type ${combo.type}`);
+    if (!companionById.has(combo.with)) fail(`combo ${combo.id} needs unknown companion ${combo.with}`);
+  }
   for (const companion of companionById.values()) {
     if (companion.id === "player") fail(`companion id "player" is the hero's`);
     const weapon = itemById.get(companion.weapon);

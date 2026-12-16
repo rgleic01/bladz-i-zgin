@@ -4,6 +4,7 @@
     "stats: offsets from the hero's level row in progression.json, so a companion keeps pace with the hero's level.",
     "weapon: an item id from items.json (name, damage type and power come from there). skills: ids from battle.json skills.",
     "threat: how likely enemies are to pick this member (the hero is 1). A tank has more.",
+    "trust: what Zaufanie unlocks. Each entry sets its flag once the companion's trust reaches `at` (one point per understood campfire talk, content/campfire.json). Combo skills in battle.json name the flag they need; quest steps and ending lines read the others.",
     "Jan is a PLACEHOLDER until Area 2: stats, skills and sprite are a first guess; only reachable through the dev route ?battle=<enemy>&party=jan."
   ],
   "companions": [
@@ -14,7 +15,12 @@
       "stats": { "maxHp": 10, "attack": 0, "defence": 1, "speed": -1 },
       "weapon": "topor",
       "skills": ["podkowa", "pochodnia"],
-      "threat": 2
+      "threat": 2,
+      "trust": [
+        { "at": 2, "flag": "trust:jan:combo", "what": "combo skill „Żelazo i ogień” (battle.json combos)" },
+        { "at": 4, "flag": "trust:jan:quest", "what": "the next step of Jan's personal quest (Area 2+ content)" },
+        { "at": 6, "flag": "trust:jan:ending", "what": "Jan's better ending line (Area 6 content)" }
+      ]
     }
   ]
 }

@@ -33,6 +33,8 @@ export type QuestPanelData = PanelStartData & {
   questions?: Question[];
   /** Correct answers needed; default all. */
   pass?: number;
+  /** No "try again" after a miss (campfire talks: a missed talk comes back at a later rest). */
+  oneTry?: boolean;
   glossary?: GlossaryEntry[];
   onDone: (result: QuestPanelResult) => void;
 };
@@ -279,6 +281,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     );
     const buttons = el("div", "button-row");
     if (passed) buttons.append(actionButton(labels.next, () => this.finish(true)));
+    else if (this.startData.oneTry) buttons.append(actionButton(labels.close, () => this.finish(false)));
     else {
       buttons.append(
         actionButton(labels.tryAgain, () => {

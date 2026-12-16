@@ -1,3 +1,4 @@
+import type { DeepReadonly } from "../state/GameStore";
 import schoolJson from "../../content/school.json";
 import { quests, resolveStep, type ListenStep, type Quest, type ReadStep } from "../quests/content";
 import { questVariant } from "../quests/engine";
@@ -53,7 +54,7 @@ function load(raw: unknown): SchoolContent {
 
 export const schoolContent = load(schoolJson);
 
-type State = Readonly<SaveData> | SaveData;
+type State = DeepReadonly<SaveData> | SaveData;
 
 /** Steps of a quest the player has finished (all of them once the quest is done). */
 function finishedSteps(state: State, quest: Quest): number {

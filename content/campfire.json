@@ -1,0 +1,287 @@
+{
+  "_spec": {
+    "what": "Campfire talks (WORLD_PLAN §4.3, docs/plans/party-battles.md). When the player rests at a kapliczka with a companion in the party, that companion may share something: a short voiced story (kind \"listen\": 2–4 lines) or, for Jan, who is mute, a short birch-bark note (kind \"note\": a mini reading). Then one comprehension question. Understanding it raises the companion's trust by 1 (companions.json `trust` says what that unlocks); missing it costs nothing, and the same talk comes back at a later rest.",
+    "order": "Each companion's talks are played in the order listed here. A talk with `when` (e.g. { \"flag\": \"…\" }) waits until it holds; later talks wait behind it.",
+    "spacing": "At most one talk per `gapMinutes` of play time, so resting twice in a row doesn't chain talks.",
+    "listen": "lines: 2–4 voiced lines { id, voice, text, en }. The text stays hidden (as in quests: a candle shows it).",
+    "note": "note: { title, level, text (40–90 words), en, glossary [{ form, base, english }] (every form appears in the text) }.",
+    "question": "{ id, lang (\"en\" or \"pl\": the answer language, see ROADMAP 'Answer language ramp'), prompt, answers (4; the first is correct), explanation }. Needs inference, not keyword matching; wrong answers plausible and close.",
+    "code_assumes": [
+      "A talk holding TODO_PL or TODO_EN anywhere is skipped. The labels must be filled before any talk is offered."
+    ],
+    "spoken": "Optional `spoken` on a note talk: { when, lines, question }. If `when` holds (Jan: flag a2-jan-voice, set when choice 2 frees his voice), the talk is played as listening with these lines and question instead of the note. Jan's freed speech is halting and simple (B1): short sentences, pauses (…), plain words. Voice: man-gruff."
+  },
+  "gapMinutes": 15,
+  "labels": {
+    "_spec": "Short notices. trustUp: after an understood talk ({name} = the companion). unlocked: a new combo skill ({skill}). missed: after a missed talk, that it will come back. B1; masculine forms for the player are fine from Area 2 on.",
+    "trustUp": "TODO_PL",
+    "trustUpEn": "TODO_EN",
+    "unlocked": "TODO_PL",
+    "unlockedEn": "TODO_EN",
+    "missed": "TODO_PL",
+    "missedEn": "TODO_EN"
+  },
+  "talks": [
+    {
+      "id": "jan-01",
+      "companion": "jan",
+      "kind": "note",
+      "note": {
+        "title": "TODO_PL",
+        "level": "B1+",
+        "text": "TODO_PL",
+        "en": "TODO_EN",
+        "glossary": []
+      },
+      "question": {
+        "id": "jan-01-q",
+        "lang": "en",
+        "prompt": "TODO_EN",
+        "answers": [
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN"
+        ],
+        "explanation": "TODO_EN"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "jan-02",
+      "companion": "jan",
+      "kind": "note",
+      "note": {
+        "title": "TODO_PL",
+        "level": "B1+",
+        "text": "TODO_PL",
+        "en": "TODO_EN",
+        "glossary": []
+      },
+      "question": {
+        "id": "jan-02-q",
+        "lang": "en",
+        "prompt": "TODO_EN",
+        "answers": [
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN"
+        ],
+        "explanation": "TODO_EN"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "jan-03",
+      "companion": "jan",
+      "kind": "note",
+      "note": {
+        "title": "TODO_PL",
+        "level": "B1+",
+        "text": "TODO_PL",
+        "en": "TODO_EN",
+        "glossary": []
+      },
+      "question": {
+        "id": "jan-03-q",
+        "lang": "en",
+        "prompt": "TODO_EN",
+        "answers": [
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN"
+        ],
+        "explanation": "TODO_EN"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "jan-04",
+      "companion": "jan",
+      "kind": "note",
+      "note": {
+        "title": "TODO_PL",
+        "level": "B1+",
+        "text": "TODO_PL",
+        "en": "TODO_EN",
+        "glossary": []
+      },
+      "question": {
+        "id": "jan-04-q",
+        "lang": "en",
+        "prompt": "TODO_EN",
+        "answers": [
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN"
+        ],
+        "explanation": "TODO_EN"
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-04-s1",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          },
+          {
+            "id": "jan-04-s2",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          },
+          {
+            "id": "jan-04-s3",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          }
+        ],
+        "question": {
+          "id": "jan-04-sq",
+          "lang": "en",
+          "prompt": "TODO_EN",
+          "answers": [
+            "TODO_EN",
+            "TODO_EN",
+            "TODO_EN",
+            "TODO_EN"
+          ],
+          "explanation": "TODO_EN"
+        }
+      }
+    },
+    {
+      "id": "jan-05",
+      "companion": "jan",
+      "kind": "note",
+      "note": {
+        "title": "TODO_PL",
+        "level": "B1+",
+        "text": "TODO_PL",
+        "en": "TODO_EN",
+        "glossary": []
+      },
+      "question": {
+        "id": "jan-05-q",
+        "lang": "en",
+        "prompt": "TODO_EN",
+        "answers": [
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN"
+        ],
+        "explanation": "TODO_EN"
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-05-s1",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          },
+          {
+            "id": "jan-05-s2",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          },
+          {
+            "id": "jan-05-s3",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          }
+        ],
+        "question": {
+          "id": "jan-05-sq",
+          "lang": "en",
+          "prompt": "TODO_EN",
+          "answers": [
+            "TODO_EN",
+            "TODO_EN",
+            "TODO_EN",
+            "TODO_EN"
+          ],
+          "explanation": "TODO_EN"
+        }
+      }
+    },
+    {
+      "id": "jan-06",
+      "companion": "jan",
+      "kind": "note",
+      "note": {
+        "title": "TODO_PL",
+        "level": "B1+",
+        "text": "TODO_PL",
+        "en": "TODO_EN",
+        "glossary": []
+      },
+      "question": {
+        "id": "jan-06-q",
+        "lang": "en",
+        "prompt": "TODO_EN",
+        "answers": [
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN",
+          "TODO_EN"
+        ],
+        "explanation": "TODO_EN"
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-06-s1",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          },
+          {
+            "id": "jan-06-s2",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          },
+          {
+            "id": "jan-06-s3",
+            "voice": "man-gruff",
+            "text": "TODO_PL",
+            "en": "TODO_EN"
+          }
+        ],
+        "question": {
+          "id": "jan-06-sq",
+          "lang": "en",
+          "prompt": "TODO_EN",
+          "answers": [
+            "TODO_EN",
+            "TODO_EN",
+            "TODO_EN",
+            "TODO_EN"
+          ],
+          "explanation": "TODO_EN"
+        }
+      }
+    }
+  ]
+}

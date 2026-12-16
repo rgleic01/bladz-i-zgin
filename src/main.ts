@@ -24,6 +24,7 @@ import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
 import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan } from "./state/selectors";
 import { gameStore } from "./state/store";
+import { applyTrust, joinParty } from "./party/campfire";
 import { ensureRunSeed } from "./side/run";
 import { installSoundControls } from "./audio/soundControls";
 import { startPlayClock } from "./state/playClock";
@@ -390,6 +391,22 @@ if (import.meta.env.DEV) {
   });
 }
 game = gameInstance;
+
+// Test route until Jan joins in Area 2: ?join=jan puts a companion in the saved party; &trust=<n> sets
+// their trust (and its unlocks, e.g. trust=2 → the combo). Kept in the save, like a real join.
+const joinParam = params.get("join");
+if (joinParam) {
+  gameStore.update((state) => {
+    for (const id of joinParam.split(",").filter(Boolean)) {
+      joinParty(state, id);
+      const trust = Number(params.get("trust"));
+      if (params.has("trust") && Number.isInteger(trust) && trust >= 0 && state.party.members.includes(id)) {
+        state.party.trust[id] = trust;
+        applyTrust(state, id);
+      }
+    }
+  });
+}
 
 gameInstance.events.on("ui:notice", showNotice);
 gameInstance.events.on("challenge:closed", refreshMap);

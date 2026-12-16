@@ -160,6 +160,46 @@ describe("migrations", () => {
     expect(save.flags["creature-beaten:strzyga"]).toBe(true);
   });
 
+  it("migrates a v7 save to an empty party, keeping everything else", () => {
+    const day = 86_400_000;
+    const v7 = {
+      version: 7,
+      player: { xp: 300, hp: 30, stats: { maxHp: 38, attack: 6, defence: 4, speed: 6 }, gold: 40, banked: 15 },
+      inventory: { ziola: 2, topor: 1, swieca: 1 },
+      equipment: { weapon: "topor" },
+      quests: { "a1-q1": { status: "done", bestScore: 4 }, "a1-q3": { status: "active", step: 1 } },
+      flags: { "run-seed": 77, "prolog-done": true, "weles-debt:a1": 1 },
+      words: { las: { box: 3, due: NOW + day, duePlay: 2_400_000, seen: 6, correct: 4, wrong: 1, lastSeen: NOW - day } },
+      codex: { inscribed: { las: NOW - day }, letterSeenAt: NOW - day, bookSeenAt: 0, letterEnglish: false },
+      perks: { "weak-spot": NOW - day },
+      location: { mapKey: "forest", x: 300, y: 120 },
+      counters: { battlesWon: 7, playMs: 5_400_000 },
+      createdAt: NOW - 3 * day,
+      updatedAt: NOW - day,
+    };
+    const save = migrate(JSON.parse(JSON.stringify(v7)), NOW);
+    expect(save.version).toBe(SAVE_VERSION);
+    expect(save.party).toEqual({ members: [], trust: {}, talks: {}, lastTalkPlayMs: 0 });
+    expect(save.counters).toEqual(v7.counters);
+    expect(save.words.las).toEqual(v7.words.las);
+    expect(save.codex).toEqual(v7.codex);
+    expect(save.flags["weles-debt:a1"]).toBe(1);
+  });
+
+  it("keeps a valid party and repairs a broken one", () => {
+    const damaged = {
+      ...newSave(NOW),
+      party: { members: ["jan", "jan", 5, "", "sroka", "mscislaw"], trust: { jan: 3, sroka: -1, x: "a" }, talks: { "jan-01": NOW, bad: "x" }, lastTalkPlayMs: -4 },
+    };
+    expect(migrate(JSON.parse(JSON.stringify(damaged)), NOW).party).toEqual({
+      members: ["jan", "sroka"],
+      trust: { jan: 3 },
+      talks: { "jan-01": NOW },
+      lastTalkPlayMs: 0,
+    });
+    expect(migrate({ ...newSave(NOW), party: undefined }, NOW).party).toEqual(newSave(NOW).party);
+  });
+
   it("keeps a valid play clock and play due points, drops broken ones", () => {
     const save = newSave(NOW);
     expect(save.counters.playMs).toBe(0);

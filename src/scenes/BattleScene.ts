@@ -112,7 +112,8 @@ export class BattleScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sound.leaveBattle());
 
     ensureStarterKit(gameStore);
-    this.battle = new Battle(buildBattleSetup(this.data_.enemyId, gameStore.state, this.data_.party ?? []));
+    // The dev route names its party; otherwise the companions in the save.
+    this.battle = new Battle(buildBattleSetup(this.data_.enemyId, gameStore.state, this.data_.party));
     this.syncShown();
 
     this.drawBackdrop();
@@ -506,7 +507,17 @@ export class BattleScene extends Phaser.Scene {
         enabled: cost <= energy,
         run: () => this.chooseTarget((target) => this.submit({ kind: "skill", skillId: skill.id, target })),
       };
-    });
+    }).concat(
+      // Combos (trust): on the hero's turn, named with the partner, e.g. "Żelazo i ogień · Jan".
+      this.battle.active === HERO
+        ? this.battle.combos.map(({ def, partner, usable }) => ({
+            label: `${def.name} · ${partner}`,
+            detail: `${damageTypeById.get(def.type)?.name ?? ""} · ${def.cost ?? 0}`,
+            enabled: usable,
+            run: () => this.chooseTarget((target) => this.submit({ kind: "combo", comboId: def.id, target })),
+          }))
+        : [],
+    );
   }
 
   private itemEntries(): MenuEntry[] {
