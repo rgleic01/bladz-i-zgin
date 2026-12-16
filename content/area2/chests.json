@@ -1,0 +1,147 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 2 whisper-locked chests (schema: SIDE.md). The lock draws from the Area 2 listening bank (items without a creature): heard, gap, response and dictation at difficulty 2–3 are all well stocked there.",
+    "Loot is richer than Area 1: larger sums (10–40 grosze), more silver and amber, and the marsh's own loot (rybia-luska, iskra). Same rolls (2).",
+    "Readings as loot: a2-r-inscription-01, a2-r-chronicle-01, a2-r-prayer-01 (one entry each). Jan's birch-bark notes are not here: they get fixed places in round 8.",
+    "Suggested new loot item (not used in the table): id szklany-paciorek, kind loot, Polish name „Szklany paciorek z dna”, English \"A green glass bead brought up from the lake bed, smooth from the water\", sells for 8 grosze."
+  ],
+  "lock": {
+    "name": "Szept bagna",
+    "voice": "creature",
+    "hp": 2,
+    "hearts": 2,
+    "formats": [
+      "heard",
+      "gap",
+      "response",
+      "dictation"
+    ],
+    "difficulty": [
+      2,
+      3
+    ],
+    "intro": [
+      {
+        "voice": "creature",
+        "text": "Bagno trzyma wszystko, co do niego wpadnie. Tę skrzynię też.",
+        "en": "The bog keeps everything that falls into it. This chest too."
+      },
+      {
+        "voice": "creature",
+        "text": "Posłuchaj, co szepcze woda pod wiekiem. Zrozumiesz, to puści.",
+        "en": "Listen to what the water whispers under the lid. Understand it, and it will let go."
+      }
+    ],
+    "win": [
+      {
+        "voice": "creature",
+        "text": "Puszcza… Weź, co twoje, a resztę zostaw bagnu.",
+        "en": "It lets go… Take what's yours, and leave the rest to the bog."
+      }
+    ],
+    "lose": [
+      {
+        "voice": "creature",
+        "text": "Bagno nie puszcza. Skrzynia zapada się głębiej w błoto. Spróbuj jeszcze raz.",
+        "en": "The bog won't let go. The chest sinks deeper into the mud. Try once more."
+      }
+    ]
+  },
+  "rolls": 2,
+  "loot": [
+    {
+      "weight": 6,
+      "money": 10
+    },
+    {
+      "weight": 5,
+      "money": 15
+    },
+    {
+      "weight": 3,
+      "money": 25
+    },
+    {
+      "weight": 1,
+      "money": 40
+    },
+    {
+      "weight": 4,
+      "item": "ziola",
+      "count": 2
+    },
+    {
+      "weight": 3,
+      "item": "miod",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "suszone-grzyby",
+      "count": 2
+    },
+    {
+      "weight": 3,
+      "item": "nalewka",
+      "count": 1
+    },
+    {
+      "weight": 3,
+      "item": "gromnica",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "swieca",
+      "count": 2
+    },
+    {
+      "weight": 3,
+      "item": "srebrny-denar",
+      "count": 1
+    },
+    {
+      "weight": 1,
+      "item": "srebrny-denar",
+      "count": 2
+    },
+    {
+      "weight": 2,
+      "item": "woskowy-amulet",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "bursztyn",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "mosiezny-pierscien",
+      "count": 1
+    },
+    {
+      "weight": 3,
+      "item": "rybia-luska",
+      "count": 2
+    },
+    {
+      "weight": 2,
+      "item": "iskra",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "reading": "a2-r-inscription-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a2-r-chronicle-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a2-r-prayer-01"
+    }
+  ]
+}

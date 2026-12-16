@@ -5,7 +5,7 @@ import type { QuestPanelData } from "../scenes/QuestPanelScene";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { TrialData } from "../scenes/TrialScene";
-import { bank, chests, creatures, readingById, readingsByArea, relic, type BoardReading, type Creature, type LootEntry } from "../side/content";
+import { bank, chestsByArea, creatures, readingById, readingsByArea, relicByArea, type BoardReading, type ChestsFile, type Creature, type LootEntry, type RelicFile } from "../side/content";
 import { boardPlan, chestLoot, creatureSlots, sideFlags } from "../side/plan";
 import { grantRewards, rewardList, type Granted } from "../side/rewards";
 import { runSeed } from "../side/run";
@@ -37,8 +37,14 @@ export function sideSheets(): string[] {
  * slots, whisper-locked chests, the relic gauntlet's next stage, and the notice
  * board's readings. What stands where comes from the run seed.
  */
+/** A map whose area has no relic gauntlet. */
+const NO_RELIC: RelicFile = { id: "", item: "", name: "", nameEn: "", requires: { flags: [] }, stages: [], outro: [], reward: {}, lore: "", reviewed: true };
+
 export class SideDirector {
   private placed: Placed[] = [];
+  /** This map's area's chests (none: no chests appear) and relic gauntlet. */
+  private readonly chests?: ChestsFile;
+  private readonly relic: RelicFile;
   /** Every creature placed on this map this run, beaten or not (what a death here resets). */
   private creatureKeys: string[] = [];
 
@@ -47,6 +53,9 @@ export class SideDirector {
     private readonly mapKey: string,
     objects: readonly MapObject[],
   ) {
+    const area = mapArea(mapKey);
+    this.chests = chestsByArea.get(area);
+    this.relic = relicByArea.get(area) ?? NO_RELIC;
     const flags = gameStore.state.flags;
     const seed = runSeed(flags);
     const creatureObjects = objects.filter((object) => object.type === "creature");
@@ -63,7 +72,7 @@ export class SideDirector {
       this.placed.push({ kind: "creature", creature, sprite });
     }
     // Chests appear only once the bank can fill their lock's trial.
-    const lock = chests.lock as typeof chests.lock | undefined;
+    const lock = this.chests?.lock;
     const chestsReady = Boolean(lock) && bank.length >= itemsNeeded(lock!);
     for (const object of chestsReady ? objects.filter((candidate) => candidate.type === "chest") : []) {
       const { x, y } = objectCentre(object);
@@ -108,7 +117,7 @@ export class SideDirector {
   /** What dying on this map resets: its creatures, and the relic gauntlet if it has stages here. */
   deathMap(): DeathMap {
     const hasRelic = this.placed.some((placed) => placed.kind === "relic");
-    return { creatureKeys: [...this.creatureKeys], relic: hasRelic ? { id: relic.id, stages: relic.stages.length } : undefined };
+    return { creatureKeys: [...this.creatureKeys], relic: hasRelic ? { id: this.relic.id, stages: this.relic.stages.length } : undefined };
   }
 
   // ---- creatures ----------------------------------------------------------------
@@ -154,8 +163,9 @@ export class SideDirector {
       this.notice(worldContent.side.chestEmpty);
       return;
     }
-    const loot = chestLoot(runSeed(gameStore.state.flags), `${this.mapKey}:${object.name}`, chests.loot, chests.rolls);
-    const lock = chests.lock;
+    if (!this.chests) return;
+    const loot = chestLoot(runSeed(gameStore.state.flags), `${this.mapKey}:${object.name}`, this.chests.loot, this.chests.rolls);
+    const lock = this.chests.lock;
     let reading: BoardReading | undefined;
     this.trial({
       name: lock.name,
@@ -190,33 +200,40 @@ export class SideDirector {
   // ---- relic --------------------------------------------------------------------
 
   private relicCleared(): number {
-    return Number(gameStore.state.flags[sideFlags.relicStage(relic.id)] ?? 0);
+    return Number(gameStore.state.flags[sideFlags.relicStage(this.relic.id)] ?? 0);
   }
 
   private relicOpen(): boolean {
-    return relic.stages.length > 0 && relic.requires.flags.every((flag) => gameStore.state.flags[flag]);
+    return this.relic.stages.length > 0 && this.relic.requires.flags.every((flag) => gameStore.state.flags[flag]);
   }
 
   /** Only the next stage glows (and only once the relic's requirements are met). */
   private refreshRelic(): void {
     const next = this.relicCleared() + 1;
     for (const placed of this.placed) {
-      if (placed.kind === "relic") placed.glow.setVisible(this.relicOpen() && placed.stage === next && next <= relic.stages.length);
+      if (placed.kind === "relic") placed.glow.setVisible(this.relicOpen() && placed.stage === next && next <= this.relic.stages.length);
     }
   }
 
-  private relicStage(placed: Extract<Placed, { kind: "relic" }>): void {
-    const stage = relic.stages[placed.stage - 1];
+  /** The relic's verse as spoken lines (in its own voice, else the outro's). */
+  private verseLines(fallbackVoice: string) {
+    const voice = this.relic.outro[0]?.voice ?? fallbackVoice;
+    return (this.relic.verse ?? []).map((line) => ({ voice: line.voice ?? voice, text: line.text, en: line.en }));
+  }
+
+    private relicStage(placed: Extract<Placed, { kind: "relic" }>): void {
+    const stage = this.relic.stages[placed.stage - 1];
     if (!stage || !this.relicOpen() || placed.stage !== this.relicCleared() + 1) {
       this.notice(worldContent.side.relicLocked);
       return;
     }
-    const last = placed.stage === relic.stages.length;
+    const last = placed.stage === this.relic.stages.length;
     this.trial({
       name: stage.name,
-      title: `${stage.title} · ${worldContent.side.relicStage.replace("{n}", String(placed.stage)).replace("{total}", String(relic.stages.length))}`,
+      title: `${stage.title} · ${worldContent.side.relicStage.replace("{n}", String(placed.stage)).replace("{total}", String(this.relic.stages.length))}`,
       intro: stage.intro,
-      win: last ? [...stage.win, ...relic.outro] : stage.win,
+      // The last stage ends with the relic's outro, then its carved verse of the Song, spoken.
+      win: last ? [...stage.win, ...this.relic.outro, ...this.verseLines(stage.voice)] : stage.win,
       lose: stage.lose,
       hp: stage.hp,
       hearts: stage.hearts,
@@ -224,17 +241,17 @@ export class SideDirector {
       onWin: () => {
         let granted: Granted | undefined;
         gameStore.update((draft) => {
-          draft.flags[sideFlags.relicStage(relic.id)] = placed.stage;
+          draft.flags[sideFlags.relicStage(this.relic.id)] = placed.stage;
           if (last) {
-            draft.flags[relic.id] = true;
-            granted = grantRewards(draft, { ...relic.reward, items: [...(relic.reward.items ?? []), { item: relic.item, count: 1 }] });
+            draft.flags[this.relic.id] = true;
+            granted = grantRewards(draft, { ...this.relic.reward, items: [...(this.relic.reward.items ?? []), { item: this.relic.item, count: 1 }] });
           }
         });
         return granted && this.trialReward(granted);
       },
       onDone: (outcome) => {
         this.refreshRelic();
-        if (outcome === "won" && last) this.notice(worldContent.side.relicWon.replace("{name}", relic.name));
+        if (outcome === "won" && last) this.notice(worldContent.side.relicWon.replace("{name}", this.relic.name));
       },
     });
   }

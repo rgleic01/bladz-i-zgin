@@ -1,0 +1,193 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "The Area 2 relic gauntlet (schema: SIDE.md). Stage bank items: listening/relic.json (ids a2-l-relic-N-NN).",
+    "New item for the code session: id gliniany-garnek, kind relic, Polish name „Gliniany garnek”, English: \"A plain clay pot from the drowned chapel, with four lines of an old song scratched into its side.\"",
+    "Places: the peat pits (stage 1), the lake shore up to the boardwalk (stage 2), the drowned chapel's steps (stage 3). The guardians are the game's own figures: Czarny Kopacz (a peat-digger the bog took), Stara Sieciarka (a fisherman's widow mending the same nets for forty years), Dzwonnik bez dzwonu (the chapel's bell-ringer, still ringing a bell that sank). Not the Wodnik, not the speaking creatures.",
+    "verse: the WATER verse of „Pieśń o Świetle”, sung at Kupała before the mist and carved on the pot. Four trochaic lines of eight syllables (rhymes żywa/skrywa, trzciny/doliny), meant to stand alone in the finale. Light and water only, no story.",
+    "The pot is carved with the verse; it holds no voices and is not linked to the Wodnik's pots. requires.flags is left empty for the code session to fill once the story quests exist.",
+    "Uncertain: „Anioł Pański” (the Angelus bell) assumes a chapel bell rung three times a day, which fits the period; check the tone suits the setting."
+  ],
+  "id": "a2-relic",
+  "item": "gliniany-garnek",
+  "name": "Gliniany garnek",
+  "nameEn": "The clay pot",
+  "requires": {
+    "flags": []
+  },
+  "stages": [
+    {
+      "id": "a2-relic-1",
+      "title": "Przy dołach torfowych",
+      "titleEn": "By the peat pits",
+      "name": "Czarny Kopacz",
+      "voice": "creature",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "heard",
+        "gap",
+        "detail"
+      ],
+      "difficulty": [
+        2,
+        2
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Kto chodzi po moim torfie? Tu każdy krok trzeba znać, bo doły są głębsze, niż wyglądają.",
+          "en": "Who's walking on my peat? Here you have to know every step, because the pits are deeper than they look."
+        },
+        {
+          "voice": "creature",
+          "text": "Kopałem tu czterdzieści lat, aż torf zabrał mnie samego. Słuchaj, co ci powiem, a pokażę ci ścieżkę.",
+          "en": "I dug here for forty years, until the peat took me too. Listen to what I tell you, and I'll show you the path."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Dobrze słyszysz. Idź po moich kępach, od czarnej do czarnej, i nie stawaj na zielonym.",
+          "en": "You hear well. Walk on my tussocks, from black one to black one, and don't step on the green."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Źle… Zielony mech wygląda na twardy, ale to tylko woda. Wróć, zanim cię wciągnie.",
+          "en": "Wrong… Green moss looks firm, but it's only water. Go back, before it pulls you in."
+        }
+      ]
+    },
+    {
+      "id": "a2-relic-2",
+      "title": "Na brzegu jeziora",
+      "titleEn": "On the lake shore",
+      "name": "Stara Sieciarka",
+      "voice": "creature",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "response",
+        "tone",
+        "who",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Siadaj, siadaj. Łatam sieci. Wciąż te same, bo każdej nocy ktoś mi je rozpruwa.",
+          "en": "Sit down, sit down. I'm mending nets. Always the same ones, because every night someone rips them open."
+        },
+        {
+          "voice": "creature",
+          "text": "Pomożesz mi, to i ja tobie pomogę. Ale musisz słuchać i odpowiadać do rzeczy.",
+          "en": "Help me, and I'll help you too. But you must listen and answer to the point."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Do rzeczy mówisz. Idź wzdłuż brzegu aż do kładki. Tam zaczynają się schody.",
+          "en": "You talk sense. Walk along the shore as far as the boardwalk. That's where the steps begin."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Gadasz jak ryba: otwierasz usta, a nic z nich nie wychodzi. Wróć, kiedy nauczysz się słuchać.",
+          "en": "You talk like a fish: you open your mouth and nothing comes out. Come back when you've learnt to listen."
+        }
+      ]
+    },
+    {
+      "id": "a2-relic-3",
+      "title": "Na schodach kaplicy",
+      "titleEn": "On the chapel steps",
+      "name": "Dzwonnik bez dzwonu",
+      "voice": "creature",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "notSaid",
+        "sequence",
+        "dictation"
+      ],
+      "difficulty": [
+        3,
+        3
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Słyszysz? Dzwonię na Anioł Pański. Codziennie, od tylu lat. Tylko że dzwonu już nie ma.",
+          "en": "Do you hear? I'm ringing for the Angelus. Every day, for so many years. Only the bell isn't there any more."
+        },
+        {
+          "voice": "creature",
+          "text": "Garnek jest za drzwiami, w wodzie po pas. Ale najpierw wysłuchaj starego dzwonnika do końca.",
+          "en": "The pot is behind the door, in waist-deep water. But first hear the old bell-ringer out to the end."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Wejdź. Weź garnek ostrożnie, obiema rękami. Jest starszy niż ta kaplica.",
+          "en": "Go in. Take the pot carefully, with both hands. It's older than this chapel."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Nie zrozumiałeś… Schody są śliskie, a woda zimna. Wróć, kiedy będziesz gotów.",
+          "en": "You didn't understand… The steps are slippery and the water is cold. Come back when you're ready."
+        }
+      ]
+    }
+  ],
+  "outro": [
+    {
+      "voice": "creature",
+      "text": "Garnek jest ciężki, choć prawie pusty. Na dnie lśni odrobina wody, która nie chce wyschnąć.",
+      "en": "The pot is heavy, though almost empty. At the bottom a little water glints that won't dry up."
+    },
+    {
+      "voice": "creature",
+      "text": "Na jego boku ktoś wyrył cztery krótkie wersy. Są stare, ale wciąż da się je przeczytać.",
+      "en": "On its side someone has carved four short lines. They're old, but they can still be read."
+    }
+  ],
+  "reward": {
+    "money": 80,
+    "xp": 100
+  },
+  "verse": [
+    {
+      "voice": "creature",
+      "text": "Wodo czysta, wodo żywa,",
+      "en": "Water clear, water living,"
+    },
+    {
+      "voice": "creature",
+      "text": "każda kropla światło skrywa.",
+      "en": "every drop holds a light within."
+    },
+    {
+      "voice": "creature",
+      "text": "Płyń przez łąki, płyń przez trzciny,",
+      "en": "Flow through the meadows, flow through the reeds,"
+    },
+    {
+      "voice": "creature",
+      "text": "nieś to światło do doliny.",
+      "en": "carry that light down to the valley."
+    }
+  ],
+  "lore": "Kupala Night, the shortest night of the year, joined fire and water: people lit bonfires and jumped over them, bathed at dawn and floated wreaths on rivers and lakes. In this valley each place kept one verse of the song sung that night; the stilt hamlet's verse, the verse of water, was carved on a plain clay pot and kept in the chapel on the island."
+}

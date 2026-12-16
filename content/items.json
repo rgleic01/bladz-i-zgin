@@ -31,6 +31,7 @@
     { "id": "dziurawiec", "name": "Dziurawiec", "kind": "quest" },
     { "id": "list-jana", "name": "List Jana", "kind": "quest" },
     { "id": "kwiat-paproci", "name": "Ognisty kwiat paproci", "kind": "relic" },
+    { "id": "gliniany-garnek", "name": "Gliniany garnek", "kind": "relic" },
 
     { "id": "wilcza-skora", "name": "Wilcza skóra", "kind": "loot" },
     { "id": "iskra", "name": "Iskra ognika", "kind": "loot" },

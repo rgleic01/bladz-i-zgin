@@ -409,6 +409,93 @@
      "width": 16,
      "x": 208,
      "y": 336
+    },
+    {
+     "height": 16,
+     "id": 15,
+     "name": "garnek-1",
+     "rotation": 0,
+     "type": "relic",
+     "visible": true,
+     "width": 16,
+     "x": 144,
+     "y": 208,
+     "properties": [
+      {
+       "name": "stage",
+       "type": "string",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 16,
+     "name": "garnek-2",
+     "rotation": 0,
+     "type": "relic",
+     "visible": true,
+     "width": 16,
+     "x": 496,
+     "y": 352,
+     "properties": [
+      {
+       "name": "stage",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 17,
+     "name": "garnek-3",
+     "rotation": 0,
+     "type": "relic",
+     "visible": true,
+     "width": 16,
+     "x": 640,
+     "y": 368,
+     "properties": [
+      {
+       "name": "stage",
+       "type": "string",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 18,
+     "name": "skrzynia-polnoc",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 48
+    },
+    {
+     "height": 16,
+     "id": 19,
+     "name": "skrzynia-laka",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 720,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 20,
+     "name": "skrzynia-poludnie",
+     "rotation": 0,
+     "type": "chest",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 448
     }
    ],
    "opacity": 1,
@@ -419,7 +506,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 15,
+ "nextobjectid": 21,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

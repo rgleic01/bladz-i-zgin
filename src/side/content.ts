@@ -1,5 +1,3 @@
-import chestsJson from "../../content/area1/chests.json";
-import relicJson from "../../content/area1/relic.json";
 import { itemById } from "../battle/content";
 import { encounters } from "../challenge/content";
 import type { Reading, Rewards } from "../quests/content";
@@ -62,6 +60,8 @@ export type RelicStage = TrialRule & {
 };
 export type RelicFile = {
   id: string;
+  /** The area whose content folder holds it; stamped on load. */
+  area?: number;
   item: string;
   name: string;
   nameEn: string;
@@ -70,6 +70,8 @@ export type RelicFile = {
   outro: BankLine[];
   reward: Rewards;
   lore: string;
+  /** The relic's verse of „Pieśń o Świetle”, carved on it: spoken after the outro when the last stage is won. */
+  verse?: Array<{ voice?: string; text: string; en: string }>;
   reviewed: boolean;
 };
 
@@ -87,6 +89,8 @@ export type BoardReading = {
 export type ReadingsFile = { board: { perRun: number }; readings: BoardReading[] };
 
 const bankFiles = import.meta.glob<BankFile>("../../content/area*/listening/*.json", { eager: true, import: "default" });
+const chestFiles = import.meta.glob<ChestsFile>("../../content/area*/chests.json", { eager: true, import: "default" });
+const relicFiles = import.meta.glob<RelicFile>("../../content/area*/relic.json", { eager: true, import: "default" });
 const readingFiles = import.meta.glob<ReadingsFile>("../../content/area*/readings.json", { eager: true, import: "default" });
 const creatureFiles = import.meta.glob<{ creatures: Omit<Creature, "area" | "key">[] }>("../../content/area*/creatures.json", { eager: true, import: "default" });
 
@@ -110,7 +114,7 @@ for (const [path, file] of Object.entries(bankFiles)) {
 }
 
 export function validateSide(
-  data: { bank: Record<string, BankFile>; creatures: Creature[]; chests: ChestsFile; relic: RelicFile; readings: ReadingsFile },
+  data: { bank: Record<string, BankFile>; creatures: Creature[]; chests: ChestsFile[]; relics: RelicFile[]; readings: ReadingsFile },
   itemExists: (id: string) => boolean,
   voiceIds: ReadonlySet<string>,
 ): string[] {
@@ -143,31 +147,35 @@ export function validateSide(
     checkLines(`${where} lose`, creature.lose);
     checkRewards(where, creature.reward);
   }
-  const lock = data.chests.lock as ChestsFile["lock"] | undefined;
-  if (lock) {
-    checkRule("chests.json lock", lock);
-    checkLines("chests.json lock intro", lock.intro);
-    checkLines("chests.json lock win", lock.win);
-    checkLines("chests.json lock lose", lock.lose);
-  }
   const readingIds = new Set(data.readings.readings.map((entry) => entry.id));
-  for (const entry of data.chests.loot ?? []) {
-    if (entry.item && !itemExists(entry.item)) problems.push(`chests.json loot: unknown item "${entry.item}"`);
-    if (entry.reading && !readingIds.has(entry.reading)) problems.push(`chests.json loot: unknown reading "${entry.reading}"`);
+  for (const chestFile of data.chests) {
+    const lock = chestFile.lock as ChestsFile["lock"] | undefined;
+    if (lock) {
+      checkRule("chests.json lock", lock);
+      checkLines("chests.json lock intro", lock.intro);
+      checkLines("chests.json lock win", lock.win);
+      checkLines("chests.json lock lose", lock.lose);
+    }
+    for (const entry of chestFile.loot ?? []) {
+      if (entry.item && !itemExists(entry.item)) problems.push(`chests.json loot: unknown item "${entry.item}"`);
+      if (entry.reading && !readingIds.has(entry.reading)) problems.push(`chests.json loot: unknown reading "${entry.reading}"`);
+    }
   }
-  const relic = data.relic;
-  if (relic.stages.length) {
-    if (!itemExists(relic.item)) problems.push(`relic.json: unknown item "${relic.item}"`);
+  for (const relic of data.relics) {
+    if (!relic.stages.length) continue;
+    const where = `area${relic.area ?? 1}/relic.json`;
+    if (!itemExists(relic.item)) problems.push(`${where}: unknown item "${relic.item}"`);
     relic.stages.forEach((stage) => {
-      const where = `relic.json stage ${stage.id}`;
-      checkRule(where, stage);
-      checkLines(`${where} intro`, stage.intro);
-      checkLines(`${where} win`, stage.win);
-      checkLines(`${where} lose`, stage.lose);
-      creatureIds.add(creatureKey(stage.id, 1));
+      const at = `${where} stage ${stage.id}`;
+      checkRule(at, stage);
+      checkLines(`${at} intro`, stage.intro);
+      checkLines(`${at} win`, stage.win);
+      checkLines(`${at} lose`, stage.lose);
+      creatureIds.add(creatureKey(stage.id, relic.area ?? 1));
     });
-    checkLines("relic.json outro", relic.outro);
-    checkRewards("relic.json", relic.reward);
+    checkLines(`${where} outro`, relic.outro);
+    checkRewards(where, relic.reward);
+    for (const line of relic.verse ?? []) if (!line.text || !line.en) problems.push(`${where}: a verse line needs text and en`);
   }
   for (const item of Object.values(data.bank).flatMap((file) => file.items ?? [])) {
     if (item.creature && !creatureIds.has(creatureKey(item.creature, item.area ?? 1))) {
@@ -223,8 +231,19 @@ export const creatures: Creature[] = Object.entries(creatureFiles).flatMap(([pat
   return (file.creatures ?? []).map((creature) => ({ ...creature, area, key: creatureKey(creature.id, area) }) as Creature);
 });
 export const creatureByKey = new Map(creatures.map((creature) => [creature.key, creature]));
-export const chests = chestsJson as unknown as ChestsFile;
-export const relic = relicJson as unknown as RelicFile;
+/** Each area's chests (content/area<N>/chests.json): the lock and the loot table. */
+export const chestsByArea = new Map<number, ChestsFile>(Object.entries(chestFiles).map(([path, file]) => [areaOfPath(path), file]));
+/** Each area's relic gauntlet (content/area<N>/relic.json). */
+export const relicByArea = new Map<number, RelicFile>(
+  Object.entries(relicFiles).map(([path, file]) => {
+    const area = areaOfPath(path);
+    file.area = area;
+    return [area, file];
+  }),
+);
+/** Area 1's chests and relic (tests and older callers). */
+export const chests = chestsByArea.get(1)!;
+export const relic = relicByArea.get(1)!;
 /** Each area's readings file (content/area<N>/readings.json); every reading carries its area. */
 export const readingsByArea = new Map<number, ReadingsFile>(
   Object.entries(readingFiles)
@@ -243,7 +262,7 @@ export const boardReadings: ReadingsFile = {
 export const readingById = new Map(boardReadings.readings.map((entry) => [entry.id, entry]));
 
 const problems = validateSide(
-  { bank: bankFiles, creatures, chests, relic, readings: boardReadings },
+  { bank: bankFiles, creatures, chests: [...chestsByArea.values()], relics: [...relicByArea.values()], readings: boardReadings },
   (id) => itemById.has(id),
   new Set(Object.keys(voices)),
 );

@@ -280,7 +280,7 @@ BAGNA = {
     # Area 2 "Bagna" (WORLD_PLAN §3.2): west entrance from the forest, kapliczka (stone figure), a channel with a
     # bridge, the stilt hamlet (two huts, north), the mere, and the drowned chapel on an island (south-east),
     # reached by a boardwalk where the Wodnik waits by his pots. Notice board (s) at 31,7 between the huts
-    # (content/world.json noticeBoards). Chests and the relic come with Area 2 content.
+    # (content/world.json noticeBoards).
     # 0         1         2         3         4
     # 012345678901234567890123456789012345678901234567
     "terrain": """
@@ -369,5 +369,13 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
         ("creature", "laka", 26, 8, 1, 1, {}),           # the meadow between the channel and the hamlet
         ("creature", "sadzawka", 42, 10, 1, 1, {}),      # east of the mere
         ("creature", "trzciny", 13, 21, 1, 1, {}),       # the south-west reeds
+        # Relic gauntlet „Gliniany garnek” (content/area2/relic.json): peat pits, the lake shore, the drowned chapel's steps.
+        ("relic", "garnek-1", 9, 13, 1, 1, {"stage": "1"}),      # the peat pits west of the kapliczka path
+        ("relic", "garnek-2", 31, 22, 1, 1, {"stage": "2"}),     # the lake shore by the chapel's moat
+        ("relic", "garnek-3", 40, 23, 1, 1, {"stage": "3"}),     # inside the chapel door (past the Wodnik)
+        # Whisper-locked chests (content/area2/chests.json).
+        ("chest", "skrzynia-polnoc", 8, 3, 1, 1, {}),            # north-west corner
+        ("chest", "skrzynia-laka", 45, 8, 1, 1, {}),             # the east meadow
+        ("chest", "skrzynia-poludnie", 11, 28, 1, 1, {}),        # the dead-end path south
     ],
 }
