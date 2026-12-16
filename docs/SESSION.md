@@ -10,22 +10,19 @@ Update it after every step (and commit it with the work). Keep it short: replace
 - Push the relevant files first, so the content session sees the current state of the repo.
 
 ## Current task
-Area 2 listening bank, file A (`content/area2/listening/a.json`), from the content session's replies.
+Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
 
-## Inputs waiting
-- Part 1/2 (items 1–30): Rob's file `~/Downloads/a2-listening-a-part1.json` (received 2026-12-16).
-- Part 2/2 (items 31–60): prompt given to Rob 2026-12-16; waiting for the reply.
+## Done
+- Round 1: bank A `content/area2/listening/a.json`, 60 items (unreviewed), voiced, pushed. Glosses all 7 Area 2 letter lemmas.
+- Code for it: `dictation` format + Polish letter buttons, `lang` (answer ramp), school drill „Dyktando”, school drills limited
+  to areas reached, dev route `?drill=<format>&area=<n>` (checked in headless Chrome: playwright-core + system Chrome).
 
-## Steps
-- [x] Bank code: `dictation` format (diacritics count, case/punctuation don't; `accept`) and `lang` ("pl": no English help line under the prompt)
-- [x] Trial panel: dictation text field + Polish letter buttons + „Sprawdź”; no "show text" for dictation; school drill „Dyktando”
-- [x] School drills draw only from areas reached (`reachedArea`: flag a<N>-gate-passed); drills with no items there are hidden
-- [x] Part 1 in `content/area2/listening/a.json` (30 items, unreviewed); Polish read through, nothing new to flag
-- [x] Checked in headless Chrome via dev route `?drill=dictation&area=2` (driver: playwright-core + system Chrome, in the scratchpad)
-- [x] Audio rendered (48 lines) and pushed in two batches (push limit), manifest last
-- [ ] When part 2 arrives (items 31–60, only an `items` array): append to a.json, `npm test`, `npm run audio`, push audio in batches < 900 KB
-- [ ] Then rounds 2–3 (b.json, c.json), round 4 creatures… (brief: `docs/plans/polish-brief-area2.md`)
+## Next
+- [ ] Round 2: bank B (`b.json`), two parts of 30. Give Rob the prompt (model it on the part 2 prompt: exact format counts,
+      ids from 001, difficulty 15/30/15, ≥15 overheard, lang rule, topics not yet covered in a.json).
+- [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
+      in batches < 900 KB with the manifest last.
+- [ ] Later: round 3 (c.json), round 4 creatures, ... ; the gate must accept `dictation` when Próba trzcin is built.
 
 ## Notes
-- The gate (`src/challenge/gate.ts`) still rejects `dictation` items; add it there when Area 2's gate (Próba trzcin) is built.
 - A drill with fewer items than a trial needs tops up with other formats (existing draw fallback); fine once the bank is full.
