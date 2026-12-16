@@ -95,7 +95,8 @@ Replayability (every new game draws differently from a run seed; content in `con
 - [x] Story quests: 3 versions each (texts, details, questions, some directions targets); one drawn per run
 - [x] Parish school (bakałarz at the stone church): replay any activity by category: Słuchanie (drills per format, finished story conversations), Słownictwo (which word came up, review of due/missed words), Gramatyka (gap), Czytanie (every reading met). No grosze; word mastery counts
       → `SchoolScene`, `src/side/school.ts`, `content/school.json`. The prototype's listening-duel lines joined the bank; its 5 modern-topic readings (Kukuczka, AI…) are left out (still in `content/quests.json`, shown only at the dev route `?map`). The page now starts in the world.
-- [ ] More creatures than slots, so a run doesn't meet every creature (today: 3 village slots / 3 village creatures, 4 / 4 in the forest)
+- [x] More creatures than slots, so a run doesn't meet every creature
+      → Village 5 creatures for 3 slots (+ Zmora, Płanetnik), forest 6 for 4 (+ Latawiec, Morowa Dziewica); 21 new listening items, voiced (unreviewed). `src/side/creatureSlots.test.ts` keeps every map with more creatures than slots and every creature with enough own items.
 
 Death ("Zgiń")
 - [x] Kapliczki (wayside shrines) = save points and respawn points

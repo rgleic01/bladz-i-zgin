@@ -1,9 +1,10 @@
 {
-  "reviewed": true,
+  "reviewed": false,
   "_notes": [
     "Speaking creatures (schema: SIDE.md). Their own bank items are in listening/creatures.json (ids a1-l-cr-<creature>-NN).",
     "Folklore kept to well-attested details; anything shakier is flagged in _note on the creature.",
-    "Sprites: Południca Humanoid0 169 (pale figure in white), Strzyga Avian0 82 (pale owl), Ubożę Demon0 32 (tiny figure), Licho Elemental0 40 (single eye), Bies Demon0 26 (small horned demon), Kikimora Humanoid0 168 (hunched shaggy figure), Boginka Humanoid0 145 (green-haired woman with a shimmer). None reuse an RPG enemy frame."
+    "Sprites: Południca Humanoid0 169 (pale figure in white), Strzyga Avian0 82 (pale owl), Ubożę Demon0 32 (tiny figure), Licho Elemental0 40 (single eye), Bies Demon0 26 (small horned demon), Kikimora Humanoid0 168 (hunched shaggy figure), Boginka Humanoid0 145 (green-haired woman with a shimmer), Zmora Undead0 65 (black shape with red eyes), Płanetnik Elemental0 16 (cloud with eyes), Latawiec Elemental0 49 (whirlwind), Morowa Dziewica Undead0 49 (pale wraith). None reuse an RPG enemy frame.",
+    "More creatures than slots (village 5 for 3 slots, forest 6 for 4), so a run never meets them all."
   ],
   "creatures": [
     {
@@ -192,6 +193,275 @@
       "reward": { "money": 15, "xp": 20, "items": [{ "item": "bursztyn", "count": 1 }] },
       "lore": "Boginki are female water spirits of Polish folklore who live by rivers and lakes. At night they beat their washing with wooden bats, and they were feared for stealing newborns and leaving changelings in their place.",
       "reviewed": true
+    },
+    {
+      "id": "zmora",
+      "name": "Zmora",
+      "nameEn": "the Nightmare",
+      "sprite": {
+        "sheet": "Characters/Undead0.png",
+        "frame": 65
+      },
+      "voice": "creature",
+      "maps": [
+        "village"
+      ],
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "tone",
+        "heard"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "tags": [
+        "night",
+        "health",
+        "village"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Śpisz? Nie, jeszcze nie śpisz. Ale zaraz zaśniesz, a wtedy usiądę ci na piersi.",
+          "en": "Are you asleep? No, not yet. But soon you'll fall asleep, and then I'll sit on your chest."
+        },
+        {
+          "voice": "creature",
+          "text": "Odpowiedz dobrze, a pozwolę ci spokojnie przespać noc.",
+          "en": "Answer well, and I'll let you sleep through the night in peace."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Dobrze. Dziś będziesz spać spokojnie. Ale nie każdej nocy będę taka dobra.",
+          "en": "Good. Tonight you'll sleep in peace. But I won't be this kind every night."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Ciężko ci oddychać? To ja. Przyjdę znowu, kiedy zgasisz świecę.",
+          "en": "Hard to breathe? That's me. I'll come again when you blow out the candle."
+        }
+      ],
+      "reward": {
+        "money": 15,
+        "xp": 20,
+        "items": [
+          {
+            "item": "nalewka",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The zmora is a night spirit of Polish folklore that sits on a sleeper's chest and smothers them, bringing nightmares. She was often thought to be the wandering soul of a living person, usually a young woman, who knew nothing of it by day.",
+      "reviewed": false
+    },
+    {
+      "id": "planetnik",
+      "name": "Płanetnik",
+      "nameEn": "the Cloud Driver",
+      "sprite": {
+        "sheet": "Characters/Elemental0.png",
+        "frame": 16
+      },
+      "voice": "creature",
+      "maps": [
+        "village"
+      ],
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "detail",
+        "sequence",
+        "response"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "tags": [
+        "weather",
+        "field",
+        "time"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Widzisz tę chmurę nad lasem? To moja. Prowadzę ją na sznurze jak krowę.",
+          "en": "See that cloud over the forest? It's mine. I lead it on a rope like a cow."
+        },
+        {
+          "voice": "creature",
+          "text": "Odpowiedz dobrze, a grad spadnie gdzie indziej. Pomyl się, a spadnie ci na głowę.",
+          "en": "Answer well, and the hail will fall somewhere else. Get it wrong, and it'll fall on your head."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Dobrze. Poprowadzę chmurę za rzekę. Dziś na wieś spadnie tylko ciepły deszcz.",
+          "en": "Good. I'll lead the cloud beyond the river. Today only warm rain will fall on the village."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Słyszysz grzmot? To dla ciebie. Schowaj się pod dachem, póki możesz.",
+          "en": "Hear the thunder? That's for you. Get under a roof while you can."
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "xp": 20,
+        "items": [
+          {
+            "item": "miod",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "Płanetnicy are weather spirits from the folklore of southern Poland. They drive storm clouds, sometimes said to pull them on ropes, and can bring hail down on a field or lead it away; many were believed to be the souls of people who had drowned or been hanged.",
+      "reviewed": false
+    },
+    {
+      "id": "latawiec",
+      "name": "Latawiec",
+      "nameEn": "the Whirlwind",
+      "sprite": {
+        "sheet": "Characters/Elemental0.png",
+        "frame": 49
+      },
+      "voice": "creature",
+      "maps": [
+        "forest"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "heard",
+        "gap",
+        "notSaid"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "forest",
+        "weather",
+        "danger"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Słyszysz, jak szumią drzewa? To nie wiatr. To ja tańczę między sosnami.",
+          "en": "Hear the trees rustling? That's not the wind. That's me dancing between the pines."
+        },
+        {
+          "voice": "creature",
+          "text": "Złap moje słowa, zanim je rozwieję. Jak nie złapiesz, porwę ci czapkę i rozum.",
+          "en": "Catch my words before I scatter them. If you don't, I'll snatch your cap and your wits."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Ha! Szybkie masz uszy. Lecę dalej, do miasteczka za rzeką.",
+          "en": "Ha! You have quick ears. I'm flying on, to the town beyond the river."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Za wolno, za wolno! Wiatr nie czeka na nikogo.",
+          "en": "Too slow, too slow! The wind waits for no one."
+        }
+      ],
+      "reward": {
+        "money": 25,
+        "xp": 30,
+        "items": [
+          {
+            "item": "mosiezny-pierscien",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "In Polish folk belief a whirlwind could carry a spirit or demon inside it, known by several names, latawiec among them. Throwing a knife into a whirlwind was said to wound the spirit, and blood would be found on the blade.",
+      "_note": "Latawiec is one of several names for a wind or whirlwind demon; others use it for a flying demon or a płanetnik. Kept vague on purpose.",
+      "reviewed": false
+    },
+    {
+      "id": "morowa-dziewica",
+      "name": "Morowa Dziewica",
+      "nameEn": "the Plague Maiden",
+      "sprite": {
+        "sheet": "Characters/Undead0.png",
+        "frame": 49
+      },
+      "voice": "creature",
+      "maps": [
+        "forest"
+      ],
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "who",
+        "tone",
+        "gist"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "danger",
+        "health",
+        "village"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Idę leśną drogą do wsi. Mam czerwoną chustę i wystarczy, że nią machnę.",
+          "en": "I'm walking along the forest road to the village. I have a red kerchief, and I only need to wave it."
+        },
+        {
+          "voice": "creature",
+          "text": "Ale najpierw posłuchaj. Jeśli zrozumiesz, może ominę twój dom.",
+          "en": "But first, listen. If you understand, I may pass your house by."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Rozumiesz więcej, niż myślałam. Schowam chustę… na razie.",
+          "en": "You understand more than I thought. I'll put the kerchief away… for now."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Szkoda. Twój próg będzie pierwszy.",
+          "en": "A pity. Your threshold will be the first."
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "xp": 25,
+        "items": [
+          {
+            "item": "ziola",
+            "count": 2
+          }
+        ]
+      },
+      "lore": "The plague maiden appears in Polish and Lithuanian folklore as a tall woman in white who brings pestilence: wherever she waves her red kerchief, people die.",
+      "reviewed": false
     }
   ]
 }

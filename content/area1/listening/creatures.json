@@ -1,5 +1,5 @@
 {
-  "reviewed": true,
+  "reviewed": false,
   "_notes": [
     "Listening items written for the speaking creatures in creatures.json, in each creature's voice and formats. Each creature has at least hp + hearts − 1 own items, so a duel is all its own.",
     "The player is never addressed with a gendered form; creatures may use gendered forms about themselves. The Licho and the ubożę (both neuter nouns) speak of themselves in the masculine (doradziłem, mieszkałem, przyszedłem): check this sounds natural."
@@ -808,6 +808,1071 @@
       "difficulty": 2,
       "creature": "boginka",
       "reviewed": true
+    },
+    {
+      "id": "a1-l-cr-zmora-01",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "We dnie jestem zwykłą dziewczyną. Noszę wodę, pielę grządki, chodzę do kościoła.",
+          "en": "By day I'm an ordinary girl. I carry water, weed the beds, go to church."
+        },
+        {
+          "voice": "creature",
+          "text": "Dopiero w nocy moja dusza wychodzi z ciała i idzie do cudzych domów. Rano nic nie pamiętam.",
+          "en": "Only at night does my soul leave my body and go into other people's houses. In the morning I remember nothing."
+        }
+      ],
+      "question": "What does the Zmora reveal about herself?",
+      "options": [
+        "She is a living girl whose soul wanders at night",
+        "She is the ghost of a girl who drowned",
+        "She works as a servant in other people's houses",
+        "She remembers every house she visits at night"
+      ],
+      "answer": "She is a living girl whose soul wanders at night",
+      "explanation": "By day she is „zwykłą dziewczyną” (an ordinary girl); at night „moja dusza wychodzi z ciała” (my soul leaves my body). „Rano nic nie pamiętam” rules out the last option.",
+      "keyPhrase": "moja dusza wychodzi z ciała",
+      "glossary": [
+        {
+          "form": "pielę",
+          "base": "pleć / wypleć",
+          "english": "to weed"
+        },
+        {
+          "form": "grządki",
+          "base": "grządka",
+          "english": "garden bed"
+        },
+        {
+          "form": "ciała",
+          "base": "ciało",
+          "english": "body"
+        },
+        {
+          "form": "cudzych",
+          "base": "cudzy",
+          "english": "someone else's"
+        }
+      ],
+      "tags": [
+        "night",
+        "creature",
+        "village"
+      ],
+      "difficulty": 2,
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-zmora-02",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Jaka miękka poduszka… I okno otwarte na całą noc. Bardzo dobrze, bardzo dobrze.",
+          "en": "What a soft pillow… And the window open all night. Very good, very good."
+        },
+        {
+          "voice": "creature",
+          "text": "Tylko nie kładź noża pod poduszką. Po co ci nóż? Przecież nikt cię nie skrzywdzi.",
+          "en": "Just don't put a knife under your pillow. What do you need a knife for? Nobody's going to hurt you."
+        }
+      ],
+      "question": "What is the Zmora really doing?",
+      "options": [
+        "Talking the listener out of protecting themselves",
+        "Warning the listener to close the window",
+        "Advising the listener to keep a knife close",
+        "Praising the listener for a comfortable bed"
+      ],
+      "answer": "Talking the listener out of protecting themselves",
+      "explanation": "She is pleased the window is open („Bardzo dobrze”) and talks the listener out of a knife under the pillow, a folk protection against her: „Po co ci nóż?”",
+      "keyPhrase": "Tylko nie kładź noża pod poduszką",
+      "glossary": [
+        {
+          "form": "poduszka",
+          "base": "poduszka",
+          "english": "pillow"
+        },
+        {
+          "form": "kładź",
+          "base": "kłaść / położyć",
+          "english": "to put, lay"
+        },
+        {
+          "form": "skrzywdzi",
+          "base": "krzywdzić / skrzywdzić",
+          "english": "to hurt, harm"
+        }
+      ],
+      "tags": [
+        "night",
+        "danger",
+        "village"
+      ],
+      "difficulty": 2,
+      "creature": "zmora",
+      "_note": "A knife or other sharp iron under the pillow as protection against a zmora: folk custom, details vary by region.",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-zmora-03",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Siadam na piersi i robię się coraz cięższa. Człowiek chce krzyczeć, ale nie może.",
+          "en": "I sit on the chest and grow heavier and heavier. The person wants to scream, but can't."
+        }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": [
+        "piersi",
+        "pierzu",
+        "pieśni",
+        "pierwszej"
+      ],
+      "answer": "piersi",
+      "explanation": "„Siadam na piersi”: she sits on the sleeper's chest (pierś). „Pierzu” (feathers), „pieśni” (song) and „pierwszej” (first) sound close.",
+      "keyPhrase": "Siadam na piersi",
+      "glossary": [
+        {
+          "form": "piersi",
+          "base": "pierś",
+          "english": "chest, breast"
+        },
+        {
+          "form": "cięższa",
+          "base": "ciężki",
+          "english": "heavy (here: heavier)"
+        },
+        {
+          "form": "krzyczeć",
+          "base": "krzyczeć / krzyknąć",
+          "english": "to scream, shout"
+        }
+      ],
+      "tags": [
+        "night",
+        "health",
+        "creature"
+      ],
+      "difficulty": 1,
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-zmora-04",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Wchodzę przez dziurkę od klucza. Wystarczy mała szpara, a już jestem w izbie.",
+          "en": "I come in through the keyhole. A small crack is enough, and I'm already in the room."
+        }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": [
+        "szpara",
+        "szpada",
+        "sfora",
+        "spora"
+      ],
+      "answer": "szpara",
+      "explanation": "„Wystarczy mała szpara” (a small crack is enough). People stopped up every hole, even the keyhole, against the zmora.",
+      "keyPhrase": "mała szpara",
+      "glossary": [
+        {
+          "form": "dziurkę od klucza",
+          "base": "dziurka od klucza",
+          "english": "keyhole"
+        },
+        {
+          "form": "szpara",
+          "base": "szpara",
+          "english": "crack, gap"
+        },
+        {
+          "form": "izbie",
+          "base": "izba",
+          "english": "room (in a cottage)"
+        }
+      ],
+      "tags": [
+        "night",
+        "village",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-zmora-05",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Kowalowa narzeka, że co noc ktoś ją dusi. Wstaje zmęczona, jakby całą noc młóciła zboże.",
+          "en": "The blacksmith's wife complains that someone chokes her every night. She gets up tired, as if she'd been threshing grain all night."
+        },
+        {
+          "voice": "creature",
+          "text": "A wystarczyłoby, żeby postawiła miotłę do góry nogami przy drzwiach. Ale tego jej nie powiem.",
+          "en": "And it would be enough for her to stand a broom upside down by the door. But I won't tell her that."
+        }
+      ],
+      "question": "What is the Zmora hinting at?",
+      "options": [
+        "A simple trick would protect the woman, but the Zmora keeps it to herself",
+        "The woman is tired because she works too hard",
+        "The Zmora wants to help the woman sleep better",
+        "The woman should sweep the house before bed"
+      ],
+      "answer": "A simple trick would protect the woman, but the Zmora keeps it to herself",
+      "explanation": "„wystarczyłoby, żeby postawiła miotłę do góry nogami” (it would be enough to stand a broom upside down), „Ale tego jej nie powiem” (but I won't tell her).",
+      "keyPhrase": "Ale tego jej nie powiem",
+      "glossary": [
+        {
+          "form": "dusi",
+          "base": "dusić / udusić",
+          "english": "to choke, smother"
+        },
+        {
+          "form": "młóciła",
+          "base": "młócić / wymłócić",
+          "english": "to thresh"
+        },
+        {
+          "form": "miotłę",
+          "base": "miotła",
+          "english": "broom"
+        },
+        {
+          "form": "do góry nogami",
+          "base": "",
+          "english": "upside down"
+        }
+      ],
+      "tags": [
+        "night",
+        "village",
+        "health"
+      ],
+      "difficulty": 2,
+      "creature": "zmora",
+      "_note": "A broom stood upside down by the door as protection against a zmora: folk custom. 'Kowalowa' = the blacksmith's wife (old-style naming).",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-planetnik-01",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Trzy dni temu poprowadziłem chmurę nad pole sołtysa. Spadł grad wielki jak orzechy.",
+          "en": "Three days ago I led a cloud over the village head's field. Hail as big as nuts came down."
+        },
+        {
+          "voice": "creature",
+          "text": "Sołtys mówi, że stracił połowę żyta. Kłamie. Stracił tylko jedną trzecią.",
+          "en": "The village head says he lost half his rye. He's lying. He only lost a third."
+        }
+      ],
+      "question": "How much of his rye did the village head really lose?",
+      "options": [
+        "A third",
+        "Half",
+        "All of it",
+        "A quarter"
+      ],
+      "answer": "A third",
+      "explanation": "The sołtys claims „połowę żyta” (half), but the Płanetnik says „Kłamie. Stracił tylko jedną trzecią” (a third).",
+      "keyPhrase": "Stracił tylko jedną trzecią",
+      "glossary": [
+        {
+          "form": "grad",
+          "base": "grad",
+          "english": "hail"
+        },
+        {
+          "form": "orzechy",
+          "base": "orzech",
+          "english": "nut"
+        },
+        {
+          "form": "połowę",
+          "base": "połowa",
+          "english": "half"
+        },
+        {
+          "form": "jedną trzecią",
+          "base": "jedna trzecia",
+          "english": "a third"
+        }
+      ],
+      "tags": [
+        "weather",
+        "field",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "creature": "planetnik",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-planetnik-02",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Najpierw zrobiło się cicho, nawet ptaki przestały śpiewać. Potem zerwał się wiatr.",
+          "en": "First it went quiet, even the birds stopped singing. Then the wind rose."
+        },
+        {
+          "voice": "creature",
+          "text": "Po wietrze przyszedł grzmot, a dopiero na końcu deszcz. Zawsze w tej samej kolejności.",
+          "en": "After the wind came thunder, and only at the end the rain. Always in the same order."
+        }
+      ],
+      "question": "Ułóż je w kolejności, w jakiej padły.",
+      "options": [
+        "It went quiet",
+        "The wind rose",
+        "Thunder came",
+        "Rain fell"
+      ],
+      "explanation": "„Najpierw zrobiło się cicho”, „Potem zerwał się wiatr”, „Po wietrze przyszedł grzmot”, „a dopiero na końcu deszcz”.",
+      "keyPhrase": "Najpierw zrobiło się cicho",
+      "glossary": [
+        {
+          "form": "zerwał się",
+          "base": "zrywać się / zerwać się",
+          "english": "to rise suddenly (of wind)"
+        },
+        {
+          "form": "grzmot",
+          "base": "grzmot",
+          "english": "thunder"
+        },
+        {
+          "form": "kolejności",
+          "base": "kolejność",
+          "english": "order"
+        }
+      ],
+      "tags": [
+        "weather",
+        "time"
+      ],
+      "difficulty": 1,
+      "creature": "planetnik",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-planetnik-03",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Idzie burza. Masz się gdzie schować, czy mam ją zatrzymać nad lasem?",
+          "en": "A storm is coming. Do you have somewhere to shelter, or shall I hold it back over the forest?"
+        }
+      ],
+      "question": "Co odpowiesz?",
+      "options": [
+        "Zatrzymaj ją, proszę. Do wsi mam jeszcze daleko.",
+        "Tak, schowam ją w stodole.",
+        "Burza była wczoraj, a dziś jest pogodnie.",
+        "Las jest stary i bardzo gęsty."
+      ],
+      "answer": "Zatrzymaj ją, proszę. Do wsi mam jeszcze daleko.",
+      "explanation": "He offers to „zatrzymać” (hold back) the storm over the forest, so asking him to do it fits. „Schowam ją w stodole” would hide the storm itself in a barn; the others ignore the question.",
+      "keyPhrase": "czy mam ją zatrzymać nad lasem",
+      "glossary": [
+        {
+          "form": "schować",
+          "base": "chować / schować",
+          "english": "to hide, take shelter"
+        },
+        {
+          "form": "zatrzymać",
+          "base": "zatrzymywać / zatrzymać",
+          "english": "to stop, hold back"
+        },
+        {
+          "form": "burza",
+          "base": "burza",
+          "english": "storm"
+        }
+      ],
+      "tags": [
+        "weather",
+        "forest"
+      ],
+      "difficulty": 2,
+      "creature": "planetnik",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-planetnik-04",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Ludzie dzwonią w dzwony, kiedy idę z chmurą. Myślą, że dzwon mnie przegoni.",
+          "en": "People ring the bells when I come with a cloud. They think the bell will drive me away."
+        },
+        {
+          "voice": "creature",
+          "text": "Dzwon mi nie przeszkadza. Boję się tylko gromnicy w oknie. Wtedy omijam dom.",
+          "en": "The bell doesn't bother me. I'm only afraid of a blessed candle in the window. Then I pass the house by."
+        }
+      ],
+      "question": "What makes the Płanetnik pass a house by?",
+      "options": [
+        "A blessed candle in the window",
+        "The ringing of church bells",
+        "A broom by the door",
+        "Shouting from the roof"
+      ],
+      "answer": "A blessed candle in the window",
+      "explanation": "„Dzwon mi nie przeszkadza” (the bell doesn't bother him); „Boję się tylko gromnicy w oknie” (only a blessed candle in the window).",
+      "keyPhrase": "Boję się tylko gromnicy w oknie",
+      "glossary": [
+        {
+          "form": "przegoni",
+          "base": "przeganiać / przegonić",
+          "english": "to drive away"
+        },
+        {
+          "form": "gromnicy",
+          "base": "gromnica",
+          "english": "blessed candle (lit in storms)"
+        },
+        {
+          "form": "omijam",
+          "base": "omijać / ominąć",
+          "english": "to pass by, avoid"
+        }
+      ],
+      "tags": [
+        "weather",
+        "faith"
+      ],
+      "difficulty": 1,
+      "creature": "planetnik",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-planetnik-05",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Kiedyś byłem zwykłym człowiekiem. Utonąłem w stawie za młynem.",
+          "en": "Once I was an ordinary man. I drowned in the pond behind the mill."
+        },
+        {
+          "voice": "creature",
+          "text": "Od tamtej pory chodzę po chmurach. Chcesz wiedzieć, kiedy to było?",
+          "en": "Since then I've walked on the clouds. Do you want to know when that was?"
+        }
+      ],
+      "question": "Co odpowiesz?",
+      "options": [
+        "Tak, powiedz. Ile lat temu?",
+        "Młyn stoi nad rzeką, nie nad stawem.",
+        "Pewnie dobrze pływałeś.",
+        "Bo chmury są zimne i mokre."
+      ],
+      "answer": "Tak, powiedz. Ile lat temu?",
+      "explanation": "He asks „Chcesz wiedzieć, kiedy to było?” (do you want to know when it was?), so only a yes asking how long ago fits. „Pewnie dobrze pływałeś” makes no sense for a man who drowned.",
+      "keyPhrase": "Chcesz wiedzieć, kiedy to było",
+      "glossary": [
+        {
+          "form": "Utonąłem",
+          "base": "tonąć / utonąć",
+          "english": "to drown"
+        },
+        {
+          "form": "stawie",
+          "base": "staw",
+          "english": "pond"
+        },
+        {
+          "form": "Od tamtej pory",
+          "base": "",
+          "english": "since then"
+        }
+      ],
+      "tags": [
+        "water",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "planetnik",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-latawiec-01",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Wczoraj zerwałem dach ze stodoły i rzuciłem go do rowu.",
+          "en": "Yesterday I tore the roof off a barn and threw it into the ditch."
+        }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": [
+        "rowu",
+        "rogu",
+        "rodu",
+        "lodu"
+      ],
+      "answer": "rowu",
+      "explanation": "„rzuciłem go do rowu”: into the ditch (rów). „Rogu” (corner, horn), „rodu” (family, clan) and „lodu” (ice) sound close.",
+      "keyPhrase": "rzuciłem go do rowu",
+      "glossary": [
+        {
+          "form": "zerwałem",
+          "base": "zrywać / zerwać",
+          "english": "to tear off"
+        },
+        {
+          "form": "stodoły",
+          "base": "stodoła",
+          "english": "barn"
+        },
+        {
+          "form": "rowu",
+          "base": "rów",
+          "english": "ditch"
+        }
+      ],
+      "tags": [
+        "weather",
+        "village",
+        "danger"
+      ],
+      "difficulty": 2,
+      "creature": "latawiec",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-latawiec-02",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Ludzie rzucają we mnie nożem, kiedy kręcę się na drodze. Raz ktoś mnie trafił i krwawiłem trzy dni.",
+          "en": "People throw a knife at me when I spin on the road. Once someone hit me, and I bled for three days."
+        }
+      ],
+      "question": "Które z tych słów padło?",
+      "options": [
+        "nożem",
+        "nosem",
+        "wozem",
+        "losem"
+      ],
+      "answer": "nożem",
+      "explanation": "„rzucają we mnie nożem” (they throw a knife at me). A knife thrown into a whirlwind was said to wound the spirit inside.",
+      "keyPhrase": "rzucają we mnie nożem",
+      "glossary": [
+        {
+          "form": "kręcę się",
+          "base": "kręcić się",
+          "english": "to spin, whirl"
+        },
+        {
+          "form": "trafił",
+          "base": "trafiać / trafić",
+          "english": "to hit (a target)"
+        },
+        {
+          "form": "krwawiłem",
+          "base": "krwawić",
+          "english": "to bleed"
+        }
+      ],
+      "tags": [
+        "weather",
+        "danger",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "latawiec",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-latawiec-03",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Kiedy nadlatuję, kobiety zdejmują pranie z płotów i zamykają okiennice.",
+          "en": "When I come flying, women take the washing off the fences and close the shutters."
+        }
+      ],
+      "question": "Jakie słowo padło?",
+      "gapText": "Kiedy nadlatuję, kobiety ___ pranie z płotów i zamykają okiennice.",
+      "options": [
+        "zdejmują",
+        "zdejmą",
+        "zdjęły",
+        "zdejmie"
+      ],
+      "answer": "zdejmują",
+      "explanation": "„zdejmują pranie”: present tense, they take down the washing, like „zamykają” after it. „Zdejmą” is future, „zdjęły” past, „zdejmie” singular.",
+      "keyPhrase": "zdejmują pranie z płotów",
+      "glossary": [
+        {
+          "form": "nadlatuję",
+          "base": "nadlatywać / nadlecieć",
+          "english": "to come flying"
+        },
+        {
+          "form": "zdejmują",
+          "base": "zdejmować / zdjąć",
+          "english": "to take off, take down"
+        },
+        {
+          "form": "pranie",
+          "base": "pranie",
+          "english": "washing, laundry"
+        },
+        {
+          "form": "okiennice",
+          "base": "okiennica",
+          "english": "shutter"
+        }
+      ],
+      "tags": [
+        "weather",
+        "village",
+        "work"
+      ],
+      "difficulty": 2,
+      "creature": "latawiec",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-latawiec-04",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Gdybym chciał, przewróciłbym ten stary dąb. Ale leszy by mi tego nie wybaczył.",
+          "en": "If I wanted to, I'd knock over that old oak. But the leszy would never forgive me."
+        }
+      ],
+      "question": "Jakie słowo padło?",
+      "gapText": "Gdybym chciał, ___ ten stary dąb. Ale leszy by mi tego nie wybaczył.",
+      "options": [
+        "przewróciłbym",
+        "przewróciłem",
+        "przewrócę",
+        "przewracałbym"
+      ],
+      "answer": "przewróciłbym",
+      "explanation": "„Gdybym chciał, przewróciłbym”: the conditional (I would knock over), matching „gdybym”. „Przewróciłem” is past, „przewrócę” future, „przewracałbym” the imperfective (would keep knocking over).",
+      "keyPhrase": "przewróciłbym ten stary dąb",
+      "glossary": [
+        {
+          "form": "przewróciłbym",
+          "base": "przewracać / przewrócić",
+          "english": "to knock over"
+        },
+        {
+          "form": "dąb",
+          "base": "dąb",
+          "english": "oak"
+        },
+        {
+          "form": "wybaczył",
+          "base": "wybaczać / wybaczyć",
+          "english": "to forgive"
+        }
+      ],
+      "tags": [
+        "forest",
+        "creature"
+      ],
+      "difficulty": 3,
+      "creature": "latawiec",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-latawiec-05",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Dziś rano pędziłem przez polanę. Rozrzuciłem siano, które chłopi suszyli od tygodnia.",
+          "en": "This morning I raced across the clearing. I scattered the hay the peasants had been drying for a week."
+        },
+        {
+          "voice": "creature",
+          "text": "Potem zgasiłem ognisko węglarzy i zdmuchnąłem kapelusz z głowy księdza. Tylko krzyż przy drodze stał, jak stał.",
+          "en": "Then I put out the charcoal burners' fire and blew the hat off the priest's head. Only the cross by the road stood as it was."
+        }
+      ],
+      "question": "Czego NIE powiedziano?",
+      "options": [
+        "He knocked down the cross by the road",
+        "He scattered drying hay",
+        "He put out the charcoal burners' fire",
+        "He blew the priest's hat off"
+      ],
+      "answer": "He knocked down the cross by the road",
+      "explanation": "He says „Rozrzuciłem siano”, „zgasiłem ognisko węglarzy” and „zdmuchnąłem kapelusz z głowy księdza”. The cross „stał, jak stał”: it stood untouched.",
+      "keyPhrase": "Tylko krzyż przy drodze stał, jak stał",
+      "glossary": [
+        {
+          "form": "pędziłem",
+          "base": "pędzić",
+          "english": "to race, rush"
+        },
+        {
+          "form": "Rozrzuciłem",
+          "base": "rozrzucać / rozrzucić",
+          "english": "to scatter"
+        },
+        {
+          "form": "węglarzy",
+          "base": "węglarz",
+          "english": "charcoal burner"
+        },
+        {
+          "form": "zdmuchnąłem",
+          "base": "zdmuchiwać / zdmuchnąć",
+          "english": "to blow off, blow out"
+        }
+      ],
+      "tags": [
+        "forest",
+        "weather",
+        "faith"
+      ],
+      "difficulty": 3,
+      "creature": "latawiec",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-latawiec-06",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Mówią, że jestem duszą wisielca. Inni mówią, że diabeł we mnie siedzi.",
+          "en": "They say I'm the soul of a hanged man. Others say a devil sits inside me."
+        },
+        {
+          "voice": "creature",
+          "text": "A ja jestem po prostu wiatrem, który nauczył się mówić. I nauczył się śmiać.",
+          "en": "But I'm simply a wind that learned to speak. And learned to laugh."
+        }
+      ],
+      "question": "Czego NIE powiedziano?",
+      "options": [
+        "He admits that he is a devil",
+        "Some say he is a hanged man's soul",
+        "Some say a devil sits inside him",
+        "He calls himself a wind that learned to speak"
+      ],
+      "answer": "He admits that he is a devil",
+      "explanation": "He reports what others say („duszą wisielca”, „diabeł we mnie siedzi”) and calls himself „wiatrem, który nauczył się mówić”. He never admits to being a devil.",
+      "keyPhrase": "jestem po prostu wiatrem",
+      "glossary": [
+        {
+          "form": "wisielca",
+          "base": "wisielec",
+          "english": "hanged man"
+        },
+        {
+          "form": "diabeł",
+          "base": "diabeł",
+          "english": "devil"
+        },
+        {
+          "form": "po prostu",
+          "base": "",
+          "english": "simply"
+        }
+      ],
+      "tags": [
+        "creature",
+        "rumour"
+      ],
+      "difficulty": 2,
+      "creature": "latawiec",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-morowa-dziewica-01",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Zgadnij, kto mnie dziś zatrzymał. Stał na progu z krzyżem w jednej ręce i z kropidłem w drugiej.",
+          "en": "Guess who stopped me today. He stood on the threshold with a cross in one hand and a holy-water sprinkler in the other."
+        },
+        {
+          "voice": "creature",
+          "text": "Śpiewał po łacinie i kropił mnie wodą. Musiałam zawrócić.",
+          "en": "He sang in Latin and sprinkled me with water. I had to turn back."
+        }
+      ],
+      "question": "Who stopped the Plague Maiden?",
+      "options": [
+        "The village priest",
+        "The church sexton",
+        "The village head",
+        "A wandering pilgrim"
+      ],
+      "answer": "The village priest",
+      "explanation": "A cross, a „kropidło” (holy-water sprinkler), singing „po łacinie” and sprinkling her with water: a priest at work.",
+      "keyPhrase": "z kropidłem w drugiej",
+      "glossary": [
+        {
+          "form": "progu",
+          "base": "próg",
+          "english": "threshold"
+        },
+        {
+          "form": "kropidłem",
+          "base": "kropidło",
+          "english": "holy-water sprinkler"
+        },
+        {
+          "form": "kropił",
+          "base": "kropić / pokropić",
+          "english": "to sprinkle"
+        },
+        {
+          "form": "zawrócić",
+          "base": "zawracać / zawrócić",
+          "english": "to turn back"
+        }
+      ],
+      "tags": [
+        "faith",
+        "village"
+      ],
+      "difficulty": 2,
+      "creature": "morowa-dziewica",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-morowa-dziewica-02",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Nie bój się mnie. Jestem tylko zmęczoną wędrowczynią. Daj mi wody i pozwól odpocząć w twojej izbie.",
+          "en": "Don't be afraid of me. I'm only a tired traveller. Give me water and let me rest in your room."
+        },
+        {
+          "voice": "creature",
+          "text": "Wejdę tylko na chwilę. Potem wszyscy w tym domu będą mogli odpocząć… na długo.",
+          "en": "I'll only come in for a moment. Afterwards everyone in this house will be able to rest… for a long time."
+        }
+      ],
+      "question": "What is the Plague Maiden really saying?",
+      "options": [
+        "Her visit will bring death to the household",
+        "She will help the family after a hard year",
+        "She needs a long rest before going on",
+        "She will leave the house before nightfall"
+      ],
+      "answer": "Her visit will bring death to the household",
+      "explanation": "She asks to come in „na chwilę”, but „wszyscy w tym domu będą mogli odpocząć… na długo” is a threat: the long rest is death.",
+      "keyPhrase": "odpocząć… na długo",
+      "glossary": [
+        {
+          "form": "wędrowczynią",
+          "base": "wędrowczyni",
+          "english": "(female) traveller"
+        },
+        {
+          "form": "izbie",
+          "base": "izba",
+          "english": "room (in a cottage)"
+        },
+        {
+          "form": "odpocząć",
+          "base": "odpoczywać / odpocząć",
+          "english": "to rest"
+        }
+      ],
+      "tags": [
+        "danger",
+        "village"
+      ],
+      "difficulty": 2,
+      "creature": "morowa-dziewica",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-morowa-dziewica-03",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "We wsi za rzeką nikt mnie nie wpuścił. Wszystkie drzwi zamknięte, a na każdych drzwiach krzyż narysowany kredą.",
+          "en": "In the village beyond the river nobody let me in. Every door shut, and on every door a cross drawn in chalk."
+        },
+        {
+          "voice": "creature",
+          "text": "Stałam pod tą wsią trzy dni i trzy noce. W końcu poszłam dalej.",
+          "en": "I stood outside that village for three days and three nights. In the end I moved on."
+        }
+      ],
+      "question": "Why did the Plague Maiden move on?",
+      "options": [
+        "The villagers kept her out with shut, marked doors",
+        "There was no one left alive in the village",
+        "She was waiting for an invitation that came too late",
+        "The priest drove her away with holy water"
+      ],
+      "answer": "The villagers kept her out with shut, marked doors",
+      "explanation": "„nikt mnie nie wpuścił”: every door was „zamknięte” with a „krzyż narysowany kredą”. Locked out, she gave up after three days.",
+      "keyPhrase": "nikt mnie nie wpuścił",
+      "glossary": [
+        {
+          "form": "wpuścił",
+          "base": "wpuszczać / wpuścić",
+          "english": "to let in"
+        },
+        {
+          "form": "narysowany",
+          "base": "rysować / narysować",
+          "english": "to draw"
+        },
+        {
+          "form": "kredą",
+          "base": "kreda",
+          "english": "chalk"
+        }
+      ],
+      "tags": [
+        "village",
+        "faith",
+        "danger"
+      ],
+      "difficulty": 2,
+      "creature": "morowa-dziewica",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-morowa-dziewica-04",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Kowal powiedział mi, że jestem piękna. Że jeszcze nigdy nie widział takiej chusty.",
+          "en": "The blacksmith told me I was beautiful. That he had never seen such a kerchief."
+        },
+        {
+          "voice": "creature",
+          "text": "A drżał przy tym jak liść i patrzył w ziemię. Biedny kowal.",
+          "en": "And all the while he trembled like a leaf and stared at the ground. Poor blacksmith."
+        }
+      ],
+      "question": "How did the blacksmith really feel?",
+      "options": [
+        "Terrified, flattering her out of fear",
+        "Charmed by her beauty",
+        "Angry that she had come to the village",
+        "Curious about where her kerchief came from"
+      ],
+      "answer": "Terrified, flattering her out of fear",
+      "explanation": "His compliments say one thing, but he „drżał przy tym jak liść” (trembled like a leaf) and „patrzył w ziemię” (stared at the ground): fear, not admiration.",
+      "keyPhrase": "drżał przy tym jak liść",
+      "glossary": [
+        {
+          "form": "chusty",
+          "base": "chusta",
+          "english": "kerchief, shawl"
+        },
+        {
+          "form": "drżał",
+          "base": "drżeć",
+          "english": "to tremble"
+        },
+        {
+          "form": "liść",
+          "base": "liść",
+          "english": "leaf"
+        }
+      ],
+      "tags": [
+        "feelings",
+        "village"
+      ],
+      "difficulty": 3,
+      "creature": "morowa-dziewica",
+      "reviewed": false
+    },
+    {
+      "id": "a1-l-cr-morowa-dziewica-05",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Ta, która mnie wezwała, mieszka na końcu wsi. Od lat nie odzywa się do sąsiadów.",
+          "en": "The one who called me lives at the end of the village. For years she hasn't spoken to her neighbours."
+        },
+        {
+          "voice": "creature",
+          "text": "Pokłócili się o kawałek łąki. Teraz chce, żebym to ja do nich poszła.",
+          "en": "They fell out over a piece of meadow. Now she wants me to be the one who goes to them."
+        }
+      ],
+      "question": "Who called the Plague Maiden, and why?",
+      "options": [
+        "A woman feuding with her neighbours, out of revenge",
+        "A sick neighbour, hoping to be cured",
+        "The village head, to settle a quarrel over land",
+        "A lonely widow, wanting company"
+      ],
+      "answer": "A woman feuding with her neighbours, out of revenge",
+      "explanation": "She lives „na końcu wsi”, hasn't spoken to her neighbours for years after a quarrel „o kawałek łąki”, and now wants the plague to go to them: revenge.",
+      "keyPhrase": "Teraz chce, żebym to ja do nich poszła",
+      "glossary": [
+        {
+          "form": "wezwała",
+          "base": "wzywać / wezwać",
+          "english": "to summon, call"
+        },
+        {
+          "form": "odzywa się",
+          "base": "odzywać się / odezwać się",
+          "english": "to speak (to someone)"
+        },
+        {
+          "form": "Pokłócili się",
+          "base": "kłócić się / pokłócić się",
+          "english": "to quarrel"
+        },
+        {
+          "form": "łąki",
+          "base": "łąka",
+          "english": "meadow"
+        }
+      ],
+      "tags": [
+        "village",
+        "rumour",
+        "feelings"
+      ],
+      "difficulty": 3,
+      "creature": "morowa-dziewica",
+      "reviewed": false
     }
   ]
 }
