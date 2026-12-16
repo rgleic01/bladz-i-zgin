@@ -379,3 +379,58 @@ describe("party battles (Jan, placeholder)", () => {
     for (const [name, rate] of Object.entries(rates)) expect(rate.withJan, name).toBeGreaterThanOrEqual(rate.alone);
   });
 });
+
+/*
+ * Area 2 (Bagna): tuned for the hero AND Jan (docs/plans/party-battles.md). The player reaches the
+ * swamp at about level 4 in village shop gear; the Wodnik is meant for about level 5.
+ */
+const partyNaive: Strategy = (battle) => {
+  const low = battle.party.find((member) => !member.out && member.hp < member.maxHp * 0.3);
+  if (low && battle.itemCount("ziola") > 0) return { kind: "item", itemId: "ziola", target: low.id };
+  return { kind: "attack", weaponId: battle.weapons[0].id, target: battle.enemies.findIndex((enemy) => enemy.alive) };
+};
+
+const shopGearAt =
+  (levelIndex: number): Character =>
+  (store) => {
+    level3ShopGear(store);
+    store.update((state) => {
+      state.player.xp = LEVELS[levelIndex].xp;
+      state.player.hp = 1000;
+    });
+  };
+
+describe("Area 2 balance (hero + Jan)", () => {
+  const level4 = shopGearAt(3);
+  const level5 = shopGearAt(4);
+  const rate = (enemyId: string, character: Character) => ({
+    naive: winRate(enemyId, partyNaive, character, undefined, ["jan"]),
+    smart: winRate(enemyId, partySmart, character, undefined, ["jan"]),
+    smartAlone: winRate(enemyId, partySmart, character),
+  });
+  const ordinary = ["topielica", "zmija-bagienna", "blotnik", "stary-utopiec", "roj-ognikow"];
+  const rates = Object.fromEntries(ordinary.map((id) => [id, rate(id, level4)]));
+  const wodnik = { "L4 shop": rate("boss-wodnik", level4), "L5 shop": rate("boss-wodnik", level5) };
+
+  it("prints the current win rates", () => {
+    console.table({ ...rates, ...Object.fromEntries(Object.entries(wodnik).map(([k, v]) => [`wodnik ${k}`, v])) });
+  });
+
+  it("ordinary swamp fights are won by a party that uses weaknesses", () => {
+    // Measured 2026-12-16 (L4 shop gear + Jan; naive / smart): topielica 0.61/1, żmije 0.84/0.94, błotnik 0.32/1,
+    // stary utopiec 1/1 (the axe is his weakness, like the leszy's), ogniki 1/0.97.
+    for (const [id, r] of Object.entries(rates)) expect(Math.max(r.naive, r.smart), id).toBeGreaterThanOrEqual(0.85);
+  });
+
+  it("just attacking loses some swamp fights (the topielica and the błotnik punish it)", () => {
+    expect(rates.topielica.naive).toBeLessThanOrEqual(0.8);
+    expect(rates.blotnik.naive).toBeLessThanOrEqual(0.6);
+  });
+
+  it("the Wodnik is a real fight for the party at level 5, and a wall alone", () => {
+    const best = Math.max(wodnik["L5 shop"].naive, wodnik["L5 shop"].smart);
+    expect(best).toBeGreaterThanOrEqual(0.4);
+    expect(best).toBeLessThanOrEqual(0.8);
+    expect(wodnik["L5 shop"].smartAlone).toBeLessThanOrEqual(0.1);
+  });
+});

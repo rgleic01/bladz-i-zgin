@@ -19,9 +19,9 @@ class MemoryStorage implements KeyValueStorage {
 const newStore = () => new GameStore(new MemoryStorage(), () => 1);
 
 describe("battle content", () => {
-  it("has 3 enemies and a boss for Area 1, all with sprites and weaknesses", () => {
+  it("has enemies and a boss for each built area, all with sprites and weaknesses", () => {
     const enemies = [...enemyById.values()];
-    expect(enemies.filter((enemy) => enemy.boss)).toHaveLength(1);
+    expect(enemies.filter((enemy) => enemy.boss).map((enemy) => enemy.id)).toEqual(["boss-wodnik", "boss-leszy"]);
     expect(enemies.filter((enemy) => !enemy.boss).length).toBeGreaterThanOrEqual(3);
     for (const enemy of enemies) expect(enemy.weaknesses.length).toBeGreaterThan(0);
   });
