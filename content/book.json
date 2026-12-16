@@ -33,47 +33,172 @@
       "spellTag": "tag for spells in the battle skill list"
     }
   },
-  "reviewed": false,
+  "reviewed": true,
   "labels": {
-    "title": "TODO_PL",
-    "spells": "TODO_PL",
-    "progress": "TODO_PL",
-    "unlocked": "TODO_PL",
-    "newWord": "TODO_PL",
-    "practise": "TODO_PL",
-    "locked": "TODO_PL",
-    "spellTag": "TODO_PL"
+    "title": "Księga Słów",
+    "spells": "Zaklęcia",
+    "progress": "{n}/{total}",
+    "unlocked": "Wszystkie słowa zapisane. Nowe zaklęcie!",
+    "newWord": "Nowe słowo w Księdze",
+    "practise": "Ćwicz te słowa",
+    "locked": "Jeszcze nie znasz wszystkich słów",
+    "spellTag": "Zaklęcie"
   },
   "sets": [
     {
       "id": "a1-set-1",
       "area": 1,
-      "name": "TODO_PL",
-      "nameEn": "TODO_EN",
-      "words": ["TODO_PL", "TODO_PL", "TODO_PL", "TODO_PL", "TODO_PL"],
+      "name": "Ogień",
+      "nameEn": "Fire",
+      "words": [
+        "ogień",
+        "pochodnia",
+        "ognisko",
+        "płonąć",
+        "węgiel",
+        "gasnąć / zgasnąć",
+        "żarzyć się"
+      ],
       "spell": {
         "id": "a1-spell-1",
-        "name": "TODO_PL",
-        "nameEn": "TODO_EN",
+        "name": "Słowo ognia",
+        "nameEn": "Word of Fire",
         "kind": "skill",
-        "skill": { "type": "ogien", "power": 7, "cost": 3, "shieldHits": 2 },
-        "lore": "TODO_PL"
+        "skill": {
+          "type": "ogien",
+          "power": 7,
+          "cost": 3,
+          "shieldHits": 2
+        },
+        "lore": "Kto zna wszystkie imiona ognia, ten może go zawołać. Płomień przychodzi na jedno słowo i parzy każdego, kto stanie mu na drodze."
       }
     },
     {
       "id": "a1-set-2",
       "area": 1,
-      "name": "TODO_PL",
-      "nameEn": "TODO_EN",
-      "words": ["TODO_PL", "TODO_PL", "TODO_PL", "TODO_PL", "TODO_PL"],
+      "name": "Świt",
+      "nameEn": "Dawn",
+      "words": [
+        "świt",
+        "pianie koguta",
+        "wschodzić / wzejść",
+        "jasny",
+        "świeca",
+        "światełko"
+      ],
       "spell": {
         "id": "a1-spell-2",
-        "name": "TODO_PL",
-        "nameEn": "TODO_EN",
+        "name": "Blask świtu",
+        "nameEn": "Light of Dawn",
+        "kind": "skill",
+        "skill": { "type": "swiatlo", "power": 6, "cost": 2 },
+        "lore": "Nocne strachy uciekają, kiedy pieje kogut i wschodzi słońce. To słowo przynosi świt na jedną chwilę, nawet o północy."
+      }
+    },
+    {
+      "id": "a1-set-3",
+      "area": 1,
+      "name": "Żelazo",
+      "nameEn": "Iron",
+      "words": [
+        "żelazo",
+        "kowal",
+        "kowadło",
+        "podkowa",
+        "ostrzyć / naostrzyć",
+        "siekiera",
+        "młot"
+      ],
+      "spell": {
+        "id": "a1-spell-3",
+        "name": "Zimne żelazo",
+        "nameEn": "Cold Iron",
+        "kind": "skill",
+        "skill": { "type": "zelazo", "power": 9, "cost": 3 },
+        "lore": "Zło boi się żelaza, które wyszło spod młota kowala. To słowo uderza jak młot o kowadło."
+      }
+    },
+    {
+      "id": "a1-set-4",
+      "area": 1,
+      "name": "Umarli",
+      "nameEn": "The Dead",
+      "words": [
+        "grób",
+        "cmentarz",
+        "pogrzeb",
+        "chować / pochować",
+        "krzyż",
+        "dusza",
+        "trumna"
+      ],
+      "spell": {
+        "id": "a1-spell-4",
+        "name": "Wieczny odpoczynek",
+        "nameEn": "Eternal Rest",
+        "kind": "skill",
+        "skill": { "type": "srebro", "power": 4, "cost": 3, "hits": 2 },
+        "lore": "Słowa, które mówi się nad grobem, odsyłają zmarłych tam, gdzie ich miejsce. Upiory nie znoszą ich dźwięku."
+      }
+    },
+    {
+      "id": "a1-set-5",
+      "area": 1,
+      "name": "Las",
+      "nameEn": "The Forest",
+      "words": [
+        "dąb",
+        "pień",
+        "kora",
+        "polana",
+        "ścieżka",
+        "paproć",
+        "brzoza"
+      ],
+      "spell": {
+        "id": "a1-spell-5",
+        "name": "Szept puszczy",
+        "nameEn": "Whisper of the Forest",
         "kind": "passive",
-        "bonus": { "maxHp": 4 },
-        "lore": "TODO_PL"
+        "bonus": {
+          "speed": 1
+        },
+        "lore": "Kto zna mowę lasu, tego las nie zwodzi. Ścieżki prowadzą prosto, a nogi same niosą."
+      }
+    },
+    {
+      "id": "a1-set-6",
+      "area": 1,
+      "name": "Dom",
+      "nameEn": "Home",
+      "words": [
+        "chata",
+        "izba",
+        "piec",
+        "próg",
+        "okiennica",
+        "ława",
+        "bochenek"
+      ],
+      "spell": {
+        "id": "a1-spell-6",
+        "name": "Ciepło domu",
+        "nameEn": "Warmth of Home",
+        "kind": "passive",
+        "bonus": {
+          "maxHp": 4
+        },
+        "lore": "Kto pamięta słowa domu, ten ma dokąd wracać. Ta pamięć grzeje jak piec w zimową noc i dodaje sił."
       }
     }
+  ],
+  "_notes": [
+    "Written for review. Four skills (one per element) and two passives.",
+    "Numbers set by Claude (2026-12-16): Ogień 7/cost 3/2 shield points per hit; Świt 6/cost 2; Żelazo 9/cost 3; Umarli 2 hits of 4/cost 3; Las speed +1; Dom maxHp +4. Checked by balance.test.ts.",
+    "„Szept puszczy” is suggested as +speed; switch it to maxHp if speed upsets the leszy balance test (the spec warns only about defence).",
+    "Water and bog words (bagno, strumień, bród, trzcina, staw, tonąć / utonąć) are left out on purpose, to give Area 2 (Bagna) a strong set of its own.",
+    "„Wieczny odpoczynek” echoes the prayer for the dead („Wieczny odpoczynek racz im dać, Panie”). Its element is a suggestion: srebro (silver against the undead); swiatlo would also fit.",
+    "„Ciepło domu” is quietly ironic: the hero has no memory of a home. Intended.",
+    "Weakest set by gloss count: „Świt” (świt is glossed 8×, but świeca, jasny and wschodzić / wzejść only once each). All are reviewable in the parish school."
   ]
 }

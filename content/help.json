@@ -27,8 +27,10 @@
         { "keys": "E / Spacja", "text": "Rozmowa, podnoszenie rzeczy, odpoczynek przy kapliczce", "en": "Talk, pick things up, rest at a shrine" },
         { "keys": "Q", "text": "Dziennik zadań", "en": "Quest log" },
         { "keys": "I", "text": "Ekwipunek", "en": "Inventory" },
+        { "keys": "L", "text": "List od matki", "en": "Your mother's letter" },
+        { "keys": "K", "text": "Księga Słów", "en": "The Book of Words" },
         { "keys": "H", "text": "Pomoc", "en": "This help" },
-        { "keys": "M", "text": "Wyciszenie dźwięku", "en": "Mute or unmute sound", "_note": "New, not yet reviewed." },
+        { "keys": "M", "text": "Włączanie i wyłączanie dźwięku", "en": "Sound on or off" },
         { "keys": "Esc", "text": "Zamknięcie okna", "en": "Close a window" }
       ]
     },
@@ -41,6 +43,7 @@
         { "text": "Ludzie mówią, a tekst jest ukryty. Najpierw słuchaj; tekst możesz odsłonić, jeśli utkniesz.", "en": "People speak and the text is hidden. Listen first; you can reveal the text if you get stuck." },
         { "text": "Wskazówki trzeba zapamiętać i odnaleźć miejsce na mapie. Kto nie odsłoni tekstu i nie pobłądzi, dostaje premię.", "en": "Remember the directions and find the place on the map. No revealed text and no wrong turns earn a bonus." },
         { "text": "Zadania dają najwięcej groszy, doświadczenia i dobrego sprzętu.", "en": "Quests give the most grosze, experience and good gear." },
+        { "text": "Każde dobrze poznane słowo odsłania kawałek listu i trafia do Księgi Słów. Pełny zestaw słów daje nowe zaklęcie.", "en": "Every word you learn well reveals part of the letter and goes into the Book of Words. A full set of words gives a new spell." },
         { "text": "W szkole parafialnej przy kamiennym kościele bakałarz pozwala powtórzyć każde ćwiczenie: słuchanie, słownictwo, gramatykę i czytanie.", "en": "In the parish school by the stone church, the bakałarz lets you replay any activity: listening, vocabulary, grammar and reading." }
       ]
     },

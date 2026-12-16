@@ -4,6 +4,7 @@
     "Music tracks arrange a tune from content/music/tunes.json: each pass plays the whole tune once in one voice, then restBeats of drone only. Voices: fiddle, lowstrings, flute. Notes are scientific pitch names (G2, Eb3).",
     "drum.hits: [beat within the bar, strength 0–1]. Fermatas in the tune are held longer, so drums suit tunes without fermatas mid-way.",
     "Ambience tracks are layers of synthesized sound: wind, birds, owl, drips, bell. perMinute is an average; times are drawn from a fixed seed, so a render is repeatable.",
+    "labels.volume: tooltip of the music volume slider in the header (not yet reviewed).",
     "maps: what plays on each Tiled map (key = map file name). battle: the default battle track, and per-enemy overrides (bosses). volume: the mix; duck = music and ambience level while a voiced line plays (listening first)."
   ],
   "tracks": {
@@ -86,5 +87,6 @@
     "default": "a1-battle",
     "enemies": { "boss-leszy": "a1-boss" }
   },
-  "volume": { "music": 0.45, "ambience": 0.6, "duck": 0.3 }
+  "volume": { "music": 0.45, "ambience": 0.6, "duck": 0.3 },
+  "labels": { "volume": "Głośność muzyki" }
 }

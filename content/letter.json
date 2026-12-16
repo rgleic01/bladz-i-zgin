@@ -35,28 +35,180 @@
       "lineEn": "button or hint for showing a fully clear line in English (a setting, default on)"
     }
   },
-  "reviewed": false,
+  "reviewed": true,
   "item": "list-matki",
-  "itemName": "TODO_PL",
-  "itemDescription": "TODO_PL",
+  "itemName": "List od matki",
+  "itemDescription": "List po polsku, który dotarł do ciebie za granicą; jeszcze nie umiesz go przeczytać.",
   "frameShare": 0.5,
   "labels": {
-    "title": "TODO_PL",
-    "percent": "TODO_PL",
-    "read": "TODO_PL",
-    "toast": "TODO_PL",
-    "hint": "TODO_PL",
-    "lineEn": "TODO_PL"
+    "title": "List od matki",
+    "percent": "List: {n}%",
+    "read": "Czytaj list",
+    "toast": "Słowo w liście stało się wyraźne.",
+    "hint": "Kliknij wyraźne słowo, żeby zobaczyć, co znaczy.",
+    "lineEn": "Pokazuj tłumaczenie odczytanych zdań"
   },
   "lines": [
-    { "id": "l01", "text": "Wróć do domu, zanim…", "en": "Come home, before…", "given": true },
-    { "id": "l02", "text": "TODO_PL", "en": "TODO_EN" },
-    { "id": "l03", "text": "TODO_PL", "en": "TODO_EN" },
-    { "id": "l14", "text": "TODO_PL", "en": "TODO_EN", "lockedUntil": "a4-letter-turns" },
-    { "id": "l15", "text": "TODO_PL … synku", "en": "TODO_EN" }
+    {
+      "id": "l01",
+      "text": "Wróć do domu, zanim…",
+      "en": "Come home, before…",
+      "given": true
+    },
+    {
+      "id": "l02",
+      "text": "Piszę po tylu latach, bo dłużej nie mogę milczeć.",
+      "en": "I'm writing after so many years, because I can't stay silent any longer."
+    },
+    {
+      "id": "l03",
+      "text": "Co noc zrywam się ze snu z twoim imieniem na ustach.",
+      "en": "Every night I start awake with your name on my lips."
+    },
+    {
+      "id": "l04",
+      "text": "Wiem, że mnie nie pamiętasz. Byłeś za mały, kiedy cię oddałam.",
+      "en": "I know you don't remember me. You were too little when I gave you away."
+    },
+    {
+      "id": "l05",
+      "text": "Nie było dnia, żebym tego nie żałowała.",
+      "en": "There hasn't been a day when I didn't regret it."
+    },
+    {
+      "id": "l06",
+      "text": "Zrobiłam to, żeby cię ocalić.",
+      "en": "I did it to save you."
+    },
+    {
+      "id": "l07",
+      "text": "W domu wciąż pachnie lipą i dymem z pieca.",
+      "en": "At home it still smells of linden and of smoke from the stove."
+    },
+    {
+      "id": "l08",
+      "text": "Ale nad doliną wisi teraz mgła i ludzie zapominają słowa.",
+      "en": "But now a mist hangs over the valley, and people are forgetting words."
+    },
+    {
+      "id": "l09",
+      "text": "Nawet zmarli nie mogą zasnąć, bo nikt nie wymawia ich imion.",
+      "en": "Even the dead cannot fall asleep, because no one speaks their names."
+    },
+    {
+      "id": "l10",
+      "text": "Tylko ty możesz to przerwać: ciebie mgła się nie ima.",
+      "en": "Only you can stop it: the mist has no hold on you."
+    },
+    {
+      "id": "l11",
+      "text": "Nikomu nie mów, dokąd jedziesz. Nie ufaj obcym.",
+      "en": "Tell no one where you are going. Don't trust strangers."
+    },
+    {
+      "id": "l12",
+      "text": "Podróż jest już opłacona.",
+      "en": "Your journey is already paid for."
+    },
+    {
+      "id": "l13",
+      "text": "Wiem, że mowa przodków jest ci obca, ale słowa same cię odnajdą.",
+      "en": "I know the language of your ancestors is foreign to you, but the words will find you on their own."
+    },
+    {
+      "id": "l14",
+      "text": "Zamek czeka na ciebie, a jego pan dotrzymuje umów.",
+      "en": "The castle is waiting for you, and its lord keeps his bargains.",
+      "lockedUntil": "a4-letter-turns"
+    },
+    {
+      "id": "l15",
+      "text": "Należysz do niego od dnia swoich narodzin.",
+      "en": "You have belonged to him since the day you were born.",
+      "lockedUntil": "a4-letter-turns"
+    },
+    {
+      "id": "l16",
+      "text": "Nie zwlekaj. Czekam na ciebie przy bramie, synku.",
+      "en": "Do not delay. I am waiting for you at the gate, my son."
+    }
   ],
-  "words": {},
-  "areas": {},
+  "words": {
+    "Piszę": "pisać / napisać",
+    "zrywam": "zrywać się / zerwać się",
+    "snu": "sen",
+    "imieniem": "imię",
+    "ustach": "usta",
+    "pamiętasz": "pamiętać",
+    "oddałam": "oddawać / oddać",
+    "żałowała": "żałować",
+    "ocalić": "ocalać / ocalić",
+    "dymem": "dym",
+    "doliną": "dolina",
+    "mgła": "mgła",
+    "zapominają": "zapominać / zapomnieć",
+    "wymawia": "wymawiać / wymówić",
+    "imion": "imię",
+    "przerwać": "przerywać / przerwać",
+    "ima": "imać się",
+    "ufaj": "ufać / zaufać",
+    "obcym": "obcy",
+    "Podróż": "podróż",
+    "opłacona": "opłacać / opłacić",
+    "mowa": "mowa",
+    "przodków": "przodek",
+    "obca": "obcy",
+    "odnajdą": "odnajdywać / odnaleźć",
+    "Zamek": "zamek",
+    "dotrzymuje": "dotrzymywać / dotrzymać",
+    "umów": "umowa",
+    "narodzin": "narodziny",
+    "zwlekaj": "zwlekać",
+    "synku": "syn"
+  },
+  "areas": {
+    "zrywać się / zerwać się": 1,
+    "oddawać / oddać": 1,
+    "żałować": 1,
+    "mgła": 1,
+    "zapominać / zapomnieć": 1,
+    "obcy": 1,
+    "przodek": 1,
+    "zamek": 1,
+    "sen": 2,
+    "imię": 2,
+    "usta": 2,
+    "pamiętać": 2,
+    "dym": 2,
+    "odnajdywać / odnaleźć": 2,
+    "dolina": 2,
+    "wymawiać / wymówić": 3,
+    "ufać / zaufać": 3,
+    "opłacać / opłacić": 3,
+    "przerywać / przerwać": 3,
+    "pisać / napisać": 4,
+    "podróż": 4,
+    "umowa": 4,
+    "ocalać / ocalić": 5,
+    "mowa": 5,
+    "dotrzymywać / dotrzymać": 5,
+    "imać się": 6,
+    "narodziny": 6,
+    "zwlekać": 6,
+    "syn": 6
+  },
   "finale": "synku",
-  "signature": "Twoja matka"
+  "signature": "Twoja matka",
+  "_notes": [
+    "Written for review. Every line was checked for natural, correct Polish; the points below are judgment calls for Rob.",
+    "Planted oddities for a re-read: the only 'memory' of home is generic (linden, stove smoke); the mother writes in Polish to a son she knows can't read it (l13); a poor widow has already paid for his journey (l12); she tells him to trust no one (l11), which keeps him from being warned.",
+    "Locked lines (l14, l15) are the bait reveal. After them, l16's „Czekam na ciebie” echoes l14's „Zamek czeka na ciebie”: the 'mother' and the castle speak with one voice.",
+    "„zapominają słowa”: zapominać takes the accusative or the genitive (zapominają słów); both are correct, the accusative is more natural in speech.",
+    "„ciebie mgła się nie ima” (the mist has no hold on you): the idiom „nie imać się kogoś” is literary/old-fashioned, chosen on purpose as a lower-C1 word for Area 6.",
+    "Single-form lemmas: „pamiętać” (zapamiętać means 'to memorise', not its perfective here), „zwlekać”, „imać się”. Plural-only nouns use their nominative plural: „usta”, „narodziny”.",
+    "„opłacona” (a participle) is mapped to its verb, „opłacać / opłacić”.",
+    "Area spread of the 29 key lemmas: Area 1: 8 (28%), Area 2: 7, Area 3: 4, Area 4: 3, Area 5: 3, Area 6: 4 (incl. „syn”). Areas 2–6 lemmas become requirements for those areas' glossaries.",
+    "Common words that Area 1 doesn't gloss (dom, czekać, wiedzieć, słowo…) are left as frame words on purpose.",
+    "UI: „Kliknij” in the hint assumes a mouse; use „Dotknij” if the game targets touch screens."
+  ]
 }

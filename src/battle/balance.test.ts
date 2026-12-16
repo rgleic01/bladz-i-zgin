@@ -4,6 +4,8 @@ import { LEVELS } from "../progression/content";
 import { GameStore, type KeyValueStorage } from "../state/GameStore";
 import { Battle, type AttackDef, type BattleSetup, type PlayerAction, type Rng } from "./engine";
 import { buildBattleSetup, ensureStarterKit } from "./session";
+import { bookSets, spellBonus, unlockedSkills } from "../codex/book";
+import { newSave } from "../state/save";
 
 /*
  * Balance guard: simulates each Area 1 fight many times with a fresh level-1
@@ -231,20 +233,28 @@ describe("upiór (your corpse) grows with you", () => {
 });
 
 /*
- * Księga Słów spells (src/codex/book.ts). The real book has no filled-in sets yet, so this
- * uses plausible Area 1 spells: a fire skill that takes 2 shield points per hit, and a +4 max HP passive.
- * They should help, not trivialise the leszy.
- * Measured 2026-12-16 (level 3, quest axe; best strategy): no spells 0.47; + this set 0.72.
+ * Księga Słów spells (src/codex/book.ts): every Area 1 set in content/book.json complete, so
+ * changing a spell there reruns this check. They should help, not trivialise the leszy.
+ * Measured 2026-12-16 (level 3, quest axe; best strategy): no spells 0.47; with the six reviewed Area 1 spells 0.72.
  * Defence is subtracted from every hit, so it is very strong: a +1 defence passive alone took the
  * same fight to 0.92. Keep Area 1 passives off defence (or retune) unless this test says otherwise.
  */
-const AREA1_SPELLS: AttackDef[] = [{ id: "test-slowo-ognia", name: "Spell", type: "ogien", power: 7, cost: 3, shieldHits: 2 }];
-const AREA1_PASSIVE_MAX_HP = 4;
+const AREA1_SETS = bookSets.filter((set) => set.area === 1);
+const allArea1Inscribed = (() => {
+  const save = newSave(0);
+  for (const set of AREA1_SETS) for (const lemma of set.words) save.codex.inscribed[lemma] = 1;
+  return save;
+})();
+const AREA1_SPELLS: AttackDef[] = unlockedSkills(allArea1Inscribed, AREA1_SETS);
+const AREA1_BONUS = spellBonus(allArea1Inscribed, AREA1_SETS);
 
 const withArea1Spells = (setup: BattleSetup): void => {
   setup.player.skills.push(...AREA1_SPELLS);
-  setup.player.maxHp += AREA1_PASSIVE_MAX_HP;
-  setup.player.hp += AREA1_PASSIVE_MAX_HP;
+  setup.player.maxHp += AREA1_BONUS.maxHp;
+  setup.player.hp += AREA1_BONUS.maxHp;
+  setup.player.attack += AREA1_BONUS.attack;
+  setup.player.defence += AREA1_BONUS.defence;
+  setup.player.speed += AREA1_BONUS.speed;
 };
 
 /** smart, but casts a spell on a known weakness whenever there is energy for it. */

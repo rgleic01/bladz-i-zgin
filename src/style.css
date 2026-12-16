@@ -577,3 +577,6 @@ body.world-mode #quest-list,
 body.world-mode .map-note {
   display: none;
 }
+
+.volume-control { display: inline-flex; align-items: center; gap: 6px; color: var(--muted, #b8c7c4); }
+.volume-control input { width: 90px; accent-color: #e8a417; cursor: pointer; }

@@ -17,7 +17,11 @@ export type SoundContent = {
   maps: Record<string, Want>;
   battle: { default: string; enemies: Record<string, string> };
   volume: { music: number; ambience: number; duck: number };
+  labels: { volume: string };
 };
+
+/** Starting music volume (the mix in sound.json was too loud at full). */
+export const DEFAULT_VOLUME = 0.5;
 
 export const soundContent = soundJson as unknown as SoundContent;
 
@@ -50,6 +54,8 @@ class SoundDirector {
   private speaking = new Set<symbol>();
   private unduckTimer?: ReturnType<typeof setTimeout>;
   private muted = false;
+  /** The player's music + ambience volume, 0–1 (the slider in the header). Voices are not affected. */
+  private volume = DEFAULT_VOLUME;
 
   /** Call from the first user gesture: creates the audio context and starts what is wanted. */
   unlock(): void {
@@ -126,8 +132,17 @@ class SoundDirector {
     return this.muted;
   }
 
+  setVolume(volume: number): void {
+    this.volume = Math.min(1, Math.max(0, Number.isFinite(volume) ? volume : DEFAULT_VOLUME));
+    this.rampBuses();
+  }
+
+  getVolume(): number {
+    return this.volume;
+  }
+
   private level(layer: Layer): number {
-    return soundContent.volume[layer] * (this.speaking.size ? soundContent.volume.duck : 1);
+    return soundContent.volume[layer] * this.volume * (this.speaking.size ? soundContent.volume.duck : 1);
   }
 
   private rampBuses(): void {
