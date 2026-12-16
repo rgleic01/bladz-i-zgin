@@ -1,0 +1,60 @@
+{
+  "_spec": {
+    "what": "The letter the player carries from the first minute (WORLD_PLAN v2 §2.3, §5.2). Signed „Twoja matka”, written by the castle as bait. Plan: docs/plans/letter-and-book.md §2. Not loaded by the game yet.",
+    "needed_from_rob": [
+      "1. lines: the letter text, 100–140 words in total, split into ~12–16 lines (about one sentence each). Polish, reviewed.",
+      "2. lines[].en: an English translation of every line (shown when a fully revealed line is tapped, if Rob agrees).",
+      "3. words: every KEY word, as it appears in the text → its lemma, spelled exactly like the glossary 'base' that teaches it (aspect pairs as 'ipf / pf', lowercase). Aim for ~40–60 key words.",
+      "4. areas: each key lemma → the area (1–6) whose content will gloss it. Area 1 lemmas must already be in docs/plans/area1-lemmas.txt. Lemmas for Areas 2–6 become requirements for those areas' content.",
+      "5. lockedUntil: which line(s) turn the letter into bait (Area 4). They stay blurred until that story flag is set.",
+      "6. item: the item's Polish name and a one-sentence description (goes into items.json as kind 'key').",
+      "7. labels: the Polish UI strings listed below."
+    ],
+    "constraints": [
+      "Line 1 is given (readable from the start): „Wróć do domu, zanim…” (WORLD_PLAN §2.2). Exactly one line has given: true.",
+      "Reads like a mother's longing up to Area 4; the locked line(s) reveal the bait, e.g. „Zamek czeka na ciebie.” (WORLD_PLAN §2.3).",
+      "The letter never contains „Mieszko”. Its last word is „synku”; it clears last (finale), after every other word.",
+      "Key-word lemmas spread over all six areas, ending with lower-C1 words. Rough guide: Area 1 ~25%, fewer in each later area, but every area has some.",
+      "Frame words (every word not in 'words') need no lemma. A frame word shows once at least frameShare (rounded up) of its line's key words are shown.",
+      "Every line except the given one has at least one key word. Every form in 'words' occurs in a line's text (case-insensitive, whole word).",
+      "The letter addresses the player as a son (masculine forms are fine here). Natural Polish, „…” quotes, correct diacritics."
+    ],
+    "code_assumes": [
+      "A word is a run of letters (\\p{L}+); punctuation and spaces are kept as typed. Forms match case-insensitively.",
+      "A key word shows when its lemma is in save.codex.inscribed (reached word-mastery level 4 once) and its line isn't locked.",
+      "If the same form appears in two lines, the 'words' entry is shared; use different forms or tell Claude if one form needs two lemmas.",
+      "Percent = shown word tokens / all word tokens, rounded down; 100 only once the finale is shown."
+    ],
+    "labels": {
+      "title": "panel heading, e.g. the letter's name",
+      "percent": "the inventory/panel line showing progress; '{n}' is replaced by the number (e.g. 'List: {n}%')",
+      "read": "the inventory button that opens the letter",
+      "toast": "short line shown when a word in the letter clears",
+      "hint": "one line under the letter: tap a clear word to see what it means",
+      "lineEn": "button or hint for showing a fully clear line in English (only if Rob agrees)"
+    }
+  },
+  "reviewed": false,
+  "item": "list-matki",
+  "itemName": "TODO_PL",
+  "itemDescription": "TODO_PL",
+  "frameShare": 0.5,
+  "labels": {
+    "title": "TODO_PL",
+    "percent": "TODO_PL",
+    "read": "TODO_PL",
+    "toast": "TODO_PL",
+    "hint": "TODO_PL",
+    "lineEn": "TODO_PL"
+  },
+  "lines": [
+    { "id": "l01", "text": "Wróć do domu, zanim…", "en": "Come home, before…", "given": true },
+    { "id": "l02", "text": "TODO_PL", "en": "TODO_EN" },
+    { "id": "l03", "text": "TODO_PL", "en": "TODO_EN" },
+    { "id": "l14", "text": "TODO_PL", "en": "TODO_EN", "lockedUntil": "a4-letter-turns" },
+    { "id": "l15", "text": "TODO_PL … synku", "en": "TODO_EN" }
+  ],
+  "words": {},
+  "areas": {},
+  "finale": "synku"
+}

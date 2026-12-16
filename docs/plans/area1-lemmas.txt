@@ -1,0 +1,870 @@
+# Area 1 glossary lemmas (save-key spelling), English, times glossed. Generated from content/area1/*.json on 2026-12-16; regenerate if content changes.
+# Use these exact spellings in content/letter.json and content/book.json.
+(coś) już nie to / nie te	(my legs) aren't what they used to be	1
+ależ	why, but (emphatic)	1
+ani grosza	not a penny more	1
+aż	as far as; as much as	1
+bagno	marsh, bog; bog, marsh; bog	4
+bajka	fairy tale	1
+bardzo	very much	1
+bartnik	forest beekeeper; forest beekeeper (wild hives in trees)	2
+basior	male wolf, pack leader	1
+beczka	barrel	2
+bela	bolt (of cloth)	1
+belka	beam	1
+bez	without it	1
+bić / zbić	to beat	1
+bieda	poverty	1
+bieleć	to show white	1
+bielizna	linen, laundry	1
+blady	pale	1
+blady jak ściana	white as a sheet	1
+blednąć / zblednąć	to grow pale	1
+błąkać się	to wander, roam	1
+błędny ognik	will-o'-the-wisp	1
+błogosławieństwo	blessing	1
+błoto	mud	2
+bochenek	loaf	2
+boleć	to hurt	1
+boso	barefoot	1
+bosy	barefoot	1
+bór	(pine) forest	1
+brać / wziąć	to take	1
+brama	gate	1
+bród	ford; ford (shallow crossing)	3
+brzeg	bank, shore	2
+brzoza	birch	2
+brzuch	stomach, belly	1
+buchać / buchnąć	to burst out	1
+buda	kennel, doghouse	1
+budzić / obudzić	to wake	1
+burczeć	my stomach is rumbling	1
+burta	side (of a boat)	1
+burza	storm	1
+być	to be (you all, past)	1
+bydło	cattle	2
+byle	as long as	1
+bylica	mugwort	1
+całować / ucałować	to kiss	1
+chata	hut, cottage; cottage, hut	3
+chętny	willing (person), volunteer	1
+choćby	even if; even (if only)	2
+choćby nie wiem co	no matter what	1
+chodzić (komuś) o coś	he meant, he was talking about	1
+chodzić o lasce	to walk with a stick	1
+chorągiew	(church) banner	1
+chorować / zachorować	to fall ill	2
+chory	sick (person)	1
+chować / pochować	to bury	3
+chować / schować	to hide, put away; to hide, take shelter	2
+chronić	to protect	1
+chrzest	baptism	1
+chusta	shawl, headscarf; shawl; cloth, shawl; kerchief, shawl	6
+chwalić się / pochwalić się	to boast	1
+ciało	body	1
+ciasny	cramped	1
+ciągnąć / pociągnąć	to pull	1
+cichnąć / ucichnąć	to go quiet	1
+cielak	calf	1
+cienko	in a thin, high voice	1
+cieśla	carpenter	2
+ciężki	heavy (here: heavier)	1
+cmentarz	graveyard	4
+cofać się / cofnąć się	to draw back, retreat	1
+cudzy	someone else's	1
+czarownica	witch	1
+czemu	why (colloquial)	1
+czosnek	garlic	1
+czuć / poczuć	to sense, feel	1
+czyj	whose	1
+czytać z ręki	to read palms	1
+dach	roof	1
+dać się (coś zrobić)	would not let itself be (cut down)	1
+daleko	furthest	1
+dawać słowo	I give my word, honestly	1
+dawniej	in the old days, formerly	1
+dawno	long ago	1
+dąb	oaks; oak	3
+dąć / zadąć	to blow (a horn)	1
+deptać	to trample	1
+diabeł	devil	1
+dlatego	that's why	1
+dług	debt	3
+do czerwoności	red-hot	1
+do góry nogami	upside down	1
+do odwołania	until further notice	1
+dobudowywać / dobudować	to build on, add (a building)	1
+dochodzić / dojść (do czegoś)	to reach, go as far as	1
+docierać / dotrzeć	to reach, get to; to reach, get through	2
+doić / wydoić	to milk	1
+dokąd	where to; where (to)	3
+dopiero	only, not until	1
+dopisek	postscript, added note	1
+doradzać / doradzić	to advise	1
+dotykać / dotknąć	to touch	1
+dożywać / dożyć	to live to see	1
+drapać	to scratch	1
+drewno	firewood, wood	1
+drobnostka	a trifle, a small thing	1
+droga	way, road	1
+drożyzna	high prices	1
+drugi raz	a second time	1
+drwal	woodcutter	1
+drżeć	to tremble	1
+drżeć / zadrżeć	to tremble	1
+dudy	bagpipes	1
+dusić / udusić	to choke, smother	1
+dusza	soul	2
+dwoje	two (people of mixed sex)	1
+dwór	manor house	1
+dzban	jug	2
+dziać się / stać się	to happen	1
+dziad	grandfather (old word)	1
+dzielić się / podzielić się	to share	2
+dzień drogi	two days' journey	1
+dziewczę	girls (old-fashioned)	1
+dziupla	tree hollow	1
+dziurawiec	St John's wort	2
+dziurka od klucza	keyhole	1
+dzwon	bell	1
+dzwonek	(small) bell	1
+dzwonić / zadzwonić	to ring (zadzwonili na południe = the noon bell rang)	1
+fatyga	trouble, bother	1
+figura	statue, wayside figure	2
+furtka	small gate, wicket	1
+gadać	to chatter; to talk, gossip; to chatter, talk (colloquial)	3
+gadać głupstwa	he talks nonsense	1
+gałązka	twig, small branch	1
+garnek	pot	2
+garniec	an old measure, a pot of a few litres	1
+garść	handful	3
+gasnąć / zgasnąć	to go out (of a flame); to go out (of a light); to go out (of a fire)	4
+gdyby nie	if it weren't for	1
+gęsty	thick; thick, dense	2
+ginąć / zginąć	to go missing, to die; to die, perish, be lost	2
+gładki	smooth	1
+głupiec	fool	1
+gnić / zgnić	to rot	1
+gniezno	Gniezno (city)	1
+goić	to heal (a wound)	1
+gorączka	fever	2
+gospodyni	farmer's wife, mistress of the house	1
+gościniec	highway, main road	2
+gotować / ugotować	to boil, cook	1
+gotować / zagotować	to bring to the boil	1
+góra	upstairs	1
+grać w kości	to play dice	1
+grad	hail	2
+gromnica	blessed candle (lit in storms)	1
+grosz	grosz (small coin)	2
+grób	grave; tomb, grave	6
+gród	fortified settlement, stronghold	1
+grusza	pear tree	1
+grządka	garden bed	2
+grzebień	comb	1
+grzech	sin	1
+grzmot	thunder	1
+grzyb	mushrooms; mushroom	2
+gubić / zgubić	to lose	3
+gubić / zgubić drogę	to lose one's way	1
+i tak	anyway	1
+igła	needle	1
+im więcej…, tym więcej…	the more…, the more…	1
+iść (impersonal: idzie się)	one goes, the way is	1
+izba	room (in an old house); room (in a cottage)	4
+jagoda	berry, bilberry	1
+jajko	egg	1
+jakby nic	as if nothing (were happening)	1
+jarmark	fair, market; fair	2
+jasny	pale, light-coloured	1
+jedna trzecia	a third	1
+jeleń	deer, stag	1
+jesień	autumn	1
+jeść / zjeść	to eat	1
+jutro	by tomorrow	1
+kaftan	jerkin, tunic	1
+kapać	to drip	1
+kapliczka	wayside shrine	1
+kara	fine, penalty	1
+karmić / nakarmić	to feed	1
+kasza	groats, porridge; groats, kasha	2
+kaszel	cough	1
+kawałek za (czymś)	a little way past the turning	1
+kazać	to tell (someone to do something), order	1
+kijanka	washing bat (wooden paddle for beating laundry)	1
+kleszcze	tongs	1
+klękać / uklęknąć	to kneel	1
+kłaść / położyć	to put, lay	1
+kłos	ear (of grain)	1
+kłócić się / pokłócić się	to quarrel	1
+kogut	rooster	1
+kolejność	order; order, rota	2
+kołacz	wedding loaf	1
+koło	wheel; circle	2
+koło młyńskie	mill wheel	1
+kołysać	to rock, sway	1
+koniec	end	1
+kora	bark	5
+korale	(coral) bead necklace	1
+korzeń	root	1
+kosa	scythe	2
+kosz	basket	1
+koszyk	basket	2
+kościół	church	1
+kowadło	anvil	4
+kowal	blacksmith	2
+koza	goat	2
+kożuch	sheepskin coat	1
+kraniec	edge, end	1
+kraść / ukraść	to steal	1
+krążyć	to circle	1
+kreda	chalk	1
+kręcić się	to spin, whirl	1
+kroić	to cut, slice	1
+krok	step	1
+kropić / pokropić	to sprinkle	1
+kropidło	holy-water sprinkler	1
+kropla	drop	2
+krowa	cow	1
+królestwo	kingdom	1
+krótki	shortest	1
+krótko	shorter (adverb)	1
+krwawić	to bleed	1
+krzak	bush	3
+krzyczeć / krzyknąć	to scream, shout	1
+krzywdzić / skrzywdzić	to harm, wrong; to hurt, harm	2
+krzyż	cross (roadside); cross	2
+ksiądz	priest	1
+kubek	mug	1
+kuć	to forge, hammer (metal)	1
+kufel	tankard; tankard, beer mug	2
+kuglarz	juggler, travelling entertainer	1
+kura	hen	2
+kurnik	henhouse	1
+kuźnia	forge, smithy	1
+lać	to pour (with rain)	2
+lada dzień	any day now	1
+las	(through the) forest	1
+leczyć / wyleczyć	to cure	1
+ledwo	barely, only just	1
+len	flax	2
+lepki	sticky	1
+liczyć / policzyć	to count, work out	1
+lina	rope	1
+lipa	linden, lime tree	1
+lis	fox	1
+liść	leaf	1
+litera	letter (of the alphabet)	1
+ława	bench	2
+łąka	meadow	4
+łokieć	ell (old measure of length)	1
+łom	crowbar	1
+łowić	to catch, fish for	1
+łowić / złowić	to catch, fish out	1
+łuk	bow	1
+machnąć ręką (na coś)	to wave something off, dismiss it	1
+maciora	sow	1
+mak	poppy seed; poppy (seed)	2
+masło	butter	1
+maść	ointment	1
+mąka	flour	2
+mgła	mist, fog	1
+miara	measure	1
+mieć	had nobody (no family)	1
+miedza	balk, grassy strip between fields; balk (grass strip between fields); balk, strip of grass between fields	3
+mielenie (mleć / zemleć)	grinding, milling	1
+mielerz	charcoal pile, charcoal kiln; charcoal kiln (a covered pile of burning wood)	2
+mięso	meat	1
+mijać / minąć	to pass, go past	1
+milczeć	to be silent	1
+mile widziany	welcome	1
+milknąć / umilknąć	to fall silent	1
+miotła	broom	2
+miód	honey; mead (also honey)	3
+miód (pitny)	mead (also honey)	1
+miód pitny	mead	1
+miska	bowl	2
+mistrz	master (craftsman)	1
+mleć / zemleć	to grind	1
+mleko	milk	1
+młot	(big) hammer	1
+młócić / wymłócić	to thresh	1
+młyn	mill	2
+młynarz	miller	2
+moc	power, force	1
+modlić się	to pray	1
+modlitwa	prayer	1
+moknąć / zmoknąć	to get soaked	1
+mokradło	marshland, wetlands	1
+most	bridge	1
+mostek	little bridge	1
+mól	moth	1
+mrugać / mrugnąć	to blink	1
+msza	mass (church service)	1
+mysz	mouse	1
+myśliwy	hunter	1
+na czyichś oczach	before my eyes	1
+na drogę	for the road, for the journey	1
+na głos	out loud	1
+na lewą stronę	inside out	1
+na palcach	on tiptoe	1
+na pewno	surely, certainly	1
+na piechotę	on foot	1
+na szczęście	for luck (also: fortunately)	1
+nabierać / nabrać	to scoop up, draw (water)	1
+nadlatywać / nadlecieć	to come flying	1
+nagroda	reward	1
+nakrywać / nakryć (do stołu)	to lay (the table)	1
+nalewać / nalać	to pour	1
+należeć	to belong	1
+należeć (do kogoś)	to belong (to someone)	1
+naokoło	the long way round	1
+napar	infusion, herbal tea	1
+napinać / napiąć	to draw (a bow)	1
+narzekać	to complain; to complain, grumble	3
+następny	next	1
+następować	to follow	1
+nie mieć serca (czegoś zrobić)	not to have the heart (to do something)	1
+nie więcej	no more, at most	1
+nie zmrużyć oka	not to sleep a wink	1
+niech	let it be, may it be	1
+niech + wziąć	let him take, he should take	1
+niech będzie	all right, so be it	1
+niedziela	Sunday	1
+niedźwiednik	bear-leader (man with a dancing bear)	1
+niejeden	many a one	1
+niektóry	some (people)	1
+nienakarmiony	unfed	1
+nieszczęście	misfortune	2
+nieszpory	vespers (evening prayer)	2
+nieść / zanieść	to carry	1
+nitka	thread	1
+niż zwykle	than usual	1
+nocleg	a place to sleep for the night	1
+nocować	to stay the night	1
+nóż	knife	1
+nurt	current	1
+obchodzić / obejść	to go round	1
+obcy	stranger	2
+obiecywać / obiecać	to promise	2
+obora	cowshed	2
+obuch	the back (poll) of an axe head	1
+oczepiny	the capping of the bride (she becomes a married woman); capping ceremony (the bride's wreath is replaced with a married woman's cap)	2
+od głowy	per head, per person	1
+od rana	since the morning	1
+od razu	at once; right away	2
+od strony (czegoś)	on the side of (the road)	1
+od tamtej pory	since then	1
+odbierać / odebrać	to take away	1
+odchodzić (o drodze)	to branch off (of a path)	1
+odchodzić / odejść	to pass away (lit. to leave); to go away	2
+oddawać / oddać	to give back, repay; to give back	2
+odkładać / odłożyć	to put down, put aside	1
+odnoga	fork, branch (of a path)	1
+odpędzać / odpędzić	to drive away	1
+odpoczywać / odpocząć	to rest	1
+odwaga	courage	1
+odważać się / odważyć się	to dare	1
+odwracać się / odwrócić się	to turn round	2
+odwrócony	upturned, turned over	1
+odzywać się / odezwać się	to speak (to someone)	1
+ogień	fire	1
+oglądać się / obejrzeć się	without looking back; to look back	2
+ognik	will-o'-the-wisp	1
+ognisko	bonfire; campfire	3
+okiennica	window shutter; shutter	2
+okolica	area, surroundings	1
+olcha	alder (tree)	1
+ołtarz	altar	2
+omijać / ominąć	to pass by, avoid; to avoid, go round	2
+opadać / opaść	to go down, subside; to go down, fall	2
+opóźnienie	late, with a delay	1
+orzech	nut	1
+osełka	pat, block (of butter)	1
+oset	thistle	1
+oskarżać / oskarżyć	to accuse	1
+ostry	sharp(er)	1
+ostrze	blade	1
+ostrzegać / ostrzec	to warn	1
+ostrzyć / naostrzyć	to sharpen	7
+otwierać / otworzyć	to open	1
+owca	sheep	1
+pachnieć	to smell (of)	1
+pacierz	(daily) prayer	1
+padać	to fall (of light, rain)	1
+pakować się (w coś)	what one is getting into	1
+palić się / spalić się	to burn down	1
+palisada	palisade	1
+panna młoda	bride	3
+paproć	fern	2
+parafia	parish	1
+parafianin	parishioner	1
+parami	in pairs	1
+parobek	farmhand	1
+parzyć / poparzyć	to burn, scald	1
+parzyć / sparzyć	to scald, burn	1
+pasterz	shepherd	1
+pastuch	herdsman; shepherd, herdsman	2
+pastuszek	shepherd boy	1
+pastwisko	pasture	1
+paść	to graze, herd; to graze, herd (animals)	2
+patrzeć / spojrzeć	to look	1
+pazur	claw	1
+pchać / popchnąć	to push	1
+pełnia księżyca	full moon	1
+pewny	a reward is certain	1
+pędzić	to race, rush	1
+pękać / pęknąć	to crack, break	1
+piać / zapiać	to crow	1
+pianie koguta	cockcrow	2
+pić / wypić	to drink (up)	1
+piec	stove; stove, oven	4
+piec / upiec	to bake	1
+pielgrzym	pilgrim	1
+pień	log, tree trunk; tree stump; tree trunk	3
+pierś	chest, breast	1
+pierścionek	ring	1
+pilnować	to watch, guard; to guard, watch over	2
+pilnować / popilnować	to watch over (for a while)	1
+piwnica	cellar	1
+piwo	beer	1
+plątać / poplątać	to tangle	1
+pleć / wypleć	to weed	1
+płacić / zapłacić	to pay	3
+płacz	crying	1
+płonąć	to burn	2
+płonąć / spłonąć	to burn (down)	1
+płoszyć się / spłoszyć się	to take fright, bolt	1
+płot	fence	1
+płótno	linen cloth	1
+po prawej ręce	on your right	2
+po prostu	simply	1
+pochodnia	torch	5
+pochwalić	praised	1
+pochylać się / pochylić się	to lean over	1
+pod gołym niebem	under the open sky, outdoors	1
+pod sam(ą)…	right up to (the palisade)	1
+podarty	torn	1
+podatek	tax	1
+podchodzić	to come up to, approach	1
+podchodzić / podejść	to come up to, approach	2
+podkowa	horseshoe	5
+podłoga	floor	1
+poduszka	pillow	3
+podwójnie	double	1
+pogrzeb	funeral	4
+pojutrze	the day after tomorrow	1
+pokazywać / pokazać	to show	1
+pokrzywa	nettle	1
+polana	clearing; glade, clearing	5
+polować / upolować	to hunt (and kill)	1
+polowanie	hunt	2
+połowa	half	1
+połów	catch (of fish)	1
+pomagać / pomóc	to help	2
+pomylić (z)	to mix up (with)	1
+popielec	Ash Wednesday	1
+pora	time (of day); at this time (of day)	2
+porada	advice	1
+porywać / porwać	to snatch, carry off	2
+pościć	to fast	2
+potem	afterwards	1
+potrafić	to be able, manage	1
+powalony	fallen, felled	1
+poznawać / poznać	to recognise	1
+poznawać / poznać (po czymś)	to recognise (by something)	1
+pozwolenie	permission	1
+pożyczać / pożyczyć	to borrow, to lend	1
+pożyczać / pożyczyć (od kogoś)	to borrow (from someone)	1
+póki	while, as long as; as long as	2
+północ	midnight	2
+północny wschód	north-east	3
+późno	late	1
+prać / uprać	to wash (clothes)	1
+pradziad	great-grandfather; ancestor	1
+pradziadek	great-grandfather	2
+pranie	washing (laundry); washing, laundry	2
+prędzej	sooner, rather	1
+prosię	piglet	1
+prowadzić	to lead	1
+prowadzić / poprowadzić	to guide, lead	1
+prowadzić / zaprowadzić	to lead, take (somewhere)	1
+próba	test, trial	1
+próg	threshold; threshold, doorstep	3
+prószyć	to snow lightly	1
+prząść / uprząść	to spin (thread)	1
+przechodzić / przejść	to pass, walk through; to cross, get across	2
+przecież	after all	1
+przedtem	before that	1
+przedwczoraj	the day before yesterday	2
+przeganiać / przegonić	to drive away	1
+przegrywać / przegrać	to lose (a game)	1
+przejeżdżać / przejechać	to pass through (riding)	1
+przejście	way across, passage	1
+przepaść bez śladu	to vanish without a trace	1
+przepędzać / przepędzić	to drive (animals)	1
+przeskakiwać / przeskoczyć	to jump over	1
+przestawiać / przestawić	to move (something) to another place	1
+przesypiać / przespać się	to sleep (it off)	1
+przeszkadzać	to disturb, bother	1
+przewozić / przewieźć	to ferry across	2
+przewoźnik	ferryman	1
+przewóz	crossing, ferrying	1
+przewracać / przewrócić	to knock over; to turn (over); here: inside out	2
+przewracać się / przewrócić się	to tip over	1
+przędza	yarn, spun thread	1
+przodek	ancestor	1
+przyciskać / przycisnąć	pressed down, held down	1
+przydać się (na coś)	to be of no use	1
+przydawać się / przydać się	to come in useful	1
+przygasać / przygasnąć	to die down (of a fire)	2
+przyjmować / przyjąć	to see (patients), receive	1
+przykładać / przyłożyć	to put on, apply	1
+przysięgać / przysiąc	to swear	1
+przyśpiewka	short folk song, ditty	1
+przywozić / przywieźć	to bring (by cart)	2
+przyznawać / przyznać	to admit	1
+pszenica	wheat	1
+puchnąć / spuchnąć	to swell	1
+pukać / zapukać	to knock	2
+pusty	empty	1
+puszczać / puścić	to let go, float; to let go, set floating; to let go	3
+radzić sobie	to cope, fend for oneself	1
+ramię	arm, shoulder	1
+rana	wound	1
+rąbać	to chop	1
+rękaw	sleeve	1
+robić / zrobić krzywdę	to hurt, harm	1
+robić się / zrobić się ciemno	it got dark	1
+rosa	dew	2
+rosnąć / wyrosnąć	to grow	1
+rozdarty	torn	1
+rozgałęziać się / rozgałęzić się	to branch, fork	1
+rozkaz	order, command	3
+rozmawiać / porozmawiać	to talk	1
+rozrzucać / rozrzucić	to scatter	1
+rozstaje	crossroads	3
+rozstawiać / rozstawić	to set up	1
+rozum	sense, reason; mind, reason	2
+rój	swarm	1
+rów	ditch	1
+różaniec	rosary	1
+rumianek	chamomile	1
+ruszać / ruszyć	to set off; to touch, disturb	2
+ruszyć	to touch (here: won't touch)	1
+rysować / narysować	to draw	2
+rzadko	rarely	1
+rzadko kto	hardly anyone	1
+rząd	row	1
+rzeka	river	1
+rzucić urok	to cast the evil eye, put a curse	1
+sakiewka	purse, pouch; purse	2
+samotny	lone, solitary	1
+sąd	court	1
+sąsiad	neighbour	1
+sąsiadka	neighbour (woman)	1
+schodzić / zejść	to come down; to step off, go down; to go down, leave (a path)	3
+siać / zasiać	to sow	1
+siano	hay	2
+sidła	snares	2
+siedzieć	to sit	1
+siekiera	axe	2
+sierota	orphan	1
+sierp	sickle	2
+skarbiec	treasury	1
+skąd	where from	1
+składać / złożyć ofiarę	to make an offering	1
+skóra	hide, skin	1
+skraj	edge	2
+skręcać / skręcić	to turn	1
+skręt	turning, turn	2
+skrót	shortcut	1
+skrzynia	chest; chest, strongbox	2
+skwarki	cracklings (fried pork fat); cracklings (fried bits of pork fat)	2
+słup	post, pillar	1
+smoła	pitch, tar	1
+snop	sheaf	3
+sobótkowy (sobótka)	Midsummer (fire)	1
+sok	sap (also: juice)	2
+sosna	pine	1
+sól	salt	3
+spalony	burnt	1
+spisywać / spisać	to write down	1
+spłacać / spłacić	to pay off	1
+spodziewać się dziecka	to be expecting a baby	1
+spotykać / spotkać	to meet	1
+spowiedź	confession	1
+spóźniać się / spóźnić się	to be late	1
+srebrny	silver	1
+srebro	silver	1
+stać się	to happen	1
+stajnia	stable	2
+stal	steel	1
+stamtąd	from there	1
+stanąć na	to end up at, settle on	1
+starzec	old man	3
+staw	pond	2
+stawać / stanąć	to stop dead	1
+stawiać / postawić	to buy (someone a drink)	1
+stawiać / postawić (komuś piwo)	to buy, treat (someone to a drink)	1
+stąd	from here	1
+stodoła	barn	3
+stopa	foot	1
+stracić nadzieję	to lose hope	1
+stragan	market stall	1
+straszny	terribly	1
+strażnica	watchhouse	1
+strona	side; from that direction	2
+strumień	stream	4
+strych	attic	1
+strzelać	to shoot	1
+studnia	well	2
+stukać / zastukać	to knock	1
+stygnąć / ostygnąć	to cool down	1
+suche drzewo	dead (dry) tree	2
+sukno	woollen cloth	2
+susza	drought	1
+suszony	dried	1
+sypać	to scatter, strew	1
+sypać się	to fall, spill (of ripe grain)	1
+szałas	hut, shelter of branches	1
+szanować	to respect	1
+szczekać	to bark	1
+szczypta	pinch (of salt)	1
+szeptać	to whisper	1
+szeptać / szepnąć	to whisper	1
+szkodzić / zaszkodzić	to harm; to harm, do harm	2
+szopa	shed	1
+szpara	crack, gap	1
+szukać	to look for	2
+szum, strumień	the rushing of the stream	1
+szumieć	to rustle, murmur	1
+szybko	just be quick	1
+szyć / uszyć	to sew	1
+szyja	neck	1
+ściana	wall	2
+ścieżka	path	4
+ścinać / ściąć	to cut down, fell	2
+ślad	track, trace; trail, track; track, print	4
+ślub	wedding ceremony	1
+ślubować	to make a vow	1
+śmiać się / roześmiać się	to burst out laughing	1
+świadek	witness	1
+światełko	little light	2
+świeca	candle	1
+świecić się	to shine	1
+świetlik	firefly, glow-worm	1
+święcony	blessed, holy	1
+święto	feast day, holiday	1
+święty	saint	1
+świt	dawn; at dawn; before dawn	8
+tanio	cheaper	1
+targ	market	3
+targować się	to haggle	1
+termin	deadline, due date	1
+tędy	this way	1
+tkwić	to be stuck, sit fast	1
+tłok	crowd, crush	1
+to znaczy	I mean, that is	1
+tonąć / utonąć	to drown	4
+topielec	drowned spirit (water ghost)	1
+torba	bag	1
+towar	goods, wares	3
+towarzysz	companion	1
+trafiać / trafić	to hit (a target)	1
+trudno się (komuś) dziwić	you can hardly blame them	1
+trumna	coffin	1
+trzaskać / trzasnąć	to crack, snap	1
+trzcina	reed	2
+trzeźwy	sober	1
+trzymać się	to keep to, hold on to	1
+tuzin	dozen	1
+tuż	just, right (before)	1
+tuż przy	right by	1
+ubogi	poor	1
+uciekać / uciec	to run away	2
+uczciwy	fair, honest	1
+uczta	feast	1
+uderzać / uderzyć	to strike, hit	1
+uderzać / uderzyć (w coś)	to strike (the bell)	1
+uderzenie	blow, strike	1
+udzielać / udzielić (zgody)	to give, grant (permission)	1
+ul	beehive	2
+ulewa	downpour	1
+unosić się	to float, hover	1
+upał	heat (hot weather)	1
+upomnieć się o swoje	to claim what is one's own	1
+upuszczać / upuścić	to drop	1
+urywać się / urwać się	to break off, end suddenly	1
+ustępować / ustąpić	to give way, yield	1
+uśmiechać się / uśmiechnąć się	to smile	1
+utopiec	water demon (drowned spirit)	1
+utykać / utknąć	to get stuck	1
+uzbierać	to save up, to collect	1
+w głębi (czegoś)	deep inside	1
+w kółko	in circles, round and round	1
+w ogóle	at all	1
+w pojedynkę	alone, single-handed	1
+w porządku	all right, fine	1
+w samo południe	at high noon	1
+wabić / zwabić	to lure	1
+walić w drzwi	to hammer on the door	1
+wataha	pack (of wolves)	1
+ważyć	to weigh	1
+wąski	narrow	3
+wbijać / wbić	to drive in, stick (into)	1
+wcale	not at all	1
+wcale (nie)	(not) at all	1
+wchodzić / wejść	to go in	1
+wciągać / wciągnąć	to pull in, drag	1
+wciąż	still	1
+wcześniej	earlier, before	1
+wdowa	widow	1
+wełna	wool	1
+wesele	wedding celebration; wedding	2
+wędrowczyni	(female) traveller	1
+wędrowiec	traveller, wanderer; traveller (here vocative)	2
+węgiel	coal, charcoal; charcoal (also: coal)	3
+węgiel (drzewny)	charcoal; (char)coal	2
+węglarz	charcoal burner	1
+wiadro	bucket	3
+wianek	wreath, garland; wreath (of flowers)	2
+widły	pitchfork	1
+widziano (impersonal past of widzieć)	(he) was seen	1
+widzieć / zobaczyć	to see	1
+wielkanoc	Easter	1
+wielki	huge	1
+wierzba	willow	2
+wierzyć / uwierzyć	to believe	1
+wieś	in the village	1
+wieźć / zawieźć	to carry (by cart)	1
+wigilia	Christmas Eve; eve (the day before a feast)	3
+wisieć	to hang	1
+wisielec	hanged man	1
+właściwie	actually, in fact	1
+woda	under the water	1
+woda święcona	holy water	1
+wołać	to call (out)	2
+wołać / zawołać	to call; to call, shout	3
+wozić	to cart, carry (by cart)	1
+wół	ox	1
+wóz	cart; cart, wagon	3
+wpuszczać / wpuścić	to let in	2
+wreszcie	finally, at last	1
+wrona	crow	1
+wrzący	boiling	1
+wschodzić / wzejść	to rise (of the sun)	1
+wstążka	ribbon	1
+wtorkowy poranek	Tuesday morning	1
+wtorkowy ranek	Tuesday morning	1
+wtrącać się / wtrącić się	to meddle, interfere	1
+wybaczać / wybaczyć	to forgive	2
+wychodzić / wyjść	to go out; to come out	2
+wychodzić / wyjść za mąż	to get married (of a woman); to marry (of a woman)	2
+wycie	howling	2
+wycie (wyć)	howling	1
+wycinać / wyciąć	to cut down (trees)	1
+wyć	to howl	2
+wyć / zawyć	to howl	1
+wydawać (dźwięk)	to make (a sound)	1
+wyganiać / wygnać	to drive out	2
+wykuwać / wykuć	to forge	1
+wylewać / wylać	to overflow, flood	1
+wymyślać / wymyślić	to invent, make up	1
+wypijać / wypić	to drink (up)	1
+wypłakać	to cry out (all one's tears)	1
+wypuszczać / wypuścić	to let out	3
+wyróżniać się / wyróżnić się	to stand out	1
+wysoki	high	1
+wystarczać / wystarczyć	to be enough	3
+wystawiać / wystawić	to put forward, provide (a person)	1
+wzywać / wezwać	to summon, call	1
+z pustymi rękami	empty-handed	1
+z rzędu	in a row	2
+za + instrumental	beyond, behind (the tree)	1
+za darmo	for free	1
+za dnia	by day, in daylight	1
+za życia	during one's life; in life, while alive	2
+zabierać	to take away	1
+zabierać / zabrać	to take away	1
+zabraniać / zabronić	to forbid	2
+zachodni	western	1
+zachodzić / zajść (do kogoś)	to drop in (on someone)	1
+zachód słońca	sunset	1
+zaduszki	All Souls' Day	1
+zaglądać / zajrzeć	to look into, peek; to look in, drop by; to look in (here: the sun reaches)	3
+zagroda	pen, enclosure	1
+zając	hare	1
+zajść daleko	I wouldn't get far	1
+zakładać się / założyć się	to bet	1
+zakwitać / zakwitnąć	to come into bloom; to bloom	2
+zależnie od	depending on	1
+zamawiać / zamówić	to order	1
+zamek	lock (also: castle)	1
+zamiatać / zamieść	to sweep	1
+zamknięty	shut, closed	1
+zamykać	to close (here: will be closed)	1
+zaogniać się / zaognić się	to become inflamed	1
+zapinać / zapiąć	to fasten, button	1
+zapisywać / zapisać	written on	1
+zapominać / zapomnieć	to forget	1
+zapominać / zapomnieć (czegoś)	to forget (something)	1
+zapowiedź	banns (announcement of a marriage in church)	1
+zarastać / zarosnąć	to grow over, heal over	1
+zastawiać / zastawić	to set (a trap); to pledge (as security)	2
+zasypiać / zasnąć	to fall asleep	3
+zasypywać / zasypać	to bury, cover (with snow)	1
+zaświadczać / zaświadczyć	to certify	1
+zatrzymywać / zatrzymać	to keep (back); to stop; to stop, hold back	4
+zatrzymywać się / zatrzymać się	to stop	1
+zawiązywać / zawiązać	to tie, bandage	1
+zawiniątko	bundle	1
+zawracać / zawrócić	to turn back	4
+zawracać głowę	to bother	1
+zbierać / zebrać	to gather	1
+zbliżać się / zbliżyć się	to approach, go near	1
+zboże	grain; grain, standing corn; grain, corn	4
+zbójca	robber, brigand	1
+zdążać / zdążyć	to make it in time; to manage in time	2
+zdejmować / zdjąć	to take off, take down	1
+zdmuchiwać / zdmuchnąć	to blow off, blow out	1
+zdrowieć / wyzdrowieć	to recover	1
+zdychać / zdechnąć	to die (of an animal)	1
+zgoda	permission, consent	3
+zielarka	herb-woman	1
+zielarz	herb-gatherer, herbalist	1
+ziele	herb	2
+zielonkawy	greenish	1
+zioło	herb; herbs	2
+zły	bad, evil	1
+zmarły	the dead	1
+zmieniać / zmienić	to relieve, take over from	1
+zmieniać / zmienić zdanie	to change one's mind	1
+zmierzch	dusk	3
+zmrok	dusk, dark; after dusk; after dark; after dark (zmrok = dusk); dusk, nightfall	6
+zmuszać / zmusić	to force	1
+znaczyć	to mean	1
+znajdować / znaleźć	to find	2
+znikać / zniknąć	to disappear	1
+zostać zamkniętym	will be closed	1
+zostawać / zostać	to be left; to stay	2
+zostawiać / zostawić	to leave (behind)	1
+zrywać / zerwać	to tear off; to pick, pluck; to pick (a plant); to pick (a flower)	4
+zrywać się / zerwać się	to rise suddenly (of wind)	1
+zupa	soup	1
+zwalniać / zwolnić (z czegoś)	to excuse, exempt (from something)	1
+zwijać / zwinąć	rolled up	1
+zwodzić	to lead astray, deceive	1
+zwozić / zwieźć	to bring in (by cart)	1
+zwracać / zwrócić uwagę na	to pay attention to	1
+zwyczaj	custom	1
+żaden	none, not one	1
+żałować	to regret	1
+żarzyć się	to glow (of embers)	1
+żąć / zżąć	to reap (with a sickle)	1
+żądlić / użądlić	to sting	1
+żegnać się / przeżegnać się	to cross oneself	1
+żelazo	iron; something (made) of iron	2
+żniwa	harvest	6
+żniwiarz	reaper, harvester; reaper	2
+żyto	rye	2

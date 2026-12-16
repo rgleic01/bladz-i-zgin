@@ -40,6 +40,7 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
 - Natural, contemporary Polish, correct diacritics, typographic quotes („…”).
 - Questions need inference, not keyword matching. Wrong options must be plausible and close in wording.
 - Every reading has: title, level, text, glossary (form in text, base form, English), 4 questions.
+- The player is Mieszko, male. Area 1 lines stay gender-neutral; later lines may use masculine forms.
 - Facts must be accurate; if unsure, leave the fact out.
 - The player cannot easily verify Polish: flag anything uncertain in a comment in the content file.
   Content is marked `"reviewed": true` once Rob has checked it.

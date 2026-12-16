@@ -120,8 +120,29 @@ Death ("Zgiń")
       → 9 voices in `content/voices.json` (8 Chirp3-HD; creature = pitched-down Wavenet), approved by Rob by ear.
 - [x] Playback controls: replay, 0.75× speed, transcript (costs a candle)
       → Replay and „Wolniej” (0.75×, `content/playback.json`) in quests, trials and the gate. Showing the text before answering: free in the parish school; else burns a candle (`swieca`, kupiec 3 gr; `src/progression/candles.ts`); with none, quests charge the perfect bonus (listen steps now too, and replays from the quest log) and trials disable it. The gate never shows text before answering. TODO after Rob's review: candles in chest loot and as quest rewards.
-- [x] Ambient sound + music per area; battle music. Music = our own arrangements of public-domain tunes, rendered by script (see `docs/WORLD_PLAN.md` §5); ambience synthesized or CC0
+- [x] Ambient sound + music per area; battle music. Music = our own arrangements of public-domain tunes, rendered by script (see `docs/WORLD_PLAN.md` §8); ambience synthesized or CC0
       → Area 1 done: village and forest music + ambience, battle music, the Leszy's own theme, from four Kurpie folk tunes (Skierkowski 1928). `npm run music` (`scripts/music/`, `content/sound.json`, `content/music/tunes.json`; docs/AUDIO.md). Voiced lines duck the music; M mutes. Each new area adds its tracks to sound.json. TODO: notation for „Bogurodzica” (the leitmotif) from a public-domain edition.
+
+## Phase 2b: Before Area 2 (story systems)
+Goal: the systems from `docs/WORLD_PLAN.md` v2 §12 that every later area builds on, plus the changes they make to Area 1.
+Build in this order (§12). Payoff: Area 1 gets better right away and gives more reasons to replay it.
+
+Story decisions (WORLD_PLAN v2): the player is **male, named Mieszko**. Area 1 lines stay neutral; from the prolog
+and Area 2 on, lines may use masculine forms (*byłeś, sam, gotów*). **Main story quests** are always the same, with no
+variants. **Fetch/task quests** may have variants drawn per run. **Weles's narration** uses simple Polish.
+
+- [ ] **The letter** (§5.2, S): a key item from the start, ~120 words, each word blurred until its lemma is mastered; "List: 43%" in the inventory; the Area 4 lines stay locked until their story flag; the last word („synku”) clears last
+      → Plan: `docs/plans/letter-and-book.md`. Content skeleton: `content/letter.json` (`_spec`).
+- [ ] **Księga Słów** (§5.3, M): mastered words fill themed sets of 5–8; a full set unlocks a Zaklęcie (a battle skill or a passive)
+      → Plan: `docs/plans/letter-and-book.md`. Content skeleton: `content/book.json` (`_spec`).
+- [ ] **Area-scoped creatures** (§6, S): creature items and lines get an `area` field; the creature-slot test runs per area
+- [ ] **Level-up perks** (§5.1, S): every 2 levels, choose 1 of 2 perks (e.g. +1 candle per trial, +10% damage against shields)
+- [ ] **Weles's bargain** (§5.8, S): on death, pass the Nawia trial for free by giving up one mastered word: it drops back in spaced repetition and blurs again in the letter and the Księga
+- [ ] **Party battles** (§4.1, L): companions with their own HP, weapon, 2–3 skills and a place in the turn order; combo skills unlocked by trust; swap at kapliczki; knocked out, never killed
+      → Fallback if time is short (M): companions as one "assist" action per turn, with no HP of their own. Upgrade later.
+- [ ] **Campfire talks** (§4.3, M): at a kapliczka, a companion may tell a short voiced story (2–4 lines) and ask one comprehension question; understanding it raises trust, missing it only brings the talk back later. Trust unlocks a combo skill, a personal-quest step and a better ending line
+- [ ] **Area 1 retrofits** (§11, S): Dobrawa's two new lines and the hummed lullaby fragment; the nameless grave cross; the sołtys's line after a1-q5; one added sentence in the priest's notice (notice-04); 2–3 old-people listening items about the plague year; the dying Leszy's line
+- [ ] **The prolog** (§3.3, S): „Granica”, ~5 minutes on a **small road map of its own** in thick mist, before a1-q1. Voiced Polish with **no transcript button**; something follows you; the guard drags you through the gate
 
 ## Phase 3: The look
 - [ ] Phaser FX: vignette, bloom on light sources, tilt-shift/bokeh, fog layers
@@ -146,12 +167,16 @@ The full plan for every area (story arc and clue trail, monster roster per biome
 | 2 | Bagna | swamp | B1+ | **dictation** (type what you hear), overheard conversations |
 | 3 | Gościniec i Miasteczko | fields, market town | B2− | town crier (numbers, dates, prices), haggling, verbs of motion |
 | 4 | Wybrzeże | Baltic coast, Hanseatic port | B2 | fast/connected speech, letters and contracts, aspect choices |
-| 5 | Góry | Tatra mountains | B2 | dialect and colloquial speech, case-based "inscriptions" at the forge |
+| 5 | Góry | Tatra mountains | B2+ | dialect and colloquial speech, case-based "inscriptions" at the forge |
 | 6 | Zamek | castle | lower C1 | court intrigue: irony and implication, NPC interrogation, final review |
 
-Each area: 1 tileset theme, 3–4 enemies + boss, 6–10 quests, a shop tier, a gate challenge,
-a listening bank, speaking creatures, chests, notice-board readings and a **relic gauntlet**.
-The six relics open the final place at the Zamek.
+Each area: 1 tileset theme, 3–4 enemies + boss, 6–10 quests (main story quests fixed, fetch/task quests
+with variants), a shop tier, a gate challenge, a listening bank, speaking creatures (3 new + 2–3 returning),
+chests, notice-board readings, ~8 names of the dead, campfire talks for each active companion and a
+**relic gauntlet**. The six relics open the final place at the Zamek.
+
+Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +
+Loch + the witch trial; Area 4 + Powrót + Pamięć II; Area 5 + Mścisław; Area 6 + the endings + the epilogue.
 
 ## Phase 6: Depth and polish
 - [ ] Adaptive difficulty (two correct answers in a row → harder variant; two wrong → easier)
@@ -159,7 +184,7 @@ The six relics open the final place at the Zamek.
 - [ ] Hide the DawnLike "Platino" sprite somewhere in the game as an easter egg (license request, see CREDITS.md)
 - [ ] Stats screen: listening accuracy over time, words mastered
 - [ ] Mobile/touch controls
-- [ ] Settings: player gender for Polish verb forms, text speed, volume
+- [ ] Settings: text speed, volume (no gender setting: the player is Mieszko, male)
 
 ---
 

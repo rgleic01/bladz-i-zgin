@@ -1,0 +1,78 @@
+{
+  "_spec": {
+    "what": "Księga Słów, the Book of Words (WORLD_PLAN v2 §5.3). Mastered words fill themed sets; a full set unlocks a Zaklęcie (spell). Plan: docs/plans/letter-and-book.md §3. Not loaded by the game yet.",
+    "needed_from_rob": [
+      "1. Area 1: 5–6 sets. For each: a theme, a Polish name, an English name (nameEn), and 5–8 lemmas.",
+      "2. Lemmas exactly as in docs/plans/area1-lemmas.txt (first column: lowercase, aspect pairs as 'ipf / pf'). Prefer words glossed 2+ times (third column); a word glossed once still works, through the parish-school review.",
+      "3. Per spell: a Polish name, an English name, 1–2 sentences of Polish lore (shown on the spell card), and whether it should be a battle skill or a passive. Claude proposes the numbers.",
+      "4. labels: the Polish UI strings listed below.",
+      "Later areas: 5–6 sets per area, written with that area's content."
+    ],
+    "constraints": [
+      "Every lemma belongs to at most one set across the whole book.",
+      "An Area-N set uses only lemmas glossed in Area N content (so a set can't be finished before its area).",
+      "WORLD_PLAN's example (Ogień: ogień, płomień, żar, iskra, pochodnia, popiół) can't be used as-is: only 'ogień' and 'pochodnia' are glossed in Area 1. Pick from the list, or ask for glossary entries to be added to existing items (that changes reviewed content).",
+      "Spell names are short noun phrases, in the style of battle.json skill names (e.g. „Słowo ognia”)."
+    ],
+    "code_assumes": [
+      "A word counts once it is inscribed (save.codex.inscribed: reached word-mastery level 4 at least once). A set is complete when all its words are inscribed, and stays complete unless Weles's bargain takes a word back.",
+      "spell.kind 'skill': added to the player's battle skills. skill.type is a damage type id from battle.json; power and cost as in battle.json skills; shieldHits (default 1) = shield points one hit removes.",
+      "spell.kind 'passive': bonus uses the item 'bonus' shape (maxHp, attack, defence, speed), added to effective stats.",
+      "Set and spell ids are ASCII kebab-case; spell ids must not clash with battle.json skill ids.",
+      "The numbers below are placeholders; balance.test.ts will cap the leszy win rate with every Area 1 spell unlocked."
+    ],
+    "labels": {
+      "title": "the book's name, „Księga Słów” (WORLD_PLAN), on the panel heading",
+      "spells": "heading for the spells",
+      "progress": "set progress, '{n}' and '{total}' replaced (e.g. '{n}/{total}')",
+      "unlocked": "toast when a set completes and its spell unlocks",
+      "newWord": "toast when a word is written into the book",
+      "practise": "button on a set: practise its words in the parish school",
+      "locked": "shown on a spell card that isn't unlocked yet",
+      "spellTag": "tag for spells in the battle skill list"
+    }
+  },
+  "reviewed": false,
+  "labels": {
+    "title": "TODO_PL",
+    "spells": "TODO_PL",
+    "progress": "TODO_PL",
+    "unlocked": "TODO_PL",
+    "newWord": "TODO_PL",
+    "practise": "TODO_PL",
+    "locked": "TODO_PL",
+    "spellTag": "TODO_PL"
+  },
+  "sets": [
+    {
+      "id": "a1-set-1",
+      "area": 1,
+      "name": "TODO_PL",
+      "nameEn": "TODO_EN",
+      "words": ["TODO_PL", "TODO_PL", "TODO_PL", "TODO_PL", "TODO_PL"],
+      "spell": {
+        "id": "a1-spell-1",
+        "name": "TODO_PL",
+        "nameEn": "TODO_EN",
+        "kind": "skill",
+        "skill": { "type": "ogien", "power": 7, "cost": 3, "shieldHits": 2 },
+        "lore": "TODO_PL"
+      }
+    },
+    {
+      "id": "a1-set-2",
+      "area": 1,
+      "name": "TODO_PL",
+      "nameEn": "TODO_EN",
+      "words": ["TODO_PL", "TODO_PL", "TODO_PL", "TODO_PL", "TODO_PL"],
+      "spell": {
+        "id": "a1-spell-2",
+        "name": "TODO_PL",
+        "nameEn": "TODO_EN",
+        "kind": "passive",
+        "bonus": { "defence": 1 },
+        "lore": "TODO_PL"
+      }
+    }
+  ]
+}
