@@ -13,6 +13,7 @@ import { itemsNeeded } from "../side/trial";
 import { gameStore } from "../state/store";
 import { mapArea, worldContent } from "./content";
 import { claimPurse, type DeathMap } from "../death/corpse";
+import { deathContent, deathNote } from "../death/content";
 import { objectCentre } from "./exits";
 import { animateIdle, sheetKey } from "./sprites";
 import type { MapObject } from "./tiledMap";
@@ -124,12 +125,16 @@ export class SideDirector {
       draw: { formats: creature.formats, tags: creature.tags, difficulty: creature.difficulty, creature: creature.id, area: creature.area },
       onWin: () => {
         let granted: Granted | undefined;
+        let purse = 0;
         gameStore.update((draft) => {
           draft.flags[sideFlags.creature(creature.key)] = true;
           granted = grantRewards(draft, creature.reward);
           // Grosze scattered here by an earlier death come back with the win.
-          granted.money += claimPurse(draft, creature.key);
+          purse = claimPurse(draft, creature.key);
+          granted.money += purse;
         });
+        const note = purse > 0 ? deathNote(deathContent.toll.labels.recovered, { gold: purse }) : "";
+        if (note) this.notice(note);
         return granted && this.trialReward(granted);
       },
       onDone: (outcome) => {
