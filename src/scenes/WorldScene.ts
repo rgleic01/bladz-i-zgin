@@ -289,8 +289,9 @@ export class WorldScene extends Phaser.Scene {
     keyboard.on("keydown-SPACE", () => this.interact());
     keyboard.on("keydown-Q", () => this.scene.launch(SceneKey.QuestLog, { returnTo: SceneKey.World }));
     keyboard.on("keydown-H", () => this.scene.launch(SceneKey.Help, { returnTo: SceneKey.World }));
-    // First time in the world: show how to play once.
-    if (helpContent.showOnFirstVisit && !gameStore.state.flags[HELP_SEEN_FLAG]) {
+    // First time in the world: show how to play once. Not on the prolog road (its mood comes first):
+    // the help opens on the first map after it, the village.
+    if (helpContent.showOnFirstVisit && !this.prolog && !gameStore.state.flags[HELP_SEEN_FLAG]) {
       gameStore.update((draft) => {
         draft.flags[HELP_SEEN_FLAG] = true;
       });
