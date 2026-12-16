@@ -186,7 +186,8 @@
 .quest-line.playing { border-left-color: var(--gold); }
 .quest-hint, .quest-log-en, .quest-voice-note { color: var(--muted); font-size: 14px; }
 .quest-narration { font-style: italic; }
-.quest-reading { line-height: 1.6; }
+/* pre-line: single line breaks (song verses, tallies) stay; blank lines already split paragraphs. */
+.quest-reading { line-height: 1.6; white-space: pre-line; }
 .quest-prompt { margin: 8px 0 12px; }
 .quest-feedback.good { color: #7fc48a; font-weight: 800; }
 .quest-feedback.bad { color: #e0756b; font-weight: 800; }

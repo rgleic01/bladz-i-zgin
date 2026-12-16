@@ -1,5 +1,4 @@
 import chestsJson from "../../content/area1/chests.json";
-import readingsJson from "../../content/area1/readings.json";
 import relicJson from "../../content/area1/relic.json";
 import { itemById } from "../battle/content";
 import { encounters } from "../challenge/content";
@@ -74,10 +73,21 @@ export type RelicFile = {
   reviewed: boolean;
 };
 
-export type BoardReading = { id: string; kind: string; where: "board" | "chest"; reading: Reading; pass: number; reward: Rewards; reviewed: boolean };
+export type BoardReading = {
+  id: string;
+  kind: string;
+  where: "board" | "chest";
+  reading: Reading;
+  pass: number;
+  reward: Rewards;
+  reviewed: boolean;
+  /** The area whose content folder holds it (content/area<N>/readings.json); stamped on load. */
+  area?: number;
+};
 export type ReadingsFile = { board: { perRun: number }; readings: BoardReading[] };
 
 const bankFiles = import.meta.glob<BankFile>("../../content/area*/listening/*.json", { eager: true, import: "default" });
+const readingFiles = import.meta.glob<ReadingsFile>("../../content/area*/readings.json", { eager: true, import: "default" });
 const creatureFiles = import.meta.glob<{ creatures: Omit<Creature, "area" | "key">[] }>("../../content/area*/creatures.json", { eager: true, import: "default" });
 
 /** The area number of a content path, from its content/area<N>/ folder. */
@@ -215,7 +225,21 @@ export const creatures: Creature[] = Object.entries(creatureFiles).flatMap(([pat
 export const creatureByKey = new Map(creatures.map((creature) => [creature.key, creature]));
 export const chests = chestsJson as unknown as ChestsFile;
 export const relic = relicJson as unknown as RelicFile;
-export const boardReadings = readingsJson as unknown as ReadingsFile;
+/** Each area's readings file (content/area<N>/readings.json); every reading carries its area. */
+export const readingsByArea = new Map<number, ReadingsFile>(
+  Object.entries(readingFiles)
+    .map(([path, file]) => {
+      const area = areaOfPath(path);
+      for (const entry of file.readings ?? []) entry.area = area;
+      return [area, file] as const;
+    })
+    .sort(([a], [b]) => a - b),
+);
+/** Every area's readings together (the school, chest loot, validation). */
+export const boardReadings: ReadingsFile = {
+  board: readingsByArea.get(1)?.board ?? { perRun: 4 },
+  readings: [...readingsByArea.values()].flatMap((file) => file.readings ?? []),
+};
 export const readingById = new Map(boardReadings.readings.map((entry) => [entry.id, entry]));
 
 const problems = validateSide(

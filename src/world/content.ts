@@ -12,7 +12,8 @@ export type WorldContent = {
     string
   >;
   side: Record<"boardTitle" | "boardEmpty" | "chestName" | "chestEmpty" | "found" | "foundReading" | "creatureGone" | "relicStage" | "relicWon" | "relicLocked", string> & {
-    noticeBoard: { map: string; x: number; y: number; afterQuest: string };
+    /** One notice board per area: where it stands, and the quest that opens it (none: open from the start). */
+    noticeBoards: Array<{ area: number; map: string; x: number; y: number; afterQuest?: string }>;
   };
   trial: Record<
     "begin" | "listening" | "replay" | "slow" | "showText" | "hideText" | "undo" | "check" | "typed" | "foe" | "hearts" | "correct" | "wrong" | "rightOrder" | "rightAnswer" | "next" | "won" | "lost" | "reward" | "retry" | "leave",
@@ -39,7 +40,7 @@ function load(raw: unknown): WorldContent {
   if (!data.dialogue || !data.quests) throw new Error("content/world.json: dialogue and quests labels are missing.");
   if (!data.questLog) throw new Error("content/world.json: questLog labels are missing.");
   if (!data.trial?.prompts || !data.trial.promptsEn) throw new Error("content/world.json: trial labels are missing.");
-  if (!data.side?.noticeBoard) throw new Error("content/world.json: side labels are missing.");
+  if (!data.side?.noticeBoards?.length) throw new Error("content/world.json: side labels are missing.");
   if (!data.mapAreas || typeof data.mapAreas !== "object") throw new Error("content/world.json: mapAreas is missing.");
   return { side: data.side, mapAreas: data.mapAreas, startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog, trial: data.trial };
 }

@@ -5,7 +5,7 @@ import type { QuestPanelData } from "../scenes/QuestPanelScene";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { TrialData } from "../scenes/TrialScene";
-import { bank, chests, creatures, readingById, relic, boardReadings, type BoardReading, type Creature, type LootEntry } from "../side/content";
+import { bank, chests, creatures, readingById, readingsByArea, relic, type BoardReading, type Creature, type LootEntry } from "../side/content";
 import { boardPlan, chestLoot, creatureSlots, sideFlags } from "../side/plan";
 import { grantRewards, rewardList, type Granted } from "../side/rewards";
 import { runSeed } from "../side/run";
@@ -242,12 +242,15 @@ export class SideDirector {
   // ---- notice board -------------------------------------------------------------
 
   private noticeBoard(tileX: number, tileY: number): boolean {
-    const board = worldContent.side.noticeBoard;
-    if (board.map !== this.mapKey || Math.max(Math.abs(tileX - board.x), Math.abs(tileY - board.y)) > 1) return false;
-    const after = questById.get(board.afterQuest);
+    const board = worldContent.side.noticeBoards.find(
+      (candidate) => candidate.map === this.mapKey && Math.max(Math.abs(tileX - candidate.x), Math.abs(tileY - candidate.y)) <= 1,
+    );
+    const readings = board && readingsByArea.get(board.area);
+    if (!board || !readings) return false;
+    const after = board.afterQuest ? questById.get(board.afterQuest) : undefined;
     if (after && questStatus(gameStore.state, after) !== "done") return false;
     const flags = gameStore.state.flags;
-    const next = boardPlan(runSeed(flags), boardReadings)
+    const next = boardPlan(runSeed(flags), readings, board.area)
       .map((id) => readingById.get(id))
       .find((entry) => entry && !flags[sideFlags.board(entry.id)]);
     if (!next) {

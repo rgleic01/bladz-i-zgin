@@ -23,12 +23,15 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
 - [x] Round 4: creatures in (`content/area2/creatures.json`, `listening/creatures.json`), sprites picked, 4 slots on bagna,
       voiced, pushed. Checked in headless Chrome: 4 of 6 placed on bagna. Kikimora has a review `_note` (szyki idiom, yarn).
 - [x] Licho's reward nerfed: podkowa (charm) → srebrny-denar (Rob, 2026-12-16).
-- [ ] Round 5: readings (12–15). Prompt given to Rob 2026-12-16; waiting. Code side when it arrives: `src/side/content.ts`
-      imports only `content/area1/readings.json` (and chests, relic): load `area*/readings.json` like the bank, an Area 2
-      notice board spot on bagna (`world.json` noticeBoard is a single spot: make it per area), chest loot can wait for round 7.
+- [x] Round 5: 14 readings in `content/area2/readings.json` (unreviewed). Code: readings load per area (`readingsByArea`),
+      one notice board per area (`world.json` side.noticeBoards; Area 2's at bagna 31,7 in the hamlet, no quest gate yet:
+      add afterQuest when the story quests exist), single line breaks kept in readings. Checked in headless Chrome.
+      Not placed yet: the chest readings (inscription, chronicle, prayer: round 7 chest loot) and Jan's 3 notes (fixed
+      places along his trail, round 8). notice-02 has a review `_note` (the „Wdowy nie poczekają” line).
+- [ ] Round 6: the gate „Próba trzcin”. Give Rob the prompt (brief §Round 6). Code: the gate must accept `dictation`.
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
-- [ ] Later: round 5 readings, ... ; the gate must accept `dictation` when Próba trzcin is built.
+- [ ] Later: rounds 7–9 (relic and chests, quests and NPCs, review).
 
 ## Notes
 - Creature audio is big (slow pitched voice): split pushes by size (< 850 KB per push), manifest last.

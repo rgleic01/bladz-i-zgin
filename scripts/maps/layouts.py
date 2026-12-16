@@ -279,7 +279,8 @@ BAGNA = {
     "palette": "forest",  # cold undergrowth, grey earth: the marsh reuses the forest's ground for now
     # Area 2 "Bagna" (WORLD_PLAN §3.2): west entrance from the forest, kapliczka (stone figure), a channel with a
     # bridge, the stilt hamlet (two huts, north), the mere, and the drowned chapel on an island (south-east),
-    # reached by a boardwalk where the Wodnik waits by his pots. Chests and the relic come with Area 2 content.
+    # reached by a boardwalk where the Wodnik waits by his pots. Notice board (s) at 31,7 between the huts
+    # (content/world.json noticeBoards). Chests and the relic come with Area 2 content.
     # 0         1         2         3         4
     # 012345678901234567890123456789012345678901234567
     "terrain": """
@@ -324,7 +325,7 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
                                    n
 
 
-
+                               s
 
     "            x       "
        iQi         v      U

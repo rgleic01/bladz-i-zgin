@@ -179,3 +179,18 @@ describe("the parish school", () => {
     expect(knownReadings(save).map((r) => r.id)).toEqual(["a1-q2:read", "a1-r-notice-01"]);
   });
 });
+
+describe("notice boards", () => {
+  it("every area with board readings has a board, and each board draws only its own area", async () => {
+    const { readingsByArea } = await import("./content");
+    const { boardPlan } = await import("./plan");
+    const { worldContent } = await import("../world/content");
+    for (const [area, file] of readingsByArea) {
+      if (!file.readings.some((entry) => entry.where === "board")) continue;
+      expect(worldContent.side.noticeBoards.some((board) => board.area === area)).toBe(true);
+      const plan = boardPlan(7, file, area);
+      expect(plan.length).toBe(Math.min(file.board.perRun, file.readings.filter((entry) => entry.where === "board").length));
+      expect(plan.every((id) => file.readings.find((entry) => entry.id === id)?.area === area)).toBe(true);
+    }
+  });
+});

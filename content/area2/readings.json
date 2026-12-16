@@ -1,0 +1,1624 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 2 readings (schema: content/area1/SIDE.md), level B1+. 8 on the board (6 notices, a fisherman's tally, a song) and 6 found in chests (3 birch-bark notes from Jan, the chapel inscription, a page of the chapel's book of the dead, a mother's prayer).",
+    "New kinds: note, inscription, tally, prayer (the loader takes any kind string; check the UI shows them).",
+    "Answer-language ramp: Polish questions for the five easiest (notice-01, notice-02, notice-04, note-01, tally-01); English for the rest.",
+    "Readings echo the Area 2 listening bank without contradicting it: fish and peat prices (8/12 gr eels, 5 gr peat, 20 gr salt), the mist rules and the knock code (three knocks, two in answer), the ferry until dusk and the ferrywoman who carries the dead for free, the jetty fires (one = all well, two = a stranger on the water), peat rights until the first frosts, the bell lost by the shore, nameless names.",
+    "Invented minor names, unique in Area 2: Benedykt (the hamlet's elder: Round 8 may rename him, then change notice-01 and notice-06), Urszula from the smokehouse and her son Szymek, Teodor, Feliks, Leon (watchmen; Leon's tally), Bronisław (the watchman lost last autumn), Ambroży and Klara with her sons (the peat dispute), Father Hieronim, old Helena and the brothers Paweł and another (the book of the dead). Jan and Kasia are the story's own.",
+    "Story hints stay small: names scraped from the book and worn off the chapel beam, the lord silent for twenty-five years, Jan losing words. Nothing about the pots, „pan, który nie umiera”, the drowned elder or the bargain."
+  ],
+  "board": {
+    "perRun": 4
+  },
+  "readings": [
+    {
+      "id": "a2-r-notice-01",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 22
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Ceny w osadzie",
+        "level": "B1+",
+        "text": "CENY W OSADZIE. Spisał starszy osady, Benedykt.\n\nWęgorz świeży: 8 groszy za sztukę. Węgorz wędzony: 12 groszy. Szczupak: 6 groszy, jeśli duży, a 4, jeśli mały. Kosz suchego torfu: 5 groszy. Mokry torf oddajemy za darmo, ale nikt nie odpowiada za to, czy się zapali.\n\nSól przywozi handlarz z wioski za lasem: 20 groszy za woreczek. Kto chce sól, niech zapisze się u mnie, bo handlarz przychodzi tylko raz na miesiąc.\n\nOd tej zimy nikt w osadzie nie sprzedaje na kreskę. Za dużo było kłótni o długi. Kto nie ma groszy, może zapłacić rybami albo pracą przy pomoście.\n\nObcy płacą tyle samo co swoi. Kto weźmie od obcego więcej, ten odda różnicę i jeszcze przez tydzień będzie stał na nocnej warcie.",
+        "en": "PRICES IN THE HAMLET. Written down by the hamlet's elder, Benedykt.\n\nFresh eel: 8 grosze apiece. Smoked eel: 12 grosze. Pike: 6 grosze if it's big, 4 if it's small. A basket of dry peat: 5 grosze. Wet peat we give away for free, but nobody answers for whether it will burn.\n\nSalt is brought by the trader from the village beyond the forest: 20 grosze a small bag. Whoever wants salt should put their name down with me, because the trader only comes once a month.\n\nFrom this winter on, nobody in the hamlet sells on credit. There have been too many quarrels about debts. Whoever has no grosze can pay in fish or with work on the jetty.\n\nStrangers pay the same as our own people. Whoever takes more from a stranger will give back the difference and stand the night watch for a week besides.",
+        "glossary": [
+          {
+            "form": "Spisał",
+            "base": "spisywać / spisać",
+            "english": "to write down"
+          },
+          {
+            "form": "Szczupak",
+            "base": "szczupak",
+            "english": "pike"
+          },
+          {
+            "form": "torfu",
+            "base": "torf",
+            "english": "peat"
+          },
+          {
+            "form": "odpowiada",
+            "base": "odpowiadać (za coś)",
+            "english": "to answer for, be responsible for"
+          },
+          {
+            "form": "woreczek",
+            "base": "woreczek",
+            "english": "small bag"
+          },
+          {
+            "form": "zapisze się",
+            "base": "zapisywać się / zapisać się",
+            "english": "to put one's name down"
+          },
+          {
+            "form": "na kreskę",
+            "base": "na kreskę",
+            "english": "on credit (lit. on the tally mark)"
+          },
+          {
+            "form": "długi",
+            "base": "dług",
+            "english": "debt"
+          },
+          {
+            "form": "różnicę",
+            "base": "różnica",
+            "english": "difference"
+          },
+          {
+            "form": "warcie",
+            "base": "warta",
+            "english": "watch, guard duty"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-notice-01-q1",
+            "lang": "pl",
+            "prompt": "Ile zapłacisz za dwa świeże węgorze?",
+            "answers": [
+              "16 groszy",
+              "24 grosze",
+              "12 groszy",
+              "8 groszy"
+            ],
+            "explanation": "A fresh eel costs 8 grosze („Węgorz świeży: 8 groszy za sztukę”), so two cost 16. Twelve is the price of one smoked eel.",
+            "keyPhrase": "Węgorz świeży: 8 groszy za sztukę"
+          },
+          {
+            "id": "a2-r-notice-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego trzeba się zapisać na sól u Benedykta?",
+            "answers": [
+              "Bo handlarz przychodzi tylko raz w miesiącu.",
+              "Bo sól jest bardzo droga.",
+              "Bo sól sprzedaje się tylko swoim.",
+              "Bo handlarz nie zna drogi do osady."
+            ],
+            "explanation": "„Kto chce sól, niech zapisze się u mnie, bo handlarz przychodzi tylko raz na miesiąc.” Salt is dear, but that isn't the reason given.",
+            "keyPhrase": "handlarz przychodzi tylko raz na miesiąc"
+          },
+          {
+            "id": "a2-r-notice-01-q3",
+            "lang": "pl",
+            "prompt": "Co może zrobić ktoś, kto nie ma pieniędzy?",
+            "answers": [
+              "Zapłacić rybami albo pomóc przy pomoście.",
+              "Wziąć towar na kreskę i oddać później.",
+              "Pożyczyć pieniądze od starszego osady.",
+              "Stanąć na nocnej warcie zamiast płacić."
+            ],
+            "explanation": "„Kto nie ma groszy, może zapłacić rybami albo pracą przy pomoście.” Credit („na kreskę”) is now forbidden, and the night watch is a punishment, not a way to pay.",
+            "keyPhrase": "może zapłacić rybami albo pracą przy pomoście"
+          },
+          {
+            "id": "a2-r-notice-01-q4",
+            "lang": "pl",
+            "prompt": "Co grozi temu, kto oszuka obcego?",
+            "answers": [
+              "Odda pieniądze i przez tydzień postoi na warcie.",
+              "Zapłaci obcemu dwa razy więcej.",
+              "Nie dostanie już soli od handlarza.",
+              "Musi na zawsze opuścić osadę."
+            ],
+            "explanation": "„Kto weźmie od obcego więcej, ten odda różnicę i jeszcze przez tydzień będzie stał na nocnej warcie.”",
+            "keyPhrase": "przez tydzień będzie stał na nocnej warcie"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-notice-02",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 22
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Kiedy przychodzi mgła",
+        "level": "B1+",
+        "text": "KIEDY PRZYCHODZI MGŁA. Każdy w osadzie zna te zasady, ale piszę je jeszcze raz, bo ciągle ktoś zapomina.\n\nZamknijcie okiennice i postawcie w oknie zapaloną świecę. Dzieci i psy mają być w środku, zanim mgła dojdzie do pomostu.\n\nKto wraca we mgle, niech stuka w każdy pal trzy razy. My odpowiadamy dwa razy. Jeśli ktoś odpowie tylko raz, nie podchodźcie i nie pytajcie, kto to.\n\nNie odpowiadajcie na wołanie z wody, nawet jeśli znacie ten głos. Szczególnie wtedy.\n\nJak zobaczycie światełko nad bagnem, policzcie do dziesięciu i odwróćcie się do niego plecami.\n\nNikt nie wypływa, dopóki mgła nie opadnie. Ryby poczekają. Wdowy nie poczekają, jeśli ktoś nie wróci.",
+        "en": "WHEN THE MIST COMES. Everyone in the hamlet knows these rules, but I'm writing them out once more, because someone is always forgetting.\n\nClose the shutters and put a lit candle in the window. Children and dogs are to be inside before the mist reaches the jetty.\n\nWhoever comes back in the mist should knock on every post three times. We answer twice. If someone answers only once, don't go near and don't ask who it is.\n\nDon't answer a call from the water, even if you know the voice. Especially then.\n\nIf you see a little light over the bog, count to ten and turn your back on it.\n\nNobody goes out on the water until the mist lifts. The fish will wait. The widows won't wait, if someone doesn't come back.",
+        "glossary": [
+          {
+            "form": "okiennice",
+            "base": "okiennica",
+            "english": "shutter"
+          },
+          {
+            "form": "zapaloną",
+            "base": "zapalony",
+            "english": "lit, burning"
+          },
+          {
+            "form": "pomostu",
+            "base": "pomost",
+            "english": "jetty, landing stage"
+          },
+          {
+            "form": "stuka",
+            "base": "stukać / stuknąć",
+            "english": "to knock"
+          },
+          {
+            "form": "podchodźcie",
+            "base": "podchodzić / podejść",
+            "english": "to approach, go near"
+          },
+          {
+            "form": "wołanie",
+            "base": "wołanie",
+            "english": "call, calling"
+          },
+          {
+            "form": "Szczególnie",
+            "base": "szczególnie",
+            "english": "especially"
+          },
+          {
+            "form": "wypływa",
+            "base": "wypływać / wypłynąć",
+            "english": "to go out (by boat)"
+          },
+          {
+            "form": "opadnie",
+            "base": "opadać / opaść",
+            "english": "to lift, settle (of mist)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-notice-02-q1",
+            "lang": "pl",
+            "prompt": "Ile razy stuka w pal ktoś, kto wraca we mgle?",
+            "answers": [
+              "Trzy razy.",
+              "Dwa razy.",
+              "Raz.",
+              "Dziesięć razy."
+            ],
+            "explanation": "„Kto wraca we mgle, niech stuka w każdy pal trzy razy.” Twice is how the hamlet answers; once means something is wrong.",
+            "keyPhrase": "stuka w każdy pal trzy razy"
+          },
+          {
+            "id": "a2-r-notice-02-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego nie wolno odpowiadać nawet na znany głos z wody?",
+            "answers": [
+              "Bo coś w wodzie może udawać kogoś bliskiego.",
+              "Bo bliscy nigdy nie chodzą nad wodę.",
+              "Bo najpierw trzeba zapalić świecę.",
+              "Bo we mgle wszystkie głosy brzmią tak samo."
+            ],
+            "explanation": "„Nawet jeśli znacie ten głos. Szczególnie wtedy.” A familiar voice from the water is the most dangerous: something may be imitating a loved one.",
+            "keyPhrase": "Szczególnie wtedy"
+          },
+          {
+            "id": "a2-r-notice-02-q3",
+            "lang": "pl",
+            "prompt": "Co trzeba zrobić, gdy nad bagnem świeci się światełko?",
+            "answers": [
+              "Policzyć do dziesięciu i stanąć do niego tyłem.",
+              "Policzyć do dziesięciu i pójść w jego stronę.",
+              "Zawołać do niego trzy razy.",
+              "Postawić świecę w oknie."
+            ],
+            "explanation": "„Policzcie do dziesięciu i odwróćcie się do niego plecami.” Turning your back (plecami = tyłem) is the point; you never follow it.",
+            "keyPhrase": "policzcie do dziesięciu"
+          },
+          {
+            "id": "a2-r-notice-02-q4",
+            "lang": "pl",
+            "prompt": "Co autor chce powiedzieć w ostatnich zdaniach?",
+            "answers": [
+              "Że lepiej stracić połów niż życie.",
+              "Że wdowy czekają na ryby.",
+              "Że ryby nie pływają we mgle.",
+              "Że wdowy nie lubią czekać na mężów."
+            ],
+            "explanation": "„Ryby poczekają. Wdowy nie poczekają, jeśli ktoś nie wróci.” Missing a day's fishing is nothing; a man lost in the mist leaves a widow.",
+            "keyPhrase": "Ryby poczekają"
+          }
+        ]
+      },
+      "_note": "[Code session review] „Ryby poczekają. Wdowy nie poczekają, jeśli ktoś nie wróci.” The second sentence doesn't quite work: widows don't \"wait\" in the sense meant. Something like „Wdowy będą czekać na próżno” or „Ryby poczekają, a z wdową nikt się nie wróci” would carry the point (better lose a catch than a life)."
+    },
+    {
+      "id": "a2-r-notice-03",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 18,
+        "xp": 24
+      },
+      "reviewed": false,
+      "_note": "Szymek's grey woollen cap may be read alongside the dry child's cap in the net (listening c, notSaid-014); nothing links them explicitly.",
+      "reading": {
+        "title": "Zaginął chłopiec",
+        "level": "B1+",
+        "text": "ZAGINĄŁ CHŁOPIEC. Szymek, syn Urszuli od wędzarni, sześć lat, jasne włosy, brakuje mu przedniego zęba. We wtorek rano bawił się z innymi dziećmi na pomoście. Dzieci mówią, że poszedł za kaczką w stronę trzcin i więcej go nie widziały.\n\nMiał na sobie lnianą koszulę i szarą wełnianą czapeczkę, którą matka zrobiła mu na zimę. Czapeczki szukajcie tak samo jak chłopca: jeśli ktoś ją znajdzie, niech przyniesie ją Urszuli, choćby była mokra.\n\nStarszy osady prosi, żeby mężczyźni szukali tylko w dzień i zawsze po dwóch. W nocy nikt nie wchodzi w trzciny, nawet jeśli usłyszy płacz dziecka. Wiecie dlaczego.\n\nKto znajdzie Szymka, dostanie od Urszuli dwa wędzone węgorze i cały kosz suchego torfu. Więcej nie ma, ale daje wszystko, co ma.",
+        "en": "A BOY IS MISSING. Szymek, son of Urszula from the smokehouse, six years old, fair hair, a front tooth missing. On Tuesday morning he was playing with the other children on the jetty. The children say he went after a duck towards the reeds, and they didn't see him again.\n\nHe was wearing a linen shirt and a grey woollen cap that his mother made him for the winter. Look for the cap as you would for the boy: if anyone finds it, let them bring it to Urszula, even if it's wet.\n\nThe hamlet's elder asks the men to search only by day, and always in twos. At night nobody goes into the reeds, even if he hears a child crying. You know why.\n\nWhoever finds Szymek will get two smoked eels and a whole basket of dry peat from Urszula. She has nothing more, but she gives everything she has.",
+        "glossary": [
+          {
+            "form": "przedniego",
+            "base": "przedni",
+            "english": "front"
+          },
+          {
+            "form": "zęba",
+            "base": "ząb",
+            "english": "tooth"
+          },
+          {
+            "form": "kaczką",
+            "base": "kaczka",
+            "english": "duck"
+          },
+          {
+            "form": "lnianą",
+            "base": "lniany",
+            "english": "linen"
+          },
+          {
+            "form": "wełnianą",
+            "base": "wełniany",
+            "english": "woollen"
+          },
+          {
+            "form": "czapeczkę",
+            "base": "czapeczka",
+            "english": "little cap"
+          },
+          {
+            "form": "choćby",
+            "base": "choćby",
+            "english": "even if"
+          },
+          {
+            "form": "po dwóch",
+            "base": "po dwóch",
+            "english": "in twos"
+          },
+          {
+            "form": "płacz",
+            "base": "płacz",
+            "english": "crying"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-notice-03-q1",
+            "lang": "en",
+            "prompt": "Why must nobody go into the reeds at night, even at a child's cry?",
+            "answers": [
+              "Because a child's crying there at night may be a trap",
+              "Because Szymek couldn't be heard at night anyway",
+              "Because the men are needed for the night watch",
+              "Because the reeds are too thick to search in the dark"
+            ],
+            "explanation": "„W nocy nikt nie wchodzi w trzciny, nawet jeśli usłyszy płacz dziecka. Wiecie dlaczego.” The hamlet knows that a cry in the reeds at night may not be a child.",
+            "keyPhrase": "nawet jeśli usłyszy płacz dziecka"
+          },
+          {
+            "id": "a2-r-notice-03-q2",
+            "lang": "en",
+            "prompt": "Why does the notice ask people to bring back the cap, even if it's wet?",
+            "answers": [
+              "Even without the boy, it would tell his mother something",
+              "The cap is worth more than the reward",
+              "Szymek can't get through the winter without it",
+              "Whoever finds the cap gets the whole reward"
+            ],
+            "explanation": "„Czapeczki szukajcie tak samo jak chłopca… choćby była mokra.” A found cap, even a wet one, would tell Urszula what happened to her son.",
+            "keyPhrase": "choćby była mokra"
+          },
+          {
+            "id": "a2-r-notice-03-q3",
+            "lang": "en",
+            "prompt": "Where was Szymek last seen going?",
+            "answers": [
+              "Towards the reeds, after a duck",
+              "Towards the smokehouse, to his mother",
+              "Along the jetty, with the other children",
+              "Towards the lake, after a boat"
+            ],
+            "explanation": "„Poszedł za kaczką w stronę trzcin”: towards the reeds, following a duck. The jetty is where he had been playing.",
+            "keyPhrase": "poszedł za kaczką w stronę trzcin"
+          },
+          {
+            "id": "a2-r-notice-03-q4",
+            "lang": "en",
+            "prompt": "What does „Więcej nie ma, ale daje wszystko, co ma” say about the reward?",
+            "answers": [
+              "It is small, but it is all the mother owns",
+              "It will grow if the boy is found alive",
+              "The elder will add more to it",
+              "It is only for the men who search by day"
+            ],
+            "explanation": "„Więcej nie ma” (she has nothing more) „ale daje wszystko, co ma” (but she gives all she has): a small reward that is everything she owns.",
+            "keyPhrase": "daje wszystko, co ma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-notice-04",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 22
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Przewóz",
+        "level": "B1+",
+        "text": "PRZEWÓZ. Przewozimy na drugi brzeg jeziora i na wyspę z kaplicą.\n\nNa drugi brzeg: 3 grosze. Na wyspę: 5 groszy, a za powrót drugie tyle. Dzieci do dziesięciu lat płyną za grosz, jeśli siedzą spokojnie. Kozy, świnie i kury płacą jak dorośli.\n\nPływamy od świtu do zmroku. Po zmroku nie płyniemy nigdzie, nawet za podwójną zapłatę, więc kto zostanie na wyspie, śpi przy kaplicy.\n\nW łódce nie wolno wstawać, gwizdać ani wrzucać niczego do wody. Kto coś upuści, niech o tym zapomni. Nie będziemy szukać.\n\nZmarłych przewozi za darmo stara przewoźniczka spod wierzby. Pamiętajcie, że ona pływa tylko z zapaloną świecą na dziobie.",
+        "en": "FERRY. We carry people across to the other shore of the lake and to the island with the chapel.\n\nTo the other shore: 3 grosze. To the island: 5 grosze, and the same again for the way back. Children under ten cross for a grosz, if they sit still. Goats, pigs and hens pay as adults.\n\nWe sail from dawn to dusk. After dark we don't sail anywhere, not even for double pay, so whoever stays on the island sleeps by the chapel.\n\nIn the boat you may not stand up, whistle or throw anything into the water. Whoever drops something should forget about it. We won't look for it.\n\nThe dead are carried free of charge by the old ferrywoman from under the willow. Remember that she only sails with a lit candle on the bow.",
+        "glossary": [
+          {
+            "form": "Przewozimy",
+            "base": "przewozić / przewieźć",
+            "english": "to carry across, ferry"
+          },
+          {
+            "form": "drugie tyle",
+            "base": "drugie tyle",
+            "english": "the same again"
+          },
+          {
+            "form": "świtu",
+            "base": "świt",
+            "english": "dawn"
+          },
+          {
+            "form": "podwójną",
+            "base": "podwójny",
+            "english": "double"
+          },
+          {
+            "form": "gwizdać",
+            "base": "gwizdać",
+            "english": "to whistle"
+          },
+          {
+            "form": "upuści",
+            "base": "upuszczać / upuścić",
+            "english": "to drop"
+          },
+          {
+            "form": "przewoźniczka",
+            "base": "przewoźniczka",
+            "english": "ferrywoman"
+          },
+          {
+            "form": "dziobie",
+            "base": "dziób",
+            "english": "bow (of a boat); beak"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-notice-04-q1",
+            "lang": "pl",
+            "prompt": "Za co nie trzeba płacić?",
+            "answers": [
+              "Za przewóz zmarłych.",
+              "Za przewóz małych dzieci.",
+              "Za przewóz kur i kóz.",
+              "Za powrót z wyspy."
+            ],
+            "explanation": "„Zmarłych przewozi za darmo stara przewoźniczka.” Children cross for a grosz, animals pay as adults, and the way back costs the same again.",
+            "keyPhrase": "Zmarłych przewozi za darmo"
+          },
+          {
+            "id": "a2-r-notice-04-q2",
+            "lang": "pl",
+            "prompt": "Co się stanie, jeśli ktoś nie zdąży wrócić z wyspy przed zmrokiem?",
+            "answers": [
+              "Będzie spał przy kaplicy.",
+              "Zapłaci podwójnie i wróci w nocy.",
+              "Przewoźnik i tak popłynie po niego.",
+              "Wróci z przewoźniczką za darmo."
+            ],
+            "explanation": "„Po zmroku nie płyniemy nigdzie, nawet za podwójną zapłatę, więc kto zostanie na wyspie, śpi przy kaplicy.”",
+            "keyPhrase": "śpi przy kaplicy"
+          },
+          {
+            "id": "a2-r-notice-04-q3",
+            "lang": "pl",
+            "prompt": "Ile zapłaci matka za siebie i spokojną sześcioletnią córkę za drogę na wyspę w jedną stronę?",
+            "answers": [
+              "6 groszy",
+              "10 groszy",
+              "5 groszy",
+              "8 groszy"
+            ],
+            "explanation": "The island costs 5 grosze for an adult, and a quiet child under ten pays a grosz: 5 + 1 = 6.",
+            "keyPhrase": "Dzieci do dziesięciu lat płyną za grosz"
+          },
+          {
+            "id": "a2-r-notice-04-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego przewoźnicy nie szukają rzeczy, które ktoś upuści do wody?",
+            "answers": [
+              "Bo to, co wpadnie do wody, jest stracone.",
+              "Bo nie mają na to czasu.",
+              "Bo woda w jeziorze jest za zimna.",
+              "Bo za szukanie trzeba osobno zapłacić."
+            ],
+            "explanation": "„Kto coś upuści, niech o tym zapomni.” What falls into the lake is lost; the notice gives no other reason.",
+            "keyPhrase": "niech o tym zapomni"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-notice-05",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 18,
+        "xp": 24
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Nocna warta",
+        "level": "B1+",
+        "text": "NOCNA WARTA w tym tygodniu. Poniedziałek i wtorek: Teodor. Środa: Feliks. Czwartek i piątek: Leon. Sobota: Teodor, bo Feliks ma wesele córki. Niedziela: kto przegra w kości.\n\nWartownik pali na pomoście jedno ognisko i co godzinę obchodzi wszystkie chaty. Jedno ognisko znaczy, że wszystko w porządku. Dwa ogniska znaczą, że ktoś obcy płynie przez jezioro. Jeśli ogień zgaśnie i nikt go nie zapali, każdy, kto to zobaczy, budzi sąsiadów.\n\nWartownik nie śpi, nie pije i nie schodzi z pomostu do wody, choćby go ktoś bardzo prosił. Ostatniej jesieni Bronisław zszedł, bo usłyszał żonę. Żona spała wtedy w chacie.\n\nZa każdą noc warty: dwa grosze i miska zupy od tego, czyja kolej na gotowanie.",
+        "en": "NIGHT WATCH this week. Monday and Tuesday: Teodor. Wednesday: Feliks. Thursday and Friday: Leon. Saturday: Teodor, because Feliks has his daughter's wedding. Sunday: whoever loses at dice.\n\nThe watchman keeps one fire burning on the jetty and walks round all the huts every hour. One fire means all is well. Two fires mean a stranger is coming across the lake. If the fire goes out and nobody relights it, anyone who sees it wakes the neighbours.\n\nThe watchman doesn't sleep, doesn't drink, and doesn't step down from the jetty into the water, however hard someone begs him. Last autumn Bronisław stepped down because he heard his wife. His wife was asleep in the hut at the time.\n\nFor each night of watch: two grosze and a bowl of soup from whoever's turn it is to cook.",
+        "glossary": [
+          {
+            "form": "przegra",
+            "base": "przegrywać / przegrać",
+            "english": "to lose (a game)"
+          },
+          {
+            "form": "kości",
+            "base": "kości",
+            "english": "dice"
+          },
+          {
+            "form": "Wartownik",
+            "base": "wartownik",
+            "english": "watchman"
+          },
+          {
+            "form": "obchodzi",
+            "base": "obchodzić / obejść",
+            "english": "to walk round"
+          },
+          {
+            "form": "zgaśnie",
+            "base": "gasnąć / zgasnąć",
+            "english": "to go out (of a fire)"
+          },
+          {
+            "form": "budzi",
+            "base": "budzić / obudzić",
+            "english": "to wake"
+          },
+          {
+            "form": "zszedł",
+            "base": "schodzić / zejść",
+            "english": "to step down, go down"
+          },
+          {
+            "form": "kolej",
+            "base": "kolej",
+            "english": "turn"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-notice-05-q1",
+            "lang": "en",
+            "prompt": "Who keeps watch on Saturday, and why?",
+            "answers": [
+              "Teodor, because Feliks has his daughter's wedding",
+              "Feliks, because Teodor is at a wedding",
+              "Leon, because it follows his Friday watch",
+              "Whoever loses at dice, because nobody else will"
+            ],
+            "explanation": "„Sobota: Teodor, bo Feliks ma wesele córki.” Dice decide Sunday, not Saturday.",
+            "keyPhrase": "Sobota: Teodor"
+          },
+          {
+            "id": "a2-r-notice-05-q2",
+            "lang": "en",
+            "prompt": "What should you do if you see the jetty fire go out and nobody relights it?",
+            "answers": [
+              "Wake the neighbours",
+              "Relight it yourself",
+              "Light a second fire",
+              "Go down to the water to look for the watchman"
+            ],
+            "explanation": "„Jeśli ogień zgaśnie i nikt go nie zapali, każdy, kto to zobaczy, budzi sąsiadów.” A second fire would mean a stranger on the lake.",
+            "keyPhrase": "budzi sąsiadów"
+          },
+          {
+            "id": "a2-r-notice-05-q3",
+            "lang": "en",
+            "prompt": "What does the story of Bronisław show?",
+            "answers": [
+              "The voice he heard was not really his wife's",
+              "His wife was out on the water that night",
+              "He left the jetty to go home and sleep",
+              "He had been drinking on watch"
+            ],
+            "explanation": "He went down because he heard his wife, but „Żona spała wtedy w chacie”: something else used her voice.",
+            "keyPhrase": "Żona spała wtedy w chacie"
+          },
+          {
+            "id": "a2-r-notice-05-q4",
+            "lang": "en",
+            "prompt": "What does a watchman get for one night?",
+            "answers": [
+              "Two grosze and a bowl of soup",
+              "Two grosze and a free crossing",
+              "Only a bowl of soup",
+              "Two smoked eels"
+            ],
+            "explanation": "„Za każdą noc warty: dwa grosze i miska zupy”.",
+            "keyPhrase": "dwa grosze i miska zupy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-notice-06",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 20,
+        "xp": 26
+      },
+      "reviewed": false,
+      "_note": "The lord silent for twenty-five years quietly matches the plague year and the castle bells; nothing more is said.",
+      "reading": {
+        "title": "Sprawa łąki za groblą",
+        "level": "B1+",
+        "text": "SPRAWA ŁĄKI ZA GROBLĄ. Ambroży twierdzi, że łąka za groblą należy do niego, bo jego dziadek dostał ją od pana jeszcze przed zarazą. Klara i jej synowie kopią tam torf od trzech zim i mówią, że nikt im nie zabraniał.\n\nStarszy osady wysłuchał obu stron i postanowił tak: łąka należy do Ambrożego. Ale torf, jak zawsze, kopie każdy, kto go potrzebuje, aż do pierwszych mrozów. Po mrozach kopie tylko Ambroży.\n\nKlara nie musi niczego oddawać za trzy minione zimy. Za to jej synowie naprawią Ambrożemu dach przed roztopami, bo od ich kopania woda podchodzi mu pod próg.\n\nKto się z tym nie zgadza, może iść ze skargą do pana. Ale pan nie odpowiada na listy od dwudziestu pięciu lat.",
+        "en": "THE MATTER OF THE MEADOW BEYOND THE CAUSEWAY. Ambroży claims that the meadow beyond the causeway belongs to him, because his grandfather got it from the lord before the plague. Klara and her sons have been digging peat there for three winters and say nobody forbade them.\n\nThe hamlet's elder heard out both sides and decided as follows: the meadow belongs to Ambroży. But peat, as always, may be dug by anyone who needs it, until the first frosts. After the frosts only Ambroży digs.\n\nKlara doesn't have to give back anything for the three past winters. In return her sons will mend Ambroży's roof before the thaw, because since their digging the water has been coming up to his door.\n\nWhoever disagrees may take a complaint to the lord. But the lord hasn't answered letters for twenty-five years.",
+        "glossary": [
+          {
+            "form": "twierdzi",
+            "base": "twierdzić",
+            "english": "to claim"
+          },
+          {
+            "form": "należy",
+            "base": "należeć",
+            "english": "to belong"
+          },
+          {
+            "form": "zabraniał",
+            "base": "zabraniać / zabronić",
+            "english": "to forbid"
+          },
+          {
+            "form": "wysłuchał",
+            "base": "wysłuchiwać / wysłuchać",
+            "english": "to hear out"
+          },
+          {
+            "form": "postanowił",
+            "base": "postanawiać / postanowić",
+            "english": "to decide"
+          },
+          {
+            "form": "mrozów",
+            "base": "mróz",
+            "english": "frost"
+          },
+          {
+            "form": "minione",
+            "base": "miniony",
+            "english": "past"
+          },
+          {
+            "form": "roztopami",
+            "base": "roztopy",
+            "english": "thaw"
+          },
+          {
+            "form": "próg",
+            "base": "próg",
+            "english": "threshold"
+          },
+          {
+            "form": "skargą",
+            "base": "skarga",
+            "english": "complaint"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-notice-06-q1",
+            "lang": "en",
+            "prompt": "What did the elder decide about the peat?",
+            "answers": [
+              "Anyone in need may dig until the first frosts; after that only Ambroży",
+              "From now on only Ambroży may dig",
+              "Klara's family may go on digging all year",
+              "Nobody may dig until the thaw"
+            ],
+            "explanation": "„Torf… kopie każdy, kto go potrzebuje, aż do pierwszych mrozów. Po mrozach kopie tylko Ambroży.”",
+            "keyPhrase": "aż do pierwszych mrozów"
+          },
+          {
+            "id": "a2-r-notice-06-q2",
+            "lang": "en",
+            "prompt": "Why must Klara's sons mend Ambroży's roof?",
+            "answers": [
+              "To make up for the water their digging brought to his door",
+              "To pay for the peat of the last three winters",
+              "Because the elder's roof leaks too",
+              "Because they damaged it while cutting reed"
+            ],
+            "explanation": "„Od ich kopania woda podchodzi mu pod próg.” The repair makes up for that; Klara owes nothing for the peat itself.",
+            "keyPhrase": "od ich kopania woda podchodzi mu pod próg"
+          },
+          {
+            "id": "a2-r-notice-06-q3",
+            "lang": "en",
+            "prompt": "What does the last sentence suggest?",
+            "answers": [
+              "A complaint to the lord is pointless: he hasn't answered for years",
+              "The lord will settle the matter soon",
+              "Writing to the lord is forbidden",
+              "The lord lives too far away for letters"
+            ],
+            "explanation": "„Pan nie odpowiada na listy od dwudziestu pięciu lat”: in practice, there is nobody to complain to.",
+            "keyPhrase": "pan nie odpowiada na listy od dwudziestu pięciu lat"
+          },
+          {
+            "id": "a2-r-notice-06-q4",
+            "lang": "en",
+            "prompt": "How long has Klara's family been digging on the meadow?",
+            "answers": [
+              "For three winters",
+              "Since before the plague",
+              "Since the first frosts",
+              "For twenty-five years"
+            ],
+            "explanation": "„Kopią tam torf od trzech zim.” Before the plague is when Ambroży's grandfather got the meadow.",
+            "keyPhrase": "od trzech zim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-note-01",
+      "kind": "note",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 20,
+        "xp": 26
+      },
+      "reviewed": false,
+      "_note": "Written with effort: short sentences, plain words. „Kasiu” is the vocative of Kasia, his wife. [Code session] Not placed yet: Jan's notes need a fixed order along his trail (round 8), not random chest loot.",
+      "reading": {
+        "title": "Kora brzozy (1)",
+        "level": "B1+",
+        "text": "Kto to znajdzie, niech wie: jestem Jan, drwal z wioski za lasem. Nie mogę mówić. Mgła zabrała mi głos. Piszę, póki jeszcze pamiętam litery. Idę na wschód, wzdłuż wody, bo tam ktoś woła. Kasiu, jeśli to kiedyś przeczytasz: żyję.",
+        "en": "Whoever finds this, let them know: I am Jan, a woodcutter from the village beyond the forest. I can't speak. The mist took my voice. I'm writing while I still remember the letters. I'm going east, along the water, because someone is calling there. Kasia, if you ever read this: I'm alive.",
+        "glossary": [
+          {
+            "form": "zabrała",
+            "base": "zabierać / zabrać",
+            "english": "to take (away)"
+          },
+          {
+            "form": "póki",
+            "base": "póki",
+            "english": "while, as long as"
+          },
+          {
+            "form": "litery",
+            "base": "litera",
+            "english": "letter (of the alphabet)"
+          },
+          {
+            "form": "wzdłuż",
+            "base": "wzdłuż",
+            "english": "along"
+          },
+          {
+            "form": "przeczytasz",
+            "base": "czytać / przeczytać",
+            "english": "to read"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-note-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego Jan pisze, zamiast mówić?",
+            "answers": [
+              "Bo mgła zabrała mu głos.",
+              "Bo nikogo nie ma w pobliżu.",
+              "Bo boi się, że ktoś go usłyszy.",
+              "Bo jest chory na gardło."
+            ],
+            "explanation": "„Nie mogę mówić. Mgła zabrała mi głos.”",
+            "keyPhrase": "Mgła zabrała mi głos"
+          },
+          {
+            "id": "a2-r-note-01-q2",
+            "lang": "pl",
+            "prompt": "Czego boi się Jan?",
+            "answers": [
+              "Że zapomni, jak się pisze.",
+              "Że zgubi korę z listem.",
+              "Że nikt nie znajdzie jego listu.",
+              "Że Kasia się na niego gniewa."
+            ],
+            "explanation": "„Piszę, póki jeszcze pamiętam litery”: he writes while he still can, because he fears losing the letters too.",
+            "keyPhrase": "póki jeszcze pamiętam litery"
+          },
+          {
+            "id": "a2-r-note-01-q3",
+            "lang": "pl",
+            "prompt": "Dokąd idzie Jan?",
+            "answers": [
+              "Na wschód, wzdłuż wody.",
+              "Na zachód, do wioski.",
+              "Na wschód, przez las.",
+              "Na wyspę, do kaplicy."
+            ],
+            "explanation": "„Idę na wschód, wzdłuż wody.”",
+            "keyPhrase": "Idę na wschód, wzdłuż wody"
+          },
+          {
+            "id": "a2-r-note-01-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego Jan idzie w tę stronę?",
+            "answers": [
+              "Bo ktoś go tam woła.",
+              "Bo tam jest droga do domu.",
+              "Bo tam nie ma mgły.",
+              "Bo tam czeka na niego Kasia."
+            ],
+            "explanation": "„…bo tam ktoś woła.” Who is calling, he doesn't say.",
+            "keyPhrase": "bo tam ktoś woła"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-note-02",
+      "kind": "note",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 22,
+        "xp": 28
+      },
+      "reviewed": false,
+      "_note": "The mist taking words is shown, not explained. The missing words (ognik, łódź) are left unsaid on purpose. [Code session] Not placed yet: Jan's notes need a fixed order along his trail (round 8), not random chest loot.",
+      "reading": {
+        "title": "Kora brzozy (2)",
+        "level": "B1+",
+        "text": "Drugi dzień. Coraz trudniej. Wczoraj chciałem napisać słowo na to, co świeci nad wodą w nocy, i nie umiałem. Wiem, jak wygląda. Nie wiem, jak się nazywa. Rano zapomniałem, jak się mówi na… to, w czym się pływa. Zapisuję słowa na korze, żeby zostały. Woda. Kasia. Dom. Siekiera. Chleb.",
+        "en": "The second day. Harder and harder. Yesterday I wanted to write the word for the thing that shines over the water at night, and I couldn't. I know what it looks like. I don't know what it's called. This morning I forgot what you call… the thing you sail in. I'm writing words down on the bark, so that they stay. Water. Kasia. Home. Axe. Bread.",
+        "glossary": [
+          {
+            "form": "Coraz trudniej",
+            "base": "coraz trudniej",
+            "english": "harder and harder"
+          },
+          {
+            "form": "świeci",
+            "base": "świecić",
+            "english": "to shine, glow"
+          },
+          {
+            "form": "się nazywa",
+            "base": "nazywać się",
+            "english": "to be called"
+          },
+          {
+            "form": "korze",
+            "base": "kora",
+            "english": "bark"
+          },
+          {
+            "form": "zostały",
+            "base": "zostawać / zostać",
+            "english": "to stay, remain"
+          },
+          {
+            "form": "Siekiera",
+            "base": "siekiera",
+            "english": "axe"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-note-02-q1",
+            "lang": "en",
+            "prompt": "What is happening to Jan?",
+            "answers": [
+              "He is losing words, one by one",
+              "He is losing his sight in the mist",
+              "He has forgotten the way home",
+              "He can no longer write at all"
+            ],
+            "explanation": "He can't find the word for the lights, then for a boat: the mist is taking his words. He can still write, as the note shows.",
+            "keyPhrase": "Coraz trudniej"
+          },
+          {
+            "id": "a2-r-note-02-q2",
+            "lang": "en",
+            "prompt": "Which word couldn't he find yesterday?",
+            "answers": [
+              "The word for the lights over the water at night",
+              "The word for a boat",
+              "His wife's name",
+              "The word for water"
+            ],
+            "explanation": "„Słowo na to, co świeci nad wodą w nocy”: the wisps (ogniki). The boat word went this morning; „Woda” and „Kasia” are still on his list.",
+            "keyPhrase": "to, co świeci nad wodą w nocy"
+          },
+          {
+            "id": "a2-r-note-02-q3",
+            "lang": "en",
+            "prompt": "Why does he write a list of words at the end?",
+            "answers": [
+              "To keep them, so they aren't taken too",
+              "To teach them to whoever finds the bark",
+              "To list the things he needs",
+              "To practise his handwriting"
+            ],
+            "explanation": "„Zapisuję słowa na korze, żeby zostały”: so that these words stay with him.",
+            "keyPhrase": "żeby zostały"
+          },
+          {
+            "id": "a2-r-note-02-q4",
+            "lang": "en",
+            "prompt": "What did he forget this morning?",
+            "answers": [
+              "The word for what you sail in",
+              "How to write his wife's name",
+              "The way back to the village",
+              "What the lights look like"
+            ],
+            "explanation": "„Rano zapomniałem, jak się mówi na… to, w czym się pływa”: a boat. He still knows what the lights look like („Wiem, jak wygląda”).",
+            "keyPhrase": "to, w czym się pływa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-note-03",
+      "kind": "note",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 22,
+        "xp": 28
+      },
+      "reviewed": false,
+      "_note": "Addressed to whoever follows him (masculine „który idziesz”), never by name. Not „Szukają ciebie.” The three notches on the posts are a suggestion Round 8 can use for the fog-tracking quest, or drop. [Code session] Not placed yet: Jan's notes need a fixed order along his trail (round 8), not random chest loot.",
+      "reading": {
+        "title": "Kora brzozy (3)",
+        "level": "B1+",
+        "text": "Ty, który idziesz moim śladem: widziałem wczoraj w nocy twoje ognisko. Chciałem krzyczeć, ale z ust nie wyszło nic. Nie idź za światłem nad wodą. Nie odpowiadaj, kiedy woła cię znajomy głos. Na palach zostawiam trzy nacięcia. Idź za nimi. Jestem blisko.",
+        "en": "You who are following my trail: last night I saw your fire. I wanted to shout, but nothing came out of my mouth. Don't follow the light over the water. Don't answer when a familiar voice calls you. I'm leaving three notches on the posts. Follow them. I'm close.",
+        "glossary": [
+          {
+            "form": "śladem",
+            "base": "ślad",
+            "english": "trail, track"
+          },
+          {
+            "form": "ognisko",
+            "base": "ognisko",
+            "english": "(camp)fire"
+          },
+          {
+            "form": "ust",
+            "base": "usta",
+            "english": "mouth"
+          },
+          {
+            "form": "znajomy",
+            "base": "znajomy",
+            "english": "familiar"
+          },
+          {
+            "form": "nacięcia",
+            "base": "nacięcie",
+            "english": "notch, cut"
+          },
+          {
+            "form": "blisko",
+            "base": "blisko",
+            "english": "close, near"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-note-03-q1",
+            "lang": "en",
+            "prompt": "Why didn't Jan call out when he saw the fire?",
+            "answers": [
+              "No sound would come out of his mouth",
+              "He was afraid of the stranger",
+              "He thought it was a wisp",
+              "He was too far away to be heard"
+            ],
+            "explanation": "„Chciałem krzyczeć, ale z ust nie wyszło nic”: he tried, but had no voice.",
+            "keyPhrase": "z ust nie wyszło nic"
+          },
+          {
+            "id": "a2-r-note-03-q2",
+            "lang": "en",
+            "prompt": "What should the reader do, according to the note?",
+            "answers": [
+              "Follow the three notches on the posts",
+              "Follow the light over the water",
+              "Answer only voices he knows",
+              "Wait by the fire for Jan"
+            ],
+            "explanation": "„Na palach zostawiam trzy nacięcia. Idź za nimi.”",
+            "keyPhrase": "Idź za nimi"
+          },
+          {
+            "id": "a2-r-note-03-q3",
+            "lang": "en",
+            "prompt": "Which warning does Jan give?",
+            "answers": [
+              "Don't answer even a familiar voice",
+              "Don't light fires at night",
+              "Don't cut notches in the posts",
+              "Don't stay near the posts"
+            ],
+            "explanation": "„Nie odpowiadaj, kiedy woła cię znajomy głos.” He also warns against following the light.",
+            "keyPhrase": "woła cię znajomy głos"
+          },
+          {
+            "id": "a2-r-note-03-q4",
+            "lang": "en",
+            "prompt": "What does „Jestem blisko” tell the reader?",
+            "answers": [
+              "That Jan is not far away",
+              "That Jan is about to leave the marsh",
+              "That Jan is close to the village",
+              "That the lights are close to Jan"
+            ],
+            "explanation": "„Jestem blisko”: I'm close. Following the notches should lead to him.",
+            "keyPhrase": "Jestem blisko"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-inscription-01",
+      "kind": "inscription",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 26,
+        "xp": 32
+      },
+      "reviewed": false,
+      "_note": "Twelve plus seven names: seven matches the seven drowned of this year (listening b, detail-015) only by chance of numbers; no link is stated.",
+      "reading": {
+        "title": "Napisy w zatopionej kaplicy",
+        "level": "B1+",
+        "text": "Na belce nad drzwiami wyryto: „Tę kaplicę postawili rybacy z osady na palach, na chwałę Bożą i ku pamięci tych, których wzięła woda. Kto tu wchodzi, niech wymówi ich imiona, żeby nie byli sami”.\n\nNiżej, mniejszymi literami, wypisano imiona: dwanaście, a potem jeszcze siedem. Część z nich jest zatarta, jakby ktoś długo pocierał drewno kamieniem.\n\nNa progu ktoś później wyciął nożem krzywe litery: „Dzwon zabrała woda. Nie szukajcie go”.\n\nA na ścianie przy ołtarzu, tam gdzie woda sięga teraz do kolan, ktoś napisał węglem, starannie, jakby wcale się nie śpieszył: „Kto zapomni imię, zgubi drogę do domu”.",
+        "en": "Carved on the beam above the door: \"This chapel was built by the fishermen of the hamlet on piles, to the glory of God and in memory of those whom the water took. Whoever enters here, let him say their names, so that they are not alone.\"\n\nBelow, in smaller letters, names are written out: twelve, and then seven more. Some of them are worn away, as if someone had rubbed the wood with a stone for a long time.\n\nOn the threshold someone later cut crooked letters with a knife: \"The water took the bell. Don't look for it.\"\n\nAnd on the wall by the altar, where the water now reaches the knees, someone wrote in charcoal, carefully, as if in no hurry at all: \"Whoever forgets a name will lose the way home.\"",
+        "glossary": [
+          {
+            "form": "belce",
+            "base": "belka",
+            "english": "beam"
+          },
+          {
+            "form": "wyryto",
+            "base": "ryć / wyryć",
+            "english": "to carve"
+          },
+          {
+            "form": "chwałę",
+            "base": "chwała",
+            "english": "glory"
+          },
+          {
+            "form": "ku pamięci",
+            "base": "ku pamięci",
+            "english": "in memory (of)"
+          },
+          {
+            "form": "wymówi",
+            "base": "wymawiać / wymówić",
+            "english": "to say, pronounce"
+          },
+          {
+            "form": "zatarta",
+            "base": "zatarty",
+            "english": "worn away, blurred"
+          },
+          {
+            "form": "pocierał",
+            "base": "pocierać / potrzeć",
+            "english": "to rub"
+          },
+          {
+            "form": "progu",
+            "base": "próg",
+            "english": "threshold"
+          },
+          {
+            "form": "węglem",
+            "base": "węgiel",
+            "english": "charcoal, coal"
+          },
+          {
+            "form": "starannie",
+            "base": "starannie",
+            "english": "carefully"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-inscription-01-q1",
+            "lang": "en",
+            "prompt": "What did the founders ask of everyone who enters?",
+            "answers": [
+              "To say the names of those the water took",
+              "To light a candle for the drowned",
+              "To pray for the fishermen on the water",
+              "To carve their own names on the beam"
+            ],
+            "explanation": "„Kto tu wchodzi, niech wymówi ich imiona, żeby nie byli sami.”",
+            "keyPhrase": "niech wymówi ich imiona"
+          },
+          {
+            "id": "a2-r-inscription-01-q2",
+            "lang": "en",
+            "prompt": "What happened to some of the names on the beam?",
+            "answers": [
+              "They were worn away, as if rubbed off on purpose",
+              "They were scratched out with a knife",
+              "They faded in the damp",
+              "They were burnt off"
+            ],
+            "explanation": "„Część z nich jest zatarta, jakby ktoś długo pocierał drewno kamieniem.” The knife was used on the threshold, not on the names.",
+            "keyPhrase": "jakby ktoś długo pocierał drewno kamieniem"
+          },
+          {
+            "id": "a2-r-inscription-01-q3",
+            "lang": "en",
+            "prompt": "What does the message cut into the threshold advise?",
+            "answers": [
+              "Not to look for the bell",
+              "To raise the bell from the water",
+              "To ring the bell for the dead",
+              "To bring the bell back to the hamlet"
+            ],
+            "explanation": "„Dzwon zabrała woda. Nie szukajcie go.”",
+            "keyPhrase": "Nie szukajcie go"
+          },
+          {
+            "id": "a2-r-inscription-01-q4",
+            "lang": "en",
+            "prompt": "What does the charcoal line by the altar claim?",
+            "answers": [
+              "Whoever forgets a name will lose the way home",
+              "Whoever says a name aloud calls the dead",
+              "Whoever enters the chapel must stay",
+              "Whoever writes a name keeps it for ever"
+            ],
+            "explanation": "„Kto zapomni imię, zgubi drogę do domu.”",
+            "keyPhrase": "Kto zapomni imię, zgubi drogę do domu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-chronicle-01",
+      "kind": "chronicle",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 28,
+        "xp": 34
+      },
+      "reviewed": false,
+      "_note": "The girl who drowned in May a week before her wedding is the rusałka's own story (creatures: „Wesele miało być w maju”). Nothing about who scrapes the names or why; nothing about the bargain.",
+      "reading": {
+        "title": "Księga zmarłych kaplicy na wyspie",
+        "level": "B1+",
+        "text": "KSIĘGA ZMARŁYCH KAPLICY NA WYSPIE. Rok, w którym zaraza obeszła naszą dolinę. Zapisuję ja, ksiądz Hieronim.\n\nW marcu: stara Helena, wdowa po rybaku, ze starości. Pochowana przy kaplicy.\n\nW kwietniu: dwaj bracia, Paweł i (tu imię zeskrobane), utonęli przy stawianiu więcierzy. Ciało jednego wróciło po tygodniu, drugiego nie.\n\nW maju: (imię zeskrobane), dziewczyna z osady, siedemnaście lat. Utonęła tydzień przed swoim weselem.\n\nWe wrześniu: nikt. Przez cały miesiąc nikt nie umarł, choć w sąsiednich parafiach grzebano po kilka osób dziennie.\n\nW październiku na zamku przestały bić dzwony. Od tego dnia nie zapisałem już nikogo.\n\nKtoś zeskrobuje imiona z tej księgi. Nie wiem kto. Zamykam ją na klucz, ale rano znowu brakuje jednego.",
+        "en": "THE BOOK OF THE DEAD OF THE CHAPEL ON THE ISLAND. The year the plague went round our valley. Recorded by me, Father Hieronim.\n\nIn March: old Helena, a fisherman's widow, of old age. Buried by the chapel.\n\nIn April: two brothers, Paweł and (name scraped off here), drowned while setting fish traps. One body came back after a week, the other didn't.\n\nIn May: (name scraped off), a girl from the hamlet, seventeen years old. She drowned a week before her wedding.\n\nIn September: nobody. For the whole month nobody died, though in the neighbouring parishes they buried several people a day.\n\nIn October the bells at the castle stopped ringing. From that day I have recorded nobody.\n\nSomeone is scraping names out of this book. I don't know who. I lock it, but in the morning another one is missing.",
+        "glossary": [
+          {
+            "form": "obeszła",
+            "base": "obchodzić / obejść",
+            "english": "to go round, pass by"
+          },
+          {
+            "form": "dolinę",
+            "base": "dolina",
+            "english": "valley"
+          },
+          {
+            "form": "zeskrobane",
+            "base": "zeskrobany",
+            "english": "scraped off"
+          },
+          {
+            "form": "więcierzy",
+            "base": "więcierz",
+            "english": "wicker fish trap"
+          },
+          {
+            "form": "grzebano",
+            "base": "grzebać / pogrzebać",
+            "english": "to bury"
+          },
+          {
+            "form": "parafiach",
+            "base": "parafia",
+            "english": "parish"
+          },
+          {
+            "form": "zeskrobuje",
+            "base": "zeskrobywać / zeskrobać",
+            "english": "to scrape off"
+          },
+          {
+            "form": "brakuje",
+            "base": "brakować",
+            "english": "to be missing"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-chronicle-01-q1",
+            "lang": "en",
+            "prompt": "What was unusual about September?",
+            "answers": [
+              "Nobody in the parish died, though the neighbours buried people daily",
+              "Everyone in the parish fell ill",
+              "The priest wrote nothing all month because he was ill",
+              "The plague reached the island that month"
+            ],
+            "explanation": "„We wrześniu: nikt… choć w sąsiednich parafiach grzebano po kilka osób dziennie.” The plague went round the valley.",
+            "keyPhrase": "Przez cały miesiąc nikt nie umarł"
+          },
+          {
+            "id": "a2-r-chronicle-01-q2",
+            "lang": "en",
+            "prompt": "Whose body never came back?",
+            "answers": [
+              "One of the two drowned brothers",
+              "Old Helena, the fisherman's widow",
+              "The girl who drowned before her wedding",
+              "Father Hieronim's"
+            ],
+            "explanation": "„Ciało jednego wróciło po tygodniu, drugiego nie”: one of the brothers. Helena was buried by the chapel.",
+            "keyPhrase": "drugiego nie"
+          },
+          {
+            "id": "a2-r-chronicle-01-q3",
+            "lang": "en",
+            "prompt": "What changed after the castle bells stopped?",
+            "answers": [
+              "The priest recorded no more deaths",
+              "The plague came into the valley",
+              "The chapel was flooded",
+              "The names began to disappear"
+            ],
+            "explanation": "„Od tego dnia nie zapisałem już nikogo.” The book doesn't say when the names started to go.",
+            "keyPhrase": "Od tego dnia nie zapisałem już nikogo"
+          },
+          {
+            "id": "a2-r-chronicle-01-q4",
+            "lang": "en",
+            "prompt": "What does the priest say about the scraped-off names?",
+            "answers": [
+              "Someone keeps removing them, even though he locks the book",
+              "He removed them himself, out of shame",
+              "The damp has worn them away",
+              "The families asked him to remove them"
+            ],
+            "explanation": "„Ktoś zeskrobuje imiona z tej księgi. Nie wiem kto. Zamykam ją na klucz, ale rano znowu brakuje jednego.”",
+            "keyPhrase": "rano znowu brakuje jednego"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-tally-01",
+      "kind": "tally",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 22
+      },
+      "reviewed": false,
+      "_note": "Totals check: eels 9 + 11 + 4 + 6 = 30, of which 6 go to the smokehouse, so 24 fresh; pike 2 + 1 = 3. Leon is also on the night-watch notice (notice-05).",
+      "reading": {
+        "title": "Połów Leona",
+        "level": "B1+",
+        "text": "POŁÓW LEONA, OD PONIEDZIAŁKU DO SOBOTY.\n\nPoniedziałek: 9 węgorzy, 2 szczupaki.\nWtorek: mgła. Nie wypływałem.\nŚroda: 11 węgorzy. Jeden więcierz rozpleciony, trzeba naprawić.\nCzwartek: 4 węgorze, 1 szczupak. Reszta sieci poplątana. Kikimora? Albo dzieci.\nPiątek: post. Ryby tylko dla siebie, nic na sprzedaż.\nSobota: 6 węgorzy. Wszystkie do wędzarni.\nNiedziela: odpoczynek.\n\nNa przyszły tydzień: kupić smołę, połatać łódkę i nikomu nie pożyczać wiosła.\n\nDługi: Teodorowi oddać 3 grosze do niedzieli. Feliksowi nic nie jestem winien, choćby mówił inaczej.\n\nDo sprzedania w niedzielę po mszy: 24 węgorze świeże, 6 wędzonych i 3 szczupaki. Kto przyjdzie pierwszy, ten wybiera.",
+        "en": "LEON'S CATCH, MONDAY TO SATURDAY.\n\nMonday: 9 eels, 2 pike.\nTuesday: mist. Didn't go out.\nWednesday: 11 eels. One trap unravelled, needs mending.\nThursday: 4 eels, 1 pike. The rest of the net tangled. The kikimora? Or the children.\nFriday: fast day. Fish only for ourselves, nothing for sale.\nSaturday: 6 eels. All to the smokehouse.\nSunday: rest.\n\nFor next week: buy tar, patch the boat and lend my oar to nobody.\n\nDebts: give Teodor back 3 grosze by Sunday. I owe Feliks nothing, whatever he says.\n\nFor sale on Sunday after Mass: 24 fresh eels, 6 smoked and 3 pike. First come, first served.",
+        "glossary": [
+          {
+            "form": "Połów",
+            "base": "połów",
+            "english": "catch (of fish)"
+          },
+          {
+            "form": "szczupaki",
+            "base": "szczupak",
+            "english": "pike"
+          },
+          {
+            "form": "wypływałem",
+            "base": "wypływać / wypłynąć",
+            "english": "to go out (by boat)"
+          },
+          {
+            "form": "rozpleciony",
+            "base": "rozpleciony",
+            "english": "unravelled"
+          },
+          {
+            "form": "poplątana",
+            "base": "poplątany",
+            "english": "tangled"
+          },
+          {
+            "form": "post",
+            "base": "post",
+            "english": "fast (day)"
+          },
+          {
+            "form": "wędzarni",
+            "base": "wędzarnia",
+            "english": "smokehouse"
+          },
+          {
+            "form": "winien",
+            "base": "winien",
+            "english": "owing"
+          },
+          {
+            "form": "choćby",
+            "base": "choćby",
+            "english": "even if, whatever"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-tally-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego Leon nie łowił we wtorek?",
+            "answers": [
+              "Bo była mgła.",
+              "Bo był post.",
+              "Bo naprawiał więcierz.",
+              "Bo był na warcie."
+            ],
+            "explanation": "„Wtorek: mgła. Nie wypływałem.” The fast was on Friday.",
+            "keyPhrase": "Wtorek: mgła"
+          },
+          {
+            "id": "a2-r-tally-01-q2",
+            "lang": "pl",
+            "prompt": "Ile węgorzy Leon złowił w poniedziałek i w środę razem?",
+            "answers": [
+              "20",
+              "11",
+              "9",
+              "13"
+            ],
+            "explanation": "Monday 9 + Wednesday 11 = 20.",
+            "keyPhrase": "Środa: 11 węgorzy"
+          },
+          {
+            "id": "a2-r-tally-01-q3",
+            "lang": "pl",
+            "prompt": "Kogo Leon podejrzewa o poplątanie sieci?",
+            "answers": [
+              "Kikimorę albo dzieci.",
+              "Feliksa.",
+              "Teodora.",
+              "Mgłę."
+            ],
+            "explanation": "„Reszta sieci poplątana. Kikimora? Albo dzieci.”",
+            "keyPhrase": "Kikimora? Albo dzieci"
+          },
+          {
+            "id": "a2-r-tally-01-q4",
+            "lang": "pl",
+            "prompt": "Co wynika ze zdania o Feliksie?",
+            "answers": [
+              "Że Feliks mówi, że Leon jest mu coś winien.",
+              "Że Leon pożyczył Feliksowi pieniądze.",
+              "Że Feliks oddał już Leonowi dług.",
+              "Że Feliks pomaga Leonowi łowić."
+            ],
+            "explanation": "„Feliksowi nic nie jestem winien, choćby mówił inaczej”: Feliks claims Leon owes him, and Leon denies it.",
+            "keyPhrase": "choćby mówił inaczej"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-prayer-01",
+      "kind": "prayer",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 26,
+        "xp": 32
+      },
+      "reviewed": false,
+      "_note": "An original prayer written for the game, not a real one. „ono” refers to imię (neuter).",
+      "reading": {
+        "title": "Modlitwa matki",
+        "level": "B1+",
+        "text": "Matko Boża z kaplicy na wyspie, Ty, która też straciłaś syna, posłuchaj mnie, choć mówię cicho, żeby woda nie słyszała.\n\nNie proszę, żebyś mi go oddała. Wiem, że czego jezioro raz weźmie, tego nie oddaje. Proszę tylko o jedno: niech nie zapomnę jego imienia. Zabierz mi sen, zabierz mi głos, zabierz mi resztę lat, ale imienia mi nie zabieraj.\n\nKażdego wieczoru szepczę je do poduszki, żeby zostało w chacie. Rano sprawdzam, czy jeszcze je pamiętam. Dziś pamiętałam dopiero w południe.\n\nJeśli ono odejdzie, nikt na całym świecie nie będzie już wiedział, że on był. Amen.",
+        "en": "Mother of God of the chapel on the island, You who also lost a son, hear me, though I speak quietly so that the water won't hear.\n\nI don't ask You to give him back to me. I know that what the lake takes once, it doesn't give back. I ask only one thing: let me not forget his name. Take my sleep, take my voice, take the rest of my years, but don't take his name from me.\n\nEvery evening I whisper it into the pillow, so that it stays in the hut. In the morning I check whether I still remember it. Today I only remembered at noon.\n\nIf it goes, nobody in the whole world will know any more that he was. Amen.",
+        "glossary": [
+          {
+            "form": "straciłaś",
+            "base": "tracić / stracić",
+            "english": "to lose"
+          },
+          {
+            "form": "cicho",
+            "base": "cicho",
+            "english": "quietly"
+          },
+          {
+            "form": "oddała",
+            "base": "oddawać / oddać",
+            "english": "to give back"
+          },
+          {
+            "form": "Zabierz",
+            "base": "zabierać / zabrać",
+            "english": "to take away"
+          },
+          {
+            "form": "szepczę",
+            "base": "szeptać / szepnąć",
+            "english": "to whisper"
+          },
+          {
+            "form": "poduszki",
+            "base": "poduszka",
+            "english": "pillow"
+          },
+          {
+            "form": "sprawdzam",
+            "base": "sprawdzać / sprawdzić",
+            "english": "to check"
+          },
+          {
+            "form": "w południe",
+            "base": "w południe",
+            "english": "at noon"
+          },
+          {
+            "form": "odejdzie",
+            "base": "odchodzić / odejść",
+            "english": "to go away, leave"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-prayer-01-q1",
+            "lang": "en",
+            "prompt": "What does the mother ask for?",
+            "answers": [
+              "Not to forget her son's name",
+              "To have her son given back",
+              "To lose her own voice and sleep",
+              "To be able to sleep again"
+            ],
+            "explanation": "„Nie proszę, żebyś mi go oddała… Proszę tylko o jedno: niech nie zapomnę jego imienia.” She offers her sleep and voice as a price; she doesn't wish to lose them.",
+            "keyPhrase": "niech nie zapomnę jego imienia"
+          },
+          {
+            "id": "a2-r-prayer-01-q2",
+            "lang": "en",
+            "prompt": "Why does she pray quietly?",
+            "answers": [
+              "So that the water won't hear her",
+              "So that the neighbours won't hear her",
+              "Because she has lost her voice",
+              "Because her son is asleep"
+            ],
+            "explanation": "„Mówię cicho, żeby woda nie słyszała.”",
+            "keyPhrase": "żeby woda nie słyszała"
+          },
+          {
+            "id": "a2-r-prayer-01-q3",
+            "lang": "en",
+            "prompt": "What frightened her this morning?",
+            "answers": [
+              "She only remembered the name at noon",
+              "She forgot to whisper the name last night",
+              "She couldn't remember the name at all",
+              "She dreamt of her son on the water"
+            ],
+            "explanation": "„Dziś pamiętałam dopiero w południe”: she did remember, but only at noon, later than before.",
+            "keyPhrase": "Dziś pamiętałam dopiero w południe"
+          },
+          {
+            "id": "a2-r-prayer-01-q4",
+            "lang": "en",
+            "prompt": "Why does the name matter so much to her?",
+            "answers": [
+              "Without it, nobody would know her son ever existed",
+              "Without it, she couldn't call him home",
+              "Without it, he couldn't be buried",
+              "Without it, the priest couldn't pray for him"
+            ],
+            "explanation": "„Jeśli ono odejdzie, nikt na całym świecie nie będzie już wiedział, że on był.”",
+            "keyPhrase": "nikt na całym świecie nie będzie już wiedział"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-r-song-01",
+      "kind": "song",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 18,
+        "xp": 24
+      },
+      "reviewed": false,
+      "_note": "Own verses in a folk style (jeziora/wieczora, zielonkawą/przeprawą, nocą/pomocą, chaty/zapłaty, zadzwoni/dogoni; nie ma/imienia is only an assonance). Echoes the bell legend in listening b, tone-004.",
+      "reading": {
+        "title": "Dzwon na dnie",
+        "level": "B1+",
+        "text": "Dzieci w osadzie śpiewają tę piosenkę przy łataniu sieci. Nikt nie wie, kto ją ułożył. Śpiewają ją wolno, prawie szeptem, i zawsze kończą przed zmrokiem.\n\nLeży dzwon na dnie jeziora\npod wodą zielonkawą.\nKiedyś dzwonił do wieczora,\ndziś milczy nad przeprawą.\n\nKto go usłyszy nocą,\nniech nie wypływa z chaty.\nWoda nie przyjdzie z pomocą,\na dzwon nie zna zapłaty.\n\nGdy trzeci raz zadzwoni,\nwróci ten, kogo nie ma.\nTylko nikt go nie dogoni,\nbo nikt nie zna jego imienia.\n\nMatki nie lubią, kiedy dzieci ją śpiewają. Najbardziej nie lubią ostatniej zwrotki.",
+        "en": "The children in the hamlet sing this song while mending nets. Nobody knows who made it up. They sing it slowly, almost in a whisper, and always finish before dark.\n\nA bell lies at the bottom of the lake / under the greenish water. / Once it rang until evening, / now it is silent over the crossing.\n\nWhoever hears it at night, / let him not set out from his hut. / The water won't come to help, / and the bell knows no payment.\n\nWhen it rings a third time, / the one who is gone will come back. / Only nobody will catch up with him, / because nobody knows his name.\n\nThe mothers don't like it when the children sing it. They like the last verse least of all.",
+        "glossary": [
+          {
+            "form": "ułożył",
+            "base": "układać / ułożyć",
+            "english": "to make up, compose"
+          },
+          {
+            "form": "zielonkawą",
+            "base": "zielonkawy",
+            "english": "greenish"
+          },
+          {
+            "form": "przeprawą",
+            "base": "przeprawa",
+            "english": "crossing"
+          },
+          {
+            "form": "milczy",
+            "base": "milczeć",
+            "english": "to be silent"
+          },
+          {
+            "form": "wypływa",
+            "base": "wypływać / wypłynąć",
+            "english": "to set out (by boat)"
+          },
+          {
+            "form": "zapłaty",
+            "base": "zapłata",
+            "english": "payment"
+          },
+          {
+            "form": "dogoni",
+            "base": "doganiać / dogonić",
+            "english": "to catch up with"
+          },
+          {
+            "form": "zwrotki",
+            "base": "zwrotka",
+            "english": "verse, stanza"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a2-r-song-01-q1",
+            "lang": "en",
+            "prompt": "Who sings the song, and when?",
+            "answers": [
+              "The children, while mending nets",
+              "The mothers, when putting children to bed",
+              "The fishermen, while rowing at night",
+              "The priest, on the night before All Souls'"
+            ],
+            "explanation": "„Dzieci w osadzie śpiewają tę piosenkę przy łataniu sieci.” The mothers dislike it.",
+            "keyPhrase": "przy łataniu sieci"
+          },
+          {
+            "id": "a2-r-song-01-q2",
+            "lang": "en",
+            "prompt": "What does the second verse advise?",
+            "answers": [
+              "Not to go out on the water if you hear the bell at night",
+              "To row out and raise the bell",
+              "To pay the bell for help",
+              "To call for help from the water"
+            ],
+            "explanation": "„Kto go usłyszy nocą, niech nie wypływa z chaty. Woda nie przyjdzie z pomocą.”",
+            "keyPhrase": "niech nie wypływa z chaty"
+          },
+          {
+            "id": "a2-r-song-01-q3",
+            "lang": "en",
+            "prompt": "What happens, according to the third verse, when the bell rings a third time?",
+            "answers": [
+              "Someone who is gone comes back, but nobody can reach him",
+              "The bell rises to the surface",
+              "The mist lifts from the hamlet",
+              "Whoever hears it forgets his own name"
+            ],
+            "explanation": "„Wróci ten, kogo nie ma. Tylko nikt go nie dogoni, bo nikt nie zna jego imienia.”",
+            "keyPhrase": "wróci ten, kogo nie ma"
+          },
+          {
+            "id": "a2-r-song-01-q4",
+            "lang": "en",
+            "prompt": "Why might the mothers dislike the last verse most?",
+            "answers": [
+              "It is about someone lost and nameless coming back",
+              "It is too hard for the children to sing",
+              "It makes fun of the priest",
+              "It is the only verse that doesn't rhyme"
+            ],
+            "explanation": "The last verse is about one who is gone returning, unreachable and nameless: a frightening thing for mothers who have lost children to the water.",
+            "keyPhrase": "bo nikt nie zna jego imienia"
+          }
+        ]
+      }
+    }
+  ]
+}

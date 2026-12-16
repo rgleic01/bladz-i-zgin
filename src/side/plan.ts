@@ -31,10 +31,11 @@ export function chestLoot(seed: number, chestKey: string, loot: readonly LootEnt
   return picked;
 }
 
-/** The notice-board readings for this run, in the order the board shows them. */
-export function boardPlan(seed: number, readings: ReadingsFile): string[] {
+/** One area's notice-board readings for this run, in the order its board shows them. */
+export function boardPlan(seed: number, readings: ReadingsFile, area = 1): string[] {
   const onBoard = readings.readings.filter((entry) => entry.where === "board").map((entry) => entry.id);
-  return shuffleWith(onBoard, rngFor(seed, "board")).slice(0, readings.board.perRun);
+  // Area 1 keeps its original draw key, so existing runs keep their board.
+  return shuffleWith(onBoard, rngFor(seed, area === 1 ? "board" : `board@a${area}`)).slice(0, readings.board.perRun);
 }
 
 /** Flags that record side progress (all per run: a new game starts empty). */
