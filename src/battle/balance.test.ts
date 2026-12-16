@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buy, equip } from "../progression/inventory";
 import { LEVELS } from "../progression/content";
 import { GameStore, type KeyValueStorage } from "../state/GameStore";
-import { Battle, type AttackDef, type PlayerAction, type Rng } from "./engine";
+import { Battle, type AttackDef, type BattleSetup, type PlayerAction, type Rng } from "./engine";
 import { buildBattleSetup, ensureStarterKit } from "./session";
 
 /*
@@ -109,13 +109,19 @@ const level3ShopGear: Character = (store) => {
   });
 };
 
-function winRate(enemyId: string, strategy: Strategy, character: Character = freshLevel1): number {
+function winRate(
+  enemyId: string,
+  strategy: Strategy,
+  character: Character = freshLevel1,
+  adjust: (setup: BattleSetup) => void = () => {},
+): number {
   let wins = 0;
   for (let seed = 1; seed <= RUNS; seed += 1) {
     const store = new GameStore(new MemoryStorage(), () => 1);
     ensureStarterKit(store);
     character(store);
     const setup = buildBattleSetup(enemyId, store.state);
+    adjust(setup);
     const battle = new Battle(setup, mulberry32(seed));
     battle.start();
     const tried = new Map<string, Set<string>>();
@@ -223,3 +229,54 @@ describe("upiór (your corpse) grows with you", () => {
     expect(Math.max(...naive) - Math.min(...naive)).toBeLessThanOrEqual(0.3);
   });
 });
+
+/*
+ * Księga Słów spells (src/codex/book.ts). The real book has no filled-in sets yet, so this
+ * uses plausible Area 1 spells: a fire skill that takes 2 shield points per hit, and a +4 max HP passive.
+ * They should help, not trivialise the leszy.
+ * Measured 2026-12-16 (level 3, quest axe; best strategy): no spells 0.47; + this set 0.72.
+ * Defence is subtracted from every hit, so it is very strong: a +1 defence passive alone took the
+ * same fight to 0.92. Keep Area 1 passives off defence (or retune) unless this test says otherwise.
+ */
+const AREA1_SPELLS: AttackDef[] = [{ id: "test-slowo-ognia", name: "Spell", type: "ogien", power: 7, cost: 3, shieldHits: 2 }];
+const AREA1_PASSIVE_MAX_HP = 4;
+
+const withArea1Spells = (setup: BattleSetup): void => {
+  setup.player.skills.push(...AREA1_SPELLS);
+  setup.player.maxHp += AREA1_PASSIVE_MAX_HP;
+  setup.player.hp += AREA1_PASSIVE_MAX_HP;
+};
+
+/** smart, but casts a spell on a known weakness whenever there is energy for it. */
+const smartWithSpells: Strategy = (battle, tried, weapons) => {
+  const target = battle.enemies.findIndex((enemy) => enemy.alive);
+  const enemy = battle.enemies[target];
+  const p = battle.player;
+  if (!(p.hp < p.maxHp * 0.35 && battle.itemCount("ziola") > 0) && enemy && !enemy.broken) {
+    for (const spell of AREA1_SPELLS) {
+      if (enemy.weaknesses.includes(spell.type) && (spell.cost ?? 0) <= p.energy) return { kind: "skill", skillId: spell.id, target };
+    }
+  }
+  return smart(battle, tried, weapons);
+};
+
+describe("Area 1 balance (leszy at level 3 with every Area 1 spell)", () => {
+  const axe = { naive: winRate("boss-leszy", naive, level3Axe), smart: winRate("boss-leszy", smart, level3Axe) };
+  const spells = {
+    naive: winRate("boss-leszy", naive, level3Axe, withArea1Spells),
+    smart: winRate("boss-leszy", smart, level3Axe, withArea1Spells),
+    smartWithSpells: winRate("boss-leszy", smartWithSpells, level3Axe, withArea1Spells),
+  };
+
+  it("prints the current win rates", () => {
+    console.table({ "leszy L3 axe": axe, "leszy L3 axe + spells": spells });
+  });
+
+  it("helps, but keeps the fight meaningful", () => {
+    const before = Math.max(axe.naive, axe.smart);
+    const after = Math.max(spells.naive, spells.smart, spells.smartWithSpells);
+    expect(after).toBeGreaterThanOrEqual(before);
+    expect(after).toBeLessThanOrEqual(0.8);
+  });
+});
+

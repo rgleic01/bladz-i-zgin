@@ -1,3 +1,4 @@
+import { unlockedSkills } from "../codex/book";
 import type { DeepReadonly, GameStore } from "../state/GameStore";
 import { baseStats, battleWeapons, effectiveStats, gainXp, slotOf, syncPlayer, type LevelUp } from "../progression/stats";
 import type { SaveData } from "../state/save";
@@ -105,7 +106,8 @@ export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>)
       energy: battleContent.player.startEnergy,
       maxEnergy: battleContent.player.maxEnergy,
       weapons,
-      skills: battleContent.player.skills.map((id) => skillById.get(id) as AttackDef),
+      // The base skills, then the skill spells of complete Księga Słów sets.
+      skills: [...battleContent.player.skills.map((id) => skillById.get(id) as AttackDef), ...unlockedSkills(state)],
       items,
     },
     enemies,

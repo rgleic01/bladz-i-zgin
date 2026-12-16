@@ -1,3 +1,4 @@
+import { spellBonus } from "../codex/book";
 import { itemById, STAT_KEYS, type ItemContent, type Stats, type WeaponContent } from "../battle/content";
 import type { DeepReadonly } from "../state/GameStore";
 import { EQUIPMENT_SLOTS, type EquipmentSlot, type SaveData } from "../state/save";
@@ -90,6 +91,9 @@ export function effectiveStats(state: State): Stats {
     const bonus = item && "bonus" in item ? item.bonus : undefined;
     for (const key of STAT_KEYS) stats[key] += bonus?.[key] ?? 0;
   }
+  // Passive spells from complete Księga Słów sets (src/codex/book.ts).
+  const spells = spellBonus(state);
+  for (const key of STAT_KEYS) stats[key] += spells[key];
   stats.maxHp = Math.max(1, stats.maxHp);
   for (const key of STAT_KEYS) stats[key] = Math.max(0, stats[key]);
   return stats;
