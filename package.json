@@ -10,7 +10,8 @@
     "test": "vitest run",
     "check": "npm test && npm run build",
     "audio": "node scripts/audio/generate.mjs",
-    "music": "node scripts/music/render.mjs"
+    "music": "node scripts/music/render.mjs",
+    "music:samples": "node scripts/music/samples.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

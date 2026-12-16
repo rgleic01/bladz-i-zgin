@@ -1,0 +1,74 @@
+{
+  "_notes": [
+    "Candidate arrangements for Rob to approve: `npm run music:samples` renders each to ../music-samples/<id>.mp3 (outside the repo), music mixed with ambience as in the game.",
+    "music / ambience: a track id from content/sound.json, or an inline track (same schema). Approved ones are copied into sound.json; then `npm run music`.",
+    "Round 1 (2026-12-16), the village: Rob found the current one too slow and forest-like (wind, birds). v0 is the current village for comparison."
+  ],
+  "samples": [
+    { "id": "village-v0-current", "label": "Current village: Hej, wółki moje, slow, wind + birds", "music": "a1-village", "ambience": "a1-village-amb", "seconds": 60 },
+    {
+      "id": "village-v1-wolki-lively",
+      "label": "Hej, wółki moje, lively 3/4 with a light drum; little wind, more birds",
+      "music": {
+        "kind": "music", "tune": "hej-wolki-moje", "tempo": 96,
+        "passes": [
+          { "voice": "fiddle", "octave": 0, "gain": 0.55 },
+          { "voice": "flute", "octave": 1, "gain": 0.42 },
+          { "voice": "fiddle", "octave": 0, "gain": 0.5 }
+        ],
+        "restBeats": 3,
+        "drone": { "notes": ["G2", "D3"], "gain": 0.14 },
+        "bell": { "note": "G3", "atBeats": [0], "gain": 0.1 },
+        "drum": { "beatsPerBar": 3, "hits": [[0, 0.6], [1, 0.25], [2, 0.3]], "gain": 0.35 },
+        "reverb": 0.3
+      },
+      "ambience": "village-bright-amb",
+      "seconds": 60
+    },
+    {
+      "id": "village-v2-puka",
+      "label": "A chtóz tam puka, brisk 4/4 dance, fiddle and flute; little wind, more birds",
+      "music": {
+        "kind": "music", "tune": "a-chtoz-tam-puka", "tempo": 104,
+        "passes": [
+          { "voice": "fiddle", "octave": 0, "gain": 0.55 },
+          { "voice": "flute", "octave": 0, "gain": 0.5 },
+          { "voice": "fiddle", "octave": 1, "gain": 0.4 }
+        ],
+        "restBeats": 2,
+        "drone": { "notes": ["E2", "B2"], "gain": 0.14 },
+        "drum": { "beatsPerBar": 4, "hits": [[0, 0.7], [2, 0.4]], "gain": 0.35 },
+        "reverb": 0.3
+      },
+      "ambience": "village-bright-amb",
+      "seconds": 60
+    },
+    {
+      "id": "village-v3-wolki-gentle",
+      "label": "Hej, wółki moje, gentle walking pace, flute then fiddle, no drum; little wind",
+      "music": {
+        "kind": "music", "tune": "hej-wolki-moje", "tempo": 76,
+        "passes": [
+          { "voice": "flute", "octave": 0, "gain": 0.55 },
+          { "voice": "fiddle", "octave": 0, "gain": 0.52 }
+        ],
+        "restBeats": 2,
+        "drone": { "notes": ["G2", "D3"], "gain": 0.16 },
+        "bell": { "note": "G3", "atBeats": [0], "gain": 0.12 },
+        "reverb": 0.35
+      },
+      "ambience": "village-bright-amb",
+      "seconds": 60
+    }
+  ],
+  "ambience": {
+    "village-bright-amb": {
+      "kind": "ambience", "seconds": 60,
+      "layers": [
+        { "type": "wind", "gain": 0.1, "low": 200, "high": 500 },
+        { "type": "birds", "perMinute": 14, "gain": 0.12 },
+        { "type": "bell", "note": "A3", "perMinute": 0.5, "gain": 0.09 }
+      ]
+    }
+  }
+}

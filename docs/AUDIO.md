@@ -70,6 +70,10 @@ In the game (`src/audio/sound.ts`): sound starts on the first click or key press
 before that); maps crossfade; battles switch to battle music and back; every voiced line ducks music and
 ambience to `volume.duck` (listening first); **M** mutes (kept in the save flag `sound-muted`).
 
+**Trying arrangements:** candidates live in `content/music/samples.json` (a track id or an inline track, plus
+ambience). `npm run music:samples` renders each to `../music-samples/<id>.mp3` (outside the repo), mixed with
+its ambience as in the game, for Rob to approve. An approved one is copied into `content/sound.json`.
+
 To add a tune: paste a LilyPond melody in the subset `scripts/music/lily.mjs` reads (`\relative`, note
 names, octave marks, durations, dots, ties, `\times`, grace notes, `\fermata`), cite its source, and
 check `npm test` (every tune must parse).
