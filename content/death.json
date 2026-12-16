@@ -40,15 +40,21 @@
       "constraints": ["Weles speaks in simple Polish.", "No number in the voiced lines (the price varies); the words are listed on screen."],
       "code_assumes": ["No ransom when the player has no mastered (inscribed) word.", "A paid ransom counts as a passed trial (see toll)."]
     },
-    "_notes": ["Weles stays A2–B1 and avoids gendered forms, so the bargain works in Area 1 too. „póki pamiętasz resztę” echoes the sołtys's „póki jeszcze możesz”.", "„oddam ci sakiewkę” keeps WORLD_PLAN's line: the purse is what a failed trial costs, and the bargain gives back everything.", "breaksSpell uses a colon instead of quotes („Stracisz zaklęcie: Słowo ognia”) to avoid quotes inside the label.", "wokeUp is used twice in WelesBargainScene/WorldScene: as the button that closes the panel and as the notice after respawning. It reads as a notice; a separate button label (e.g. „Obudź się”) would read better on the button.", "2026-12-16: the returned file was written for the old bargain (skip the trial for one word). inLetter, inBook, breaksSpell and wokeUp carried over; offer, taken, accept, refuse and takes still need the ransom version (see _spec), and the toll labels below."],
+    "_notes": [
+      "No number in the voiced lines: „Zapłać mi słowami” (pay me in words) and „Co mi oddasz… tego” work for 1, 2 or 3 words. The plural „Oddaj mi słowa” would sound wrong when the price is one word.",
+      "offer[0] picks up Weles's lose line („…twoja sakiewka zostanie przy ciele”), but also makes sense alone.",
+      "„póki pamiętasz resztę” echoes the sołtys's „póki jeszcze możesz”.",
+      "takes: „Cena za sakiewkę” (the price of the purse), a heading that works for any number of words. breaksSpell uses a colon instead of quotes inside the label.",
+      "wokeUp is both the panel's last button and the first notice after waking; it reads as a notice."
+    ],
     "reviewed": false,
     "maxPrice": 3,
     "offer": [
-      { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" },
-      { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }
+      { "voice": "creature", "text": "Sakiewka nie musi zostać przy ciele. Zapłać mi słowami, a ci ją oddam.", "en": "The purse doesn't have to stay with your body. Pay me in words, and I'll give it back to you." },
+      { "voice": "creature", "text": "Co mi oddasz, zostanie u mnie, dopóki nie nauczysz się tego od nowa.", "en": "Whatever you give me stays with me until you learn it again." }
     ],
-    "taken": [{ "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }],
-    "labels": { "accept": "TODO_PL", "refuse": "TODO_PL", "takes": "TODO_PL", "inLetter": "W liście", "inBook": "W Księdze: {set}", "breaksSpell": "Stracisz zaklęcie: {spell}", "wokeUp": "Budzisz się przy kapliczce." }
+    "taken": [{ "voice": "creature", "text": "Zapłacone. Bierz sakiewkę i wracaj, póki pamiętasz resztę.", "en": "Paid. Take your purse and go back, while you still remember the rest." }],
+    "labels": { "accept": "Zapłać", "refuse": "Odmów", "takes": "Cena za sakiewkę", "inLetter": "W liście", "inBook": "W Księdze: {set}", "breaksSpell": "Stracisz zaklęcie: {spell}", "wokeUp": "Budzisz się przy kapliczce." }
   },
   "toll": {
     "_spec": {
@@ -61,9 +67,13 @@
       ],
       "code_assumes": ["Notices with TODO_PL are not shown; the rules apply anyway."]
     },
+    "_notes": [
+      "{gold} is always the object, followed by „gr”, never the subject, so no verb has to agree with the number („Stwory… rozniosły {gold} gr”, „Stwór oddaje ci {gold} gr”).",
+      "mapReset is shown after every death, also on maps without a relic gauntlet, so it says „przerwane próby” (interrupted trials) instead of naming the relic. It opens with „Wszystko tu” so it doesn't repeat „Stwory” right after the scattered notice."
+    ],
     "reviewed": false,
     "share": 0.2,
-    "labels": { "scattered": "TODO_PL", "recovered": "TODO_PL", "mapReset": "TODO_PL" }
+    "labels": { "scattered": "Stwory z tej okolicy rozniosły {gold} gr z twojej sakiewki. Wygraj z nimi, a odzyskasz pieniądze.", "recovered": "Stwór oddaje ci {gold} gr.", "mapReset": "Wszystko tu zaczyna się od nowa: stwory wróciły, a przerwane próby trzeba powtórzyć." }
   },
   "upiorEnemy": "upior",
   "labels": {
