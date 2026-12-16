@@ -83,7 +83,10 @@ export class WorldEnemies {
       sprite.destroy();
       return;
     }
-    this.graceUntil = this.scene.time.now + GRACE_MS;
+    // The game loop's clock, not the scene's: this runs while the world scene is still paused for the
+    // battle, and a paused scene's clock is stale (it would put the grace in the past and the
+    // player, still touching the enemy, would be pulled straight back into the fight).
+    this.graceUntil = this.now() + GRACE_MS;
     this.blink(GRACE_MS);
     if (outcome === "lost") {
       // Everyone goes back to where they started.
@@ -92,10 +95,14 @@ export class WorldEnemies {
   }
 
   private touch(enemy: EnemyContent, sprite: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody): void {
-    if (this.engaged || this.scene.time.now < this.graceUntil || !sprite.active) return;
+    if (this.engaged || this.now() < this.graceUntil || !sprite.active) return;
     this.engaged = true;
     for (const { sprite: other } of this.wanderers) if (other.active) other.setVelocity(0, 0);
     this.onEngage(enemy, sprite);
+  }
+
+  private now(): number {
+    return this.scene.game.loop.time;
   }
 
   private blink(ms: number): void {
