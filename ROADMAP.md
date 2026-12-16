@@ -185,6 +185,11 @@ with variants), a shop tier, a gate challenge, a listening bank, speaking creatu
 chests, notice-board readings, ~8 names of the dead, campfire talks for each active companion and a
 **relic gauntlet**. The six relics open the final place at the Zamek.
 
+**Area 2 groundwork (2026-12-16):** enemies + the Wodnik tuned for the hero + Jan (`balance.test.ts`, "Area 2"),
+first-draft map `bagna` (`scripts/maps/layouts.py`; kapliczka, stilt hamlet, mere, drowned chapel; atmosphere). Note: every
+Area 2 fight is unwinnable alone, so the swamp's enemies must sit beyond where Jan is found (or the first stretch gets lighter
+ones). Still to come: Area 2's story quests, listening bank, creatures, chests, relic, gate (Próba trzcin), music.
+
 Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +
 Loch + the witch trial; Area 4 + Powrót + Pamięć II; Area 5 + Mścisław; Area 6 + the endings + the epilogue.
 

@@ -75,7 +75,8 @@
   "maps": {
     "prolog": { "ambience": "a1-forest-amb" },
     "village": { "music": "a1-village" },
-    "forest": { "music": "a1-forest", "ambience": "a1-forest-amb" }
+    "forest": { "music": "a1-forest", "ambience": "a1-forest-amb" },
+    "bagna": { "ambience": "a1-forest-amb", "_note": "Placeholder until Area 2's own music and marsh ambience (WORLD_PLAN §8)." }
   },
   "battle": {
     "default": "a1-battle",

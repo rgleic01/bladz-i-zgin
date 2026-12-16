@@ -473,7 +473,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
 
 sys.dont_write_bytecode = True  # no __pycache__ next to the layouts
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from layouts import FOREST, PROLOG, VILLAGE  # noqa: E402
+from layouts import BAGNA, FOREST, PROLOG, VILLAGE  # noqa: E402
 
 
 def to_json(tiled_map: dict) -> str:
@@ -496,7 +496,7 @@ def to_json(tiled_map: dict) -> str:
 
 def main() -> None:
     wanted = set(sys.argv[1:])
-    for spec in (VILLAGE, FOREST, PROLOG):
+    for spec in (VILLAGE, FOREST, PROLOG, BAGNA):
         if wanted and spec["key"] not in wanted:
             continue
         out = MAPS_DIR / f"{spec['key']}.tmj"

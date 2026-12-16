@@ -272,3 +272,95 @@ PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
         ("trigger", "gate", 89, 5, 2, 7, {"guardX": "95", "guardY": "8"}),  # Zbyszko waits inside the gate
     ],
 }
+
+
+BAGNA = {
+    "key": "bagna",
+    "palette": "forest",  # cold undergrowth, grey earth: the marsh reuses the forest's ground for now
+    # Area 2 "Bagna" (WORLD_PLAN §3.2): west entrance from the forest, kapliczka (stone figure), a channel with a
+    # bridge, the stilt hamlet (two huts, north), the mere, and the drowned chapel on an island (south-east),
+    # reached by a boardwalk where the Wodnik waits by his pots. Creatures, chests and the relic come with Area 2 content.
+    # 0         1         2         3         4
+    # 012345678901234567890123456789012345678901234567
+    "terrain": """
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVV..............ww.#####..######...VVVVVVVV
+VVVVVVV..............ww.#___#..#____#...VVVVVVVV
+VVVVVVV..............ww.#___#..#____#...VVVVVVVV
+VV...................ww.##D##..##D###...VVVVVVVV
+,,,,,,,,,,,,,........ww.,,,,,,,,,,,,,.........VV
+,,,,,,,,,,,,,........ww.....,,................VV
+VV.........,,........ww.....,,....wwww........VV
+VV.........,,........ww.....,,....wwww........VV
+VV.........,,........ww.....,,....wwww........VV
+VV.........,,........ww.....,,....wwww........VV
+VV.........,,........ww.....,,................VV
+VV.........,,........ww.....,,................VV
+VV.........,,,,,,,,,,//,,,,,,,,,,,,,,,,,,,,,,,,,
+VV.........,,,,,,,,,,//,,,,,,,,,,,,,,,,,,,,,,,,,
+VV.......wwww..........................,,.....VV
+VV.......wwww..........................,,.....VV
+VV.......wwww.....wwwwwwwwwww....wwwwww||wwwwwVV
+VV.......wwww...wwwwwwwwwwwwwww..wwwwww||wwwwwVV
+VV..............wwwwwwwwwwwwwww..wwwwww||wwwwwVV
+VV..............wwwwwwwwwwwwwww..wwwSSS=DSSSSwVV
+VVVVVVVVVV......wwwwwwwwwwwwwww..wwwS=======SwVV
+VVVVVVVVVV......wwwwwwwwwwwwwww..wwwS=======SwVV
+VVVVVVVVVV......wwwwwwwwwwwwwww..wwwS=======SwVV
+VVVVVVVVVV......wwwwwwwwwwwwwww..wwwS=======SwVV
+VVVVVVVVVV..VVVVwwwwwwwwwwwwwww..wwwS=======SwVV
+VVVVVVVVVV..VVVVwwwwwwwwwwwwwww..wwwSSSSSSSSSwVV
+VVVVVVVVVV..VVVV..wwwwwwwwww.....wwwwwwwwwwwwwVV
+VVVVVVVVVV..VVVV.................wwwwwwwwwwwwwVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+""",
+    "props": """
+
+
+
+                         B j    t
+                                   n
+
+
+
+
+    "            x       "
+       iQi         v      U
+              "
+                           v  "             U
+     U    v                        x
+
+                  "
+                                 "   n    n
+               U               U         n  "
+
+
+
+        x
+             U
+                                      g   g
+
+                                      g
+
+
+
+                               U
+
+
+""",
+    "objects": [
+        ("spawn", "spawn", 2, 6, 1, 1, {}),
+        ("exit", "to-forest", 0, 6, 1, 2, {"target": "forest"}),
+        # Area 3 gate: comes with Area 2's gate challenge (Próba trzcin).
+        ("exit", "to-gosciniec", 47, 14, 1, 2, {"target": "gosciniec", "locked": "true", "unlockFlag": "a2-gate-passed"}),
+        ("shrine", "kapliczka", 8, 11, 1, 1, {}),  # in front of the stone figure (8,10)
+        ("enemy", "zmije-polana", 15, 9, 1, 1, {"enemy": "zmija-bagienna"}),
+        ("enemy", "blotnik-kaluze", 14, 17, 1, 1, {"enemy": "blotnik"}),
+        ("enemy", "ogniki-zachod", 5, 18, 1, 1, {"enemy": "roj-ognikow"}),
+        ("enemy", "topielica-brzeg", 30, 16, 1, 1, {"enemy": "topielica"}),
+        ("enemy", "stary-utopiec-sadzawka", 33, 12, 1, 1, {"enemy": "stary-utopiec"}),
+        ("enemy", "boss-wodnik", 40, 17, 1, 1, {"enemy": "boss-wodnik"}),
+    ],
+}

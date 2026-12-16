@@ -38,6 +38,7 @@ named `Above` would *not* cover the player yet; treetops and roofs are plain til
 - `town-test.tmj`: DawnLike's example *Town* map, converted from the pack's old `.tmx` for testing.
   Its collision and objects were generated automatically, so they are rough.
 - `village.tmj`, `forest.tmj`: Area 1 "Wieś i Puszcza", described below.
+- `bagna.tmj`: Area 2 „Bagna” (48×32), first draft from `scripts/maps/layouts.py` (`BAGNA`). Build it alone with `python3 scripts/maps/build_maps.py bagna`. Enemies are tuned for the hero + Jan; no creatures, chests or relic until Area 2's content exists.
 - `prolog.tmj`: the prolog road „Granica”. Build it alone with `python3 scripts/maps/build_maps.py prolog`: a full rebuild would overwrite the village's hand edits.
 
 ## Area 1 maps (`village`, `forest`)
