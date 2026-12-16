@@ -25,7 +25,7 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
   `/public/audio`. Fall back to the browser's speechSynthesis (pl-PL) when a file is missing.
 - All persistent state goes through `gameStore` (`src/state/`), saved to localStorage. Changing the save
   shape means bumping `SAVE_VERSION`, adding a migration and a test with an old save (`npm test`).
-- Must work on phone and desktop.
+- Target: a laptop browser (keyboard + mouse). No phone or touch support needed (Rob, 2026-12-16).
 - Hosted on Cloudflare Workers (static assets); pushing to `main` deploys. `npm run check` (tests + build)
   must pass before pushing. See docs/DEPLOY.md.
 - Use a reliable (non-pixel) font for numbers. The prototype's pixel font garbled the level display.
@@ -49,4 +49,5 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
 ## Working style
 - Small steps. After each feature, run the game and check it works before moving on.
 - Commit after every working change with a clear message.
+- Push to `main` after each working change once `npm run check` passes; no need to ask first (Rob, 2026-12-16).
 - Keep this file short. Update it only when a durable rule changes; design changes go in ROADMAP.md.

@@ -202,7 +202,6 @@ in the same item.** Each item gets a data field for its answer language (Polish 
 - [ ] Bestiary (creature lore in Polish to read)
 - [ ] Hide the DawnLike "Platino" sprite somewhere in the game as an easter egg (license request, see CREDITS.md)
 - [ ] Stats screen: listening accuracy over time, words mastered
-- [ ] Mobile/touch controls
 - [ ] Settings: text speed, volume (no gender setting: the player is Mieszko, male)
 
 ---
