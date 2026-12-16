@@ -1,17 +1,20 @@
 # Brief for a Polish-fluent writer: Area 2 „Bagna” (the marshes), B1+
 
-Big batch of content for Area 2, written by a Claude session with access to this repo. Work in **rounds**: each round
-writes one or two JSON files into `content/area2/`. The models to copy are the Area 1 files named in each round; the
-schemas are in `content/area1/SIDE.md` and `content/area1/README.md`; the story is in `docs/WORLD_PLAN.md`.
+Big batch of content for Area 2, written by a Claude session with **read-only** access to this repo. Work in
+**rounds**: each round produces one or two JSON files for `content/area2/`. The models to copy are the Area 1 files named
+in each round; the schemas are in `content/area1/SIDE.md` and `content/area1/README.md`; the story is in `docs/WORLD_PLAN.md`.
 
-## Rules for the content session
-- **Only write** the files a round names (under `content/area2/`, plus `content/campfire.json` and the review files of
-  round 9). **Don't touch `src/`, `scripts/`, maps or other content**: another Claude session works on the code at the
-  same time, and wires the new files in afterwards (Area 2 loaders, the dictation format, audio).
-- After each round: check every file parses (`node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' <file>`),
-  then `npm run check`, then commit only your files with a clear message (`git add <files>`; never `git add -A`),
-  `git pull --rebase`, and push. If the check fails because of something outside your files, say so and don't push.
-- Don't run `npm run audio` (audio is generated after Rob's review).
+## Rules for the content session (read-only)
+- **Return each file in your reply**: a heading with its repo path (e.g. `content/area2/listening/a.json`), then the
+  complete file in one ```json code block. Rob passes it to the code session, which validates it, runs the tests, wires it
+  in (Area 2 loaders, the dictation format, quest spots, audio) and commits.
+- **Long files go in parts:** the listening files in two replies of 30 items each (`part 1/2`: the file's top-level
+  fields and items 1–30; `part 2/2`: only the `items` array with items 31–60). Any other file that would be very long
+  may be split the same way; say so at the top of the reply.
+- You can't run the tests, so check your own output against the checklist at the end: valid JSON (no trailing commas,
+  no comments, straight `"` around keys and strings, typographic „…” only inside Polish text), ids unique, schema exact.
+- Only produce the files a round names. Read anything in the repo you need (other content, `src/side/content.ts` for
+  what the loader validates), but don't propose code changes; put anything the code must do in the file's `_notes`.
 
 ---
 
@@ -123,7 +126,7 @@ Model: `content/enemies.json`, `content/stats.json`, `content/battle.json`, `con
    Wodnik) and the combo „Żelazo i ogień”: natural? Suggest better ones. Write the **Wodnik's dying line**
    (`defeatLine` like the leszy's: one voiced line, voice `creature`, a hint, not an explanation).
 2. Check the labels in `content/stats.json` and the help row for **T** in `help.json`.
-Return the corrected files (only the changed entries is fine, clearly marked).
+Return the corrected entries only, each with its file path and a note of what changed.
 
 ---
 
