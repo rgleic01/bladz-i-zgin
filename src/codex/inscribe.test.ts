@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GameStore, type KeyValueStorage } from "../state/GameStore";
 import { INSCRIBE_LEVEL, newSave } from "../state/save";
 import { recordResult } from "../words/record";
-import { INTERVALS } from "../words/mastery";
+import { INTERVALS, PLAY_INTERVALS } from "../words/mastery";
 import { inscribe, inscribedSince, isInscribed, uninscribe } from "./inscribe";
 
 const NOW = 1_765_000_000_000;
@@ -53,6 +53,24 @@ describe("inscribe", () => {
 });
 
 describe("recordResult inscribes", () => {
+  it("can inscribe within one session by play time alone (about 35 minutes of play)", () => {
+    const store = new GameStore(new MemoryStorage(), () => NOW);
+    let wall = NOW;
+    let play = 0;
+    // Answer whenever the word is due by the play clock; the wall clock moves only as fast as play.
+    while ((store.state.words.ogień?.box ?? 0) < INSCRIBE_LEVEL) {
+      recordResult(store, ["ogień"], true, wall, play);
+      const next = store.state.words.ogień!.duePlay ?? play;
+      wall += next - play + 1;
+      play = next + 1;
+    }
+    expect(isInscribed(store.state, "ogień")).toBe(true);
+    // Inscribed at the third correct answer: after 5 + 30 minutes of play, well within an hour of wall time.
+    const inscribedAt = store.state.codex.inscribed.ogień! - NOW;
+    expect(inscribedAt).toBeGreaterThanOrEqual(PLAY_INTERVALS[1]! + PLAY_INTERVALS[2]!);
+    expect(inscribedAt).toBeLessThan(60 * 60_000);
+  });
+
   it("writes a word in when it reaches the level, and keeps it after a miss", () => {
     const store = new GameStore(new MemoryStorage(), () => NOW);
     // Before the level: not inscribed.

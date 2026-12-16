@@ -1,4 +1,5 @@
 import { pickNawiaItems } from "../death/trial";
+import { playNow } from "../state/playClock";
 import { bank } from "../side/content";
 import { DRILLS, knownReadings, knownStories, SCHOOL_CATEGORIES, schoolContent, type Drill, type SchoolCategory } from "../side/school";
 import { itemsNeeded } from "../side/trial";
@@ -104,7 +105,7 @@ export class SchoolScene extends DomPanelScene<SchoolData> {
 
   private practice(drill: Drill): void {
     const rule = schoolContent.trial;
-    const items = drill === "review" ? pickNawiaItems(gameStore.state.words, Date.now(), bank, itemsNeeded(rule), Math.random) : undefined;
+    const items = drill === "review" ? pickNawiaItems(gameStore.state.words, Date.now(), bank, itemsNeeded(rule), Math.random, playNow(gameStore)) : undefined;
     this.open(SceneKey.Trial, {
       name: schoolContent.drills[drill].name,
       title: schoolContent.title,

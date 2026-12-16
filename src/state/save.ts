@@ -8,7 +8,7 @@
  *   3. add a test with a real-looking old save in save.test.ts.
  */
 
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 export const SAVE_KEY = "bladz-i-zgin:save";
 /** Keys used by the prototype and the first Vite builds (save versions 1–3). */
 export const LEGACY_KEYS = ["szlak-slow-v3", "szlak-slow-v2", "szlak-slow-v1"] as const;
@@ -30,6 +30,8 @@ export type WordMastery = {
   box: number;
   /** When it is next due for review (ms since epoch). */
   due: number;
+  /** When it is next due by the play clock (counters.playMs); unset until a review sets it. Due by either clock. */
+  duePlay?: number;
   seen: number;
   correct: number;
   wrong: number;
@@ -73,7 +75,11 @@ export type SaveData = {
   perks: Record<string, number>;
   /** Last kapliczka / position to respawn at; null = map default spawn. */
   location: { mapKey: string; x: number; y: number } | null;
-  counters: { battlesWon: number };
+  counters: {
+    battlesWon: number;
+    /** Active play time (ms): the clock spaced repetition also runs on (src/state/playClock.ts). */
+    playMs: number;
+  };
   createdAt: number;
   updatedAt: number;
 };
@@ -92,7 +98,7 @@ export function newSave(now: number): SaveData {
     codex: newCodex(),
     perks: {},
     location: null,
-    counters: { battlesWon: 0 },
+    counters: { battlesWon: 0, playMs: 0 },
     createdAt: now,
     updatedAt: now,
   };
@@ -152,6 +158,8 @@ const MIGRATIONS: Record<number, Migration> = {
   },
   // v6 adds the chosen level-up perks.
   5: (old) => ({ ...old, perks: {} }),
+  // v7 adds the play clock; existing words stay on the wall clock until their next review sets duePlay.
+  6: (old) => ({ ...old, counters: { ...(isRecord(old.counters) ? old.counters : {}), playMs: 0 } }),
 };
 
 export class SaveError extends Error {}
@@ -232,6 +240,7 @@ function sanitize(value: Record<string, unknown>, now: number): SaveData {
       wrong: count(word.wrong, 0),
       lastSeen: count(word.lastSeen, 0),
     };
+    if (isCount(word.duePlay)) save.words[id]!.duePlay = word.duePlay;
   }
 
   const codex = isRecord(value.codex) ? value.codex : {};
@@ -249,6 +258,7 @@ function sanitize(value: Record<string, unknown>, now: number): SaveData {
 
   const counters = isRecord(value.counters) ? value.counters : {};
   save.counters.battlesWon = Math.floor(count(counters.battlesWon, 0));
+  save.counters.playMs = count(counters.playMs, 0);
   save.createdAt = count(value.createdAt, now);
   save.updatedAt = count(value.updatedAt, now);
   return save;

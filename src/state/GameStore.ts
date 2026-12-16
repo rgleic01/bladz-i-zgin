@@ -55,6 +55,18 @@ export class GameStore {
     return saved;
   }
 
+  /**
+   * Like update(), but saves without notifying subscribers. For bookkeeping nothing on
+   * screen shows (the play clock), so open panels don't re-render every few seconds.
+   */
+  updateQuietly(mutator: (draft: SaveData) => void): boolean {
+    const draft = structuredClone(this.current);
+    mutator(draft);
+    draft.updatedAt = this.now();
+    this.current = draft;
+    return this.persist();
+  }
+
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);

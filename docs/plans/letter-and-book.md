@@ -23,8 +23,12 @@ Only Weles's bargain removes a word from the set (§5.8 builds on this).
   - `inscribedSince(state, t)` lists lemmas inscribed after `t`, for the "new" highlights.
 - Hook: `recordResult()` (`src/words/record.ts`) calls `inscribe` in the same `store.update()`, right after `applyResult`.
   This is the only place boxes go up, so no task needs changing.
-- **Reveal level: `INSCRIBE_LEVEL` = 3 (Rob, 2026-12-16):** about 1–2 days of play per word (correct answers at 0,
-  after 10 min and after 1 day). A new constant next to `MASTERED_LEVEL` (4), which keeps its meaning in the word stats.
+- **Reveal level: `INSCRIBE_LEVEL` = 3 (Rob, 2026-12-16).** A new constant next to `MASTERED_LEVEL` (4), which keeps its
+  meaning in the word stats. Reviews are spaced on **two clocks** (Rob, 2026-12-16, save v7): a word is due again after
+  the calendar interval (10 min, 1 day, …) **or** the play-time interval (5 min, 30 min, 2 h, … of active play,
+  `PLAY_INTERVALS` in `src/words/mastery.ts`), whichever comes first. So one long session can inscribe a word after
+  about 35 minutes of play, and a player who plays a little every day still gets daily spacing. The play clock
+  (`src/state/playClock.ts`, `counters.playMs`) runs only while the tab is visible and the player is active.
 
 ## 1. Save data: v4 → v5
 
