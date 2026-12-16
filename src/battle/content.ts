@@ -12,6 +12,8 @@ export type EnemyContent = EnemyDef & {
   companions?: string[];
   /** Save flag set when this enemy is beaten (story bosses), e.g. "a1-leszy-defeated". */
   defeatFlag?: string;
+  /** Said (voiced, and shown as a notice) when the enemy is beaten, e.g. the dying leszy. */
+  defeatLine?: { voice: string; text: string; en: string };
   /**
    * Grows with the player (the upiór is your own corpse). For each enemy stat, the
    * player stats it follows and a factor: the stat rises by factor × what the player

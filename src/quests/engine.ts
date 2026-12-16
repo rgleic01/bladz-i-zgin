@@ -9,7 +9,9 @@ import {
   resolveStep,
   variantCount,
   type DirectionsStep,
+  type Npc,
   type NpcState,
+  type NpcWhen,
   type Quest,
   type QuestStatus,
   type QuestStep,
@@ -60,8 +62,8 @@ export function activeQuests(state: State): Array<{ quest: Quest; step: QuestSte
   });
 }
 
-function stateMatches(state: State, npcState: NpcState): boolean {
-  const { when } = npcState;
+/** Whether a `when` condition (npcs.json) holds now. */
+export function whenMatches(state: State, when: NpcWhen): boolean {
   if (when.flag && !state.flags[when.flag]) return false;
   if (when.flagNot && state.flags[when.flagNot]) return false;
   if (when.quest) {
@@ -70,6 +72,16 @@ function stateMatches(state: State, npcState: NpcState): boolean {
     if (when.status && questStatus(state, quest) !== when.status) return false;
     if (when.step && currentStep(state, quest)?.id !== when.step) return false;
   }
+  return true;
+}
+
+/** The NPC's ambient lines in rotation now: those without `when`, plus those whose `when` holds. */
+export function ambientLines(state: State, npc: Npc): Npc["ambient"] {
+  return npc.ambient.filter((line) => !line.when || whenMatches(state, line.when));
+}
+
+function stateMatches(state: State, npcState: NpcState): boolean {
+  if (!whenMatches(state, npcState.when)) return false;
   if (npcState.startQuest) {
     const quest = questById.get(npcState.startQuest);
     if (!quest || questStatus(state, quest) !== "available") return false;

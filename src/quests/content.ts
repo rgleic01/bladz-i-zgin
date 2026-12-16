@@ -36,7 +36,8 @@ export type StepVariant = Partial<{
 }>;
 
 type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[] };
-export type TalkStep = StepBase & { kind: "talk"; npc: string; lines: VoicedLine[]; takesItem?: string };
+/** narration: a short unvoiced text shown with the lines (e.g. Dobrawa humming as the basket comes back). */
+export type TalkStep = StepBase & { kind: "talk"; npc: string; lines: VoicedLine[]; takesItem?: string; narration?: string; narrationEn?: string };
 export type ListenStep = StepBase & { kind: "listen"; npc: string; lines: VoicedLine[]; questions: Question[]; pass: number };
 export type DirectionsStep = StepBase & { kind: "directions"; npc: string; lines: VoicedLine[]; target: Target; wrongTargets: WrongTarget[] };
 export type ReadStep = StepBase & { kind: "read"; at: Spot | { item: string }; reading: Reading; pass: number };
@@ -81,7 +82,8 @@ export type Npc = {
   voice: string;
   map: string;
   glossary?: GlossaryEntry[];
-  ambient: VoicedLine[];
+  /** Random line when no state matches; a line with `when` joins the rotation only while it matches. */
+  ambient: Array<VoicedLine & { when?: NpcWhen }>;
   states: NpcState[];
 };
 
@@ -143,7 +145,10 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
   for (const npc of npcsFile.npcs) {
     const where = `npc ${npc.id}`;
     if (!(npc.voice in npcsFile.voices)) problems.push(`${where}: unknown voice "${npc.voice}"`);
-    npc.ambient.forEach((line) => checkLine(line, where));
+    npc.ambient.forEach((line) => {
+      checkLine(line, where);
+      if (line.when?.quest && !questIds.has(line.when.quest)) problems.push(`${where}: ambient line ${line.id} refers to unknown quest "${line.when.quest}"`);
+    });
     for (const state of npc.states ?? []) {
       state.lines?.forEach((line) => checkLine(line, where));
       for (const id of [state.when.quest, state.startQuest, state.continueQuest]) {

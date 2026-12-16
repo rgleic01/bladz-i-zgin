@@ -26,93 +26,94 @@
       "pending": "inventory button when a choice is waiting"
     }
   },
+  "_notes": ["Names use the folk register and real idioms where one fits: „Końskie zdrowie” (robust health, lit. 'a horse's health'), „Ciężka ręka” ('a heavy hand', someone who hits hard), „Cios łaski” (coup de grâce).", "The panel calls a perk „dar” (a gift or knack), so it doesn't clash with „Umiejętności”, the battle menu's skills.", "Terms follow the existing UI: „obrażenia”, „Energia”, „Życie”, „Atak”, „Ogłuszenie”, „Serca”, „Pokaż tekst”, „świeca”, „zadania”. The number 1 is written as a word („jedno serce”, „jednym punktem”); other numbers are digits.", "Check: the English for steady-flame and second-wick says 'each listening trial', and so does the Polish, but the code limits free transcripts to creatures, chests and relic stages (patient-ear names those three). If that matters, use the patient-ear wording for both."],
   "reviewed": false,
   "labels": {
-    "title": "TODO_PL",
-    "choose": "TODO_PL",
-    "level": "TODO_PL",
-    "pick": "TODO_PL",
-    "inventory": "TODO_PL",
-    "pending": "TODO_PL"
+    "title": "Nowy dar",
+    "choose": "Wybierz jeden z dwóch darów. Drugi przepadnie na zawsze.",
+    "level": "Poziom {level}",
+    "pick": "Wybierz",
+    "inventory": "Dary",
+    "pending": "Wybierz nowy dar"
   },
   "perks": [
     {
       "id": "weak-spot",
-      "name": "TODO_PL",
+      "name": "Oko łowcy",
       "nameEn": "Eye for the Weak Spot",
-      "description": "TODO_PL",
+      "description": "Ataki w słaby punkt wroga zadają o 15% więcej obrażeń.",
       "descriptionEn": "Hits that strike a weakness deal 15% more damage.",
       "effect": { "weaknessDamage": 0.15 }
     },
     {
       "id": "patient-ear",
-      "name": "TODO_PL",
+      "name": "Cierpliwe ucho",
       "nameEn": "Patient Ear",
-      "description": "TODO_PL",
+      "description": "W próbach słuchania ze stworami, przy skrzyniach i w drodze po relikwię masz jedno serce więcej.",
       "descriptionEn": "One extra heart in listening trials with creatures, chests and relics.",
       "effect": { "trialHearts": 1 }
     },
     {
       "id": "deep-breath",
-      "name": "TODO_PL",
+      "name": "Głęboki oddech",
       "nameEn": "Deep Breath",
-      "description": "TODO_PL",
+      "description": "Każdą walkę zaczynasz z jednym punktem energii więcej.",
       "descriptionEn": "Start every battle with 1 more energy.",
       "effect": { "startEnergy": 1 }
     },
     {
       "id": "steady-flame",
-      "name": "TODO_PL",
+      "name": "Równy płomień",
       "nameEn": "Steady Flame",
-      "description": "TODO_PL",
+      "description": "W każdej próbie słuchania możesz raz pokazać tekst za darmo, bez świecy.",
       "descriptionEn": "In each listening trial, showing the text once costs no candle.",
       "effect": { "freeTranscript": 1 }
     },
     {
       "id": "finishing-blow",
-      "name": "TODO_PL",
+      "name": "Cios łaski",
       "nameEn": "Finishing Blow",
-      "description": "TODO_PL",
+      "description": "Ataki na ogłuszonego wroga zadają o 25% więcej obrażeń.",
       "descriptionEn": "Hits against a stunned (broken) enemy deal 25% more damage.",
       "effect": { "brokenDamage": 0.25 }
     },
     {
       "id": "fair-pay",
-      "name": "TODO_PL",
+      "name": "Uczciwa zapłata",
       "nameEn": "Fair Pay",
-      "description": "TODO_PL",
+      "description": "Za zadania dostajesz o 15% więcej groszy.",
       "descriptionEn": "Quests pay 15% more grosze.",
       "effect": { "questMoney": 0.15 }
     },
     {
       "id": "thick-blood",
-      "name": "TODO_PL",
+      "name": "Końskie zdrowie",
       "nameEn": "Thick Blood",
-      "description": "TODO_PL",
+      "description": "Masz 8 punktów życia więcej.",
       "descriptionEn": "8 more maximum HP.",
       "effect": { "bonus": { "maxHp": 8 } }
     },
     {
       "id": "herb-lore",
-      "name": "TODO_PL",
+      "name": "Zielarska wiedza",
       "nameEn": "Herb Lore",
-      "description": "TODO_PL",
+      "description": "Zioła i inne lekarstwa przywracają o 30% więcej życia.",
       "descriptionEn": "Herbs and other healing items heal 30% more.",
       "effect": { "healing": 0.3 }
     },
     {
       "id": "strong-arm",
-      "name": "TODO_PL",
+      "name": "Ciężka ręka",
       "nameEn": "Strong Arm",
-      "description": "TODO_PL",
+      "description": "Masz jeden punkt ataku więcej.",
       "descriptionEn": "1 more attack.",
       "effect": { "bonus": { "attack": 1 } }
     },
     {
       "id": "second-wick",
-      "name": "TODO_PL",
+      "name": "Drugi knot",
       "nameEn": "Second Wick",
-      "description": "TODO_PL",
+      "description": "W każdej próbie słuchania możesz jeszcze raz pokazać tekst za darmo, bez świecy.",
       "descriptionEn": "In each listening trial, one more free look at the text (no candle).",
       "effect": { "freeTranscript": 1 }
     }

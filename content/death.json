@@ -40,6 +40,7 @@
       "constraints": ["Weles speaks in simple Polish.", "No number in the voiced lines (the price varies); the words are listed on screen."],
       "code_assumes": ["No ransom when the player has no mastered (inscribed) word.", "A paid ransom counts as a passed trial (see toll)."]
     },
+    "_notes": ["Weles stays A2–B1 and avoids gendered forms, so the bargain works in Area 1 too. „póki pamiętasz resztę” echoes the sołtys's „póki jeszcze możesz”.", "„oddam ci sakiewkę” keeps WORLD_PLAN's line: the purse is what a failed trial costs, and the bargain gives back everything.", "breaksSpell uses a colon instead of quotes („Stracisz zaklęcie: Słowo ognia”) to avoid quotes inside the label.", "wokeUp is used twice in WelesBargainScene/WorldScene: as the button that closes the panel and as the notice after respawning. It reads as a notice; a separate button label (e.g. „Obudź się”) would read better on the button.", "2026-12-16: the returned file was written for the old bargain (skip the trial for one word). inLetter, inBook, breaksSpell and wokeUp carried over; offer, taken, accept, refuse and takes still need the ransom version (see _spec), and the toll labels below."],
     "reviewed": false,
     "maxPrice": 3,
     "offer": [
@@ -47,7 +48,7 @@
       { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }
     ],
     "taken": [{ "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }],
-    "labels": { "accept": "TODO_PL", "refuse": "TODO_PL", "takes": "TODO_PL", "inLetter": "TODO_PL", "inBook": "TODO_PL", "breaksSpell": "TODO_PL", "wokeUp": "TODO_PL" }
+    "labels": { "accept": "TODO_PL", "refuse": "TODO_PL", "takes": "TODO_PL", "inLetter": "W liście", "inBook": "W Księdze: {set}", "breaksSpell": "Stracisz zaklęcie: {spell}", "wokeUp": "Budzisz się przy kapliczce." }
   },
   "toll": {
     "_spec": {

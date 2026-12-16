@@ -818,6 +818,9 @@
           "id": "basket-return",
           "kind": "talk",
           "npc": "zielarka",
+          "narration": "Dobrawa nuci pod nosem starą kołysankę. Kiedy widzi, że słuchasz, milknie i odwraca wzrok.",
+          "narrationEn": "Dobrawa hums an old lullaby under her breath. When she sees you listening, she falls silent and looks away.",
+          "_narrationNote": "Retrofit (WORLD_PLAN §11): shown, not voiced. reviewed: false.",
           "takesItem": "koszyk",
           "lines": [
             {

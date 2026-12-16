@@ -1,0 +1,196 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 1 retrofit (WORLD_PLAN §11): old villagers on the plague year. Plague items: 25 years and „the mist came in the plague year” follow WORLD_PLAN §2.1 and §2.5. No item says who chose the child or why the plague passed by."
+  ],
+  "items": [
+    {
+      "id": "a1-l-plague-001",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Dobrze pamiętam tamten rok. W sąsiedniej wsi umierało po kilka osób dziennie, a do nas zaraza nie przyszła. Ominęła nas, jakby ktoś postawił wokół wsi mur.",
+          "en": "I remember that year well. In the next village several people were dying every day, but the plague never came to us. It passed us by, as if someone had built a wall around the village."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Tylko że tej samej jesieni na zamku przestały bić dzwony. I milczą do dziś. Dwadzieścia pięć lat.",
+          "en": "Only that same autumn the bells at the castle stopped ringing. And they've been silent to this day. Twenty-five years."
+        }
+      ],
+      "question": "How long have the castle bells been silent?",
+      "options": [
+        "25 years",
+        "5 years",
+        "Since last autumn",
+        "Since the plague reached the village"
+      ],
+      "answer": "25 years",
+      "explanation": "„Tej samej jesieni na zamku przestały bić dzwony. I milczą do dziś. Dwadzieścia pięć lat.” The bells stopped in the autumn of the plague year and have been silent for 25 years. The plague never reached the village: „Ominęła nas” (it passed us by).",
+      "keyPhrase": "Dwadzieścia pięć lat",
+      "glossary": [
+        {
+          "form": "zaraza",
+          "base": "zaraza",
+          "english": "plague"
+        },
+        {
+          "form": "Ominęła",
+          "base": "omijać / ominąć",
+          "english": "to pass by, spare"
+        },
+        {
+          "form": "mur",
+          "base": "mur",
+          "english": "wall"
+        },
+        {
+          "form": "bić dzwony",
+          "base": "bić (o dzwonach)",
+          "english": "to ring, toll (of bells)"
+        },
+        {
+          "form": "milczą",
+          "base": "milczeć",
+          "english": "to be silent"
+        }
+      ],
+      "tags": [
+        "village",
+        "time",
+        "numbers",
+        "rumour"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_retrofit": "WORLD_PLAN §11: the plague year. Plague items: 25 years and „the mist came in the plague year” follow WORLD_PLAN §2.1 and §2.5. No item says who chose the child or why the plague passed by."
+    },
+    {
+      "id": "a1-l-plague-002",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Mgła? Mgła była zawsze. Jesienią nad łąkami, rano nad rzeką. Nic dziwnego.",
+          "en": "Mist? There's always been mist. Over the meadows in autumn, over the river in the morning. Nothing strange about it."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Nie taka. Ta przyszła w roku zarazy. Najpierw na zamku umilkły dzwony, a zaraz potem przyszła mgła. I już nie odeszła.",
+          "en": "Not like this. This one came in the plague year. First the bells at the castle fell silent, and right after that the mist came. And it never left."
+        },
+        {
+          "voice": "old-man",
+          "text": "Co było, to było. Po co o tym gadać?",
+          "en": "What's past is past. Why talk about it?"
+        }
+      ],
+      "question": "What is the old woman's point about the mist?",
+      "options": [
+        "This mist is different: it came in the plague year and stayed",
+        "Mist has always come in autumn, so it means nothing",
+        "The mist brought the plague into the village",
+        "The mist came first, and then the bells fell silent"
+      ],
+      "answer": "This mist is different: it came in the plague year and stayed",
+      "explanation": "The man says mist was always there („Mgła była zawsze”), but she disagrees: „Nie taka. Ta przyszła w roku zarazy” and „już nie odeszła” (it never left). The bells went silent first („Najpierw na zamku umilkły dzwony, a zaraz potem przyszła mgła”), and she never says the mist brought the plague.",
+      "keyPhrase": "Ta przyszła w roku zarazy",
+      "glossary": [
+        {
+          "form": "łąkami",
+          "base": "łąka",
+          "english": "meadow"
+        },
+        {
+          "form": "zarazy",
+          "base": "zaraza",
+          "english": "plague"
+        },
+        {
+          "form": "umilkły",
+          "base": "milknąć / umilknąć",
+          "english": "to fall silent"
+        },
+        {
+          "form": "odeszła",
+          "base": "odchodzić / odejść",
+          "english": "to go away, leave"
+        },
+        {
+          "form": "gadać",
+          "base": "gadać",
+          "english": "to talk, chat (colloquial)"
+        }
+      ],
+      "tags": [
+        "village",
+        "weather",
+        "time",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "„zaraz potem” right after „zarazy” is a near-homophone a learner may trip on; it's natural Polish, and fine at difficulty 3.",
+      "_retrofit": "WORLD_PLAN §11: the plague year. Plague items: 25 years and „the mist came in the plague year” follow WORLD_PLAN §2.1 and §2.5. No item says who chose the child or why the plague passed by."
+    },
+    {
+      "id": "a1-l-plague-003",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Rok zarazy? Ech, byłem wtedy młody, mało pamiętam. Ominęła nas i chwała Bogu.",
+          "en": "The plague year? Eh, I was young then, I don't remember much. It passed us by, and thank God for that."
+        },
+        {
+          "voice": "old-man",
+          "text": "A ty czemu o to pytasz? Kto ci kazał pytać? Idź już, ciemno się robi.",
+          "en": "And why are you asking about it? Who told you to ask? Off you go now, it's getting dark."
+        }
+      ],
+      "question": "How does the old man react to the question about the plague year?",
+      "options": [
+        "He avoids the subject and wants to end the talk",
+        "He is glad to share his memories of that year",
+        "He is grieving for family the plague took",
+        "He is afraid the plague will come back"
+      ],
+      "answer": "He avoids the subject and wants to end the talk",
+      "explanation": "He claims „mało pamiętam” (I don't remember much), turns suspicious („Kto ci kazał pytać?”, who told you to ask?) and sends the listener away („Idź już”). The darkness is an excuse. He lost no one: „Ominęła nas i chwała Bogu”.",
+      "keyPhrase": "Kto ci kazał pytać",
+      "glossary": [
+        {
+          "form": "Ominęła",
+          "base": "omijać / ominąć",
+          "english": "to pass by, spare"
+        },
+        {
+          "form": "chwała Bogu",
+          "base": "chwała Bogu",
+          "english": "thank God"
+        },
+        {
+          "form": "kazał",
+          "base": "kazać",
+          "english": "to tell (someone to do something), order"
+        },
+        {
+          "form": "ciemno się robi",
+          "base": "robi się ciemno",
+          "english": "it's getting dark"
+        }
+      ],
+      "tags": [
+        "village",
+        "rumour",
+        "feelings",
+        "time"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "The old-man voice is also the sołtys's. Hearing that voice dodge the question is a quiet hint (he was one of the elders who chose the child); nothing names him.",
+      "_retrofit": "WORLD_PLAN §11: the plague year. Plague items: 25 years and „the mist came in the plague year” follow WORLD_PLAN §2.1 and §2.5. No item says who chose the child or why the plague passed by."
+    }
+  ]
+}

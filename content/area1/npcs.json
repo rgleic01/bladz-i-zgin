@@ -86,6 +86,19 @@
               "reviewed": true
             }
           ]
+        },
+        {
+          "when": { "quest": "a1-q5", "status": "done" },
+          "lines": [
+            {
+              "id": "a1-soltys-st-03",
+              "voice": "old-man",
+              "text": "Posłuchaj starego człowieka. Wracaj tam, skąd jesteś, póki jeszcze możesz.",
+              "en": "Listen to an old man. Go back to where you're from, while you still can.",
+              "_note": "Retrofit (WORLD_PLAN §11): after a1-q5, until the leszy falls (that state is checked first). Sołtys: „skąd jesteś” ('where you're from') instead of WORLD_PLAN's „skąd przychodzisz”. Both are gender-neutral; „skąd jesteś” sounds more natural. „Posłuchaj starego człowieka” adds his tired, guilty weight.",
+              "reviewed": false
+            }
+          ]
         }
       ]
     },
@@ -307,6 +320,24 @@
           "en": "When a wisp glows over the marsh, don't follow it. It doesn't lead home.",
           "_note": "Błędne ogniki leading travellers astray into marshes is a well-known Polish belief.",
           "reviewed": true
+        },
+        {
+          "id": "a1-zielarka-amb-05",
+          "voice": "old-woman",
+          "text": "Masz oczy jak ktoś, kogo kiedyś znałam… Nie pamiętam już kogo.",
+          "en": "You have eyes like someone I once knew… I don't remember who anymore.",
+          "when": { "quest": "a1-q3", "status": "done" },
+          "_note": "Retrofit (WORLD_PLAN §11): only after a1-q3.",
+          "reviewed": false
+        },
+        {
+          "id": "a1-zielarka-amb-06",
+          "voice": "old-woman",
+          "text": "Wiesz, ciągle mi się wydaje, że znam twoje imię. Mam je na końcu języka… i znika.",
+          "en": "You know, I keep thinking I know your name. It's on the tip of my tongue… and then it's gone.",
+          "when": { "quest": "a1-q3", "status": "done" },
+          "_note": "Retrofit (WORLD_PLAN §11): only after a1-q3. Dobrawa, line 2 is new: she feels she knows the player's name and loses it. It plants the 'who am I' mystery without explaining it; swap for something milder if it says too much.",
+          "reviewed": false
         }
       ],
       "glossary": [

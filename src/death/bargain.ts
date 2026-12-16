@@ -30,7 +30,9 @@ export type BargainContent = {
 const PLACEHOLDER = "TODO_PL";
 
 export function bargainReady(content: BargainContent | undefined): content is BargainContent {
-  return Boolean(content) && !JSON.stringify(content).includes(PLACEHOLDER);
+  // Only what the player sees: the _spec describing the block mentions TODO_PL itself.
+  if (!content) return false;
+  return !JSON.stringify([content.offer, content.taken, content.labels]).includes(PLACEHOLDER);
 }
 
 type State = DeepReadonly<SaveData>;

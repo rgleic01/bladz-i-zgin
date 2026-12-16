@@ -51,6 +51,7 @@
     },
     {
       "id": "boss-leszy",
+      "defeatLine": { "voice": "creature", "text": "Ja tylko pilnowałem drzew… Ta mgła nie jest z mojego lasu.", "en": "I only guarded the trees… This mist is not from my forest.", "_note": "Retrofit (WORLD_PLAN §11), reviewed: false. Leszy: „pilnowałem drzew” echoes the priest's notice („duchów, które pilnują drzew”). His own past tense is masculine, which is fine (it's about him, not the player)." },
       "name": "Leszy",
       "sprite": {"sheet": "Characters/Plant0.png", "frame": 0},
       "boss": true,

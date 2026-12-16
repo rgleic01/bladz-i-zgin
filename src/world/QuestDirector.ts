@@ -2,13 +2,14 @@ import Phaser from "phaser";
 import { speak } from "../audio/speech";
 import { itemById } from "../battle/content";
 import { npcById, type Npc, type Quest, type QuestStep } from "../quests/content";
-import { currentStep, finishStep, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
+import { ambientLines, currentStep, finishStep, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
 import { gameStore } from "../state/store";
 import { formatMoney } from "../ui/money";
 import { worldContent } from "./content";
+import { placeNear, places } from "./places";
 
 const TILE = 16;
 
@@ -83,7 +84,11 @@ export class QuestDirector {
   /** E with no NPC in reach: a quest spot next to the player's tile. */
   interactAt(tileX: number, tileY: number): boolean {
     const action = spotAction(gameStore.state, this.mapKey, tileX, tileY, "interact");
-    if (!action) return false;
+    if (!action) {
+      const place = placeNear(places, this.mapKey, tileX, tileY);
+      if (place) this.openPanel({ narration: place.text, onDone: () => undefined });
+      return Boolean(place);
+    }
     if (action.kind === "target") this.completeStep(action.quest);
     else if (action.kind === "wrong") this.wrongTurn(action.quest.id, action.wrong.feedback);
     else this.runStep(action.quest, action.step);
@@ -126,7 +131,7 @@ export class QuestDirector {
     };
     switch (step.kind) {
       case "talk":
-        this.openPanel({ speaker, lines: step.lines, glossary: step.glossary, onDone: done(() => this.completeStep(quest)) });
+        this.openPanel({ speaker, lines: step.lines, narration: step.narration, glossary: step.glossary, onDone: done(() => this.completeStep(quest)) });
         break;
       case "listen":
         this.openPanel({
@@ -222,10 +227,11 @@ export class QuestDirector {
   }
 
   private sayAmbient(npc: Npc): void {
-    if (!npc.ambient.length) return;
+    const lines = ambientLines(gameStore.state, npc);
+    if (!lines.length) return;
     const index = this.ambientIndex.get(npc.id) ?? 0;
     this.ambientIndex.set(npc.id, index + 1);
-    const line = npc.ambient[index % npc.ambient.length];
+    const line = lines[index % lines.length];
     this.openPanel({ speaker: npc.name, lines: [line], glossary: npc.glossary, onDone: () => undefined });
   }
 

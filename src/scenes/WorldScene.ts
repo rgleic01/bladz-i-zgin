@@ -173,6 +173,12 @@ export class WorldScene extends Phaser.Scene {
       // Bosses (and others) can set a story flag when beaten, e.g. "a1-leszy-defeated".
       const defeatFlag = enemyById.get(enemyId)?.defeatFlag;
       if (outcome === "won" && defeatFlag) gameStore.update((state) => void (state.flags[defeatFlag] = true));
+      // Some enemies say something as they fall (the leszy: the mist isn't from his forest).
+      const defeatLine = outcome === "won" ? enemyById.get(enemyId)?.defeatLine : undefined;
+      if (defeatLine) {
+        emit(this.game, "ui:notice", `${enemyById.get(enemyId)?.name}: ${defeatLine.text}`);
+        void speak(defeatLine.text, { rate: 0.85, voice: defeatLine.voice }).catch(() => undefined);
+      }
       if (outcome === "won" && enemyId === deathContent.upiorEnemy) {
         let gold = 0;
         gameStore.update((state) => {

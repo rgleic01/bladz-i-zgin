@@ -19,16 +19,34 @@
       "No transcript or replay in the prolog; quest a1-q1 starts in the village after the gate."
     ]
   },
+  "_notes": [
+    "The last whisper, „Wróć do domu, zanim…”, repeats the letter's first line (the only one the player can read) on purpose. The mist knows the bait.",
+    "The follower never says what it is. Its last line, „Ja cię znam”, is the first hint that the mist has been waiting for this one person.",
+    "Names: „Witek” (vocative „Witku”) is unused in Area 1 (Józek, Wojtek and Tomasz are taken).",
+    "Zbyszko's lines avoid gendered forms, so they'd also pass Area 1's rule. His last line sends the player to the sołtys, which leads into a1-q1."
+  ],
   "reviewed": false,
   "title": { "text": "Granica", "en": "The Border" },
   "whispers": [
-    { "voice": "woman", "text": "TODO_PL", "en": "TODO_EN" },
-    { "voice": "child", "text": "TODO_PL", "en": "TODO_EN" }
+    { "voice": "old-man", "text": "Tędy… nie, tędy już szedłem. W tej mgle wszędzie jest tak samo.", "en": "This way… no, I've already been this way. In this mist everything looks the same." },
+    { "voice": "woman", "text": "Witku! Wi… Jak on miał na imię? Przecież wiedziałam…", "en": "Witek! Wi… What was his name? I knew it…" },
+    { "voice": "child", "text": "Mamo? Mamo, gdzie jesteś? Nic nie widzę.", "en": "Mum? Mum, where are you? I can't see anything." },
+    { "voice": "old-man", "text": "Tu był dom. Na pewno był tu dom…", "en": "There was a house here. I'm sure there was a house here…" },
+    { "voice": "old-woman", "text": "Kim ja jestem? Wszystkie słowa gdzieś mi uciekły…", "en": "Who am I? All my words have run off somewhere…" },
+    { "voice": "child", "text": "Pobawisz się ze mną? Nikt już nie pamięta, jak mam na imię.", "en": "Will you play with me? Nobody remembers my name anymore." },
+    { "voice": "woman", "text": "Wróć do domu, zanim… zanim…", "en": "Come home, before… before…" }
   ],
   "follower": [
-    { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }
+    { "voice": "creature", "text": "Ej… ty tam… Zaczekaj na mnie…", "en": "Hey… you there… Wait for me…" },
+    { "voice": "creature", "text": "Czemu nie odpowiadasz? Słyszę twoje kroki…", "en": "Why don't you answer? I can hear your footsteps…" },
+    { "voice": "creature", "text": "Już blisko… Ja cię znam. Ja cię znam…", "en": "Close now… I know you. I know you…" }
   ],
   "gate": [
-    { "voice": "guard", "text": "TODO_PL", "en": "TODO_EN" }
+    { "voice": "guard", "text": "Stój! Kto idzie?", "en": "Halt! Who goes there?" },
+    { "voice": "guard", "text": "Kim jesteś? Gadaj! Nie rozumiesz po polsku?", "en": "Who are you? Speak! Don't you understand Polish?" },
+    { "voice": "guard", "text": "Matko Boska… Mgła! Mgła idzie za tobą!", "en": "Mother of God… The mist! The mist is coming after you!" },
+    { "voice": "guard", "text": "Daj rękę, szybko! Rusz się!", "en": "Give me your hand, quick! Move!" },
+    { "voice": "guard", "text": "Pchaj! Pchaj bramę, mocniej!", "en": "Push! Push the gate, harder!" },
+    { "voice": "guard", "text": "Mało brakowało. Idź do sołtysa, niech on zdecyduje, co z tobą zrobić.", "en": "That was close. Go to the sołtys, let him decide what to do with you." }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "_spec": {
+    "what": "Examinable spots (E next to them, when no quest spot is there): a short narration shown in the quest panel, not voiced.",
+    "code_assumes": [
+      "map + tile x/y as in quests.json spots; a quest spot on the same tile wins."
+    ]
+  },
+  "reviewed": false,
+  "places": [
+    {
+      "id": "a1-grave-dobrawa-husband",
+      "map": "village",
+      "x": 3,
+      "y": 24,
+      "text": "Na krzyżu nie ma imienia. Ktoś je zeskrobał.",
+      "en": "There is no name on the cross. Someone has scraped it off.",
+      "_note": "Retrofit (WORLD_PLAN §11): Dobrawa's husband's grave, the a1-q3 basket spot."
+    }
+  ]
+}

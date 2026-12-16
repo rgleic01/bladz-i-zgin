@@ -60,6 +60,17 @@ describe("Weles's ransom", () => {
     expect(bargainReady({ ...draft, offer: [{ voice: "creature", text: "Tak.", en: "Yes." }] })).toBe(true);
   });
 
+  it("ignores the _spec when checking for placeholders", () => {
+    const filled = { maxPrice: 3, offer: [{ voice: "creature", text: "Tak.", en: "Yes." }], taken: [], labels: { accept: "Tak" } } as unknown as BargainContent;
+    expect(bargainReady({ ...filled, _spec: { what: "Shown once this block has no TODO_PL." } } as BargainContent)).toBe(true);
+  });
+
+  // Rob's ransom text (2026-12-16) is still to come: offer, taken, accept, refuse and takes are TODO_PL.
+  // Unskip when content/death.json's bargain is filled in.
+  it.skip("the real death.json bargain is ready", () => {
+    expect(bargainReady(deathContent.bargain)).toBe(true);
+  });
+
   it("has a content block with the fields the panel needs", () => {
     const bargain = deathContent.bargain!;
     expect(bargain.maxPrice).toBe(3);

@@ -495,12 +495,12 @@
         "xp": 20
       },
       "reviewed": true,
-      "_note": "Blessing of water on Holy Saturday is a real tradition. The priest is left unnamed on purpose.",
+      "_note": "Blessing of water on Holy Saturday is a real tradition. The priest is left unnamed on purpose. Retrofit 2026-12-16 (WORLD_PLAN §11): added „Pomyślcie raczej o grzechach, o których od lat milczy cała wieś.” after paragraph 2's last sentence, and „milczy” to the glossary; the 4 questions are unchanged. That sentence is unreviewed.",
       "reading": {
         "title": "Przestroga od księdza",
         "level": "B1",
-        "text": "Drodzy parafianie!\n\nDoszły mnie słuchy, że niektórzy z was znowu zostawiają na skraju lasu miski z kaszą i mlekiem. Mówicie, że to dla duchów, które pilnują drzew. Przypominam, że chrześcijanin nie składa ofiar w lesie. Lepiej dać tę kaszę głodnym dzieciom wdowy Marty.\n\nWiem, że czasy są trudne i że ludzie się boją. Ja też słyszę nocą wycie, które nie brzmi jak wilk. Ale strach nie jest powodem, żeby wracać do starych zwyczajów.\n\nKto szuka ochrony, niech przyjdzie w niedzielę na mszę, a w Wielką Sobotę po święconą wodę. Dzwon będzie bił każdego wieczoru o zmroku, żeby ci, którzy są jeszcze w polu, wiedzieli, że czas wracać.\n\nNie mogę jednak nikomu zabronić noszenia przy sobie żelaza. Kowal Bogdan powiedział mi, że w tym miesiącu wykuł więcej podków niż przez cały poprzedni rok. Niech tak będzie. Żelazo nie jest grzechem.\n\nWasz proboszcz",
-        "en": "Dear parishioners!\n\nIt has come to my ears that some of you are again leaving bowls of groats and milk at the edge of the forest. You say it is for the spirits that guard the trees. I remind you that a Christian does not make offerings in the forest. Better to give those groats to the widow Marta's hungry children.\n\nI know times are hard and people are afraid. I too hear howling at night that does not sound like a wolf. But fear is no reason to go back to the old customs.\n\nWhoever seeks protection should come to Mass on Sunday, and for holy water on Holy Saturday. The bell will ring every evening at dusk, so that those still in the fields know it is time to come back.\n\nI cannot, however, forbid anyone to carry iron. Bogdan the blacksmith told me that this month he has forged more horseshoes than in the whole of last year. So be it. Iron is no sin.\n\nYour parish priest",
+        "text": "Drodzy parafianie!\n\nDoszły mnie słuchy, że niektórzy z was znowu zostawiają na skraju lasu miski z kaszą i mlekiem. Mówicie, że to dla duchów, które pilnują drzew. Przypominam, że chrześcijanin nie składa ofiar w lesie. Lepiej dać tę kaszę głodnym dzieciom wdowy Marty.\n\nWiem, że czasy są trudne i że ludzie się boją. Ja też słyszę nocą wycie, które nie brzmi jak wilk. Ale strach nie jest powodem, żeby wracać do starych zwyczajów. Pomyślcie raczej o grzechach, o których od lat milczy cała wieś.\n\nKto szuka ochrony, niech przyjdzie w niedzielę na mszę, a w Wielką Sobotę po święconą wodę. Dzwon będzie bił każdego wieczoru o zmroku, żeby ci, którzy są jeszcze w polu, wiedzieli, że czas wracać.\n\nNie mogę jednak nikomu zabronić noszenia przy sobie żelaza. Kowal Bogdan powiedział mi, że w tym miesiącu wykuł więcej podków niż przez cały poprzedni rok. Niech tak będzie. Żelazo nie jest grzechem.\n\nWasz proboszcz",
+        "en": "Dear parishioners!\n\nIt has come to my ears that some of you are again leaving bowls of groats and milk at the edge of the forest. You say it is for the spirits that guard the trees. I remind you that a Christian does not make offerings in the forest. Better to give those groats to the widow Marta's hungry children.\n\nI know times are hard and people are afraid. I too hear howling at night that does not sound like a wolf. But fear is no reason to go back to the old customs. Think rather about the sins the whole village has kept silent about for years.\n\nWhoever seeks protection should come to Mass on Sunday, and for holy water on Holy Saturday. The bell will ring every evening at dusk, so that those still in the fields know it is time to come back.\n\nI cannot, however, forbid anyone to carry iron. Bogdan the blacksmith told me that this month he has forged more horseshoes than in the whole of last year. So be it. Iron is no sin.\n\nYour parish priest",
         "glossary": [
           {
             "form": "parafianie",
@@ -546,6 +546,11 @@
             "form": "grzechem",
             "base": "grzech",
             "english": "sin"
+          },
+          {
+            "form": "milczy",
+            "base": "milczeć",
+            "english": "to keep silent"
           }
         ],
         "questions": [
