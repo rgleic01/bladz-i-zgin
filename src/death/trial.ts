@@ -9,6 +9,7 @@ import { deathContent } from "./content";
 import type { ListeningItem } from "../side/listening";
 import { shuffleWith, type Rng } from "../side/run";
 import { glossaryLemmas } from "../words/mapping";
+import { playNow } from "../state/playClock";
 
 const lineById = new Map<string, EncounterLine>(encounters.flatMap((encounter) => encounter.lines.map((line) => [line.id, line] as const)));
 
@@ -23,10 +24,11 @@ export function pickTrialLines(
   count: number,
   catalog: ReadonlyMap<string, WordInfo> = wordCatalog,
   lines: ReadonlyMap<string, EncounterLine> = lineById,
+  play?: number,
 ): EncounterLine[] {
   const lemmas = [
     ...recentlyMissed(words, 50).map((entry) => entry.lemma),
-    ...dueWords(words, now, 50).map((entry) => entry.lemma),
+    ...dueWords(words, now, 50, play).map((entry) => entry.lemma),
     ...Object.keys(words),
   ];
   const picked: EncounterLine[] = [];
@@ -45,7 +47,7 @@ export function pickTrialLines(
 
 /** Challenge "nawia:trial": a listening duel with Weles. No rewards; passing only lets you back. */
 export const nawiaTask: TaskFactory = (_contentId, context) => {
-  const lines = pickTrialLines(context.store.state.words, Date.now(), deathContent.trial.lines);
+  const lines = pickTrialLines(context.store.state.words, Date.now(), deathContent.trial.lines, wordCatalog, lineById, playNow(context.store));
   if (lines.length === 0) throw new Error("Nawia trial started without any lines; check pickTrialLines first.");
   const duel = new ListeningDuel({
     root: context.root,
@@ -64,8 +66,8 @@ export const nawiaTask: TaskFactory = (_contentId, context) => {
  * Weles's trial on the listening bank: items whose glossary holds a recently missed
  * word first, then due words, then any met word, then the rest at random.
  */
-export function pickNawiaItems(words: ReadonlyWordMap, now: number, items: readonly ListeningItem[], count: number, rng: Rng): ListeningItem[] {
-  const priority = [...recentlyMissed(words, 50).map((entry) => entry.lemma), ...dueWords(words, now, 50).map((entry) => entry.lemma), ...Object.keys(words)];
+export function pickNawiaItems(words: ReadonlyWordMap, now: number, items: readonly ListeningItem[], count: number, rng: Rng, play?: number): ListeningItem[] {
+  const priority = [...recentlyMissed(words, 50).map((entry) => entry.lemma), ...dueWords(words, now, 50, play).map((entry) => entry.lemma), ...Object.keys(words)];
   const rankOf = new Map<string, number>();
   priority.forEach((lemma, index) => {
     if (!rankOf.has(lemma)) rankOf.set(lemma, index);

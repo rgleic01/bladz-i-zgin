@@ -2,6 +2,7 @@ import type { GameStore } from "../state/GameStore";
 import { escapeHtml } from "../ui/html";
 import { wordCatalog } from "./catalog";
 import { dueWords, masteryStats, recentlyMissed } from "./mastery";
+import { playNow } from "../state/playClock";
 
 /*
  * Dev-only word-mastery inspector (not player UI): the `?words` route shows a live
@@ -19,7 +20,7 @@ function formatDue(due: number, now: number): string {
 function render(panel: HTMLElement, store: GameStore): void {
   const now = Date.now();
   const words = store.state.words;
-  const stats = masteryStats(words, now);
+  const stats = masteryStats(words, now, playNow(store));
   const rows = Object.entries(words)
     .sort(([a, x], [b, y]) => x.box - y.box || x.due - y.due || a.localeCompare(b, "pl"))
     .map(([lemma, word]) => {
@@ -65,8 +66,9 @@ export function mountWordsPanel(store: GameStore): () => void {
 export function wordsDebug(store: GameStore) {
   return {
     all: () => store.state.words,
-    stats: () => masteryStats(store.state.words, Date.now()),
-    due: (n = 20) => dueWords(store.state.words, Date.now(), n),
+    stats: () => masteryStats(store.state.words, Date.now(), playNow(store)),
+    due: (n = 20) => dueWords(store.state.words, Date.now(), n, playNow(store)),
+    playMinutes: () => Math.round(playNow(store) / 60_000),
     missed: (n = 20) => recentlyMissed(store.state.words, n),
     info: (lemma: string) => wordCatalog.get(lemma),
     panel: () => mountWordsPanel(store),

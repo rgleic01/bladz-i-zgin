@@ -26,6 +26,7 @@ import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan
 import { gameStore } from "./state/store";
 import { ensureRunSeed } from "./side/run";
 import { installSoundControls } from "./audio/soundControls";
+import { startPlayClock } from "./state/playClock";
 import { escapeHtml } from "./ui/html";
 import "./style.css";
 
@@ -328,6 +329,8 @@ let worldMapScene: WorldMapScene | undefined;
 // Each new game (and an old save from before seeds) gets the seed that draws this run's side content.
 ensureRunSeed(gameStore);
 installSoundControls(gameStore);
+// Active play time: spaced repetition runs on it as well as on the calendar (src/state/playClock.ts).
+startPlayClock(gameStore);
 const params = new URLSearchParams(window.location.search);
 const worldParam = params.get("world");
 const battleParam = params.get("battle");

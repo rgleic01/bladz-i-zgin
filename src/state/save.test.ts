@@ -130,6 +130,52 @@ describe("migrations", () => {
     expect(save.equipment).toEqual({ weapon: "topor", armour: "kozuch" });
   });
 
+  it("migrates a v6 save, starting the play clock at 0 and keeping words on the wall clock", () => {
+    const day = 86_400_000;
+    const v6 = {
+      version: 6,
+      player: { xp: 760, hp: 44, stats: { maxHp: 46, attack: 7, defence: 5, speed: 7 }, gold: 18, banked: 120 },
+      inventory: { ziola: 3, nalewka: 1, wlocznia: 1 },
+      equipment: { weapon: "wlocznia", charm: "jarzebina" },
+      quests: { "a1-q1": { status: "done", bestScore: 4 }, "a1-q5": { status: "active", step: 2 } },
+      flags: { "run-seed": 4242, "sound-muted": true, "creature-beaten:strzyga": true },
+      words: {
+        bagno: { box: 2, due: NOW + day, seen: 4, correct: 2, wrong: 1, lastSeen: NOW - day },
+        pochodnia: { box: 4, due: NOW + 7 * day, seen: 8, correct: 5, wrong: 0, lastSeen: NOW - 2 * day },
+      },
+      codex: { inscribed: { pochodnia: NOW - 3 * day }, letterSeenAt: NOW - day, bookSeenAt: NOW - day, letterEnglish: true },
+      perks: { "patient-ear": NOW - 5 * day, "deep-breath": NOW - day },
+      location: { mapKey: "village", x: 200, y: 144 },
+      counters: { battlesWon: 21 },
+      createdAt: NOW - 12 * day,
+      updatedAt: NOW - day,
+    };
+    const save = migrate(JSON.parse(JSON.stringify(v6)), NOW);
+    expect(save.version).toBe(SAVE_VERSION);
+    expect(save.counters).toEqual({ battlesWon: 21, playMs: 0 });
+    expect(save.words.bagno).toEqual(v6.words.bagno);
+    expect(save.words.bagno?.duePlay).toBeUndefined();
+    expect(save.perks).toEqual(v6.perks);
+    expect(save.codex).toEqual(v6.codex);
+    expect(save.flags["creature-beaten:strzyga"]).toBe(true);
+  });
+
+  it("keeps a valid play clock and play due points, drops broken ones", () => {
+    const save = newSave(NOW);
+    expect(save.counters.playMs).toBe(0);
+    const damaged = {
+      ...save,
+      counters: { battlesWon: 1, playMs: -5 },
+      words: { las: { box: 1, due: NOW, seen: 1, correct: 1, wrong: 0, lastSeen: NOW, duePlay: 300_000 }, dom: { box: 1, due: NOW, seen: 1, correct: 1, wrong: 0, lastSeen: NOW, duePlay: "x" } },
+    };
+    const repaired = migrate(JSON.parse(JSON.stringify(damaged)), NOW);
+    expect(repaired.counters.playMs).toBe(0);
+    expect(repaired.words.las?.duePlay).toBe(300_000);
+    expect(repaired.words.dom).not.toHaveProperty("duePlay");
+    const good = migrate(JSON.parse(JSON.stringify({ ...save, counters: { battlesWon: 0, playMs: 123_456 } })), NOW);
+    expect(good.counters.playMs).toBe(123_456);
+  });
+
   it("keeps valid perks and drops broken ones", () => {
     const damaged = { ...newSave(NOW), perks: { "weak-spot": NOW, bad: "x", "": 5, neg: -1 } };
     expect(migrate(JSON.parse(JSON.stringify(damaged)), NOW).perks).toEqual({ "weak-spot": NOW });
