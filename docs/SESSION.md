@@ -19,7 +19,10 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
 
 ## Next
 - [x] Round 2: bank B `b.json`, 60 items (unreviewed), voiced, pushed. Ids continue A's numbering (C continues from B: gist-017, detail-017, heard-015, response-013, gap-013, notSaid-011, who-011, tone-009, sequence-009, dict-015).
-- [ ] Round 3: bank C (`c.json`), two parts of 30; give Rob the prompt for part 1.
+- [x] Round 3 part 1: `c.json` items 1–30 in, voiced, pushed (theme: half-said fears; Wodnik pots, „pan, który nie umiera” and the elder's line kept out for the story quests).
+- [ ] Round 3 part 2: prompt given to Rob 2026-12-16; waiting. Needs: gist 4 (021–024), detail 4 (021–024), heard 3 (019–021),
+      response 3 (016–018), gap 3 (016–018), notSaid 2 (014–015), who 3 (013–015), tone 2 (011–012), sequence 2 (011–012),
+      dictation 4 (018–021); difficulty 7/15/8; ≥4 overheard.
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
 - [ ] Later: round 4 creatures, ... ; the gate must accept `dictation` when Próba trzcin is built.
