@@ -131,6 +131,29 @@ describe("weaknesses and breaking", () => {
     expect(events.filter((event) => event.type === "shield")).toHaveLength(2);
     expect(events).toContainEqual({ type: "break", enemy: 0 });
   });
+
+  it("shieldHits takes several shield points with one hit, never below 0", () => {
+    const spell = { id: "slowo", name: "Slowo", type: "ogien", power: 1, cost: 0, shieldHits: 2 };
+    const battle = new Battle(setup({ player: player({ skills: [spell] }), enemies: [enemy({ hp: 100, shield: 2 })] }), mid);
+    battle.start();
+    const events = battle.act({ kind: "skill", skillId: "slowo", target: 0 });
+    expect(events).toContainEqual({ type: "shield", enemy: 0, shield: 0 });
+    expect(events).toContainEqual({ type: "break", enemy: 0 });
+
+    const big = new Battle(setup({ player: player({ skills: [{ ...spell, shieldHits: 5 }] }), enemies: [enemy({ hp: 100, shield: 3 })] }), mid);
+    big.start();
+    expect(big.act({ kind: "skill", skillId: "slowo", target: 0 })).toContainEqual({ type: "shield", enemy: 0, shield: 0 });
+    expect(big.enemies[0].shield).toBe(0);
+  });
+
+  it("a shieldHits-2 hit on a 3-point shield leaves 1 and does not break", () => {
+    const spell = { id: "slowo", name: "Slowo", type: "ogien", power: 1, cost: 0, shieldHits: 2 };
+    const battle = new Battle(setup({ player: player({ skills: [spell] }), enemies: [enemy({ hp: 100, shield: 3 })] }), mid);
+    battle.start();
+    const events = battle.act({ kind: "skill", skillId: "slowo", target: 0 });
+    expect(events).toContainEqual({ type: "shield", enemy: 0, shield: 1 });
+    expect(events.some((event) => event.type === "break")).toBe(false);
+  });
 });
 
 describe("actions", () => {

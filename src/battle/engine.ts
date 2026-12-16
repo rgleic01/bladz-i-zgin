@@ -25,6 +25,8 @@ export type AttackDef = {
   hits?: number;
   /** Energy cost (skills). */
   cost?: number;
+  /** Shield points one weak hit removes (Księga spells). Default 1. */
+  shieldHits?: number;
 };
 
 export type EnemyAttackDef = { name: string; type: DamageTypeId; power: number; weight?: number };
@@ -380,7 +382,7 @@ export class Battle {
       enemy.hp = Math.max(0, enemy.hp - amount);
       events.push({ type: "damage", target, amount, weakness: weak, hp: enemy.hp });
       if (weak && !enemy.broken && enemy.hp > 0) {
-        enemy.shield = Math.max(0, enemy.shield - 1);
+        enemy.shield = Math.max(0, enemy.shield - Math.max(1, attack.shieldHits ?? 1));
         events.push({ type: "shield", enemy: target, shield: enemy.shield });
         if (enemy.shield === 0) {
           enemy.broken = true;
