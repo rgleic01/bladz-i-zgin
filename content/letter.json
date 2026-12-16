@@ -3,8 +3,8 @@
     "what": "The letter the player carries from the first minute (WORLD_PLAN v2 §2.3, §5.2). Signed „Twoja matka”, written by the castle as bait. Plan: docs/plans/letter-and-book.md §2. Not loaded by the game yet.",
     "needed_from_rob": [
       "1. lines: the letter text, 100–140 words in total, split into ~12–16 lines (about one sentence each). Polish, reviewed.",
-      "2. lines[].en: an English translation of every line (shown when a fully revealed line is tapped, if Rob agrees).",
-      "3. words: every KEY word, as it appears in the text → its lemma, spelled exactly like the glossary 'base' that teaches it (aspect pairs as 'ipf / pf', lowercase). Aim for ~40–60 key words.",
+      "2. lines[].en: an English translation of every line (shown when a fully revealed line is tapped; a setting, default on).",
+      "3. words: every KEY word, as it appears in the text → its lemma, spelled exactly like the glossary 'base' that teaches it (aspect pairs as 'ipf / pf', lowercase). 1–3 key words per sentence, erring towards more: the letter should be genuinely hard to finish.",
       "4. areas: each key lemma → the area (1–6) whose content will gloss it. Area 1 lemmas must already be in docs/plans/area1-lemmas.txt. Lemmas for Areas 2–6 become requirements for those areas' content.",
       "5. lockedUntil: which line(s) turn the letter into bait (Area 4). They stay blurred until that story flag is set.",
       "6. item: the item's Polish name and a one-sentence description (goes into items.json as kind 'key').",
@@ -21,7 +21,7 @@
     ],
     "code_assumes": [
       "A word is a run of letters (\\p{L}+); punctuation and spaces are kept as typed. Forms match case-insensitively.",
-      "A key word shows when its lemma is in save.codex.inscribed (reached word-mastery level 4 once) and its line isn't locked.",
+      "A key word shows when its lemma is in save.codex.inscribed (reached word-mastery level 3 once) and its line isn't locked.",
       "If the same form appears in two lines, the 'words' entry is shared; use different forms or tell Claude if one form needs two lemmas.",
       "Percent = shown word tokens / all word tokens, rounded down; 100 only once the finale is shown."
     ],
@@ -31,7 +31,7 @@
       "read": "the inventory button that opens the letter",
       "toast": "short line shown when a word in the letter clears",
       "hint": "one line under the letter: tap a clear word to see what it means",
-      "lineEn": "button or hint for showing a fully clear line in English (only if Rob agrees)"
+      "lineEn": "button or hint for showing a fully clear line in English (a setting, default on)"
     }
   },
   "reviewed": false,

@@ -15,7 +15,7 @@
       "Spell names are short noun phrases, in the style of battle.json skill names (e.g. „Słowo ognia”)."
     ],
     "code_assumes": [
-      "A word counts once it is inscribed (save.codex.inscribed: reached word-mastery level 4 at least once). A set is complete when all its words are inscribed, and stays complete unless Weles's bargain takes a word back.",
+      "A word counts once it is inscribed (save.codex.inscribed: reached word-mastery level 3 at least once). A set is complete when all its words are inscribed, and stays complete unless Weles's bargain takes a word back.",
       "spell.kind 'skill': added to the player's battle skills. skill.type is a damage type id from battle.json; power and cost as in battle.json skills; shieldHits (default 1) = shield points one hit removes.",
       "spell.kind 'passive': bonus uses the item 'bonus' shape (maxHp, attack, defence, speed), added to effective stats.",
       "Set and spell ids are ASCII kebab-case; spell ids must not clash with battle.json skill ids.",

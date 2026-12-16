@@ -23,9 +23,8 @@ Only Weles's bargain removes a word from the set (§5.8 builds on this).
   - `inscribedSince(state, t)` lists lemmas inscribed after `t`, for the "new" highlights.
 - Hook: `recordResult()` (`src/words/record.ts`) calls `inscribe` in the same `store.update()`, right after `applyResult`.
   This is the only place boxes go up, so no task needs changing.
-- **Reveal level: `MASTERED_LEVEL` = 4.** Reaching box 4 takes correct answers spread over at least ~4 days of play
-  (intervals: 10 min, 1 day, 3 days). The letter will therefore fill slowly, which suits a 30-hour game.
-  **Decision for Rob:** keep 4, or use 3 (about 1 day). It's one constant either way.
+- **Reveal level: `INSCRIBE_LEVEL` = 3 (Rob, 2026-12-16):** about 1–2 days of play per word (correct answers at 0,
+  after 10 min and after 1 day). A new constant next to `MASTERED_LEVEL` (4), which keeps its meaning in the word stats.
 
 ## 1. Save data: v4 → v5
 
@@ -36,10 +35,12 @@ SaveData.codex: {
   /** When the letter / the Księga was last opened: words inscribed later show as new. */
   letterSeenAt: number;
   bookSeenAt: number;
+  /** Setting: tap a fully revealed line for its English. Default true. */
+  letterEnglish: boolean;
 }
 ```
-- `SAVE_VERSION = 5`; `newSave()` gives `{ inscribed: {}, letterSeenAt: 0, bookSeenAt: 0 }`.
-- `MIGRATIONS[4]`: copy the v4 save and backfill `inscribed` from every word with `box ≥ 4`, using its `lastSeen` as the
+- `SAVE_VERSION = 5`; `newSave()` gives `{ inscribed: {}, letterSeenAt: 0, bookSeenAt: 0, letterEnglish: true }`.
+- `MIGRATIONS[4]`: copy the v4 save and backfill `inscribed` from every word with `box ≥ INSCRIBE_LEVEL`, using its `lastSeen` as the
   time. Both seen times start at 0, so an old player's first look shows those words as "new".
 - `sanitize()`: keep only string keys with finite, non-negative times; default bad seen times to 0.
 - The letter item (`list-matki`) goes into the inventory: in `newSave()` for new games, and in the v4→v5 migration
@@ -72,8 +73,8 @@ SaveData.codex: {
   *czekać*). Mastery only exists for glossary words, and B1 basics are never glossed (`docs/plans/area1-lemmas.txt`:
   of 868 Area 1 lemmas, *dom*, *syn*, *czekać* and *wrócić* are not among them). A frame word shows once at least
   `frameShare` (50%, rounded up) of its line's key words are shown, so lines come into focus as wholes.
-  **Decision for Rob:** this rule, and the share. The alternative, every word a key word, would need glossary entries
-  for basic words all over the content.
+  Agreed with Rob: **1–3 key words per sentence, erring towards more**, so the letter is genuinely hard to finish.
+  The `frameShare` default stays 50%.
 - Every line except the given one needs at least one key word.
 - `given: true` lines are readable from the start (the translator's first line, §2.2).
 - `lockedUntil: <flag>` keeps a line blurred, whatever the mastery, until the story sets the flag. This is needed for
@@ -96,8 +97,9 @@ rounded down, and it reaches 100 only with the finale.
   - Shown words: tap or focus one to see its base form and English (from the word catalog).
   - Newly shown words (inscribed after `letterSeenAt`) fade in with a warm glow; closing the panel sets `letterSeenAt`.
   - Locked lines look the same as blurred ones; nothing hints that a flag is involved.
-  - **Decision for Rob:** when a whole line is revealed, may the player tap it for its English? Recommended: yes. That
-    means `en` is needed per line.
+  - **English for a fully revealed line**, shown on a tap, is a **setting** (Rob, 2026-12-16). There is no settings
+    screen until Phase 6, so for now it's an on/off switch inside the letter panel, saved as `codex.letterEnglish`
+    (default on). It moves to the settings screen later. `en` is needed per line.
 - **Toast:** when a recordResult inscribes a letter lemma, `UIScene` shows a short line („…”, TODO_PL) after the
   current panel closes. UIScene compares `inscribed` before and after each store change, so no task code changes.
 
@@ -125,11 +127,11 @@ content tests both need it. Later areas are added as their folders appear (one g
   - Percent math, including 100 only with the finale.
   - "New" uses `letterSeenAt`.
 - `inscribe.test.ts`:
-  - Reaching level 4 inscribes the word; dropping to 0 later keeps it.
-  - Answering below level 4 doesn't inscribe; `uninscribe` removes the word.
+  - Reaching level 3 inscribes the word; dropping to 0 later keeps it.
+  - Answering below level 3 doesn't inscribe; `uninscribe` removes the word.
   - `recordResult` inscribes within the same store update.
 - `save.test.ts`:
-  - A real-looking v4 save (words at boxes 0, 2, 4, 5; items; flags) migrates to v5. The box 4 and box 5 words are
+  - A real-looking v4 save (words at boxes 0, 2, 3, 5; items; flags) migrates to v5. The box 3 and box 5 words are
     inscribed, the others aren't, and the letter item is added.
   - A corrupt `codex` field is repaired.
   - A new save has an empty codex.
@@ -165,7 +167,7 @@ content tests both need it. Later areas are added as their folders appear (one g
 
 ### 3.2 How it reads mastery
 `bookView(book, inscribed, words)` is a pure function in `src/codex/book.ts`. For each set it returns its words, each
-as inscribed, met (with its current box 0–3), or unmet; how many are inscribed out of the total; and whether the set is
+as inscribed, met (with its current box 0–2), or unmet; how many are inscribed out of the total; and whether the set is
 complete. `unlockedSpells(state)` gives the completed sets' spells. A set is complete when all its words are inscribed.
 So it's sticky, and only Weles's bargain can break it (the bargain screen will warn about that).
 
@@ -174,7 +176,7 @@ So it's sticky, and only Weles's bargain can break it (the bargain screen will w
   - One page per area (only areas reached), with a card per set: name, `n/total`, and a row of word slots.
   - Slot states:
     - Inscribed: base form + English.
-    - Met but not inscribed: base form + level pips (0–4), so the player sees what to practise.
+    - Met but not inscribed: base form + level pips (0–3), so the player sees what to practise.
     - Unmet: an empty slot, so discovering words stays a small surprise.
   - Spell card: locked shows the English effect line; unlocked lights up, with the lore text.
   - New since `bookSeenAt`: a glow, like the letter.
@@ -217,7 +219,7 @@ The exact list is in each file's `_spec`. In short:
 2. An English translation for every line.
 3. A lemma for every key word, spelled like the glossary `base` that will teach it, and an area tag for each
    (1–6). Rough spread: Area 1 ~25%, then fewer per area; later-area words must then appear in those areas' glossaries.
-4. Which words are key words (aim for ~40–60 of the ~120; the rest are frame words).
+4. Which words are key words: 1–3 per sentence, erring towards more (the rest are frame words).
 5. Which line(s) are locked until Area 4.
 6. Item name and description, and the UI labels listed in `_spec.labels`.
 

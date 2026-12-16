@@ -127,7 +127,7 @@ Death ("Zgiń")
 Goal: the systems from `docs/WORLD_PLAN.md` v2 §12 that every later area builds on, plus the changes they make to Area 1.
 Build in this order (§12). Payoff: Area 1 gets better right away and gives more reasons to replay it.
 
-Story decisions (WORLD_PLAN v2): the player is **male, named Mieszko**. Area 1 lines stay neutral; from the prolog
+Story decisions (WORLD_PLAN v2): the player is **male**; his name, **Mieszko**, stays secret until the Area 6 reveal. Area 1 lines stay neutral; from the prolog
 and Area 2 on, lines may use masculine forms (*byłeś, sam, gotów*). **Main story quests** are always the same, with no
 variants. **Fetch/task quests** may have variants drawn per run. **Weles's narration** uses simple Polish.
 
