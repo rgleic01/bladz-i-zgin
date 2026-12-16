@@ -1,29 +1,17 @@
 # Brief for a Polish-fluent writer: Area 2 „Bagna” (the marshes), B1+
 
-Big batch of content for Area 2. Work in **rounds**, one per chat turn: each round returns one or two JSON files.
-Start a fresh chat for each round if the conversation gets long; always re-attach this brief and the round's files.
+Big batch of content for Area 2, written by a Claude session with access to this repo. Work in **rounds**: each round
+writes one or two JSON files into `content/area2/`. The models to copy are the Area 1 files named in each round; the
+schemas are in `content/area1/SIDE.md` and `content/area1/README.md`; the story is in `docs/WORLD_PLAN.md`.
 
-## Attach to every round
-| File | Why |
-|---|---|
-| `docs/plans/polish-brief-area2.md` | This brief |
-| `docs/WORLD_PLAN.md` | The story, cast, monsters and language progression |
-| `content/area1/SIDE.md` | Schemas: listening items, creatures, chests, relic, readings, quest variants |
-| `content/area1/README.md` | Schemas: voiced lines, glossary, NPCs, quests, gate |
-
-Plus the round's own attachments below (an Area 1 file of the same kind, as the model to copy).
-
-## The prompt (paste this, then the round's line)
-
-> You are writing Polish learning content for *Błądź i Zgiń*, a dark folk-horror RPG set in medieval Poland, for an adult
-> English speaker learning Polish whose top priority is listening comprehension. Read the attached brief
-> (`polish-brief-area2.md`) first: it has the story, the rules and the rounds. Then read `WORLD_PLAN.md` (story, Area 2),
-> `SIDE.md` and `README.md` (schemas), and the attached Area 1 file, which is the model to copy exactly in structure.
->
-> Do **round N** now. Return only valid JSON files (each in its own code block, with its file path as a heading),
-> following the schema exactly. Natural, contemporary Polish with correct diacritics and „…” quotes, level B1+.
-> Every item `"reviewed": false`; put anything you're unsure of in `_note` (per item) or `_notes` (per file).
-> Don't invent facts; if unsure, leave the fact out. Before returning, run the checklist at the end of the brief.
+## Rules for the content session
+- **Only write** the files a round names (under `content/area2/`, plus `content/campfire.json` and the review files of
+  round 9). **Don't touch `src/`, `scripts/`, maps or other content**: another Claude session works on the code at the
+  same time, and wires the new files in afterwards (Area 2 loaders, the dictation format, audio).
+- After each round: check every file parses (`node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' <file>`),
+  then `npm run check`, then commit only your files with a clear message (`git add <files>`; never `git add -A`),
+  `git pull --rebase`, and push. If the check fails because of something outside your files, say so and don't push.
+- Don't run `npm run audio` (audio is generated after Rob's review).
 
 ---
 
@@ -55,6 +43,11 @@ Plus the round's own attachments below (an Area 1 file of the same kind, as the 
   English questions and options (`"lang": "en"`). Polish options are worded a level easier than the lines: the
   answers must never be the hard part. Formats with fixed Polish prompts (heard, response, gap, dictation) are unchanged.
 
+### Words Area 2 must teach (the letter)
+The player's letter (`content/letter.json`) un-blurs word by word as words are mastered. These lemmas are tagged for
+Area 2, so **each must appear in at least one Area 2 glossary** (with `base` exactly as written here), or the letter can
+never be completed: **sen, imię, usta, pamiętać, dym, odnajdywać / odnaleźć, dolina**. Spread them over several items.
+
 ### New format: `dictation`
 ```json
 { "id": "a2-l-dict-001", "format": "dictation",
@@ -73,7 +66,7 @@ Plus the round's own attachments below (an Area 1 file of the same kind, as the 
 ## Rounds
 
 ### Round 1–3: the listening bank (≈180 items in 3 files)
-Attach: `content/area1/listening/a.json` (model). Return `content/area2/listening/a.json`, then `b.json`, then `c.json`
+Model: `content/area1/listening/a.json` (model). Write `content/area2/listening/a.json`, then `b.json`, then `c.json`
 (one per round), **60 items each**, ids `a2-l-<format>-001` onward (unique across the three files).
 Per file, roughly: 8 gist, 8 detail, 7 heard, 6 response, 6 gap, 5 notSaid, 5 who, 4 tone, 4 sequence, **7 dictation**.
 At least **15 overheard items** per file (2–3 voices). Difficulty mix per file: 15 × 1, 30 × 2, 15 × 3 (difficulty 1 in
@@ -82,15 +75,15 @@ and peat, the drowned, reeds and boats, mist rules, prices at the hamlet, the ch
 being remembered, Jan's tracks (rumours only: nobody in these items has *seen* him).
 
 ### Round 4: speaking creatures
-Attach: `content/area1/creatures.json` and `content/area1/listening/creatures.json` (models).
-Return `content/area2/creatures.json` (3 new: `rusalka`, `dziwozona`, `wiedzma-z-trzcin`; 3 returning with the
+Model: `content/area1/creatures.json` and `content/area1/listening/creatures.json` (models).
+Write `content/area2/creatures.json` (3 new: `rusalka`, `dziwozona`, `wiedzma-z-trzcin`; 3 returning with the
 **same ids** as in Area 1: `kikimora`, `boginka`, `licho`, with new lines at B1+) and
 `content/area2/listening/creatures.json`: **6 items per creature** (36), `"creature": "<id>"`, ids `a2-l-cr-…`.
 Each creature's lines and items carry its personality (the rusałka lures and sings, the dziwożona swaps children and
 mocks mothers, the wiedźma z trzcin trades in secrets and speaks in riddles).
 
 ### Round 5: readings (12–15)
-Attach: `content/area1/readings.json` (model). Return `content/area2/readings.json`, ids `a2-r-…`.
+Model: `content/area1/readings.json` (model). Write `content/area2/readings.json`, ids `a2-r-…`.
 Mix: hamlet notices (scratched on boards: eel prices, rules for the mist, a missing child), **3–4 birch-bark notes from
 Jan** (short, plain, written by a man who lost his voice; not „Szukają ciebie.”, which is a story beat), an inscription
 in the drowned chapel, a page of the chapel's parish book (deaths of the plague year, names scratched out), a fisherman's
@@ -99,20 +92,20 @@ tally, a mother's prayer. Each reading: title, level „B1+”, text (90–180 w
 Questions in **Polish** for the 4–5 easiest readings (`"lang": "pl"`), English for the rest.
 
 ### Round 6: the gate „Próba trzcin” (Reed Trial)
-Attach: `content/area1/gate.json` (model). Return `content/area2/gate.json`, id `a2-gate`, a bank of **36 items**:
+Model: `content/area1/gate.json` (model). Write `content/area2/gate.json`, id `a2-gate`, a bank of **36 items**:
 14 dictation, 10 listening, 6 vocab, 6 grammar (the grammar items test this area's focus: motion prepositions + case,
 perfective future, conditional). Intro/outro lines as in Area 1 (the reeds whisper; voice `creature`).
 The gate reviews Area 2's own material, so reuse its words and situations.
 
 ### Round 7: the relic gauntlet „Gliniany garnek” (Clay Pot, the verse of water) + chests
-Attach: `content/area1/relic.json`, `content/area1/listening/relic.json`, `content/area1/chests.json` (models).
-Return `content/area2/relic.json`, `content/area2/listening/relic.json` (3 stages × 6 items, harder each stage),
+Model: `content/area1/relic.json`, `content/area1/listening/relic.json`, `content/area1/chests.json` (models).
+Write `content/area2/relic.json`, `content/area2/listening/relic.json` (3 stages × 6 items, harder each stage),
 `content/area2/chests.json` (whisper-lock lines and a loot table using existing item ids only; ask in `_notes` for any
 new item you'd want, with its Polish name and an English description).
 
 ### Round 8: story quests and the hamlet's people
-Attach: `content/area1/quests.json` and `content/area1/npcs.json` (models).
-Return `content/area2/quests.json` (6–8 quests, ids `a2-q1`…, **3 variants each** for fetch/task quests; main story
+Model: `content/area1/quests.json` and `content/area1/npcs.json` (models).
+Write `content/area2/quests.json` (6–8 quests, ids `a2-q1`…, **3 variants each** for fetch/task quests; main story
 quests fixed) and `content/area2/npcs.json` (4–6 hamlet NPCs: e.g. the hamlet's elder, an eel-fisher widow, a boy who
 ferries people, the keeper of the chapel boardwalk; ambient lines; who gives which quest).
 At least half the quests are listening. Must include: following Jan's tracks in fog (spoken directions), **finding Jan**
@@ -125,7 +118,7 @@ graves inside at (38, 23) (42, 23) (38, 25); east exit to Area 3 (47, 14). Code 
 afterwards; describe anything the code must do in `_notes`.
 
 ### Round 9 (small): review and fill-ins
-Attach: `content/enemies.json`, `content/stats.json`, `content/battle.json`, `content/help.json`.
+Model: `content/enemies.json`, `content/stats.json`, `content/battle.json`, `content/help.json`.
 1. Check the Polish attack names of the Area 2 enemies (Topielica, Żmija bagienna, Błotnik, Stary utopiec, Błędny ognik,
    Wodnik) and the combo „Żelazo i ogień”: natural? Suggest better ones. Write the **Wodnik's dying line**
    (`defeatLine` like the leszy's: one voiced line, voice `creature`, a hint, not an explanation).
