@@ -14,6 +14,8 @@ import { letter, letterView } from "../codex/letter";
 import { letterReady } from "./LetterScene";
 import { bookLabels } from "../codex/book";
 import { bookReady } from "./BookScene";
+import { chosenPerks, pendingOffer, perkLabels, perksReady } from "../progression/perks";
+import { perkRow } from "./PerkScene";
 
 const labels = progressionLabels.inventory;
 
@@ -98,6 +100,27 @@ export class InventoryScene extends DomPanelScene {
         }),
       );
       panel.append(row);
+    }
+
+    // Level-up perks: the ones chosen, and a button while a choice waits.
+    if (perksReady()) {
+      const chosen = chosenPerks(state);
+      const waiting = pendingOffer(state);
+      if (chosen.length || waiting) {
+        panel.append(el("h3", "panel-subhead", perkLabels.inventory));
+        const list = el("ul", "item-list");
+        for (const perk of chosen) list.append(perkRow(perk.id));
+        panel.append(list);
+        if (waiting) {
+          panel.append(
+            actionButton(perkLabels.pending, () => {
+              const returnTo = this.startData.returnTo;
+              this.close();
+              this.scene.launch(SceneKey.Perk, { returnTo });
+            }),
+          );
+        }
+      }
     }
 
     // Equipment slots.

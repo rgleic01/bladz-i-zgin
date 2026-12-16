@@ -1,6 +1,7 @@
 import { unlockedSkills } from "../codex/book";
 import type { DeepReadonly, GameStore } from "../state/GameStore";
 import { baseStats, battleWeapons, effectiveStats, gainXp, slotOf, syncPlayer, type LevelUp } from "../progression/stats";
+import { perkEffects } from "../progression/perks";
 import type { SaveData } from "../state/save";
 import { battleContent, enemyById, itemById, MIRROR_STATS, skillById, type EnemyContent, type MirrorStat, type Stats } from "./content";
 import type { AttackDef, BattleResult, BattleSetup, ItemDef } from "./engine";
@@ -95,6 +96,7 @@ export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>)
   }
 
   const stats = effectiveStats(state);
+  const perks = perkEffects(state);
   return {
     player: {
       name: battleContent.player.name,
@@ -103,12 +105,13 @@ export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>)
       attack: stats.attack,
       defence: stats.defence,
       speed: stats.speed,
-      energy: battleContent.player.startEnergy,
+      energy: Math.min(battleContent.player.maxEnergy, battleContent.player.startEnergy + perks.startEnergy),
       maxEnergy: battleContent.player.maxEnergy,
       weapons,
       // The base skills, then the skill spells of complete Księga Słów sets.
       skills: [...battleContent.player.skills.map((id) => skillById.get(id) as AttackDef), ...unlockedSkills(state)],
       items,
+      modifiers: { weaknessDamage: perks.weaknessDamage, brokenDamage: perks.brokenDamage, healing: perks.healing },
     },
     enemies,
     knownWeaknesses: known,

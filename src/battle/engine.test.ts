@@ -234,3 +234,37 @@ describe("ending", () => {
     expect(() => battle.act({ kind: "attack", weaponId: "miecz", target: 0 })).toThrow(/Invalid target/);
   });
 });
+
+describe("perk modifiers", () => {
+  const damageTo = (events: BattleEvent[], target: number) =>
+    events.flatMap((event) => (event.type === "damage" && event.target === target ? [event.amount] : []));
+
+  it("weaknessDamage adds to weak hits only", () => {
+    const plain = new Battle(setup(), mid);
+    plain.start();
+    expect(damageTo(plain.act({ kind: "attack", weaponId: "luk", target: 0 }), 0)).toEqual([6]); // (2+2) × 1.5
+    const perk = new Battle(setup({ player: player({ modifiers: { weaknessDamage: 0.5 } }) }), mid);
+    perk.start();
+    expect(damageTo(perk.act({ kind: "attack", weaponId: "luk", target: 0 }), 0)).toEqual([9]); // (2+2) × 1.5 × 1.5
+    const sword = new Battle(setup({ player: player({ modifiers: { weaknessDamage: 0.5 } }) }), mid);
+    sword.start();
+    expect(damageTo(sword.act({ kind: "attack", weaponId: "miecz", target: 0 }), 0)).toEqual([6]); // not weak: unchanged
+  });
+
+  it("brokenDamage adds to hits on a broken enemy", () => {
+    const run = (brokenDamage: number) => {
+      const battle = new Battle(setup({ player: player({ modifiers: { brokenDamage } }), enemies: [enemy({ hp: 100, shield: 1 })] }), mid);
+      battle.start();
+      battle.act({ kind: "attack", weaponId: "luk", target: 0 }); // breaks the shield; the enemy loses its turns
+      return damageTo(battle.act({ kind: "attack", weaponId: "miecz", target: 0 }), 0);
+    };
+    expect(run(0)).toEqual([12]); // (4+2) × 2
+    expect(run(0.25)).toEqual([15]); // (4+2) × 1.25 × 2
+  });
+
+  it("healing makes items heal more", () => {
+    const battle = new Battle(setup({ player: player({ hp: 10, modifiers: { healing: 0.3 } }) }), mid);
+    battle.start();
+    expect(battle.act({ kind: "item", itemId: "ziola" })).toContainEqual({ type: "heal", amount: 13, hp: 23 });
+  });
+});

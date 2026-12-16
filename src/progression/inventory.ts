@@ -3,6 +3,7 @@ import type { DeepReadonly, GameStore } from "../state/GameStore";
 import type { EquipmentSlot, SaveData } from "../state/save";
 import { sellRate, shopById, type ShopContent } from "./content";
 import { effectiveStats, equipped, slotOf, syncPlayer } from "./stats";
+import { perkEffects, perkHeal } from "./perks";
 
 /*
  * Shop and inventory actions. Each checks the current state, then changes it
@@ -132,7 +133,7 @@ export function useItem(store: GameStore, itemId: string): ActionResult {
   if (!item.heal) return fail("battleOnly");
   const maxHp = effectiveStats(store.state).maxHp;
   if (store.state.player.hp >= maxHp) return fail("fullHp");
-  const heal = item.heal;
+  const heal = perkHeal(item.heal, perkEffects(store.state).healing);
   store.update((state) => {
     state.player.hp = Math.min(maxHp, state.player.hp + heal);
     const left = (state.inventory[itemId] ?? 0) - 1;

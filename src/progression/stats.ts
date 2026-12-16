@@ -3,6 +3,7 @@ import { itemById, STAT_KEYS, type ItemContent, type Stats, type WeaponContent }
 import type { DeepReadonly } from "../state/GameStore";
 import { EQUIPMENT_SLOTS, type EquipmentSlot, type SaveData } from "../state/save";
 import { LEVELS, MAX_LEVEL, type LevelRow } from "./content";
+import { perkEffects } from "./perks";
 
 /*
  * Levels and effective stats, as pure functions of the save.
@@ -94,6 +95,9 @@ export function effectiveStats(state: State): Stats {
   // Passive spells from complete Księga Słów sets (src/codex/book.ts).
   const spells = spellBonus(state);
   for (const key of STAT_KEYS) stats[key] += spells[key];
+  // Level-up perks (src/progression/perks.ts).
+  const perks = perkEffects(state).bonus;
+  for (const key of STAT_KEYS) stats[key] += perks[key];
   stats.maxHp = Math.max(1, stats.maxHp);
   for (const key of STAT_KEYS) stats[key] = Math.max(0, stats[key]);
   return stats;

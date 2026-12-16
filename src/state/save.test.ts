@@ -106,6 +106,36 @@ describe("migrations", () => {
     expect(save.quests["a1-q2"]).toEqual({ status: "active" });
   });
 
+  it("migrates a v5 save, adding an empty list of perks", () => {
+    const day = 86_400_000;
+    const v5 = {
+      version: 5,
+      player: { xp: 480, hp: 40, stats: { maxHp: 42, attack: 7, defence: 4, speed: 6 }, gold: 63, banked: 50 },
+      inventory: { ziola: 1, swieca: 2, topor: 1 },
+      equipment: { weapon: "topor", armour: "kozuch" },
+      quests: { "a1-q1": { status: "done", bestScore: 4 }, "a1-q3": { status: "active", step: 1 } },
+      flags: { "run-seed": 777, "sound-volume": 0.4 },
+      words: { pochodnia: { box: 3, due: NOW + day, seen: 5, correct: 3, wrong: 0, lastSeen: NOW - day } },
+      codex: { inscribed: { pochodnia: NOW - day }, letterSeenAt: NOW - 2 * day, bookSeenAt: 0, letterEnglish: false },
+      location: { mapKey: "forest", x: 40, y: 60 },
+      counters: { battlesWon: 12 },
+      createdAt: NOW - 9 * day,
+      updatedAt: NOW - day,
+    };
+    const save = migrate(JSON.parse(JSON.stringify(v5)), NOW);
+    expect(save.version).toBe(SAVE_VERSION);
+    expect(save.perks).toEqual({});
+    expect(save.codex).toEqual(v5.codex);
+    expect(save.flags["sound-volume"]).toBe(0.4);
+    expect(save.equipment).toEqual({ weapon: "topor", armour: "kozuch" });
+  });
+
+  it("keeps valid perks and drops broken ones", () => {
+    const damaged = { ...newSave(NOW), perks: { "weak-spot": NOW, bad: "x", "": 5, neg: -1 } };
+    expect(migrate(JSON.parse(JSON.stringify(damaged)), NOW).perks).toEqual({ "weak-spot": NOW });
+    expect(newSave(NOW).perks).toEqual({});
+  });
+
   it("gives a new save an empty codex and repairs a broken one", () => {
     expect(newSave(NOW).codex).toEqual({ inscribed: {}, letterSeenAt: 0, bookSeenAt: 0, letterEnglish: true });
     const damaged = { ...newSave(NOW), codex: { inscribed: { dom: 5, zły: -1, inny: "x" }, letterSeenAt: "soon", letterEnglish: 1 } };

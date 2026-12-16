@@ -1,4 +1,5 @@
 import { gainXp } from "../progression/stats";
+import { perkEffects } from "../progression/perks";
 import type { SaveData } from "../state/save";
 import { rngFor, runSeed } from "../side/run";
 import {
@@ -202,7 +203,9 @@ function completeQuest(draft: SaveData, quest: Quest): QuestCompletion {
   const hadDirections = quest.steps.some((step) => step.kind === "directions");
   const perfect = Boolean(quest.perfectBonus) && hadDirections && !draft.flags[mistakesFlag(quest.id)];
   delete draft.flags[mistakesFlag(quest.id)];
-  const money = (quest.rewards.money ?? 0) + (perfect ? (quest.perfectBonus?.money ?? 0) : 0);
+  const base = (quest.rewards.money ?? 0) + (perfect ? (quest.perfectBonus?.money ?? 0) : 0);
+  // Level-up perk "questMoney": quests pay a share more (rounded).
+  const money = Math.round(base * (1 + perkEffects(draft).questMoney));
   const xp = (quest.rewards.xp ?? 0) + (perfect ? (quest.perfectBonus?.xp ?? 0) : 0);
   draft.player.gold += money;
   const levelUp = xp > 0 ? gainXp(draft, xp) : undefined;

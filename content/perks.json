@@ -1,0 +1,127 @@
+{
+  "_spec": {
+    "what": "Level-up perks (WORLD_PLAN v2 §5.1): every 2 levels the player chooses 1 of 2 perks, kept for the whole game. Code: src/progression/perks.ts, panel src/scenes/PerkScene.ts.",
+    "needed_from_rob": [
+      "1. perks[].name: a short Polish name for each of the 10 perks (2–3 words, a noun phrase, like the battle skills „Żelazna podkowa”, „Srebrny nóż”).",
+      "2. perks[].description: one Polish sentence (B1) saying what the perk does in plain terms; the English (descriptionEn) says exactly what the code does, so match it.",
+      "3. labels: the Polish UI strings listed below."
+    ],
+    "constraints": [
+      "The player is male, but his name is a secret until Area 6: never use it. Masculine forms for the player are fine.",
+      "Keep descriptions concrete (numbers as in the English: „o 15% więcej”, „jedno serce więcej”).",
+      "Grim folk tone is welcome in the names (e.g. a perk about candles may mention wax or a wick), but the description must stay plain."
+    ],
+    "code_assumes": [
+      "While any name, description or label still holds TODO_PL, the game offers no perks and shows nothing. Levels already passed are offered as soon as the Polish is in, in order.",
+      "Effects and numbers are set by Claude and checked by tests (balance.test.ts for battle perks). effect keys: bonus (stats; never defence), startEnergy, weaknessDamage, brokenDamage, healing, questMoney (fractions, e.g. 0.15 = +15%), trialHearts, freeTranscript (counts).",
+      "trialHearts and freeTranscript apply to listening trials with creatures, whisper-locked chests and relic stages; never to the area gate or Weles's trial in Nawia.",
+      "offers: one per even level up to the maximum level in content/progression.json, each pairing a battle perk with a language or utility perk."
+    ],
+    "labels": {
+      "title": "panel heading, e.g. „Nowa umiejętność” or similar",
+      "choose": "one line under the heading: choose one of the two; the other is gone for good",
+      "level": "the level an offer belongs to; '{level}' is replaced by the number (e.g. „Poziom {level}”)",
+      "pick": "the button under each perk (e.g. „Wybierz”)",
+      "inventory": "heading of the inventory section listing chosen perks",
+      "pending": "inventory button when a choice is waiting"
+    }
+  },
+  "reviewed": false,
+  "labels": {
+    "title": "TODO_PL",
+    "choose": "TODO_PL",
+    "level": "TODO_PL",
+    "pick": "TODO_PL",
+    "inventory": "TODO_PL",
+    "pending": "TODO_PL"
+  },
+  "perks": [
+    {
+      "id": "weak-spot",
+      "name": "TODO_PL",
+      "nameEn": "Eye for the Weak Spot",
+      "description": "TODO_PL",
+      "descriptionEn": "Hits that strike a weakness deal 15% more damage.",
+      "effect": { "weaknessDamage": 0.15 }
+    },
+    {
+      "id": "patient-ear",
+      "name": "TODO_PL",
+      "nameEn": "Patient Ear",
+      "description": "TODO_PL",
+      "descriptionEn": "One extra heart in listening trials with creatures, chests and relics.",
+      "effect": { "trialHearts": 1 }
+    },
+    {
+      "id": "deep-breath",
+      "name": "TODO_PL",
+      "nameEn": "Deep Breath",
+      "description": "TODO_PL",
+      "descriptionEn": "Start every battle with 1 more energy.",
+      "effect": { "startEnergy": 1 }
+    },
+    {
+      "id": "steady-flame",
+      "name": "TODO_PL",
+      "nameEn": "Steady Flame",
+      "description": "TODO_PL",
+      "descriptionEn": "In each listening trial, showing the text once costs no candle.",
+      "effect": { "freeTranscript": 1 }
+    },
+    {
+      "id": "finishing-blow",
+      "name": "TODO_PL",
+      "nameEn": "Finishing Blow",
+      "description": "TODO_PL",
+      "descriptionEn": "Hits against a stunned (broken) enemy deal 25% more damage.",
+      "effect": { "brokenDamage": 0.25 }
+    },
+    {
+      "id": "fair-pay",
+      "name": "TODO_PL",
+      "nameEn": "Fair Pay",
+      "description": "TODO_PL",
+      "descriptionEn": "Quests pay 15% more grosze.",
+      "effect": { "questMoney": 0.15 }
+    },
+    {
+      "id": "thick-blood",
+      "name": "TODO_PL",
+      "nameEn": "Thick Blood",
+      "description": "TODO_PL",
+      "descriptionEn": "8 more maximum HP.",
+      "effect": { "bonus": { "maxHp": 8 } }
+    },
+    {
+      "id": "herb-lore",
+      "name": "TODO_PL",
+      "nameEn": "Herb Lore",
+      "description": "TODO_PL",
+      "descriptionEn": "Herbs and other healing items heal 30% more.",
+      "effect": { "healing": 0.3 }
+    },
+    {
+      "id": "strong-arm",
+      "name": "TODO_PL",
+      "nameEn": "Strong Arm",
+      "description": "TODO_PL",
+      "descriptionEn": "1 more attack.",
+      "effect": { "bonus": { "attack": 1 } }
+    },
+    {
+      "id": "second-wick",
+      "name": "TODO_PL",
+      "nameEn": "Second Wick",
+      "description": "TODO_PL",
+      "descriptionEn": "In each listening trial, one more free look at the text (no candle).",
+      "effect": { "freeTranscript": 1 }
+    }
+  ],
+  "offers": [
+    { "level": 2, "perks": ["weak-spot", "patient-ear"] },
+    { "level": 4, "perks": ["deep-breath", "steady-flame"] },
+    { "level": 6, "perks": ["finishing-blow", "fair-pay"] },
+    { "level": 8, "perks": ["thick-blood", "herb-lore"] },
+    { "level": 10, "perks": ["strong-arm", "second-wick"] }
+  ]
+}

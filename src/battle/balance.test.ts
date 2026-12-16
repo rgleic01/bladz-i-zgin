@@ -290,3 +290,34 @@ describe("Area 1 balance (leszy at level 3 with every Area 1 spell)", () => {
   });
 });
 
+
+/*
+ * Level-up perks (src/progression/perks.ts, content/perks.json). A player meets the leszy at
+ * about level 3, so only the level-2 offer can be chosen by then: its battle perk must keep the
+ * fight meaningful. The later battle perks are printed for reference (they arrive at levels 4–10).
+ */
+describe("Area 1 balance (leszy at level 3 with a level-up perk)", () => {
+  const withPerk =
+    (perkId: string): Character =>
+    (store) => {
+      level3Axe(store);
+      store.update((state) => {
+        state.perks[perkId] = 1;
+      });
+    };
+  const rates = (perkId: string) => ({
+    naive: winRate("boss-leszy", naive, withPerk(perkId)),
+    smart: winRate("boss-leszy", smart, withPerk(perkId)),
+  });
+  const level2 = { "weak-spot": rates("weak-spot") };
+  const later = Object.fromEntries(["deep-breath", "finishing-blow", "thick-blood", "strong-arm"].map((id) => [id, rates(id)]));
+
+  it("prints the current win rates", () => {
+    console.table({ ...level2, ...later });
+  });
+
+  it("the level-2 battle perk helps but keeps the fight meaningful", () => {
+    const best = Math.max(level2["weak-spot"].naive, level2["weak-spot"].smart);
+    expect(best).toBeLessThanOrEqual(0.8);
+  });
+});
