@@ -2,7 +2,8 @@
   "_notes": [
     "Candidate arrangements for Rob to approve: `npm run music:samples` renders each to ../music-samples/<id>.mp3 (outside the repo), music mixed with ambience as in the game.",
     "music / ambience: a track id from content/sound.json, or an inline track (same schema). Approved ones are copied into sound.json; then `npm run music`.",
-    "Round 1 (2026-12-16), the village: Rob found the current one too slow and forest-like (wind, birds). v0 is the current village for comparison."
+    "Round 1 (2026-12-16), the village: Rob found the current one too slow and forest-like (wind, birds). v0 is the current village for comparison.",
+    "Round 1 result: v2 (A chtóz tam puka) without wind or birds is now the village (content/sound.json)."
   ],
   "samples": [
     { "id": "village-v0-current", "label": "Current village: Hej, wółki moje, slow, wind + birds", "music": "a1-village", "ambience": "a1-village-amb", "seconds": 60 },

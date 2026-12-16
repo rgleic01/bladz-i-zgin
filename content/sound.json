@@ -5,21 +5,23 @@
     "drum.hits: [beat within the bar, strength 0–1]. Fermatas in the tune are held longer, so drums suit tunes without fermatas mid-way.",
     "Ambience tracks are layers of synthesized sound: wind, birds, owl, drips, bell. perMinute is an average; times are drawn from a fixed seed, so a render is repeatable.",
     "labels.volume: tooltip of the music volume slider in the header (not yet reviewed).",
+    "Village (2026-12-16): Rob picked „A chtóz tam puka” as a brisk dance (content/music/samples.json village-v2-puka) and no ambience: no wind or birds in the village.",
     "maps: what plays on each Tiled map (key = map file name). battle: the default battle track, and per-enemy overrides (bosses). volume: the mix; duck = music and ambience level while a voiced line plays (listening first)."
   ],
   "tracks": {
     "a1-village": {
       "kind": "music",
-      "tune": "hej-wolki-moje",
-      "tempo": 54,
+      "tune": "a-chtoz-tam-puka",
+      "tempo": 104,
       "passes": [
         { "voice": "fiddle", "octave": 0, "gain": 0.55 },
-        { "voice": "flute", "octave": 0, "gain": 0.5 }
+        { "voice": "flute", "octave": 0, "gain": 0.5 },
+        { "voice": "fiddle", "octave": 1, "gain": 0.4 }
       ],
-      "restBeats": 8,
-      "drone": { "notes": ["G2", "D3"], "gain": 0.22 },
-      "bell": { "note": "G3", "atBeats": [0], "gain": 0.18 },
-      "reverb": 0.45
+      "restBeats": 2,
+      "drone": { "notes": ["E2", "B2"], "gain": 0.14 },
+      "drum": { "beatsPerBar": 4, "hits": [[0, 0.7], [2, 0.4]], "gain": 0.35 },
+      "reverb": 0.3
     },
     "a1-forest": {
       "kind": "music",
@@ -59,15 +61,6 @@
       "drum": { "beatsPerBar": 2, "hits": [[0, 1], [0.75, 0.35], [1, 0.8]], "gain": 0.8 },
       "reverb": 0.35
     },
-    "a1-village-amb": {
-      "kind": "ambience",
-      "seconds": 60,
-      "layers": [
-        { "type": "wind", "gain": 0.3, "low": 250, "high": 700 },
-        { "type": "birds", "perMinute": 9, "gain": 0.1 },
-        { "type": "bell", "note": "A3", "perMinute": 0.5, "gain": 0.09 }
-      ]
-    },
     "a1-forest-amb": {
       "kind": "ambience",
       "seconds": 60,
@@ -80,7 +73,7 @@
     }
   },
   "maps": {
-    "village": { "music": "a1-village", "ambience": "a1-village-amb" },
+    "village": { "music": "a1-village" },
     "forest": { "music": "a1-forest", "ambience": "a1-forest-amb" }
   },
   "battle": {
