@@ -36,8 +36,10 @@ export type ListeningItem = {
   tags: string[];
   /** Within B1: 1 short and plain, 2 typical, 3 long, fast or idiomatic. */
   difficulty: 1 | 2 | 3;
-  /** Only this creature (or relic stage) uses the item. */
+  /** Only this creature (or relic stage) uses the item, in this item's area. */
   creature?: string;
+  /** The area whose content folder holds the item (content/area<N>/); stamped on load. */
+  area?: number;
   reviewed: boolean;
   /** Anything uncertain, for the reviewer. */
   _note?: string;
@@ -126,6 +128,8 @@ export type DrawRule = {
   difficulty?: readonly [number, number];
   /** Items written for this creature or stage come first. */
   creature?: string;
+  /** Only items from this area (unset: every area, e.g. the parish school and Weles's trial). */
+  area?: number;
 };
 
 /**
@@ -140,13 +144,14 @@ export function drawItems(
   rng: Rng,
   avoid: ReadonlySet<string> = new Set(),
 ): ListeningItem[] {
-  const general = bank.filter((item) => !item.creature);
+  const inArea = rule.area === undefined ? bank : bank.filter((item) => (item.area ?? 1) === rule.area);
+  const general = inArea.filter((item) => !item.creature);
   const matches = (item: ListeningItem, strict: boolean) =>
     (!rule.formats || rule.formats.includes(item.format)) &&
     (!strict || !rule.tags?.length || item.tags.some((tag) => rule.tags!.includes(tag))) &&
     (!strict || !rule.difficulty || (item.difficulty >= rule.difficulty[0] && item.difficulty <= rule.difficulty[1]));
   const tiers = [
-    rule.creature ? bank.filter((item) => item.creature === rule.creature) : [],
+    rule.creature ? inArea.filter((item) => item.creature === rule.creature) : [],
     general.filter((item) => matches(item, true)),
     general.filter((item) => matches(item, false)),
     general,

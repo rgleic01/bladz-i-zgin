@@ -2,6 +2,8 @@ import worldJson from "../../content/world.json";
 
 export type WorldContent = {
   startMap: string;
+  /** Tiled map key → area (1–6). */
+  mapAreas: Record<string, number>;
   player: { walkSheet: string };
   labels: { exitLocked: string; shrineRest: string; exitUnbuilt: string };
   dialogue: Record<
@@ -33,7 +35,13 @@ function load(raw: unknown): WorldContent {
   if (!data.questLog) throw new Error("content/world.json: questLog labels are missing.");
   if (!data.trial?.prompts || !data.trial.promptsEn) throw new Error("content/world.json: trial labels are missing.");
   if (!data.side?.noticeBoard) throw new Error("content/world.json: side labels are missing.");
-  return { side: data.side, startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog, trial: data.trial };
+  if (!data.mapAreas || typeof data.mapAreas !== "object") throw new Error("content/world.json: mapAreas is missing.");
+  return { side: data.side, mapAreas: data.mapAreas, startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog, trial: data.trial };
 }
 
 export const worldContent = load(worldJson);
+
+/** The area a map belongs to (1 for maps not listed, e.g. dev test maps). */
+export function mapArea(mapKey: string): number {
+  return worldContent.mapAreas[mapKey] ?? 1;
+}

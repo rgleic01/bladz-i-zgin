@@ -1,5 +1,4 @@
 import chestsJson from "../../content/area1/chests.json";
-import creaturesJson from "../../content/area1/creatures.json";
 import readingsJson from "../../content/area1/readings.json";
 import relicJson from "../../content/area1/relic.json";
 import { itemById } from "../battle/content";
@@ -25,6 +24,10 @@ export type TrialRule = {
 
 export type Creature = TrialRule & {
   id: string;
+  /** The area of this appearance (its content folder); a creature can return in later areas with new lines and items. */
+  area: number;
+  /** Unique across areas: the id in Area 1, "id@a<N>" for a later appearance. Used for the beaten flag. */
+  key: string;
   name: string;
   nameEn: string;
   sprite: { sheet: string; frame: number };
@@ -74,7 +77,22 @@ export type RelicFile = {
 export type BoardReading = { id: string; kind: string; where: "board" | "chest"; reading: Reading; pass: number; reward: Rewards; reviewed: boolean };
 export type ReadingsFile = { board: { perRun: number }; readings: BoardReading[] };
 
-const bankFiles = import.meta.glob<BankFile>("../../content/area1/listening/*.json", { eager: true, import: "default" });
+const bankFiles = import.meta.glob<BankFile>("../../content/area*/listening/*.json", { eager: true, import: "default" });
+const creatureFiles = import.meta.glob<{ creatures: Omit<Creature, "area" | "key">[] }>("../../content/area*/creatures.json", { eager: true, import: "default" });
+
+/** The area number of a content path, from its content/area<N>/ folder. */
+export function areaOfPath(path: string): number {
+  const area = Number(/content\/area(\d+)\//.exec(path)?.[1]);
+  if (!Number.isInteger(area) || area < 1) throw new Error(`No area folder in ${path}`);
+  return area;
+}
+
+export function creatureKey(id: string, area: number): string {
+  return area === 1 ? id : `${id}@a${area}`;
+}
+
+// Every listening item and creature carries the area of its folder.
+for (const [path, file] of Object.entries(bankFiles)) for (const item of file.items ?? []) item.area = areaOfPath(path);
 
 export function validateSide(
   data: { bank: Record<string, BankFile>; creatures: Creature[]; chests: ChestsFile; relic: RelicFile; readings: ReadingsFile },
@@ -99,9 +117,9 @@ export function validateSide(
     for (const { item } of rewards?.items ?? []) if (!itemExists(item)) problems.push(`${where}: unknown item "${item}"`);
   };
   for (const creature of data.creatures) {
-    const where = `creatures.json ${creature.id}`;
-    if (creatureIds.has(creature.id)) problems.push(`${where}: duplicate id`);
-    creatureIds.add(creature.id);
+    const where = `area${creature.area}/creatures.json ${creature.id}`;
+    if (creatureIds.has(creature.key)) problems.push(`${where}: duplicate id in its area`);
+    creatureIds.add(creature.key);
     checkRule(where, creature);
     if (!voiceIds.has(creature.voice)) problems.push(`${where}: unknown voice`);
     if (!creature.maps?.length) problems.push(`${where}: needs maps`);
@@ -131,13 +149,15 @@ export function validateSide(
       checkLines(`${where} intro`, stage.intro);
       checkLines(`${where} win`, stage.win);
       checkLines(`${where} lose`, stage.lose);
-      creatureIds.add(stage.id);
+      creatureIds.add(creatureKey(stage.id, 1));
     });
     checkLines("relic.json outro", relic.outro);
     checkRewards("relic.json", relic.reward);
   }
   for (const item of Object.values(data.bank).flatMap((file) => file.items ?? [])) {
-    if (item.creature && !creatureIds.has(item.creature)) problems.push(`listening ${item.id}: unknown creature or stage "${item.creature}"`);
+    if (item.creature && !creatureIds.has(creatureKey(item.creature, item.area ?? 1))) {
+      problems.push(`listening ${item.id}: no creature or stage "${item.creature}" in area ${item.area ?? 1}`);
+    }
   }
   const ids = new Set<string>();
   for (const entry of data.readings.readings) {
@@ -177,13 +197,17 @@ const encounterItems: ListeningItem[] = encounters.flatMap((encounter) =>
     glossary: line.glossary ?? [],
     tags: ["creature"],
     difficulty: encounter.tier,
+    area: 1,
     reviewed: line.reviewed,
   })),
 );
 
 export const bank: ListeningItem[] = [...Object.values(bankFiles).flatMap((file) => file.items ?? []), ...encounterItems];
-export const creatures = creaturesJson.creatures as Creature[];
-export const creatureById = new Map(creatures.map((creature) => [creature.id, creature]));
+export const creatures: Creature[] = Object.entries(creatureFiles).flatMap(([path, file]) => {
+  const area = areaOfPath(path);
+  return (file.creatures ?? []).map((creature) => ({ ...creature, area, key: creatureKey(creature.id, area) }) as Creature);
+});
+export const creatureByKey = new Map(creatures.map((creature) => [creature.key, creature]));
 export const chests = chestsJson as unknown as ChestsFile;
 export const relic = relicJson as unknown as RelicFile;
 export const boardReadings = readingsJson as unknown as ReadingsFile;

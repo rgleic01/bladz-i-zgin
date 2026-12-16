@@ -8,6 +8,7 @@ import { rngFor, shuffleWith, weightedPick } from "./run";
 
 /** Creature per slot on one map (slots left empty when there are fewer creatures than slots). */
 export function creatureSlots(seed: number, mapKey: string, slots: readonly string[], all: readonly Creature[]): Map<string, Creature> {
+  // A map belongs to one area, so its candidates are that area's appearances of each creature.
   const candidates = shuffleWith(all.filter((creature) => creature.maps.includes(mapKey)), rngFor(seed, "creatures", mapKey));
   const order = shuffleWith(slots, rngFor(seed, "creature-slots", mapKey));
   const plan = new Map<string, Creature>();
@@ -38,7 +39,8 @@ export function boardPlan(seed: number, readings: ReadingsFile): string[] {
 
 /** Flags that record side progress (all per run: a new game starts empty). */
 export const sideFlags = {
-  creature: (id: string) => `creature-beaten:${id}`,
+  /** A creature's key (src/side/content.ts creatureKey): its id in Area 1, id@a<N> when it returns later. */
+  creature: (key: string) => `creature-beaten:${key}`,
   chest: (mapKey: string, name: string) => `chest-opened:${mapKey}:${name}`,
   relicStage: (relicId: string) => `relic-stage:${relicId}`,
   board: (id: string) => `board-read:${id}`,

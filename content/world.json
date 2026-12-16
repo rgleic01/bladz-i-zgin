@@ -8,10 +8,12 @@
     "side: speaking creatures, whisper-locked chests, the relic gauntlet and the notice board (content/area1/SIDE.md). noticeBoard is where the board readings are read, once its quest is done.",
     "trial: the listening-trial panel (speaking creatures, chests, the relic). prompts are the fixed questions per format; 'padło' (impersonal) avoids a gendered 'usłyszałeś/-aś'.",
     "questLog: the quest log (Q). Step hints are nouns + a colon so NPC names stay in the nominative.",
+    "mapAreas: which area (1–6) each Tiled map belongs to. Creatures, chests and the relic on a map draw listening items from that area's content only (content/area<N>/).",
     "player.walkSheet: 4×4 sheet of 16×16 frames under public/assets/dawnlike; rows face down, left, right, up; 4 walk frames each."
   ],
   "reviewed": true,
   "startMap": "village",
+  "mapAreas": { "village": 1, "forest": 1, "town-test": 1 },
   "player": { "walkSheet": "Commissions/Rogue.png" },
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",

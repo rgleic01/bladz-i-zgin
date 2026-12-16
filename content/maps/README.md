@@ -1,7 +1,8 @@
 # Maps
 
 Maps are made in [Tiled](https://www.mapeditor.org/) and saved here as **JSON (`.tmj`)**.
-The file name is the map key, e.g. `town-test.tmj` → `town-test`. New maps are picked up
+The file name is the map key, e.g. `town-test.tmj` → `town-test`. Every map needs its area in `content/world.json` (`mapAreas`);
+creatures, chests and the relic on it draw from that area's content (a test checks). New maps are picked up
 automatically; no code changes needed.
 
 Test a map in the browser: run `npm run dev` and open `/?world=<map-key>`

@@ -71,6 +71,15 @@ Item:
 | `tone` | `question` (en): attitude or intent | English | Warning, mockery, lying, pleading, irony; the words alone may mislead |
 | `sequence` | „Ułóż w kolejności, w jakiej padły.” (fixed prompt) | 3–4 English events **in the right order** | No `answer`; the panel shuffles and the player taps them in order |
 
+## Areas
+Each area has its own folder (`content/area<N>/`); the game reads the area from the folder, so items and creatures
+need no `area` field. A map's area is set in `content/world.json` (`mapAreas`). Creatures, chests and the relic on
+a map draw listening items **only from that area's bank**; the parish school and Weles's trial draw from every area.
+A creature id is unique within its area. A **returning creature** (WORLD_PLAN §6) is the same `id` again in a later
+area's `creatures.json`, with new lines, rules and items at the new level; its items use `"creature": "<id>"` in
+that area's `listening/` files. Area 1 appearances keep their beaten flag `creature-beaten:<id>`; later ones use
+`creature-beaten:<id>@a<N>`.
+
 ## Creatures: `creatures.json`
 Speaking creatures stand in the world (a creature slot on a map gets one per run). Touching one opens a
 listening duel instead of a battle. Beaten once per run.

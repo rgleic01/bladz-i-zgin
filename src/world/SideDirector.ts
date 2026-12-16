@@ -11,7 +11,7 @@ import { grantRewards, rewardList, type Granted } from "../side/rewards";
 import { runSeed } from "../side/run";
 import { itemsNeeded } from "../side/trial";
 import { gameStore } from "../state/store";
-import { worldContent } from "./content";
+import { mapArea, worldContent } from "./content";
 import { objectCentre } from "./exits";
 import { animateIdle, sheetKey } from "./sprites";
 import type { MapObject } from "./tiledMap";
@@ -49,7 +49,7 @@ export class SideDirector {
     const plan = creatureSlots(seed, mapKey, creatureObjects.map((object) => object.name), creatures);
     for (const object of creatureObjects) {
       const creature = plan.get(object.name);
-      if (!creature || flags[sideFlags.creature(creature.id)]) continue;
+      if (!creature || flags[sideFlags.creature(creature.key)]) continue;
       const { x, y } = objectCentre(object);
       const sprite = scene.add.sprite(x, y, sheetKey(creature.sprite.sheet), creature.sprite.frame).setDepth(95);
       animateIdle(scene, sprite, creature.sprite, 600);
@@ -111,11 +111,11 @@ export class SideDirector {
       lose: creature.lose,
       hp: creature.hp,
       hearts: creature.hearts,
-      draw: { formats: creature.formats, tags: creature.tags, difficulty: creature.difficulty, creature: creature.id },
+      draw: { formats: creature.formats, tags: creature.tags, difficulty: creature.difficulty, creature: creature.id, area: creature.area },
       onWin: () => {
         let granted: Granted | undefined;
         gameStore.update((draft) => {
-          draft.flags[sideFlags.creature(creature.id)] = true;
+          draft.flags[sideFlags.creature(creature.key)] = true;
           granted = grantRewards(draft, creature.reward);
         });
         return granted && this.trialReward(granted);
@@ -148,7 +148,7 @@ export class SideDirector {
       lose: lock.lose,
       hp: lock.hp,
       hearts: lock.hearts,
-      draw: { formats: lock.formats, tags: lock.tags, difficulty: lock.difficulty },
+      draw: { formats: lock.formats, tags: lock.tags, difficulty: lock.difficulty, area: mapArea(this.mapKey) },
       onWin: () => {
         let granted: Granted | undefined;
         gameStore.update((draft) => {
@@ -203,7 +203,7 @@ export class SideDirector {
       lose: stage.lose,
       hp: stage.hp,
       hearts: stage.hearts,
-      draw: { formats: stage.formats, tags: stage.tags, difficulty: stage.difficulty, creature: stage.id },
+      draw: { formats: stage.formats, tags: stage.tags, difficulty: stage.difficulty, creature: stage.id, area: mapArea(this.mapKey) },
       onWin: () => {
         let granted: Granted | undefined;
         gameStore.update((draft) => {
