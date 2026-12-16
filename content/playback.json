@@ -1,0 +1,18 @@
+{
+  "_notes": [
+    "Controls shared by every listening panel (quests, trials, the gate). Replay and slow playback are always free.",
+    "Showing a recording's text before answering: free in the parish school; otherwise it burns one candle (item 'swieca', sold by the kupiec) if you have one, else it costs the quest's perfect bonus. Trials (creatures, chests, relic, Nawia) need a candle. The gate (the area exam) never shows the text before you answer.",
+    "{count} is replaced by the number of candles; the 🕯 icon avoids Polish number agreement (świeca/świece/świec).",
+    "Unsure: 'bez premii' for 'costs the perfect bonus' (premia = bonus); maybe 'tracisz premię' is clearer."
+  ],
+  "reviewed": false,
+  "slowRate": 0.75,
+  "labels": {
+    "slow": "Wolniej",
+    "showText": "Pokaż tekst",
+    "showTextCandle": "Pokaż tekst (🕯 {count})",
+    "showTextPenalty": "Pokaż tekst (bez premii)",
+    "noCandle": "Nie masz świecy. Kupisz ją u kupca.",
+    "candleItem": "Pozwala zobaczyć tekst nagrania"
+  }
+}

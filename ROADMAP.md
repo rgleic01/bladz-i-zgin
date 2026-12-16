@@ -115,9 +115,10 @@ Death ("Zgiń")
 ## Phase 2: Real audio
 - [x] Script: read all voiced lines from `/content` → generate MP3s with a neural Polish TTS (Google) → `/public/audio/`
       → `npm run audio` (`scripts/audio/`, setup in `docs/AUDIO.md`). Files are named by a hash of text + voice settings and listed in `public/audio/manifest.json`; the game looks lines up by voice + text, so lines need no ids. All 456 Area 1 lines rendered (~38,000 characters, 15 MB). After editing a line, rerun `npm run audio` and commit `public/audio/`.
-- [ ] Several voices (old woman, child, guard, creature); voice chosen per NPC in content
-      → 9 voices in `content/voices.json` (7 Chirp3-HD; creature = pitched-down Wavenet). Chosen by Google's style labels; tick once Rob has approved them by ear.
-- [ ] Playback controls: replay, 0.75× speed, transcript (costs a candle)
+- [x] Several voices (old woman, child, guard, creature); voice chosen per NPC in content
+      → 9 voices in `content/voices.json` (8 Chirp3-HD; creature = pitched-down Wavenet), approved by Rob by ear.
+- [x] Playback controls: replay, 0.75× speed, transcript (costs a candle)
+      → Replay and „Wolniej” (0.75×, `content/playback.json`) in quests, trials and the gate. Showing the text before answering: free in the parish school; else burns a candle (`swieca`, kupiec 3 gr; `src/progression/candles.ts`); with none, quests charge the perfect bonus (listen steps now too, and replays from the quest log) and trials disable it. The gate never shows text before answering. TODO after Rob's review: candles in chest loot and as quest rewards.
 - [ ] Ambient sound + music per area (CC0 sources); battle music
 
 ## Phase 3: The look

@@ -1,6 +1,6 @@
 {
   "_notes": [
-    "All items. kind: weapon | armour | charm | consumable | loot | quest (quest items: given and taken by quests, never sold). Prices live in content/shop.json (each shop sets its own).",
+    "All items. kind: weapon | armour | charm | consumable | candle | loot | quest (candle: burnt to show a recording's text, see content/playback.json; quest items: given and taken by quests, never sold). Prices live in content/shop.json (each shop sets its own).",
     "Weapons: type is a damage type id from battle.json; hits > 1 means several weaker hits (good for breaking shields).",
     "Equipment slots: a weapon without 'sidearm' goes in the weapon slot, armour in armour, charm in charm.",
     "In battle you attack with the EQUIPPED weapon; a 'sidearm' weapon (the bow) is always usable too if you own it, so it cannot be equipped.",
@@ -25,6 +25,7 @@
     { "id": "suszone-grzyby", "name": "Suszone grzyby", "kind": "consumable", "heal": 10 },
     { "id": "nalewka", "name": "Nalewka z tarniny", "kind": "consumable", "heal": 25 },
     { "id": "gromnica", "name": "Gromnica", "kind": "consumable", "energy": 2 },
+    { "id": "swieca", "name": "Świeca", "kind": "candle" },
 
     { "id": "koszyk", "name": "Koszyk zielarki", "kind": "quest" },
     { "id": "dziurawiec", "name": "Dziurawiec", "kind": "quest" },

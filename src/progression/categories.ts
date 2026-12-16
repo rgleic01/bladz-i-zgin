@@ -2,7 +2,7 @@ import type { ItemContent } from "../battle/content";
 import { progressionLabels } from "./content";
 
 /** Item categories in the order the shop and inventory list them (labels: progression.json inventory.categories). */
-export const ITEM_CATEGORIES = ["weapon", "armour", "charm", "consumable", "loot", "relic", "quest"] as const;
+export const ITEM_CATEGORIES = ["weapon", "armour", "charm", "consumable", "candle", "loot", "relic", "quest"] as const;
 export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
 
 export function categoryLabel(category: ItemCategory): string {

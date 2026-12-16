@@ -13,6 +13,7 @@
       "stock": [
         { "item": "ziola", "price": 8 },
         { "item": "miod", "price": 12 },
+        { "item": "swieca", "price": 3 },
         { "item": "topor", "price": 45 },
         { "item": "wlocznia", "price": 35 },
         { "item": "kozuch", "price": 25 },

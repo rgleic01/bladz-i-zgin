@@ -67,6 +67,7 @@ export class SchoolScene extends DomPanelScene<SchoolData> {
         panel.append(this.row(quest.title, quest.titleEn, text.replay, () => this.open(SceneKey.QuestPanel, {
           lines: step.lines,
           hideText: true,
+          freeText: true,
           questions: step.questions,
           pass: step.pass,
           glossary: step.glossary,
@@ -114,6 +115,7 @@ export class SchoolScene extends DomPanelScene<SchoolData> {
       hearts: rule.hearts,
       draw: drill === "review" ? {} : { formats: [drill] },
       items,
+      freeText: true,
       onDone: () => this.reopen(),
     } satisfies Omit<TrialData, "returnTo">);
   }

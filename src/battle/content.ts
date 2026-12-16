@@ -48,6 +48,8 @@ export type ItemContent =
   | WeaponContent
   | { id: string; name: string; kind: "armour" | "charm"; bonus?: StatBonus }
   | { id: string; name: string; kind: "consumable"; heal?: number; energy?: number }
+  /** Burnt to show a recording's text (src/progression/candles.ts). */
+  | { id: string; name: string; kind: "candle" }
   | { id: string; name: string; kind: "loot" }
   | { id: string; name: string; kind: "quest" }
   /** One per area, from its listening gauntlet; all six open the final place. Not equipped, never sold. */

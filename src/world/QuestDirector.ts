@@ -102,7 +102,18 @@ export class QuestDirector {
   /** Replays a step's lines (quest log). */
   replay(quest: Quest, step: QuestStep): void {
     if ("lines" in step && step.lines?.length && "npc" in step) {
-      this.openPanel({ speaker: npcById.get(step.npc)?.name, lines: step.lines, hideText: true, glossary: step.glossary, onDone: () => undefined });
+      // Replaying from the quest log: showing the text costs the same as during the step.
+      const penalised = step.kind === "listen" || step.kind === "directions";
+      this.openPanel({
+        speaker: npcById.get(step.npc)?.name,
+        lines: step.lines,
+        hideText: true,
+        freeText: !penalised,
+        glossary: step.glossary,
+        onDone: (result) => {
+          if (penalised && result.revealed) gameStore.update((draft) => recordMistake(draft, quest.id));
+        },
+      });
     } else {
       this.runStep(quest, step);
     }
@@ -125,9 +136,11 @@ export class QuestDirector {
           questions: step.questions,
           pass: step.pass,
           glossary: step.glossary,
-          onDone: done((result) => {
-            if (result.passed) this.completeStep(quest);
-          }),
+          onDone: (result) => {
+            // Showing the text without a candle costs the perfect bonus, even if the panel is closed early.
+            if (result.revealed) gameStore.update((draft) => recordMistake(draft, quest.id));
+            if (result.completed && result.passed) this.completeStep(quest);
+          },
         });
         break;
       case "directions":

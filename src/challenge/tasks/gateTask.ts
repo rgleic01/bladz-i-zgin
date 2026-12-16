@@ -1,5 +1,6 @@
 import { NoPolishVoiceError, speak, stopSpeaking } from "../../audio/speech";
 import { itemById } from "../../battle/content";
+import { playbackLabels, SLOW_RATE } from "../../progression/candles";
 import { escapeHtml } from "../../ui/html";
 import { formatMoney } from "../../ui/money";
 import { recordResult, recordSeen } from "../../words/record";
@@ -101,7 +102,7 @@ class GateTask {
     return item?.type === "listening" ? [item.line] : [];
   }
 
-  private async play(): Promise<void> {
+  private async play(rate = RATE): Promise<void> {
     const lines = this.screenLines();
     if (lines.length === 0 || this.destroyed) return;
     stopSpeaking();
@@ -111,7 +112,7 @@ class GateTask {
     this.render();
     try {
       for (const line of lines) {
-        await speak(line.text, { rate: RATE, voice: line.voice });
+        await speak(line.text, { rate, voice: line.voice });
         if (token !== this.playToken) return;
       }
     } catch (error) {
@@ -147,8 +148,11 @@ class GateTask {
     return `<button class="button secondary" data-action="toggle-text" aria-pressed="${this.showText}">${escapeHtml(this.showText ? this.labels.hideText : this.labels.showText)}</button>`;
   }
 
+  /** Replay and slower replay (both free). The gate never shows a line's text before it is answered. */
   private replayHtml(): string {
-    return `<button class="button secondary" data-action="replay" ${this.speaking ? "disabled" : ""}>${escapeHtml(this.labels.replay)}</button>`;
+    const disabled = this.speaking ? "disabled" : "";
+    return `<button class="button secondary" data-action="replay" ${disabled}>${escapeHtml(this.labels.replay)}</button>`
+      + `<button class="button secondary" data-action="slow" ${disabled}>${escapeHtml(playbackLabels.slow)}</button>`;
   }
 
   private listeningHint(): string {
@@ -275,6 +279,9 @@ class GateTask {
         return;
       case "replay":
         void this.play();
+        return;
+      case "slow":
+        void this.play(SLOW_RATE);
         return;
       case "begin":
         this.goToItem(0);

@@ -1,3 +1,4 @@
+import { burnCandle, playbackLabels, revealCost, showTextLabel, SLOW_RATE } from "../progression/candles";
 import { NoPolishVoiceError, speak, stopSpeaking } from "../audio/speech";
 import { bank } from "../side/content";
 import type { BankLine, DrawRule, ListeningItem } from "../side/listening";
@@ -26,6 +27,8 @@ export type TrialData = PanelStartData & {
   draw: DrawRule;
   /** Use these items instead of drawing (e.g. Weles's trial on missed words). */
   items?: ListeningItem[];
+  /** Practice (the parish school): showing an item's text is free. */
+  freeText?: boolean;
   /** A lost trial ends; no second try (Nawia). */
   noRetry?: boolean;
   /** Called after the player wins, before the win screen; returns the reward text to show. */
@@ -35,12 +38,11 @@ export type TrialData = PanelStartData & {
 
 type Phase =
   | { kind: "intro" }
-  | { kind: "item"; options: string[]; tapped: string[] }
+  | { kind: "item"; options: string[]; tapped: string[]; textShown?: boolean }
   | { kind: "feedback"; item: ListeningItem; right: boolean; picked: string | string[] }
   | { kind: "end"; won: boolean; reward?: string };
 
 const RATE = 0.95;
-const SLOW = 0.75;
 
 /**
  * A listening trial (speaking creatures, whisper-locked chests, relic stages):
@@ -243,9 +245,32 @@ export class TrialScene extends DomPanelScene<TrialData> {
     panel.append(
       this.row(
         this.replayButton(() => this.playItem()),
-        actionButton(labels.slow, () => this.playItem(SLOW), { secondary: true, disabled: this.playing }),
+        actionButton(labels.slow, () => this.playItem(SLOW_RATE), { secondary: true, disabled: this.playing }),
+        ...(phase.textShown ? [] : [this.showItemTextButton(phase)]),
       ),
     );
+    if (phase.textShown) {
+      const transcript = el("div", "trial-transcript");
+      for (const line of item.lines) transcript.append(el("p", "quest-line", line.text));
+      panel.append(transcript);
+    } else if (this.itemRevealCost() === "unavailable") {
+      panel.append(el("p", "quest-hint", playbackLabels.noCandle));
+    }
+  }
+
+  private itemRevealCost() {
+    return revealCost(gameStore.state, { free: this.startData.freeText, penaltyAllowed: false });
+  }
+
+  /** Shows the Polish before answering: free in practice, else one candle; disabled without one. */
+  private showItemTextButton(phase: Extract<Phase, { kind: "item" }>): HTMLButtonElement {
+    const cost = this.itemRevealCost();
+    return actionButton(showTextLabel(cost, gameStore.state), () => {
+      if (cost === "unavailable") return;
+      phase.textShown = true;
+      if (cost === "candle") burnCandle(gameStore);
+      this.rerender();
+    }, { secondary: true, disabled: cost === "unavailable" });
   }
 
   private renderFeedback(panel: HTMLElement, phase: Extract<Phase, { kind: "feedback" }>): void {

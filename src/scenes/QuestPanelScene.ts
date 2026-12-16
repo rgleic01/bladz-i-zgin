@@ -1,6 +1,7 @@
 import { NoPolishVoiceError, speak, stopSpeaking } from "../audio/speech";
 import type { GlossaryEntry } from "../challenge/content";
 import type { Question, Reading, VoicedLine } from "../quests/content";
+import { burnCandle, playbackLabels, revealCost, showTextLabel, SLOW_RATE } from "../progression/candles";
 import { gameStore } from "../state/store";
 import { shuffle } from "../ui/html";
 import { worldContent } from "../world/content";
@@ -14,7 +15,7 @@ export type QuestPanelResult = {
   completed: boolean;
   /** Questions passed (true when there were none). */
   passed: boolean;
-  /** The player revealed a hidden transcript. */
+  /** The player revealed a hidden transcript without paying a candle (costs the perfect bonus). */
   revealed: boolean;
 };
 
@@ -24,6 +25,8 @@ export type QuestPanelData = PanelStartData & {
   lines?: VoicedLine[];
   /** Listening steps: the Polish text stays hidden unless the player asks for it. */
   hideText?: boolean;
+  /** Practice (the parish school): showing the text is free. */
+  freeText?: boolean;
   /** Narration shown as text (e.g. what the player finds). */
   narration?: string;
   reading?: Reading;
@@ -46,6 +49,8 @@ const RATE = 0.95;
 export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
   private phase: Phase = { kind: "intro" };
   private revealed = false;
+  /** The reveal was paid for (a candle) or free (practice). */
+  private revealPaid = false;
   private showGlossary = false;
   private score = 0;
   private playing = -1;
@@ -60,6 +65,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
   create(data: QuestPanelData): void {
     this.phase = { kind: "intro" };
     this.revealed = !data.hideText;
+    this.revealPaid = false;
     this.showGlossary = false;
     this.score = 0;
     this.playing = -1;
@@ -72,7 +78,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     this.events.once("shutdown", () => {
       this.playToken += 1;
       stopSpeaking();
-      if (!this.finished) this.startData.onDone({ completed: false, passed: false, revealed: this.revealed });
+      if (!this.finished) this.startData.onDone({ completed: false, passed: false, revealed: this.unpaidReveal() });
     });
   }
 
@@ -88,7 +94,11 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     return this.startData.reading?.questions ?? this.startData.questions ?? [];
   }
 
-  private async playLines(): Promise<void> {
+  private unpaidReveal(): boolean {
+    return this.revealed && !this.revealPaid;
+  }
+
+  private async playLines(rate = RATE): Promise<void> {
     const lines = this.startData.lines ?? [];
     const token = ++this.playToken;
     stopSpeaking();
@@ -97,7 +107,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
       this.playing = i;
       this.rerender();
       try {
-        await speak(lines[i].text, { rate: RATE, voice: lines[i].voice });
+        await speak(lines[i].text, { rate, voice: lines[i].voice });
       } catch (error) {
         if (error instanceof NoPolishVoiceError) this.voiceMessage = worldContent.dialogue.noVoice;
       }
@@ -110,7 +120,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
   private finish(passed: boolean): void {
     this.finished = true;
     const onDone = this.startData.onDone;
-    const result = { completed: true, passed, revealed: this.revealed };
+    const result = { completed: true, passed, revealed: this.unpaidReveal() };
     this.close();
     onDone(result);
   }
@@ -143,7 +153,10 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
         list.append(row);
       });
       panel.append(list);
-      if (!this.revealed) panel.append(el("p", "quest-hint", labels.hiddenText));
+      if (!this.revealed) {
+        panel.append(el("p", "quest-hint", labels.hiddenText));
+        if (this.revealCost() === "penalty") panel.append(el("p", "quest-hint", playbackLabels.noCandle));
+      }
     }
     if (data.narration) panel.append(el("p", "quest-narration", data.narration));
     if (data.reading) {
@@ -159,16 +172,31 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
         else this.finish(true);
       }),
     );
-    if (lines.length) buttons.append(actionButton(labels.replay, () => void this.playLines(), { secondary: true }));
+    if (lines.length) buttons.append(...this.playButtons());
     if (lines.length && !this.revealed) {
+      const cost = this.revealCost();
       buttons.append(
-        actionButton(labels.showText, () => {
+        actionButton(showTextLabel(cost, gameStore.state), () => {
           this.revealed = true;
+          this.revealPaid = cost !== "penalty";
+          if (cost === "candle") burnCandle(gameStore);
           this.rerender();
         }, { secondary: true }),
       );
     }
     panel.append(buttons);
+  }
+
+  private revealCost() {
+    return revealCost(gameStore.state, { free: this.startData.freeText, penaltyAllowed: true });
+  }
+
+  /** Replay and slower replay: always free. */
+  private playButtons(): HTMLButtonElement[] {
+    return [
+      actionButton(worldContent.dialogue.replay, () => void this.playLines(), { secondary: true }),
+      actionButton(playbackLabels.slow, () => void this.playLines(SLOW_RATE), { secondary: true }),
+    ];
   }
 
   private appendGlossary(panel: HTMLElement): void {
@@ -225,7 +253,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
         }),
       );
     }
-    if ((this.startData.lines ?? []).length) buttons.append(actionButton(labels.replay, () => void this.playLines(), { secondary: true }));
+    if ((this.startData.lines ?? []).length) buttons.append(...this.playButtons());
     panel.append(buttons);
   }
 
