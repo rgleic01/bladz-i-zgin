@@ -16,6 +16,10 @@ describe("voiced lines", () => {
     }
   });
 
+  it("skips TODO_PL placeholders in content skeletons", () => {
+    expect(lines.some((line) => line.text.includes("TODO_PL"))).toBe(false);
+  });
+
   it("uses only voices that content/voices.json defines", () => {
     const unknown = [...new Set(lines.map((line) => line.voice))].filter((voice) => !voices[voice]);
     expect(unknown).toEqual([]);

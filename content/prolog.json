@@ -1,0 +1,34 @@
+{
+  "_spec": {
+    "what": "The prolog „Granica” (WORLD_PLAN v2 §3.3): ~5 minutes on a small road map of its own, before quest a1-q1. The player walks a forest road in thick mist toward the village. Voices speak Polish with NO transcript button: the player should feel what having no words means. Something follows. At the gate the guard Zbyszko drags the player through. Built after this file is filled in.",
+    "needed_from_rob": [
+      "title: the prolog's title card, „Granica”, plus en.",
+      "whispers: 6–8 short lines heard from the mist as the player walks (one per trigger zone along the road, played in order). Voices: woman, child, old-man, old-woman, creature. Fragments of people who lost their words: half-sentences, names that break off, someone asking who they are. Some may echo words the player will meet later (mgła, imię, słowo, dom).",
+      "follower: 3 lines from the thing that follows (voice creature), at the follower zones: it calls after the player, closer each time. Never say what it is.",
+      "gate: 4–6 lines at the village gate: the guard Zbyszko (voice guard) hears footsteps, challenges the stranger, sees the mist behind him and pulls him through before it reaches the gate. He speaks fast and rough, as to someone who doesn't understand. He may use masculine forms for the player.",
+      "en: an English translation for every line (shown nowhere in the prolog, used for review and later in the quest log)."
+    ],
+    "constraints": [
+      "Short lines (1–2 sentences, many shorter). B1 vocabulary but natural, eerie, fragmentary. The player may understand some of it; that's fine.",
+      "Never use the player's name. Grim, not gory.",
+      "Lines must work in the given order, one after another, as the player walks."
+    ],
+    "code_assumes": [
+      "The road map (content/maps/prolog.tmj, built by Claude) has trigger zones prolog-1 … prolog-N for the whispers, follower-1 … follower-3, and the gate; each plays its line(s) once.",
+      "Voices are the keys of content/area1/npcs.json voices. Lines are voiced by `npm run audio`.",
+      "No transcript or replay in the prolog; quest a1-q1 starts in the village after the gate."
+    ]
+  },
+  "reviewed": false,
+  "title": { "text": "Granica", "en": "The Border" },
+  "whispers": [
+    { "voice": "woman", "text": "TODO_PL", "en": "TODO_EN" },
+    { "voice": "child", "text": "TODO_PL", "en": "TODO_EN" }
+  ],
+  "follower": [
+    { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }
+  ],
+  "gate": [
+    { "voice": "guard", "text": "TODO_PL", "en": "TODO_EN" }
+  ]
+}

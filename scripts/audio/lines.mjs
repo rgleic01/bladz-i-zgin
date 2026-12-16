@@ -18,12 +18,13 @@ function jsonFiles(dir) {
   });
 }
 
-/** A voiced line is any object with a string `voice` and a non-empty string `text`. */
+/** A voiced line is any object with a string `voice` and a non-empty string `text` (not a TODO_PL placeholder). */
 function walk(value, found, source) {
   if (Array.isArray(value)) {
     for (const item of value) walk(item, found, source);
   } else if (value && typeof value === "object") {
-    if (typeof value.voice === "string" && typeof value.text === "string" && value.text.trim()) {
+    // Placeholders ("TODO_PL") in content skeletons are not voiced.
+    if (typeof value.voice === "string" && typeof value.text === "string" && value.text.trim() && !value.text.includes("TODO_PL")) {
       found.push({ voice: value.voice, text: value.text, source });
     }
     for (const [key, child] of Object.entries(value)) if (!key.startsWith("_")) walk(child, found, source);
