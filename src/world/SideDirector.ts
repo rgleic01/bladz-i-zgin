@@ -12,6 +12,7 @@ import { runSeed } from "../side/run";
 import { itemsNeeded } from "../side/trial";
 import { gameStore } from "../state/store";
 import { mapArea, worldContent } from "./content";
+import { claimPurse, type DeathMap } from "../death/corpse";
 import { objectCentre } from "./exits";
 import { animateIdle, sheetKey } from "./sprites";
 import type { MapObject } from "./tiledMap";
@@ -37,6 +38,8 @@ export function sideSheets(): string[] {
  */
 export class SideDirector {
   private placed: Placed[] = [];
+  /** Every creature placed on this map this run, beaten or not (what a death here resets). */
+  private creatureKeys: string[] = [];
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -47,6 +50,7 @@ export class SideDirector {
     const seed = runSeed(flags);
     const creatureObjects = objects.filter((object) => object.type === "creature");
     const plan = creatureSlots(seed, mapKey, creatureObjects.map((object) => object.name), creatures);
+    this.creatureKeys = [...plan.values()].map((creature) => creature.key);
     for (const object of creatureObjects) {
       const creature = plan.get(object.name);
       if (!creature || flags[sideFlags.creature(creature.key)]) continue;
@@ -100,6 +104,12 @@ export class SideDirector {
     return placed.kind === "relic" ? placed.glow.visible : placed.sprite.active;
   }
 
+  /** What dying on this map resets: its creatures, and the relic gauntlet if it has stages here. */
+  deathMap(): DeathMap {
+    const hasRelic = this.placed.some((placed) => placed.kind === "relic");
+    return { creatureKeys: [...this.creatureKeys], relic: hasRelic ? { id: relic.id, stages: relic.stages.length } : undefined };
+  }
+
   // ---- creatures ----------------------------------------------------------------
 
   private duel(placed: Extract<Placed, { kind: "creature" }>): void {
@@ -117,6 +127,8 @@ export class SideDirector {
         gameStore.update((draft) => {
           draft.flags[sideFlags.creature(creature.key)] = true;
           granted = grantRewards(draft, creature.reward);
+          // Grosze scattered here by an earlier death come back with the win.
+          granted.money += claimPurse(draft, creature.key);
         });
         return granted && this.trialReward(granted);
       },

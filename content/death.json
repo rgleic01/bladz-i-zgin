@@ -30,24 +30,39 @@
   },
   "bargain": {
     "_spec": {
-      "what": "Weles's bargain (WORLD_PLAN §5.8): on death, before the trial, Weles offers to let the player skip it in exchange for one word they have mastered. The word blurs again in the letter, leaves its Księga set (a complete set loses its spell until the word is relearnt) and must be learnt again. Shown only once this block has no TODO_PL.",
+      "what": "Weles's ransom (WORLD_PLAN §5.8, reworked with Rob 2026-12-16): after a FAILED Nawia trial, Weles offers to give back the player's purse in exchange for words the player has mastered. He chooses the words himself, preferring the ones that hurt (in the letter, or in a finished Księga set), and names them on screen. The price grows with each ransom in the same area: 1 word, then 2, then 3 (maxPrice). Taken words blur again in the letter, leave their Księga set and must be learnt again. Refusing leaves the purse with the corpse (it rises as an upiór). Shown only once this block has no TODO_PL.",
       "needed_from_rob": [
-        "offer: 2 voiced lines (voice 'creature'), simple Polish (A2–B1, Rob's rule for Weles): the offer itself, e.g. „Oddaj mi jedno słowo, a oddam ci sakiewkę.” (WORLD_PLAN), and a short warning that a given word is gone until learnt again.",
-        "taken: 1 voiced line after he takes the word: cold, satisfied.",
+        "offer: 2 voiced lines (voice 'creature'), simple Polish (A2–B1, Rob's rule for Weles): the ransom offer, e.g. „Oddaj mi słowa, a oddam ci sakiewkę.” (WORLD_PLAN has the singular „jedno słowo”; the price can be 1–3 words, so keep the line free of a number), and a short warning that the words he takes are gone until learnt again.",
+        "taken: 1 voiced line after he takes them: cold, satisfied.",
         "en: an English translation for every line.",
-        "labels (Polish UI): trial = button 'take the trial', bargain = button 'give him a word', choose = heading over the word choices, inLetter = tag 'in the letter', inBook = tag 'in the Księga: {set}' ({set} is replaced by the set's name), breaksSpell = warning 'you lose the spell {spell}' ({spell} replaced), back = button back to the two choices, wokeUp = the notice after waking at the kapliczka."
+        "labels (Polish UI): accept = button 'pay', refuse = button 'refuse', takes = heading over the words he takes, inLetter = tag 'in the letter', inBook = tag 'in the Księga: {set}' ({set} is replaced by the set's name), breaksSpell = warning 'you lose the spell {spell}' ({spell} replaced), wokeUp = the notice after waking at the kapliczka with the purse."
       ],
-      "constraints": ["Weles speaks in simple Polish.", "Address the player without gendered forms in past tense (Area 1 rule), or use masculine forms (the player is male)."],
-      "code_assumes": ["choices: how many inscribed words Weles offers (drawn at random); the player picks one. No bargain when the player has no inscribed word.", "The bargain counts as a passed trial: the player wakes at the kapliczka with everything."]
+      "constraints": ["Weles speaks in simple Polish.", "No number in the voiced lines (the price varies); the words are listed on screen."],
+      "code_assumes": ["No ransom when the player has no mastered (inscribed) word.", "A paid ransom counts as a passed trial (see toll)."]
     },
     "reviewed": false,
-    "choices": 3,
+    "maxPrice": 3,
     "offer": [
       { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" },
       { "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }
     ],
     "taken": [{ "voice": "creature", "text": "TODO_PL", "en": "TODO_EN" }],
-    "labels": { "trial": "TODO_PL", "bargain": "TODO_PL", "choose": "TODO_PL", "inLetter": "TODO_PL", "inBook": "TODO_PL", "breaksSpell": "TODO_PL", "back": "TODO_PL", "wokeUp": "TODO_PL" }
+    "labels": { "accept": "TODO_PL", "refuse": "TODO_PL", "takes": "TODO_PL", "inLetter": "TODO_PL", "inBook": "TODO_PL", "breaksSpell": "TODO_PL", "wokeUp": "TODO_PL" }
+  },
+  "toll": {
+    "_spec": {
+      "what": "What every death costs (Rob, 2026-12-16). The map the player died on resets: its creatures return and an unfinished relic gauntlet on it starts over. A passed trial (or a paid ransom) still costs `share` of the carried grosze, scattered among that map's creatures: beat them again to win it back. A failed trial costs all carried grosze (they stay with the corpse). XP, items and quest progress are never lost.",
+      "needed_from_rob": [
+        "labels.scattered: notice after waking, '{gold} of your grosze are scattered among the creatures of this place' ({gold} is a number; avoid inflecting 'grosz' with it, e.g. use „gr”).",
+        "labels.recovered: shown with a beaten creature's reward, '{gold} gr won back from the creature'.",
+        "labels.mapReset: notice after waking: the creatures of this place have returned (and the relic's trial starts over).",
+        "No gendered forms for the player (Area 1 rule)."
+      ],
+      "code_assumes": ["Notices with TODO_PL are not shown; the rules apply anyway."]
+    },
+    "reviewed": false,
+    "share": 0.2,
+    "labels": { "scattered": "TODO_PL", "recovered": "TODO_PL", "mapReset": "TODO_PL" }
   },
   "upiorEnemy": "upior",
   "labels": {

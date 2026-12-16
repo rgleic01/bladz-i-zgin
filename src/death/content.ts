@@ -11,6 +11,7 @@ export type DeathContent = {
     listening: { hp: number; hearts: number; intro: BankLine[]; win: BankLine[]; lose: BankLine[] };
   };
   bargain?: BargainContent;
+  toll: { share: number; labels: Record<"scattered" | "recovered" | "mapReset", string> };
   upiorEnemy: string;
   labels: Record<"trialPassed" | "trialFailed" | "noTrial" | "goldRecovered" | "goldLost", string>;
 };
@@ -24,6 +25,7 @@ function load(raw: unknown): DeathContent {
   if (!listening || !(listening.hp > 0) || !(listening.hearts > 0) || !listening.intro?.length || !listening.win?.length || !listening.lose?.length) {
     throw new Error("content/death.json: trial.listening needs hp, hearts, intro, win and lose.");
   }
+  if (!data.toll || !(data.toll.share >= 0 && data.toll.share <= 1)) throw new Error("content/death.json: toll.share must be 0–1.");
   if (!enemyById.has(data.upiorEnemy)) throw new Error(`content/death.json: upiorEnemy "${data.upiorEnemy}" is not in enemies.json.`);
   for (const label of ["trialPassed", "trialFailed", "noTrial", "goldRecovered", "goldLost"] as const) {
     if (typeof data.labels?.[label] !== "string") throw new Error(`content/death.json: labels.${label} is missing.`);
@@ -32,3 +34,9 @@ function load(raw: unknown): DeathContent {
 }
 
 export const deathContent = load(deathJson);
+
+/** A death notice, or "" while its Polish is still a placeholder (the rules apply anyway). */
+export function deathNote(text: string | undefined, values: Record<string, string | number> = {}): string {
+  if (!text || text.includes("TODO_PL")) return "";
+  return Object.entries(values).reduce((out, [key, value]) => out.replaceAll(`{${key}}`, String(value)), text);
+}

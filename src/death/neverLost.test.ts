@@ -44,8 +44,11 @@ function midGame(storage: KeyValueStorage): GameStore {
 /** Loses a battle (nothing used, nothing found) and settles the trial, as WorldScene does. */
 function die(store: GameStore, outcome: TrialOutcome, at = { mapKey: "forest", x: 300, y: 140 }): void {
   applyBattleResult(store, { outcome: "lost", playerHp: 0, xp: 0, gold: 0, loot: {}, itemsUsed: {}, revealed: [] });
-  store.update((state) => void settleDeath(state, outcome, at));
+  store.update((state) => void settleDeath(state, outcome, at, FOREST));
 }
+
+/** The forest's creatures this run (what a death there resets and scatters grosze among). */
+const FOREST = { creatureKeys: ["licho", "bies"] };
 
 /** Everything that must survive any death. */
 function kept(state: Readonly<SaveData>) {
@@ -55,7 +58,10 @@ function kept(state: Readonly<SaveData>) {
     inventory: state.inventory,
     equipment: state.equipment,
     quests: state.quests,
-    flags: Object.fromEntries(Object.entries(state.flags).filter(([key]) => key !== CORPSE_FLAG)),
+    // The corpse, the scattered purses and the map's beaten creatures are what a death is allowed to change.
+    flags: Object.fromEntries(
+      Object.entries(state.flags).filter(([key]) => key !== CORPSE_FLAG && !key.startsWith("creature-purse:") && !key.startsWith("creature-beaten:")),
+    ),
     words: state.words,
     counters: state.counters,
   };
@@ -74,8 +80,11 @@ describe("death never takes XP, items or quest progress", () => {
       for (const state of [store.state, reloaded.state] as SaveData[]) {
         expect(kept(state)).toEqual(before);
         expect(state.player.hp).toBe(effectiveStats(state).maxHp);
-        expect(state.player.gold).toBe(outcome === "failed" ? 0 : 57);
+        // Failed: all 57 stay with the corpse. Otherwise 20% (12) is scattered among the forest's creatures.
+        expect(state.player.gold).toBe(outcome === "failed" ? 0 : 45);
         expect(readCorpse(state.flags)?.gold).toBe(outcome === "failed" ? 57 : undefined);
+        const scattered = Number(state.flags["creature-purse:licho"] ?? 0) + Number(state.flags["creature-purse:bies"] ?? 0);
+        expect(scattered).toBe(outcome === "failed" ? 0 : 12);
       }
     });
   }

@@ -1,11 +1,11 @@
-# Brief for a Polish-fluent writer, round 2: perks, Weles's bargain, Area 1 retrofits, the prolog
+# Brief for a Polish-fluent writer, round 2: perks, Weles's ransom and the death toll, Area 1 retrofits, the prolog
 
 Give a Polish-fluent LLM this whole file plus these attachments:
 
 | Attach | What it fills in |
 |---|---|
 | `content/perks.json` | Level-up perks: names, descriptions, panel labels |
-| `content/death.json` | Only its `bargain` block: Weles's bargain |
+| `content/death.json` | Only its `bargain` and `toll` blocks: Weles's ransom, death notices |
 | `content/area1/retrofits.json` | Area 1 retrofits: lines and texts that plant the mysteries |
 | `content/prolog.json` | The prolog „Granica” |
 | `content/area1/SIDE.md` | Schema for the listening items in retrofits.json |
@@ -50,14 +50,20 @@ needs the **Polish name and one-line description** of each perk, plus the panel'
 - Descriptions: one plain B1 sentence saying what it does, matching the English exactly. Numbers as digits, e.g. „+15%”.
 - Follow the file's `_spec` for the labels.
 
-## 2. `content/death.json` → `bargain`: Weles's bargain
-When the player dies, Weles (the god of the dead) normally tests his listening. Now he first offers a shortcut: give
-him one word the player has mastered, and he lets the player go back to life with everything. The word is gone. It
-blurs again in the letter and must be learnt again. WORLD_PLAN's model line: „Oddaj mi jedno słowo, a oddam ci sakiewkę.”
-("Give me one word, and I'll give you back your purse.")
-- `offer`: 2 lines (the offer; a warning that a given word is gone until learnt again).
-- `taken`: 1 line after he takes it: satisfied, a little sinister.
-- `labels`: the UI strings listed in `_spec`. `inBook` must contain `{set}`, `breaksSpell` must contain `{spell}`.
+## 2. `content/death.json` → `bargain` and `toll`: Weles's ransom, death notices
+When the player dies, Weles (the god of the dead) tests his listening. Every death costs something: the creatures of
+the place where he died come back, and part of his grosze is scattered among them. If he **fails** the test, Weles
+keeps all his grosze, unless the player pays a ransom: Weles names words the player has mastered and takes them in
+exchange for the purse. The words are gone: they blur again in the letter and must be learnt again. The price grows
+(1, 2, then 3 words), so the lines must not say a number. WORLD_PLAN's model line, which needs adapting to the plural:
+„Oddaj mi jedno słowo, a oddam ci sakiewkę.” ("Give me one word, and I'll give you back your purse.")
+- `bargain.offer`: 2 lines (the ransom offer; a warning that the words he takes are gone until learnt again).
+- `bargain.taken`: 1 line after he takes them: satisfied, a little sinister.
+- `bargain.labels`: the UI strings listed in `_spec` (accept, refuse, heading, tags). `inBook` must contain `{set}`,
+  `breaksSpell` must contain `{spell}`.
+- `toll.labels`: 3 short notices: grosze scattered among the creatures (`{gold}`), grosze won back from a creature
+  (`{gold}`), and that the creatures here have returned. Use „gr” after the number, so it never needs inflecting.
+  Area 1 rule: no gendered forms for the player.
 
 ## 3. `content/area1/retrofits.json`: planting the mysteries in Area 1
 Small additions to the existing village and forest. Most lines already have a model in WORLD_PLAN, quoted in `_spec`.
@@ -92,7 +98,7 @@ the guard Zbyszko challenges the stranger, sees the mist behind him and drags hi
 - [ ] Four valid JSON files, `_spec` unchanged, no `TODO_PL` or `TODO_EN` left.
 - [ ] Every Polish line has an English translation.
 - [ ] Area 1 retrofits: no gendered forms for the player; B1.
-- [ ] Weles: simple Polish; `{set}` and `{spell}` placeholders kept in the labels.
+- [ ] Weles: simple Polish; no number in his lines; `{set}`, `{spell}` and `{gold}` placeholders kept in the labels.
 - [ ] Listening items follow `SIDE.md`: every glossary form appears in the lines; options plausible and close.
 - [ ] The player's name appears nowhere.
 - [ ] Anything uncertain is in `_notes`.

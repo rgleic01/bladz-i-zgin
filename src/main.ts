@@ -15,7 +15,7 @@ import { LetterScene } from "./scenes/LetterScene";
 import { BookScene } from "./scenes/BookScene";
 import { WelesBargainScene } from "./scenes/WelesBargainScene";
 import { deathContent } from "./death/content";
-import { bargainCandidates } from "./death/bargain";
+import { welesPrice, welesTakes } from "./death/bargain";
 import { PerkScene } from "./scenes/PerkScene";
 import { SceneKey } from "./scenes/keys";
 import { ShopScene } from "./scenes/ShopScene";
@@ -407,13 +407,13 @@ gameInstance.events.once("ready", () => {
   else if (params.has("letter")) gameInstance.scene.start(SceneKey.Letter, {});
   else if (params.has("book")) gameInstance.scene.start(SceneKey.Book, {});
   else if (params.has("weles") && deathContent.bargain) {
-    // Dev: Weles's bargain with the save's inscribed words; choices only log.
-    const candidates = bargainCandidates(gameStore.state, deathContent.bargain.choices, Math.random);
+    // Dev: Weles's ransom for the save's inscribed words, at this area's price; choices only log.
+    const bargain = deathContent.bargain;
     gameInstance.scene.start(SceneKey.WelesBargain, {
-      content: deathContent.bargain,
-      candidates,
-      onTrial: () => console.info("weles: trial"),
-      onPaid: (lemma: string) => console.info("weles: paid", lemma),
+      content: bargain,
+      words: welesTakes(gameStore.state, welesPrice(gameStore.state, 1, bargain.maxPrice), Math.random),
+      onPay: () => console.info("weles: paid"),
+      onRefuse: () => console.info("weles: refused"),
     });
   }
   else if (params.has("perks")) gameInstance.scene.start(SceneKey.Perk, {});

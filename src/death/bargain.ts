@@ -8,21 +8,23 @@ import { lemmaKey } from "../words/mastery";
 import type { BankLine } from "../side/listening";
 
 /*
- * Weles's bargain (WORLD_PLAN §5.8): on death, instead of the trial, give Weles one inscribed
- * word. It leaves the codex (it blurs again in the letter and drops out of its Księga set) and
- * its review box resets, so it must be learnt again. In exchange you wake at the kapliczka with
- * everything, as if the trial were passed.
+ * Weles's bargain (WORLD_PLAN §5.8; reworked with Rob, 2026-12-16): a ransom after a FAILED
+ * Nawia trial. Weles names the words he takes, preferring the ones that hurt (in the letter, or
+ * in a finished Księga set); the price grows with each bargain in the same area (1, 2, 3 words).
+ * Paying keeps the purse, as a passed trial would; refusing leaves it with the corpse. Taken
+ * words leave the codex (they blur again in the letter and drop out of their Księga set) and their
+ * review box resets, so they must be learnt again.
  */
 
 export type BargainContent = {
   reviewed: boolean;
-  /** How many inscribed words Weles offers to take; the player chooses one. */
-  choices: number;
-  /** Weles's offer, voiced, before the choice. */
+  /** The most words one ransom costs. */
+  maxPrice: number;
+  /** Weles's offer, voiced, after a failed trial. */
   offer: BankLine[];
-  /** Weles after taking the word. */
+  /** Weles after taking the words. */
   taken: BankLine[];
-  labels: Record<"trial" | "bargain" | "choose" | "inLetter" | "inBook" | "breaksSpell" | "back" | "wokeUp", string>;
+  labels: Record<"accept" | "refuse" | "takes" | "inLetter" | "inBook" | "breaksSpell" | "wokeUp", string>;
 };
 
 const PLACEHOLDER = "TODO_PL";
@@ -33,9 +35,30 @@ export function bargainReady(content: BargainContent | undefined): content is Ba
 
 type State = DeepReadonly<SaveData>;
 
-/** Up to n inscribed words for Weles to offer, drawn at random. Empty: no bargain. */
-export function bargainCandidates(state: Pick<State, "codex">, n: number, rng: Rng): string[] {
-  return shuffleWith(Object.keys(state.codex.inscribed).sort(), rng).slice(0, Math.max(0, n));
+/** Save flag: ransoms paid in an area (the price grows with each). */
+export const debtFlag = (area: number): string => `weles-debt:a${area}`;
+
+/** Words the next ransom in this area costs: 1, 2, 3 … up to maxPrice. */
+export function welesPrice(state: Pick<State, "flags">, area: number, maxPrice: number): number {
+  return Math.min(maxPrice, 1 + Number(state.flags[debtFlag(area)] ?? 0));
+}
+
+/**
+ * The words Weles takes: up to n inscribed words, those that hurt most first (in a finished
+ * Księga set, then in the letter), at random within each group. Fewer than n if the player has
+ * fewer; empty means no ransom is possible.
+ */
+export function welesTakes(state: Pick<State, "codex">, n: number, rng: Rng): string[] {
+  const words = shuffleWith(Object.keys(state.codex.inscribed).sort(), rng);
+  const hurt = (lemma: string): number => {
+    const stakes = wordStakes(state, lemma);
+    return stakes.bookSet?.complete ? 2 : stakes.inLetter ? 1 : 0;
+  };
+  return words
+    .map((lemma, index) => ({ lemma, index, hurt: hurt(lemma) }))
+    .sort((a, b) => b.hurt - a.hurt || a.index - b.index)
+    .slice(0, Math.max(0, n))
+    .map(({ lemma }) => lemma);
 }
 
 export type WordStakes = {
@@ -58,6 +81,12 @@ export function wordStakes(state: Pick<State, "codex">, lemma: string): WordStak
       complete: set.words.every((word) => state.codex.inscribed[word] !== undefined),
     },
   };
+}
+
+/** Pays a whole ransom: every word, and the area's debt grows. Mutates `draft`. */
+export function payRansom(draft: SaveData, lemmas: readonly string[], area: number, now: number): void {
+  for (const lemma of lemmas) payWord(draft, lemma, now);
+  draft.flags[debtFlag(area)] = Number(draft.flags[debtFlag(area)] ?? 0) + 1;
 }
 
 /** Pays Weles with one inscribed word. Mutates `draft`. Returns false if the word isn't inscribed. */

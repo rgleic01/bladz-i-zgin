@@ -287,4 +287,4 @@
 .weles-line small { display: block; color: var(--muted); font-size: 14px; font-style: normal; }
 .weles-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .weles-stakes { color: var(--gold); }
-.weles-panel > .button.secondary { margin-top: 12px; }
+

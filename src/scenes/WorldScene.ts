@@ -2,17 +2,17 @@ import { SideDirector, sideSheets } from "../world/SideDirector";
 import Phaser from "phaser";
 import { sound, tracksForMap } from "../audio/sound";
 import { speak } from "../audio/speech";
-import { deathContent } from "../death/content";
-import { readCorpse, recoverGold, settleDeath } from "../death/corpse";
+import { deathContent, deathNote } from "../death/content";
+import { readCorpse, recoverGold, settleDeath, type DeathCost, type TrialOutcome as DeathOutcome } from "../death/corpse";
 import { pickNawiaItems } from "../death/trial";
-import { bargainCandidates, bargainReady } from "../death/bargain";
+import { bargainReady, payRansom, welesPrice, welesTakes } from "../death/bargain";
 import type { WelesBargainData } from "./WelesBargainScene";
 import { bank as sideBank } from "../side/content";
 import { itemsNeeded } from "../side/trial";
 import type { TrialData } from "./TrialScene";
 import { effectiveStats } from "../progression/stats";
 import { gameStore } from "../state/store";
-import { worldContent } from "../world/content";
+import { mapArea, worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
 import { exitBlockLine } from "../world/npcContent";
 import { QuestDirector, tileOf } from "../world/QuestDirector";
@@ -180,15 +180,35 @@ export class WorldScene extends Phaser.Scene {
         emit(this.game, "ui:notice", deathContent.labels.goldRecovered.replace("{gold}", String(gold)));
       }
       if (outcome !== "lost") return;
+      // Death (Rob, 2026-12-16): the map resets; a passed trial costs a share of the purse (scattered
+      // among the map's creatures), a failed one all of it, unless Weles's ransom is paid in words.
+      const spot = deathSpot;
+      const map = this.side?.deathMap() ?? { creatureKeys: [] };
+      const toll = deathContent.toll;
+      const settle = (result: DeathOutcome): DeathCost => {
+        let cost: DeathCost = { lost: 0, scattered: 0 };
+        gameStore.update((state) => {
+          cost = settleDeath(state, result, { mapKey: this.mapKey, ...spot }, map, toll.share);
+        });
+        return cost;
+      };
+      const wake = (first: string, cost: DeathCost): void => {
+        const notes = [
+          first,
+          cost.lost > 0 ? deathContent.labels.goldLost : "",
+          cost.scattered > 0 ? deathNote(toll.labels.scattered, { gold: cost.scattered }) : "",
+          deathNote(toll.labels.mapReset),
+        ];
+        this.respawn(notes.filter(Boolean).join(" "));
+      };
       // Nawia: Weles tests your listening, starting with words you recently missed.
       const rule = deathContent.trial.listening;
       const items = pickNawiaItems(gameStore.state.words, Date.now(), sideBank, itemsNeeded(rule), Math.random);
       if (items.length < itemsNeeded(rule)) {
-        gameStore.update((state) => void settleDeath(state, "none", { mapKey: this.mapKey, ...deathSpot }));
-        this.respawn(deathContent.labels.noTrial);
+        wake(deathContent.labels.noTrial, settle("none"));
         return;
       }
-      const spot = deathSpot;
+      const fail = (): void => wake(deathContent.labels.trialFailed, settle("failed"));
       const trial: Omit<TrialData, "returnTo"> = {
         name: deathContent.trial.name,
         ...rule,
@@ -197,36 +217,34 @@ export class WorldScene extends Phaser.Scene {
         noRetry: true,
         onDone: (result) => {
           if (this.leaving) return;
-          let lost = 0;
-          gameStore.update((state) => {
-            lost = settleDeath(state, result === "won" ? "passed" : "failed", { mapKey: this.mapKey, ...spot });
-          });
           if (result === "won") {
-            this.respawn(deathContent.labels.trialPassed);
+            wake(deathContent.labels.trialPassed, settle("passed"));
             return;
           }
-          this.respawn([deathContent.labels.trialFailed, lost > 0 ? deathContent.labels.goldLost : ""].filter(Boolean).join(" "));
+          // Failed: Weles may give the purse back for words he chooses (src/death/bargain.ts).
+          const bargain = deathContent.bargain;
+          const area = mapArea(this.mapKey);
+          const words = bargainReady(bargain) ? welesTakes(gameStore.state, welesPrice(gameStore.state, area, bargain.maxPrice), Math.random) : [];
+          if (!bargainReady(bargain) || words.length === 0 || gameStore.state.player.gold <= 0) {
+            fail();
+            return;
+          }
+          const offer: Omit<WelesBargainData, "returnTo"> = {
+            content: bargain,
+            words,
+            onPay: () => {
+              if (this.leaving) return;
+              gameStore.update((state) => payRansom(state, words, area, Date.now()));
+              wake(bargain.labels.wokeUp, settle("passed"));
+            },
+            onRefuse: () => {
+              if (!this.leaving) fail();
+            },
+          };
+          this.scene.launch(SceneKey.WelesBargain, { ...offer, returnTo: SceneKey.World });
         },
       };
-      const startTrial = (): void => void this.scene.launch(SceneKey.Trial, { ...trial, returnTo: SceneKey.World });
-      // Weles's bargain: skip the trial by giving him one inscribed word (src/death/bargain.ts).
-      const bargain = deathContent.bargain;
-      const candidates = bargainReady(bargain) ? bargainCandidates(gameStore.state, bargain.choices, Math.random) : [];
-      if (!bargainReady(bargain) || candidates.length === 0) {
-        startTrial();
-        return;
-      }
-      const offer: Omit<WelesBargainData, "returnTo"> = {
-        content: bargain,
-        candidates,
-        onTrial: startTrial,
-        onPaid: () => {
-          if (this.leaving) return;
-          gameStore.update((state) => void settleDeath(state, "passed", { mapKey: this.mapKey, ...spot }));
-          this.respawn(bargain.labels.wokeUp);
-        },
-      };
-      this.scene.launch(SceneKey.WelesBargain, { ...offer, returnTo: SceneKey.World });
+      this.scene.launch(SceneKey.Trial, { ...trial, returnTo: SceneKey.World });
     });
 
     const camera = this.cameras.main;
