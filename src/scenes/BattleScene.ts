@@ -1,8 +1,8 @@
 import { formatMoney } from "../ui/money";
 import Phaser from "phaser";
 import { sound } from "../audio/sound";
-import { battleContent, battleSpriteSheets, damageTypeById, itemById, type BattleLabels, type SpriteRef } from "../battle/content";
-import { Battle, type ActorRef, type BattleEvent, type PlayerAction } from "../battle/engine";
+import { battleContent, battleSpriteSheets, companionById, damageTypeById, itemById, type BattleLabels, type SpriteRef } from "../battle/content";
+import { Battle, HERO, type ActorRef, type BattleEvent, type PlayerAction } from "../battle/engine";
 import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit } from "../battle/session";
 import { progressionLabels } from "../progression/content";
 import { gameStore } from "../state/store";
@@ -16,6 +16,8 @@ export type BattleStartData = {
   enemyId: string;
   /** Scene to pause during the battle and resume after. Omitted for the ?battle= dev route. */
   returnTo?: SceneKey;
+  /** Companion ids fighting beside the hero (content/companions.json). */
+  party?: string[];
 };
 
 const W = 960;
@@ -36,29 +38,44 @@ type EnemyView = {
   home: { x: number; y: number };
 };
 
+type MemberUi = {
+  sprite: Phaser.GameObjects.Sprite;
+  name: Phaser.GameObjects.Text;
+  hpBar: Phaser.GameObjects.Rectangle;
+  hpText: Phaser.GameObjects.Text;
+  pips: Phaser.GameObjects.Rectangle[];
+};
+
+/** Party sprites by party size: the hero first, companions behind him. */
+const PARTY_SLOTS = [
+  [{ x: 760, y: 220 }],
+  [{ x: 720, y: 230 }, { x: 850, y: 170 }],
+  [{ x: 700, y: 240 }, { x: 815, y: 190 }, { x: 905, y: 125 }],
+];
+/** Status rows: one per member, under the sprites. */
+const ROW_Y = 280;
+const ROW_H = 26;
+
 /**
  * Side-view turn-based battle: enemies left, player right (ROADMAP Phase 1).
  * Rules live in battle/engine.ts; this scene only renders and collects input.
  */
-/** Where the action menu sits when it fits; renderMenu moves it up/left when it doesn't. */
+/** Where the action menu sits when it fits (its top follows the party's rows); renderMenu moves it up/left when it doesn't. */
 const MENU_X = 690;
-const MENU_Y = 338;
 
 export class BattleScene extends Phaser.Scene {
   private battle!: Battle;
   private data_!: BattleStartData;
   private labels!: BattleLabels;
   private enemyViews: EnemyView[] = [];
-  private playerSprite!: Phaser.GameObjects.Sprite;
-  private playerHpBar!: Phaser.GameObjects.Rectangle;
+  private memberUis = new Map<string, MemberUi>();
+  private menuY = ROW_Y + ROW_H + 8;
   /**
    * What the bars show. The engine resolves a whole round at once (the player's action and the
    * enemies' replies), so its live state is already at the end of the round while the events are
    * still playing. The bars follow the events instead.
    */
-  private shown!: { hp: number; energy: number; enemies: Array<{ hp: number; shield: number; broken: boolean }> };
-  private playerHpText!: Phaser.GameObjects.Text;
-  private energyPips: Phaser.GameObjects.Rectangle[] = [];
+  private shown!: { members: Record<string, { hp: number; energy: number }>; enemies: Array<{ hp: number; shield: number; broken: boolean }> };
   private turnStrip!: Phaser.GameObjects.Container;
   private banner!: Phaser.GameObjects.Text;
   private menu!: Phaser.GameObjects.Container;
@@ -78,7 +95,7 @@ export class BattleScene extends Phaser.Scene {
     this.data_ = data;
     this.labels = battleContent.labels;
     this.enemyViews = [];
-    this.energyPips = [];
+    this.memberUis = new Map();
     this.menuStack = [];
     this.targeting = undefined;
     this.busy = false;
@@ -95,16 +112,12 @@ export class BattleScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sound.leaveBattle());
 
     ensureStarterKit(gameStore);
-    this.battle = new Battle(buildBattleSetup(this.data_.enemyId, gameStore.state));
-    this.shown = {
-      hp: this.battle.player.hp,
-      energy: this.battle.player.energy,
-      enemies: this.battle.enemies.map((enemy) => ({ hp: enemy.hp, shield: enemy.shield, broken: enemy.broken })),
-    };
+    this.battle = new Battle(buildBattleSetup(this.data_.enemyId, gameStore.state, this.data_.party ?? []));
+    this.syncShown();
 
     this.drawBackdrop();
     this.createEnemies();
-    this.createPlayer();
+    this.createParty();
     this.turnStrip = this.add.container(0, 0);
     this.banner = this.add
       .text(W / 2, 96, "", { fontFamily: FONT, fontSize: "30px", fontStyle: "bold", color: "#f0d7c2", stroke: "#10191c", strokeThickness: 6 })
@@ -115,7 +128,7 @@ export class BattleScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setVisible(false)
       .setDepth(40);
-    this.menu = this.add.container(MENU_X, MENU_Y).setDepth(30);
+    this.menu = this.add.container(MENU_X, this.menuY).setDepth(30);
 
     const keyboard = this.input.keyboard;
     // Capture so arrows/Space drive the menu instead of scrolling the page.
@@ -167,18 +180,26 @@ export class BattleScene extends Phaser.Scene {
     this.refreshEnemies();
   }
 
-  private createPlayer(): void {
-    this.playerSprite = this.makeSprite(battleContent.player.sprite, 760, 220, 5);
-    const x = 690;
-    this.add.text(x, 272, battleContent.player.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3" });
-    this.add.rectangle(x, 300, 160, 10, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);
-    this.playerHpBar = this.add.rectangle(x, 300, 160, 10, 0x1f9a62).setOrigin(0, 0.5);
-    this.playerHpText = this.add.text(x + 168, 300, "", { fontFamily: FONT, fontSize: "13px", color: "#d8e2de" }).setOrigin(0, 0.5);
-    this.add.text(x, 318, this.labels.energy, { fontFamily: FONT, fontSize: "11px", color: "#9bb9c3" });
-    for (let pip = 0; pip < this.battle.player.maxEnergy; pip += 1) {
-      this.energyPips.push(this.add.rectangle(x + 60 + pip * 16, 325, 11, 11, 0xe8a417).setOrigin(0, 0.5));
-    }
-    this.refreshPlayer();
+  private createParty(): void {
+    const party = this.battle.party;
+    const slots = PARTY_SLOTS[Math.min(party.length, PARTY_SLOTS.length) - 1];
+    party.forEach((member, index) => {
+      const ref = member.id === HERO ? battleContent.player.sprite : companionById.get(member.id)?.sprite;
+      const home = slots[index];
+      if (!ref || !home) return;
+      // Behind the hero, drawn under him.
+      const sprite = this.makeSprite(ref, home.x, home.y, 5).setDepth(10 - index);
+      const y = ROW_Y + index * ROW_H;
+      const name = this.add.text(600, y, member.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3" }).setOrigin(0, 0.5);
+      this.add.rectangle(668, y, 130, 10, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);
+      const hpBar = this.add.rectangle(668, y, 130, 10, 0x1f9a62).setOrigin(0, 0.5);
+      const hpText = this.add.text(804, y, "", { fontFamily: FONT, fontSize: "13px", color: "#d8e2de" }).setOrigin(0, 0.5);
+      const pips: Phaser.GameObjects.Rectangle[] = [];
+      for (let pip = 0; pip < member.maxEnergy; pip += 1) pips.push(this.add.rectangle(866 + pip * 13, y, 9, 9, 0xe8a417).setOrigin(0, 0.5));
+      this.memberUis.set(member.id, { sprite, name, hpBar, hpText, pips });
+    });
+    this.menuY = ROW_Y + party.length * ROW_H + 4;
+    this.refreshParty();
   }
 
   private makeSprite(ref: SpriteRef, x: number, y: number, scale: number): Phaser.GameObjects.Sprite {
@@ -226,13 +247,36 @@ export class BattleScene extends Phaser.Scene {
     });
   }
 
-  private refreshPlayer(): void {
-    const { maxHp } = this.battle.player;
-    const { hp, energy } = this.shown;
-    this.playerHpBar.width = 160 * (hp / maxHp);
-    this.playerHpBar.setFillStyle(hp / maxHp < 0.3 ? 0xa43d37 : 0x1f9a62);
-    this.playerHpText.setText(`${hp} / ${maxHp}`);
-    this.energyPips.forEach((pip, index) => pip.setFillStyle(index < energy ? 0xe8a417 : 0x2a3a3d));
+  private refreshParty(): void {
+    const active = this.battle.active;
+    for (const member of this.battle.party) {
+      const ui = this.memberUis.get(member.id);
+      if (!ui) continue;
+      const { hp, energy } = this.shown.members[member.id] ?? member;
+      ui.hpBar.width = 130 * (hp / member.maxHp);
+      ui.hpBar.setFillStyle(hp / member.maxHp < 0.3 ? 0xa43d37 : 0x1f9a62);
+      ui.hpText.setText(`${hp} / ${member.maxHp}`);
+      ui.pips.forEach((pip, index) => pip.setFillStyle(index < energy ? 0xe8a417 : 0x2a3a3d));
+      ui.name.setColor(hp <= 0 ? DIM : member.id === active && !this.busy ? "#e8a417" : "#eaf3f3");
+    }
+  }
+
+  /** The shown bars jump to the engine's state. */
+  private syncShown(): void {
+    this.shown = {
+      members: Object.fromEntries(this.battle.party.map((member) => [member.id, { hp: member.hp, energy: member.energy }])),
+      enemies: this.battle.enemies.map((enemy) => ({ hp: enemy.hp, shield: enemy.shield, broken: enemy.broken })),
+    };
+  }
+
+  private nameOf(actor: ActorRef): string {
+    return typeof actor === "string"
+      ? (this.battle.party.find((member) => member.id === actor)?.name ?? "?")
+      : (this.battle.enemies[actor]?.def.name ?? "?");
+  }
+
+  private spriteOf(actor: ActorRef): Phaser.GameObjects.Sprite | undefined {
+    return typeof actor === "string" ? this.memberUis.get(actor)?.sprite : this.enemyViews[actor]?.sprite;
   }
 
   private refreshTurnStrip(): void {
@@ -241,8 +285,8 @@ export class BattleScene extends Phaser.Scene {
     this.turnStrip.add(label);
     let x = 110;
     this.battle.upcoming(8).forEach((actor, index) => {
-      const isPlayer = actor === "player";
-      const name = isPlayer ? battleContent.player.name : (this.battle.enemies[actor]?.def.name ?? "?");
+      const isPlayer = typeof actor === "string";
+      const name = this.nameOf(actor);
       const tag = this.add.text(x, 12, name, {
         fontFamily: FONT,
         fontSize: "13px",
@@ -264,15 +308,11 @@ export class BattleScene extends Phaser.Scene {
     this.hideMenu();
     for (const event of events) await this.show(event);
     // After the events the shown state equals the engine's; sync anyway so nothing can drift.
-    this.shown = {
-      hp: this.battle.player.hp,
-      energy: this.battle.player.energy,
-      enemies: this.battle.enemies.map((enemy) => ({ hp: enemy.hp, shield: enemy.shield, broken: enemy.broken })),
-    };
-    this.refreshPlayer();
+    this.syncShown();
+    this.busy = false;
+    this.refreshParty();
     this.refreshEnemies();
     this.refreshTurnStrip();
-    this.busy = false;
     if (this.battle.outcome) this.showResult();
     else if (this.battle.isPlayerTurn) this.openMenu(() => this.rootMenu());
   }
@@ -282,14 +322,15 @@ export class BattleScene extends Phaser.Scene {
     const shown = this.shown;
     switch (event.type) {
       case "damage":
-        if (event.target === "player") shown.hp = event.hp;
-        else if (shown.enemies[event.target]) shown.enemies[event.target].hp = event.hp;
+        if (typeof event.target === "string") {
+          if (shown.members[event.target]) shown.members[event.target].hp = event.hp;
+        } else if (shown.enemies[event.target]) shown.enemies[event.target].hp = event.hp;
         return;
       case "heal":
-        shown.hp = event.hp;
+        if (shown.members[event.target]) shown.members[event.target].hp = event.hp;
         return;
       case "energy":
-        shown.energy = event.energy;
+        if (shown.members[event.actor]) shown.members[event.actor].energy = event.energy;
         return;
       case "shield":
         if (shown.enemies[event.enemy]) shown.enemies[event.enemy].shield = event.shield;
@@ -310,12 +351,14 @@ export class BattleScene extends Phaser.Scene {
     switch (event.type) {
       case "round":
       case "energy":
-        this.refreshPlayer();
+        this.refreshParty();
         this.refreshTurnStrip();
         return;
       case "turn":
         this.refreshTurnStrip();
-        if (event.actor === "player") this.flash(this.labels.yourTurn, "#e8a417");
+        // A companion's turn shows their name: no new Polish needed.
+        if (event.actor === HERO) this.flash(this.labels.yourTurn, "#e8a417");
+        else if (typeof event.actor === "string") this.flash(this.nameOf(event.actor), "#e8a417");
         return;
       case "use":
         this.flash(event.name, typeColor(event.damageType));
@@ -325,7 +368,7 @@ export class BattleScene extends Phaser.Scene {
         this.floatNumber(event.target, `−${event.amount}`, event.weakness ? "#e8a417" : "#ffffff");
         this.hitFlash(event.target);
         this.refreshEnemies();
-        this.refreshPlayer();
+        this.refreshParty();
         await this.wait(STEP_MS * 0.6);
         return;
       case "reveal":
@@ -354,15 +397,20 @@ export class BattleScene extends Phaser.Scene {
         await this.wait(STEP_MS);
         return;
       case "defeated":
-        if (event.target !== "player") {
+        if (typeof event.target === "string") {
+          // Knocked out, never killed: greyed and lying low.
+          const sprite = this.memberUis.get(event.target)?.sprite;
+          if (sprite) this.tweens.add({ targets: sprite, alpha: 0.35, angle: event.target === HERO ? -90 : 90, duration: 500 });
+          this.refreshParty();
+        } else {
           const view = this.enemyViews[event.target];
           if (view) this.tweens.add({ targets: [view.sprite, view.ui], alpha: 0, duration: 500 });
         }
         await this.wait(STEP_MS);
         return;
       case "heal":
-        this.floatNumber("player", `+${event.amount}`, "#76d2a4");
-        this.refreshPlayer();
+        this.floatNumber(event.target, `+${event.amount}`, "#76d2a4");
+        this.refreshParty();
         await this.wait(STEP_MS);
         return;
       case "defend":
@@ -387,9 +435,9 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private async lunge(actor: ActorRef): Promise<void> {
-    const sprite = actor === "player" ? this.playerSprite : this.enemyViews[actor]?.sprite;
+    const sprite = this.spriteOf(actor);
     if (!sprite) return;
-    const dx = actor === "player" ? -40 : 40;
+    const dx = typeof actor === "string" ? -40 : 40;
     await new Promise<void>((resolve) =>
       this.tweens.add({ targets: sprite, x: sprite.x + dx, duration: 120, yoyo: true, ease: "Quad.easeOut", onComplete: () => resolve() }),
     );
@@ -397,13 +445,13 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private hitFlash(target: ActorRef): void {
-    const sprite = target === "player" ? this.playerSprite : this.enemyViews[target]?.sprite;
+    const sprite = this.spriteOf(target);
     if (!sprite) return;
     this.tweens.add({ targets: sprite, alpha: 0.25, duration: 70, yoyo: true, repeat: 1 });
   }
 
   private floatNumber(target: ActorRef, text: string, color: string): void {
-    const sprite = target === "player" ? this.playerSprite : this.enemyViews[target]?.sprite;
+    const sprite = this.spriteOf(target);
     if (!sprite) return;
     const label = this.add
       .text(sprite.x, sprite.y - sprite.displayHeight / 2 - 6, text, { fontFamily: FONT, fontSize: "22px", fontStyle: "bold", color, stroke: "#10191c", strokeThickness: 5 })
@@ -419,7 +467,7 @@ export class BattleScene extends Phaser.Scene {
   // ---- menu ---------------------------------------------------------------
 
   private rootMenu(): MenuEntry[] {
-    const p = this.battle.player;
+    const p = this.battle.actor;
     const anyItems = this.itemEntries().length > 0;
     return [
       { label: this.labels.attack, enabled: true, run: () => this.openMenu(() => this.weaponMenu()) },
@@ -436,7 +484,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private weaponMenu(): MenuEntry[] {
-    return buildBattleSetup(this.data_.enemyId, gameStore.state).player.weapons.map((weapon) => ({
+    return this.battle.weapons.map((weapon) => ({
       label: weapon.name,
       // "Miecz · Miecz" says nothing: show the damage type only when it differs from the name.
       detail: [damageTypeById.get(weapon.type)?.name].find((type) => type && type !== weapon.name),
@@ -446,9 +494,10 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private skillMenu(): MenuEntry[] {
-    const energy = this.battle.player.energy;
+    const energy = this.battle.actor.energy;
     // The battle's own list: the base skills plus spells unlocked in the Księga Słów (src/codex/book.ts).
-    const spellIds = new Set(unlockedSpells(gameStore.state).map((spell) => spell.id));
+    // Spells are the hero's; a companion's skills never carry the tag.
+    const spellIds = new Set(this.battle.active === HERO ? unlockedSpells(gameStore.state).map((spell) => spell.id) : []);
     return this.battle.skills.map((skill) => {
       const cost = skill.cost ?? 0;
       return {
@@ -467,8 +516,20 @@ export class BattleScene extends Phaser.Scene {
         label: itemById.get(id)?.name ?? id,
         detail: `×${this.battle.itemCount(id)}`,
         enabled: true,
-        run: () => this.submit({ kind: "item", itemId: id }),
+        run: () => this.chooseAlly((target) => this.submit({ kind: "item", itemId: id, target })),
       }));
+  }
+
+  /** Who gets the item: alone, the active member; in a party, a menu of the standing members. */
+  private chooseAlly(onPick: (member: string) => void): void {
+    const standing = this.battle.party.filter((member) => !member.out);
+    if (standing.length === 1) {
+      onPick(standing[0].id);
+      return;
+    }
+    this.openMenu(() =>
+      standing.map((member) => ({ label: member.name, detail: `${member.hp} / ${member.maxHp}`, enabled: true, run: () => onPick(member.id) })),
+    );
   }
 
   private canFlee(): boolean {
@@ -507,7 +568,7 @@ export class BattleScene extends Phaser.Scene {
     // Long lists (Księga spells) grow upwards and wide labels widen the box, so it stays on screen.
     const width = Math.max(250, ...this.menuTexts.map((text) => text.width + 52)); // + room for the "▶ " cursor
     frame.setSize(width, height);
-    this.menu.setPosition(Math.min(MENU_X, this.scale.width - 8 - width), Math.min(MENU_Y, this.scale.height - 8 - height));
+    this.menu.setPosition(Math.min(MENU_X, this.scale.width - 8 - width), Math.min(this.menuY, this.scale.height - 8 - height));
     this.menu.setVisible(true);
     this.setCursor(this.menuIndex);
   }

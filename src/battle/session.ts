@@ -1,10 +1,10 @@
 import { unlockedSkills } from "../codex/book";
 import type { DeepReadonly, GameStore } from "../state/GameStore";
-import { baseStats, battleWeapons, effectiveStats, gainXp, slotOf, syncPlayer, type LevelUp } from "../progression/stats";
+import { baseStats, battleWeapons, effectiveStats, gainXp, levelForXp, slotOf, syncPlayer, type LevelUp } from "../progression/stats";
 import { perkEffects } from "../progression/perks";
 import type { SaveData } from "../state/save";
-import { battleContent, enemyById, itemById, MIRROR_STATS, skillById, type EnemyContent, type MirrorStat, type Stats } from "./content";
-import type { AttackDef, BattleResult, BattleSetup, ItemDef } from "./engine";
+import { battleContent, companionById, enemyById, itemById, MIRROR_STATS, skillById, type EnemyContent, type MirrorStat, type Stats } from "./content";
+import type { AttackDef, BattleResult, BattleSetup, CompanionSetup, ItemDef } from "./engine";
 
 /*
  * Glue between the save and the battle engine: builds a BattleSetup from the
@@ -78,7 +78,36 @@ export function mirrorPlayer(enemy: EnemyContent, state: DeepReadonly<SaveData>)
   return { ...enemy, ...grown };
 }
 
-export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>): BattleSetup {
+/**
+ * A companion at the hero's level: the hero's level-row stats plus the companion's offsets,
+ * full HP, the hero's starting energy. Companions recover fully after every battle (for now).
+ */
+export function companionSetup(id: string, state: DeepReadonly<SaveData>): CompanionSetup {
+  const companion = companionById.get(id);
+  if (!companion) throw new Error(`Unknown companion: ${id}`);
+  const base = baseStats(levelForXp(state.player.xp));
+  const stat = (key: keyof Stats, min: number) => Math.max(min, base[key] + (companion.stats[key] ?? 0));
+  const weapon = itemById.get(companion.weapon);
+  if (weapon?.kind !== "weapon") throw new Error(`Companion ${id}: ${companion.weapon} is not a weapon.`);
+  const maxHp = stat("maxHp", 1);
+  return {
+    id,
+    name: companion.name,
+    hp: maxHp,
+    maxHp,
+    attack: stat("attack", 0),
+    defence: stat("defence", 0),
+    speed: stat("speed", 1),
+    energy: battleContent.player.startEnergy,
+    maxEnergy: battleContent.player.maxEnergy,
+    weapons: [{ id: weapon.id, name: weapon.name, type: weapon.type, power: weapon.power, hits: weapon.hits }],
+    skills: companion.skills.map((skill) => skillById.get(skill) as AttackDef),
+    threat: companion.threat,
+  };
+}
+
+/** party: companion ids (content/companions.json), at most 2. */
+export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>, party: readonly string[] = []): BattleSetup {
   const enemies = encounterEnemies(enemyId).map((enemy) => mirrorPlayer(enemy, state));
   // The equipped weapon first, then the bow (a sidearm, always usable if owned).
   const weapons: AttackDef[] = battleWeapons(state).map(({ id, name, type, power, hits }) => ({ id, name, type, power, hits }));
@@ -113,6 +142,7 @@ export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>)
       items,
       modifiers: { weaknessDamage: perks.weaknessDamage, brokenDamage: perks.brokenDamage, healing: perks.healing },
     },
+    companions: party.map((id) => companionSetup(id, state)),
     enemies,
     knownWeaknesses: known,
     canFlee: !enemies.some((enemy) => enemy.boss),

@@ -1,0 +1,20 @@
+{
+  "_notes": [
+    "Companions in party battles (docs/plans/party-battles.md, WORLD_PLAN §4).",
+    "stats: offsets from the hero's level row in progression.json, so a companion keeps pace with the hero's level.",
+    "weapon: an item id from items.json (name, damage type and power come from there). skills: ids from battle.json skills.",
+    "threat: how likely enemies are to pick this member (the hero is 1). A tank has more.",
+    "Jan is a PLACEHOLDER until Area 2: stats, skills and sprite are a first guess; only reachable through the dev route ?battle=<enemy>&party=jan."
+  ],
+  "companions": [
+    {
+      "id": "jan",
+      "name": "Jan",
+      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 0 },
+      "stats": { "maxHp": 10, "attack": 0, "defence": 1, "speed": -1 },
+      "weapon": "topor",
+      "skills": ["podkowa", "pochodnia"],
+      "threat": 2
+    }
+  ]
+}

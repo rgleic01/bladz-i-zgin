@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Battle, type BattleEvent, type BattleSetup, type EnemyDef, type PlayerSetup } from "./engine";
+import { Battle, type BattleEvent, type BattleSetup, type CompanionSetup, type EnemyDef, type PlayerSetup } from "./engine";
 
 /** rng 0.5 → damage variance ×1.0, so damage = (power + attack) × multipliers − defence. */
 const mid = (): number => 0.5;
@@ -179,7 +179,7 @@ describe("actions", () => {
     const battle = new Battle(setup({ player: player({ hp: 10 }) }), mid);
     battle.start();
     const events = battle.act({ kind: "item", itemId: "ziola" });
-    expect(events).toContainEqual({ type: "heal", amount: 10, hp: 20 });
+    expect(events).toContainEqual({ type: "heal", target: "player", amount: 10, hp: 20 });
     expect(battle.itemCount("ziola")).toBe(0);
     expect(() => battle.act({ kind: "item", itemId: "ziola" })).toThrow(/No ziola left/);
   });
@@ -265,6 +265,109 @@ describe("perk modifiers", () => {
   it("healing makes items heal more", () => {
     const battle = new Battle(setup({ player: player({ hp: 10, modifiers: { healing: 0.3 } }) }), mid);
     battle.start();
-    expect(battle.act({ kind: "item", itemId: "ziola" })).toContainEqual({ type: "heal", amount: 13, hp: 23 });
+    expect(battle.act({ kind: "item", itemId: "ziola" })).toContainEqual({ type: "heal", target: "player", amount: 13, hp: 23 });
+  });
+});
+
+function companion(overrides: Partial<CompanionSetup> = {}): CompanionSetup {
+  return {
+    id: "jan",
+    name: "Jan",
+    hp: 40,
+    maxHp: 40,
+    attack: 3,
+    defence: 2,
+    speed: 10,
+    energy: 1,
+    maxEnergy: 4,
+    weapons: [{ id: "jan-topor", name: "Topór", type: "topor", power: 6 }],
+    skills: [{ id: "podkowa", name: "Żelazna podkowa", type: "zelazo", power: 5, cost: 2 }],
+    ...overrides,
+  };
+}
+
+describe("party", () => {
+  it("gives companions their own turns: ties go hero, companion, enemy", () => {
+    const battle = new Battle(setup({ companions: [companion()], enemies: [enemy({ speed: 10 })] }), mid);
+    battle.start();
+    expect(battle.upcoming(6)).toEqual(["player", "jan", 0, "player", "jan", 0]);
+    expect(battle.active).toBe("player");
+    battle.act({ kind: "defend" });
+    expect(battle.active).toBe("jan");
+    expect(battle.actor.energy).toBe(2);
+    expect(battle.weapons.map((weapon) => weapon.id)).toEqual(["jan-topor"]);
+    expect(battle.skills.map((skill) => skill.id)).toEqual(["podkowa"]);
+  });
+
+  it("companions strike with their own attack and spend their own energy", () => {
+    const battle = new Battle(setup({ companions: [companion({ speed: 20, energy: 1 })] }), mid);
+    battle.start();
+    expect(battle.active).toBe("jan");
+    const events = battle.act({ kind: "skill", skillId: "podkowa", target: 0 });
+    // (5 power + 3 attack) − 0 defence
+    expect(events).toContainEqual({ type: "damage", target: 0, amount: 8, weakness: false, hp: 32 });
+    expect(events).toContainEqual({ type: "energy", actor: "jan", energy: 0 });
+    expect(battle.player.energy).toBe(3); // the hero's own pool is untouched
+  });
+
+  it("enemies pick standing members by threat", () => {
+    const battle = new Battle(setup({ player: player({ threat: 0 }), companions: [companion()] }), mid);
+    battle.start();
+    battle.act({ kind: "defend" });
+    const events = battle.act({ kind: "defend" }); // Jan defends, then the wolf bites
+    const hit = events.find((event) => event.type === "damage");
+    // (4 power + 2 attack) − 2 defence, halved by defending
+    expect(hit).toEqual({ type: "damage", target: "jan", amount: 2, weakness: false, hp: 38 });
+  });
+
+  it("a knocked-out member loses turns and is not targeted; the fight goes on", () => {
+    const battle = new Battle(setup({ companions: [companion({ hp: 1, speed: 1, threat: 100 })] }), mid);
+    battle.start();
+    const events = battle.act({ kind: "defend" });
+    expect(events).toContainEqual({ type: "defeated", target: "jan" });
+    expect(battle.outcome).toBeUndefined();
+    expect(battle.party[1].out).toBe(true);
+    expect(battle.upcoming(4)).toEqual(["player", 0, "player", 0]);
+    const next = battle.act({ kind: "defend" });
+    expect(next.filter((event) => event.type === "damage").map((event) => "target" in event && event.target)).toEqual(["player"]);
+  });
+
+  it("is lost only when the whole party is down", () => {
+    const strong = enemy({ attack: 100, speed: 20 });
+    const battle = new Battle(setup({ companions: [companion()], enemies: [strong, { ...strong, id: "wilk2" }] }), mid);
+    battle.start();
+    expect(battle.outcome).toBe("lost");
+    expect(battle.result.playerHp).toBe(0);
+  });
+
+  it("a hero knocked out in a won fight gets up with 1 HP", () => {
+    const battle = new Battle(
+      setup({
+        player: player({ hp: 1, speed: 1 }),
+        companions: [companion({ speed: 20, attack: 100 })],
+        enemies: [enemy({ hp: 200, speed: 15 })],
+      }),
+      () => 0.01, // the wolf always picks the hero
+    );
+    battle.start();
+    battle.act({ kind: "attack", weaponId: "jan-topor", target: 0 });
+    expect(battle.party[0].out).toBe(true);
+    for (let turn = 0; turn < 10 && !battle.outcome; turn += 1) battle.act({ kind: "attack", weaponId: "jan-topor", target: 0 });
+    expect(battle.outcome).toBe("won");
+    expect(battle.result.playerHp).toBe(1);
+  });
+
+  it("shares the bag: items can be used on another standing member", () => {
+    const battle = new Battle(setup({ companions: [companion({ hp: 20 })] }), mid);
+    battle.start();
+    const events = battle.act({ kind: "item", itemId: "ziola", target: "jan" });
+    expect(events).toContainEqual({ type: "heal", target: "jan", amount: 10, hp: 30 });
+    expect(battle.itemCount("ziola")).toBe(0);
+  });
+
+  it("refuses more than 2 companions and clashing ids", () => {
+    const three = [companion({ id: "a" }), companion({ id: "b" }), companion({ id: "c" })];
+    expect(() => new Battle(setup({ companions: three }))).toThrow(/at most 2/);
+    expect(() => new Battle(setup({ companions: [companion({ id: "player" })] }))).toThrow(/unique/);
   });
 });

@@ -1,6 +1,7 @@
 import battleData from "../../content/battle.json";
 import enemiesData from "../../content/enemies.json";
 import itemsData from "../../content/items.json";
+import companionsData from "../../content/companions.json";
 import type { AttackDef, EnemyDef } from "./engine";
 
 /* Battle content from /content, typed and validated once at startup. */
@@ -75,6 +76,19 @@ export const battleContent = {
   labels: battleData.labels,
 };
 
+/** A party companion (content/companions.json); stats are offsets from the hero's level row. */
+export type CompanionContent = {
+  id: string;
+  name: string;
+  sprite: SpriteRef;
+  stats: Partial<Stats>;
+  weapon: string;
+  skills: string[];
+  threat?: number;
+};
+
+export const companionById = new Map((companionsData.companions as CompanionContent[]).map((companion) => [companion.id, companion]));
+
 export const enemyById = new Map((enemiesData.enemies as EnemyContent[]).map((enemy) => [enemy.id, enemy]));
 export const itemById = new Map((itemsData.items as ItemContent[]).map((item) => [item.id, item]));
 export const damageTypeById = new Map(battleContent.damageTypes.map((type) => [type.id, type]));
@@ -83,6 +97,7 @@ export const skillById = new Map(battleContent.skills.map((skill) => [skill.id, 
 /** Every sprite sheet battles need, as paths under public/assets/dawnlike. */
 export function battleSpriteSheets(): string[] {
   const sheets = new Set([battleContent.player.sprite.sheet]);
+  for (const companion of companionById.values()) sheets.add(companion.sprite.sheet);
   for (const enemy of enemyById.values()) sheets.add(enemy.sprite.sheet);
   return [...sheets];
 }
@@ -112,6 +127,15 @@ function validate(): void {
     return item?.kind === "weapon" && !item.sidearm;
   });
   if (starterMain.length === 0) fail("the starter weapons need one weapon that is not a sidearm");
+  for (const companion of companionById.values()) {
+    if (companion.id === "player") fail(`companion id "player" is the hero's`);
+    const weapon = itemById.get(companion.weapon);
+    if (weapon?.kind !== "weapon" || weapon.sidearm) fail(`companion ${companion.id} needs a main weapon item, not ${companion.weapon}`);
+    for (const id of companion.skills) if (!skillById.has(id)) fail(`companion ${companion.id} has unknown skill ${id}`);
+    for (const [key, value] of Object.entries(companion.stats)) {
+      if (!STAT_KEYS.includes(key as StatKey) || !Number.isInteger(value)) fail(`companion ${companion.id} has a bad stat ${key}`);
+    }
+  }
   for (const enemy of enemyById.values()) {
     if (enemy.hp <= 0 || enemy.shield <= 0) fail(`enemy ${enemy.id} needs positive hp and shield`);
     if (enemy.attacks.length === 0) fail(`enemy ${enemy.id} has no attacks`);

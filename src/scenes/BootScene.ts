@@ -13,7 +13,7 @@ export type BootTarget =
   | { scene: typeof SceneKey.World; mapKey?: string }
   | { scene: typeof SceneKey.WorldMap }
   /** Dev route ?battle=<enemyId>: straight into a battle. */
-  | { scene: typeof SceneKey.Battle; enemyId: string };
+  | { scene: typeof SceneKey.Battle; enemyId: string; party?: string[] };
 
 export const PLAYER_FACINGS = ["down", "left", "right", "up"] as const;
 export type Facing = (typeof PLAYER_FACINGS)[number];
@@ -50,7 +50,7 @@ export class BootScene extends Phaser.Scene {
     if (this.target.scene === SceneKey.World) {
       this.scene.start(SceneKey.World, { mapKey: this.target.mapKey });
     } else if (this.target.scene === SceneKey.Battle) {
-      this.scene.start(SceneKey.Battle, { enemyId: this.target.enemyId });
+      this.scene.start(SceneKey.Battle, { enemyId: this.target.enemyId, party: this.target.party });
     } else {
       this.scene.start(SceneKey.WorldMap);
     }

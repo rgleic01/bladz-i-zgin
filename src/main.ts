@@ -337,7 +337,7 @@ const battleParam = params.get("battle");
 // The game starts in the world. The prototype's quest map is a dev route: ?map.
 const legacyMap = params.has("map");
 const bootTarget: BootTarget = battleParam
-  ? { scene: SceneKey.Battle, enemyId: battleParam }
+  ? { scene: SceneKey.Battle, enemyId: battleParam, party: params.get("party")?.split(",").filter(Boolean) }
   : legacyMap
     ? { scene: SceneKey.WorldMap }
     : { scene: SceneKey.World, mapKey: worldParam || undefined };
@@ -355,7 +355,7 @@ const gameInstance = new Phaser.Game({
   },
   physics: { default: "arcade", arcade: { debug: false } },
   // Order = draw order: overlays last. Boot picks the first real scene.
-  // Dev routes: ?world=<map-key> (start on that map), ?map (the prototype quest map), ?battle=<enemyId> (battle test),
+  // Dev routes: ?world=<map-key> (start on that map), ?map (the prototype quest map), ?battle=<enemyId>[&party=jan] (battle test, optionally with companions),
   // ?shop[=<shopId>], ?inventory, ?bank, ?letter, ?book, ?weles and ?perks (open those panels over the start scene).
   scene: [
     new BootScene(bootTarget),

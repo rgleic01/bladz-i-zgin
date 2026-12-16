@@ -116,13 +116,14 @@ function winRate(
   strategy: Strategy,
   character: Character = freshLevel1,
   adjust: (setup: BattleSetup) => void = () => {},
+  party: string[] = [],
 ): number {
   let wins = 0;
   for (let seed = 1; seed <= RUNS; seed += 1) {
     const store = new GameStore(new MemoryStorage(), () => 1);
     ensureStarterKit(store);
     character(store);
-    const setup = buildBattleSetup(enemyId, store.state);
+    const setup = buildBattleSetup(enemyId, store.state, party);
     adjust(setup);
     const battle = new Battle(setup, mulberry32(seed));
     battle.start();
@@ -319,5 +320,62 @@ describe("Area 1 balance (leszy at level 3 with a level-up perk)", () => {
   it("the level-2 battle perk helps but keeps the fight meaningful", () => {
     const best = Math.max(level2["weak-spot"].naive, level2["weak-spot"].smart);
     expect(best).toBeLessThanOrEqual(0.8);
+  });
+});
+
+/*
+ * Party battles (docs/plans/party-battles.md). Area 1 is tuned for the hero alone; Jan joins in
+ * Area 2 and is a placeholder until then. This prints what he does to Area 1 fights and checks
+ * he helps. Area 2's own bands go here when its enemies exist.
+ */
+
+/** Any member's turn: herbs for whoever is low, then the active member's weak weapon or skill, probing first. */
+const partySmart: Strategy = (battle, tried) => {
+  const low = battle.party.find((member) => !member.out && member.hp < member.maxHp * 0.35);
+  if (low && battle.itemCount("ziola") > 0) return { kind: "item", itemId: "ziola", target: low.id };
+  const target = battle.enemies.findIndex((enemy) => enemy.alive);
+  const enemy = battle.enemies[target];
+  const me = battle.actor;
+  const triedTypes = tried.get(enemy.def.id) ?? new Set<string>();
+  tried.set(enemy.def.id, triedTypes);
+  const known = enemy.weaknesses.filter((type): type is string => type !== undefined);
+  const use = (type: string): PlayerAction | undefined => {
+    const weapon = battle.weapons.find((candidate) => candidate.type === type);
+    if (weapon) return { kind: "attack", weaponId: weapon.id, target };
+    const skill = battle.skills.find((candidate) => candidate.type === type && (candidate.cost ?? 0) <= me.energy);
+    return skill && { kind: "skill", skillId: skill.id, target };
+  };
+  for (const type of known) {
+    const action = use(type);
+    if (action) return action;
+  }
+  if (known.length === 0) {
+    for (const type of ["luk", "topor", "ogien", "zelazo", "srebro", "swiatlo"]) {
+      if (triedTypes.has(type)) continue;
+      const action = use(type);
+      if (action) {
+        triedTypes.add(type);
+        return action;
+      }
+    }
+  }
+  return { kind: "attack", weaponId: battle.weapons[0].id, target };
+};
+
+describe("party battles (Jan, placeholder)", () => {
+  const fights = { "wilk L1": ["wilk", freshLevel1], "utopiec L1": ["utopiec", freshLevel1], "leszy L1": ["boss-leszy", freshLevel1], "leszy L3 axe": ["boss-leszy", level3Axe] } as const;
+  const rates = Object.fromEntries(
+    Object.entries(fights).map(([name, [enemyId, character]]) => [
+      name,
+      { alone: winRate(enemyId, partySmart, character), withJan: winRate(enemyId, partySmart, character, undefined, ["jan"]) },
+    ]),
+  );
+
+  it("prints the current win rates", () => {
+    console.table(rates);
+  });
+
+  it("Jan helps", () => {
+    for (const [name, rate] of Object.entries(rates)) expect(rate.withJan, name).toBeGreaterThanOrEqual(rate.alone);
   });
 });

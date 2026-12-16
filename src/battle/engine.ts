@@ -11,6 +11,10 @@
  *   It recovers with a full shield at the start of the round after that.
  * - The player gains 1 energy at the start of each of their turns; skills cost energy.
  *   Defend halves incoming damage until the player's next turn and gives +1 energy.
+ * - Party (docs/plans/party-battles.md): up to 2 companions fight beside the hero, each with
+ *   their own HP, energy, weapon and skills, and their own turns (ties: hero, companions, enemies).
+ *   Enemies pick a standing member weighted by `threat`. A member at 0 HP is knocked out; the
+ *   battle is lost only when the whole party is down. One bag of items, usable on any standing member.
  */
 
 export type DamageTypeId = string;
@@ -66,10 +70,20 @@ export type PlayerSetup = {
   items: { def: ItemDef; count: number }[];
   /** Level-up perks: extra damage (fractions) on weak hits / against broken enemies, extra healing from items. */
   modifiers?: { weaknessDamage?: number; brokenDamage?: number; healing?: number };
+  /** How likely enemies are to pick this member (default 1). */
+  threat?: number;
 };
+
+/** A companion (content/companions.json): like the hero, but no items of their own (the bag is shared). */
+export type CompanionSetup = Omit<PlayerSetup, "items" | "modifiers"> & { id: string };
+
+/** The hero's id among party members. */
+export const HERO = "player";
 
 export type BattleSetup = {
   player: PlayerSetup;
+  /** Up to 2 companions, in party order. */
+  companions?: CompanionSetup[];
   enemies: EnemyDef[];
   /** Weaknesses already discovered in earlier fights, as "enemyId:damageType". */
   knownWeaknesses: ReadonlySet<string>;
@@ -77,12 +91,15 @@ export type BattleSetup = {
   fleeChance?: number;
 };
 
-export type ActorRef = "player" | number;
+/** A party member id ("player" = the hero, or a companion's id) or an enemy index. */
+export type ActorRef = string | number;
 
+/** What the party member whose turn it is does. */
 export type PlayerAction =
   | { kind: "attack"; weaponId: string; target: number }
   | { kind: "skill"; skillId: string; target: number }
-  | { kind: "item"; itemId: string }
+  /** target: the party member to use it on (default: whoever's turn it is). */
+  | { kind: "item"; itemId: string; target?: string }
   | { kind: "defend" }
   | { kind: "flee" };
 
@@ -99,9 +116,9 @@ export type BattleEvent =
   | { type: "stunned"; enemy: number }
   | { type: "recover"; enemy: number; shield: number }
   | { type: "defeated"; target: ActorRef }
-  | { type: "heal"; amount: number; hp: number }
-  | { type: "energy"; energy: number }
-  | { type: "defend" }
+  | { type: "heal"; target: string; amount: number; hp: number }
+  | { type: "energy"; actor: string; energy: number }
+  | { type: "defend"; actor: string }
   | { type: "flee"; success: boolean }
   | { type: "end"; outcome: BattleOutcome };
 
@@ -131,15 +148,34 @@ type EnemyState = {
   revealed: Set<DamageTypeId>;
 };
 
+type MemberState = {
+  id: string;
+  def: PlayerSetup | CompanionSetup;
+  hp: number;
+  energy: number;
+  defending: boolean;
+};
+
+export type MemberView = {
+  id: string;
+  name: string;
+  hp: number;
+  maxHp: number;
+  energy: number;
+  maxEnergy: number;
+  defending: boolean;
+  /** Knocked out (0 HP): no turns, not targeted. */
+  out: boolean;
+};
+
 type TurnEntry = { actor: ActorRef; speed: number };
 
 export class Battle {
   private readonly rng: Rng;
   private readonly setup: BattleSetup;
   private readonly enemyStates: EnemyState[];
-  private playerHp: number;
-  private energy: number;
-  private defending = false;
+  /** The hero first, then companions in party order. */
+  private readonly members: MemberState[];
   private readonly itemCounts = new Map<string, number>();
   private readonly itemsUsed: Record<string, number> = {};
   private readonly newlyRevealed: string[] = [];
@@ -149,17 +185,31 @@ export class Battle {
   private finished: BattleOutcome | undefined;
   private rewards?: Pick<BattleResult, "xp" | "gold" | "loot">;
 
-  /** The player's skills in this battle (base skills plus unlocked spells). */
+  /** The skills of whoever's turn it is (the hero's: base skills plus unlocked spells). */
   get skills(): readonly AttackDef[] {
-    return this.setup.player.skills;
+    return this.activeMember().def.skills;
+  }
+
+  /** The weapons of whoever's turn it is (the hero's: main weapon, then the bow). */
+  get weapons(): readonly AttackDef[] {
+    return this.activeMember().def.weapons;
   }
 
   constructor(setup: BattleSetup, rng: Rng = Math.random) {
     if (setup.enemies.length === 0) throw new Error("A battle needs at least one enemy.");
+    const companions = setup.companions ?? [];
+    if (companions.length > 2) throw new Error("A party has at most 2 companions.");
+    const ids = new Set([HERO, ...companions.map((companion) => companion.id)]);
+    if (ids.size !== companions.length + 1) throw new Error("Party member ids must be unique and not \"player\".");
     this.setup = setup;
     this.rng = rng;
-    this.playerHp = Math.min(setup.player.hp, setup.player.maxHp);
-    this.energy = Math.min(setup.player.energy, setup.player.maxEnergy);
+    this.members = [{ id: HERO, def: setup.player }, ...companions.map((def) => ({ id: def.id, def }))].map(({ id, def }) => ({
+      id,
+      def,
+      hp: Math.min(def.hp, def.maxHp),
+      energy: Math.min(def.energy, def.maxEnergy),
+      defending: false,
+    }));
     for (const { def, count } of setup.player.items) this.itemCounts.set(def.id, count);
     this.enemyStates = setup.enemies.map((def) => ({
       def,
@@ -173,8 +223,14 @@ export class Battle {
 
   // ---- read-only views for the scene ------------------------------------
 
+  /** True while a party member (the hero or a companion) waits for an action. */
   get isPlayerTurn(): boolean {
-    return this.current === "player" && !this.finished;
+    return typeof this.current === "string" && !this.finished;
+  }
+
+  /** The party member whose turn it is. */
+  get active(): string | undefined {
+    return typeof this.current === "string" && !this.finished ? this.current : undefined;
   }
 
   get outcome(): BattleOutcome | undefined {
@@ -185,9 +241,41 @@ export class Battle {
     return this.round;
   }
 
-  get player(): { hp: number; maxHp: number; energy: number; maxEnergy: number; defending: boolean } {
-    const p = this.setup.player;
-    return { hp: this.playerHp, maxHp: p.maxHp, energy: this.energy, maxEnergy: p.maxEnergy, defending: this.defending };
+  /** The hero. */
+  get player(): MemberView {
+    return this.view(this.members[0]);
+  }
+
+  /** The hero, then the companions. */
+  get party(): MemberView[] {
+    return this.members.map((member) => this.view(member));
+  }
+
+  /** The party member whose turn it is (the hero between turns). */
+  get actor(): MemberView {
+    return this.view(this.activeMember());
+  }
+
+  private view(member: MemberState): MemberView {
+    const { def } = member;
+    return {
+      id: member.id,
+      name: def.name,
+      hp: member.hp,
+      maxHp: def.maxHp,
+      energy: member.energy,
+      maxEnergy: def.maxEnergy,
+      defending: member.defending,
+      out: member.hp <= 0,
+    };
+  }
+
+  private activeMember(): MemberState {
+    return (typeof this.current === "string" && this.member(this.current)) || this.members[0];
+  }
+
+  private member(id: string): MemberState | undefined {
+    return this.members.find((member) => member.id === id);
   }
 
   get enemies(): {
@@ -224,9 +312,11 @@ export class Battle {
 
   get result(): BattleResult {
     if (!this.finished) throw new Error("The battle is not over.");
+    const hero = this.members[0].hp;
     return {
       outcome: this.finished,
-      playerHp: this.playerHp,
+      // A knocked-out hero in a won (or fled) fight gets up with 1 HP.
+      playerHp: this.finished === "lost" ? hero : Math.max(1, hero),
       xp: this.rewards?.xp ?? 0,
       gold: this.rewards?.gold ?? 0,
       loot: this.rewards?.loot ?? {},
@@ -245,11 +335,11 @@ export class Battle {
     return events;
   }
 
-  /** Applies the player's action, then runs enemy turns until the player's next turn or the end. */
+  /** Applies the active member's action, then runs turns until a party member's next turn or the end. */
   act(action: PlayerAction): BattleEvent[] {
     if (!this.isPlayerTurn) throw new Error("It is not the player's turn.");
     const events: BattleEvent[] = [];
-    this.playerAction(action, events);
+    this.playerAction(this.activeMember(), action, events);
     if (!this.finished) this.checkEnd(events);
     if (!this.finished) this.advance(events);
     return events;
@@ -262,12 +352,13 @@ export class Battle {
       const entry = this.queue.shift();
       if (!entry) continue;
       const { actor } = entry;
-      if (actor === "player") {
-        if (this.playerHp <= 0) continue;
-        this.current = "player";
-        this.defending = false;
-        this.energy = Math.min(this.setup.player.maxEnergy, this.energy + 1);
-        events.push({ type: "turn", actor: "player" }, { type: "energy", energy: this.energy });
+      if (typeof actor === "string") {
+        const member = this.member(actor);
+        if (!member || member.hp <= 0) continue;
+        this.current = actor;
+        member.defending = false;
+        member.energy = Math.min(member.def.maxEnergy, member.energy + 1);
+        events.push({ type: "turn", actor }, { type: "energy", actor, energy: member.energy });
         return;
       }
       const enemy = this.enemyStates[actor];
@@ -298,67 +389,75 @@ export class Battle {
 
   private roundOrder(): TurnEntry[] {
     const entries: TurnEntry[] = [];
-    if (this.playerHp > 0) entries.push({ actor: "player", speed: this.setup.player.speed });
+    for (const member of this.members) if (member.hp > 0) entries.push({ actor: member.id, speed: member.def.speed });
     this.enemyStates.forEach((enemy, index) => {
       if (enemy.hp <= 0) return;
       const actions = Math.max(1, enemy.def.actionsPerRound ?? 1);
       // Extra actions come later in the round: speed, speed/2, speed/3…
       for (let n = 1; n <= actions; n += 1) entries.push({ actor: index, speed: enemy.def.speed / n });
     });
-    return entries.sort((a, b) => b.speed - a.speed || order(a.actor) - order(b.actor));
+    return entries.sort((a, b) => b.speed - a.speed || this.order(a.actor) - this.order(b.actor));
+  }
+
+  /** Tie-break in the turn order: the hero, then companions in party order, then enemies. */
+  private order(actor: ActorRef): number {
+    return typeof actor === "string" ? this.members.findIndex((member) => member.id === actor) - this.members.length : actor;
   }
 
   private canAct(actor: ActorRef, round: number): boolean {
-    if (actor === "player") return this.playerHp > 0;
+    if (typeof actor === "string") return (this.member(actor)?.hp ?? 0) > 0;
     const enemy = this.enemyStates[actor];
     if (!enemy || enemy.hp <= 0) return false;
     return !(enemy.broken && round <= enemy.brokenUntilRound);
   }
 
-  // ---- player -----------------------------------------------------------
+  // ---- party ------------------------------------------------------------
 
-  private playerAction(action: PlayerAction, events: BattleEvent[]): void {
-    const player = this.setup.player;
+  private playerAction(member: MemberState, action: PlayerAction, events: BattleEvent[]): void {
+    const def = member.def;
     switch (action.kind) {
       case "attack": {
-        const weapon = player.weapons.find((candidate) => candidate.id === action.weaponId);
+        const weapon = def.weapons.find((candidate) => candidate.id === action.weaponId);
         if (!weapon) throw new Error(`Unknown weapon: ${action.weaponId}`);
-        this.playerStrike(weapon, action.target, events);
+        this.strike(member, weapon, action.target, events);
         return;
       }
       case "skill": {
-        const skill = player.skills.find((candidate) => candidate.id === action.skillId);
+        const skill = def.skills.find((candidate) => candidate.id === action.skillId);
         if (!skill) throw new Error(`Unknown skill: ${action.skillId}`);
         const cost = skill.cost ?? 0;
-        if (cost > this.energy) throw new Error(`Not enough energy for ${skill.id}.`);
-        this.energy -= cost;
-        events.push({ type: "energy", energy: this.energy });
-        this.playerStrike(skill, action.target, events);
+        if (cost > member.energy) throw new Error(`Not enough energy for ${skill.id}.`);
+        member.energy -= cost;
+        events.push({ type: "energy", actor: member.id, energy: member.energy });
+        this.strike(member, skill, action.target, events);
         return;
       }
       case "item": {
         const count = this.itemCounts.get(action.itemId) ?? 0;
-        const item = player.items.find((candidate) => candidate.def.id === action.itemId)?.def;
+        const item = this.setup.player.items.find((candidate) => candidate.def.id === action.itemId)?.def;
         if (!item || count < 1) throw new Error(`No ${action.itemId} left.`);
+        const target = this.member(action.target ?? member.id);
+        if (!target || target.hp <= 0) throw new Error(`Invalid item target: ${action.target}`);
         this.itemCounts.set(item.id, count - 1);
         this.itemsUsed[item.id] = (this.itemsUsed[item.id] ?? 0) + 1;
-        events.push({ type: "use", actor: "player", name: item.name });
+        events.push({ type: "use", actor: member.id, name: item.name });
         if (item.heal) {
-          const before = this.playerHp;
-          const heal = Math.round(item.heal * (1 + (player.modifiers?.healing ?? 0)));
-          this.playerHp = Math.min(player.maxHp, this.playerHp + heal);
-          events.push({ type: "heal", amount: this.playerHp - before, hp: this.playerHp });
+          const before = target.hp;
+          // The healing perk is the hero's skill with herbs: it counts when he uses the item.
+          const bonus = member.id === HERO ? (this.setup.player.modifiers?.healing ?? 0) : 0;
+          target.hp = Math.min(target.def.maxHp, target.hp + Math.round(item.heal * (1 + bonus)));
+          events.push({ type: "heal", target: target.id, amount: target.hp - before, hp: target.hp });
         }
         if (item.energy) {
-          this.energy = Math.min(player.maxEnergy, this.energy + item.energy);
-          events.push({ type: "energy", energy: this.energy });
+          target.energy = Math.min(target.def.maxEnergy, target.energy + item.energy);
+          events.push({ type: "energy", actor: target.id, energy: target.energy });
         }
         return;
       }
       case "defend":
-        this.defending = true;
-        this.energy = Math.min(player.maxEnergy, this.energy + 1);
-        events.push({ type: "defend" }, { type: "energy", energy: this.energy });
+        member.defending = true;
+        member.energy = Math.min(def.maxEnergy, member.energy + 1);
+        events.push({ type: "defend", actor: member.id }, { type: "energy", actor: member.id, energy: member.energy });
         return;
       case "flee": {
         if (!this.setup.canFlee) throw new Error("Cannot flee from this battle.");
@@ -370,21 +469,21 @@ export class Battle {
     }
   }
 
-  private playerStrike(attack: AttackDef, target: number, events: BattleEvent[]): void {
+  private strike(member: MemberState, attack: AttackDef, target: number, events: BattleEvent[]): void {
     const enemy = this.enemyStates[target];
     if (!enemy || enemy.hp <= 0) throw new Error(`Invalid target: ${target}`);
-    events.push({ type: "use", actor: "player", name: attack.name, damageType: attack.type });
+    events.push({ type: "use", actor: member.id, name: attack.name, damageType: attack.type });
     const weak = enemy.def.weaknesses.includes(attack.type);
     if (weak && !enemy.revealed.has(attack.type)) {
       enemy.revealed.add(attack.type);
       this.newlyRevealed.push(`${enemy.def.id}:${attack.type}`);
       events.push({ type: "reveal", enemy: target, damageType: attack.type });
     }
+    const mods = "modifiers" in member.def ? member.def.modifiers : undefined;
     const hits = Math.max(1, attack.hits ?? 1);
     for (let hit = 0; hit < hits && enemy.hp > 0; hit += 1) {
-      const mods = this.setup.player.modifiers;
       const bonus = 1 + (weak ? (mods?.weaknessDamage ?? 0) : 0) + (enemy.broken ? (mods?.brokenDamage ?? 0) : 0);
-      const amount = this.damage((attack.power + this.setup.player.attack) * bonus, enemy.def.defence, {
+      const amount = this.damage((attack.power + member.def.attack) * bonus, enemy.def.defence, {
         weak,
         broken: enemy.broken,
         defending: false,
@@ -408,15 +507,26 @@ export class Battle {
 
   private enemyTurn(index: number, enemy: EnemyState, events: BattleEvent[]): void {
     const attack = pickWeighted(enemy.def.attacks, this.rng);
+    const target = this.pickTarget();
     events.push({ type: "use", actor: index, name: attack.name, damageType: attack.type });
-    const amount = this.damage(attack.power + enemy.def.attack, this.setup.player.defence, {
+    const amount = this.damage(attack.power + enemy.def.attack, target.def.defence, {
       weak: false,
       broken: false,
-      defending: this.defending,
+      defending: target.defending,
     });
-    this.playerHp = Math.max(0, this.playerHp - amount);
-    events.push({ type: "damage", target: "player", amount, weakness: false, hp: this.playerHp });
-    if (this.playerHp === 0) events.push({ type: "defeated", target: "player" });
+    target.hp = Math.max(0, target.hp - amount);
+    events.push({ type: "damage", target: target.id, amount, weakness: false, hp: target.hp });
+    if (target.hp === 0) events.push({ type: "defeated", target: target.id });
+  }
+
+  /** A standing party member, weighted by threat. Alone, no roll (so solo fights replay as before). */
+  private pickTarget(): MemberState {
+    const standing = this.members.filter((member) => member.hp > 0);
+    if (standing.length === 1) return standing[0];
+    return pickWeighted(
+      standing.map((member) => ({ member, weight: Math.max(0, member.def.threat ?? 1) })),
+      this.rng,
+    ).member;
   }
 
   // ---- shared -----------------------------------------------------------
@@ -436,7 +546,7 @@ export class Battle {
   }
 
   private checkEnd(events: BattleEvent[]): void {
-    if (this.playerHp <= 0) this.end("lost", events);
+    if (this.members.every((member) => member.hp <= 0)) this.end("lost", events);
     else if (this.enemyStates.every((enemy) => enemy.hp <= 0)) this.end("won", events);
   }
 
@@ -460,9 +570,6 @@ export class Battle {
   }
 }
 
-function order(actor: ActorRef): number {
-  return actor === "player" ? -1 : actor;
-}
 
 function pickWeighted<T extends { weight?: number }>(options: T[], rng: Rng): T {
   if (options.length === 0) throw new Error("Enemy has no attacks.");
