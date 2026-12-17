@@ -20,7 +20,12 @@ from the prolog to the end of Area 2 without blockers, and he can note problems 
 - [x] 3. Playtest notes: N anywhere (not while typing) → note box; saved with map, tile, open scenes, active quest
       steps, last 3 lines heard, open panel text (`src/playtest/`, own localStorage key, no save bump). „All notes”
       or `/?notes` (works on the live site) lists them as Markdown with Copy all / Delete all. Checked in headless Chrome.
-- [ ] 4. Save export/import as a file.
+- [x] 4. Save backup: „Download save” / „Load save…” in the notes list (N → All notes, or /?notes). Import goes
+      through migrate() (bad files refused, nothing changes), keeps the old save as a backup key, reloads.
+      `GameStore.exportSave/importSave`, tests in save.test.ts. Checked in headless Chrome.
+- Milestone done (2026-12-17). Next: Rob plays prolog → end of Area 2 and brings his notes (Markdown from „Copy all”).
+  Test-harness gotcha: `import("/src/state/store.ts")` from page.evaluate may not be the game's store instance; seed
+  saves with page.addInitScript writing localStorage before the page loads.
 
 ## Earlier task
 Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).

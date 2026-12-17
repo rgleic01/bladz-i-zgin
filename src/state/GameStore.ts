@@ -81,6 +81,25 @@ export class GameStore {
     return backupKey;
   }
 
+  /** The save as a file's text (playtest backup, src/playtest/notesPanel.ts). */
+  exportSave(): string {
+    return JSON.stringify(this.current, null, 1);
+  }
+
+  /**
+   * Replaces the game with a save from a file, through the same checks and migrations as loading.
+   * Throws (and changes nothing) if the file is not a save. The old save is kept under a backup key.
+   */
+  importSave(raw: string): string | undefined {
+    const save = migrate(JSON.parse(raw), this.now());
+    syncPlayer(save);
+    const backupKey = this.backup(this.storage.getItem(SAVE_KEY));
+    this.current = save;
+    this.persist();
+    this.listeners.forEach((listener) => listener(this.current));
+    return backupKey;
+  }
+
   private load(): { save: SaveData; outcome: LoadOutcome } {
     const now = this.now();
     const raw = this.read(SAVE_KEY);

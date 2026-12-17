@@ -332,4 +332,29 @@ describe("GameStore", () => {
     expect(store.update((s) => void (s.player.gold = 3))).toBe(false);
     expect(store.state.player.gold).toBe(3);
   });
+
+  it("exports the save and imports it again, keeping the old one as a backup", () => {
+    const storage = new FakeStorage();
+    const store = new GameStore(storage, () => NOW);
+    store.update((s) => {
+      s.player.gold = 42;
+      s.flags["a1-gate-open"] = true;
+    });
+    const file = store.exportSave();
+    store.update((s) => void (s.player.gold = 1));
+    const backupKey = store.importSave(file);
+    expect(store.state.player.gold).toBe(42);
+    expect(store.state.flags["a1-gate-open"]).toBe(true);
+    expect(JSON.parse(storage.getItem(backupKey!) ?? "null").player.gold).toBe(1);
+    expect(new GameStore(storage, () => NOW).state.player.gold).toBe(42);
+  });
+
+  it("refuses a file that is not a save and changes nothing", () => {
+    const storage = new FakeStorage();
+    const store = new GameStore(storage, () => NOW);
+    store.update((s) => void (s.player.gold = 7));
+    expect(() => store.importSave("not json")).toThrow();
+    expect(() => store.importSave(JSON.stringify({ hello: "world" }))).toThrow();
+    expect(store.state.player.gold).toBe(7);
+  });
 });

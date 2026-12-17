@@ -6,6 +6,7 @@ import { addNote, clearNotes, loadNotes, notesMarkdown, recentlyHeard, type Note
 /*
  * The N key and its little dialog (src/playtest/notes.ts has the rules). Works over any scene or
  * panel, never while typing in a text field (dictation answers). The page with ?notes opens the list.
+ * The list also backs up the save: download it as a file, or load one (the page reloads with it).
  */
 
 const isTyping = (target: EventTarget | null): boolean => {
@@ -114,6 +115,31 @@ export function installPlaytestNotes(getGame: () => Phaser.Game | undefined, sto
       });
       copy.className = "primary";
       button("Write a note", () => show("write"));
+      button("Download save", () => {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([store.exportSave()], { type: "application/json" }));
+        link.download = `bladz-save-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-")}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      });
+      const picker = document.createElement("input");
+      picker.type = "file";
+      picker.accept = ".json,application/json";
+      picker.hidden = true;
+      picker.addEventListener("change", async () => {
+        const file = picker.files?.[0];
+        if (!file) return;
+        if (!window.confirm(`Load the save from ${file.name}? The current game is replaced (a backup is kept in this browser).`)) return;
+        try {
+          store.importSave(await file.text());
+        } catch (error) {
+          window.alert(`That file is not a save this game can read: ${String(error)}`);
+          return;
+        }
+        window.location.href = window.location.pathname; // start again from the loaded save
+      });
+      box.append(picker);
+      button("Load save…", () => picker.click());
       button("Delete all", () => {
         if (!window.confirm(`Delete all ${notes.length} notes? Copy them first.`)) return;
         clearNotes(localStorage);
