@@ -1,3 +1,4 @@
+import { heardLine } from "../playtest/notes";
 import { sound } from "./sound";
 
 type SpeakOptions = {
@@ -113,6 +114,7 @@ export async function recordingFor(text: string, voice?: string): Promise<string
 /** Plays a line: its recording from public/audio if there is one, else the browser's Polish voice. */
 export async function speak(text: string, options: SpeakOptions): Promise<void> {
   const token = sound.speechStart();
+  heardLine(text);
   try {
     await speakLine(text, options);
   } finally {

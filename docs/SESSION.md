@@ -17,7 +17,9 @@ from the prolog to the end of Area 2 without blockers, and he can note problems 
       story spot is walkable. Found and fixed: marsh enemies (all unwinnable alone) stood between the arrival and the
       hamlet before Jan joins; now enemy objects take `afterFlag` (bagna: `a2-jan-joined`) and wake on the map once
       it is set, never within 4 tiles of the player. Checked in headless Chrome (6 asleep → 6 awake, no errors).
-- [ ] 3. In-game note key (N): saves note + map/position/scene/last Polish line; dev route lists and copies them.
+- [x] 3. Playtest notes: N anywhere (not while typing) → note box; saved with map, tile, open scenes, active quest
+      steps, last 3 lines heard, open panel text (`src/playtest/`, own localStorage key, no save bump). „All notes”
+      or `/?notes` (works on the live site) lists them as Markdown with Copy all / Delete all. Checked in headless Chrome.
 - [ ] 4. Save export/import as a file.
 
 ## Earlier task
