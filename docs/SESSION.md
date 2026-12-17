@@ -43,7 +43,12 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
       Checked in headless Chrome (open World, `import("/src/state/store.ts")` to set quest state).
       Not done (in quests.json _notes): Jan's sprite at the reeds target, pots cracking, Ignacy moving by the pots,
       a2-q1 starting on entering the yard, notched piles. Jan's companion stats are still placeholders.
-- [ ] Round 9 (small): review and fill-ins (brief §Round 9).
+- [x] Round 9: review fixes (attack names, Wodnik defeatLine, combo „Ogień i żelazo”, stats labels) and Jan's six
+      campfire talks (content/campfire.json, note + spoken version each). Checked in headless Chrome (`?join=jan`, then
+      `scene.getScene("World").campfire()`). All Polish content rounds for Area 2 are done; all of it is `reviewed: false`.
+- [ ] Next (code, no prompt needed): Jan's sprite in the reeds at a2-q2's target, the pots cracking, Ignacy moving
+      to the pots, a2-q1 starting on entering the yard, the combo's `description` in the battle menu, Jan's real
+      battle stats (companions.json placeholder), Area 2 music. Then Rob's review of Area 2's Polish.
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
 - [ ] Later: rounds 7–9 (relic and chests, quests and NPCs, review).

@@ -190,7 +190,7 @@ first-draft map `bagna` (`scripts/maps/layouts.py`; kapliczka, stilt hamlet, mer
 format `dictation` (type what you hear, Polish letter buttons) and `lang` for the answer ramp are in; banks A, B and C (180 items) in
 `content/area2/listening/`, voiced. Practice: school drills only draw from areas reached; dev route `?drill=<format>&area=<n>`. Note: every
 Area 2 fight is unwinnable alone, so the swamp's enemies must sit beyond where Jan is found (or the first stretch gets lighter
-ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the hamlet has its own notice board (one per area). Gate „Próba trzcin” (with dictation) on the east exit. Relic „Gliniany garnek” (with the water verse of the Song) and three chests. Story quests (7, with a dictation step and choice 2 at the Wodnik's pots) and 5 hamlet NPCs; Jan joins the party. Still to come: review (round 9), Jan's sprite and the pots' effects, music.
+ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the hamlet has its own notice board (one per area). Gate „Próba trzcin” (with dictation) on the east exit. Relic „Gliniany garnek” (with the water verse of the Song) and three chests. Story quests (7, with a dictation step and choice 2 at the Wodnik's pots) and 5 hamlet NPCs; Jan joins the party. Round 9 review and Jan's six campfire talks in. Still to come: Jan's sprite and the pots' effects, Jan's battle stats, music, Rob's review.
 
 Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +
 Loch + the witch trial; Area 4 + Powrót + Pamięć II; Area 5 + Mścisław; Area 6 + the endings + the epilogue.
