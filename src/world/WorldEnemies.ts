@@ -11,6 +11,8 @@ type Wanderer = {
 };
 
 const WANDER_RADIUS = 40;
+/** An enemy that wakes (afterFlag) waits until the player is at least this far (px) from its spot. */
+const WAKE_DISTANCE = 64;
 const WANDER_SPEED = 28;
 const GRACE_MS = 2000;
 
@@ -23,36 +25,63 @@ export class WorldEnemies {
   private readonly wanderers: Wanderer[] = [];
   private graceUntil = 0;
   private engaged = false;
+  /** Enemies waiting for their afterFlag. */
+  private sleeping: Array<{ object: MapObject; flag: string }> = [];
 
   constructor(
     private readonly scene: Phaser.Scene,
-    player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
-    collision: Phaser.Tilemaps.TilemapLayer | undefined,
+    private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
+    private readonly collision: Phaser.Tilemaps.TilemapLayer | undefined,
     objects: MapObject[],
     private readonly onEngage: (enemy: EnemyContent, sprite: Phaser.GameObjects.Sprite) => void,
     mapKey: string,
+    /** The save's flags, read again every frame while an enemy sleeps. */
+    private readonly flags: () => Record<string, unknown> = () => ({}),
   ) {
     for (const object of objects) {
       if (object.type !== "enemy") continue;
       const id = String(object.properties.enemy ?? "");
-      const enemy = enemyById.get(id);
-      if (!enemy) {
+      if (!enemyById.has(id)) {
         throw new Error(`Map ${mapKey}: enemy object "${object.name}" has enemy="${id}", which is not in content/enemies.json.`);
       }
-      const x = object.x + Math.max(object.width, 16) / 2;
-      const y = object.y + Math.max(object.height, 16) / 2;
-      const sprite = scene.physics.add.sprite(x, y, sheetKey(enemy.sprite.sheet), enemy.sprite.frame).setDepth(95);
-      sprite.body.setSize(12, 10).setOffset(2, 6);
-      sprite.setCollideWorldBounds(true);
-      if (collision) scene.physics.add.collider(sprite, collision);
-      animateIdle(scene, sprite, enemy.sprite, 500 + Math.random() * 150);
-      if (enemy.boss) sprite.body.setImmovable(true);
-      this.wanderers.push({ enemy, sprite, home: new Phaser.Math.Vector2(x, y), nextTurnAt: 0 });
-      scene.physics.add.overlap(player, sprite, () => this.touch(enemy, sprite));
+      // Some enemies only appear later in the story (the marsh's wait until Jan has joined).
+      const afterFlag = object.properties.afterFlag;
+      if (afterFlag !== undefined && !this.flags()[String(afterFlag)]) this.sleeping.push({ object, flag: String(afterFlag) });
+      else this.add(object);
     }
   }
 
+  private add(object: MapObject): void {
+    const { scene, player, collision } = this;
+    const enemy = enemyById.get(String(object.properties.enemy))!;
+    const x = object.x + Math.max(object.width, 16) / 2;
+    const y = object.y + Math.max(object.height, 16) / 2;
+    const sprite = scene.physics.add.sprite(x, y, sheetKey(enemy.sprite.sheet), enemy.sprite.frame).setDepth(95);
+    sprite.body.setSize(12, 10).setOffset(2, 6);
+    sprite.setCollideWorldBounds(true);
+    if (collision) scene.physics.add.collider(sprite, collision);
+    animateIdle(scene, sprite, enemy.sprite, 500 + Math.random() * 150);
+    if (enemy.boss) sprite.body.setImmovable(true);
+    this.wanderers.push({ enemy, sprite, home: new Phaser.Math.Vector2(x, y), nextTurnAt: 0 });
+    scene.physics.add.overlap(player, sprite, () => this.touch(enemy, sprite));
+  }
+
+  /** Wakes sleeping enemies whose flag is now set, once the player is away from their spot. */
+  private wake(): void {
+    if (!this.sleeping.length) return;
+    const flags = this.flags();
+    this.sleeping = this.sleeping.filter(({ object, flag }) => {
+      if (!flags[flag]) return true;
+      const x = object.x + Math.max(object.width, 16) / 2;
+      const y = object.y + Math.max(object.height, 16) / 2;
+      if (Phaser.Math.Distance.Between(x, y, this.player.x, this.player.y) < WAKE_DISTANCE) return true;
+      this.add(object);
+      return false;
+    });
+  }
+
   update(time: number): void {
+    this.wake();
     for (const wanderer of this.wanderers) {
       const { sprite, enemy, home } = wanderer;
       if (!sprite.active) continue;

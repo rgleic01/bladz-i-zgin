@@ -24,7 +24,7 @@ Test a map in the browser: run `npm run dev` and open `/?world=<map-key>`
 |-------|---------|------------|
 | `spawn` | Where the player appears. Exactly one per map. | none |
 | `npc` | NPC position. | `npc`: NPC id in content (planned); `challenge`: e.g. `listening:strzyga`, started after talking (test wiring) |
-| `enemy` | Visible wandering enemy. | `enemy`: enemy id (planned) |
+| `enemy` | Visible wandering enemy. | `enemy`: enemy id in content/enemies.json. `afterFlag`: only there once this save flag is set (the marsh's enemies wait for `a2-jan-joined`: alone the hero can't win there) |
 | `exit` | Walking into it loads another map. You arrive just inside the exit there that leads back (or at the object named by `entry`). | `target`: map key (required). `entry`: object name in the target map (optional). `locked`: `true` = closed, shows a notice. `unlockFlag`: save flag that opens a locked exit (optional). `lockedBy`: npc id whose `blocksExit` line (content/area1/npcs.json) is spoken instead of the generic notice (optional). `challenge`: challenge id opened by walking into the locked exit (e.g. `gate:a1-gate`), once the flag `challengeRequires` is set (optional) |
 | `trigger` | An invisible zone; walking into it fires once. Used by the prolog road (`prolog-N` whispers, `follower-N`, `gate` with `guardX`/`guardY`, see `src/world/PrologDirector.ts`). | depends on the map |
 | `shrine` | Kapliczka. E/Space next to it: full HP, and it becomes the respawn point after a lost battle. Place it on a walkable tile in front of the shrine prop. | none (its name identifies it) |

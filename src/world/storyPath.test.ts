@@ -1,0 +1,196 @@
+import { describe, expect, it } from "vitest";
+import { enemyById } from "../battle/content";
+import { npcs, quests, type Spot } from "../quests/content";
+import worldJson from "../../content/world.json";
+import prologJson from "../../content/prolog.json";
+
+/*
+ * Can a new game be played from the prolog to the end of the last built area? (Rob's playtest
+ * milestone, 2026-12-17.) Two layers:
+ *  - the story chain: flags, quests, bosses and gate challenges unlock each other until every
+ *    story quest is done and the last gate is passed, with nothing waiting on a flag nobody sets;
+ *  - the ground: every spot the story sends you to can be walked to from where you arrive on its map.
+ * It reads content and maps only (no Phaser), so it runs with `npm test`.
+ */
+
+type RawObject = { name: string; class?: string; type?: string; x: number; y: number; width: number; height: number; properties?: Array<{ name: string; value: unknown }> };
+type RawMap = { width: number; height: number; layers: Array<{ name: string; data?: number[]; objects?: RawObject[] }> };
+type Obj = { type: string; name: string; tx: number; ty: number; props: Record<string, string> };
+type Gate = { id: string; requires: { flags: string[]; quests: string[] }; onPass: { setFlags: string[]; unlockExit: string }; location: Spot & { exit: string } };
+type Relic = { requires?: { flags?: string[] } };
+
+const mapFiles = import.meta.glob<string>("../../content/maps/*.tmj", { eager: true, query: "?raw", import: "default" });
+const maps = new Map<string, RawMap>(Object.entries(mapFiles).map(([path, raw]) => [path.replace(/^.*\/|\.tmj$/g, ""), JSON.parse(raw) as RawMap]));
+const gates = Object.values(import.meta.glob<Gate>("../../content/area*/gate.json", { eager: true, import: "default" }));
+const relics = Object.values(import.meta.glob<Relic>("../../content/area*/relic.json", { eager: true, import: "default" }));
+
+const TILE = 16;
+const objectsOf = (mapKey: string): Obj[] =>
+  (maps.get(mapKey)?.layers.find((layer) => layer.name === "Objects")?.objects ?? []).map((object) => ({
+    type: object.class ?? object.type ?? "",
+    name: object.name,
+    tx: Math.floor(object.x / TILE),
+    ty: Math.floor(object.y / TILE),
+    props: Object.fromEntries((object.properties ?? []).map((p) => [p.name, String(p.value)])),
+  }));
+
+const isTrue = (value: string | undefined): boolean => value === "true";
+const exitOpen = (exit: Obj, flags: Set<string>): boolean => !isTrue(exit.props.locked) || (exit.props.unlockFlag !== undefined && flags.has(exit.props.unlockFlag));
+
+/** The last area with a built map; its gate is the end of the playable game. */
+const lastArea = Math.max(...Object.values(worldJson.mapAreas as Record<string, number>));
+const storyQuests = quests.filter((quest) => /^a(\d+)-/.test(quest.id) && Number(/^a(\d+)-/.exec(quest.id)![1]) <= lastArea);
+const lastGate = gates.find((gate) => gate.id === `a${lastArea}-gate`)!;
+
+/** Where a quest or step happens: [map, spots]; NPC steps happen where the NPC stands. */
+function npcMap(id: string): string | undefined {
+  return npcs.find((npc) => npc.id === id)?.map;
+}
+
+type Progress = { flags: Set<string>; done: Set<string>; maps: Set<string>; log: string[] };
+
+/** Plays the story chain forward until nothing more can happen. */
+function playChain(): Progress {
+  const flags = new Set<string>(["prolog-done"]);
+  const done = new Set<string>();
+  const maps = new Set<string>([worldJson.startMap, (prologJson as unknown as { arrive: { map: string } }).arrive.map]);
+  const log: string[] = [];
+  for (let changed = true; changed; ) {
+    changed = false;
+    const add = (set: Set<string>, value: string, what: string): void => {
+      if (set.has(value)) return;
+      set.add(value);
+      log.push(what);
+      changed = true;
+    };
+    // Walk through every open exit to a map that exists.
+    for (const mapKey of [...maps]) {
+      for (const exit of objectsOf(mapKey).filter((object) => object.type === "exit")) {
+        if (exitOpen(exit, flags) && globalThis.Boolean(exit.props.target) && maps.has(exit.props.target) === false && mapFiles[`../../content/maps/${exit.props.target}.tmj`]) {
+          add(maps, exit.props.target, `walk ${mapKey} → ${exit.props.target}`);
+        }
+      }
+      // Beat the bosses (and anything else that sets a story flag) that are there.
+      for (const enemy of objectsOf(mapKey).filter((object) => object.type === "enemy")) {
+        const defeatFlag = enemyById.get(enemy.props.enemy)?.defeatFlag;
+        const awake = !enemy.props.afterFlag || flags.has(enemy.props.afterFlag);
+        if (defeatFlag && awake) add(flags, defeatFlag, `beat ${enemy.props.enemy} on ${mapKey}`);
+      }
+    }
+    // Pass the gate challenges whose boss is down.
+    for (const gate of gates) {
+      if (maps.has(gate.location.map) && gate.requires.flags.every((flag) => flags.has(flag)) && gate.requires.quests.every((id) => done.has(id))) {
+        for (const flag of gate.onPass.setFlags) add(flags, flag, `pass ${gate.id}`);
+      }
+    }
+    // Do every quest that is available and whose places can be reached.
+    for (const quest of storyQuests) {
+      if (done.has(quest.id)) continue;
+      if (!quest.requires.quests.every((id) => done.has(id)) || !quest.requires.flags.every((flag) => flags.has(flag))) continue;
+      const places = [npcMap(quest.giver), quest.startsOn?.map, ...quest.steps.flatMap((step) => [
+        "npc" in step && step.npc ? npcMap(step.npc) : undefined,
+        "at" in step && step.at && "map" in step.at ? step.at.map : undefined,
+        "target" in step ? step.target.map : undefined,
+      ])].filter((map): map is string => Boolean(map));
+      if (!places.every((map) => maps.has(map))) continue;
+      add(done, quest.id, `quest ${quest.id}`);
+      for (const flag of quest.onComplete?.setFlags ?? []) add(flags, flag, `  → ${flag}`);
+    }
+  }
+  return { flags, done, maps, log };
+}
+
+/** Tiles reachable on foot from every way into the map (spawn, exits), ignoring NPC and enemy bodies. */
+function reachable(mapKey: string): (x: number, y: number) => boolean {
+  const map = maps.get(mapKey)!;
+  const collision = map.layers.find((layer) => layer.name === "Collision")?.data ?? [];
+  const free = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < map.width && y < map.height && !collision[y * map.width + x];
+  const seen = new Set<number>();
+  const queue: Array<[number, number]> = [];
+  for (const object of objectsOf(mapKey).filter((o) => o.type === "spawn" || o.type === "exit")) {
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const [x, y] = [object.tx + dx, object.ty + dy];
+      if (free(x, y) && !seen.has(y * map.width + x)) {
+        seen.add(y * map.width + x);
+        queue.push([x, y]);
+      }
+    }
+  }
+  while (queue.length) {
+    const [x, y] = queue.pop()!;
+    for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+      if (free(nx, ny) && !seen.has(ny * map.width + nx)) {
+        seen.add(ny * map.width + nx);
+        queue.push([nx, ny]);
+      }
+    }
+  }
+  return (x, y) => seen.has(y * map.width + x);
+}
+
+/** A spot is reachable when one of its tiles, or a tile next to it (to interact), can be walked to. */
+function spotReachable(spot: Spot): boolean {
+  const ok = reachable(spot.map);
+  for (let x = spot.x - 1; x <= spot.x + (spot.w ?? 1); x += 1) {
+    for (let y = spot.y - 1; y <= spot.y + (spot.h ?? 1); y += 1) if (ok(x, y)) return true;
+  }
+  return false;
+}
+
+describe("the story path (prolog → last built area)", () => {
+  const progress = playChain();
+
+  it("prints the path", () => {
+    console.log(progress.log.join("\n"));
+  });
+
+  it("finishes every story quest", () => {
+    const missing = storyQuests.filter((quest) => !progress.done.has(quest.id)).map((quest) => quest.id);
+    expect(missing, progress.log.join("\n")).toEqual([]);
+  });
+
+  it(`passes the last built area's gate (${lastGate.id})`, () => {
+    for (const flag of lastGate.onPass.setFlags) expect(progress.flags.has(flag), flag).toBe(true);
+  });
+
+  it("never waits on a flag that nothing sets", () => {
+    const needed = [
+      ...storyQuests.flatMap((quest) => quest.requires.flags),
+      ...gates.flatMap((gate) => gate.requires.flags),
+      ...relics.flatMap((relic) => relic.requires?.flags ?? []),
+      ...[...maps.keys()].flatMap((mapKey) =>
+        objectsOf(mapKey).flatMap((object) => [object.props.afterFlag, object.type === "exit" ? object.props.challengeRequires : undefined]),
+      ),
+    ].filter((flag): flag is string => Boolean(flag));
+    const unset = [...new Set(needed)].filter((flag) => !progress.flags.has(flag));
+    expect(unset).toEqual([]);
+  });
+
+  it("can walk to every NPC, quest spot and story figure", () => {
+    const spots: Array<[string, Spot]> = [];
+    for (const mapKey of progress.maps) {
+      for (const object of objectsOf(mapKey).filter((o) => ["npc", "shrine", "relic", "enemy"].includes(o.type))) {
+        spots.push([`${mapKey} ${object.type} ${object.name}`, { map: mapKey, x: object.tx, y: object.ty }]);
+      }
+    }
+    for (const npc of npcs) for (const position of npc.positions ?? []) spots.push([`${npc.id} position`, position]);
+    for (const quest of storyQuests) {
+      if (quest.startsOn) spots.push([`${quest.id} startsOn`, quest.startsOn]);
+      for (const step of quest.steps) {
+        if ("at" in step && step.at && "map" in step.at) spots.push([`${quest.id}/${step.id} at`, step.at]);
+        if ("target" in step) spots.push([`${quest.id}/${step.id} target`, step.target]);
+        if (step.figure) spots.push([`${quest.id}/${step.id} figure`, step.figure]);
+        for (const variant of step.variants ?? []) if (variant.target) spots.push([`${quest.id}/${step.id} variant target`, variant.target]);
+      }
+    }
+    const unreachable = spots.filter(([, spot]) => progress.maps.has(spot.map) && !spotReachable(spot)).map(([name]) => name);
+    expect(unreachable).toEqual([]);
+  });
+
+  it("keeps Area 2's enemies asleep until Jan has joined (every marsh fight needs him)", () => {
+    const marsh = Object.entries(worldJson.mapAreas as Record<string, number>).filter(([, area]) => area === 2).map(([mapKey]) => mapKey);
+    for (const mapKey of marsh) {
+      for (const enemy of objectsOf(mapKey).filter((object) => object.type === "enemy")) expect(enemy.props.afterFlag, enemy.name).toBe("a2-jan-joined");
+    }
+  });
+});

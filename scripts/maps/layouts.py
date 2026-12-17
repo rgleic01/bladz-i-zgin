@@ -358,12 +358,13 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
         ("exit", "to-gosciniec", 47, 14, 1, 2, {"target": "gosciniec", "locked": "true", "unlockFlag": "a2-gate-passed",
                                                  "challenge": "gate:a2-gate", "challengeRequires": "a2-wodnik-defeated"}),
         ("shrine", "kapliczka", 8, 11, 1, 1, {}),  # in front of the stone figure (8,10)
-        ("enemy", "zmije-polana", 15, 9, 1, 1, {"enemy": "zmija-bagienna"}),
-        ("enemy", "blotnik-kaluze", 14, 17, 1, 1, {"enemy": "blotnik"}),
-        ("enemy", "ogniki-zachod", 5, 18, 1, 1, {"enemy": "roj-ognikow"}),
-        ("enemy", "topielica-brzeg", 30, 16, 1, 1, {"enemy": "topielica"}),
-        ("enemy", "stary-utopiec-sadzawka", 33, 12, 1, 1, {"enemy": "stary-utopiec"}),
-        ("enemy", "boss-wodnik", 40, 17, 1, 1, {"enemy": "boss-wodnik"}),
+        # Every marsh fight needs Jan (balance.test.ts, "Area 2"), so the enemies wake once he has joined.
+        ("enemy", "zmije-polana", 15, 9, 1, 1, {"enemy": "zmija-bagienna", "afterFlag": "a2-jan-joined"}),
+        ("enemy", "blotnik-kaluze", 14, 17, 1, 1, {"enemy": "blotnik", "afterFlag": "a2-jan-joined"}),
+        ("enemy", "ogniki-zachod", 5, 18, 1, 1, {"enemy": "roj-ognikow", "afterFlag": "a2-jan-joined"}),
+        ("enemy", "topielica-brzeg", 30, 16, 1, 1, {"enemy": "topielica", "afterFlag": "a2-jan-joined"}),
+        ("enemy", "stary-utopiec-sadzawka", 33, 12, 1, 1, {"enemy": "stary-utopiec", "afterFlag": "a2-jan-joined"}),
+        ("enemy", "boss-wodnik", 40, 17, 1, 1, {"enemy": "boss-wodnik", "afterFlag": "a2-jan-joined"}),
         # Speaking creatures: 4 slots for 6 Area 2 creatures (content/area2/creatures.json), drawn per run.
         ("creature", "kanal", 19, 4, 1, 1, {}),          # by the channel, south of the hamlet path
         ("creature", "laka", 26, 8, 1, 1, {}),           # the meadow between the channel and the hamlet

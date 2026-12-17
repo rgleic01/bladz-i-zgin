@@ -270,6 +270,11 @@
      "y": 144,
      "properties": [
       {
+       "name": "afterFlag",
+       "type": "string",
+       "value": "a2-jan-joined"
+      },
+      {
        "name": "enemy",
        "type": "string",
        "value": "zmija-bagienna"
@@ -287,6 +292,11 @@
      "x": 224,
      "y": 272,
      "properties": [
+      {
+       "name": "afterFlag",
+       "type": "string",
+       "value": "a2-jan-joined"
+      },
       {
        "name": "enemy",
        "type": "string",
@@ -306,6 +316,11 @@
      "y": 288,
      "properties": [
       {
+       "name": "afterFlag",
+       "type": "string",
+       "value": "a2-jan-joined"
+      },
+      {
        "name": "enemy",
        "type": "string",
        "value": "roj-ognikow"
@@ -323,6 +338,11 @@
      "x": 480,
      "y": 256,
      "properties": [
+      {
+       "name": "afterFlag",
+       "type": "string",
+       "value": "a2-jan-joined"
+      },
       {
        "name": "enemy",
        "type": "string",
@@ -342,6 +362,11 @@
      "y": 192,
      "properties": [
       {
+       "name": "afterFlag",
+       "type": "string",
+       "value": "a2-jan-joined"
+      },
+      {
        "name": "enemy",
        "type": "string",
        "value": "stary-utopiec"
@@ -359,6 +384,11 @@
      "x": 640,
      "y": 272,
      "properties": [
+      {
+       "name": "afterFlag",
+       "type": "string",
+       "value": "a2-jan-joined"
+      },
       {
        "name": "enemy",
        "type": "string",

@@ -13,7 +13,10 @@ Update it after every step (and commit it with the work). Keep it short: replace
 Playtest milestone (Rob, 2026-12-17; he is low on tokens and wants long play sessions next): a new game plays
 from the prolog to the end of Area 2 without blockers, and he can note problems while playing.
 - [x] 1. Jan's real stats: Rob chose „steady” = the tank numbers Area 2 was already tuned for (companions.json).
-- [ ] 2. Scripted playthrough in headless Chrome: prolog → Area 1 quests → Leszy → gate → bagna → Jan → Wodnik → Próba trzcin. Fix blockers.
+- [x] 2. Story path: `src/world/storyPath.test.ts` plays the flag/quest/boss/gate chain prolog → a2-q7 and checks every
+      story spot is walkable. Found and fixed: marsh enemies (all unwinnable alone) stood between the arrival and the
+      hamlet before Jan joins; now enemy objects take `afterFlag` (bagna: `a2-jan-joined`) and wake on the map once
+      it is set, never within 4 tiles of the player. Checked in headless Chrome (6 asleep → 6 awake, no errors).
 - [ ] 3. In-game note key (N): saves note + map/position/scene/last Polish line; dev route lists and copies them.
 - [ ] 4. Save export/import as a file.
 

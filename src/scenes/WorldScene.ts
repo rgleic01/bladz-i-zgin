@@ -188,6 +188,7 @@ export class WorldScene extends Phaser.Scene {
         this.scene.launch(SceneKey.Battle, { enemyId: enemy.id, returnTo: SceneKey.World });
       },
       this.mapKey,
+      () => gameStore.state.flags,
     );
     on(this, "battle:ended", (enemyId, outcome) => {
       if (fighting) this.enemies?.settle(fighting, outcome);
