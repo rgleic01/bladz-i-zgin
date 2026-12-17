@@ -5,7 +5,7 @@
     "weapon: an item id from items.json (name, damage type and power come from there). skills: ids from battle.json skills.",
     "threat: how likely enemies are to pick this member (the hero is 1). A tank has more.",
     "trust: what Zaufanie unlocks. Each entry sets its flag once the companion's trust reaches `at` (one point per understood campfire talk, content/campfire.json). Combo skills in battle.json name the flag they need; quest steps and ending lines read the others.",
-    "Jan is a PLACEHOLDER until Area 2: stats, skills and sprite are a first guess; only reachable through the dev route ?battle=<enemy>&party=jan."
+    "Jan (Rob, 2026-12-17: „steady”): a dependable tank, not a damage dealer. +10 HP, +1 defence, −1 speed, the axe, threat 2 (enemies go for him twice as often). Area 2's balance bands are tuned for these numbers (balance.test.ts, \"Area 2\"). His sprite is still a first pick."
   ],
   "companions": [
     {

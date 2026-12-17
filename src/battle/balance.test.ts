@@ -325,8 +325,8 @@ describe("Area 1 balance (leszy at level 3 with a level-up perk)", () => {
 
 /*
  * Party battles (docs/plans/party-battles.md). Area 1 is tuned for the hero alone; Jan joins in
- * Area 2 and is a placeholder until then. This prints what he does to Area 1 fights and checks
- * he helps. Area 2's own bands go here when its enemies exist.
+ * Area 2 (a steady tank, Rob 2026-12-17). This prints what he would do to Area 1 fights and checks
+ * he helps; Area 2's bands are below.
  */
 
 /** Any member's turn: herbs for whoever is low, then the active member's weak weapon or skill, probing first. */
@@ -362,7 +362,7 @@ const partySmart: Strategy = (battle, tried) => {
   return { kind: "attack", weaponId: battle.weapons[0].id, target };
 };
 
-describe("party battles (Jan, placeholder)", () => {
+describe("party battles (Jan)", () => {
   const fights = { "wilk L1": ["wilk", freshLevel1], "utopiec L1": ["utopiec", freshLevel1], "leszy L1": ["boss-leszy", freshLevel1], "leszy L3 axe": ["boss-leszy", level3Axe] } as const;
   const rates = Object.fromEntries(
     Object.entries(fights).map(([name, [enemyId, character]]) => [

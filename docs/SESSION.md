@@ -10,6 +10,14 @@ Update it after every step (and commit it with the work). Keep it short: replace
 - Push the relevant files first, so the content session sees the current state of the repo.
 
 ## Current task
+Playtest milestone (Rob, 2026-12-17; he is low on tokens and wants long play sessions next): a new game plays
+from the prolog to the end of Area 2 without blockers, and he can note problems while playing.
+- [x] 1. Jan's real stats: Rob chose „steady” = the tank numbers Area 2 was already tuned for (companions.json).
+- [ ] 2. Scripted playthrough in headless Chrome: prolog → Area 1 quests → Leszy → gate → bagna → Jan → Wodnik → Próba trzcin. Fix blockers.
+- [ ] 3. In-game note key (N): saves note + map/position/scene/last Polish line; dev route lists and copies them.
+- [ ] 4. Save export/import as a file.
+
+## Earlier task
 Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
 
 ## Done
@@ -53,7 +61,6 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
       `bagna-amb` much quieter (Rob). Checked in headless Chrome. Pushed one part per push, manifest last.
       Not placed yet: 1 title (no title screen), 10 drowned chapel (needs per-spot map music), 12 Pamięć I.
       More songs (Area 3+) come as Rob makes them: add to sound.json with `source`, `npm run music`, push parts.
-- [ ] Jan's battle stats (companions.json, placeholder): ask Rob after he has played a party fight in Area 2.
 - [ ] Rob's review of all Area 2 Polish (reviewed: false everywhere).
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
