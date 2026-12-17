@@ -166,7 +166,7 @@ The epilogue then shows one short scene per choice made (flags only, cost **S**)
 
 ### 4.1 The party (engine work: **L**, once, before Area 2)
 - The battle engine currently has one player against several enemies. It needs **party turns**: each companion has its own HP, one weapon type, 2–3 skills, and a place in the turn order.
-- **Combo skills** unlock with trust: e.g. Jan + player „Żelazo i ogień” breaks a shield instantly.
+- **Combo skills** unlock with trust: e.g. Jan + player „Ogień i żelazo” breaks a shield instantly.
 - You swap companions at kapliczki. When a companion falls they're only knocked out, never dead, except by story choice.
 - **Cheaper fallback (M):** companions as an "assist" action, one per turn, with no HP of their own. Start with this if time is tight, and upgrade later.
 

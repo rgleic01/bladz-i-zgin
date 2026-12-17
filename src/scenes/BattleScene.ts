@@ -508,7 +508,7 @@ export class BattleScene extends Phaser.Scene {
         run: () => this.chooseTarget((target) => this.submit({ kind: "skill", skillId: skill.id, target })),
       };
     }).concat(
-      // Combos (trust): on the hero's turn, named with the partner, e.g. "Żelazo i ogień · Jan".
+      // Combos (trust): on the hero's turn, named with the partner, e.g. "Ogień i żelazo · Jan".
       this.battle.active === HERO
         ? this.battle.combos.map(({ def, partner, usable }) => ({
             label: `${def.name} · ${partner}`,

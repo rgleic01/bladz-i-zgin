@@ -4,7 +4,7 @@
     "Numbers are a first draft for balancing; change freely.",
     "Labels avoid inflected sentences (e.g. no '{n} obrażeń'), so they work for any enemy name and number.",
     "Unsure: 'Ogłuszenie' for a stunned (broken) enemy and 'Przełamanie!' for a shield break. Natural alternatives welcome.",
-    "combos: two-person skills (WORLD_PLAN §4.1), used on the hero's turn. `with`: the companion, who must be standing; both pay `cost` energy. Damage adds both attacks. `breaks`: breaks the shield at once, weakness or not. `needsFlag`: set by trust (companions.json). Unsure: the name „Żelazo i ogień” comes from WORLD_PLAN and is unreviewed."
+    "combos: two-person skills (WORLD_PLAN §4.1), used on the hero's turn. `with`: the companion, who must be standing; both pay `cost` energy. Damage adds both attacks. `breaks`: breaks the shield at once, weakness or not. `needsFlag`: set by trust (companions.json). The name „Ogień i żelazo” echoes Jan's Area 1 letter („Ogień i żelazo – tylko tego on się boi.”); round 9 review, unreviewed by Rob. `description` is not shown yet."
   ],
   "damageTypes": [
     { "id": "miecz", "name": "Miecz", "kind": "weapon", "color": "#c9d1d3" },
@@ -32,7 +32,7 @@
     { "id": "gromnica", "name": "Gromnica", "type": "swiatlo", "power": 8, "cost": 3 }
   ],
   "combos": [
-    { "id": "zelazo-i-ogien", "name": "Żelazo i ogień", "with": "jan", "needsFlag": "trust:jan:combo", "type": "zelazo", "power": 8, "cost": 3, "breaks": true }
+    { "id": "zelazo-i-ogien", "name": "Ogień i żelazo", "description": "Twoja pochodnia i topór Jana. Razem łamią każdą tarczę.", "descriptionEn": "Your torch and Jan's axe. Together they break any shield.", "with": "jan", "needsFlag": "trust:jan:combo", "type": "zelazo", "power": 8, "cost": 3, "breaks": true }
   ],
   "fleeChance": 0.6,
   "labels": {

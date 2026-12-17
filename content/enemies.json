@@ -7,7 +7,7 @@
     "defeatFlag: story flag set when the enemy is beaten (the leszy opens the Area 1 gate challenge).",
     "upior: rises from the player's corpse after a failed Nawia trial and carries their grosze (content/death.json); not placed on maps. It grows with the player (\"mirror\"): HP with the player's attack + weapon power, attack with the player's defence and max HP, so the fight feels the same at every level (balance.test.ts: about half the fights lost by just attacking, nearly all won by using its weaknesses). Unsure: \"Wysysanie sił\" as an attack name.",
     "Stats are tuned by src/battle/balance.test.ts (win-rate bands for a fresh level-1 character); retune after playtesting. The leszy's weaknesses are reachable with the starting skills (Pochodnia, Żelazna podkowa); the axe comes from the shop.",
-    "Area 2 (Bagna, B1+): Topielica, Żmija bagienna, Błotnik, Stary utopiec, a swarm of ogniki, and the boss Wodnik (WORLD_PLAN §6). Tuned for the hero AND Jan at about level 4–5 (balance.test.ts, \"Area 2\"). Attack names are Claude's Polish, unreviewed: „Zimny uścisk”, „Pieśń z toni”, „Ukąszenie”, „Jad”, „Błotna łapa”, „Wciągnięcie w błoto”, „Fala”, „Topiel”, „Zew głębiny”."
+    "Area 2 (Bagna, B1+): Topielica, Żmija bagienna, Błotnik, Stary utopiec, a swarm of ogniki, and the boss Wodnik (WORLD_PLAN §6). Tuned for the hero AND Jan at about level 4–5 (balance.test.ts, \"Area 2\"). Attack names are Claude's Polish, unreviewed: „Zimny uścisk”, „Pieśń z toni”, „Ukąszenie”, „Jadowite ukąszenie”, „Błotna łapa”, „Grzęzawisko”, „Duszenie”, „Na dno”, „Fala”, „Topiel”, „Zew głębiny” (round 9 review: Jad, Wciągnięcie w błoto and the stary utopiec's Wciągnięcie w toń renamed)."
   ],
   "enemies": [
     {
@@ -32,7 +32,7 @@
       "companions": ["zmija-bagienna"],
       "attacks": [
         {"name": "Ukąszenie", "type": "jad", "power": 6, "weight": 3},
-        {"name": "Jad", "type": "jad", "power": 10, "weight": 1}
+        {"name": "Jadowite ukąszenie", "type": "jad", "power": 10, "weight": 1}
       ],
       "xp": 16, "gold": [5, 9],
       "loot": [{"item": "ziola", "chance": 0.3}]
@@ -45,7 +45,7 @@
       "weaknesses": ["ogien", "wlocznia", "swiatlo"],
       "attacks": [
         {"name": "Błotna łapa", "type": "bloto", "power": 8, "weight": 3},
-        {"name": "Wciągnięcie w błoto", "type": "bloto", "power": 12, "weight": 1}
+        {"name": "Grzęzawisko", "type": "bloto", "power": 12, "weight": 1}
       ],
       "xp": 26, "gold": [10, 16],
       "loot": [{"item": "ziola", "chance": 0.4}]
@@ -58,7 +58,7 @@
       "weaknesses": ["ogien", "topor", "zelazo"],
       "attacks": [
         {"name": "Duszenie", "type": "woda", "power": 8, "weight": 2},
-        {"name": "Wciągnięcie w toń", "type": "woda", "power": 12, "weight": 1}
+        {"name": "Na dno", "type": "woda", "power": 12, "weight": 1}
       ],
       "xp": 24, "gold": [9, 15],
       "loot": [{"item": "rybia-luska", "chance": 0.6}, {"item": "ziola", "chance": 0.3}]
@@ -86,6 +86,7 @@
     },
     {
       "id": "boss-wodnik",
+      "defeatLine": { "voice": "creature", "text": "Woda oddaje wszystko… prędzej czy później. Ale to, co zebrałem, nie było dla mnie.", "en": "The water gives everything back… sooner or later. But what I gathered wasn't for me.", "_note": "Round 9, reviewed: false. A hint that the Wodnik kept the words for someone else; who stays open (the pots, a2-q6, follow right after). „Woda oddaje wszystko” echoes a2-q4. „zebrałem”: masculine, about himself." },
       "name": "Wodnik",
       "sprite": {"sheet": "Characters/Aquatic0.png", "frame": 26},
       "hp": 156, "attack": 7, "defence": 5, "speed": 9, "shield": 6,

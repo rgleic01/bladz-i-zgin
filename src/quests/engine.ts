@@ -2,6 +2,7 @@ import type { DeepReadonly } from "../state/GameStore";
 import { gainXp } from "../progression/stats";
 import { perkEffects } from "../progression/perks";
 import type { SaveData } from "../state/save";
+import { joinParty } from "../party/campfire";
 import { rngFor, runSeed } from "../side/run";
 import {
   npcById,
@@ -205,11 +206,6 @@ export function choose(draft: SaveData, questId: string, optionId: string): Ques
   if (!option || step.options.some((candidate) => draft.flags[candidate.flag])) return undefined;
   draft.flags[option.flag] = true;
   return finishStep(draft, questId);
-}
-
-/** A companion joins (at most two travel with the hero). */
-export function joinParty(draft: SaveData, companionId: string): void {
-  if (!draft.party.members.includes(companionId) && draft.party.members.length < 2) draft.party.members.push(companionId);
 }
 
 export type QuestCompletion = { quest: Quest; money: number; xp: number; items: Array<{ item: string; count: number }>; perfect: boolean; levelUp?: number };

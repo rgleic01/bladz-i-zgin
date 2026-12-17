@@ -17,7 +17,7 @@
       "skills": ["podkowa", "pochodnia"],
       "threat": 2,
       "trust": [
-        { "at": 2, "flag": "trust:jan:combo", "what": "combo skill „Żelazo i ogień” (battle.json combos)" },
+        { "at": 2, "flag": "trust:jan:combo", "what": "combo skill „Ogień i żelazo” (battle.json combos)" },
         { "at": 4, "flag": "trust:jan:quest", "what": "the next step of Jan's personal quest (Area 2+ content)" },
         { "at": 6, "flag": "trust:jan:ending", "what": "Jan's better ending line (Area 6 content)" }
       ]

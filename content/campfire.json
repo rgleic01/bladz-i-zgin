@@ -1,4 +1,15 @@
 {
+  "_notes": [
+    "Jan's six campfire talks (round 9, content/area2 era). Arc: debt and a marsh warning (1); the day at the oak and what the mist is like from inside (2); Kasia, and the Monday-night quarrel he regrets (3); will she know him, and is anyone waiting for you (4); the night in the reeds, when the mist passed him and stayed at your fire (5, near „Szukają ciebie.” but not saying it); loyalty past the debt, and the one line he would send Kasia (6).",
+    "His words come back one at a time and he writes each one down: łódka (2) and ognik (4), the two words he lost in note a2-r-note-02 („to, w czym się pływa”, „to, co świeci nad wodą”), and mech (6), the word he couldn't find in talk 1. Sentences get a little longer from talk to talk; the Polish stays correct (his state shows in the pauses and the lost words, not in misspellings).",
+    "Facts added, all consistent with Area 1 (a1-q4: he drank on Monday evening and talked loudly about the oak; list-jana: he cut the oak): Kasia has cold hands; on Monday evening she begged him not to go to the oak and he shouted at her; he left on Tuesday before she woke, without a goodbye. Talk 6's „jeszcze jeden list” nods at his Area 1 letter. Change freely.",
+    "Jan writes „siekiera” (his work axe, as in his Area 1 letter); the battle weapon is still the item „Topór”.",
+    "spoken: every talk has one (as the round 9 prompt asks, not only 4–6), with voice \"man\" (the voice of his two lines in a2-q6). _spec still says man-gruff; the code session will fix it. 3 lines each, ids jan-0N-s1…s3, questions jan-0N-sq. Each spoken version is the same moment said aloud, written for after the pots: talk 1's version still can't find „mech”, talk 6's finds it.",
+    "Answer language: talks 1–3 Polish (lang pl), 4–6 English, for both the note and the spoken question. The older campfire brief said spoken versions keep English answers; flip jan-01…03-sq to English if you prefer that.",
+    "Labels: {name} is always the subject, so it never inflects; {skill} stands uninflected in quotes.",
+    "Unsure Polish (please check): „stawaj na kępach trawy” (habitual imperative; „stąpaj” would be more literary); „śpię twarzą do ciebie”; „To to zielone i miękkie” (the doubled „to” is intended: „that's the green soft thing”).",
+    "Not used: „Szukają ciebie.”, the player's name, Racibor, the pact, anything from Area 3."
+  ],
   "_spec": {
     "what": "Campfire talks (WORLD_PLAN §4.3, docs/plans/party-battles.md). When the player rests at a kapliczka with a companion in the party, that companion may share something: a short voiced story (kind \"listen\": 2–4 lines) or, for Jan, who is mute, a short birch-bark note (kind \"note\": a mini reading). Then one comprehension question. Understanding it raises the companion's trust by 1 (companions.json `trust` says what that unlocks); missing it costs nothing, and the same talk comes back at a later rest.",
     "order": "Each companion's talks are played in the order listed here. A talk with `when` (e.g. { \"flag\": \"…\" }) waits until it holds; later talks wait behind it.",
@@ -9,17 +20,17 @@
     "code_assumes": [
       "A talk holding TODO_PL or TODO_EN anywhere is skipped. The labels must be filled before any talk is offered."
     ],
-    "spoken": "Optional `spoken` on a note talk: { when, lines, question }. If `when` holds (Jan: flag a2-jan-voice, set when choice 2 frees his voice), the talk is played as listening with these lines and question instead of the note. Jan's freed speech is halting and simple (B1): short sentences, pauses (…), plain words. Voice: man-gruff."
+    "spoken": "Optional `spoken` on a note talk: { when, lines, question }. If `when` holds (Jan: flag a2-jan-voice, set when choice 2 frees his voice), the talk is played as listening with these lines and question instead of the note. Jan's freed speech is halting and simple (B1): short sentences, pauses (…), plain words. Voice: man (as his two lines in a2-q6)."
   },
   "gapMinutes": 15,
   "labels": {
     "_spec": "Short notices. trustUp: after an understood talk ({name} = the companion). unlocked: a new combo skill ({skill}). missed: after a missed talk, that it will come back. B1; masculine forms for the player are fine from Area 2 on.",
-    "trustUp": "TODO_PL",
-    "trustUpEn": "TODO_EN",
-    "unlocked": "TODO_PL",
-    "unlockedEn": "TODO_EN",
-    "missed": "TODO_PL",
-    "missedEn": "TODO_EN"
+    "trustUp": "{name} ufa ci teraz bardziej.",
+    "trustUpEn": "{name} trusts you more now.",
+    "unlocked": "Nowa wspólna umiejętność: „{skill}”.",
+    "unlockedEn": "New joint skill: “{skill}”.",
+    "missed": "{name} wróci do tego innym razem.",
+    "missedEn": "{name} will come back to this another time."
   },
   "talks": [
     {
@@ -27,98 +38,328 @@
       "companion": "jan",
       "kind": "note",
       "note": {
-        "title": "TODO_PL",
+        "title": "Dług",
         "level": "B1+",
-        "text": "TODO_PL",
-        "en": "TODO_EN",
-        "glossary": []
+        "text": "Piszę wolno. Słowa są ciężkie jak mokre drewno. Znalazłeś mnie w trzcinach, kiedy już nie wierzyłem, że ktoś przyjdzie. Mam u ciebie dług. Dopóki go nie spłacę, pójdę z tobą. I jeszcze jedno. Na bagnach stawaj na kępach trawy. Nie wchodź na to zielone i miękkie… nie pamiętam, jak się nazywa. Pod tym jest woda.",
+        "en": "I write slowly. Words are heavy, like wet wood. You found me in the reeds when I no longer believed anyone would come. I owe you. Until I've paid it back, I'll go with you. And one more thing. In the marshes, step on the tufts of grass. Don't step on that green, soft… I don't remember what it's called. There's water under it.",
+        "glossary": [
+          {
+            "form": "ciężkie",
+            "base": "ciężki",
+            "english": "heavy"
+          },
+          {
+            "form": "dług",
+            "base": "dług",
+            "english": "debt"
+          },
+          {
+            "form": "spłacę",
+            "base": "spłacać / spłacić",
+            "english": "to pay off, pay back"
+          },
+          {
+            "form": "kępach",
+            "base": "kępa",
+            "english": "tuft, tussock (of grass)"
+          },
+          {
+            "form": "miękkie",
+            "base": "miękki",
+            "english": "soft"
+          }
+        ]
       },
       "question": {
         "id": "jan-01-q",
-        "lang": "en",
-        "prompt": "TODO_EN",
+        "lang": "pl",
+        "prompt": "Dlaczego Jan idzie z tobą?",
         "answers": [
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN"
+          "Bo chce ci oddać dług.",
+          "Bo boi się zostać sam w trzcinach.",
+          "Bo chce ci pokazać drogę przez bagna.",
+          "Bo nie pamięta drogi do domu."
         ],
-        "explanation": "TODO_EN"
+        "explanation": "„Mam u ciebie dług. Dopóki go nie spłacę, pójdę z tobą”: you found him in the reeds, he owes you, so he goes with you. The marsh advice is a warning, not his reason."
       },
-      "reviewed": false
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-01-s1",
+            "voice": "man",
+            "text": "Ja… nie umiem dobrze dziękować. Słowa są… ciężkie.",
+            "en": "I… don't know how to thank people properly. Words are… heavy."
+          },
+          {
+            "id": "jan-01-s2",
+            "voice": "man",
+            "text": "Znalazłeś mnie… w trzcinach. Mam dług. Pójdę z tobą… dopóki go nie spłacę.",
+            "en": "You found me… in the reeds. I owe you. I'll go with you… until I've paid it back."
+          },
+          {
+            "id": "jan-01-s3",
+            "voice": "man",
+            "text": "I… nie wchodź na to zielone… miękkie. Nie pamiętam słowa. Pod tym… woda.",
+            "en": "And… don't step on that green… soft stuff. I don't remember the word. Under it… water."
+          }
+        ],
+        "question": {
+          "id": "jan-01-sq",
+          "lang": "pl",
+          "prompt": "Dlaczego Jan mówi, żeby nie wchodzić na to zielone i miękkie?",
+          "answers": [
+            "Bo pod spodem jest woda.",
+            "Bo to jest trujące.",
+            "Bo tam śpią błędne ogniki.",
+            "Bo tam mieszka wodnik."
+          ],
+          "explanation": "„Pod tym… woda” = under it, water: step on it and you'll go into the water. He can't find the word (moss), so he describes it."
+        }
+      }
     },
     {
       "id": "jan-02",
       "companion": "jan",
       "kind": "note",
       "note": {
-        "title": "TODO_PL",
+        "title": "Mgła w lesie",
         "level": "B1+",
-        "text": "TODO_PL",
-        "en": "TODO_EN",
-        "glossary": []
+        "text": "Tamtego dnia poszedłem z siekierą do starego dębu, chociaż wszyscy mówili, żebym go nie ruszał. Po południu przyszła mgła, cicha i zimna. Najpierw zgubiłem drogę, potem imiona drzew. Patrzyłem na drzewo i nie wiedziałem, czy to dąb, czy buk. W środku mgły nie jest ciemno, tylko pusto. Jakby ktoś wyjmował ci z głowy słowa, jedno po drugim, delikatnie, żeby cię nie obudzić. Dzisiaj jedno wróciło: łódka. Zapisuję je, zanim znowu ucieknie.",
+        "en": "That day I went with my axe to the old oak, even though everyone told me not to touch it. In the afternoon the mist came, quiet and cold. First I lost the way, then the names of the trees. I looked at a tree and didn't know if it was an oak or a beech. Inside the mist it isn't dark, just empty. As if someone were taking the words out of your head, one by one, gently, so as not to wake you. Today one came back: boat. I'm writing it down before it runs away again.",
+        "glossary": [
+          {
+            "form": "nie ruszał",
+            "base": "ruszać / ruszyć",
+            "english": "to touch, meddle with"
+          },
+          {
+            "form": "zgubiłem",
+            "base": "gubić / zgubić",
+            "english": "to lose"
+          },
+          {
+            "form": "buk",
+            "base": "buk",
+            "english": "beech"
+          },
+          {
+            "form": "pusto",
+            "base": "pusto",
+            "english": "empty (adverb: it is empty)"
+          },
+          {
+            "form": "wyjmował",
+            "base": "wyjmować / wyjąć",
+            "english": "to take out"
+          },
+          {
+            "form": "łódka",
+            "base": "łódka",
+            "english": "small boat"
+          }
+        ]
       },
       "question": {
         "id": "jan-02-q",
-        "lang": "en",
-        "prompt": "TODO_EN",
+        "lang": "pl",
+        "prompt": "Dlaczego Jan zapisał słowo „łódka”?",
         "answers": [
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN"
+          "Bo boi się, że znowu je zgubi.",
+          "Bo to pierwsze słowo, które stracił.",
+          "Bo chce zrobić łódkę z kory.",
+          "Bo Tadek nauczył go tego słowa."
         ],
-        "explanation": "TODO_EN"
+        "explanation": "„Zapisuję je, zanim znowu ucieknie” = I'm writing it down before it runs away again. It's a word that came back (wróciło); the first things he lost were the way and the names of trees."
       },
-      "reviewed": false
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-02-s1",
+            "voice": "man",
+            "text": "Poszedłem z siekierą… do starego dębu. Wszyscy mówili: nie ruszaj.",
+            "en": "I went with my axe… to the old oak. Everyone said: don't touch it."
+          },
+          {
+            "id": "jan-02-s2",
+            "voice": "man",
+            "text": "Potem przyszła mgła. Cicha. Patrzyłem na drzewo… i nie wiedziałem, jak się nazywa.",
+            "en": "Then the mist came. Quiet. I looked at a tree… and didn't know what it was called."
+          },
+          {
+            "id": "jan-02-s3",
+            "voice": "man",
+            "text": "We mgle nie jest ciemno. Jest… pusto. Jakby ktoś… wyjmował słowa. Jedno po drugim.",
+            "en": "In the mist it isn't dark. It's… empty. As if someone… were taking out the words. One by one."
+          }
+        ],
+        "question": {
+          "id": "jan-02-sq",
+          "lang": "pl",
+          "prompt": "Jak było Janowi we mgle?",
+          "answers": [
+            "Jakby ktoś po cichu zabierał mu słowa.",
+            "Ciemno i bardzo zimno.",
+            "Jakby drzewa wołały go po imieniu.",
+            "Jakby ktoś szedł za nim krok w krok."
+          ],
+          "explanation": "„We mgle nie jest ciemno. Jest… pusto. Jakby ktoś… wyjmował słowa. Jedno po drugim.” It isn't dark: it's empty, as if his words were being taken out one by one."
+        }
+      }
     },
     {
       "id": "jan-03",
       "companion": "jan",
       "kind": "note",
       "note": {
-        "title": "TODO_PL",
+        "title": "Kasia",
         "level": "B1+",
-        "text": "TODO_PL",
-        "en": "TODO_EN",
-        "glossary": []
+        "text": "Kasia ma zimne ręce, nawet latem. Kiedy wracałem z lasu, kładła mi je na karku i śmiała się, że jestem gorący jak piec. W poniedziałek wieczorem prosiła mnie, żebym nie szedł do starego dębu. Krzyczałem na nią, bo byłem pijany i głupi. Rano wyszedłem, zanim się obudziła. Nie powiedziałem nawet „do widzenia”. Teraz mam w sobie tyle słów dla niej, a żadne nie chce wyjść.",
+        "en": "Kasia has cold hands, even in summer. When I came back from the forest, she would put them on the back of my neck and laugh that I was as hot as a stove. On Monday evening she begged me not to go to the old oak. I shouted at her, because I was drunk and stupid. In the morning I left before she woke up. I didn't even say goodbye. Now I have so many words in me for her, and not one of them will come out.",
+        "glossary": [
+          {
+            "form": "kładła",
+            "base": "kłaść / położyć",
+            "english": "to put, lay"
+          },
+          {
+            "form": "na karku",
+            "base": "kark",
+            "english": "(on) the back of the neck"
+          },
+          {
+            "form": "piec",
+            "base": "piec",
+            "english": "stove"
+          },
+          {
+            "form": "Krzyczałem",
+            "base": "krzyczeć",
+            "english": "to shout"
+          },
+          {
+            "form": "pijany",
+            "base": "pijany",
+            "english": "drunk"
+          },
+          {
+            "form": "żadne",
+            "base": "żaden",
+            "english": "none, not one"
+          }
+        ]
       },
       "question": {
         "id": "jan-03-q",
-        "lang": "en",
-        "prompt": "TODO_EN",
+        "lang": "pl",
+        "prompt": "Czego Jan najbardziej żałuje?",
         "answers": [
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN"
+          "Że pokłócił się z Kasią i wyszedł bez pożegnania.",
+          "Że nie ściął do końca starego dębu.",
+          "Że nie kupił Kasi własnego domu.",
+          "Że Kasia nie chciała się z nim pożegnać."
         ],
-        "explanation": "TODO_EN"
+        "explanation": "He never writes „żałuję”, but he shouted at her, left before she woke and didn't even say goodbye; now his words for her won't come out. It was he who left without a goodbye, not she."
       },
-      "reviewed": false
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-03-s1",
+            "voice": "man",
+            "text": "Kasia… ma zimne ręce. Zawsze. Nawet latem.",
+            "en": "Kasia… has cold hands. Always. Even in summer."
+          },
+          {
+            "id": "jan-03-s2",
+            "voice": "man",
+            "text": "W poniedziałek prosiła: nie idź do dębu. A ja… krzyczałem. Byłem pijany.",
+            "en": "On Monday she begged: don't go to the oak. And I… shouted. I was drunk."
+          },
+          {
+            "id": "jan-03-s3",
+            "voice": "man",
+            "text": "Rano wyszedłem… bez „do widzenia”. Teraz mam głos… a jej nie ma.",
+            "en": "In the morning I left… without a goodbye. Now I have a voice… and she isn't here."
+          }
+        ],
+        "question": {
+          "id": "jan-03-sq",
+          "lang": "pl",
+          "prompt": "Dlaczego Jan jest smutny, chociaż znowu ma głos?",
+          "answers": [
+            "Bo Kasi nie ma przy nim.",
+            "Bo jego głos jest słaby i cichy.",
+            "Bo Kasia nie chce go słuchać.",
+            "Bo zapomniał, jak Kasia ma na imię."
+          ],
+          "explanation": "„Teraz mam głos… a jej nie ma” = now I have a voice, and she isn't here: the one person he wants to talk to is far away."
+        }
+      }
     },
     {
       "id": "jan-04",
       "companion": "jan",
       "kind": "note",
       "note": {
-        "title": "TODO_PL",
+        "title": "Czy mnie pozna?",
         "level": "B1+",
-        "text": "TODO_PL",
-        "en": "TODO_EN",
-        "glossary": []
+        "text": "Wróciło mi słowo: ognik. Wraca ich coraz więcej. Myślę o tym, co będzie, kiedy wrócę do wioski. Stanę przy bramie, a Kasia na mnie spojrzy. Czy mnie pozna? Jestem chudszy, mam brodę i nie mam głosu. Gdybym mógł mówić, powiedziałbym jej wszystko. A tak dam jej kawałek kory i będę czekał. A ty? Czy ktoś czeka na ciebie przy jakiejś bramie? Nie musisz odpowiadać. Ja też nie mam na to słów.",
+        "en": "A word came back to me: ognik, the will-o'-the-wisp. More and more of them are coming back. I think about what will happen when I go back to the village. I'll stand at the gate and Kasia will look at me. Will she know me? I'm thinner, I have a beard and I have no voice. If I could speak, I'd tell her everything. As it is, I'll give her a piece of bark and wait. And you? Is someone waiting for you at some gate? You don't have to answer. I don't have the words for it either.",
+        "glossary": [
+          {
+            "form": "coraz więcej",
+            "base": "coraz więcej",
+            "english": "more and more"
+          },
+          {
+            "form": "spojrzy",
+            "base": "patrzeć / spojrzeć",
+            "english": "to look"
+          },
+          {
+            "form": "pozna",
+            "base": "poznawać / poznać",
+            "english": "to recognise"
+          },
+          {
+            "form": "chudszy",
+            "base": "chudy",
+            "english": "thinner"
+          },
+          {
+            "form": "brodę",
+            "base": "broda",
+            "english": "beard"
+          },
+          {
+            "form": "powiedziałbym",
+            "base": "powiedzieć (conditional)",
+            "english": "I would tell"
+          }
+        ]
       },
       "question": {
         "id": "jan-04-q",
         "lang": "en",
-        "prompt": "TODO_EN",
+        "prompt": "What does Jan fear most about coming home?",
         "answers": [
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN"
+          "That Kasia won't recognise him",
+          "That Kasia won't be waiting at the gate any more",
+          "That he won't find the way back to the village",
+          "That he'll have nothing to give her but a piece of bark"
         ],
-        "explanation": "TODO_EN"
+        "explanation": "„Czy mnie pozna?” = will she recognise me? Then the reasons: thinner, a beard, no voice. Giving her bark is his plan, not his fear."
       },
       "reviewed": false,
       "spoken": {
@@ -128,34 +369,34 @@
         "lines": [
           {
             "id": "jan-04-s1",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "Wróciło słowo… ognik. Myślę o bramie. Wrócę… a Kasia na mnie spojrzy.",
+            "en": "A word came back… ognik. I think about the gate. I'll come back… and Kasia will look at me."
           },
           {
             "id": "jan-04-s2",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "Czy mnie pozna? Chudy… broda… mówię jak dziecko.",
+            "en": "Will she know me? Thin… a beard… I talk like a child."
           },
           {
             "id": "jan-04-s3",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "A ty? Ktoś czeka… na ciebie? Nie musisz mówić. Ja też… nie mam słów.",
+            "en": "And you? Is someone waiting… for you? You don't have to say. I don't… have the words either."
           }
         ],
         "question": {
           "id": "jan-04-sq",
           "lang": "en",
-          "prompt": "TODO_EN",
+          "prompt": "What does Jan ask you at the end?",
           "answers": [
-            "TODO_EN",
-            "TODO_EN",
-            "TODO_EN",
-            "TODO_EN"
+            "Whether anyone is waiting for you, though you needn't answer",
+            "Whether you'll come to the gate with him",
+            "Whether you think Kasia will know him",
+            "Whether you could find the words for him"
           ],
-          "explanation": "TODO_EN"
+          "explanation": "„A ty? Ktoś czeka… na ciebie? Nie musisz mówić.” He asks if someone is waiting for you, and tells you that you don't have to say."
         }
       }
     },
@@ -164,23 +405,54 @@
       "companion": "jan",
       "kind": "note",
       "note": {
-        "title": "TODO_PL",
+        "title": "Tamtej nocy",
         "level": "B1+",
-        "text": "TODO_PL",
-        "en": "TODO_EN",
-        "glossary": []
+        "text": "Tamtej nocy w trzcinach widziałem twoje ognisko. Mgła szła przez bagna jak pies, nisko przy ziemi. Minęła mnie. Minęła chaty na palach. Zatrzymała się dopiero przy twoim ogniu i stała tam do rana. Ja byłem bliżej, a mnie nie chciała. Nie wiem, czego od ciebie chce. Od tamtej nocy śpię twarzą do ciebie, z siekierą pod ręką.",
+        "en": "That night in the reeds I saw your campfire. The mist went across the marsh like a dog, low to the ground. It passed me. It passed the huts on stilts. It only stopped at your fire, and stood there until morning. I was closer, and it didn't want me. I don't know what it wants from you. Since that night I sleep facing you, with my axe at hand.",
+        "glossary": [
+          {
+            "form": "nisko przy ziemi",
+            "base": "nisko",
+            "english": "low (to the ground)"
+          },
+          {
+            "form": "Minęła",
+            "base": "mijać / minąć",
+            "english": "to pass (by)"
+          },
+          {
+            "form": "Zatrzymała się",
+            "base": "zatrzymywać się / zatrzymać się",
+            "english": "to stop"
+          },
+          {
+            "form": "bliżej",
+            "base": "blisko",
+            "english": "closer"
+          },
+          {
+            "form": "twarzą do ciebie",
+            "base": "twarzą do (+ gen.)",
+            "english": "facing (you)"
+          },
+          {
+            "form": "pod ręką",
+            "base": "pod ręką",
+            "english": "at hand"
+          }
+        ]
       },
       "question": {
         "id": "jan-05-q",
         "lang": "en",
-        "prompt": "TODO_EN",
+        "prompt": "What does Jan find strange about that night?",
         "answers": [
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN"
+          "The mist passed him and the huts but stopped at your fire",
+          "The mist put out your fire and moved on to the huts",
+          "The mist followed him from the forest into the reeds",
+          "The mist stood by the huts on stilts until morning"
         ],
-        "explanation": "TODO_EN"
+        "explanation": "„Minęła mnie. Minęła chaty… Zatrzymała się dopiero przy twoim ogniu.” He was closer, but it went past him to you, and he doesn't know why."
       },
       "reviewed": false,
       "spoken": {
@@ -190,34 +462,34 @@
         "lines": [
           {
             "id": "jan-05-s1",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "Tamtej nocy… w trzcinach… widziałem twój ogień.",
+            "en": "That night… in the reeds… I saw your fire."
           },
           {
             "id": "jan-05-s2",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "Mgła szła nisko… jak pies. Minęła mnie. Ja byłem bliżej… a mnie nie chciała.",
+            "en": "The mist went low… like a dog. It passed me. I was closer… and it didn't want me."
           },
           {
             "id": "jan-05-s3",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "Stała przy tobie… do rana. Dlaczego? Nie wiem. Teraz śpię… z siekierą pod ręką.",
+            "en": "It stood by you… until morning. Why? I don't know. Now I sleep… with my axe at hand."
           }
         ],
         "question": {
           "id": "jan-05-sq",
           "lang": "en",
-          "prompt": "TODO_EN",
+          "prompt": "What worries Jan about the mist?",
           "answers": [
-            "TODO_EN",
-            "TODO_EN",
-            "TODO_EN",
-            "TODO_EN"
+            "It went past him and waited by you all night",
+            "It took his voice again that night",
+            "It followed him through the reeds like a dog",
+            "It put out your fire before morning"
           ],
-          "explanation": "TODO_EN"
+          "explanation": "„Minęła mnie… a mnie nie chciała. Stała przy tobie… do rana.” It moved like a dog, but it passed him by and stayed with you."
         }
       }
     },
@@ -226,23 +498,54 @@
       "companion": "jan",
       "kind": "note",
       "note": {
-        "title": "TODO_PL",
+        "title": "Dłuższa droga",
         "level": "B1+",
-        "text": "TODO_PL",
-        "en": "TODO_EN",
-        "glossary": []
+        "text": "Wczoraj wróciło słowo: mech. To to zielone i miękkie. Moja siekiera pamięta więcej niż ja: trzonek jest gładki od moich rąk, a na ostrzu jest szczerba od tamtego dębu. Dług chyba już spłaciłem. I tak nie odejdę od ciebie, nawet gdyby mgła zawołała mnie głosem Kasi. A gdybym mógł wysłać jej jeszcze jeden list, napisałbym tylko: „Żyję. Wracam do ciebie dłuższą drogą.”",
+        "en": "Yesterday a word came back: moss. That's the green, soft thing. My axe remembers more than I do: the handle is smooth from my hands, and there's a notch in the blade from that oak. I think I've paid my debt by now. I won't leave you anyway, not even if the mist called me with Kasia's voice. And if I could send her one more letter, I'd write only: “I'm alive. I'm coming back to you the long way round.”",
+        "glossary": [
+          {
+            "form": "mech",
+            "base": "mech",
+            "english": "moss"
+          },
+          {
+            "form": "trzonek",
+            "base": "trzonek",
+            "english": "handle (of an axe)"
+          },
+          {
+            "form": "gładki",
+            "base": "gładki",
+            "english": "smooth"
+          },
+          {
+            "form": "szczerba",
+            "base": "szczerba",
+            "english": "notch, chip (in a blade)"
+          },
+          {
+            "form": "I tak",
+            "base": "i tak",
+            "english": "anyway"
+          },
+          {
+            "form": "dłuższą drogą",
+            "base": "dłuższa droga",
+            "english": "the longer way (instrumental of route)"
+          }
+        ]
       },
       "question": {
         "id": "jan-06-q",
         "lang": "en",
-        "prompt": "TODO_EN",
+        "prompt": "What does Jan mean by „dłuższą drogą”, the longer way?",
         "answers": [
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN",
-          "TODO_EN"
+          "He'll go home to Kasia, but only after going on with you",
+          "He has lost the short path home through the forest",
+          "He wants Kasia to come out and meet him halfway",
+          "He'll come back through the marshes, not the forest"
         ],
-        "explanation": "TODO_EN"
+        "explanation": "He won't leave you („I tak nie odejdę od ciebie”), yet he is still „wracam do ciebie” to Kasia: he's going home, the long way round, by your side."
       },
       "reviewed": false,
       "spoken": {
@@ -252,34 +555,34 @@
         "lines": [
           {
             "id": "jan-06-s1",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "Wróciło słowo… mech. To… to zielone.",
+            "en": "A word came back… moss. That… green stuff."
           },
           {
             "id": "jan-06-s2",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "Dług… chyba spłaciłem. Ale nie odejdę. Nawet gdyby mgła wołała… głosem Kasi.",
+            "en": "My debt… I think I've paid it. But I won't leave. Even if the mist called… with Kasia's voice."
           },
           {
             "id": "jan-06-s3",
-            "voice": "man-gruff",
-            "text": "TODO_PL",
-            "en": "TODO_EN"
+            "voice": "man",
+            "text": "Kasi… powiem kiedyś: żyję. Wracam… dłuższą drogą.",
+            "en": "To Kasia… I'll say one day: I'm alive. I'm coming back… the long way round."
           }
         ],
         "question": {
           "id": "jan-06-sq",
           "lang": "en",
-          "prompt": "TODO_EN",
+          "prompt": "When would Jan leave you, by his own words?",
           "answers": [
-            "TODO_EN",
-            "TODO_EN",
-            "TODO_EN",
-            "TODO_EN"
+            "Not even if the mist called him in Kasia's voice",
+            "As soon as his debt to you is paid",
+            "When Kasia's voice calls him home",
+            "When the two of you are through the marshes"
           ],
-          "explanation": "TODO_EN"
+          "explanation": "„Dług… chyba spłaciłem. Ale nie odejdę. Nawet gdyby mgła wołała… głosem Kasi.” The debt is paid and he stays anyway."
         }
       }
     }
