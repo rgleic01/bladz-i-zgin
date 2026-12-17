@@ -37,9 +37,13 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
       Code: relics and chests load per area (`relicByArea`, `chestsByArea`). Checked in headless Chrome.
       Relic `requires.flags` is empty (open from the start): set it when the story quests exist.
       Writer suggested a loot item `szklany-paciorek` (Szklany paciorek z dna, sells 8): not added; ask Rob.
-- [ ] Round 8: story quests and the hamlet's people. Give Rob the prompt (brief §Round 8). Biggest round: read the brief,
-      quests.json/npcs.json models, the QuestDirector, Jan joining (party), Jan's 3 notes along his trail, Choice 2,
-      the act ending „Szukają ciebie.”. Then gate the board/relic on quest flags.
+- [x] Round 8: 7 story quests + 5 NPCs (`content/area2/quests.json`, `npcs.json`, unreviewed). New step kinds
+      `dictation` and `choice` (QuestPanelScene modes; engine `choose()`, `joinParty()`, `onComplete.joinParty`).
+      Quests/NPCs merge from all areas (`mergeQuestFiles`). Relic requires `a2-jan-joined`; board afterQuest a2-q1.
+      Checked in headless Chrome (open World, `import("/src/state/store.ts")` to set quest state).
+      Not done (in quests.json _notes): Jan's sprite at the reeds target, pots cracking, Ignacy moving by the pots,
+      a2-q1 starting on entering the yard, notched piles. Jan's companion stats are still placeholders.
+- [ ] Round 9 (small): review and fill-ins (brief §Round 9).
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
 - [ ] Later: rounds 7–9 (relic and chests, quests and NPCs, review).
