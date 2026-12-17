@@ -34,7 +34,7 @@ export type AttackDef = {
 };
 
 /** A two-person skill: the hero uses it with a standing companion; both pay the cost; both attacks count. */
-export type ComboDef = AttackDef & { with: string; breaks?: boolean };
+export type ComboDef = AttackDef & { with: string; breaks?: boolean; description?: string };
 
 export type EnemyAttackDef = { name: string; type: DamageTypeId; power: number; weight?: number };
 

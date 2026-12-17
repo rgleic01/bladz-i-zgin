@@ -26,7 +26,8 @@ const FONT = "Nunito, sans-serif";
 const STEP_MS = 420;
 const DIM = "#5d7177";
 
-type MenuEntry = { label: string; detail?: string; enabled: boolean; run: () => void };
+/** hint: a line shown under the menu while the cursor is on the entry (a combo's description). */
+type MenuEntry = { label: string; detail?: string; hint?: string; enabled: boolean; run: () => void };
 
 type EnemyView = {
   sprite: Phaser.GameObjects.Sprite;
@@ -81,6 +82,7 @@ export class BattleScene extends Phaser.Scene {
   private menu!: Phaser.GameObjects.Container;
   private menuEntries: MenuEntry[] = [];
   private menuTexts: Phaser.GameObjects.Text[] = [];
+  private menuHint?: Phaser.GameObjects.Text;
   private menuIndex = 0;
   private menuStack: (() => MenuEntry[])[] = [];
   private targeting?: { onPick: (target: number) => void; index: number };
@@ -513,6 +515,7 @@ export class BattleScene extends Phaser.Scene {
         ? this.battle.combos.map(({ def, partner, usable }) => ({
             label: `${def.name} · ${partner}`,
             detail: `${damageTypeById.get(def.type)?.name ?? ""} · ${def.cost ?? 0}`,
+            hint: def.description,
             enabled: usable,
             run: () => this.chooseTarget((target) => this.submit({ kind: "combo", comboId: def.id, target })),
           }))
@@ -560,7 +563,9 @@ export class BattleScene extends Phaser.Scene {
     if (this.menuStack.length > 1) entries = [...entries, { label: `← ${this.labels.back}`, enabled: true, run: () => this.back() }];
     this.menuEntries = entries;
     this.menuIndex = Math.max(0, entries.findIndex((entry) => entry.enabled));
-    const height = 24 + entries.length * 30;
+    const hasHint = entries.some((entry) => entry.hint);
+    const listHeight = 24 + entries.length * 30;
+    const height = listHeight + (hasHint ? 44 : 0);
     const frame = this.add.rectangle(0, 0, 250, height, 0x10191c, 0.92).setOrigin(0).setStrokeStyle(2, 0xc3a97a);
     this.menu.add(frame);
     this.menuTexts = entries.map((entry, index) => {
@@ -579,6 +584,10 @@ export class BattleScene extends Phaser.Scene {
     // Long lists (Księga spells) grow upwards and wide labels widen the box, so it stays on screen.
     const width = Math.max(250, ...this.menuTexts.map((text) => text.width + 52)); // + room for the "▶ " cursor
     frame.setSize(width, height);
+    this.menuHint = hasHint
+      ? this.add.text(16, listHeight - 4, "", { fontFamily: FONT, fontSize: "13px", color: DIM, wordWrap: { width: width - 32 } })
+      : undefined;
+    if (this.menuHint) this.menu.add(this.menuHint);
     this.menu.setPosition(Math.min(MENU_X, this.scale.width - 8 - width), Math.min(this.menuY, this.scale.height - 8 - height));
     this.menu.setVisible(true);
     this.setCursor(this.menuIndex);
@@ -591,6 +600,7 @@ export class BattleScene extends Phaser.Scene {
       text.setText(`${i === index ? "▶ " : "  "}${entryText(entry)}`);
       text.setColor(!entry.enabled ? DIM : i === index ? "#e8a417" : "#eaf3f3");
     });
+    this.menuHint?.setText(this.menuEntries[index]?.hint ?? "");
   }
 
   private moveCursor(delta: number): void {

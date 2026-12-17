@@ -91,7 +91,8 @@ export type CompanionContent = {
 };
 
 /** A two-person skill (battle.json combos), used on the hero's turn with a standing companion. */
-export type ComboContent = AttackDef & { with: string; needsFlag?: string; breaks?: boolean };
+/** description: one line shown under the battle menu while the combo is selected. */
+export type ComboContent = AttackDef & { with: string; needsFlag?: string; breaks?: boolean; description?: string; descriptionEn?: string };
 
 export const companionById = new Map((companionsData.companions as CompanionContent[]).map((companion) => [companion.id, companion]));
 
