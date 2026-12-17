@@ -46,9 +46,13 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
 - [x] Round 9: review fixes (attack names, Wodnik defeatLine, combo „Ogień i żelazo”, stats labels) and Jan's six
       campfire talks (content/campfire.json, note + spoken version each). Checked in headless Chrome (`?join=jan`, then
       `scene.getScene("World").campfire()`). All Polish content rounds for Area 2 are done; all of it is `reviewed: false`.
-- [ ] Next (code, no prompt needed): Jan's sprite in the reeds at a2-q2's target, the pots cracking, Ignacy moving
-      to the pots, a2-q1 starting on entering the yard, the combo's `description` in the battle menu, Jan's real
-      battle stats (companions.json placeholder), Area 2 music. Then Rob's review of Area 2's Polish.
+- [x] Code after round 9: yard trigger (quest `startsOn`), Jan's figure in the reeds (step `figure`, `near` 3), the pots
+      vanishing (quest `scenery`), Ignacy moving (NPC `positions`), combo description as a battle-menu hint. Pushed.
+- [ ] Area 2 music: 6 candidates in content/music/samples.json (bagna-v1…v4, wodnik-v1…v2), rendered to
+      ../music-samples/. Waiting for Rob to pick; then copy into content/sound.json (maps.bagna, battle.enemies.boss-wodnik),
+      `npm run music`, push in batches.
+- [ ] Jan's battle stats (companions.json, placeholder): ask Rob after he has played a party fight in Area 2.
+- [ ] Rob's review of all Area 2 Polish (reviewed: false everywhere).
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio
       in batches < 900 KB with the manifest last.
 - [ ] Later: rounds 7–9 (relic and chests, quests and NPCs, review).
