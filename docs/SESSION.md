@@ -48,9 +48,11 @@ Area 2 content, round by round (brief: `docs/plans/polish-brief-area2.md`).
       `scene.getScene("World").campfire()`). All Polish content rounds for Area 2 are done; all of it is `reviewed: false`.
 - [x] Code after round 9: yard trigger (quest `startsOn`), Jan's figure in the reeds (step `figure`, `near` 3), the pots
       vanishing (quest `scenery`), Ignacy moving (NPC `positions`), combo description as a battle-menu hint. Pushed.
-- [ ] Area 2 music: 6 candidates in content/music/samples.json (bagna-v1…v4, wodnik-v1…v2), rendered to
-      ../music-samples/. Waiting for Rob to pick; then copy into content/sound.json (maps.bagna, battle.enemies.boss-wodnik),
-      `npm run music`, push in batches.
+- [x] Music: Rob's Suno songs (WAVs in ../suno/, list of 31 places he is working through) replace the synthesized
+      tracks; `source` tracks in sound.json, split parts, crossfade loops, moments (campfire, nawia). Marsh ambience
+      `bagna-amb` much quieter (Rob). Checked in headless Chrome. Pushed one part per push, manifest last.
+      Not placed yet: 1 title (no title screen), 10 drowned chapel (needs per-spot map music), 12 Pamięć I.
+      More songs (Area 3+) come as Rob makes them: add to sound.json with `source`, `npm run music`, push parts.
 - [ ] Jan's battle stats (companions.json, placeholder): ask Rob after he has played a party fight in Area 2.
 - [ ] Rob's review of all Area 2 Polish (reviewed: false everywhere).
 - [ ] Per part received: merge, `npm test`, read the Polish, `npm run audio`, `npm run check`, push content, then audio

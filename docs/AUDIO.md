@@ -50,6 +50,14 @@ account instead; ask for that change rather than loosening the key.
 
 # Music and ambience
 
+**Songs from Suno (2026-12-17):** most music is now Rob's Suno songs. A track with `source` (a WAV outside
+the repo, `../suno/`) is encoded, not synthesized: leading silence cut, loudness matched to −15 LUFS, 96 kbps
+stereo MP3 (needs `ffmpeg`), split into parts under 800 KB because pushes over ~1 MB fail. The manifest
+lists the parts; the game fetches and joins them, plays the song through and crossfades its last
+`crossfade` seconds (default 6) into a new pass. Without the WAV on the machine, the encoded parts are kept.
+`moments` in sound.json give music to things on top of a map: `campfire` (a companion's talk at a kapliczka)
+and `nawia` (the death trial and Weles's bargain). Priority: moment, then battle, then the map.
+
 Music and ambience are synthesized by our own script, so there are no samples and no licences. Tunes are
 public-domain melodies stored as LilyPond notation in `content/music/tunes.json` (with their source).
 `content/sound.json` arranges them (voices, drone, drum, reverb), defines ambience layers (wind, birds, owl,

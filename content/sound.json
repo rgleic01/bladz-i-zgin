@@ -1,87 +1,136 @@
 {
   "_notes": [
-    "Music and ambience. `npm run music` renders every track below to public/music/ (looping MP3s, our own synthesis) and writes public/music/manifest.json; commit both. See docs/AUDIO.md.",
-    "Music tracks arrange a tune from content/music/tunes.json: each pass plays the whole tune once in one voice, then restBeats of drone only. Voices: fiddle, lowstrings, flute. Notes are scientific pitch names (G2, Eb3).",
-    "drum.hits: [beat within the bar, strength 0–1]. Fermatas in the tune are held longer, so drums suit tunes without fermatas mid-way.",
+    "Music and ambience. `npm run music` renders every track below to public/music/ (looping MP3s) and writes public/music/manifest.json; commit both. See docs/AUDIO.md.",
+    "Music from Suno (Rob, 2026-12-17): `source` is Rob's WAV outside the repo (path from the repo root). The script cuts leading silence, matches the loudness and splits the MP3 into parts under 800 KB (big pushes fail). The game joins the parts and loops the whole song, crossfading its end into its start over `crossfade` seconds. Optional: start/end (seconds, to trim), gainDb.",
+    "Synthesized tracks (our own arrangements of folk tunes) use `tune` from content/music/tunes.json instead of `source`: each pass plays the whole tune once in one voice (fiddle, lowstrings, flute), then restBeats of drone only. Candidates for them live in content/music/samples.json.",
     "Ambience tracks are layers of synthesized sound: wind, birds, owl, drips, bell. perMinute is an average; times are drawn from a fixed seed, so a render is repeatable.",
-    "labels.volume: tooltip of the music volume slider in the header (not yet reviewed).",
-    "Village (2026-12-16): Rob picked „A chtóz tam puka” as a brisk dance (content/music/samples.json village-v2-puka) and no ambience: no wind or birds in the village.",
-    "maps: what plays on each Tiled map (key = map file name). battle: the default battle track, and per-enemy overrides (bosses). volume: the mix; duck = music and ambience level while a voiced line plays (listening first)."
+    "Suno songs not used yet (their place isn't built): 1 title screen, 10 the drowned chapel (needs music per spot on a map), 12 Pamięć I (the haven song, as Rob chose).",
+    "maps: what plays on each Tiled map (key = map file name). battle: the default battle track, and per-enemy overrides (bosses; the Leszy and the Wodnik share one song, Rob's choice). moments: music while something happens on top of the map (a companion's talk at a kapliczka, the Nawia trial). volume: the mix; duck = music and ambience level while a voiced line plays (listening first).",
+    "bagna-amb: Rob (2026-12-17) wanted the marsh ambience much quieter, wind especially. labels.volume: tooltip of the music volume slider in the header (not yet reviewed)."
   ],
   "tracks": {
-    "a1-village": {
+    "prolog": {
       "kind": "music",
-      "tune": "a-chtoz-tam-puka",
-      "tempo": 104,
-      "passes": [
-        { "voice": "fiddle", "octave": 0, "gain": 0.55 },
-        { "voice": "flute", "octave": 0, "gain": 0.5 },
-        { "voice": "fiddle", "octave": 1, "gain": 0.4 }
-      ],
-      "restBeats": 2,
-      "drone": { "notes": ["E2", "B2"], "gain": 0.14 },
-      "drum": { "beatsPerBar": 4, "hits": [[0, 0.7], [2, 0.4]], "gain": 0.35 },
-      "reverb": 0.3
+      "source": "../suno/2. Prolog \"Granica\" - The Pursuit.wav"
     },
-    "a1-forest": {
+    "village": {
       "kind": "music",
-      "tune": "wyrzundzaj-sie",
-      "tempo": 58,
-      "passes": [
-        { "voice": "flute", "octave": 0, "gain": 0.55 },
-        { "voice": "lowstrings", "octave": -1, "gain": 0.5 }
-      ],
-      "restBeats": 10,
-      "drone": { "notes": ["E2", "B2"], "gain": 0.25 },
-      "reverb": 0.55
+      "source": "../suno/3. A1 Village - Wiejska piosanka w minie.wav"
     },
-    "a1-battle": {
+    "forest": {
       "kind": "music",
-      "tune": "panie-muzykancie",
-      "tempo": 176,
-      "passes": [
-        { "voice": "fiddle", "octave": 0, "gain": 0.55 },
-        { "voice": "fiddle", "octave": 1, "gain": 0.45 }
-      ],
-      "restBeats": 0,
-      "drone": { "notes": ["D3", "A3"], "gain": 0.2 },
-      "drum": { "beatsPerBar": 3, "hits": [[0, 1], [1, 0.45], [2, 0.6]], "gain": 0.7 },
-      "reverb": 0.25
+      "source": "../suno/4. A1 Forest - Watchful Pines.wav"
     },
-    "a1-boss": {
+    "battle": {
       "kind": "music",
-      "tune": "bzicem-kunia",
-      "tempo": 84,
-      "passes": [
-        { "voice": "lowstrings", "octave": -1, "gain": 0.6 },
-        { "voice": "fiddle", "octave": 0, "gain": 0.5 }
-      ],
-      "restBeats": 2,
-      "drone": { "notes": ["C2", "G2", "Db3"], "gain": 0.24 },
-      "drum": { "beatsPerBar": 2, "hits": [[0, 1], [0.75, 0.35], [1, 0.8]], "gain": 0.8 },
-      "reverb": 0.35
+      "source": "../suno/5. Regular Battle - Borderland Run.wav"
+    },
+    "boss": {
+      "kind": "music",
+      "source": "../suno/6, 11 - Primal Stomp.wav"
+    },
+    "haven": {
+      "kind": "music",
+      "source": "../suno/7, 12- Firelit Safe Haven.wav"
+    },
+    "nawia": {
+      "kind": "music",
+      "source": "../suno/8. Nawia:Weles Trial - Underworld Stillness.wav"
+    },
+    "marsh": {
+      "kind": "music",
+      "source": "../suno/9. A2 Bagna - Shepherd's Vigil.wav"
     },
     "a1-forest-amb": {
       "kind": "ambience",
       "seconds": 60,
       "layers": [
-        { "type": "wind", "gain": 0.4, "low": 350, "high": 1100 },
-        { "type": "owl", "perMinute": 2, "gain": 0.12 },
-        { "type": "drips", "perMinute": 16, "gain": 0.06 },
-        { "type": "birds", "perMinute": 3, "gain": 0.06 }
+        {
+          "type": "wind",
+          "gain": 0.4,
+          "low": 350,
+          "high": 1100
+        },
+        {
+          "type": "owl",
+          "perMinute": 2,
+          "gain": 0.12
+        },
+        {
+          "type": "drips",
+          "perMinute": 16,
+          "gain": 0.06
+        },
+        {
+          "type": "birds",
+          "perMinute": 3,
+          "gain": 0.06
+        }
+      ]
+    },
+    "bagna-amb": {
+      "kind": "ambience",
+      "seconds": 60,
+      "layers": [
+        {
+          "type": "wind",
+          "gain": 0.07,
+          "low": 150,
+          "high": 600
+        },
+        {
+          "type": "drips",
+          "perMinute": 24,
+          "gain": 0.05
+        },
+        {
+          "type": "bell",
+          "note": "F3",
+          "perMinute": 0.6,
+          "gain": 0.04
+        },
+        {
+          "type": "owl",
+          "perMinute": 1,
+          "gain": 0.04
+        }
       ]
     }
   },
   "maps": {
-    "prolog": { "ambience": "a1-forest-amb" },
-    "village": { "music": "a1-village" },
-    "forest": { "music": "a1-forest", "ambience": "a1-forest-amb" },
-    "bagna": { "ambience": "a1-forest-amb", "_note": "Placeholder until Area 2's own music and marsh ambience (WORLD_PLAN §8)." }
+    "prolog": {
+      "music": "prolog",
+      "ambience": "a1-forest-amb"
+    },
+    "village": {
+      "music": "village"
+    },
+    "forest": {
+      "music": "forest",
+      "ambience": "a1-forest-amb"
+    },
+    "bagna": {
+      "music": "marsh",
+      "ambience": "bagna-amb"
+    }
   },
   "battle": {
-    "default": "a1-battle",
-    "enemies": { "boss-leszy": "a1-boss" }
+    "default": "battle",
+    "enemies": {
+      "boss-leszy": "boss",
+      "boss-wodnik": "boss"
+    }
   },
-  "volume": { "music": 0.45, "ambience": 0.6, "duck": 0.3 },
-  "labels": { "volume": "Głośność muzyki" }
+  "moments": {
+    "campfire": "haven",
+    "nawia": "nawia"
+  },
+  "volume": {
+    "music": 0.45,
+    "ambience": 0.6,
+    "duck": 0.3
+  },
+  "labels": {
+    "volume": "Głośność muzyki"
+  }
 }

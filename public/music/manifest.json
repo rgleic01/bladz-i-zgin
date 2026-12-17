@@ -1,25 +1,91 @@
 {
  "format": 1,
  "tracks": {
-  "a1-forest": {
-   "file": "a1-forest-3b3f3deeecb7.mp3",
-   "seconds": 107.586
-  },
-  "a1-battle": {
-   "file": "a1-battle-dc8bef07e7a8.mp3",
-   "seconds": 33.75
-  },
-  "a1-boss": {
-   "file": "a1-boss-8ff8b5976796.mp3",
-   "seconds": 41.714
-  },
   "a1-forest-amb": {
    "file": "a1-forest-amb-86860e9869fe.mp3",
    "seconds": 60
   },
-  "a1-village": {
-   "file": "a1-village-e887ceb50fa4.mp3",
-   "seconds": 60.793
+  "prolog": {
+   "file": "prolog-f02709aa8abc.mp3",
+   "parts": [
+    "prolog-f02709aa8abc.1.mp3",
+    "prolog-f02709aa8abc.2.mp3"
+   ],
+   "seconds": 99.814,
+   "crossfade": 6
+  },
+  "village": {
+   "file": "village-1b7b20965853.mp3",
+   "parts": [
+    "village-1b7b20965853.1.mp3",
+    "village-1b7b20965853.2.mp3"
+   ],
+   "seconds": 135.855,
+   "crossfade": 6
+  },
+  "forest": {
+   "file": "forest-bacf59670624.mp3",
+   "parts": [
+    "forest-bacf59670624.1.mp3",
+    "forest-bacf59670624.2.mp3",
+    "forest-bacf59670624.3.mp3"
+   ],
+   "seconds": 192.644,
+   "crossfade": 6
+  },
+  "battle": {
+   "file": "battle-663b0c3b0033.mp3",
+   "parts": [
+    "battle-663b0c3b0033.1.mp3",
+    "battle-663b0c3b0033.2.mp3",
+    "battle-663b0c3b0033.3.mp3"
+   ],
+   "seconds": 197.501,
+   "crossfade": 6
+  },
+  "boss": {
+   "file": "boss-e78602f78a89.mp3",
+   "parts": [
+    "boss-e78602f78a89.1.mp3",
+    "boss-e78602f78a89.2.mp3"
+   ],
+   "seconds": 129.898,
+   "crossfade": 6
+  },
+  "haven": {
+   "file": "haven-88124ebac4e2.mp3",
+   "parts": [
+    "haven-88124ebac4e2.1.mp3",
+    "haven-88124ebac4e2.2.mp3",
+    "haven-88124ebac4e2.3.mp3"
+   ],
+   "seconds": 187.049,
+   "crossfade": 6
+  },
+  "nawia": {
+   "file": "nawia-214884e26edc.mp3",
+   "parts": [
+    "nawia-214884e26edc.1.mp3",
+    "nawia-214884e26edc.2.mp3",
+    "nawia-214884e26edc.3.mp3",
+    "nawia-214884e26edc.4.mp3"
+   ],
+   "seconds": 223.625,
+   "crossfade": 6
+  },
+  "marsh": {
+   "file": "marsh-9a677b07e78d.mp3",
+   "parts": [
+    "marsh-9a677b07e78d.1.mp3",
+    "marsh-9a677b07e78d.2.mp3",
+    "marsh-9a677b07e78d.3.mp3"
+   ],
+   "seconds": 177.906,
+   "crossfade": 6
+  },
+  "bagna-amb": {
+   "file": "bagna-amb-1449f731bb92.mp3",
+   "seconds": 60
   }
  }
 }

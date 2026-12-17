@@ -9,13 +9,21 @@ import soundJson from "../../content/sound.json";
 
 type Layer = "music" | "ambience";
 type Want = { music?: string; ambience?: string };
-type Manifest = { format: number; tracks: Record<string, { file: string; seconds: number }> };
-type Playing = { id: string; source: AudioBufferSourceNode; gain: GainNode };
+/** A long song is split into parts (pushes over ~1 MB fail); `crossfade` loops it by blending its end into its start. */
+type ManifestEntry = { file: string; parts?: string[]; seconds: number; crossfade?: number };
+type Manifest = { format: number; tracks: Record<string, ManifestEntry> };
+type Loaded = { buffer: AudioBuffer; seconds: number; crossfade: number };
+/** What plays on a layer: one source, or (crossfade loops) the current pass, replaced each time round. */
+type Voice = { source: AudioBufferSourceNode; gain: GainNode };
+type Playing = Voice & { id: string; timer?: ReturnType<typeof setTimeout>; tail?: Voice };
+export type Moment = "campfire" | "nawia";
 
 export type SoundContent = {
   tracks: Record<string, { kind: "music" | "ambience" }>;
   maps: Record<string, Want>;
   battle: { default: string; enemies: Record<string, string> };
+  /** Music for something that happens on top of the map; ambience goes quiet meanwhile. */
+  moments: Partial<Record<Moment, string>>;
   volume: { music: number; ambience: number; duck: number };
   labels: { volume: string };
 };
@@ -47,8 +55,10 @@ class SoundDirector {
   private master?: GainNode;
   private buses = new Map<Layer, GainNode>();
   private playing = new Map<Layer, Playing>();
-  private want: Want = {};
-  private beforeBattle?: Want;
+  /** What the map wants; a battle's music, then a moment's, plays over it (ambience stops meanwhile). */
+  private mapWant: Want = {};
+  private battleMusic?: string;
+  private momentMusic?: string;
   private buffers = new Map<string, Promise<AudioBuffer | undefined>>();
   private manifest?: Promise<Manifest | undefined>;
   private speaking = new Set<symbol>();
@@ -77,23 +87,36 @@ class SoundDirector {
     this.apply();
   }
 
-  /** What the current place wants to hear; crossfades if it differs from what plays. */
+  private get want(): Want {
+    const music = this.momentMusic ?? this.battleMusic;
+    return music ? { music } : this.mapWant;
+  }
+
+  /** What the current place wants to hear; crossfades if it differs from what plays. A new map ends any moment. */
   setScene(want: Want): void {
-    if (this.beforeBattle) this.beforeBattle = want; // a map change during a battle applies afterwards
-    else this.want = want;
+    this.mapWant = want;
+    this.momentMusic = undefined;
     this.apply();
   }
 
   enterBattle(enemyId: string): void {
-    this.beforeBattle ??= this.want;
-    this.want = { music: battleTrack(enemyId) };
+    this.battleMusic = battleTrack(enemyId);
     this.apply();
   }
 
   leaveBattle(): void {
-    if (!this.beforeBattle) return;
-    this.want = this.beforeBattle;
-    this.beforeBattle = undefined;
+    this.battleMusic = undefined;
+    this.apply();
+  }
+
+  /** A moment (a kapliczka talk, the Nawia trial) plays its own music until leaveMoment() or the next map. */
+  enterMoment(moment: Moment): void {
+    this.momentMusic = soundContent.moments[moment];
+    this.apply();
+  }
+
+  leaveMoment(): void {
+    this.momentMusic = undefined;
     this.apply();
   }
 
@@ -161,28 +184,54 @@ class SoundDirector {
     if (current?.id === id) return;
     if (current) {
       this.playing.delete(layer);
-      current.gain.gain.setTargetAtTime(0, context.currentTime, FADE_OUT / 3);
-      current.source.stop(context.currentTime + FADE_OUT * 2);
+      clearTimeout(current.timer);
+      for (const voice of [current, current.tail]) if (voice) fadeOut(voice, context.currentTime);
     }
     if (!id) return;
     const loaded = await this.load(id);
     // The scene may have moved on while the file loaded.
     if (!loaded || this.want[layer] !== id || this.playing.get(layer)) return;
+    this.startPass(layer, id, loaded, context.currentTime, FADE_IN);
+  }
+
+  /**
+   * Starts the track at `when`, fading in over `fadeIn`. A plain loop repeats seamlessly; a song with a
+   * crossfade plays once, and `crossfade` seconds before its end the next pass starts and the two blend.
+   */
+  private startPass(layer: Layer, id: string, loaded: Loaded, when: number, fadeIn: number, tail?: Voice): void {
+    const context = this.context!;
     const gain = context.createGain();
-    gain.gain.value = 0;
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(1, when + fadeIn);
     gain.connect(this.buses.get(layer)!);
     const source = context.createBufferSource();
     source.buffer = loaded.buffer;
-    source.loop = true;
-    // The manifest's length cuts the encoder's padding at the end, so the loop has no gap.
-    source.loopEnd = Math.min(loaded.seconds, loaded.buffer.duration);
+    const length = Math.min(loaded.seconds, loaded.buffer.duration);
     source.connect(gain);
-    source.start();
-    gain.gain.setTargetAtTime(1, context.currentTime, FADE_IN / 3);
-    this.playing.set(layer, { id, source, gain });
+    const playing: Playing = { id, source, gain, tail };
+    if (!loaded.crossfade) {
+      source.loop = true;
+      // The manifest's length cuts the encoder's padding at the end, so the loop has no gap.
+      source.loopEnd = length;
+      source.start(when);
+    } else {
+      const fade = Math.min(loaded.crossfade, length / 3);
+      const next = when + length - fade;
+      source.start(when);
+      source.stop(when + length);
+      gain.gain.setValueAtTime(1, next);
+      gain.gain.linearRampToValueAtTime(0, when + length);
+      // Schedule the next pass a little ahead of time, at an exact time on the audio clock.
+      playing.timer = setTimeout(() => {
+        if (this.playing.get(layer) !== playing) return;
+        this.playing.delete(layer);
+        this.startPass(layer, id, loaded, next, fade, { source, gain });
+      }, Math.max(0, (next - context.currentTime - 1) * 1000));
+    }
+    this.playing.set(layer, playing);
   }
 
-  private async load(id: string): Promise<{ buffer: AudioBuffer; seconds: number } | undefined> {
+  private async load(id: string): Promise<Loaded | undefined> {
     this.manifest ??= fetch(`${MUSIC_DIR}manifest.json`)
       .then((response) => (response.ok ? (response.json() as Promise<Manifest>) : undefined))
       .catch(() => undefined);
@@ -190,14 +239,39 @@ class SoundDirector {
     if (!entry || !this.context) return undefined; // not rendered yet: play nothing
     const context = this.context;
     if (!this.buffers.has(id)) {
-      this.buffers.set(id, fetch(`${MUSIC_DIR}${entry.file}`)
-        .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(response.statusText))))
-        .then((bytes) => context.decodeAudioData(bytes))
+      this.buffers.set(id, Promise.all((entry.parts ?? [entry.file]).map((name) => fetch(`${MUSIC_DIR}${name}`)
+        .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(response.statusText))))))
+        .then((parts) => context.decodeAudioData(joinBytes(parts)))
         .catch(() => undefined));
     }
     const buffer = await this.buffers.get(id);
-    return buffer ? { buffer, seconds: entry.seconds } : undefined;
+    return buffer ? { buffer, seconds: entry.seconds, crossfade: entry.crossfade ?? 0 } : undefined;
   }
+}
+
+/** Fades a voice out from `now` and stops it, whatever was scheduled on it. */
+function fadeOut(voice: Voice, now: number): void {
+  const param = voice.gain.gain;
+  if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
+  else param.cancelScheduledValues(now);
+  param.setTargetAtTime(0, now, FADE_OUT / 3);
+  try {
+    voice.source.stop(now + FADE_OUT * 2);
+  } catch {
+    // already stopped
+  }
+}
+
+/** The parts of a split MP3 are consecutive bytes of one file. */
+export function joinBytes(parts: ArrayBuffer[]): ArrayBuffer {
+  if (parts.length === 1) return parts[0];
+  const joined = new Uint8Array(parts.reduce((sum, part) => sum + part.byteLength, 0));
+  let at = 0;
+  for (const part of parts) {
+    joined.set(new Uint8Array(part), at);
+    at += part.byteLength;
+  }
+  return joined.buffer;
 }
 
 export const sound = new SoundDirector();

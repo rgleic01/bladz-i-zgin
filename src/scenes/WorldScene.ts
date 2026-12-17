@@ -228,6 +228,7 @@ export class WorldScene extends Phaser.Scene {
           cost.scattered > 0 ? deathNote(toll.labels.scattered, { gold: cost.scattered }) : "",
           deathNote(toll.labels.mapReset),
         ];
+        sound.leaveMoment();
         this.respawn(notes.filter(Boolean).join(" "));
       };
       // Nawia: Weles tests your listening, starting with words you recently missed.
@@ -273,6 +274,7 @@ export class WorldScene extends Phaser.Scene {
           this.scene.launch(SceneKey.WelesBargain, { ...offer, returnTo: SceneKey.World });
         },
       };
+      sound.enterMoment("nawia");
       this.scene.launch(SceneKey.Trial, { ...trial, returnTo: SceneKey.World });
     });
 
@@ -392,6 +394,7 @@ export class WorldScene extends Phaser.Scene {
     gameStore.update((state) => markOffered(state));
     const name = companionById.get(talk.companion)?.name ?? talk.companion;
     const onDone = ({ completed, passed }: { completed: boolean; passed: boolean }): void => {
+      sound.leaveMoment();
       if (!completed) return; // closed early: it comes back at a later rest
       let outcome: TalkOutcome = { trust: 0, unlocked: [] };
       gameStore.update((state) => {
@@ -409,6 +412,7 @@ export class WorldScene extends Phaser.Scene {
     };
     const form = talkForm(gameStore.state, talk);
     const common = { speaker: name, oneTry: true, onDone, returnTo: SceneKey.World };
+    sound.enterMoment("campfire");
     this.time.delayedCall(400, () =>
       this.scene.launch(
         SceneKey.QuestPanel,
