@@ -1,7 +1,8 @@
 import { recordAnswer } from "../progression/answerLog";
 import { NoPolishVoiceError, speak, stopSpeaking } from "../audio/speech";
 import type { GlossaryEntry } from "../challenge/content";
-import type { Question, Reading, VoicedLine } from "../quests/content";
+import type { ChoiceOption, Question, Reading, VoicedLine } from "../quests/content";
+import { normalise } from "../side/listening";
 import { burnCandle, playbackLabels, revealCost, showTextLabel, SLOW_RATE } from "../progression/candles";
 import { gameStore } from "../state/store";
 import { shuffle } from "../ui/html";
@@ -18,6 +19,8 @@ export type QuestPanelResult = {
   passed: boolean;
   /** The player revealed a hidden transcript without paying a candle (costs the perfect bonus). */
   revealed: boolean;
+  /** Choice steps: the option picked. */
+  choice?: string;
 };
 
 export type QuestPanelData = PanelStartData & {
@@ -37,10 +40,18 @@ export type QuestPanelData = PanelStartData & {
   /** No "try again" after a miss (campfire talks: a missed talk comes back at a later rest). */
   oneTry?: boolean;
   glossary?: GlossaryEntry[];
+  /** Dictation step: each of `lines` is played and typed in turn; `pass` must be right. */
+  dictation?: { accept?: Record<string, string[]>; pass: number };
+  /** Choice step: after the lines, the player picks one (closing the panel picks nothing). */
+  choices?: ChoiceOption[];
   onDone: (result: QuestPanelResult) => void;
 };
 
-type Phase = { kind: "intro" } | { kind: "question"; index: number; picked?: string; options: string[] } | { kind: "result" };
+type Phase =
+  | { kind: "intro" }
+  | { kind: "question"; index: number; picked?: string; options: string[] }
+  | { kind: "dictate"; index: number; typed: string; checked?: boolean; right?: boolean }
+  | { kind: "result" };
 
 const RATE = 0.95;
 
@@ -77,7 +88,8 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     super.create(data);
     const glossary = this.glossary();
     if (glossary.length) recordSeen(gameStore, glossaryLemmas(glossary));
-    void this.playLines();
+    if (data.dictation) this.goToDictation(0);
+    else void this.playLines();
     this.events.once("shutdown", () => {
       this.playToken += 1;
       stopSpeaking();
@@ -101,13 +113,14 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     return this.revealed && !this.revealPaid;
   }
 
-  private async playLines(rate = RATE): Promise<void> {
-    const lines = this.startData.lines ?? [];
+  private async playLines(rate = RATE, only?: number): Promise<void> {
+    const all = this.startData.lines ?? [];
+    const lines = only === undefined ? all : all.slice(only, only + 1);
     const token = ++this.playToken;
     stopSpeaking();
     for (let i = 0; i < lines.length; i += 1) {
       if (token !== this.playToken) return;
-      this.playing = i;
+      this.playing = only ?? i;
       this.rerender();
       try {
         await speak(lines[i].text, { rate, voice: lines[i].voice });
@@ -120,10 +133,10 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     this.rerender();
   }
 
-  private finish(passed: boolean): void {
+  private finish(passed: boolean, choice?: string): void {
     this.finished = true;
     const onDone = this.startData.onDone;
-    const result = { completed: true, passed, revealed: this.unpaidReveal() };
+    const result = { completed: true, passed, revealed: this.unpaidReveal(), choice };
     this.close();
     onDone(result);
   }
@@ -139,6 +152,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
 
     if (this.phase.kind === "intro") this.renderIntro(panel);
     else if (this.phase.kind === "question") this.renderQuestion(panel, this.phase);
+    else if (this.phase.kind === "dictate") this.renderDictation(panel, this.phase);
     else this.renderResult(panel);
 
     if (this.voiceMessage) panel.append(el("p", "quest-voice-note", this.voiceMessage));
@@ -169,12 +183,23 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
 
     const buttons = el("div", "button-row");
     const questions = this.questions();
-    buttons.append(
-      actionButton(questions.length ? labels.toQuestions : labels.next, () => {
-        if (questions.length) this.goToQuestion(0);
-        else this.finish(true);
-      }),
-    );
+    if (data.choices) {
+      const options = el("div", "answers quest-choices");
+      for (const option of data.choices) {
+        const button = actionButton(option.text, () => this.finish(true, option.id));
+        button.className = "answer";
+        button.title = option.en;
+        options.append(button);
+      }
+      panel.append(options);
+    } else {
+      buttons.append(
+        actionButton(questions.length ? labels.toQuestions : labels.next, () => {
+          if (questions.length) this.goToQuestion(0);
+          else this.finish(true);
+        }),
+      );
+    }
     if (lines.length) buttons.append(...this.playButtons());
     if (lines.length && !this.revealed) {
       const cost = this.revealCost();
@@ -274,10 +299,115 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     this.rerender();
   }
 
+  // ---- dictation ----------------------------------------------------------------
+
+  private goToDictation(index: number): void {
+    this.phase = { kind: "dictate", index, typed: "" };
+    this.rerender();
+    void this.playLines(RATE, index);
+  }
+
+  /** One line at a time: listen, type, check; then the correct text and what was typed. */
+  private renderDictation(panel: HTMLElement, phase: Extract<Phase, { kind: "dictate" }>): void {
+    const labels = worldContent.dialogue;
+    const trial = worldContent.trial;
+    const lines = this.startData.lines ?? [];
+    const line = lines[phase.index];
+    panel.append(
+      el("p", "meta", labels.question.replace("{n}", String(phase.index + 1)).replace("{total}", String(lines.length))),
+      el("h3", "quest-prompt", trial.prompts.dictation),
+      el("p", "quest-hint", trial.promptsEn.dictation),
+    );
+    if (!phase.checked) {
+      panel.append(this.dictationField(phase));
+    } else {
+      panel.append(
+        el("p", `quest-feedback ${phase.right ? "good" : "bad"}`, phase.right ? labels.correct : labels.wrong),
+        el("p", "quest-line", line.text),
+        el("p", "quest-hint", line.en),
+        el("p", "trial-typed", trial.typed.replace("{answer}", phase.typed)),
+      );
+    }
+    const buttons = el("div", "button-row");
+    if (phase.checked) {
+      buttons.append(
+        actionButton(labels.next, () => {
+          if (phase.index + 1 < lines.length) this.goToDictation(phase.index + 1);
+          else {
+            this.phase = { kind: "result" };
+            this.rerender();
+          }
+        }),
+      );
+    }
+    buttons.append(
+      actionButton(labels.replay, () => void this.playLines(RATE, phase.index), { secondary: true }),
+      actionButton(playbackLabels.slow, () => void this.playLines(SLOW_RATE, phase.index), { secondary: true }),
+    );
+    panel.append(buttons);
+  }
+
+  private checkDictation(phase: Extract<Phase, { kind: "dictate" }>): void {
+    if (phase.checked) return;
+    const line = (this.startData.lines ?? [])[phase.index];
+    const typed = normalise(phase.typed);
+    const accepted = [line.text, ...(this.startData.dictation?.accept?.[line.id] ?? [])];
+    phase.right = typed.length > 0 && accepted.some((answer) => normalise(answer) === typed);
+    phase.checked = true;
+    if (phase.right) this.score += 1;
+    recordAnswer(gameStore, "listen", phase.right);
+    this.rerender();
+  }
+
+  /** A text field (Enter checks), buttons for the Polish letters, and a check button. */
+  private dictationField(phase: Extract<Phase, { kind: "dictate" }>): HTMLElement {
+    const labels = worldContent.trial;
+    const wrap = el("div", "trial-dictation");
+    const input = el("input", "trial-dictation-input");
+    input.type = "text";
+    input.value = phase.typed;
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.lang = "pl";
+    input.setAttribute("aria-label", labels.prompts.dictation);
+    const submit = () => this.checkDictation(phase);
+    input.addEventListener("input", () => {
+      phase.typed = input.value;
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submit();
+      }
+    });
+    const letters = el("div", "trial-letters");
+    for (const letter of labels.letters) {
+      const button = actionButton(letter, () => {
+        const start = input.selectionStart ?? input.value.length;
+        const end = input.selectionEnd ?? start;
+        input.setRangeText(letter, start, end, "end");
+        phase.typed = input.value;
+        input.focus();
+      }, { secondary: true });
+      button.classList.add("trial-letter");
+      button.addEventListener("mousedown", (event) => event.preventDefault());
+      letters.append(button);
+    }
+    const row = el("div", "button-row");
+    row.append(actionButton(labels.check, submit));
+    wrap.append(input, letters, row);
+    requestAnimationFrame(() => {
+      if (!input.isConnected || document.activeElement === input || document.activeElement?.tagName === "BUTTON") return;
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    });
+    return wrap;
+  }
+
   private renderResult(panel: HTMLElement): void {
     const labels = worldContent.dialogue;
-    const total = this.questions().length;
-    const needed = this.startData.pass ?? total;
+    const total = this.startData.dictation ? (this.startData.lines ?? []).length : this.questions().length;
+    const needed = this.startData.dictation?.pass ?? this.startData.pass ?? total;
     const passed = this.score >= needed;
     panel.append(
       el("p", "quest-score", labels.score.replace("{score}", String(this.score)).replace("{total}", String(total))),
@@ -290,6 +420,10 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
       buttons.append(
         actionButton(labels.tryAgain, () => {
           this.score = 0;
+          if (this.startData.dictation) {
+            this.goToDictation(0);
+            return;
+          }
           this.phase = { kind: "intro" };
           this.rerender();
           void this.playLines();

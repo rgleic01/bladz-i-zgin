@@ -41,7 +41,7 @@
   "side": {
     "noticeBoards": [
       { "area": 1, "map": "village", "x": 17, "y": 13, "afterQuest": "a1-q2" },
-      { "area": 2, "map": "bagna", "x": 31, "y": 7 }
+      { "area": 2, "map": "bagna", "x": 31, "y": 7, "afterQuest": "a2-q1" }
     ],
     "boardTitle": "Tablica ogłoszeń",
     "boardEmpty": "Na tablicy nie ma nic nowego.",
@@ -107,7 +107,9 @@
       "listen": "Słuchanie: {npc}",
       "directions": "Wskazówki: {npc}",
       "read": "Czytanie: {title}",
-      "pickup": "Poszukiwania"
+      "pickup": "Poszukiwania",
+      "dictation": "Dyktando",
+      "choice": "Wybór"
     }
   },
   "quests": {

@@ -1,0 +1,3147 @@
+{
+  "_notes": [
+    "Area 2 „Bagna” (B1+) story quests. Schema: content/area1/README.md and SIDE.md („Story variants”), plus two new step kinds (dictation, choice) and a new read-step field (readingId), described below. Map key: bagna; tiles (x, y) from content/maps/README.md and scripts/maps/layouts.py (BAGNA).",
+    "Story: the player follows Jan's trail from the hamlet back to the kapliczka and along the water (a2-q1: Jan's three bark notes, in order), finds him mute in the reeds by the pool (a2-q2, Jan joins), fetches a widow's eel trap (a2-q3), learns how the hamlet loses its dead's names (a2-q4), writes down the drowned girl's message (a2-q5, dictation), opens the Wodnik's pots after the boss (a2-q6, choice 2) and gets Jan's bark „Szukają ciebie.” (a2-q7, the act ending).",
+    "Order: a2-q1 → a2-q2 (started by a2-q1) → a2-q3 and a2-q4 (both need a2-q2; the fetch quest a2-q3 is optional) → a2-q5 (needs a2-q4) → a2-q6 (needs a2-q5 and flag a2-wodnik-defeated; the Wodnik can be beaten earlier, the pots wait) → a2-q7 (started by a2-q6).",
+    "Timeline (continues Area 1): Jan left the village on Tuesday at dawn; two days ago at dawn Tadek saw him at the marsh kapliczka (note 1); the next day he wrote note 2 on the north shore; last night he saw the player's fire, knocked three times on the hamlet's piles, cut three notches and wrote note 3; today he hides in the reeds by the pool.",
+    "Variants: only the fetch/task quests vary. a2-q3: 3 variants (directions target, lines, glossary; the return step's lines). a2-q4: 3 variants of its two listening steps (lines, questions, glossary); story facts are the same in all. a2-q1, a2-q2, a2-q5, a2-q6, a2-q7 are main story and fixed.",
+    "Questions: answers[0] is correct (the panel shuffles). Answer-language ramp as in the brief: the easiest question of each listening step is in simple Polish (lang pl), the rest in English.",
+    "Read steps with readingId (a2-q1 note-1/2/3): the step's `reading` is a full copy of that reading from content/area2/readings.json (a2-r-note-01…03), so it matches the read-step schema. Code: treat the readings.json entries as the source, mark them where: \"quest\" (not chest loot), and don't pay the reading's own reward on top of the quest's. Read spots can be visible (a strip of bark); only directions targets are hidden.",
+    "New step kind \"dictation\" (a2-q5 message): {id, kind, npc|at, lines (2–4 voiced lines, 4–10 words each), accept {lineId: [other correct spellings]}, pass}. Each line is played (replay allowed) and typed; capitals and punctuation don't count, diacritics do.",
+    "New step kind \"choice\" (a2-q6 last-pot): {id, kind, npc|at, lines, options [{id, text, en, flag, after}]}. Play the lines, show the two options, set the chosen flag (a2-jan-voice or a2-children-names), play that option's `after` lines. Only one can ever be chosen; save straight away.",
+    "Talk-step narration: unvoiced text shown after the lines (a2-q2 home: Jan writes JAN and KASIA?; a2-q4 report; a2-q5 ask: Jan hands over bark and charcoal; a2-q7 farewell: „Szukają ciebie.”, the act's last beat).",
+    "Flags set: a2-jan-joined (a2-q2 done: also call joinParty(save, \"jan\")), a2-girl-message (a2-q5 done), a2-jan-voice / a2-children-names (a2-q6 choice), a2-pots-opened (a2-q6 done), a2-act-done (a2-q7 done). Flags read: a2-wodnik-defeated (set by the boss fight; a2-q6 needs it).",
+    "Relic gauntlet: content/area2/relic.json requires.flags should be [\"a2-jan-joined\"] (Jan in the party before the peat pits and the shore; stage 3 is past the Wodnik anyway). Notice board: content/world.json side.noticeBoards for area 2 at (31,7) with afterQuest \"a2-q1\".",
+    "Jan: no NPC entry (he is a companion, content/companions.json). Show him only at a2-q2's directions target (38, 9–10) while that step is active; on interact he follows the player; on a2-q2 completion he joins. He never speaks a line, except the two in a2-q6's jan-voice option (voice \"man\"). After a2-jan-voice his campfire talks can become listening (WORLD_PLAN §4.2): content/campfire.json `when` flags.",
+    "Pots: the Wodnik's pots stand at (37,16), (42,16) and (41,17). After the boss, keep them whole until a2-q6 starts; the step pots cracks them; the last pot (41,17) stays until the choice. Suggest moving Ignacy onto the boardwalk next to the pots, (39,16), once a2-wodnik-defeated is set.",
+    "Enemies near the trail: note 2 (24,17) is 6 tiles from the topielica (30,16) and 10 from the błotnik (14,17); the hero is still alone in a2-q1, so move them if that's too close. a2-q3 variant 2 sends the player towards the topielica on purpose (Jan is in the party by then).",
+    "„Szukają ciebie.” appears only in a2-q7's narration (and in the proposed item kora-jana). „pan, który nie umiera” and the drowned elder's line appear only in a2-q6 step pots, once each. The Wodnik's defeatLine (round 9) shouldn't repeat them.",
+    "Names. New: Tadek (Benedykt's grandson), Łucja (eel-fisher's widow), her husband Walenty and daughter Stefcia, Ignacy (boardwalk keeper), his bride Zuzanna, the drowned children Basia, Kazio, Tereska, Romek, Michałek, Ola (and Stefcia). Reused, same people as in readings.json: Benedykt (elder), Teodor and Leon (watchmen), Bronisław (lost last autumn), Paweł and his nameless brother (chronicle), Urszula (smokehouse). Checked against Area 1, the prolog, the Area 2 banks and readings: no clashes.",
+    "Rewards: 285 grosze and 385 XP over 7 quests (Area 1: 145 / 195 over 5), plus perfect bonuses in a2-q1 and a2-q3, 2 smoked eels, 2 candles and Jan's bark.",
+    "Lines are reviewed: false. Uncertain Polish is marked in each line's _note.",
+    "[Code session] a2-q2's onComplete has joinParty [\"jan\"]: Jan joins the hero's party. Not done yet: Jan's sprite at the reeds target, the pots cracking, Ignacy moving by the pots, a2-q1 starting on entering the yard (Benedykt stands where the path arrives instead)."
+  ],
+  "proposedItems": {
+    "_note": "Items these quests hand out that are not in content/items.json yet. Names are Polish UI text.",
+    "items": [
+      {
+        "id": "wiecierz",
+        "name": "Więcierz Łucji",
+        "kind": "quest",
+        "_design": "a2-q3: picked up at the directions target, handed back to Łucja. Not sellable."
+      },
+      {
+        "id": "wedzony-wegorz",
+        "name": "Wędzony węgorz",
+        "kind": "consumable",
+        "price": 12,
+        "_design": "Heals a little, like suszone-grzyby. 12 gr matches the smoked-eel price on a2-r-notice-01."
+      },
+      {
+        "id": "kora-jana",
+        "name": "Kora od Jana",
+        "kind": "quest",
+        "_design": "a2-q7 reward: Jan's bark. Re-readable from the inventory like list-jana; shows „Szukają ciebie.” Not sellable."
+      }
+    ]
+  },
+  "quests": [
+    {
+      "id": "a2-q1",
+      "title": "Ślady we mgle",
+      "titleEn": "Tracks in the mist",
+      "giver": "benedykt",
+      "taskType": "directions",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "Starts on arrival in the stilt hamlet. The elder Benedykt sends the stranger to his grandson Tadek, who saw a big wet man with an axe at the kapliczka two days ago, hiding something behind the stone figure. Spoken directions lead back west to the figure, where Jan's first bark note is (a2-r-note-01: east, along the water). The second note waits on the lake's north shore (a2-r-note-02), the third on the lone willow below the huts (a2-r-note-03: three notches on the posts, I'm close). Teaches: motion prepositions + case (do drogi, przez most, na drugą stronę, za figurą), po lewej stronie, the conditional (sam bym nie poszedł).",
+      "requires": {
+        "quests": [],
+        "flags": []
+      },
+      "_note": "Main story: no variants. The quest starts the first time the player steps into the hamlet yard (y 6, x 24–36), or when he talks to Benedykt.",
+      "steps": [
+        {
+          "id": "arrival",
+          "kind": "talk",
+          "npc": "benedykt",
+          "lines": [
+            {
+              "id": "a2-q1-01",
+              "voice": "old-man",
+              "text": "Stój. Obcy? Od strony lasu nikt do nas nie przychodzi, odkąd przyszła mgła.",
+              "en": "Stop. A stranger? Nobody comes to us from the forest side, not since the mist came.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q1-02",
+              "voice": "old-man",
+              "text": "Jestem Benedykt, starszy tej osady. Jeśli kogoś szukasz, to źle trafiłeś. Tutaj ludzie częściej się gubią, niż się odnajdują.",
+              "en": "I'm Benedykt, the elder of this hamlet. If you're looking for someone, you've come to the wrong place. Here people get lost more often than they turn up.",
+              "_note": "Same Benedykt who signs the notices (a2-r-notice-01, -06). „źle trafiłeś”: masculine, fine from Area 2 on.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q1-03",
+              "voice": "old-man",
+              "text": "Chociaż… Mój wnuk Tadek mówi, że widział kogoś we mgle. Obcego, takiego jak ty. Porozmawiaj z nim, tylko nie wierz we wszystko, co mówią dzieci.",
+              "en": "Although… My grandson Tadek says he saw someone in the mist. A stranger, like you. Talk to him, just don't believe everything children say.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Od strony lasu",
+              "base": "od strony (+ gen.)",
+              "english": "from the direction of (the forest)"
+            },
+            {
+              "form": "źle trafiłeś",
+              "base": "źle trafić",
+              "english": "to come to the wrong place"
+            },
+            {
+              "form": "się gubią",
+              "base": "gubić się",
+              "english": "to get lost"
+            },
+            {
+              "form": "się odnajdują",
+              "base": "odnajdywać / odnaleźć",
+              "english": "to find (again); with się: to be found, turn up"
+            },
+            {
+              "form": "wnuk",
+              "base": "wnuk",
+              "english": "grandson"
+            },
+            {
+              "form": "we mgle",
+              "base": "mgła",
+              "english": "in the mist (we + locative)"
+            }
+          ]
+        },
+        {
+          "id": "boy",
+          "kind": "directions",
+          "npc": "tadek",
+          "lines": [
+            {
+              "id": "a2-q1-04",
+              "voice": "child",
+              "text": "Dziadek co rano posyła mnie do kapliczki, żebym zapalił świece. Przedwczoraj o świcie ktoś już tam był.",
+              "en": "Every morning Grandpa sends me to the shrine to light the candles. The day before yesterday at dawn, someone was already there.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q1-05",
+              "voice": "child",
+              "text": "Duży, mokry, z siekierą za pasem. Klęczał przy kamiennej figurze i coś za nią chował. Kiedy mnie zobaczył, nic nie powiedział, tylko odszedł we mgłę.",
+              "en": "Big, wet, with an axe in his belt. He was kneeling by the stone figure and hiding something behind it. When he saw me, he didn't say anything, he just walked off into the mist.",
+              "_note": "Tadek saw Jan two days ago; the listening banks only have rumours of him, and Tadek doesn't know his name either.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q1-06",
+              "voice": "child",
+              "text": "Zejdź do drogi i przejdź przez most na drugą stronę kanału. Potem idź dalej na zachód, aż do ścieżki, która skręca na północ. Kapliczka stoi po lewej stronie tej ścieżki.",
+              "en": "Go down to the road and cross the bridge to the other side of the channel. Then keep going west, as far as the path that turns north. The shrine stands on the left of that path.",
+              "_note": "Map check: the road (y14–15) runs west from the bridge (21–22,14–15) to x11–12, where the path turns north to the west entrance (y6). Walking north, the stone figure (8,10) is on the left (west). Correct.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q1-07",
+              "voice": "child",
+              "text": "Przy świecach nic nie zostawił. Schował to z tyłu, za figurą, od północnej strony. Sam bym tam nie poszedł, ale ty jesteś dorosły.",
+              "en": "He didn't leave anything by the candles. He hid it at the back, behind the figure, on the north side. I wouldn't go there on my own, but you're a grown-up.",
+              "_note": "Map check: candles at (7,10) and (9,10), the shrine's front (save point) at (8,11); behind the figure, north side = (8,9), grass. Correct.",
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "bagna",
+            "x": 8,
+            "y": 9,
+            "w": 1,
+            "h": 1,
+            "interact": true,
+            "description": "Behind the stone figure (8,10), on its north side: a strip of birch bark pushed into a crack in the stone. Not marked in the world. Reaching it opens step note-1 at the same tile."
+          },
+          "wrongTargets": [
+            {
+              "map": "bagna",
+              "x": 7,
+              "y": 10,
+              "feedback": "A candle stub in old wax, nothing else. Didn't he say not by the candles? Replay his directions?"
+            },
+            {
+              "map": "bagna",
+              "x": 9,
+              "y": 10,
+              "feedback": "The other candle. Nothing here. Where did he say to look? Replay his directions?"
+            },
+            {
+              "map": "bagna",
+              "x": 8,
+              "y": 11,
+              "feedback": "The front of the shrine: wax and a dry flower. He said behind the figure. Replay his directions?"
+            },
+            {
+              "map": "bagna",
+              "x": 17,
+              "y": 9,
+              "feedback": "A dead tree, empty. Was the shrine on the left of the path or on the right? Replay his directions?"
+            }
+          ],
+          "glossary": [
+            {
+              "form": "posyła",
+              "base": "posyłać / posłać",
+              "english": "to send"
+            },
+            {
+              "form": "zapalił świece",
+              "base": "zapalić świecę",
+              "english": "to light a candle"
+            },
+            {
+              "form": "Przedwczoraj",
+              "base": "przedwczoraj",
+              "english": "the day before yesterday"
+            },
+            {
+              "form": "o świcie",
+              "base": "świt",
+              "english": "at dawn"
+            },
+            {
+              "form": "z siekierą za pasem",
+              "base": "za pasem",
+              "english": "(with an axe) in one's belt"
+            },
+            {
+              "form": "Klęczał",
+              "base": "klęczeć",
+              "english": "to kneel"
+            },
+            {
+              "form": "chował",
+              "base": "chować / schować",
+              "english": "to hide"
+            },
+            {
+              "form": "odszedł we mgłę",
+              "base": "odejść",
+              "english": "to walk off (into the mist)"
+            },
+            {
+              "form": "przez most",
+              "base": "przez (+ acc.)",
+              "english": "across, over (the bridge)"
+            },
+            {
+              "form": "na drugą stronę",
+              "base": "na drugą stronę",
+              "english": "to the other side"
+            },
+            {
+              "form": "skręca",
+              "base": "skręcać / skręcić",
+              "english": "to turn"
+            },
+            {
+              "form": "po lewej stronie",
+              "base": "po lewej stronie",
+              "english": "on the left"
+            },
+            {
+              "form": "z tyłu",
+              "base": "z tyłu",
+              "english": "at the back"
+            },
+            {
+              "form": "Sam bym tam nie poszedł",
+              "base": "pójść (conditional)",
+              "english": "I wouldn't go there on my own"
+            },
+            {
+              "form": "dorosły",
+              "base": "dorosły",
+              "english": "grown-up, adult"
+            }
+          ]
+        },
+        {
+          "id": "note-1",
+          "kind": "read",
+          "at": {
+            "map": "bagna",
+            "x": 8,
+            "y": 9,
+            "object": "a strip of birch bark pushed into a crack at the back of the stone figure"
+          },
+          "readingId": "a2-r-note-01",
+          "pass": 3,
+          "reading": {
+            "title": "Kora brzozy (1)",
+            "level": "B1+",
+            "text": "Kto to znajdzie, niech wie: jestem Jan, drwal z wioski za lasem. Nie mogę mówić. Mgła zabrała mi głos. Piszę, póki jeszcze pamiętam litery. Idę na wschód, wzdłuż wody, bo tam ktoś woła. Kasiu, jeśli to kiedyś przeczytasz: żyję.",
+            "en": "Whoever finds this, let them know: I am Jan, a woodcutter from the village beyond the forest. I can't speak. The mist took my voice. I'm writing while I still remember the letters. I'm going east, along the water, because someone is calling there. Kasia, if you ever read this: I'm alive.",
+            "glossary": [
+              {
+                "form": "zabrała",
+                "base": "zabierać / zabrać",
+                "english": "to take (away)"
+              },
+              {
+                "form": "póki",
+                "base": "póki",
+                "english": "while, as long as"
+              },
+              {
+                "form": "litery",
+                "base": "litera",
+                "english": "letter (of the alphabet)"
+              },
+              {
+                "form": "wzdłuż",
+                "base": "wzdłuż",
+                "english": "along"
+              },
+              {
+                "form": "przeczytasz",
+                "base": "czytać / przeczytać",
+                "english": "to read"
+              }
+            ],
+            "questions": [
+              {
+                "id": "a2-r-note-01-q1",
+                "lang": "pl",
+                "prompt": "Dlaczego Jan pisze, zamiast mówić?",
+                "answers": [
+                  "Bo mgła zabrała mu głos.",
+                  "Bo nikogo nie ma w pobliżu.",
+                  "Bo boi się, że ktoś go usłyszy.",
+                  "Bo jest chory na gardło."
+                ],
+                "explanation": "„Nie mogę mówić. Mgła zabrała mi głos.”",
+                "keyPhrase": "Mgła zabrała mi głos"
+              },
+              {
+                "id": "a2-r-note-01-q2",
+                "lang": "pl",
+                "prompt": "Czego boi się Jan?",
+                "answers": [
+                  "Że zapomni, jak się pisze.",
+                  "Że zgubi korę z listem.",
+                  "Że nikt nie znajdzie jego listu.",
+                  "Że Kasia się na niego gniewa."
+                ],
+                "explanation": "„Piszę, póki jeszcze pamiętam litery”: he writes while he still can, because he fears losing the letters too.",
+                "keyPhrase": "póki jeszcze pamiętam litery"
+              },
+              {
+                "id": "a2-r-note-01-q3",
+                "lang": "pl",
+                "prompt": "Dokąd idzie Jan?",
+                "answers": [
+                  "Na wschód, wzdłuż wody.",
+                  "Na zachód, do wioski.",
+                  "Na wschód, przez las.",
+                  "Na wyspę, do kaplicy."
+                ],
+                "explanation": "„Idę na wschód, wzdłuż wody.”",
+                "keyPhrase": "Idę na wschód, wzdłuż wody"
+              },
+              {
+                "id": "a2-r-note-01-q4",
+                "lang": "pl",
+                "prompt": "Dlaczego Jan idzie w tę stronę?",
+                "answers": [
+                  "Bo ktoś go tam woła.",
+                  "Bo tam jest droga do domu.",
+                  "Bo tam nie ma mgły.",
+                  "Bo tam czeka na niego Kasia."
+                ],
+                "explanation": "„…bo tam ktoś woła.” Who is calling, he doesn't say.",
+                "keyPhrase": "bo tam ktoś woła"
+              }
+            ]
+          }
+        },
+        {
+          "id": "note-2",
+          "kind": "read",
+          "at": {
+            "map": "bagna",
+            "x": 24,
+            "y": 17,
+            "object": "birch bark tied to a reed stalk at the lake's edge, north shore"
+          },
+          "readingId": "a2-r-note-02",
+          "pass": 3,
+          "reading": {
+            "title": "Kora brzozy (2)",
+            "level": "B1+",
+            "text": "Drugi dzień. Coraz trudniej. Wczoraj chciałem napisać słowo na to, co świeci nad wodą w nocy, i nie umiałem. Wiem, jak wygląda. Nie wiem, jak się nazywa. Rano zapomniałem, jak się mówi na… to, w czym się pływa. Zapisuję słowa na korze, żeby zostały. Woda. Kasia. Dom. Siekiera. Chleb.",
+            "en": "The second day. Harder and harder. Yesterday I wanted to write the word for the thing that shines over the water at night, and I couldn't. I know what it looks like. I don't know what it's called. This morning I forgot what you call… the thing you sail in. I'm writing words down on the bark, so that they stay. Water. Kasia. Home. Axe. Bread.",
+            "glossary": [
+              {
+                "form": "Coraz trudniej",
+                "base": "coraz trudniej",
+                "english": "harder and harder"
+              },
+              {
+                "form": "świeci",
+                "base": "świecić",
+                "english": "to shine, glow"
+              },
+              {
+                "form": "się nazywa",
+                "base": "nazywać się",
+                "english": "to be called"
+              },
+              {
+                "form": "korze",
+                "base": "kora",
+                "english": "bark"
+              },
+              {
+                "form": "zostały",
+                "base": "zostawać / zostać",
+                "english": "to stay, remain"
+              },
+              {
+                "form": "Siekiera",
+                "base": "siekiera",
+                "english": "axe"
+              }
+            ],
+            "questions": [
+              {
+                "id": "a2-r-note-02-q1",
+                "lang": "en",
+                "prompt": "What is happening to Jan?",
+                "answers": [
+                  "He is losing words, one by one",
+                  "He is losing his sight in the mist",
+                  "He has forgotten the way home",
+                  "He can no longer write at all"
+                ],
+                "explanation": "He can't find the word for the lights, then for a boat: the mist is taking his words. He can still write, as the note shows.",
+                "keyPhrase": "Coraz trudniej"
+              },
+              {
+                "id": "a2-r-note-02-q2",
+                "lang": "en",
+                "prompt": "Which word couldn't he find yesterday?",
+                "answers": [
+                  "The word for the lights over the water at night",
+                  "The word for a boat",
+                  "His wife's name",
+                  "The word for water"
+                ],
+                "explanation": "„Słowo na to, co świeci nad wodą w nocy”: the wisps (ogniki). The boat word went this morning; „Woda” and „Kasia” are still on his list.",
+                "keyPhrase": "to, co świeci nad wodą w nocy"
+              },
+              {
+                "id": "a2-r-note-02-q3",
+                "lang": "en",
+                "prompt": "Why does he write a list of words at the end?",
+                "answers": [
+                  "To keep them, so they aren't taken too",
+                  "To teach them to whoever finds the bark",
+                  "To list the things he needs",
+                  "To practise his handwriting"
+                ],
+                "explanation": "„Zapisuję słowa na korze, żeby zostały”: so that these words stay with him.",
+                "keyPhrase": "żeby zostały"
+              },
+              {
+                "id": "a2-r-note-02-q4",
+                "lang": "en",
+                "prompt": "What did he forget this morning?",
+                "answers": [
+                  "The word for what you sail in",
+                  "How to write his wife's name",
+                  "The way back to the village",
+                  "What the lights look like"
+                ],
+                "explanation": "„Rano zapomniałem, jak się mówi na… to, w czym się pływa”: a boat. He still knows what the lights look like („Wiem, jak wygląda”).",
+                "keyPhrase": "to, w czym się pływa"
+              }
+            ]
+          }
+        },
+        {
+          "id": "note-3",
+          "kind": "read",
+          "at": {
+            "map": "bagna",
+            "x": 26,
+            "y": 10,
+            "object": "birch bark wedged into the trunk of the lone willow below the huts"
+          },
+          "readingId": "a2-r-note-03",
+          "pass": 3,
+          "reading": {
+            "title": "Kora brzozy (3)",
+            "level": "B1+",
+            "text": "Ty, który idziesz moim śladem: widziałem wczoraj w nocy twoje ognisko. Chciałem krzyczeć, ale z ust nie wyszło nic. Nie idź za światłem nad wodą. Nie odpowiadaj, kiedy woła cię znajomy głos. Na palach zostawiam trzy nacięcia. Idź za nimi. Jestem blisko.",
+            "en": "You who are following my trail: last night I saw your fire. I wanted to shout, but nothing came out of my mouth. Don't follow the light over the water. Don't answer when a familiar voice calls you. I'm leaving three notches on the posts. Follow them. I'm close.",
+            "glossary": [
+              {
+                "form": "śladem",
+                "base": "ślad",
+                "english": "trail, track"
+              },
+              {
+                "form": "ognisko",
+                "base": "ognisko",
+                "english": "(camp)fire"
+              },
+              {
+                "form": "ust",
+                "base": "usta",
+                "english": "mouth"
+              },
+              {
+                "form": "znajomy",
+                "base": "znajomy",
+                "english": "familiar"
+              },
+              {
+                "form": "nacięcia",
+                "base": "nacięcie",
+                "english": "notch, cut"
+              },
+              {
+                "form": "blisko",
+                "base": "blisko",
+                "english": "close, near"
+              }
+            ],
+            "questions": [
+              {
+                "id": "a2-r-note-03-q1",
+                "lang": "en",
+                "prompt": "Why didn't Jan call out when he saw the fire?",
+                "answers": [
+                  "No sound would come out of his mouth",
+                  "He was afraid of the stranger",
+                  "He thought it was a wisp",
+                  "He was too far away to be heard"
+                ],
+                "explanation": "„Chciałem krzyczeć, ale z ust nie wyszło nic”: he tried, but had no voice.",
+                "keyPhrase": "z ust nie wyszło nic"
+              },
+              {
+                "id": "a2-r-note-03-q2",
+                "lang": "en",
+                "prompt": "What should the reader do, according to the note?",
+                "answers": [
+                  "Follow the three notches on the posts",
+                  "Follow the light over the water",
+                  "Answer only voices he knows",
+                  "Wait by the fire for Jan"
+                ],
+                "explanation": "„Na palach zostawiam trzy nacięcia. Idź za nimi.”",
+                "keyPhrase": "Idź za nimi"
+              },
+              {
+                "id": "a2-r-note-03-q3",
+                "lang": "en",
+                "prompt": "Which warning does Jan give?",
+                "answers": [
+                  "Don't answer even a familiar voice",
+                  "Don't light fires at night",
+                  "Don't cut notches in the posts",
+                  "Don't stay near the posts"
+                ],
+                "explanation": "„Nie odpowiadaj, kiedy woła cię znajomy głos.” He also warns against following the light.",
+                "keyPhrase": "woła cię znajomy głos"
+              },
+              {
+                "id": "a2-r-note-03-q4",
+                "lang": "en",
+                "prompt": "What does „Jestem blisko” tell the reader?",
+                "answers": [
+                  "That Jan is not far away",
+                  "That Jan is about to leave the marsh",
+                  "That Jan is close to the village",
+                  "That the lights are close to Jan"
+                ],
+                "explanation": "„Jestem blisko”: I'm close. Following the notches should lead to him.",
+                "keyPhrase": "Jestem blisko"
+              }
+            ]
+          }
+        }
+      ],
+      "rewards": {
+        "money": 30,
+        "xp": 40,
+        "items": []
+      },
+      "perfectBonus": {
+        "money": 10,
+        "xp": 12,
+        "_note": "No wrong target and no transcript in step boy."
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "a2-q2"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a2-q2",
+      "title": "Trzy nacięcia",
+      "titleEn": "Three notches",
+      "giver": "teodor",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "Finding Jan. The night watchman Teodor heard three knocks on the piles last night: the right knock for one of their own coming home in the mist. He answered twice, as custom says, but nobody came to the fire and nobody spoke. In the morning: three fresh notches on three piles, going east, too big for a knife. Listen, then follow his directions round the little pool to the tall reeds where Jan is hiding. Back in the hamlet, Benedykt takes him in; Jan writes his name on bark, and Kasia's with a question mark, and joins the party.",
+      "requires": {
+        "quests": [
+          "a2-q1"
+        ],
+        "flags": []
+      },
+      "_note": "Main story: no variants. Started by a2-q1's onComplete. On completion: set a2-jan-joined and call joinParty(save, \"jan\") (src/party/campfire.ts).",
+      "steps": [
+        {
+          "id": "watch",
+          "kind": "listen",
+          "npc": "teodor",
+          "lines": [
+            {
+              "id": "a2-q2-01",
+              "voice": "guard",
+              "text": "Ty czytasz te kawałki kory, co? Ja nie umiem czytać, ale coś ci powiem. Wczoraj w nocy, kiedy pilnowałem ognia, ktoś zapukał w pal pod chatą.",
+              "en": "You read those bits of bark, eh? I can't read, but I'll tell you something. Last night, while I was minding the fire, someone knocked on the pile under the hut.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q2-02",
+              "voice": "guard",
+              "text": "Trzy razy, tak jak puka swój, kiedy wraca we mgle. Odpowiedziałem dwa razy, jak każe zwyczaj, i czekałem. Nikt nie podszedł do ognia i nikt się nie odezwał.",
+              "en": "Three times, the way one of us knocks when he comes back in the mist. I answered twice, as custom says, and waited. Nobody came up to the fire, and nobody said a word.",
+              "_note": "The knock code (three knocks, two in answer) is the one in a2-r-notice-02 and the banks.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q2-03",
+              "voice": "guard",
+              "text": "Gdyby to był topielec, zapukałby tylko raz. Tak mówią starzy. A ten pukał dobrze, tylko nic nie mówił.",
+              "en": "If it had been a drowned man, he'd have knocked only once. That's what the old folk say. But this one knocked right, he just didn't say anything.",
+              "_note": "Invented folklore, extending notice-02 (an answer of one knock means: don't go near).",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q2-04",
+              "voice": "guard",
+              "text": "Rano znalazłem trzy świeże nacięcia, na trzech palach, jedno za drugim, w stronę wschodu. Ktoś je zrobił siekierą. Za duże na nóż.",
+              "en": "In the morning I found three fresh notches, on three piles, one after another, towards the east. Someone made them with an axe. Too big for a knife.",
+              "_note": "Pays off note 3 („Na palach zostawiam trzy nacięcia”). Code: three notched piles along the yard's east end would be a nice touch.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "kawałki kory",
+              "base": "kawałek kory",
+              "english": "a piece of bark"
+            },
+            {
+              "form": "pilnowałem",
+              "base": "pilnować",
+              "english": "to watch over, mind"
+            },
+            {
+              "form": "zapukał w pal",
+              "base": "pukać / zapukać w (+ acc.)",
+              "english": "to knock on (a pile)"
+            },
+            {
+              "form": "jak każe zwyczaj",
+              "base": "zwyczaj",
+              "english": "as custom says"
+            },
+            {
+              "form": "się nie odezwał",
+              "base": "odzywać się / odezwać się",
+              "english": "to say something, speak up"
+            },
+            {
+              "form": "topielec",
+              "base": "topielec",
+              "english": "a drowned man (as a ghost)"
+            },
+            {
+              "form": "zapukałby",
+              "base": "zapukać (conditional)",
+              "english": "he would have knocked"
+            },
+            {
+              "form": "nacięcia",
+              "base": "nacięcie",
+              "english": "notch, cut"
+            },
+            {
+              "form": "jedno za drugim",
+              "base": "jeden za drugim",
+              "english": "one after another"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a2-q2-qa",
+              "lang": "pl",
+              "prompt": "Co Teodor zrobił, kiedy usłyszał pukanie?",
+              "answers": [
+                "Zapukał dwa razy i czekał.",
+                "Zapukał trzy razy i poszedł zobaczyć.",
+                "Zawołał, kto tam jest.",
+                "Obudził sąsiadów."
+              ],
+              "explanation": "„Odpowiedziałem dwa razy, jak każe zwyczaj, i czekałem” = he answered with two knocks, as custom says, and waited.",
+              "keyPhrase": "Odpowiedziałem dwa razy"
+            },
+            {
+              "id": "a2-q2-qb",
+              "lang": "en",
+              "prompt": "Why does Teodor think the knocker wasn't a drowned man?",
+              "answers": [
+                "A drowned man would have knocked only once",
+                "A drowned man can't knock on wood",
+                "A drowned man would have spoken to him",
+                "The knocking came from the forest side"
+              ],
+              "explanation": "„Gdyby to był topielec, zapukałby tylko raz” = if it had been a drowned man, he would have knocked only once (conditional). This one knocked three times, the right way.",
+              "keyPhrase": "zapukałby tylko raz"
+            },
+            {
+              "id": "a2-q2-qc",
+              "lang": "en",
+              "prompt": "What was strange about the visitor?",
+              "answers": [
+                "He knocked the right way but never said a word",
+                "He knocked only once and then left",
+                "He came to the fire but wouldn't sit down",
+                "He answered Teodor's knocks with his own"
+              ],
+              "explanation": "„A ten pukał dobrze, tylko nic nie mówił” = this one knocked right, he just said nothing. And „Nikt nie podszedł do ognia”: nobody came to the fire.",
+              "keyPhrase": "tylko nic nie mówił"
+            },
+            {
+              "id": "a2-q2-qd",
+              "lang": "en",
+              "prompt": "What did Teodor find in the morning?",
+              "answers": [
+                "Three axe notches on three piles, going east",
+                "Three knife marks on the pile under the hut",
+                "Wet footprints going east from the fire",
+                "A piece of bark stuck to a pile"
+              ],
+              "explanation": "„Trzy świeże nacięcia, na trzech palach, jedno za drugim, w stronę wschodu”, made with an axe: „Za duże na nóż”.",
+              "keyPhrase": "na trzech palach, jedno za drugim"
+            }
+          ],
+          "pass": 3
+        },
+        {
+          "id": "reeds",
+          "kind": "directions",
+          "npc": "teodor",
+          "lines": [
+            {
+              "id": "a2-q2-05",
+              "voice": "guard",
+              "text": "Nacięcia prowadzą na wschód. Idź po deskach wzdłuż chat, aż do końca osady.",
+              "en": "The notches lead east. Walk along the planks past the huts, to the end of the hamlet.",
+              "_note": "Map check: the yard (y6) runs east to x36.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q2-06",
+              "voice": "guard",
+              "text": "Potem zejdź w dół, do sadzawki. Tylko nie podchodź do niej od strony drogi. Przy suchym drzewie siedzi w wodzie coś starego i nie lubi gości.",
+              "en": "Then go down to the pool. Just don't come at it from the road side. By the dead tree something old sits in the water, and it doesn't like visitors.",
+              "_note": "Map check: the pool (34–37, 8–11); the dead tree (35,13) and the stary utopiec (33,12) are on its south side, towards the road (y14–15). Correct.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q2-07",
+              "voice": "guard",
+              "text": "Obejdź sadzawkę od północy i stań po drugiej stronie, w wysokich trzcinach. Gdybym ja musiał się schować, schowałbym się właśnie tam.",
+              "en": "Go round the pool on the north side and stand on the far side, in the tall reeds. If I had to hide, that's exactly where I'd hide.",
+              "_note": "Map check: coming from the yard's east end (36,6), the north side is y7, the far side is the east bank, x38. Correct.",
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "bagna",
+            "x": 38,
+            "y": 9,
+            "w": 1,
+            "h": 2,
+            "interact": true,
+            "description": "The tall reeds on the east bank of the pool (38, 9–10). Jan crouches here, soaked, the axe across his knees. Code: show Jan (sprite from companions.json) here while a2-q2 is at this step; interacting makes him stand up and follow the player back to Benedykt (step home)."
+          },
+          "wrongTargets": [
+            {
+              "map": "bagna",
+              "x": 33,
+              "y": 9,
+              "feedback": "The west bank of the pool: trampled reeds, nobody. Teodor said the far side. Replay his directions?"
+            },
+            {
+              "map": "bagna",
+              "x": 36,
+              "y": 12,
+              "feedback": "The south bank, by the dead tree, where something old sits in the water. Didn't he warn you off this side? Replay his directions?"
+            },
+            {
+              "map": "bagna",
+              "x": 41,
+              "y": 7,
+              "feedback": "Open meadow, no reeds. You've gone past the pool. Replay his directions?"
+            }
+          ],
+          "glossary": [
+            {
+              "form": "prowadzą",
+              "base": "prowadzić",
+              "english": "to lead"
+            },
+            {
+              "form": "po deskach",
+              "base": "deska",
+              "english": "along the planks (po + locative)"
+            },
+            {
+              "form": "wzdłuż chat",
+              "base": "wzdłuż (+ gen.)",
+              "english": "along (the huts)"
+            },
+            {
+              "form": "do sadzawki",
+              "base": "sadzawka",
+              "english": "(to) the pool"
+            },
+            {
+              "form": "od strony drogi",
+              "base": "od strony (+ gen.)",
+              "english": "from the road side"
+            },
+            {
+              "form": "gości",
+              "base": "gość",
+              "english": "guest, visitor"
+            },
+            {
+              "form": "Obejdź",
+              "base": "obchodzić / obejść",
+              "english": "to go round"
+            },
+            {
+              "form": "od północy",
+              "base": "od północy",
+              "english": "on the north side"
+            },
+            {
+              "form": "trzcinach",
+              "base": "trzcina",
+              "english": "reed"
+            },
+            {
+              "form": "schowałbym się",
+              "base": "schować się (conditional)",
+              "english": "I would hide"
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "kind": "talk",
+          "npc": "benedykt",
+          "lines": [
+            {
+              "id": "a2-q2-08",
+              "voice": "old-man",
+              "text": "Więc to ty pukałeś w nasze pale. Siadaj przy ogniu, człowieku. U nas zupa jest dla każdego, kto puka trzy razy.",
+              "en": "So it was you knocking on our piles. Sit down by the fire, man. Here the soup is for anyone who knocks three times.",
+              "_note": "Said to Jan, not to the player.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q2-09",
+              "voice": "old-man",
+              "text": "Ani słowa… Mgła zabrała mu głos, tak jak innym zabiera imiona. Widziałem już takich. Patrzą, kiwają głową i nic.",
+              "en": "Not a word… The mist took his voice, the way it takes names from others. I've seen men like that before. They look at you, they nod, and nothing.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q2-10",
+              "voice": "old-man",
+              "text": "Weź go ze sobą, obcy. Sam na bagnach długo nie pociągniesz, a on ma siekierę i silne ręce.",
+              "en": "Take him with you, stranger. On your own you won't last long in the marshes, and he has an axe and strong arms.",
+              "_note": "„długo nie pociągniesz” (colloquial: you won't last long). I believe it's natural spoken Polish; please check. Plainer alternative: „długo nie przetrwasz”.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Mężczyzna z siekierą wyjmuje zza pazuchy kawałek kory i węgiel. Pisze powoli, dużymi literami: JAN. Potem dopisuje jeszcze jedno słowo, KASIA, ze znakiem zapytania, i długo na ciebie patrzy.",
+          "narrationEn": "The man with the axe takes a piece of bark and a stick of charcoal from inside his coat. He writes slowly, in big letters: JAN. Then he adds one more word, KASIA, with a question mark, and looks at you for a long time.",
+          "_note": "Jan never speaks: he writes, nods, points. „KASIA?” is his question about his wife; the player can't answer (silent protagonist).",
+          "glossary": [
+            {
+              "form": "pukałeś",
+              "base": "pukać",
+              "english": "to knock"
+            },
+            {
+              "form": "Siadaj",
+              "base": "siadać / usiąść",
+              "english": "to sit down"
+            },
+            {
+              "form": "zabrała",
+              "base": "zabierać / zabrać",
+              "english": "to take (away)"
+            },
+            {
+              "form": "kiwają głową",
+              "base": "kiwać głową",
+              "english": "to nod"
+            },
+            {
+              "form": "długo nie pociągniesz",
+              "base": "długo nie pociągnąć",
+              "english": "(colloquial) not to last long"
+            },
+            {
+              "form": "silne ręce",
+              "base": "silny",
+              "english": "strong (arms)"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 35,
+        "xp": 45,
+        "items": []
+      },
+      "onComplete": {
+        "setFlags": [
+          "a2-jan-joined"
+        ],
+        "startQuests": [],
+        "joinParty": [
+          "jan"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a2-q3",
+      "title": "Więcierz Łucji",
+      "titleEn": "Łucja's eel trap",
+      "giver": "lucja",
+      "taskType": "directions",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "Fetch quest, 3 variants. Łucja, an eel-fisher's widow, has one trap she hasn't dared go to since the mist thickened. Spoken directions to it (variant 0: the little pond below the kapliczka path; 1: the channel behind the first hut; 2: the lake shore below the hamlet, near the willow where something swims); bring it back. Story facts in every variant: her husband Walenty drowned in the mist two winters ago; she sets the traps herself now. Teaches: motion prepositions + case, left/right from the walker's point of view, the perfective future (przyniesiesz, dojdziesz).",
+      "requires": {
+        "quests": [
+          "a2-q2"
+        ],
+        "flags": []
+      },
+      "_note": "Jan is in the party by now, so variant 2 may send the player past the topielica (30,16) on purpose.",
+      "steps": [
+        {
+          "id": "trap",
+          "kind": "directions",
+          "npc": "lucja",
+          "lines": [
+            {
+              "id": "a2-q3-01",
+              "voice": "woman",
+              "text": "Od kiedy mąż nie wrócił z jeziora, sama stawiam więcierze. Ale do jednego boję się iść, odkąd mgła zgęstniała. Przyniesiesz mi go?",
+              "en": "Since my husband didn't come back from the lake, I set the eel traps myself. But there's one I'm afraid to go to, since the mist got thicker. Will you bring it to me?",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q3-02",
+              "voice": "woman",
+              "text": "Zejdź do drogi, przejdź przez most i idź dalej na zachód, aż droga się skończy. Tam ścieżka skręca na północ, do kapliczki, ale ty nie skręcaj. Idź prosto w dół, do małego stawu.",
+              "en": "Go down to the road, cross the bridge and keep going west until the road ends. There the path turns north to the shrine, but don't you turn. Go straight on down, to the little pond.",
+              "_note": "Map check: the road (y14–15) ends at x11–12, where the path turns north; the pond (9–12, 16–19) lies straight south of that corner. Correct.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q3-03",
+              "voice": "woman",
+              "text": "Więcierz leży po drugiej stronie stawu, na południowym brzegu, przywiązany do kołka. Nie szukaj go przy drodze. Tam są tylko moje stare sieci.",
+              "en": "The trap is on the far side of the pond, on the south bank, tied to a peg. Don't look for it by the road. There are only my old nets there.",
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "bagna",
+            "x": 11,
+            "y": 20,
+            "w": 1,
+            "h": 1,
+            "interact": true,
+            "description": "South bank of the little pond (11,20), the far side seen from the road corner.",
+            "givesItem": "wiecierz"
+          },
+          "wrongTargets": [
+            {
+              "map": "bagna",
+              "x": 13,
+              "y": 17,
+              "feedback": "The near bank, by the road: old torn nets, nothing else. She said the far side. Replay her directions?"
+            },
+            {
+              "map": "bagna",
+              "x": 8,
+              "y": 11,
+              "feedback": "The shrine. Didn't she say not to turn north? Replay her directions?"
+            },
+            {
+              "map": "bagna",
+              "x": 8,
+              "y": 21,
+              "feedback": "A dead tree, south-west of the pond. Too far: the trap is on the pond's own bank. Replay her directions?"
+            }
+          ],
+          "glossary": [
+            {
+              "form": "stawiam więcierze",
+              "base": "stawiać więcierz",
+              "english": "to set an eel trap"
+            },
+            {
+              "form": "zgęstniała",
+              "base": "gęstnieć / zgęstnieć",
+              "english": "to thicken"
+            },
+            {
+              "form": "Przyniesiesz",
+              "base": "przynosić / przynieść",
+              "english": "to bring"
+            },
+            {
+              "form": "aż droga się skończy",
+              "base": "skończyć się",
+              "english": "until (the road) ends"
+            },
+            {
+              "form": "nie skręcaj",
+              "base": "skręcać / skręcić",
+              "english": "to turn"
+            },
+            {
+              "form": "stawu",
+              "base": "staw",
+              "english": "pond"
+            },
+            {
+              "form": "po drugiej stronie",
+              "base": "po drugiej stronie",
+              "english": "on the other side"
+            },
+            {
+              "form": "przywiązany do kołka",
+              "base": "kołek",
+              "english": "tied to a peg"
+            },
+            {
+              "form": "sieci",
+              "base": "sieć",
+              "english": "net"
+            }
+          ],
+          "variants": [
+            {
+              "lines": [
+                {
+                  "id": "a2-q3-01-v1",
+                  "voice": "woman",
+                  "text": "Mąż zawsze mówił, że najlepsze węgorze są w kanale. Dlatego jeden więcierz postawiłam tam, ale odkąd przyszła mgła, nie chodzę tam sama. Przyniesiesz mi go?",
+                  "en": "My husband always said the best eels are in the channel. That's why I set one trap there, but since the mist came I don't go there alone. Will you bring it to me?",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q3-02-v1",
+                  "voice": "woman",
+                  "text": "Nie musisz schodzić do drogi. Wyjdź z osady na zachód, aż do kanału, i idź jego brzegiem na północ, za pierwszą chatą.",
+                  "en": "You don't need to go down to the road. Leave the hamlet heading west, as far as the channel, and follow its bank north, behind the first hut.",
+                  "_note": "Map check: the yard (y6) starts at x24; x23 is a strip of grass on the channel's east bank, running north behind (west of) hut 1 (x24–28, y2–5). Correct.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q3-03-v1",
+                  "voice": "woman",
+                  "text": "Idź do samego końca, tam, gdzie kanał ginie w trzcinach. Więcierz wisi na palu tuż przy wodzie. Nie przechodź na drugi brzeg, bo tam nic nie ma.",
+                  "en": "Go right to the end, where the channel disappears into the reeds. The trap hangs on a post right by the water. Don't cross to the other bank, there's nothing there.",
+                  "reviewed": false
+                }
+              ],
+              "target": {
+                "map": "bagna",
+                "x": 23,
+                "y": 2,
+                "w": 1,
+                "h": 1,
+                "interact": true,
+                "description": "North end of the grass strip between the channel and hut 1 (23,2).",
+                "givesItem": "wiecierz"
+              },
+              "wrongTargets": [
+                {
+                  "map": "bagna",
+                  "x": 23,
+                  "y": 5,
+                  "feedback": "Halfway along the hut wall: nothing on these posts. She said right to the end. Replay her directions?"
+                },
+                {
+                  "map": "bagna",
+                  "x": 38,
+                  "y": 3,
+                  "feedback": "Behind the eastern hut. Did she say west or east? Replay her directions?"
+                },
+                {
+                  "map": "bagna",
+                  "x": 20,
+                  "y": 5,
+                  "feedback": "The far bank of the channel. She said there's nothing there. Replay her directions?"
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "węgorze",
+                  "base": "węgorz",
+                  "english": "eel"
+                },
+                {
+                  "form": "postawiłam",
+                  "base": "stawiać / postawić",
+                  "english": "to set, put"
+                },
+                {
+                  "form": "schodzić do drogi",
+                  "base": "schodzić / zejść",
+                  "english": "to go down (to the road)"
+                },
+                {
+                  "form": "Wyjdź z osady",
+                  "base": "wyjść z (+ gen.)",
+                  "english": "to leave, go out of (the hamlet)"
+                },
+                {
+                  "form": "brzegiem",
+                  "base": "brzeg",
+                  "english": "along the bank (instrumental of route)"
+                },
+                {
+                  "form": "za pierwszą chatą",
+                  "base": "za (+ instr.)",
+                  "english": "behind (the first hut)"
+                },
+                {
+                  "form": "do samego końca",
+                  "base": "do samego końca",
+                  "english": "right to the end"
+                },
+                {
+                  "form": "ginie",
+                  "base": "ginąć",
+                  "english": "to vanish (here)"
+                },
+                {
+                  "form": "wisi",
+                  "base": "wisieć",
+                  "english": "to hang"
+                },
+                {
+                  "form": "tuż przy wodzie",
+                  "base": "tuż przy",
+                  "english": "right by (the water)"
+                },
+                {
+                  "form": "Nie przechodź na drugi brzeg",
+                  "base": "przechodzić na (+ acc.)",
+                  "english": "to cross to (the other bank)"
+                }
+              ],
+              "reviewed": false
+            },
+            {
+              "lines": [
+                {
+                  "id": "a2-q3-01-v2",
+                  "voice": "woman",
+                  "text": "Ostatni więcierz męża jeszcze stoi w jeziorze. Nie chcę, żeby zgnił w wodzie, a sama boję się tam schodzić. Przyniesiesz mi go?",
+                  "en": "My husband's last trap is still standing in the lake. I don't want it to rot in the water, but I'm afraid to go down there on my own. Will you bring it to me?",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q3-02-v2",
+                  "voice": "woman",
+                  "text": "Zejdź ścieżką z osady do drogi. Przejdź przez drogę i idź dalej prosto na południe, aż do jeziora.",
+                  "en": "Go down the path from the hamlet to the road. Cross the road and keep going straight south, all the way to the lake.",
+                  "_note": "Map check: the hamlet path (x28–29, y7–13) meets the road (y14–15); straight on south, the lake's north shore is at y17. Correct.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q3-03-v2",
+                  "voice": "woman",
+                  "text": "Kiedy dojdziesz do wody, skręć w prawo i zrób kilka kroków brzegiem. Więcierz stoi w trzcinach, przy pierwszym kołku. W lewo nie chodź: tam, pod wierzbą, coś pływa przy brzegu.",
+                  "en": "When you reach the water, turn right and take a few steps along the shore. The trap is in the reeds, by the first peg. Don't go left: there, under the willow, something swims by the bank.",
+                  "_note": "Map check: facing south at the shore (28–29,17), right = west, so (26,17); left = east, towards the willow (31,17) and the topielica (30,16). Correct.",
+                  "reviewed": false
+                }
+              ],
+              "target": {
+                "map": "bagna",
+                "x": 26,
+                "y": 17,
+                "w": 1,
+                "h": 1,
+                "interact": true,
+                "description": "Lake's north shore, a few steps west of where the hamlet path reaches the water (26,17).",
+                "givesItem": "wiecierz"
+              },
+              "wrongTargets": [
+                {
+                  "map": "bagna",
+                  "x": 32,
+                  "y": 17,
+                  "feedback": "Past the willow, where something moves in the water. She told you not to go left. Replay her directions?"
+                },
+                {
+                  "map": "bagna",
+                  "x": 21,
+                  "y": 17,
+                  "feedback": "Opposite the bridge: too far, just a stick in the mud. A few steps, she said. Replay her directions?"
+                },
+                {
+                  "map": "bagna",
+                  "x": 28,
+                  "y": 12,
+                  "feedback": "Still on the path above the road. The trap is down at the lake. Replay her directions?"
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "zgnił",
+                  "base": "gnić / zgnić",
+                  "english": "to rot"
+                },
+                {
+                  "form": "schodzić",
+                  "base": "schodzić / zejść",
+                  "english": "to go down"
+                },
+                {
+                  "form": "Zejdź ścieżką",
+                  "base": "ścieżka",
+                  "english": "go down (by) the path (instrumental of route)"
+                },
+                {
+                  "form": "Przejdź przez drogę",
+                  "base": "przejść przez (+ acc.)",
+                  "english": "to cross (the road)"
+                },
+                {
+                  "form": "prosto na południe",
+                  "base": "na południe",
+                  "english": "straight south"
+                },
+                {
+                  "form": "dojdziesz do wody",
+                  "base": "dojść do (+ gen.)",
+                  "english": "to reach (the water)"
+                },
+                {
+                  "form": "skręć w prawo",
+                  "base": "skręcić w prawo",
+                  "english": "to turn right"
+                },
+                {
+                  "form": "brzegiem",
+                  "base": "brzeg",
+                  "english": "along the shore (instrumental of route)"
+                },
+                {
+                  "form": "kołku",
+                  "base": "kołek",
+                  "english": "peg"
+                },
+                {
+                  "form": "pod wierzbą",
+                  "base": "wierzba",
+                  "english": "under the willow"
+                },
+                {
+                  "form": "pływa",
+                  "base": "pływać",
+                  "english": "to swim"
+                }
+              ],
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "return",
+          "kind": "talk",
+          "npc": "lucja",
+          "takesItem": "wiecierz",
+          "lines": [
+            {
+              "id": "a2-q3-04",
+              "voice": "woman",
+              "text": "Dziękuję. Dwa węgorze, i to jakie tłuste! Te zaniosę do wędzarni, a ty weź wędzone, z wczoraj.",
+              "en": "Thank you. Two eels, and fat ones too! I'll take these to the smokehouse, and you take the smoked ones, from yesterday.",
+              "_note": "The smokehouse is Urszula's (a2-r-notice-03).",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q3-05",
+              "voice": "woman",
+              "text": "Mąż mówił, że węgorz czuje mgłę. Kiedy mgła gęstnieje, węgorze idą na dno i czekają. Mądrzejsze od ludzi.",
+              "en": "My husband used to say an eel can feel the mist. When the mist thickens, the eels go to the bottom and wait. Wiser than people.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "tłuste",
+              "base": "tłusty",
+              "english": "fat"
+            },
+            {
+              "form": "zaniosę",
+              "base": "zanosić / zanieść",
+              "english": "to take (somewhere)"
+            },
+            {
+              "form": "do wędzarni",
+              "base": "wędzarnia",
+              "english": "smokehouse"
+            },
+            {
+              "form": "wędzone",
+              "base": "wędzony",
+              "english": "smoked"
+            },
+            {
+              "form": "gęstnieje",
+              "base": "gęstnieć / zgęstnieć",
+              "english": "to thicken"
+            },
+            {
+              "form": "na dno",
+              "base": "dno",
+              "english": "(to) the bottom"
+            },
+            {
+              "form": "Mądrzejsze",
+              "base": "mądry",
+              "english": "wiser (comparative)"
+            }
+          ],
+          "variants": [
+            {
+              "lines": [
+                {
+                  "id": "a2-q3-04-v1",
+                  "voice": "woman",
+                  "text": "Dziękuję. Pusty… Sznurek przegryziony, a sieć poszarpana. Albo wydra, albo kikimora. Leon mówi, że to dzieci, ale dzieci nie mają takich zębów.",
+                  "en": "Thank you. Empty… The string's bitten through and the net's torn. Either an otter or a kikimora. Leon says it's children, but children don't have teeth like that.",
+                  "_note": "Echoes Leon's tally (a2-r-tally-01): „Kikimora? Albo dzieci.”",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q3-05-v1",
+                  "voice": "woman",
+                  "text": "Weź te wędzone węgorze. Należą ci się, nawet jeśli więcierz był pusty.",
+                  "en": "Take these smoked eels. You've earned them, even if the trap was empty.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "Pusty",
+                  "base": "pusty",
+                  "english": "empty"
+                },
+                {
+                  "form": "przegryziony",
+                  "base": "przegryźć",
+                  "english": "bitten through"
+                },
+                {
+                  "form": "poszarpana",
+                  "base": "poszarpać",
+                  "english": "torn"
+                },
+                {
+                  "form": "wydra",
+                  "base": "wydra",
+                  "english": "otter"
+                },
+                {
+                  "form": "zębów",
+                  "base": "ząb",
+                  "english": "tooth"
+                },
+                {
+                  "form": "Należą ci się",
+                  "base": "należeć się (komuś)",
+                  "english": "to be due (to someone), to have earned"
+                }
+              ],
+              "reviewed": false
+            },
+            {
+              "lines": [
+                {
+                  "id": "a2-q3-04-v2",
+                  "voice": "woman",
+                  "text": "To jego więcierz. Poznaję po supłach, tak je wiązał tylko Walenty.",
+                  "en": "That's his trap. I know it by the knots, only Walenty tied them like that.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q3-05-v2",
+                  "voice": "woman",
+                  "text": "W środku jeden węgorz, stary i czarny jak smoła. Wypuszczę go. Weź wędzone, a tego niech woda zatrzyma.",
+                  "en": "Inside, one eel, old and black as tar. I'll let it go. Take the smoked ones, and let the water keep this one.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "Poznaję",
+                  "base": "poznawać / poznać",
+                  "english": "to recognise"
+                },
+                {
+                  "form": "supłach",
+                  "base": "supeł",
+                  "english": "knot"
+                },
+                {
+                  "form": "wiązał",
+                  "base": "wiązać",
+                  "english": "to tie"
+                },
+                {
+                  "form": "czarny jak smoła",
+                  "base": "smoła",
+                  "english": "black as tar"
+                },
+                {
+                  "form": "Wypuszczę",
+                  "base": "wypuszczać / wypuścić",
+                  "english": "to let go, release"
+                },
+                {
+                  "form": "zatrzyma",
+                  "base": "zatrzymywać / zatrzymać",
+                  "english": "to keep"
+                }
+              ],
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 35,
+        "xp": 45,
+        "items": [
+          {
+            "item": "wedzony-wegorz",
+            "count": 2
+          }
+        ]
+      },
+      "perfectBonus": {
+        "money": 12,
+        "xp": 12,
+        "_note": "No wrong target and no transcript in step trap."
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": []
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a2-q4",
+      "title": "Bezimienni",
+      "titleEn": "The nameless",
+      "giver": "benedykt",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "The hamlet's nameless dead. Since the Wodnik sat down on the chapel boardwalk, the hamlet buries its dead in the meadow, with no priest and no cross, and the names slip away: first from the board over the grave, then from the book, then from people's heads. Benedykt asks the stranger, whose words the mist hasn't taken yet, to go round and listen to what people still remember. Łucja remembers her husband Walenty but not her little daughter's name; the watchmen Teodor and Leon (overheard, two voices) remember Bronisław but not the name of Paweł's drowned brother. Benedykt writes three names and leaves two empty spaces. 3 variants of the two listening steps; the story facts stay the same in all of them.",
+      "requires": {
+        "quests": [
+          "a2-q2"
+        ],
+        "flags": []
+      },
+      "_note": "Facts used in every variant: Walenty drowned in the mist two winters ago (only the boat came back); Łucja's daughter fell off the jetty aged five, years earlier; red ribbon; her name is gone. Bronisław went down from the jetty last autumn because he heard his wife (a2-r-notice-05). The brothers Paweł and the other drowned by the traps 25 years ago; the water gave Paweł back after a week, never the other (a2-r-chronicle-01). The daughter's name (Stefcia) is only heard in a2-q6, if the player frees the children's names.",
+      "steps": [
+        {
+          "id": "task",
+          "kind": "talk",
+          "npc": "benedykt",
+          "lines": [
+            {
+              "id": "a2-q4-01",
+              "voice": "old-man",
+              "text": "Od kiedy Wodnik siedzi na pomoście, nie chowamy zmarłych na wyspie. Kopiemy groby na łące, bez księdza i bez krzyża.",
+              "en": "Since the Wodnik has been sitting on the boardwalk, we don't bury our dead on the island. We dig graves in the meadow, without a priest and without a cross.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q4-02",
+              "voice": "old-man",
+              "text": "A imiona uciekają. Najpierw znikają z deski nad grobem, potem z księgi, a w końcu z głowy. Matka zapomina syna, brat zapomina brata.",
+              "en": "And the names run away. First they vanish from the board over the grave, then from the book, and in the end from your head. A mother forgets her son, a brother forgets his brother.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q4-03",
+              "voice": "old-man",
+              "text": "Ty jesteś obcy, tobie mgła jeszcze niczego nie zabrała. Obejdź osadę i posłuchaj, co ludzie pamiętają. Potem przyjdź i powiedz mi wszystko. Zapiszę, póki jeszcze umiem.",
+              "en": "You're a stranger, the mist hasn't taken anything from you yet. Go round the hamlet and listen to what people remember. Then come and tell me everything. I'll write it down while I still can.",
+              "_note": "„tobie mgła jeszcze niczego nie zabrała”: the v1 idea that the mist can't take words a person doesn't have (WORLD_PLAN §2.2). Nothing more about the player.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "chowamy",
+              "base": "chować",
+              "english": "to bury (also: to hide)"
+            },
+            {
+              "form": "zmarłych",
+              "base": "zmarły",
+              "english": "the dead"
+            },
+            {
+              "form": "Kopiemy groby",
+              "base": "kopać grób",
+              "english": "to dig a grave"
+            },
+            {
+              "form": "księdza",
+              "base": "ksiądz",
+              "english": "priest"
+            },
+            {
+              "form": "uciekają",
+              "base": "uciekać",
+              "english": "to run away"
+            },
+            {
+              "form": "znikają",
+              "base": "znikać / zniknąć",
+              "english": "to vanish"
+            },
+            {
+              "form": "w końcu",
+              "base": "w końcu",
+              "english": "in the end"
+            },
+            {
+              "form": "zapomina",
+              "base": "zapominać / zapomnieć",
+              "english": "to forget"
+            },
+            {
+              "form": "Obejdź osadę",
+              "base": "obchodzić / obejść",
+              "english": "to go round"
+            },
+            {
+              "form": "pamiętają",
+              "base": "pamiętać",
+              "english": "to remember"
+            },
+            {
+              "form": "póki",
+              "base": "póki",
+              "english": "while, as long as"
+            }
+          ]
+        },
+        {
+          "id": "lucja",
+          "kind": "listen",
+          "npc": "lucja",
+          "lines": [
+            {
+              "id": "a2-q4-04",
+              "voice": "woman",
+              "text": "Męża pamiętam. Walenty. Wypłynął we mgle po więcierze, dwie zimy temu, i wróciła tylko łódka.",
+              "en": "My husband I remember. Walenty. He rowed out in the mist for his traps, two winters ago, and only the boat came back.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q4-05",
+              "voice": "woman",
+              "text": "Ale była jeszcze córeczka. Mała, miała pięć lat, kiedy spadła z pomostu. Pamiętam czerwoną wstążkę we włosach, pamiętam, jak się śmiała.",
+              "en": "But there was a little daughter too. Small, she was five when she fell off the jetty. I remember a red ribbon in her hair, I remember how she laughed.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q4-06",
+              "voice": "woman",
+              "text": "A imienia nie pamiętam. Własnego dziecka. Wołam ją w myślach i nic, jakby ktoś zamknął mi usta.",
+              "en": "But her name I don't remember. My own child's. I call her in my head and nothing comes, as if someone had shut my mouth.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Wypłynął",
+              "base": "wypływać / wypłynąć",
+              "english": "to sail out, row out"
+            },
+            {
+              "form": "łódka",
+              "base": "łódka",
+              "english": "small boat"
+            },
+            {
+              "form": "córeczka",
+              "base": "córka",
+              "english": "(little) daughter"
+            },
+            {
+              "form": "spadła z pomostu",
+              "base": "spaść z (+ gen.)",
+              "english": "to fall off (the jetty)"
+            },
+            {
+              "form": "wstążkę",
+              "base": "wstążka",
+              "english": "ribbon"
+            },
+            {
+              "form": "imienia",
+              "base": "imię",
+              "english": "name"
+            },
+            {
+              "form": "w myślach",
+              "base": "myśl",
+              "english": "in one's head (lit. in thoughts)"
+            },
+            {
+              "form": "usta",
+              "base": "usta",
+              "english": "mouth"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a2-q4-qa",
+              "lang": "pl",
+              "prompt": "Jak zginął mąż Łucji?",
+              "answers": [
+                "Wypłynął we mgle i nie wrócił.",
+                "Spadł z pomostu do wody.",
+                "Zachorował zimą i umarł.",
+                "Poszedł do lasu i nie wrócił."
+              ],
+              "explanation": "„Wypłynął we mgle po więcierze… i wróciła tylko łódka” = he rowed out in the mist, and only the boat came back.",
+              "keyPhrase": "wróciła tylko łódka"
+            },
+            {
+              "id": "a2-q4-qb",
+              "lang": "en",
+              "prompt": "What does Łucja still remember about her daughter?",
+              "answers": [
+                "A red ribbon in her hair and her laugh",
+                "Her name, but not her face",
+                "The song she used to sing",
+                "The day she was born"
+              ],
+              "explanation": "„Pamiętam czerwoną wstążkę we włosach, pamiętam, jak się śmiała.” The name is the thing she has lost.",
+              "keyPhrase": "czerwoną wstążkę"
+            },
+            {
+              "id": "a2-q4-qc",
+              "lang": "en",
+              "prompt": "What has Łucja lost?",
+              "answers": [
+                "Her daughter's name: she can't call it up, even in her head",
+                "Her husband's name",
+                "Her daughter's red ribbon",
+                "Her voice, like the stranger with the axe"
+              ],
+              "explanation": "„A imienia nie pamiętam. Własnego dziecka.” She calls her „w myślach” (in her head) and nothing comes.",
+              "keyPhrase": "A imienia nie pamiętam"
+            }
+          ],
+          "pass": 2,
+          "variants": [
+            {
+              "lines": [
+                {
+                  "id": "a2-q4-04-v1",
+                  "voice": "woman",
+                  "text": "Walenty, mój mąż. Jego imię mam jeszcze w głowie, bo powtarzam je co wieczór. Utonął dwie zimy temu, we mgle, przy więcierzach.",
+                  "en": "Walenty, my husband. I still have his name in my head, because I repeat it every evening. He drowned two winters ago, in the mist, by his traps.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q4-05-v1",
+                  "voice": "woman",
+                  "text": "Córeczka odeszła wcześniej. Pięć lat miała. Spadła z pomostu, kiedy łatałam sieci, a ja nawet nie usłyszałam plusku.",
+                  "en": "My little daughter went earlier. She was five. She fell off the jetty while I was mending nets, and I didn't even hear the splash.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q4-06-v1",
+                  "voice": "woman",
+                  "text": "Mam po niej czerwoną wstążkę. Trzymam ją w ręku i próbuję sobie przypomnieć jej imię. Czasem jest już blisko… i ucieka.",
+                  "en": "I have a red ribbon of hers. I hold it in my hand and try to remember her name. Sometimes it's right there… and it runs away.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "powtarzam",
+                  "base": "powtarzać / powtórzyć",
+                  "english": "to repeat"
+                },
+                {
+                  "form": "Utonął",
+                  "base": "tonąć / utonąć",
+                  "english": "to drown"
+                },
+                {
+                  "form": "odeszła",
+                  "base": "odchodzić / odejść",
+                  "english": "to go, pass away"
+                },
+                {
+                  "form": "łatałam sieci",
+                  "base": "łatać sieć",
+                  "english": "to mend a net"
+                },
+                {
+                  "form": "plusku",
+                  "base": "plusk",
+                  "english": "splash"
+                },
+                {
+                  "form": "po niej",
+                  "base": "po kimś",
+                  "english": "(left) from her, of hers"
+                },
+                {
+                  "form": "przypomnieć",
+                  "base": "przypominać sobie / przypomnieć sobie",
+                  "english": "to remember, recall"
+                },
+                {
+                  "form": "imię",
+                  "base": "imię",
+                  "english": "name"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a2-q4-qa-v1",
+                  "lang": "pl",
+                  "prompt": "Dlaczego Łucja pamięta imię męża?",
+                  "answers": [
+                    "Bo powtarza je co wieczór.",
+                    "Bo zapisała je w księdze.",
+                    "Bo mąż wrócił w łódce.",
+                    "Bo Benedykt jej je przypomina."
+                  ],
+                  "explanation": "„Jego imię mam jeszcze w głowie, bo powtarzam je co wieczór.”",
+                  "keyPhrase": "bo powtarzam je co wieczór"
+                },
+                {
+                  "id": "a2-q4-qb-v1",
+                  "lang": "en",
+                  "prompt": "What was Łucja doing when her daughter fell?",
+                  "answers": [
+                    "Mending nets, and she didn't hear a splash",
+                    "Setting eel traps on the lake",
+                    "Looking for her husband in the mist",
+                    "Smoking eels at the smokehouse"
+                  ],
+                  "explanation": "„Spadła z pomostu, kiedy łatałam sieci, a ja nawet nie usłyszałam plusku.”",
+                  "keyPhrase": "kiedy łatałam sieci"
+                },
+                {
+                  "id": "a2-q4-qc-v1",
+                  "lang": "en",
+                  "prompt": "What happens when Łucja holds the ribbon?",
+                  "answers": [
+                    "The name almost comes back, then slips away",
+                    "She remembers the name for a moment and says it",
+                    "She hears her daughter laughing",
+                    "She starts to forget her husband's name too"
+                  ],
+                  "explanation": "„Czasem jest już blisko… i ucieka” = sometimes it's close… and runs away.",
+                  "keyPhrase": "Czasem jest już blisko"
+                }
+              ],
+              "reviewed": false
+            },
+            {
+              "lines": [
+                {
+                  "id": "a2-q4-04-v2",
+                  "voice": "woman",
+                  "text": "Pytasz o naszych zmarłych? Walenty, mój mąż. Dwie zimy temu wypłynął we mgle i już go nie zobaczyłam.",
+                  "en": "You're asking about our dead? Walenty, my husband. Two winters ago he rowed out into the mist and I never saw him again.",
+                  "_note": "„Pytasz”: the silent player is asking by being there; Area 1 used the same convention.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q4-05-v2",
+                  "voice": "woman",
+                  "text": "I córeczka. Spadła z pomostu, jak miała pięć lat. Śpiewała wtedy, cały ranek śpiewała tę piosenkę o dzwonie.",
+                  "en": "And my little daughter. She fell off the jetty when she was five. She was singing that day, all morning she sang that song about the bell.",
+                  "_note": "The song is „Dzwon na dnie” (a2-r-song-01), which the hamlet's children sing.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q4-06-v2",
+                  "voice": "woman",
+                  "text": "Piosenkę pamiętam do dziś, słowo w słowo. A jej imienia nie. Powiedz mi, jaka matka zapomina imię własnego dziecka?",
+                  "en": "The song I remember to this day, word for word. But not her name. Tell me, what kind of mother forgets her own child's name?",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "zmarłych",
+                  "base": "zmarły",
+                  "english": "the dead"
+                },
+                {
+                  "form": "wypłynął",
+                  "base": "wypływać / wypłynąć",
+                  "english": "to sail out, row out"
+                },
+                {
+                  "form": "Spadła z pomostu",
+                  "base": "spaść z (+ gen.)",
+                  "english": "to fall off (the jetty)"
+                },
+                {
+                  "form": "o dzwonie",
+                  "base": "dzwon",
+                  "english": "(about) the bell"
+                },
+                {
+                  "form": "do dziś",
+                  "base": "do dziś",
+                  "english": "to this day"
+                },
+                {
+                  "form": "słowo w słowo",
+                  "base": "słowo w słowo",
+                  "english": "word for word"
+                },
+                {
+                  "form": "imię",
+                  "base": "imię",
+                  "english": "name"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a2-q4-qa-v2",
+                  "lang": "pl",
+                  "prompt": "Kiedy zginął Walenty?",
+                  "answers": [
+                    "Dwie zimy temu.",
+                    "Tydzień temu.",
+                    "Pięć lat temu.",
+                    "Ostatniej jesieni."
+                  ],
+                  "explanation": "„Dwie zimy temu wypłynął we mgle i już go nie zobaczyłam.” (Five years is the daughter's age; last autumn is Bronisław.)",
+                  "keyPhrase": "Dwie zimy temu"
+                },
+                {
+                  "id": "a2-q4-qb-v2",
+                  "lang": "en",
+                  "prompt": "What was the daughter doing on the morning she fell?",
+                  "answers": [
+                    "Singing the song about the bell",
+                    "Playing with her red ribbon",
+                    "Helping her mother mend nets",
+                    "Watching her father row out"
+                  ],
+                  "explanation": "„Śpiewała wtedy, cały ranek śpiewała tę piosenkę o dzwonie.”",
+                  "keyPhrase": "tę piosenkę o dzwonie"
+                },
+                {
+                  "id": "a2-q4-qc-v2",
+                  "lang": "en",
+                  "prompt": "What does Łucja remember word for word?",
+                  "answers": [
+                    "The song, but not her daughter's name",
+                    "Her daughter's name and the song",
+                    "Her husband's last words",
+                    "A prayer for the drowned"
+                  ],
+                  "explanation": "„Piosenkę pamiętam do dziś, słowo w słowo. A jej imienia nie.”",
+                  "keyPhrase": "słowo w słowo"
+                }
+              ],
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "watch",
+          "kind": "listen",
+          "npc": "teodor",
+          "lines": [
+            {
+              "id": "a2-q4-07",
+              "voice": "guard",
+              "text": "Bronisław. Jego pamiętam, bo jeszcze rok temu stał ze mną na warcie. Zszedł z pomostu do wody, bo usłyszał żonę.",
+              "en": "Bronisław. Him I remember, because only a year ago he stood watch with me. He went down from the jetty into the water because he heard his wife.",
+              "_note": "Overheard talk, two voices: Teodor (guard) and Leon (man), the watchmen of a2-r-notice-05.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q4-08",
+              "voice": "man",
+              "text": "A bracia? Ci dwaj, co utonęli przy więcierzach, kiedy byliśmy chłopakami? Jeden to Paweł. A drugi… drugi…",
+              "en": "And the brothers? The two who drowned by the traps when we were boys? One was Paweł. And the other… the other…",
+              "_note": "Leon. The brothers are in the chronicle (a2-r-chronicle-01): April of the plague year, 25 years ago.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q4-09",
+              "voice": "guard",
+              "text": "Daj spokój, Leonie. Sam go szukałem trzy dni, a imienia nie powiem. Pamiętam tylko, że Pawła woda oddała po tygodniu, a jego nie oddała wcale.",
+              "en": "Leave it, Leon. I searched for him myself for three days, and I can't tell you his name. I only remember that the water gave Paweł back after a week, and it never gave him back at all.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "na warcie",
+              "base": "warta",
+              "english": "on watch"
+            },
+            {
+              "form": "Zszedł z pomostu",
+              "base": "zejść z (+ gen.)",
+              "english": "to go down from (the jetty)"
+            },
+            {
+              "form": "utonęli",
+              "base": "tonąć / utonąć",
+              "english": "to drown"
+            },
+            {
+              "form": "byliśmy chłopakami",
+              "base": "chłopak",
+              "english": "(when) we were boys"
+            },
+            {
+              "form": "Daj spokój",
+              "base": "dać spokój",
+              "english": "leave it, never mind"
+            },
+            {
+              "form": "Leonie",
+              "base": "Leon",
+              "english": "Leon (vocative)"
+            },
+            {
+              "form": "oddała",
+              "base": "oddawać / oddać",
+              "english": "to give back"
+            },
+            {
+              "form": "wcale",
+              "base": "wcale (nie)",
+              "english": "(not) at all"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a2-q4-qd",
+              "lang": "pl",
+              "prompt": "Dlaczego Bronisław zszedł do wody?",
+              "answers": [
+                "Bo usłyszał głos żony.",
+                "Bo zgasł ogień na pomoście.",
+                "Bo szukał zaginionych braci.",
+                "Bo wpadł mu do wody więcierz."
+              ],
+              "explanation": "„Zszedł z pomostu do wody, bo usłyszał żonę.”",
+              "keyPhrase": "bo usłyszał żonę"
+            },
+            {
+              "id": "a2-q4-qe",
+              "lang": "en",
+              "prompt": "What can't the two watchmen remember?",
+              "answers": [
+                "The name of Paweł's brother",
+                "The name of Bronisław's wife",
+                "Where the brothers drowned",
+                "Who stood watch with Teodor"
+              ],
+              "explanation": "„Jeden to Paweł. A drugi… drugi…” Leon can't find it, and Teodor: „imienia nie powiem”.",
+              "keyPhrase": "A drugi… drugi…"
+            },
+            {
+              "id": "a2-q4-qf",
+              "lang": "en",
+              "prompt": "What happened to the two brothers' bodies?",
+              "answers": [
+                "The water gave one back after a week, the other never",
+                "Both came back after a week",
+                "Neither was ever found",
+                "Teodor pulled both out of the water"
+              ],
+              "explanation": "„Pawła woda oddała po tygodniu, a jego nie oddała wcale.”",
+              "keyPhrase": "Pawła woda oddała po tygodniu"
+            }
+          ],
+          "pass": 2,
+          "variants": [
+            {
+              "lines": [
+                {
+                  "id": "a2-q4-07-v1",
+                  "voice": "man",
+                  "text": "Teodorze, kto u nas utonął, odkąd pamiętasz? Obcy pyta, a ja chcę mu wszystko dobrze powiedzieć.",
+                  "en": "Teodor, who's drowned here since you can remember? The stranger's asking, and I want to tell him everything right.",
+                  "_note": "Leon. Overheard talk, two voices.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q4-08-v1",
+                  "voice": "guard",
+                  "text": "Bronisław, ostatniej jesieni, z mojej warty. I ci dwaj bracia, przy więcierzach, dawno temu. Paweł i… ten młodszy.",
+                  "en": "Bronisław, last autumn, from my watch. And those two brothers, by the traps, long ago. Paweł and… the younger one.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q4-09-v1",
+                  "voice": "man",
+                  "text": "Młodszy… Nosił moją czapkę, bo swoją zgubił. Rudy był. Imienia nie powiem, choćbyś mnie zabił.",
+                  "en": "The younger one… He wore my cap, because he'd lost his own. He had red hair. I couldn't tell you his name if you killed me.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "Teodorze",
+                  "base": "Teodor",
+                  "english": "Teodor (vocative)"
+                },
+                {
+                  "form": "odkąd pamiętasz",
+                  "base": "odkąd",
+                  "english": "since (you can remember)"
+                },
+                {
+                  "form": "ostatniej jesieni",
+                  "base": "jesień",
+                  "english": "last autumn"
+                },
+                {
+                  "form": "młodszy",
+                  "base": "młody",
+                  "english": "younger"
+                },
+                {
+                  "form": "Nosił",
+                  "base": "nosić",
+                  "english": "to wear"
+                },
+                {
+                  "form": "zgubił",
+                  "base": "gubić / zgubić",
+                  "english": "to lose"
+                },
+                {
+                  "form": "Rudy",
+                  "base": "rudy",
+                  "english": "red-haired"
+                },
+                {
+                  "form": "choćbyś mnie zabił",
+                  "base": "choćby",
+                  "english": "even if (you killed me)"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a2-q4-qd-v1",
+                  "lang": "pl",
+                  "prompt": "Kiedy utonął Bronisław?",
+                  "answers": [
+                    "Ostatniej jesieni.",
+                    "Dawno temu, przy więcierzach.",
+                    "Dwie zimy temu.",
+                    "W zeszłym tygodniu."
+                  ],
+                  "explanation": "„Bronisław, ostatniej jesieni, z mojej warty.”",
+                  "keyPhrase": "ostatniej jesieni"
+                },
+                {
+                  "id": "a2-q4-qe-v1",
+                  "lang": "en",
+                  "prompt": "What does Leon remember about the younger brother?",
+                  "answers": [
+                    "He had red hair and wore Leon's cap",
+                    "He drowned trying to save Paweł",
+                    "His body came back after a week",
+                    "He stood watch with Teodor"
+                  ],
+                  "explanation": "„Nosił moją czapkę, bo swoją zgubił. Rudy był.” His name is gone.",
+                  "keyPhrase": "Rudy był"
+                },
+                {
+                  "id": "a2-q4-qf-v1",
+                  "lang": "en",
+                  "prompt": "Why does Leon ask Teodor?",
+                  "answers": [
+                    "He wants to give the stranger the right names",
+                    "He has forgotten Bronisław's name",
+                    "He wants to carve the names on a board",
+                    "Teodor was there when the brothers drowned"
+                  ],
+                  "explanation": "„Obcy pyta, a ja chcę mu wszystko dobrze powiedzieć.”",
+                  "keyPhrase": "chcę mu wszystko dobrze powiedzieć"
+                }
+              ],
+              "reviewed": false
+            },
+            {
+              "lines": [
+                {
+                  "id": "a2-q4-07-v2",
+                  "voice": "guard",
+                  "text": "Leonie, pamiętasz braci, co utonęli przy więcierzach? Ja pamiętam tylko jednego, Pawła.",
+                  "en": "Leon, do you remember the brothers who drowned by the traps? I only remember one of them, Paweł.",
+                  "_note": "Teodor. Overheard talk, two voices.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q4-08-v2",
+                  "voice": "man",
+                  "text": "Tego drugiego też znałeś. Siedział z nami przy tym ogniu, śpiewał najgłośniej. Imię miał krótkie… jak plusk.",
+                  "en": "You knew the other one too. He sat with us by this fire, he sang the loudest. He had a short name… like a splash.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q4-09-v2",
+                  "voice": "guard",
+                  "text": "Krótkie, długie, co za różnica, skoro żaden z nas go nie wymówi. Bronisława jeszcze pamiętamy. Ale za rok? Kto wie.",
+                  "en": "Short, long, what's the difference, if neither of us can say it. Bronisław we still remember. But in a year? Who knows.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "Leonie",
+                  "base": "Leon",
+                  "english": "Leon (vocative)"
+                },
+                {
+                  "form": "znałeś",
+                  "base": "znać",
+                  "english": "to know (a person)"
+                },
+                {
+                  "form": "najgłośniej",
+                  "base": "głośno",
+                  "english": "the loudest"
+                },
+                {
+                  "form": "plusk",
+                  "base": "plusk",
+                  "english": "splash"
+                },
+                {
+                  "form": "co za różnica",
+                  "base": "co za różnica",
+                  "english": "what's the difference"
+                },
+                {
+                  "form": "skoro",
+                  "base": "skoro",
+                  "english": "since, if (as is the case)"
+                },
+                {
+                  "form": "wymówi",
+                  "base": "wymawiać / wymówić",
+                  "english": "to say, pronounce"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a2-q4-qd-v2",
+                  "lang": "pl",
+                  "prompt": "Kogo z braci pamięta Teodor?",
+                  "answers": [
+                    "Tylko Pawła.",
+                    "Obu braci.",
+                    "Tylko młodszego.",
+                    "Żadnego z nich."
+                  ],
+                  "explanation": "„Ja pamiętam tylko jednego, Pawła.”",
+                  "keyPhrase": "Ja pamiętam tylko jednego, Pawła"
+                },
+                {
+                  "id": "a2-q4-qe-v2",
+                  "lang": "en",
+                  "prompt": "What does Leon remember about the other brother's name?",
+                  "answers": [
+                    "Only that it was short",
+                    "That it began like Paweł's",
+                    "That it was written in the chapel book",
+                    "That Teodor once said it"
+                  ],
+                  "explanation": "„Imię miał krótkie… jak plusk.” That's all.",
+                  "keyPhrase": "Imię miał krótkie"
+                },
+                {
+                  "id": "a2-q4-qf-v2",
+                  "lang": "en",
+                  "prompt": "What is Teodor afraid of?",
+                  "answers": [
+                    "That in a year they'll forget Bronisław too",
+                    "That the brothers will come back",
+                    "That Leon will forget the song",
+                    "That the fire will go out tonight"
+                  ],
+                  "explanation": "„Bronisława jeszcze pamiętamy. Ale za rok? Kto wie.”",
+                  "keyPhrase": "Ale za rok? Kto wie"
+                }
+              ],
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "kind": "talk",
+          "npc": "benedykt",
+          "lines": [
+            {
+              "id": "a2-q4-10",
+              "voice": "old-man",
+              "text": "Walenty, Bronisław, Paweł… Te jeszcze zapiszę. A córeczka Łucji? A brat Pawła? Dla nich zostawię puste miejsce.",
+              "en": "Walenty, Bronisław, Paweł… Those I can still write down. And Łucja's little daughter? And Paweł's brother? For them I'll leave an empty space.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q4-11",
+              "voice": "old-man",
+              "text": "Może kiedyś ktoś przyniesie ich imiona z powrotem. Wtedy je dopiszę. Gdybym tylko wiedział, gdzie ich szukać.",
+              "en": "Maybe one day someone will bring their names back. Then I'll add them. If only I knew where to look for them.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Benedykt pisze powoli, nachylony nad deską. Trzy imiona. Potem dwa puste miejsca, starannie odmierzone, jakby ktoś miał po nie lada chwila przyjść.",
+          "narrationEn": "Benedykt writes slowly, bent over the board. Three names. Then two empty spaces, carefully measured, as if someone were about to come for them any moment.",
+          "glossary": [
+            {
+              "form": "zapiszę",
+              "base": "zapisywać / zapisać",
+              "english": "to write down"
+            },
+            {
+              "form": "puste miejsce",
+              "base": "puste miejsce",
+              "english": "an empty space"
+            },
+            {
+              "form": "przyniesie",
+              "base": "przynosić / przynieść",
+              "english": "to bring"
+            },
+            {
+              "form": "z powrotem",
+              "base": "z powrotem",
+              "english": "back"
+            },
+            {
+              "form": "dopiszę",
+              "base": "dopisywać / dopisać",
+              "english": "to add (in writing)"
+            },
+            {
+              "form": "Gdybym tylko wiedział",
+              "base": "wiedzieć (conditional)",
+              "english": "if only I knew"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 40,
+        "xp": 55,
+        "items": [
+          {
+            "item": "swieca",
+            "count": 2
+          }
+        ]
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": []
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a2-q5",
+      "title": "Głos z wody",
+      "titleEn": "The voice from the water",
+      "giver": "ignacy",
+      "taskType": "dictation",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "The drowned girl's message. Twenty-five years ago Ignacy, keeper of the chapel boardwalk, was to marry a girl from the hamlet; she drowned a week before the wedding (the chronicle's May entry, a2-r-chronicle-01). Every evening her voice comes off the lake, but the mist takes her words from him before he understands them. Jan hands the player bark and charcoal; at the shore the player writes down what she says (dictation: 4 lines, 3 must be right). She waited on the shore; her name lies in a clay pot; when the pot breaks, he should say it aloud; he should stop lighting candles for her. Ignacy understands: the Wodnik holds her name.",
+      "requires": {
+        "quests": [
+          "a2-q4"
+        ],
+        "flags": []
+      },
+      "_note": "Main story: no variants. New step kind \"dictation\" (shape from the round 8 prompt): play each line (replay allowed), the player types it; capitals and punctuation don't count, diacritics do (as in the bank's dictation items); `accept` holds other correct spellings per line id (none needed here); pass = lines that must be right.",
+      "steps": [
+        {
+          "id": "ask",
+          "kind": "talk",
+          "npc": "ignacy",
+          "lines": [
+            {
+              "id": "a2-q5-01",
+              "voice": "man-deep",
+              "text": "Dwadzieścia pięć lat temu miałem się żenić. Tydzień przed weselem moja narzeczona poszła nad jezioro i już nie wróciła.",
+              "en": "Twenty-five years ago I was to be married. A week before the wedding my bride-to-be went down to the lake and never came back.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q5-02",
+              "voice": "man-deep",
+              "text": "Co wieczór, kiedy mgła schodzi na wodę, słyszę ją od strony jeziora. Słyszę głos, ale słowa uciekają mi, zanim zdążę je zrozumieć.",
+              "en": "Every evening, when the mist comes down onto the water, I hear her from the lake. I hear the voice, but the words run away from me before I can understand them.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q5-03",
+              "voice": "man-deep",
+              "text": "Tobie mgła jeszcze nie zabiera słów. Idź na brzeg, tam, gdzie ścieżka z osady dochodzi do wody, i zapisz wszystko, co powie. Co zapisane, tego woda nie weźmie.",
+              "en": "The mist doesn't take your words yet. Go to the shore, where the path from the hamlet reaches the water, and write down everything she says. What's written down, the water won't take.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q5-04",
+              "voice": "man-deep",
+              "text": "Tylko nie wchodź do wody i nie odpowiadaj jej, choćby nie wiem jak prosiła. Słuchaj i pisz.",
+              "en": "Just don't go into the water, and don't answer her, however much she begs. Listen and write.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Jan bez słowa wyjmuje zza pazuchy czysty kawałek kory i kawałek węgla i wkłada ci je do ręki.",
+          "narrationEn": "Without a word, Jan takes a clean piece of bark and a stick of charcoal from inside his coat and puts them in your hand.",
+          "glossary": [
+            {
+              "form": "miałem się żenić",
+              "base": "żenić się",
+              "english": "to get married (of a man); miałem: I was to"
+            },
+            {
+              "form": "weselem",
+              "base": "wesele",
+              "english": "wedding"
+            },
+            {
+              "form": "narzeczona",
+              "base": "narzeczona",
+              "english": "fiancée, bride-to-be"
+            },
+            {
+              "form": "nad jezioro",
+              "base": "nad (+ acc.)",
+              "english": "(down) to the lake (motion)"
+            },
+            {
+              "form": "schodzi na wodę",
+              "base": "schodzić na (+ acc.)",
+              "english": "to come down onto (the water)"
+            },
+            {
+              "form": "zdążę",
+              "base": "zdążać / zdążyć",
+              "english": "to manage (in time)"
+            },
+            {
+              "form": "dochodzi do wody",
+              "base": "dochodzić do (+ gen.)",
+              "english": "to reach (the water)"
+            },
+            {
+              "form": "zapisz",
+              "base": "zapisywać / zapisać",
+              "english": "to write down"
+            },
+            {
+              "form": "Co zapisane",
+              "base": "zapisany",
+              "english": "what's written down"
+            },
+            {
+              "form": "choćby nie wiem jak prosiła",
+              "base": "choćby nie wiem jak",
+              "english": "however much (she begged)"
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "kind": "dictation",
+          "at": {
+            "map": "bagna",
+            "x": 28,
+            "y": 17,
+            "object": "the lake's edge where the hamlet path reaches the water"
+          },
+          "lines": [
+            {
+              "id": "a2-q5-05",
+              "voice": "woman",
+              "text": "Powiedz mu, że czekałam na brzegu.",
+              "en": "Tell him I waited on the shore.",
+              "_note": "6 words. Listen for: -łam (feminine past), rz in brzegu.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q5-06",
+              "voice": "woman",
+              "text": "Moje imię leży w glinianym garnku.",
+              "en": "My name lies in a clay pot.",
+              "_note": "6 words. Listen for: ę in imię, the -ym/-u endings of glinianym garnku. The pots hold words: allowed seed.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q5-07",
+              "voice": "woman",
+              "text": "Kiedy garnek pęknie, niech je powie głośno.",
+              "en": "When the pot breaks, let him say it out loud.",
+              "_note": "7 words. Perfective future pęknie; je = it (imię is neuter).",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q5-08",
+              "voice": "woman",
+              "text": "Niech już nie zapala dla mnie świec.",
+              "en": "Let him stop lighting candles for me.",
+              "_note": "7 words. świec: genitive plural (ś, ć); niech + 3rd person.",
+              "reviewed": false
+            }
+          ],
+          "accept": {
+            "a2-q5-05": [],
+            "a2-q5-06": [],
+            "a2-q5-07": [],
+            "a2-q5-08": []
+          },
+          "pass": 3,
+          "glossary": [
+            {
+              "form": "czekałam",
+              "base": "czekać",
+              "english": "to wait"
+            },
+            {
+              "form": "brzegu",
+              "base": "brzeg",
+              "english": "shore"
+            },
+            {
+              "form": "imię",
+              "base": "imię",
+              "english": "name"
+            },
+            {
+              "form": "glinianym garnku",
+              "base": "gliniany garnek",
+              "english": "clay pot"
+            },
+            {
+              "form": "pęknie",
+              "base": "pękać / pęknąć",
+              "english": "to crack, break"
+            },
+            {
+              "form": "niech je powie",
+              "base": "niech + 3rd person",
+              "english": "let him say it"
+            },
+            {
+              "form": "głośno",
+              "base": "głośno",
+              "english": "aloud"
+            },
+            {
+              "form": "zapala",
+              "base": "zapalać / zapalić",
+              "english": "to light"
+            },
+            {
+              "form": "świec",
+              "base": "świeca",
+              "english": "candle"
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "kind": "talk",
+          "npc": "ignacy",
+          "lines": [
+            {
+              "id": "a2-q5-09",
+              "voice": "man-deep",
+              "text": "Czekała na brzegu… A ja przez tyle lat zapalałem świece na pomoście, bo myślałem, że jest na wyspie, w kaplicy.",
+              "en": "She waited on the shore… And all these years I lit candles on the boardwalk, because I thought she was on the island, in the chapel.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q5-10",
+              "voice": "man-deep",
+              "text": "W garnku… Więc to Wodnik ją trzyma. Siedzi na moim pomoście, przy swoich garnkach, i nikogo nie puszcza na wyspę.",
+              "en": "In a pot… So it's the Wodnik who's holding her. He sits on my boardwalk, by his pots, and lets no one through to the island.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q5-11",
+              "voice": "man-deep",
+              "text": "Gdybyś go pokonał, garnki by popękały. Może wtedy usłyszałbym jej imię jeszcze raz, zanim umrę.",
+              "en": "If you beat him, the pots would crack. Maybe then I'd hear her name once more, before I die.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "przez tyle lat",
+              "base": "przez (+ acc.)",
+              "english": "for so many years"
+            },
+            {
+              "form": "zapalałem",
+              "base": "zapalać",
+              "english": "to light"
+            },
+            {
+              "form": "trzyma",
+              "base": "trzymać",
+              "english": "to hold, keep"
+            },
+            {
+              "form": "puszcza",
+              "base": "puszczać / puścić",
+              "english": "to let (through)"
+            },
+            {
+              "form": "Gdybyś go pokonał",
+              "base": "pokonać (conditional)",
+              "english": "if you beat him"
+            },
+            {
+              "form": "popękały",
+              "base": "popękać",
+              "english": "to crack (all of them)"
+            },
+            {
+              "form": "usłyszałbym",
+              "base": "usłyszeć (conditional)",
+              "english": "I would hear"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 45,
+        "xp": 60,
+        "items": []
+      },
+      "onComplete": {
+        "setFlags": [
+          "a2-girl-message"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a2-q6",
+      "title": "Garnki Wodnika",
+      "titleEn": "The Wodnik's pots",
+      "giver": "ignacy",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "After the boss. On the boardwalk the Wodnik's pots crack one by one and the drowned voices come out (listening): an old woman about the lord who doesn't die, a man nobody came for, a drowned elder's confession, and Ignacy's bride, who says her name, Zuzanna. Then the last pot, still whole and warm: the hamlet's seven drowned children asking to be called by name, and under them Jan's voice. It opens once and lets out only one. Choice 2 (WORLD_PLAN §2.6): free Jan's voice (a2-jan-voice: he speaks, broken; the mothers never get the names back) or the children's names (a2-children-names: Łucja hears Stefcia; Jan stays mute until the ending).",
+      "requires": {
+        "quests": [
+          "a2-q5"
+        ],
+        "flags": [
+          "a2-wodnik-defeated"
+        ]
+      },
+      "_note": "Main story: no variants. The only place in Area 2 where „pan, który nie umiera” and „Daliśmy mu dziecko, żeby zaraza nas ominęła.” are heard (once each, unexplained). New step kind \"choice\" (shape from the round 8 prompt): play `lines`, offer the two options (Polish text, English on hover/hint), set the chosen option's flag, play its `after` lines. One-way: save right after.",
+      "steps": [
+        {
+          "id": "pots",
+          "kind": "listen",
+          "npc": "ignacy",
+          "lines": [
+            {
+              "id": "a2-q6-01",
+              "voice": "man-deep",
+              "text": "Pękają, jeden po drugim… Cicho. Słuchaj, co mówią.",
+              "en": "They're cracking, one after another… Quiet. Listen to what they say.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-02",
+              "voice": "old-woman",
+              "text": "Zimno tu, zimno… A pan, który nie umiera, siedzi wysoko i patrzy na dolinę.",
+              "en": "It's cold here, so cold… And the lord who doesn't die sits up high and looks down on the valley.",
+              "_note": "The one „pan, który nie umiera” in Area 2.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-03",
+              "voice": "man",
+              "text": "Nikt nie przyszedł po moje imię. Ani żona, ani brat. Nikt.",
+              "en": "Nobody came for my name. Not my wife, not my brother. Nobody.",
+              "_note": "Left open on purpose: could be Paweł's brother, or anyone.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-04",
+              "voice": "old-man",
+              "text": "Daliśmy mu dziecko, żeby zaraza nas ominęła.",
+              "en": "We gave him a child, so that the plague would pass us by.",
+              "_note": "The drowned elder's line (WORLD_PLAN §2.5), once, unexplained. Who „mu” is stays open.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-05",
+              "voice": "woman",
+              "text": "Ignacy? To ja. Mam na imię Zuzanna. Nie zapalaj już świec.",
+              "en": "Ignacy? It's me. My name is Zuzanna. Don't light candles any more.",
+              "_note": "The drowned girl of a2-q5 (same voice). Her name was scraped from the chronicle.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-06",
+              "voice": "man-deep",
+              "text": "Zuzanna… Zuzanna. Dwadzieścia pięć lat szukałem tego słowa.",
+              "en": "Zuzanna… Zuzanna. For twenty-five years I've been looking for that word.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Pękają",
+              "base": "pękać / pęknąć",
+              "english": "to crack"
+            },
+            {
+              "form": "Cicho",
+              "base": "cicho",
+              "english": "quiet"
+            },
+            {
+              "form": "pan",
+              "base": "pan",
+              "english": "lord, master"
+            },
+            {
+              "form": "siedzi wysoko",
+              "base": "wysoko",
+              "english": "(sits) high up"
+            },
+            {
+              "form": "dolinę",
+              "base": "dolina",
+              "english": "valley"
+            },
+            {
+              "form": "przyszedł po",
+              "base": "przyjść po (+ acc.)",
+              "english": "to come for"
+            },
+            {
+              "form": "Daliśmy",
+              "base": "dawać / dać",
+              "english": "to give"
+            },
+            {
+              "form": "zaraza",
+              "base": "zaraza",
+              "english": "plague"
+            },
+            {
+              "form": "ominęła",
+              "base": "omijać / ominąć",
+              "english": "to pass by, avoid"
+            },
+            {
+              "form": "Mam na imię",
+              "base": "mieć na imię",
+              "english": "my name is"
+            },
+            {
+              "form": "szukałem",
+              "base": "szukać",
+              "english": "to look for"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a2-q6-qa",
+              "lang": "en",
+              "prompt": "What does the old woman's voice say about the lord?",
+              "answers": [
+                "He doesn't die, and he sits up high looking at the valley",
+                "He drowned in the lake long ago",
+                "He lives under the water with the Wodnik",
+                "He is coming down into the valley"
+              ],
+              "explanation": "„A pan, który nie umiera, siedzi wysoko i patrzy na dolinę.” Who he is, the voice doesn't say.",
+              "keyPhrase": "pan, który nie umiera"
+            },
+            {
+              "id": "a2-q6-qb",
+              "lang": "en",
+              "prompt": "What does the old man's voice admit?",
+              "answers": [
+                "They gave someone a child so the plague would pass them by",
+                "They hid a child from the plague on the island",
+                "They lost a child to the plague and buried it by the lake",
+                "They gave the lake a child's name to keep the mist away"
+              ],
+              "explanation": "„Daliśmy mu dziecko, żeby zaraza nas ominęła” = we gave him a child, so that the plague would pass us by (ominąć: to pass by). Who „mu” (him) is, the voice doesn't say.",
+              "keyPhrase": "Daliśmy mu dziecko"
+            },
+            {
+              "id": "a2-q6-qc",
+              "lang": "en",
+              "prompt": "What does the man's voice complain about?",
+              "answers": [
+                "Nobody came for his name",
+                "Nobody came to pull him out of the water",
+                "His wife sold his boat",
+                "His brother forgot to light a candle for him"
+              ],
+              "explanation": "„Nikt nie przyszedł po moje imię. Ani żona, ani brat.” (przyjść po + acc.: to come for)",
+              "keyPhrase": "Nikt nie przyszedł po moje imię"
+            },
+            {
+              "id": "a2-q6-qd",
+              "lang": "pl",
+              "prompt": "Co Ignacy usłyszał od dziewczyny?",
+              "answers": [
+                "Jej imię: Zuzanna.",
+                "Imię swojej matki.",
+                "Że czeka na niego na wyspie.",
+                "Że ma dalej zapalać świece."
+              ],
+              "explanation": "„Mam na imię Zuzanna. Nie zapalaj już świec.” Ignacy repeats it: „Zuzanna… Zuzanna.”",
+              "keyPhrase": "Mam na imię Zuzanna"
+            }
+          ],
+          "pass": 3
+        },
+        {
+          "id": "last-pot",
+          "kind": "choice",
+          "at": {
+            "map": "bagna",
+            "x": 41,
+            "y": 17,
+            "object": "the last pot, still whole, warm to the touch"
+          },
+          "lines": [
+            {
+              "id": "a2-q6-07",
+              "voice": "man-deep",
+              "text": "Został jeden garnek. Cały i ciepły, jakby ktoś w nim oddychał. Przyłóż do niego ucho.",
+              "en": "One pot is left. Whole, and warm, as if someone were breathing inside. Put your ear to it.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-08",
+              "voice": "child",
+              "text": "Mamo, zawołaj mnie po imieniu. Ja już go nie pamiętam.",
+              "en": "Mum, call me by my name. I don't remember it any more.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-09",
+              "voice": "child",
+              "text": "Jest nas siedmioro. Policz nas, zanim zgaśnie świeca.",
+              "en": "There are seven of us. Count us, before the candle goes out.",
+              "_note": "Seven: the chapel inscription lists twelve names „a potem jeszcze siedem”, half worn away (a2-r-inscription-01). A hint, not stated.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-10",
+              "voice": "man-deep",
+              "text": "A pod dziećmi… słyszysz? Męski głos, ochrypły, bez słów. To głos twojego przyjaciela. Spójrz, jak on się trzęsie.",
+              "en": "And under the children… do you hear it? A man's voice, hoarse, without words. That's your friend's voice. Look how he's shaking.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q6-11",
+              "voice": "man-deep",
+              "text": "Garnek otworzy się tylko raz i wypuści tylko jedno. Wybieraj, obcy. Ja bym nie umiał.",
+              "en": "The pot will open only once, and it will let out only one. Choose, stranger. I couldn't.",
+              "reviewed": false
+            }
+          ],
+          "options": [
+            {
+              "id": "jan-voice",
+              "text": "Wypuść głos Jana.",
+              "en": "Let Jan's voice out.",
+              "flag": "a2-jan-voice",
+              "after": [
+                {
+                  "id": "a2-q6-12",
+                  "voice": "child",
+                  "text": "Mamo…?",
+                  "en": "Mum…?",
+                  "_note": "Fading.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q6-13",
+                  "voice": "man",
+                  "text": "Ja… mówię. Ka… Kasia.",
+                  "en": "I… speak. Ka… Kasia.",
+                  "_note": "Jan's first words: line 1 of the 2 the brief allows. Voice \"man\" for Jan from here on (campfire talks become listening).",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q6-14",
+                  "voice": "man",
+                  "text": "Dzieci… przepraszam.",
+                  "en": "Children… I'm sorry.",
+                  "_note": "Jan, line 2 of 2.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q6-15",
+                  "voice": "man-deep",
+                  "text": "Ucichły. Ich matki nigdy się już nie dowiedzą, jak je wołać.",
+                  "en": "They've gone quiet. Their mothers will never find out now what to call them.",
+                  "reviewed": false
+                }
+              ]
+            },
+            {
+              "id": "children-names",
+              "text": "Wypuść imiona dzieci.",
+              "en": "Let the children's names out.",
+              "flag": "a2-children-names",
+              "after": [
+                {
+                  "id": "a2-q6-16",
+                  "voice": "child",
+                  "text": "Basia. Kazio. Tereska. Romek.",
+                  "en": "Basia. Kazio. Tereska. Romek.",
+                  "_note": "Invented names, checked against Areas 1–2 and the prolog.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q6-17",
+                  "voice": "child",
+                  "text": "Michałek. Ola. I najmłodsza… Stefcia.",
+                  "en": "Michałek. Ola. And the youngest… Stefcia.",
+                  "_note": "Stefcia is Łucja's daughter (a2-q4).",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q6-18",
+                  "voice": "man-deep",
+                  "text": "Stefcia… To córeczka Łucji. Pobiegnę jej powiedzieć, zanim mgła znowu jej to zabierze.",
+                  "en": "Stefcia… That's Łucja's little girl. I'll run and tell her, before the mist takes it from her again.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a2-q6-19",
+                  "voice": "man-deep",
+                  "text": "A twój przyjaciel… Otwiera usta i nic. Jego głos poszedł na dno razem ze skorupami.",
+                  "en": "And your friend… He opens his mouth and nothing. His voice has gone to the bottom with the shards.",
+                  "reviewed": false
+                }
+              ]
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Cały",
+              "base": "cały",
+              "english": "whole"
+            },
+            {
+              "form": "oddychał",
+              "base": "oddychać",
+              "english": "to breathe"
+            },
+            {
+              "form": "Przyłóż",
+              "base": "przykładać / przyłożyć",
+              "english": "to put (against)"
+            },
+            {
+              "form": "zawołaj mnie po imieniu",
+              "base": "wołać / zawołać kogoś po imieniu",
+              "english": "to call someone by name"
+            },
+            {
+              "form": "siedmioro",
+              "base": "siedmioro",
+              "english": "seven (collective numeral, for children)"
+            },
+            {
+              "form": "Policz",
+              "base": "liczyć / policzyć",
+              "english": "to count"
+            },
+            {
+              "form": "zgaśnie",
+              "base": "gasnąć / zgasnąć",
+              "english": "to go out (of a flame)"
+            },
+            {
+              "form": "ochrypły",
+              "base": "ochrypły",
+              "english": "hoarse"
+            },
+            {
+              "form": "się trzęsie",
+              "base": "trząść się",
+              "english": "to shake"
+            },
+            {
+              "form": "wypuści",
+              "base": "wypuszczać / wypuścić",
+              "english": "to let out"
+            },
+            {
+              "form": "Ja bym nie umiał",
+              "base": "umieć (conditional)",
+              "english": "I couldn't (do it)"
+            },
+            {
+              "form": "Ucichły",
+              "base": "cichnąć / ucichnąć",
+              "english": "to go quiet"
+            },
+            {
+              "form": "się już nie dowiedzą",
+              "base": "dowiadywać się / dowiedzieć się",
+              "english": "to find out"
+            },
+            {
+              "form": "najmłodsza",
+              "base": "młody",
+              "english": "the youngest"
+            },
+            {
+              "form": "Pobiegnę",
+              "base": "biec / pobiec",
+              "english": "to run"
+            },
+            {
+              "form": "usta",
+              "base": "usta",
+              "english": "mouth"
+            },
+            {
+              "form": "skorupami",
+              "base": "skorupa",
+              "english": "shard (of a pot)"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 60,
+        "xp": 80,
+        "items": []
+      },
+      "onComplete": {
+        "setFlags": [
+          "a2-pots-opened"
+        ],
+        "startQuests": [
+          "a2-q7"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a2-q7",
+      "title": "Mgła rzednie",
+      "titleEn": "The mist thins",
+      "giver": "benedykt",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "The act ending. The mist over the lake has thinned; Benedykt doesn't know if the stranger chose well at the pot, but he chose, not the mist. Reeds have closed the road east (the gate „Próba trzcin”). Then Jan hands over a piece of bark he has been cutting all morning: „Szukają ciebie.” Nothing after it.",
+      "requires": {
+        "quests": [
+          "a2-q6"
+        ],
+        "flags": []
+      },
+      "_note": "Main story: no variants. Title is not „Szukają ciebie” on purpose: the quest log would give the line away. The narration is the act's last beat: show it after the lines, then the rewards, and nothing else. Lines work after either choice.",
+      "steps": [
+        {
+          "id": "farewell",
+          "kind": "talk",
+          "npc": "benedykt",
+          "lines": [
+            {
+              "id": "a2-q7-01",
+              "voice": "old-man",
+              "text": "Mgła nad jeziorem zrzedła. Pierwszy raz od miesiąca widać z osady kaplicę na wyspie.",
+              "en": "The mist over the lake has thinned. For the first time in a month you can see the chapel on the island from the hamlet.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q7-02",
+              "voice": "old-man",
+              "text": "Nie wiem, czy dobrze wybrałeś przy tym garnku. Nikt by tego nie wiedział. Ale wybrałeś ty, a nie mgła, i to już coś.",
+              "en": "I don't know if you chose well at that pot. Nobody would know. But it was you who chose, not the mist, and that's something.",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q7-03",
+              "voice": "old-man",
+              "text": "Drogę na wschód zarosły trzciny. Ludzie mówią, że przepuszczą tylko tego, kto je zrozumie. Ty chyba zrozumiesz.",
+              "en": "Reeds have grown over the road east. People say they'll let through only someone who understands them. I think you will.",
+              "_note": "Matches the gate (content/area2/gate.json: the reeds close the eastern road after the Wodnik falls).",
+              "reviewed": false
+            },
+            {
+              "id": "a2-q7-04",
+              "voice": "old-man",
+              "text": "A twój przyjaciel coś dla ciebie ma. Od rana skrobie nożem po korze i nikomu nie chce pokazać.",
+              "en": "And your friend has something for you. Since morning he's been scratching at a piece of bark with a knife, and he won't show anyone.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Jan podaje ci kawałek kory. Litery są krzywe i głębokie, wycięte nożem, jakby bał się, że inaczej znikną. Tylko dwa słowa: „Szukają ciebie.”",
+          "narrationEn": "Jan hands you a piece of bark. The letters are crooked and deep, cut with a knife, as if he feared they'd vanish otherwise. Just two words: “Szukają ciebie.” (They're looking for you.)",
+          "glossary": [
+            {
+              "form": "zrzedła",
+              "base": "rzednąć / zrzednąć",
+              "english": "to thin out"
+            },
+            {
+              "form": "widać",
+              "base": "widać",
+              "english": "one can see"
+            },
+            {
+              "form": "wybrałeś",
+              "base": "wybierać / wybrać",
+              "english": "to choose"
+            },
+            {
+              "form": "Nikt by tego nie wiedział",
+              "base": "wiedzieć (conditional)",
+              "english": "nobody would know"
+            },
+            {
+              "form": "zarosły",
+              "base": "zarastać / zarosnąć",
+              "english": "to overgrow"
+            },
+            {
+              "form": "przepuszczą",
+              "base": "przepuszczać / przepuścić",
+              "english": "to let through"
+            },
+            {
+              "form": "zrozumiesz",
+              "base": "rozumieć / zrozumieć",
+              "english": "to understand"
+            },
+            {
+              "form": "skrobie",
+              "base": "skrobać",
+              "english": "to scratch, scrape"
+            },
+            {
+              "form": "korze",
+              "base": "kora",
+              "english": "bark"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 40,
+        "xp": 60,
+        "items": [
+          {
+            "item": "kora-jana",
+            "count": 1
+          }
+        ]
+      },
+      "onComplete": {
+        "setFlags": [
+          "a2-act-done"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false
+    }
+  ]
+}

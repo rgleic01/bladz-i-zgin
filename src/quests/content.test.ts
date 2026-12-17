@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import npcsJson from "../../content/area1/npcs.json";
 import questsJson from "../../content/area1/quests.json";
+import a2NpcsJson from "../../content/area2/npcs.json";
+import a2QuestsJson from "../../content/area2/quests.json";
 import { itemById } from "../battle/content";
-import { questById, resolveStep, validateQuestContent, variantCount, type ListenStep, type Quest } from "./content";
+import { mergeQuestFiles, questById, resolveStep, validateQuestContent, variantCount, type ListenStep, type Quest } from "./content";
 
 const mapFiles = import.meta.glob<string>("../../content/maps/*.tmj", { eager: true, query: "?raw", import: "default" });
 const mapKeys = new Set(Object.keys(mapFiles).map((path) => path.replace(/^.*\/|\.tmj$/g, "")));
@@ -16,6 +18,44 @@ describe("content/area1 quests and NPCs", () => {
       (key) => mapKeys.has(key),
     );
     expect(problems).toEqual([]);
+  });
+
+  it("has no broken references in all areas together (ids unique across areas, maps exist)", () => {
+    const { npcsFile, questsFile } = mergeQuestFiles([npcsJson as never, a2NpcsJson as never], [questsJson as never, a2QuestsJson as never]);
+    expect(validateQuestContent(npcsFile, questsFile, (id) => itemById.has(id), (key) => mapKeys.has(key))).toEqual([]);
+  });
+
+  it("checks dictation and choice steps", () => {
+    const line = (id: string) => ({ id, voice: "man", text: "t", en: "" });
+    const problems = validateQuestContent(
+      { voices: { man: "" }, npcs: [{ id: "a", name: "A", sprite: { sheet: "x.png", frame: 0 }, voice: "man", map: "village", ambient: [], states: [] }] },
+      {
+        quests: [
+          {
+            id: "q",
+            title: "",
+            titleEn: "",
+            giver: "a",
+            summary: "",
+            requires: { quests: [], flags: [] },
+            steps: [
+              { id: "d", kind: "dictation", lines: [line("l1")], accept: { l9: [] }, pass: 2 },
+              { id: "c", kind: "choice", npc: "a", lines: [line("l2")], options: [{ id: "o", text: "x", en: "", flag: "", after: [line("l3")] }] },
+            ],
+            rewards: {},
+          },
+        ],
+      },
+      () => true,
+      () => true,
+    );
+    expect(problems).toEqual([
+      "quest q step d: needs npc or at",
+      "quest q step d: pass must be 1–1",
+      "quest q step d: accept for unknown line l9",
+      "quest q step c: a choice needs at least 2 options",
+      "quest q step c: option needs id, text and flag",
+    ]);
   });
 
   it("reports problems it finds", () => {

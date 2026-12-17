@@ -369,6 +369,12 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
         ("creature", "laka", 26, 8, 1, 1, {}),           # the meadow between the channel and the hamlet
         ("creature", "sadzawka", 42, 10, 1, 1, {}),      # east of the mere
         ("creature", "trzciny", 13, 21, 1, 1, {}),       # the south-west reeds
+        # The hamlet's people (content/area2/npcs.json).
+        ("npc", "benedykt", 27, 6, 1, 1, {"npc": "benedykt"}),  # the yard, where the path from the road arrives
+        ("npc", "tadek", 30, 9, 1, 1, {"npc": "tadek"}),        # on the grass by the hamlet path
+        ("npc", "lucja", 34, 6, 1, 1, {"npc": "lucja"}),        # by the door of hut 2
+        ("npc", "teodor", 36, 6, 1, 1, {"npc": "teodor"}),      # the yard's east end, by the watch fire
+        ("npc", "ignacy", 38, 16, 1, 1, {"npc": "ignacy"}),     # where the chapel boardwalk starts
         # Relic gauntlet „Gliniany garnek” (content/area2/relic.json): peat pits, the lake shore, the drowned chapel's steps.
         ("relic", "garnek-1", 9, 13, 1, 1, {"stage": "1"}),      # the peat pits west of the kapliczka path
         ("relic", "garnek-2", 31, 22, 1, 1, {"stage": "2"}),     # the lake shore by the chapel's moat

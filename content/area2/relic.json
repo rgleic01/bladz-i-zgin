@@ -13,7 +13,9 @@
   "name": "Gliniany garnek",
   "nameEn": "The clay pot",
   "requires": {
-    "flags": []
+    "flags": [
+      "a2-jan-joined"
+    ]
   },
   "stages": [
     {

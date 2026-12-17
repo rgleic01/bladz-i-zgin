@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { newSave, type SaveData } from "../state/save";
 import { questById } from "./content";
-import { activeQuests, finishStep, npcAction, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
+import { activeQuests, choose, finishStep, npcAction, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
 
 const q = (id: string) => questById.get(id)!;
 const fresh = (): SaveData => newSave(0);
@@ -114,5 +114,46 @@ describe("story variants", () => {
       expect(firstLine).toBe(variant === 0 ? "a1-q1-01" : `a1-q1-01-v${variant}`);
     }
     expect([...seen].sort()).toEqual([0, 1, 2]);
+  });
+});
+
+describe("Area 2 story: Jan joins, the pots' choice", () => {
+  it("Jan joins the party when a2-q2 is done", () => {
+    const save = fresh();
+    save.quests["a2-q1"] = { status: "done" };
+    startQuest(save, "a2-q2");
+    advanceTo(save, "a2-q2", "home");
+    finishStep(save, "a2-q2");
+    expect(save.flags["a2-jan-joined"]).toBe(true);
+    expect(save.party.members).toEqual(["jan"]);
+  });
+
+  it("the dictation and the last pot are quest spots on the marsh", () => {
+    const save = fresh();
+    save.quests["a2-q4"] = { status: "done" };
+    startQuest(save, "a2-q5");
+    advanceTo(save, "a2-q5", "message");
+    expect(spotAction(save, "bagna", 28, 16, "interact")?.kind).toBe("dictation");
+    save.quests["a2-q5"] = { status: "done" };
+    save.flags["a2-wodnik-defeated"] = true;
+    startQuest(save, "a2-q6");
+    advanceTo(save, "a2-q6", "last-pot");
+    expect(spotAction(save, "bagna", 41, 16, "interact")?.kind).toBe("choice");
+  });
+
+  it("a choice sets one flag, for good, and moves the quest on", () => {
+    const save = fresh();
+    save.quests["a2-q5"] = { status: "done" };
+    save.flags["a2-wodnik-defeated"] = true;
+    startQuest(save, "a2-q6");
+    advanceTo(save, "a2-q6", "last-pot");
+    expect(choose(save, "a2-q6", "nonsense")).toBeUndefined();
+    const done = choose(save, "a2-q6", "children-names");
+    expect(done?.quest.id).toBe("a2-q6");
+    expect(save.flags["a2-children-names"]).toBe(true);
+    expect(save.flags["a2-jan-voice"]).toBeUndefined();
+    expect(questStatus(save, q("a2-q7"))).toBe("active");
+    expect(choose(save, "a2-q6", "jan-voice")).toBeUndefined();
+    expect(save.flags["a2-jan-voice"]).toBeUndefined();
   });
 });

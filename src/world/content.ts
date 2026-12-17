@@ -25,7 +25,7 @@ export type WorldContent = {
     letters: string[];
   };
   questLog: Record<"title" | "active" | "done" | "none" | "replay" | "readAgain" | "close", string> & {
-    steps: Record<"talk" | "listen" | "directions" | "read" | "pickup", string>;
+    steps: Record<"talk" | "listen" | "directions" | "read" | "pickup" | "dictation" | "choice", string>;
   };
   quests: Record<"received" | "completed" | "rewards" | "perfect" | "levelUp" | "got" | "taken", string>;
 };

@@ -140,7 +140,9 @@ type SpotFound =
   | { kind: "target"; quest: Quest; step: DirectionsStep }
   | { kind: "wrong"; quest: Quest; step: DirectionsStep; wrong: WrongTarget }
   | { kind: "read"; quest: Quest; step: Extract<QuestStep, { kind: "read" }> }
-  | { kind: "pickup"; quest: Quest; step: Extract<QuestStep, { kind: "pickup" }> };
+  | { kind: "pickup"; quest: Quest; step: Extract<QuestStep, { kind: "pickup" }> }
+  | { kind: "dictation"; quest: Quest; step: Extract<QuestStep, { kind: "dictation" }> }
+  | { kind: "choice"; quest: Quest; step: Extract<QuestStep, { kind: "choice" }> };
 export type SpotAction = SpotFound & { distance: number; spot: Spot };
 
 /**
@@ -166,6 +168,8 @@ export function spotAction(state: State, map: string, tileX: number, tileY: numb
     if (mode !== "interact") continue;
     if (step.kind === "read" && "map" in step.at) consider(step.at, { kind: "read", quest, step });
     if (step.kind === "pickup") consider(step.at, { kind: "pickup", quest, step });
+    if (step.kind === "dictation" && step.at) consider(step.at, { kind: "dictation", quest, step });
+    if (step.kind === "choice" && step.at) consider(step.at, { kind: "choice", quest, step });
   }
   return found.sort((a, b) => a.distance - b.distance || Number(a.kind === "wrong") - Number(b.kind === "wrong"))[0];
 }
@@ -187,6 +191,25 @@ export function takeItem(draft: SaveData, itemId: string): void {
   const left = (draft.inventory[itemId] ?? 0) - 1;
   if (left > 0) draft.inventory[itemId] = left;
   else delete draft.inventory[itemId];
+}
+
+/**
+ * The player picks an option of the current choice step: its flag is set for good and the step finishes.
+ * Ignored if the step isn't a choice, the option is unknown, or an option of it was already picked.
+ */
+export function choose(draft: SaveData, questId: string, optionId: string): QuestCompletion | undefined {
+  const quest = questById.get(questId);
+  const step = quest && currentStep(draft, quest);
+  if (step?.kind !== "choice") return undefined;
+  const option = step.options.find((candidate) => candidate.id === optionId);
+  if (!option || step.options.some((candidate) => draft.flags[candidate.flag])) return undefined;
+  draft.flags[option.flag] = true;
+  return finishStep(draft, questId);
+}
+
+/** A companion joins (at most two travel with the hero). */
+export function joinParty(draft: SaveData, companionId: string): void {
+  if (!draft.party.members.includes(companionId) && draft.party.members.length < 2) draft.party.members.push(companionId);
 }
 
 export type QuestCompletion = { quest: Quest; money: number; xp: number; items: Array<{ item: string; count: number }>; perfect: boolean; levelUp?: number };
@@ -225,6 +248,7 @@ function completeQuest(draft: SaveData, quest: Quest): QuestCompletion {
   const items = quest.rewards.items ?? [];
   for (const { item, count } of items) giveItem(draft, item, count);
   for (const flag of quest.onComplete?.setFlags ?? []) draft.flags[flag] = true;
+  for (const id of quest.onComplete?.joinParty ?? []) joinParty(draft, id);
   for (const id of quest.onComplete?.startQuests ?? []) {
     const next = questById.get(id);
     if (next && questStatus(draft, next) === "available") startQuest(draft, id);

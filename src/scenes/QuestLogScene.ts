@@ -62,6 +62,7 @@ function stepHint(step: QuestStep): string {
   const labels = worldContent.questLog.steps;
   if (step.kind === "read") return labels.read.replace("{title}", step.reading.title);
   if (step.kind === "pickup") return labels.pickup;
+  if (step.kind === "dictation" || step.kind === "choice") return labels[step.kind];
   return labels[step.kind].replace("{npc}", npcById.get(step.npc)?.name ?? step.npc);
 }
 

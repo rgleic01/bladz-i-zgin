@@ -1,10 +1,9 @@
-import npcsJson from "../../content/area1/npcs.json";
-import questsJson from "../../content/area1/quests.json";
 import { itemById } from "../battle/content";
 import type { GlossaryEntry } from "../challenge/content";
 
 /*
- * Quest and NPC content (content/area1/*.json; schema in content/area1/README.md).
+ * Quest and NPC content (content/area<N>/quests.json and npcs.json; schema in content/area1/README.md).
+ * Every area's files are merged: quest and NPC ids are unique across areas.
  * Validated on load: a broken reference fails loudly at startup, not mid-quest.
  */
 
@@ -40,7 +39,14 @@ type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant
 export type TalkStep = StepBase & { kind: "talk"; npc: string; lines: VoicedLine[]; takesItem?: string; narration?: string; narrationEn?: string };
 export type ListenStep = StepBase & { kind: "listen"; npc: string; lines: VoicedLine[]; questions: Question[]; pass: number };
 export type DirectionsStep = StepBase & { kind: "directions"; npc: string; lines: VoicedLine[]; target: Target; wrongTargets: WrongTarget[] };
-export type ReadStep = StepBase & { kind: "read"; at: Spot | { item: string }; reading: Reading; pass: number };
+/** readingId: the reading in readings.json this step copies (Jan's bark notes); for reference only. */
+export type ReadStep = StepBase & { kind: "read"; at: Spot | { item: string }; reading: Reading; pass: number; readingId?: string };
+/** Each line is played and typed; `pass` lines must be right. accept: other correct spellings, per line id. */
+export type DictationStep = StepBase & { kind: "dictation"; npc?: string; at?: Spot; lines: VoicedLine[]; accept?: Record<string, string[]>; pass: number };
+/** One option of a choice step: picking it sets `flag` and plays `after`. */
+export type ChoiceOption = { id: string; text: string; en: string; flag: string; after: VoicedLine[] };
+/** A story choice (WORLD_PLAN §2.6): the lines play, then the player picks one option, once and for good. */
+export type ChoiceStep = StepBase & { kind: "choice"; npc?: string; at?: Spot; lines: VoicedLine[]; options: ChoiceOption[] };
 export type PickupStep = StepBase & {
   kind: "pickup";
   at: Spot;
@@ -49,7 +55,7 @@ export type PickupStep = StepBase & {
   foundText?: string;
   foundTextEn?: string;
 };
-export type QuestStep = TalkStep | ListenStep | DirectionsStep | ReadStep | PickupStep;
+export type QuestStep = TalkStep | ListenStep | DirectionsStep | ReadStep | PickupStep | DictationStep | ChoiceStep;
 
 export type Rewards = { money?: number; xp?: number; items?: Array<{ item: string; count: number }> };
 
@@ -63,7 +69,8 @@ export type Quest = {
   steps: QuestStep[];
   rewards: Rewards;
   perfectBonus?: { money?: number; xp?: number };
-  onComplete?: { setFlags?: string[]; startQuests?: string[] };
+  /** joinParty: companions who join the hero (content/companions.json ids). */
+  onComplete?: { setFlags?: string[]; startQuests?: string[]; joinParty?: string[] };
 };
 
 export type QuestStatus = "locked" | "available" | "active" | "done";
@@ -90,7 +97,7 @@ export type Npc = {
 type NpcsFile = { voices: Record<string, string>; npcs: Npc[] };
 type QuestsFile = { quests: Quest[] };
 
-const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup"] as const;
+const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup", "dictation", "choice"] as const;
 
 /** Which fields a variant may replace, per step kind. */
 const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
@@ -99,6 +106,8 @@ const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
   directions: ["lines", "target", "wrongTargets", "glossary"],
   read: ["reading", "glossary"],
   pickup: ["lines", "foundText", "foundTextEn", "glossary"],
+  dictation: [],
+  choice: [],
 };
 
 /**
@@ -179,7 +188,7 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
         problems.push(`${at}: unknown kind "${(step as { kind: string }).kind}"`);
         continue;
       }
-      if ("npc" in step && !npcIds.has(step.npc)) problems.push(`${at}: unknown npc "${step.npc}"`);
+      if ("npc" in step && step.npc && !npcIds.has(step.npc)) problems.push(`${at}: unknown npc "${step.npc}"`);
       if ("lines" in step) step.lines?.forEach((line) => checkLine(line, at));
       if (step.kind === "listen") {
         step.questions.forEach((question) => checkQuestion(question, at));
@@ -192,6 +201,21 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
         else checkSpot(step.at, at);
       }
       if (step.kind === "talk") checkItem(step.takesItem, at);
+      if (step.kind === "dictation" || step.kind === "choice") {
+        if (!step.npc && !step.at) problems.push(`${at}: needs npc or at`);
+        if (step.at) checkSpot(step.at, at);
+      }
+      if (step.kind === "dictation") {
+        if (!step.lines.length || step.pass < 1 || step.pass > step.lines.length) problems.push(`${at}: pass must be 1–${step.lines.length}`);
+        for (const id of Object.keys(step.accept ?? {})) if (!step.lines.some((line) => line.id === id)) problems.push(`${at}: accept for unknown line ${id}`);
+      }
+      if (step.kind === "choice") {
+        if (step.options.length < 2) problems.push(`${at}: a choice needs at least 2 options`);
+        for (const option of step.options) {
+          if (!option.id || !option.text || !option.flag) problems.push(`${at}: option needs id, text and flag`);
+          option.after.forEach((line) => checkLine(line, `${at} option ${option.id}`));
+        }
+      }
       if (step.kind === "pickup") {
         checkSpot(step.at, at);
         checkItem(step.givesItem, at);
@@ -235,8 +259,19 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
   return problems;
 }
 
-const npcsFile = npcsJson as unknown as NpcsFile;
-const questsFile = questsJson as unknown as QuestsFile;
+const npcFiles = import.meta.glob<NpcsFile>("../../content/area*/npcs.json", { eager: true, import: "default" });
+const questFiles = import.meta.glob<QuestsFile>("../../content/area*/quests.json", { eager: true, import: "default" });
+const byArea = <T>(files: Record<string, T>): T[] =>
+  Object.entries(files)
+    .sort(([a], [b]) => Number(/area(\d+)/.exec(a)?.[1]) - Number(/area(\d+)/.exec(b)?.[1]))
+    .map(([, file]) => file);
+/** All areas' NPCs and quests as one file; voices are shared (Area 1's descriptions win). */
+export function mergeQuestFiles(npcList: NpcsFile[], questList: QuestsFile[]): { npcsFile: NpcsFile; questsFile: QuestsFile } {
+  const voices: Record<string, string> = {};
+  for (const file of npcList) for (const [id, text] of Object.entries(file.voices ?? {})) voices[id] ??= text;
+  return { npcsFile: { voices, npcs: npcList.flatMap((file) => file.npcs) }, questsFile: { quests: questList.flatMap((file) => file.quests) } };
+}
+const { npcsFile, questsFile } = mergeQuestFiles(byArea(npcFiles), byArea(questFiles));
 
 export const voices: Readonly<Record<string, string>> = npcsFile.voices;
 export const npcs: readonly Npc[] = npcsFile.npcs.map((npc) => ({ ...npc, ambient: npc.ambient ?? [], states: npc.states ?? [] }));

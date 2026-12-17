@@ -1,0 +1,720 @@
+{
+  "_notes": [
+    "Area 2 stilt-hamlet NPCs (map bagna): identity, voice, ambient lines and state-dependent lines. Quest dialogue lives in quests.json. Schema: content/area1/README.md (npcs.json).",
+    "Every voiced line has a globally unique id (prefix a2-). Ambient lines with `when` join the rotation only while it matches; states are checked top to bottom, first match wins.",
+    "From Area 2 on, lines may use masculine forms for the player; his name appears nowhere. NPCs call him obcy.",
+    "Suggested tiles (Tiled npc objects): benedykt (27,6) in the yard in front of hut 1, where the path from the road arrives; tadek (30,9) on the grass by the hamlet path, below the yard; lucja (34,6) by the door of hut 2 (33,5); teodor (36,6) at the yard's east end, by the watch fire; ignacy (38,16) just west of where the boardwalk starts (39–40,16), moving to (39,16) by the pots once a2-wodnik-defeated is set.",
+    "Sprites are suggestions from Characters/Humanoid0.png, not used in Area 1: 82 (Benedykt, old robed man), 76 (Tadek, small figure), 98 (Łucja, dark-haired woman), 45 (Teodor, hooded spearman), 72 (Ignacy, plain peasant). Please swap by eye.",
+    "The hamlet's quest givers: Benedykt a2-q1, a2-q4, a2-q7 (and the end of a2-q2); Teodor a2-q2; Łucja a2-q3; Ignacy a2-q5, a2-q6. Tadek only gives a2-q1's directions.",
+    "a2-q1 should also start the first time the player enters the yard (y 6, x 24–36), so Benedykt stops him on arrival."
+  ],
+  "voices": {
+    "old-man": "elderly male, slow, tired (Benedykt, the hamlet's elder)",
+    "old-woman": "elderly female, dry, knowing (a drowned voice in the pots)",
+    "man": "adult male, brisk (Leon the watchman; Jan, if his voice is freed)",
+    "man-deep": "adult male, deep, warm (Ignacy, keeper of the boardwalk)",
+    "man-gruff": "adult male, rough, short sentences",
+    "guard": "young male, nervous but firm (Teodor, the night watchman)",
+    "woman": "adult female (Łucja; the drowned girl Zuzanna)",
+    "child": "child (Tadek; the drowned children in the last pot)",
+    "creature": "whispering, unnatural (mist voice)"
+  },
+  "npcs": [
+    {
+      "id": "benedykt",
+      "name": "Starszy Benedykt",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 82
+      },
+      "voice": "old-man",
+      "map": "bagna",
+      "role": "The hamlet's elder (starszy osady), who signs the notices. Starts a2-q1 on arrival; ends a2-q2 (takes Jan in); gives a2-q4 and a2-q7.",
+      "glossary": [
+        {
+          "form": "tablicy",
+          "base": "tablica",
+          "english": "(notice) board"
+        },
+        {
+          "form": "tyle samo co",
+          "base": "tyle samo co",
+          "english": "as much as"
+        },
+        {
+          "form": "postanowiłem",
+          "base": "postanawiać / postanowić",
+          "english": "to decide"
+        },
+        {
+          "form": "odpisał",
+          "base": "odpisywać / odpisać",
+          "english": "to write back"
+        },
+        {
+          "form": "rodzin",
+          "base": "rodzina",
+          "english": "family"
+        },
+        {
+          "form": "utonęła",
+          "base": "tonąć / utonąć",
+          "english": "to drown"
+        },
+        {
+          "form": "je za dwóch",
+          "base": "jeść za dwóch",
+          "english": "to eat for two"
+        },
+        {
+          "form": "struga",
+          "base": "strugać",
+          "english": "to whittle"
+        },
+        {
+          "form": "znaki",
+          "base": "znak",
+          "english": "sign"
+        },
+        {
+          "form": "przed zmrokiem",
+          "base": "zmrok",
+          "english": "before dark"
+        },
+        {
+          "form": "Obejdź osadę",
+          "base": "obchodzić / obejść",
+          "english": "to go round"
+        },
+        {
+          "form": "nie oglądaj się",
+          "base": "oglądać się",
+          "english": "to look back"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a2-benedykt-amb-01",
+          "voice": "old-man",
+          "text": "Ceny są na tablicy. Obcy płaci u nas tyle samo co swój. Tak postanowiłem i tak zostanie.",
+          "en": "The prices are on the board. Here a stranger pays the same as one of us. I decided so, and so it stays.",
+          "_note": "Echoes a2-r-notice-01.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-benedykt-amb-02",
+          "voice": "old-man",
+          "text": "Do pana piszę co roku, od dwudziestu pięciu lat. Ani razu nie odpisał. Ale piszę dalej.",
+          "en": "I write to the lord every year, for twenty-five years now. Not once has he written back. But I keep writing.",
+          "_note": "Echoes a2-r-notice-06 („pan nie odpowiada na listy od dwudziestu pięciu lat”). A hint, no more.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-benedykt-amb-03",
+          "voice": "old-man",
+          "text": "Kiedyś było nas tu dwanaście rodzin. Dziś zostały cztery. Reszta odeszła albo utonęła.",
+          "en": "Once there were twelve families here. Today four are left. The rest left or drowned.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-benedykt-amb-04",
+          "voice": "old-man",
+          "text": "Twój niemy przyjaciel je za dwóch, ale i pracuje za dwóch. Niech zostanie, ile chce.",
+          "en": "Your mute friend eats for two, but he works for two as well. Let him stay as long as he likes.",
+          "reviewed": false,
+          "when": {
+            "quest": "a2-q2",
+            "status": "done"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a2-q1",
+            "status": "available"
+          },
+          "startQuest": "a2-q1"
+        },
+        {
+          "when": {
+            "quest": "a2-q1",
+            "status": "active",
+            "step": "boy"
+          },
+          "lines": [
+            {
+              "id": "a2-benedykt-st-01",
+              "voice": "old-man",
+              "text": "Tadek siedzi przy ścieżce pod osadą i struga łódki z kory. Idź do niego.",
+              "en": "Tadek's sitting by the path below the hamlet, whittling little boats out of bark. Go to him.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "when": {
+            "quest": "a2-q1",
+            "status": "active"
+          },
+          "lines": [
+            {
+              "id": "a2-benedykt-st-02",
+              "voice": "old-man",
+              "text": "Jeśli ten człowiek zostawił po sobie jakieś znaki, idź za nimi. Tylko wróć przed zmrokiem.",
+              "en": "If that man left some signs behind him, follow them. Just be back before dark.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "when": {
+            "quest": "a2-q2",
+            "status": "active",
+            "step": "home"
+          },
+          "continueQuest": "a2-q2"
+        },
+        {
+          "when": {
+            "quest": "a2-q4",
+            "status": "available"
+          },
+          "startQuest": "a2-q4"
+        },
+        {
+          "when": {
+            "quest": "a2-q4",
+            "status": "active",
+            "step": "report"
+          },
+          "continueQuest": "a2-q4"
+        },
+        {
+          "when": {
+            "quest": "a2-q4",
+            "status": "active"
+          },
+          "lines": [
+            {
+              "id": "a2-benedykt-st-03",
+              "voice": "old-man",
+              "text": "Obejdź osadę. Łucja stoi przy swojej chacie, a Teodor przy ognisku. Posłuchaj, co pamiętają.",
+              "en": "Go round the hamlet. Łucja is by her hut, and Teodor by the fire. Listen to what they remember.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "when": {
+            "quest": "a2-q7",
+            "status": "available"
+          },
+          "startQuest": "a2-q7"
+        },
+        {
+          "when": {
+            "quest": "a2-q7",
+            "status": "active",
+            "step": "farewell"
+          },
+          "continueQuest": "a2-q7"
+        },
+        {
+          "when": {
+            "quest": "a2-q7",
+            "status": "done"
+          },
+          "lines": [
+            {
+              "id": "a2-benedykt-st-04",
+              "voice": "old-man",
+              "text": "Idź już, obcy. I nie oglądaj się na jezioro, kiedy będziesz przechodził przez trzciny.",
+              "en": "Go now, stranger. And don't look back at the lake when you go through the reeds.",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tadek",
+      "name": "Tadek",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 76
+      },
+      "voice": "child",
+      "map": "bagna",
+      "role": "Benedykt's grandson, about ten. Lights the kapliczka's candles every morning and ferries people across the lake in his grandfather's boat (not to the island while the Wodnik is there). Gives a2-q1's directions.",
+      "glossary": [
+        {
+          "form": "gwizdać",
+          "base": "gwizdać",
+          "english": "to whistle"
+        },
+        {
+          "form": "łódce",
+          "base": "łódka",
+          "english": "small boat"
+        },
+        {
+          "form": "Przewożę",
+          "base": "przewozić",
+          "english": "to ferry, carry across"
+        },
+        {
+          "form": "dopóki",
+          "base": "dopóki",
+          "english": "as long as"
+        },
+        {
+          "form": "nikt jej nie przeszkadza",
+          "base": "przeszkadzać",
+          "english": "to disturb, get in the way"
+        },
+        {
+          "form": "dopiero się uczy",
+          "base": "dopiero",
+          "english": "only just"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a2-tadek-amb-01",
+          "voice": "child",
+          "text": "Dziadek mówi, że w łódce nie wolno gwizdać, bo woda się obudzi.",
+          "en": "Grandpa says you mustn't whistle in a boat, because the water will wake up.",
+          "_note": "No whistling in the boat is one of the ferry rules in a2-r-notice-04; the reason is Tadek's.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-tadek-amb-02",
+          "voice": "child",
+          "text": "Przewożę ludzi na drugi brzeg. Na tablicy jest napisane: trzy grosze. Ale ty możesz mi dać dwa.",
+          "en": "I ferry people to the other shore. It says on the board: three groszy. But you can give me two.",
+          "_note": "Ferry price from a2-r-notice-04 (3 gr to the other shore).",
+          "reviewed": false
+        },
+        {
+          "id": "a2-tadek-amb-03",
+          "voice": "child",
+          "text": "Na wyspę nie płynę. Dziadek mówi, że dopóki Wodnik siedzi przy kaplicy, nawet ryby tam nie pływają.",
+          "en": "I don't go to the island. Grandpa says that as long as the Wodnik sits by the chapel, not even fish swim there.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-tadek-amb-04",
+          "voice": "child",
+          "text": "Łucja chodzi po osadzie i woła Stefcię. Wszyscy wiedzą, że Stefcia nie przyjdzie, ale nikt jej nie przeszkadza.",
+          "en": "Łucja walks round the hamlet calling Stefcia. Everyone knows Stefcia won't come, but nobody gets in her way.",
+          "reviewed": false,
+          "when": {
+            "flag": "a2-children-names"
+          }
+        },
+        {
+          "id": "a2-tadek-amb-05",
+          "voice": "child",
+          "text": "Twój przyjaciel mówi jak ktoś, kto dopiero się uczy. Po jednym słowie. Tak jak ty.",
+          "en": "Your friend talks like someone who's only just learning. One word at a time. Like you.",
+          "reviewed": false,
+          "when": {
+            "flag": "a2-jan-voice"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a2-q1",
+            "status": "active",
+            "step": "boy"
+          },
+          "continueQuest": "a2-q1"
+        }
+      ]
+    },
+    {
+      "id": "lucja",
+      "name": "Wdowa Łucja",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 98
+      },
+      "voice": "woman",
+      "map": "bagna",
+      "role": "An eel-fisher's widow in hut 2. Her husband Walenty drowned in the mist two winters ago; years before, her little daughter fell off the jetty, and Łucja has lost her name. Gives a2-q3; listening step of a2-q4; the mother who wins or loses most by choice 2.",
+      "glossary": [
+        {
+          "form": "idą",
+          "base": "iść (o rybach)",
+          "english": "(of fish) to bite, run"
+        },
+        {
+          "form": "łowię",
+          "base": "łowić",
+          "english": "to fish, catch"
+        },
+        {
+          "form": "wędzarni",
+          "base": "wędzarnia",
+          "english": "smokehouse"
+        },
+        {
+          "form": "Szkoda",
+          "base": "szkoda",
+          "english": "(it's a) pity"
+        },
+        {
+          "form": "wstążkę",
+          "base": "wstążka",
+          "english": "ribbon"
+        },
+        {
+          "form": "Powtarzam",
+          "base": "powtarzać / powtórzyć",
+          "english": "to repeat"
+        },
+        {
+          "form": "się nie dowiem",
+          "base": "dowiadywać się / dowiedzieć się",
+          "english": "to find out"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a2-lucja-amb-01",
+          "voice": "woman",
+          "text": "Węgorze najlepiej idą nocą, ale nocą nikt już nie wypływa. Więc łowię mniej i jem mniej.",
+          "en": "Eels bite best at night, but nobody goes out at night any more. So I catch less and eat less.",
+          "_note": "„iść” of fish (to bite, to run): I believe it's the normal fishing word („ryba dobrze idzie”); please check.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-lucja-amb-02",
+          "voice": "woman",
+          "text": "Urszula w wędzarni mówi, że nasze węgorze są najlepsze w całej dolinie. Szkoda, że nikt z doliny po nie nie przychodzi.",
+          "en": "Urszula at the smokehouse says our eels are the best in the whole valley. Pity nobody from the valley comes for them.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-lucja-amb-03",
+          "voice": "woman",
+          "text": "Mam w chacie czerwoną wstążkę. Czasem trzymam ją w ręku cały wieczór i sama nie wiem, na co czekam.",
+          "en": "I have a red ribbon in my hut. Sometimes I hold it in my hand all evening and I don't know myself what I'm waiting for.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-lucja-amb-04",
+          "voice": "woman",
+          "text": "Stefcia. Stefcia. Powtarzam to sto razy dziennie, żeby mi znowu nie uciekło.",
+          "en": "Stefcia. Stefcia. I say it a hundred times a day, so it doesn't run away from me again.",
+          "reviewed": false,
+          "when": {
+            "flag": "a2-children-names"
+          }
+        },
+        {
+          "id": "a2-lucja-amb-05",
+          "voice": "woman",
+          "text": "Ignacy mówi, że przy garnkach jedno dziecko wołało mamę. Może moje. Już się nie dowiem.",
+          "en": "Ignacy says that by the pots one child was calling for its mum. Maybe mine. I'll never know now.",
+          "reviewed": false,
+          "when": {
+            "flag": "a2-jan-voice"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a2-q3",
+            "status": "available"
+          },
+          "startQuest": "a2-q3"
+        },
+        {
+          "when": {
+            "quest": "a2-q3",
+            "status": "active",
+            "step": "trap"
+          },
+          "continueQuest": "a2-q3"
+        },
+        {
+          "when": {
+            "quest": "a2-q3",
+            "status": "active",
+            "step": "return"
+          },
+          "continueQuest": "a2-q3"
+        },
+        {
+          "when": {
+            "quest": "a2-q4",
+            "status": "active",
+            "step": "lucja"
+          },
+          "continueQuest": "a2-q4"
+        }
+      ]
+    },
+    {
+      "id": "teodor",
+      "name": "Teodor",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 45
+      },
+      "voice": "guard",
+      "map": "bagna",
+      "role": "Night watchman (a2-r-notice-05), keeps the watch fire on the jetty. Can't read. Gives a2-q2 (the knocking, the notches, the way to Jan); overheard with Leon in a2-q4.",
+      "glossary": [
+        {
+          "form": "ognisko",
+          "base": "ognisko",
+          "english": "(camp)fire"
+        },
+        {
+          "form": "w porządku",
+          "base": "w porządku",
+          "english": "all right"
+        },
+        {
+          "form": "Na razie",
+          "base": "na razie",
+          "english": "for now"
+        },
+        {
+          "form": "choćby",
+          "base": "choćby",
+          "english": "even if"
+        },
+        {
+          "form": "odda",
+          "base": "oddawać / oddać",
+          "english": "to give back"
+        },
+        {
+          "form": "niemy",
+          "base": "niemy",
+          "english": "mute"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a2-teodor-amb-01",
+          "voice": "guard",
+          "text": "Jedno ognisko znaczy, że wszystko w porządku. Dzisiaj palę jedno. Na razie.",
+          "en": "One fire means all's well. Tonight I'm burning one. For now.",
+          "_note": "The fire code of a2-r-notice-05.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-teodor-amb-02",
+          "voice": "guard",
+          "text": "W nocy nie schodzę z pomostu, choćby mnie wołała własna matka. Bronisław zszedł. Ja nie zejdę.",
+          "en": "At night I don't go down off the jetty, even if my own mother calls me. Bronisław went down. I won't.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-teodor-amb-03",
+          "voice": "guard",
+          "text": "Leon mówi, że odda mi trzy grosze w niedzielę. Mówi tak od wiosny.",
+          "en": "Leon says he'll give me back my three groszy on Sunday. He's been saying that since spring.",
+          "_note": "Leon's tally (a2-r-tally-01): „Teodorowi oddać 3 grosze do niedzieli”.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-teodor-amb-04",
+          "voice": "guard",
+          "text": "Twój niemy przyjaciel pukał dobrze, trzy razy. Skąd obcy zna nasze pukanie?",
+          "en": "Your mute friend knocked right, three times. How does a stranger know our knock?",
+          "_note": "A small open question, not answered anywhere yet.",
+          "reviewed": false,
+          "when": {
+            "quest": "a2-q2",
+            "status": "done"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a2-q2",
+            "status": "available"
+          },
+          "startQuest": "a2-q2"
+        },
+        {
+          "when": {
+            "quest": "a2-q2",
+            "status": "active",
+            "step": "watch"
+          },
+          "continueQuest": "a2-q2"
+        },
+        {
+          "when": {
+            "quest": "a2-q2",
+            "status": "active",
+            "step": "reeds"
+          },
+          "continueQuest": "a2-q2"
+        },
+        {
+          "when": {
+            "quest": "a2-q4",
+            "status": "active",
+            "step": "watch"
+          },
+          "continueQuest": "a2-q4"
+        }
+      ]
+    },
+    {
+      "id": "ignacy",
+      "name": "Ignacy",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 72
+      },
+      "voice": "man-deep",
+      "map": "bagna",
+      "role": "Keeper of the chapel boardwalk, about forty-five. Built it himself after his bride drowned a week before their wedding, 25 years ago; lights a candle on it every evening. Gives a2-q5 (the drowned girl's message) and a2-q6 (the pots).",
+      "glossary": [
+        {
+          "form": "deska po desce",
+          "base": "deska",
+          "english": "plank by plank"
+        },
+        {
+          "form": "od kiedy",
+          "base": "od kiedy",
+          "english": "since"
+        },
+        {
+          "form": "Nie pytaj, dla kogo",
+          "base": "pytać",
+          "english": "don't ask who for"
+        },
+        {
+          "form": "przejdziesz",
+          "base": "przechodzić / przejść",
+          "english": "to get through, cross"
+        },
+        {
+          "form": "cokolwiek",
+          "base": "cokolwiek",
+          "english": "anything (at all)"
+        },
+        {
+          "form": "Spróchniała",
+          "base": "próchnieć / spróchnieć",
+          "english": "to rot (of wood)"
+        },
+        {
+          "form": "dochodzi do wody",
+          "base": "dochodzić do (+ gen.)",
+          "english": "to reach (the water)"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a2-ignacy-amb-01",
+          "voice": "man-deep",
+          "text": "Ten pomost postawiłem sam, deska po desce. Prowadzi do kaplicy, ale od kiedy usiadł na nim Wodnik, nikt po nim nie chodzi.",
+          "en": "I built this boardwalk myself, plank by plank. It leads to the chapel, but since the Wodnik sat down on it, nobody walks on it.",
+          "reviewed": false
+        },
+        {
+          "id": "a2-ignacy-amb-02",
+          "voice": "man-deep",
+          "text": "Co wieczór zapalam świecę na pomoście. Nie pytaj, dla kogo.",
+          "en": "Every evening I light a candle on the boardwalk. Don't ask who for.",
+          "reviewed": false,
+          "when": {
+            "flagNot": "a2-girl-message"
+          }
+        },
+        {
+          "id": "a2-ignacy-amb-03",
+          "voice": "man-deep",
+          "text": "Wodnik siedzi przy garnkach na moim pomoście. Na wyspę przejdziesz tylko przez niego.",
+          "en": "The Wodnik sits by his pots on my boardwalk. You'll only get to the island through him.",
+          "reviewed": false,
+          "when": {
+            "flagNot": "a2-wodnik-defeated"
+          }
+        },
+        {
+          "id": "a2-ignacy-amb-04",
+          "voice": "man-deep",
+          "text": "Zuzanna. Mówię to imię co rano, zanim powiem cokolwiek innego.",
+          "en": "Zuzanna. I say that name every morning, before I say anything else.",
+          "reviewed": false,
+          "when": {
+            "quest": "a2-q6",
+            "status": "done"
+          }
+        },
+        {
+          "id": "a2-ignacy-amb-05",
+          "voice": "man-deep",
+          "text": "Nie stawaj na tej desce przy wodzie. Spróchniała, jak wszystko tutaj.",
+          "en": "Don't step on that plank by the water. It's rotten, like everything here.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a2-q5",
+            "status": "available"
+          },
+          "startQuest": "a2-q5"
+        },
+        {
+          "when": {
+            "quest": "a2-q5",
+            "status": "active",
+            "step": "message"
+          },
+          "lines": [
+            {
+              "id": "a2-ignacy-st-01",
+              "voice": "man-deep",
+              "text": "Idź na brzeg, tam, gdzie ścieżka z osady dochodzi do wody. Słuchaj i pisz.",
+              "en": "Go to the shore, where the path from the hamlet reaches the water. Listen and write.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "when": {
+            "quest": "a2-q5",
+            "status": "active",
+            "step": "report"
+          },
+          "continueQuest": "a2-q5"
+        },
+        {
+          "when": {
+            "quest": "a2-q6",
+            "status": "available"
+          },
+          "startQuest": "a2-q6"
+        },
+        {
+          "when": {
+            "quest": "a2-q6",
+            "status": "active",
+            "step": "pots"
+          },
+          "continueQuest": "a2-q6"
+        }
+      ]
+    }
+  ]
+}

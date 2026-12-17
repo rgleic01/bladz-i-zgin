@@ -413,6 +413,96 @@
     {
      "height": 16,
      "id": 15,
+     "name": "benedykt",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 432,
+     "y": 96,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "benedykt"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 16,
+     "name": "tadek",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 144,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "tadek"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 17,
+     "name": "lucja",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 544,
+     "y": 96,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "lucja"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 18,
+     "name": "teodor",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 96,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "teodor"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 19,
+     "name": "ignacy",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 608,
+     "y": 256,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "ignacy"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 20,
      "name": "garnek-1",
      "rotation": 0,
      "type": "relic",
@@ -430,7 +520,7 @@
     },
     {
      "height": 16,
-     "id": 16,
+     "id": 21,
      "name": "garnek-2",
      "rotation": 0,
      "type": "relic",
@@ -448,7 +538,7 @@
     },
     {
      "height": 16,
-     "id": 17,
+     "id": 22,
      "name": "garnek-3",
      "rotation": 0,
      "type": "relic",
@@ -466,7 +556,7 @@
     },
     {
      "height": 16,
-     "id": 18,
+     "id": 23,
      "name": "skrzynia-polnoc",
      "rotation": 0,
      "type": "chest",
@@ -477,7 +567,7 @@
     },
     {
      "height": 16,
-     "id": 19,
+     "id": 24,
      "name": "skrzynia-laka",
      "rotation": 0,
      "type": "chest",
@@ -488,7 +578,7 @@
     },
     {
      "height": 16,
-     "id": 20,
+     "id": 25,
      "name": "skrzynia-poludnie",
      "rotation": 0,
      "type": "chest",
@@ -506,7 +596,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 21,
+ "nextobjectid": 26,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

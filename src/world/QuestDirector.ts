@@ -2,10 +2,11 @@ import Phaser from "phaser";
 import { speak } from "../audio/speech";
 import { itemById } from "../battle/content";
 import { npcById, type Npc, type Quest, type QuestStep } from "../quests/content";
-import { ambientLines, currentStep, finishStep, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
+import { ambientLines, choose, currentStep, finishStep, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
+import type { SaveData } from "../state/save";
 import { gameStore } from "../state/store";
 import { formatMoney } from "../ui/money";
 import { worldContent } from "./content";
@@ -106,7 +107,7 @@ export class QuestDirector {
 
   /** Replays a step's lines (quest log). */
   replay(quest: Quest, step: QuestStep): void {
-    if ("lines" in step && step.lines?.length && "npc" in step) {
+    if (step.kind !== "dictation" && step.kind !== "choice" && "lines" in step && step.lines?.length && "npc" in step) {
       // Replaying from the quest log: showing the text costs the same as during the step.
       const penalised = step.kind === "listen" || step.kind === "directions";
       this.openPanel({
@@ -125,7 +126,7 @@ export class QuestDirector {
   }
 
   runStep(quest: Quest, step: QuestStep): void {
-    const speaker = "npc" in step ? npcById.get(step.npc)?.name : undefined;
+    const speaker = "npc" in step && step.npc ? npcById.get(step.npc)?.name : undefined;
     const done = (handler: (result: QuestPanelResult) => void) => (result: QuestPanelResult) => {
       if (result.completed) handler(result);
     };
@@ -169,6 +170,33 @@ export class QuestDirector {
           }),
         });
         break;
+      case "dictation":
+        this.openPanel({
+          speaker,
+          lines: step.lines,
+          hideText: true,
+          dictation: { accept: step.accept, pass: step.pass },
+          glossary: step.glossary,
+          onDone: done((result) => {
+            if (result.passed) this.completeStep(quest);
+          }),
+        });
+        break;
+      case "choice":
+        this.openPanel({
+          speaker,
+          lines: step.lines,
+          choices: step.options,
+          glossary: step.glossary,
+          onDone: done((result) => {
+            const option = step.options.find((candidate) => candidate.id === result.choice);
+            if (!option) return;
+            // Saved before anything else plays: the choice is for good.
+            this.completeStep(quest, (draft) => choose(draft, quest.id, option.id));
+            this.scene.time.delayedCall(60, () => this.openPanel({ speaker, lines: option.after, glossary: step.glossary, onDone: () => undefined }));
+          }),
+        });
+        break;
       case "pickup":
         this.openPanel({
           speaker,
@@ -181,11 +209,11 @@ export class QuestDirector {
     }
   }
 
-  private completeStep(quest: Quest): void {
+  private completeStep(quest: Quest, finish: (draft: SaveData) => QuestCompletion | undefined = (draft) => finishStep(draft, quest.id)): void {
     const before = { ...gameStore.state.inventory };
     let completion: QuestCompletion | undefined;
     gameStore.update((draft) => {
-      completion = finishStep(draft, quest.id);
+      completion = finish(draft);
     });
     const after = gameStore.state.inventory;
     const changes = new Set([...Object.keys(before), ...Object.keys(after)]);
