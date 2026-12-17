@@ -53,6 +53,8 @@ export type WorldStartData = {
 
 const FADE_MS = 250;
 const npcSheets = () => npcContent.map((npc) => npc.sprite.sheet);
+/** Companions can stand in the world as quest figures (Jan in the reeds). */
+const companionSheets = () => [...companionById.values()].map((companion) => companion.sprite.sheet);
 /** Save flag holding the last kapliczka: "<mapKey>:<object name>". */
 const RESPAWN_FLAG = "respawn";
 
@@ -114,7 +116,7 @@ export class WorldScene extends Phaser.Scene {
 
   preload(): void {
     preloadTiledMap(this, this.mapKey);
-    loadCharacterSheets(this, [...npcSheets(), ...sideSheets()]);
+    loadCharacterSheets(this, [...npcSheets(), ...sideSheets(), ...companionSheets()]);
   }
 
   create(): void {
@@ -138,7 +140,7 @@ export class WorldScene extends Phaser.Scene {
     this.shrines = objects.filter((object) => object.type === "shrine");
     this.saveLocation(start);
     // NPCs with content (content/area1/npcs.json) get their sprite; others (test NPCs) a debug marker.
-    useNearestFilter(this, [...npcSheets(), ...sideSheets()]);
+    useNearestFilter(this, [...npcSheets(), ...sideSheets(), ...companionSheets()]);
     const npcSprites = new Map<string, Phaser.GameObjects.Sprite>();
     for (const object of this.npcs) {
       const npc = npcById.get(String(object.properties.npc ?? object.name));
@@ -149,7 +151,7 @@ export class WorldScene extends Phaser.Scene {
       this.physics.add.collider(player, sprite);
       npcSprites.set(npc.id, sprite);
     }
-    this.quests = new QuestDirector(this, this.mapKey, npcSprites);
+    this.quests = new QuestDirector(this, this.mapKey, npcSprites, tilemap);
     this.side = new SideDirector(this, this.mapKey, objects);
     if (this.mapKey === prologContent.map) {
       this.prolog = new PrologDirector(this, player, objects, (next) => {

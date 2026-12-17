@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { newSave, type SaveData } from "../state/save";
-import { questById } from "./content";
-import { activeQuests, choose, finishStep, npcAction, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
+import { npcById, questById } from "./content";
+import { activeQuests, choose, figuresOn, finishStep, goneScenery, npcAction, npcPosition, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
 
 const q = (id: string) => questById.get(id)!;
 const fresh = (): SaveData => newSave(0);
@@ -155,5 +155,48 @@ describe("Area 2 story: Jan joins, the pots' choice", () => {
     expect(questStatus(save, q("a2-q7"))).toBe("active");
     expect(choose(save, "a2-q6", "jan-voice")).toBeUndefined();
     expect(save.flags["a2-jan-voice"]).toBeUndefined();
+  });
+});
+
+describe("quest wiring on the map (startsOn, scenery, figures, NPC positions)", () => {
+  it("a2-q1 starts when the stranger walks into the yard, and only while available", () => {
+    const save = fresh();
+    expect(questsStartingAt(save, "bagna", 30, 6).map((quest) => quest.id)).toEqual(["a2-q1"]);
+    expect(questsStartingAt(save, "bagna", 30, 8)).toEqual([]);
+    expect(questsStartingAt(save, "village", 30, 6)).toEqual([]);
+    startQuest(save, "a2-q1");
+    expect(questsStartingAt(save, "bagna", 30, 6)).toEqual([]);
+  });
+
+  it("the pots stay until their steps are done", () => {
+    const save = fresh();
+    save.quests["a2-q5"] = { status: "done" };
+    save.flags["a2-wodnik-defeated"] = true;
+    expect(goneScenery(save, "bagna")).toEqual([]);
+    startQuest(save, "a2-q6");
+    expect(goneScenery(save, "bagna")).toEqual([]);
+    finishStep(save, "a2-q6");
+    expect(goneScenery(save, "bagna").map((spot) => [spot.x, spot.y])).toEqual([[37, 16], [42, 16]]);
+    choose(save, "a2-q6", "jan-voice");
+    expect(goneScenery(save, "bagna")).toHaveLength(3);
+  });
+
+  it("Jan crouches in the reeds only while a2-q2 is at that step", () => {
+    const save = fresh();
+    save.quests["a2-q1"] = { status: "done" };
+    startQuest(save, "a2-q2");
+    expect(figuresOn(save, "bagna")).toEqual([]);
+    advanceTo(save, "a2-q2", "reeds");
+    expect(figuresOn(save, "bagna").map((entry) => entry.figure.companion)).toEqual(["jan"]);
+    finishStep(save, "a2-q2");
+    expect(figuresOn(save, "bagna")).toEqual([]);
+  });
+
+  it("Ignacy moves to the pots once the Wodnik is beaten", () => {
+    const save = fresh();
+    const ignacy = npcById.get("ignacy")!;
+    expect(npcPosition(save, ignacy, "bagna")).toBeUndefined();
+    save.flags["a2-wodnik-defeated"] = true;
+    expect(npcPosition(save, ignacy, "bagna")).toMatchObject({ x: 39, y: 16 });
   });
 });

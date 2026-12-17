@@ -714,6 +714,16 @@
           },
           "continueQuest": "a2-q6"
         }
+      ],
+      "positions": [
+        {
+          "when": {
+            "flag": "a2-wodnik-defeated"
+          },
+          "map": "bagna",
+          "x": 39,
+          "y": 16
+        }
       ]
     }
   ]

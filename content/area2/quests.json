@@ -19,7 +19,7 @@
     "Names. New: Tadek (Benedykt's grandson), Łucja (eel-fisher's widow), her husband Walenty and daughter Stefcia, Ignacy (boardwalk keeper), his bride Zuzanna, the drowned children Basia, Kazio, Tereska, Romek, Michałek, Ola (and Stefcia). Reused, same people as in readings.json: Benedykt (elder), Teodor and Leon (watchmen), Bronisław (lost last autumn), Paweł and his nameless brother (chronicle), Urszula (smokehouse). Checked against Area 1, the prolog, the Area 2 banks and readings: no clashes.",
     "Rewards: 285 grosze and 385 XP over 7 quests (Area 1: 145 / 195 over 5), plus perfect bonuses in a2-q1 and a2-q3, 2 smoked eels, 2 candles and Jan's bark.",
     "Lines are reviewed: false. Uncertain Polish is marked in each line's _note.",
-    "[Code session] a2-q2's onComplete has joinParty [\"jan\"]: Jan joins the hero's party. Not done yet: Jan's sprite at the reeds target, the pots cracking, Ignacy moving by the pots, a2-q1 starting on entering the yard (Benedykt stands where the path arrives instead)."
+    "[Code session] a2-q2's onComplete has joinParty [\"jan\"]. Wiring fields (README.md): a2-q1 startsOn (walking into the yard starts it), step a2-q2/reeds figure (Jan crouching in the reeds while that step is active), a2-q6 scenery (the pots' tiles vanish once their step is done)."
   ],
   "proposedItems": {
     "_note": "Items these quests hand out that are not in content/items.json yet. Names are Polish UI text.",
@@ -596,7 +596,14 @@
           "a2-q2"
         ]
       },
-      "reviewed": false
+      "reviewed": false,
+      "startsOn": {
+        "map": "bagna",
+        "x": 24,
+        "y": 6,
+        "w": 13,
+        "h": 1
+      }
     },
     {
       "id": "a2-q2",
@@ -865,7 +872,14 @@
               "base": "schować się (conditional)",
               "english": "I would hide"
             }
-          ]
+          ],
+          "figure": {
+            "companion": "jan",
+            "map": "bagna",
+            "x": 38,
+            "y": 9,
+            "near": 3
+          }
         },
         {
           "id": "home",
@@ -3020,7 +3034,27 @@
           "a2-q7"
         ]
       },
-      "reviewed": false
+      "reviewed": false,
+      "scenery": [
+        {
+          "map": "bagna",
+          "x": 37,
+          "y": 16,
+          "goneAfter": "pots"
+        },
+        {
+          "map": "bagna",
+          "x": 42,
+          "y": 16,
+          "goneAfter": "pots"
+        },
+        {
+          "map": "bagna",
+          "x": 41,
+          "y": 17,
+          "goneAfter": "last-pot"
+        }
+      ]
     },
     {
       "id": "a2-q7",

@@ -88,7 +88,9 @@ Glossaries sit on NPCs, on `listen`/`directions` steps, on readings and on `pick
       "startQuest": "a1-q1",     // start this quest (plays its first step), or
       "continueQuest": "a1-q4",  // play the quest's current step
       "blocksExit": "to-forest"  // strażnik: this exit stays shut while the state matches
-    } ] } ] }
+    } ],
+    "positions": [ { "when": { "flag": "…" }, "map": "bagna", "x": 39, "y": 16 } ]  // optional: stands here instead
+  } ] }                                                                             // while `when` holds (first match)
 ```
 A quest is `available` when its `requires` are met and it has not started.
 
@@ -103,7 +105,10 @@ A quest is `available` when its `requires` are met and it has not started.
     "steps": [ step, … ],                 // played in order
     "rewards": { "money": 15, "xp": 25, "items": [ { "item": "ziola", "count": 3 } ] },
     "perfectBonus": { "money": 10, "xp": 10 },     // optional
-    "onComplete": { "setFlags": ["…"], "startQuests": ["…"] },
+    "onComplete": { "setFlags": ["…"], "startQuests": ["…"], "joinParty": ["jan"] },
+    "startsOn": { "map": "bagna", "x": 24, "y": 6, "w": 13, "h": 1 },   // optional: walking in starts it (if available)
+    "scenery": [ { "map": "bagna", "x": 37, "y": 16, "goneAfter": "pots" } ],  // optional: the prop tile there is
+                                                                              // gone once that step is finished
     "reviewed": false } ] }
 ```
 
@@ -116,6 +121,12 @@ Step kinds (every step has `id` and `kind`):
 | `directions` | `npc`, `lines`, `target`, `wrongTargets`, `glossary` | Play the lines (replayable from the quest log). The player must go to `target` and interact (`interact: true`) and gets `target.givesItem`. Interacting with or entering (`trigger: "enter"`) a `wrongTargets` tile shows its English `feedback` with a "replay directions" button. **Do not mark the target in the world**; that would remove the listening. |
 | `read` | `at` (`{map,x,y,object}` or `{item}`), `reading`, `pass` | Open the reading panel at that object (or from the inventory item). `reading` = `title, level, text, en, glossary, questions` (same as `content/quests.json`, plus `en`). `text` uses `\n\n` between paragraphs. |
 | `pickup` | `at`, `givesItem`, optional `lines`, `foundText`/`foundTextEn`, `glossary` | Interacting at the tile gives the item; plays `lines` or shows `foundText`. |
+| `dictation` | `npc` or `at`, `lines`, `accept` (`{lineId: [spellings]}`), `pass`, `glossary` | Each line is played and typed in turn (capitals and punctuation don't count, diacritics do). Needs `pass` lines right; otherwise retry. |
+| `choice` | `npc` or `at`, `lines`, `options` (`{id, text, en, flag, after}`), `glossary` | Play the lines, then the player picks one option, once and for good: its `flag` is set and its `after` lines play. |
+
+Any step may have `figure`: `{ "companion": "jan" \| "sheet": "…", "frame": n, "map", "x", "y" }`, a character standing
+there while the step is current (e.g. Jan in the reeds). With `"near": n` it shows only when the player is within n tiles,
+so a figure on a directions target doesn't give the target away.
 
 Map coordinates are tiles, from `content/maps/README.md`. Targets with `w`/`h` are areas; without them, 1×1.
 

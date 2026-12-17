@@ -1,8 +1,8 @@
 import Phaser from "phaser";
 import { speak } from "../audio/speech";
-import { itemById } from "../battle/content";
-import { npcById, type Npc, type Quest, type QuestStep } from "../quests/content";
-import { ambientLines, choose, currentStep, finishStep, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
+import { companionById, itemById } from "../battle/content";
+import { npcById, type Figure, type Npc, type Quest, type QuestStep } from "../quests/content";
+import { ambientLines, choose, currentStep, figuresOn, finishStep, goneScenery, npcPosition, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
@@ -11,6 +11,7 @@ import { gameStore } from "../state/store";
 import { formatMoney } from "../ui/money";
 import { worldContent } from "./content";
 import { placeNear, places } from "./places";
+import { animateIdle, sheetKey } from "./sprites";
 
 const TILE = 16;
 
@@ -23,12 +24,19 @@ export class QuestDirector {
   private readonly ambientIndex = new Map<string, number>();
   private readonly markers = new Map<string, Phaser.GameObjects.Text>();
   private lastTile = "";
+  private playerTile = { x: -99, y: -99 };
+  /** Figures standing for current quest steps, by "questId:x,y". */
+  private readonly figures = new Map<string, { figure: Figure; sprite: Phaser.GameObjects.Sprite }>();
+  /** Where each NPC's map object put it (px), to go back to when no `positions` entry matches. */
+  private readonly homes = new Map<string, { x: number; y: number }>();
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly mapKey: string,
-    npcSprites: ReadonlyMap<string, Phaser.GameObjects.Sprite>,
+    private readonly npcSprites: ReadonlyMap<string, Phaser.GameObjects.Sprite>,
+    private readonly tilemap?: Phaser.Tilemaps.Tilemap,
   ) {
+    for (const [npcId, sprite] of npcSprites) this.homes.set(npcId, { x: sprite.x, y: sprite.y });
     for (const [npcId, sprite] of npcSprites) {
       const marker = scene.add
         .text(sprite.x, sprite.y - 13, "", { fontFamily: "Nunito, sans-serif", fontSize: "11px", fontStyle: "bold", color: "#e8a417", stroke: "#10191c", strokeThickness: 3 })
@@ -38,8 +46,8 @@ export class QuestDirector {
       scene.tweens.add({ targets: marker, y: marker.y - 2, duration: 600, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
       this.markers.set(npcId, marker);
     }
-    this.refreshMarkers();
-    const unsubscribe = gameStore.subscribe(() => this.refreshMarkers());
+    this.refreshWorld();
+    const unsubscribe = gameStore.subscribe(() => this.refreshWorld());
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, unsubscribe);
   }
 
@@ -101,6 +109,17 @@ export class QuestDirector {
     const key = `${tileX},${tileY}`;
     if (key === this.lastTile) return;
     this.lastTile = key;
+    this.playerTile = { x: tileX, y: tileY };
+    this.refreshFigureVisibility();
+    // A quest that starts on walking in (Benedykt stopping the stranger in the yard).
+    const starting = questsStartingAt(gameStore.state, this.mapKey, tileX, tileY)[0];
+    if (starting) {
+      gameStore.update((draft) => startQuest(draft, starting.id));
+      this.notice(worldContent.quests.received.replace("{title}", starting.title));
+      const step = currentStep(gameStore.state, starting);
+      if (step) this.runStep(starting, step);
+      return;
+    }
     const action = spotAction(gameStore.state, this.mapKey, tileX, tileY, "enter");
     if (action?.kind === "wrong") this.wrongTurn(action.quest.id, action.wrong.feedback);
   }
@@ -271,9 +290,56 @@ export class QuestDirector {
     emit(this.scene.game, "ui:notice", text);
   }
 
-  private refreshMarkers(): void {
+  /** Brings the map in line with quest state: markers, NPC positions, cleared props, figures. */
+  private refreshWorld(): void {
+    const state = gameStore.state;
+    for (const [npcId, sprite] of this.npcSprites) {
+      const npc = npcById.get(npcId);
+      const spot = npc && npcPosition(state, npc, this.mapKey);
+      const home = this.homes.get(npcId)!;
+      const x = spot ? spot.x * TILE + TILE / 2 : home.x;
+      const y = spot ? spot.y * TILE + TILE / 2 : home.y;
+      if (sprite.active && (sprite.x !== x || sprite.y !== y)) {
+        sprite.setPosition(x, y);
+        (sprite.body as Phaser.Physics.Arcade.StaticBody | null)?.updateFromGameObject();
+        const marker = this.markers.get(npcId);
+        if (marker) marker.setPosition(x, y - 13);
+      }
+    }
     for (const [npcId, marker] of this.markers) {
-      if (marker.active) marker.setText(npcMarker(gameStore.state, npcId) ?? "");
+      if (marker.active) marker.setText(npcMarker(state, npcId) ?? "");
+    }
+    for (const spot of goneScenery(state, this.mapKey)) {
+      for (const layer of ["Props", "Collision"]) {
+        if (this.tilemap?.getLayer(layer) && this.tilemap.getTileAt(spot.x, spot.y, false, layer)) this.tilemap.removeTileAt(spot.x, spot.y, true, true, layer);
+      }
+    }
+    this.refreshFigures();
+  }
+
+  private refreshFigures(): void {
+    const wanted = new Map(figuresOn(gameStore.state, this.mapKey).map((entry) => [`${entry.questId}:${entry.figure.x},${entry.figure.y}`, entry.figure]));
+    for (const [key, placed] of this.figures) {
+      if (wanted.has(key)) continue;
+      placed.sprite.destroy();
+      this.figures.delete(key);
+    }
+    for (const [key, figure] of wanted) {
+      if (this.figures.has(key)) continue;
+      const ref = figure.companion ? companionById.get(figure.companion)?.sprite : figure.sheet ? { sheet: figure.sheet, frame: figure.frame ?? 0 } : undefined;
+      if (!ref || !this.scene.textures.exists(sheetKey(ref.sheet))) continue;
+      const sprite = this.scene.add.sprite(figure.x * TILE + TILE / 2, figure.y * TILE + TILE / 2, sheetKey(ref.sheet), ref.frame).setDepth(95);
+      animateIdle(this.scene, sprite, ref, 600);
+      this.figures.set(key, { figure, sprite });
+    }
+    this.refreshFigureVisibility();
+  }
+
+  /** A figure with `near` shows only when the player is that close (Jan hidden in the reeds). */
+  private refreshFigureVisibility(): void {
+    for (const { figure, sprite } of this.figures.values()) {
+      const distance = Math.max(Math.abs(figure.x - this.playerTile.x), Math.abs(figure.y - this.playerTile.y));
+      sprite.setVisible(figure.near === undefined || distance <= figure.near);
     }
   }
 }

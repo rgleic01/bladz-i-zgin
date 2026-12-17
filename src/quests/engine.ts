@@ -11,6 +11,7 @@ import {
   resolveStep,
   variantCount,
   type DirectionsStep,
+  type Figure,
   type Npc,
   type NpcState,
   type NpcWhen,
@@ -173,6 +174,39 @@ export function spotAction(state: State, map: string, tileX: number, tileY: numb
     if (step.kind === "choice" && step.at) consider(step.at, { kind: "choice", quest, step });
   }
   return found.sort((a, b) => a.distance - b.distance || Number(a.kind === "wrong") - Number(b.kind === "wrong"))[0];
+}
+
+function inSpot(spot: Spot, map: string, tileX: number, tileY: number): boolean {
+  return spotDistance(spot, map, tileX, tileY) === 0;
+}
+
+/** Whether the quest's step `stepId` is behind the player (the quest is done or has moved past it). */
+export function stepFinished(state: State, quest: Quest, stepId: string): boolean {
+  const progress = state.quests[quest.id];
+  if (progress?.status === "done") return true;
+  if (progress?.status !== "active") return false;
+  const index = quest.steps.findIndex((step) => step.id === stepId);
+  return index >= 0 && (progress.step ?? 0) > index;
+}
+
+/** Prop tiles on this map that quests have cleared away. */
+export function goneScenery(state: State, map: string): Spot[] {
+  return allQuests.flatMap((quest) => (quest.scenery ?? []).filter((spot) => spot.map === map && stepFinished(state, quest, spot.goneAfter)));
+}
+
+/** Available quests that start when the player walks onto this tile. */
+export function questsStartingAt(state: State, map: string, tileX: number, tileY: number): Quest[] {
+  return allQuests.filter((quest) => quest.startsOn && inSpot(quest.startsOn, map, tileX, tileY) && questStatus(state, quest) === "available");
+}
+
+/** Figures standing on this map for the current steps of active quests. */
+export function figuresOn(state: State, map: string): Array<{ questId: string; figure: Figure }> {
+  return activeQuests(state).flatMap(({ quest, step }) => (step.figure && step.figure.map === map ? [{ questId: quest.id, figure: step.figure }] : []));
+}
+
+/** Where an NPC stands now: its first matching `positions` entry on this map, else undefined (its map object). */
+export function npcPosition(state: State, npc: Npc, map: string): Spot | undefined {
+  return npc.positions?.find((position) => position.map === map && whenMatches(state, position.when));
 }
 
 export function startQuest(draft: SaveData, questId: string): void {

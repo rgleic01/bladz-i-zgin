@@ -34,7 +34,9 @@ export type StepVariant = Partial<{
   foundTextEn: string;
 }>;
 
-type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[] };
+/** A character standing at a spot while its step is current (README: "figure"); `near`: only within n tiles. */
+export type Figure = Spot & { companion?: string; sheet?: string; frame?: number; near?: number };
+type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[]; figure?: Figure };
 /** narration: a short unvoiced text shown with the lines (e.g. Dobrawa humming as the basket comes back). */
 export type TalkStep = StepBase & { kind: "talk"; npc: string; lines: VoicedLine[]; takesItem?: string; narration?: string; narrationEn?: string };
 export type ListenStep = StepBase & { kind: "listen"; npc: string; lines: VoicedLine[]; questions: Question[]; pass: number };
@@ -71,6 +73,10 @@ export type Quest = {
   perfectBonus?: { money?: number; xp?: number };
   /** joinParty: companions who join the hero (content/companions.json ids). */
   onComplete?: { setFlags?: string[]; startQuests?: string[]; joinParty?: string[] };
+  /** Walking into this area starts the quest, if it is available. */
+  startsOn?: Spot;
+  /** Prop tiles that are gone once the named step is finished (the Wodnik's pots). */
+  scenery?: Array<Spot & { goneAfter: string }>;
 };
 
 export type QuestStatus = "locked" | "available" | "active" | "done";
@@ -92,6 +98,8 @@ export type Npc = {
   /** Random line when no state matches; a line with `when` joins the rotation only while it matches. */
   ambient: Array<VoicedLine & { when?: NpcWhen }>;
   states: NpcState[];
+  /** Where the NPC stands instead of its map object while `when` holds (first match). */
+  positions?: Array<Spot & { when: NpcWhen }>;
 };
 
 type NpcsFile = { voices: Record<string, string>; npcs: Npc[] };
@@ -164,6 +172,7 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
         if (id && !questIds.has(id)) problems.push(`${where}: unknown quest "${id}"`);
       }
     }
+    for (const position of npc.positions ?? []) checkSpot(position, `${where} position`);
     for (const key of ["shop", "school", "bank"] as const) {
       const lines = (npc as unknown as Record<string, Record<string, VoicedLine | string> | undefined>)[key];
       for (const line of Object.values(lines ?? {})) if (typeof line === "object") checkLine(line, `${where} ${key}`);
@@ -177,6 +186,11 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
       if (!questIds.has(id)) problems.push(`${where}: unknown quest "${id}"`);
     }
     for (const reward of quest.rewards.items ?? []) checkItem(reward.item, `${where} rewards`);
+    if (quest.startsOn) checkSpot(quest.startsOn, `${where} startsOn`);
+    for (const spot of quest.scenery ?? []) {
+      checkSpot(spot, `${where} scenery`);
+      if (!quest.steps.some((step) => step.id === spot.goneAfter)) problems.push(`${where} scenery: unknown step "${spot.goneAfter}"`);
+    }
     const stepIds = new Set<string>();
     const variantCounts = new Set(quest.steps.filter((step) => step.variants).map((step) => step.variants!.length));
     if (variantCounts.size > 1) problems.push(`${where}: steps have different numbers of variants (${[...variantCounts].join(", ")})`);
@@ -224,6 +238,10 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
         checkSpot(step.target, `${at} target`);
         checkItem(step.target.givesItem, at);
         step.wrongTargets.forEach((wrong) => checkSpot(wrong, `${at} wrong target`));
+      }
+      if (step.figure) {
+        checkSpot(step.figure, `${at} figure`);
+        if (!step.figure.companion && !step.figure.sheet) problems.push(`${at} figure: needs companion or sheet`);
       }
       (step.variants ?? []).forEach((variant, i) => {
         const vat = `${at} variant ${i + 1}`;
