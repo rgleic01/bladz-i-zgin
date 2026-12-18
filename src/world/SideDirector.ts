@@ -126,6 +126,7 @@ export class SideDirector {
     const { creature, sprite } = placed;
     this.trial({
       name: creature.name,
+      portrait: creature.sprite,
       intro: creature.intro,
       win: creature.win,
       lose: creature.lose,

@@ -305,3 +305,15 @@
 .trial-letters { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
 .trial-letters .trial-letter { min-width: 2.2em; padding: 4px 8px; text-align: center; }
 .trial-typed { opacity: 0.85; }
+
+/* Speaking creatures: their sprite as a big pixel portrait next to the name. */
+.trial-who { display: flex; align-items: center; gap: 16px; }
+.trial-portrait {
+  width: 160px;
+  height: 160px;
+  image-rendering: pixelated;
+  border: 1px solid #31525e;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 40%, #2a4a52 0, #0b1a1f 75%);
+  box-shadow: inset 0 0 18px #000a;
+}
