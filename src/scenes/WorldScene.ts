@@ -2,6 +2,9 @@ import { SideDirector, sideSheets } from "../world/SideDirector";
 import Phaser from "phaser";
 import { sound, tracksForMap } from "../audio/sound";
 import { playSfx } from "../audio/sfx";
+import { loadDictionary } from "../words/dictionary";
+import { meaningOptions, quizWords, restHp } from "../words/wordBank";
+import type { WordQuizData } from "./WordQuizScene";
 import { speak } from "../audio/speech";
 import { deathContent, deathNote } from "../death/content";
 import { readCorpse, recoverGold, settleDeath, type DeathCost, type TrialOutcome as DeathOutcome } from "../death/corpse";
@@ -382,8 +385,25 @@ export class WorldScene extends Phaser.Scene {
   /** Kapliczka: full HP, and this becomes the respawn point. */
   private rest(shrine: MapObject): void {
     gameStore.update((state) => {
-      state.player.hp = effectiveStats(state).maxHp;
       state.flags[RESPAWN_FLAG] = `${this.mapKey}:${shrine.name}`;
+    });
+    const due = quizWords(gameStore.state, Date.now(), playNow(gameStore));
+    if (due.length === 0) {
+      this.restHeal(true);
+      return;
+    }
+    // Banked words that are due come back first, heard aloud (Rob, 2026-12-18): a pass heals fully, a miss halfway.
+    void loadDictionary().then((dictionary) => {
+      const bank = Object.values(gameStore.state.wordBank);
+      const items = due.map((word) => ({ word, options: meaningOptions(word, bank, dictionary.values()) }));
+      const data: WordQuizData = { items, returnTo: SceneKey.World, onDone: (passed) => this.restHeal(passed) };
+      this.scene.launch(SceneKey.WordQuiz, data);
+    });
+  }
+
+  private restHeal(passed: boolean): void {
+    gameStore.update((state) => {
+      state.player.hp = restHp(state.player.hp, effectiveStats(state).maxHp, passed);
     });
     emit(this.game, "ui:notice", worldContent.labels.shrineRest);
     playSfx("heal");

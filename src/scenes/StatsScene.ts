@@ -6,6 +6,8 @@ import type { Tally } from "../state/save";
 import { DomPanelScene, el, type PanelStartData } from "./DomPanelScene";
 import { helpContent } from "./HelpScene";
 import { SceneKey } from "./keys";
+import { wordBankLabels as bankLabels } from "../words/content";
+import { isDue, MAX_LEVEL } from "../words/mastery";
 
 type Labels = typeof statsJson.labels;
 const labels: Labels = statsJson.labels;
@@ -53,6 +55,7 @@ export class StatsScene extends DomPanelScene {
     fact(facts, "wordsDue", String(words.due));
     wordBlock.append(facts);
     panel.append(wordBlock);
+    panel.append(this.bankBlock(now));
 
     const other = el("dl", "stats-facts");
     fact(other, "playTime", formatDuration(state.counters.playMs));
@@ -60,6 +63,35 @@ export class StatsScene extends DomPanelScene {
     panel.append(other);
 
     this.root.replaceChildren(panel);
+  }
+
+  /** The word bank (words starred in the word popup): base form, meaning, level, due; ✕ removes. */
+  private bankBlock(now: number): HTMLElement {
+    const state = gameStore.state;
+    const block = el("div", "stats-block");
+    block.append(el("h3", undefined, bankLabels.bankTitle));
+    const banked = Object.entries(state.wordBank).sort(([, a], [, b]) => b.at - a.at);
+    if (banked.length === 0) {
+      block.append(el("p", "quest-hint", bankLabels.bankEmpty));
+      return block;
+    }
+    const list = el("ul", "word-bank-list");
+    for (const [key, word] of banked) {
+      const mastery = state.words[key];
+      const li = el("li");
+      li.append(el("strong", undefined, word.base), el("span", "word-bank-en", word.english));
+      const level = mastery ? `${mastery.box}/${MAX_LEVEL}` : `0/${MAX_LEVEL}`;
+      const due = !mastery || isDue(mastery, now, state.counters.playMs);
+      li.append(el("span", "word-bank-level", due ? `${level} · ${bankLabels.bankDue}` : level));
+      const remove = el("button", "word-bank-remove", "✕");
+      remove.type = "button";
+      remove.title = bankLabels.remove;
+      remove.addEventListener("click", () => gameStore.update((draft) => void delete draft.wordBank[key]));
+      li.append(remove);
+      list.append(li);
+    }
+    block.append(list);
+    return block;
   }
 
   private skillBlock(skill: Skill, now: number): HTMLElement {

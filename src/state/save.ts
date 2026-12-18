@@ -8,7 +8,7 @@
  *   3. add a test with a real-looking old save in save.test.ts.
  */
 
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 export const SAVE_KEY = "bladz-i-zgin:save";
 /** Keys used by the prototype and the first Vite builds (save versions 1–3). */
 export const LEGACY_KEYS = ["szlak-slow-v3", "szlak-slow-v2", "szlak-slow-v1"] as const;
@@ -64,6 +64,9 @@ export type Party = {
   lastTalkPlayMs: number;
 };
 
+/** A starred word: the form clicked, its base form as shown, English, when (ms). */
+export type BankedWord = { form: string; base: string; english: string; at: number };
+
 /** Right and total answers. */
 export type Tally = { right: number; total: number };
 /** One day's answers by skill (src/progression/answerLog.ts), for the stats screen. */
@@ -87,6 +90,8 @@ export type SaveData = {
   /** Story and world flags, e.g. "boss:leszy-defeated": true. */
   flags: Record<string, boolean | number | string>;
   words: Record<string, WordMastery>;
+  /** Words the player starred to learn (the word bank): base form (save key, like `words`) → what they clicked. */
+  wordBank: Record<string, BankedWord>;
   codex: Codex;
   /** Level-up perks chosen: perk id → when (ms). src/progression/perks.ts. */
   perks: Record<string, number>;
@@ -115,6 +120,7 @@ export function newSave(now: number): SaveData {
     quests: {},
     flags: {},
     words: {},
+    wordBank: {},
     codex: newCodex(),
     perks: {},
     party: newParty(),
@@ -190,6 +196,8 @@ const MIGRATIONS: Record<number, Migration> = {
   7: (old) => ({ ...old, party: newParty() }),
   // v9 adds the per-day answer log; earlier answers weren't logged by skill, so it starts empty.
   8: (old) => ({ ...old, answers: {} }),
+  // v10 adds the word bank (words the player stars); nothing starred yet.
+  9: (old) => ({ ...old, wordBank: {} }),
 };
 
 export class SaveError extends Error {}
@@ -271,6 +279,12 @@ function sanitize(value: Record<string, unknown>, now: number): SaveData {
       lastSeen: count(word.lastSeen, 0),
     };
     if (isCount(word.duePlay)) save.words[id]!.duePlay = word.duePlay;
+  }
+
+  for (const [lemma, word] of entries(value.wordBank)) {
+    if (!lemma || !isRecord(word) || typeof word.english !== "string" || !word.english) continue;
+    const base = typeof word.base === "string" && word.base ? word.base : lemma;
+    save.wordBank[lemma] = { form: typeof word.form === "string" && word.form ? word.form : base, base, english: word.english, at: count(word.at, now) };
   }
 
   const codex = isRecord(value.codex) ? value.codex : {};

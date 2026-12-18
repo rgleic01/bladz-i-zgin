@@ -7,6 +7,7 @@
 //
 //   npm run dictionary -- --trial    one direct request with 60 forms, prints the result and token use, writes nothing
 //   npm run dictionary -- --dry      counts what would be sent, sends nothing
+//   npm run dictionary -- --offline  writes the content glosses only (no API)
 //   npm run dictionary               the real build (waits for the batch; safe to re-run, it resumes a pending batch)
 //
 // Credentials: `ant auth login` (or ANTHROPIC_API_KEY in the environment).
@@ -72,7 +73,7 @@ function save(dictionary) {
   const file = {
     _notes: [
       "Built by scripts/dictionary/build.mjs (npm run dictionary). Lowercase word form → b: base form, e: English, f: what this form is.",
-      "Forms the content glosses come from those glosses (src: \"content\"); the rest were written by Claude (claude-opus-5-5) from one sentence each: UNREVIEWED, may give one sense of an ambiguous form.",
+      "Forms the content glosses come from those glosses (c: 1); the rest were written by Claude (claude-opus-5-5) from one sentence each: UNREVIEWED, may give one sense of an ambiguous form.",
       "notPolish: forms the build found are not Polish (English that slipped through); never sent again.",
     ],
     reviewed: false,
@@ -100,17 +101,23 @@ function absorb(dictionary, chunkWords, message) {
 }
 
 async function main() {
-  const mode = process.argv.includes("--trial") ? "trial" : process.argv.includes("--dry") ? "dry" : "build";
+  const flag = (name) => process.argv.includes(name);
+  const mode = flag("--trial") ? "trial" : flag("--dry") ? "dry" : flag("--offline") ? "offline" : "build";
   const forms = extractForms("content");
   const dictionary = load();
-  // The content's own glosses first (Rob's reviewed ones are better than one sentence of context).
+  // The content's own glosses win, every run (they're written for their text, and Rob reviews them). c: from content.
   for (const [word, info] of forms) {
-    if (info.glossary && !dictionary.entries[word]) dictionary.entries[word] = { b: info.glossary.base, e: info.glossary.english, src: "content" };
+    if (info.glossary) dictionary.entries[word] = { b: info.glossary.base || word, e: info.glossary.english, c: 1 };
   }
   const skip = new Set(dictionary.notPolish);
   const todo = [...forms].filter(([word]) => !dictionary.entries[word] && !skip.has(word));
   console.log(`${forms.size} forms; ${forms.size - todo.length} done or glossed; ${todo.length} to send.`);
   if (mode === "dry") return;
+  if (mode === "offline") {
+    save(dictionary);
+    console.log(`Saved ${Object.keys(dictionary.entries).length} entries without the API.`);
+    return;
+  }
 
   const client = new Anthropic();
   if (mode === "trial") {

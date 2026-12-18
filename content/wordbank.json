@@ -1,0 +1,28 @@
+{
+  "_notes": [
+    "The word bank (Rob, 2026-12-18): click any Polish word in a panel to see its base form and meaning (content/dictionary.json), ★ to bank it.",
+    "Banked words that are due come back as a short listening quiz when resting at a kapliczka: hear the word, pick its meaning. Passing heals fully, failing heals half of what is missing.",
+    "Claude's Polish, unreviewed. unchecked/hidden/answer etc. are English on purpose where marked En."
+  ],
+  "reviewed": false,
+  "add": "★ Do banku słów",
+  "added": "★ W banku słów",
+  "remove": "Usuń z banku",
+  "listen": "Posłuchaj",
+  "uncheckedEn": "meaning written by Claude, not yet checked",
+  "quizTitle": "Przy kapliczce",
+  "quizIntro": "Zanim odpoczniesz, posłuchaj słów, które chcesz zapamiętać.",
+  "quizIntroEn": "Before you rest, listen to the words you want to remember.",
+  "quizStart": "Słucham",
+  "quizPrompt": "Co znaczy to słowo?",
+  "showWord": "Pokaż słowo",
+  "next": "Dalej",
+  "correct": "Dobrze!",
+  "wrong": "Niestety nie.",
+  "score": "Wynik: {score} z {total}",
+  "healFull": "Wracają ci wszystkie siły.",
+  "healHalf": "Wraca ci tylko część sił.",
+  "bankTitle": "Bank słów",
+  "bankEmpty": "Nie masz jeszcze żadnych słów. Kliknij słowo w tekście, żeby je dodać.",
+  "bankDue": "do powtórki"
+}

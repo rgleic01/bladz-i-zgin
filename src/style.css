@@ -687,3 +687,37 @@ body.world-mode .map-note {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
+
+/* Word popup (src/ui/wordPopup.ts): click a Polish word in a panel. Above the panels. */
+.word-popup {
+  position: absolute;
+  z-index: 2000;
+  min-width: 180px;
+  max-width: 300px;
+  padding: 10px 12px 12px;
+  background: #13252b;
+  border: 1px solid #3c6470;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px #000a;
+  color: #eaf3f3;
+  font: 15px/1.35 Nunito, sans-serif;
+}
+.word-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.word-popup-head strong { font-size: 1.15rem; }
+.word-popup-play { background: none; border: 1px solid #3c6470; border-radius: 6px; color: inherit; cursor: pointer; padding: 1px 6px; }
+.word-popup-base { color: #e8a417; font-weight: 700; margin-top: 2px; }
+.word-popup-en { margin-top: 4px; }
+.word-popup-form { color: #9bb9c3; font-size: 0.85rem; margin-top: 2px; }
+.word-popup-note { color: #6f8b93; font-size: 0.75rem; font-style: italic; margin-top: 4px; }
+.word-popup-star {
+  margin-top: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid #e8a417;
+  background: transparent;
+  color: #e8a417;
+  font-weight: 800;
+  cursor: pointer;
+}
+.word-popup-star.banked { background: #e8a417; color: #10191c; }

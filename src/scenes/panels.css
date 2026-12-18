@@ -337,3 +337,18 @@
 .relic-reveal-reward { color: #e8a417; font-weight: 700; margin: 0 0 20px; }
 @keyframes relic-halo { 50% { transform: scale(1.08); filter: brightness(1.25); } }
 @keyframes relic-rise { from { opacity: 0; transform: translateY(18px) scale(0.6); } }
+
+/* The kapliczka word quiz (WordQuizScene). */
+.word-quiz { max-width: 560px; margin: 6vh auto 0; }
+.word-quiz-en { color: #9bb9c3; font-style: italic; margin-top: -6px; }
+.word-quiz-word { font-size: 1.6rem; font-weight: 800; color: #e8a417; margin: 10px 0 4px; }
+.word-quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.word-quiz-option.good { border-color: #76d2a4; color: #76d2a4; }
+.word-quiz-option.bad { border-color: #ff8a80; color: #ff8a80; }
+
+/* The word bank list on the stats screen. */
+.word-bank-list { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; }
+.word-bank-list li { display: grid; grid-template-columns: minmax(120px, 1fr) 1.4fr auto auto; gap: 10px; align-items: baseline; }
+.word-bank-en { color: #9bb9c3; }
+.word-bank-level { color: #e8a417; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.word-bank-remove { background: none; border: none; color: #9bb9c3; cursor: pointer; font-size: 0.9rem; }

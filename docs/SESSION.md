@@ -23,9 +23,12 @@ Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
 - [x] synthesized SFX (src/audio/sfx.ts, Web Audio on the fly, no files): hit enemy, get hit, level-up jingle, heal
 - [x] prolog road longer: 271 tiles to the gate (~90 s, was ~30), triggers spaced by line length + 4 s (layouts.py _stretch_prolog), 2.5 s quiet after each voice
 - [x] relic: `found` narration once before stage 1 + RelicRevealScene (glowing sprite, name, reward, jingle) after the last stage. Polish narrations drafted by Claude, unreviewed
-- [ ] NEXT: word bank. Rob (2026-12-18): yes to click-any-word → dictionary popup, ★ bank, kapliczka quiz; failing the
-      quiz still heals halfway. Dictionary built once by a script via the Claude API (claude-opus-5-5, Batches API):
-      Rob is signing in (`ant auth login`, or ANTHROPIC_API_KEY in .env, which is gitignored). Anvil (6,18): Rob re-checking.
+- [x] word bank, in game (save v10 `wordBank`): click any word in a DOM panel → card (src/ui/wordPopup.ts) with base form,
+      English, form note, 🔊, ★; banked words join spaced repetition; due ones → WordQuizScene when resting at a kapliczka
+      (pass ⅔ = full heal, else half of missing HP); list + ✕ on the stats screen (T). Labels: content/wordbank.json (unreviewed).
+- [ ] dictionary: content/dictionary.json has only the content glosses (1,524 forms, `npm run dictionary -- --offline`).
+      The full build (`npm run dictionary`, ~4,600 forms via a Message Batch, ~$2–4) is ready but Rob's Console org has
+      no credits yet (signed in with `ant auth login`). After it runs: spot-check entries, commit the JSON. Anvil (6,18): Rob re-checking.
 - Later: bestiary (Phase 6).
 - Unreviewed Polish from this round (Claude's): content/title.json labels, Jan's `found` narration (area2/quests.json a2-q2 reeds),
   both relic `found` narrations, world.json side.relicReveal „Zdobywasz skarb”.

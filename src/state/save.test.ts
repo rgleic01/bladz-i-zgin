@@ -200,6 +200,39 @@ describe("migrations", () => {
     expect(save.party).toEqual(v8.party);
   });
 
+  it("migrates a v9 save to an empty word bank, keeping words and answers", () => {
+    const day = 86_400_000;
+    const v9 = {
+      ...JSON.parse(JSON.stringify(newSave(NOW))),
+      version: 9,
+      words: { las: { box: 2, due: NOW + day, seen: 3, correct: 2, wrong: 0, lastSeen: NOW - day } },
+      answers: { "2026-12-15": { listen: { right: 3, total: 4 }, read: { right: 1, total: 1 } } },
+    };
+    delete v9.wordBank;
+    const save = migrate(v9, NOW);
+    expect(save.version).toBe(SAVE_VERSION);
+    expect(save.wordBank).toEqual({});
+    expect(save.words.las?.box).toBe(2);
+    expect(save.answers).toEqual(v9.answers);
+  });
+
+  it("keeps valid banked words and drops broken ones", () => {
+    const day = 86_400_000;
+    const damaged = {
+      ...newSave(NOW),
+      wordBank: {
+        "otwierać / otworzyć": { form: "otwiera", base: "otwierać / otworzyć", english: "to open", at: NOW - day },
+        mgła: { english: "mist" },
+        nic: { form: "nic", base: "nic", english: "", at: NOW },
+        zły: "x",
+      },
+    };
+    expect(migrate(JSON.parse(JSON.stringify(damaged)), NOW).wordBank).toEqual({
+      "otwierać / otworzyć": { form: "otwiera", base: "otwierać / otworzyć", english: "to open", at: NOW - day },
+      mgła: { form: "mgła", base: "mgła", english: "mist", at: NOW },
+    });
+  });
+
   it("keeps valid answer days and repairs broken ones", () => {
     const damaged = {
       ...newSave(NOW),

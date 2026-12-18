@@ -1,6 +1,7 @@
 import { SchoolScene } from "./scenes/SchoolScene";
 import { TrialScene, type TrialData } from "./scenes/TrialScene";
 import { RelicRevealScene } from "./scenes/RelicRevealScene";
+import { WordQuizScene } from "./scenes/WordQuizScene";
 import { schoolContent } from "./side/school";
 import type { ListeningFormat } from "./side/listening";
 import { HelpScene } from "./scenes/HelpScene";
@@ -36,6 +37,7 @@ import { effectiveStats } from "./progression/stats";
 import { ensureRunSeed } from "./side/run";
 import { installSoundControls } from "./audio/soundControls";
 import { playSfx } from "./audio/sfx";
+import { installWordPopup } from "./ui/wordPopup";
 import { installPlaytestNotes } from "./playtest/notesPanel";
 import { startPlayClock } from "./state/playClock";
 import { escapeHtml } from "./ui/html";
@@ -364,6 +366,7 @@ let worldMapScene: WorldMapScene | undefined;
 // Each new game (and an old save from before seeds) gets the seed that draws this run's side content.
 ensureRunSeed(gameStore);
 installSoundControls(gameStore);
+installWordPopup(gameStore);
 installPlaytestNotes(() => game, gameStore);
 // Active play time: spaced repetition runs on it as well as on the calendar (src/state/playClock.ts).
 startPlayClock(gameStore);
@@ -412,6 +415,7 @@ const gameInstance = new Phaser.Game({
     HelpScene,
     TrialScene,
     RelicRevealScene,
+    WordQuizScene,
     SchoolScene,
     BankScene,
     LetterScene,

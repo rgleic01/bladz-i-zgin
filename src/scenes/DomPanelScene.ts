@@ -127,6 +127,8 @@ export abstract class DomPanelScene<D extends PanelStartData = PanelStartData> e
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
   const element = document.createElement(tag);
   if (className) element.className = className;
+  // English text (classes like help-en, quest-log-en): marked, so the word popup leaves it alone.
+  if (className && /(^|\s)[\w-]+-en(\s|$)/.test(className)) element.lang = "en";
   if (text !== undefined) element.textContent = text;
   return element;
 }
