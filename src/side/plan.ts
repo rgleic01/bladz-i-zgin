@@ -44,5 +44,7 @@ export const sideFlags = {
   creature: (key: string) => `creature-beaten:${key}`,
   chest: (mapKey: string, name: string) => `chest-opened:${mapKey}:${name}`,
   relicStage: (relicId: string) => `relic-stage:${relicId}`,
+  /** The relic's `found` narration was shown (before stage 1). */
+  relicFound: (relicId: string) => `relic-found:${relicId}`,
   board: (id: string) => `board-read:${id}`,
 };

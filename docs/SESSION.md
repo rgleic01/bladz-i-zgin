@@ -22,7 +22,7 @@ Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
 - [x] listening duels: big scaled-up pixel portrait of the creature
 - [x] synthesized SFX (src/audio/sfx.ts, Web Audio on the fly, no files): hit enemy, get hit, level-up jingle, heal
 - [x] prolog road longer: 271 tiles to the gate (~90 s, was ~30), triggers spaced by line length + 4 s (layouts.py _stretch_prolog), 2.5 s quiet after each voice
-- [ ] relic: intro on finding stage 1 + a real „relic obtained” moment (needs Polish: content-session prompt)
+- [x] relic: `found` narration once before stage 1 + RelicRevealScene (glowing sprite, name, reward, jingle) after the last stage. Polish narrations drafted by Claude, unreviewed
 - [ ] WAITING on Rob: word bank (click any word → dictionary popup, ★ bank, kapliczka quiz, fail = half heal?). Proposed
       dictionary built once by script with the Claude API (needs his API key). Anvil (6,18) note: Rob re-checking.
 - Later: bestiary (Phase 6).

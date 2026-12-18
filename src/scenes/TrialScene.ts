@@ -11,7 +11,7 @@ import { gameStore } from "../state/store";
 import { worldContent } from "../world/content";
 import { glossaryLemmas } from "../words/mapping";
 import { recordResult, recordSeen } from "../words/record";
-import { actionButton, DomPanelScene, el, type PanelStartData } from "./DomPanelScene";
+import { actionButton, DomPanelScene, el, spriteCanvas, type PanelStartData } from "./DomPanelScene";
 import { SceneKey } from "./keys";
 
 export type TrialOutcome = "won" | "lost" | "left";
@@ -187,7 +187,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
     if (data.title) titles.append(el("p", "quest-hint", data.title));
     if (data.portrait) {
       const who = el("div", "trial-who");
-      who.append(portrait(data.portrait), titles);
+      who.append(spriteCanvas(data.portrait, "trial-portrait"), titles);
       head.append(who);
     } else head.append(titles);
     if (this.phase.kind !== "intro") head.append(this.meters());
@@ -439,19 +439,3 @@ function highlight(text: string, phrase: string): DocumentFragment {
   fragment.append(document.createTextNode(text.slice(0, at)), mark, document.createTextNode(text.slice(at + phrase.length)));
   return fragment;
 }
-
-/** A 16×16 sprite frame drawn big and crisp (scaled-up pixel art) for a creature's portrait. */
-function portrait({ sheet, frame }: { sheet: string; frame: number }): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = 16;
-  canvas.height = 16;
-  canvas.className = "trial-portrait";
-  const image = new Image();
-  image.onload = () => {
-    const columns = Math.floor(image.width / 16);
-    canvas.getContext("2d")?.drawImage(image, (frame % columns) * 16, Math.floor(frame / columns) * 16, 16, 16, 0, 0, 16, 16);
-  };
-  image.src = `${import.meta.env.BASE_URL}assets/dawnlike/${sheet}`;
-  return canvas;
-}
-

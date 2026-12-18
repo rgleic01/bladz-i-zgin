@@ -9,6 +9,12 @@
   "item": "kwiat-paproci",
   "name": "Kwiat paproci",
   "nameEn": "The fern flower",
+  "sprite": { "sheet": "Objects/Ground0.png", "frame": 37 },
+  "found": {
+    "_note": "Claude's Polish, UNREVIEWED (the rest of this file is reviewed). Shown once, before stage 1 (Rob, 2026-12-18: an intro when the relic is found). Area 1: gender-neutral (pójdziesz, nie oglądaj się).",
+    "narration": "Nad strumieniem coś słabo świeci między paprociami. Po drugiej stronie wody ktoś cicho śpiewa. Jeśli pójdziesz dalej, nie oglądaj się za siebie.",
+    "narrationEn": "Something glows faintly among the ferns by the stream. On the far side of the water someone is singing softly. If you go on, don't look back."
+  },
   "requires": { "flags": ["a1-gate-open"] },
   "stages": [
     {

@@ -70,6 +70,10 @@ export type RelicFile = {
   outro: BankLine[];
   reward: Rewards;
   lore: string;
+  /** Its sprite, shown glowing big when it is won (RelicRevealScene). */
+  sprite?: { sheet: string; frame: number };
+  /** Shown once, the first time the player reaches stage 1: what draws them in (Rob, 2026-12-18). */
+  found?: { narration: string; narrationEn: string };
   /** The relic's verse of „Pieśń o Świetle”, carved on it: spoken after the outro when the last stage is won. */
   verse?: Array<{ voice?: string; text: string; en: string }>;
   reviewed: boolean;
@@ -174,6 +178,7 @@ export function validateSide(
       creatureIds.add(creatureKey(stage.id, relic.area ?? 1));
     });
     checkLines(`${where} outro`, relic.outro);
+    if (relic.found && (!relic.found.narration || !relic.found.narrationEn)) problems.push(`${where}: found needs narration and narrationEn`);
     checkRewards(where, relic.reward);
     for (const line of relic.verse ?? []) if (!line.text || !line.en) problems.push(`${where}: a verse line needs text and en`);
   }

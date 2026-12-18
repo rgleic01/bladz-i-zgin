@@ -124,8 +124,13 @@ a lost stage can be retried; progress is kept.
   "stages": [ { "id": "a1-relic-1", "title": "…", "titleEn": "…", "name": "who guards it", "voice": "creature",
                 "hp": 3, "hearts": 3, "formats": ["heard", "gap"], "difficulty": [2, 2],
                 "intro": [ … ], "win": [ … ], "lose": [ … ] } ],
-  "outro": [ … ], "reward": { "money": 60, "xp": 80 }, "lore": "English" }
+  "outro": [ … ], "reward": { "money": 60, "xp": 80 }, "lore": "English",
+  "sprite": { "sheet": "Objects/Ground0.png", "frame": 37 },
+  "found": { "narration": "Polish", "narrationEn": "English" } }
 ```
+Optional: `found` is a short narration shown once, the first time the player reaches stage 1 (what draws
+them in). `sprite` is the relic's DawnLike frame, shown glowing big on the "Zdobywasz skarb" screen after the
+last stage.
 
 ## Readings: `readings.json`
 The notice board by the well shows `board.perRun` readings drawn per run (after quest a1-q2). Readings with

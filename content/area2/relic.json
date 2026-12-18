@@ -12,6 +12,12 @@
   "item": "gliniany-garnek",
   "name": "Gliniany garnek",
   "nameEn": "The clay pot",
+  "sprite": { "sheet": "Objects/Decor0.png", "frame": 24 },
+  "found": {
+    "_note": "Claude's Polish, unreviewed. Shown once, before stage 1 (Rob, 2026-12-18: an intro when the relic is found). Check: „przejść obok tych, którzy go pilnują”.",
+    "narration": "Przy dołach torfowych ktoś kopie, choć jest już ciemno. Mówią, że stary garnek z kaplicy na wyspie wciąż tam jest. Ale najpierw trzeba przejść obok tych, którzy go pilnują.",
+    "narrationEn": "By the peat pits someone is digging, though it is already dark. They say the old pot from the chapel on the island is still there. But first you have to get past those who guard it."
+  },
   "requires": {
     "flags": [
       "a2-jan-joined"

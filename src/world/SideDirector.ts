@@ -1,7 +1,8 @@
 import Phaser from "phaser";
 import { questById } from "../quests/content";
 import { questStatus } from "../quests/engine";
-import type { QuestPanelData } from "../scenes/QuestPanelScene";
+import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
+import type { RelicRevealData } from "../scenes/RelicRevealScene";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { TrialData } from "../scenes/TrialScene";
@@ -228,7 +229,25 @@ export class SideDirector {
       this.notice(worldContent.side.relicLocked);
       return;
     }
+    const found = this.relic.found;
+    const flag = sideFlags.relicFound(this.relic.id);
+    if (placed.stage === 1 && found && !gameStore.state.flags[flag]) {
+      // First time at the gauntlet: what draws the player in, then the first stage.
+      this.scene.scene.launch(SceneKey.QuestPanel, {
+        narration: found.narration,
+        returnTo: SceneKey.World,
+        onDone: (result: QuestPanelResult) => {
+          if (!result.completed) return;
+          gameStore.update((draft) => {
+            draft.flags[flag] = true;
+          });
+          this.relicStage(placed);
+        },
+      });
+      return;
+    }
     const last = placed.stage === this.relic.stages.length;
+    let reward: string | undefined;
     this.trial({
       name: stage.name,
       title: `${stage.title} · ${worldContent.side.relicStage.replace("{n}", String(placed.stage)).replace("{total}", String(this.relic.stages.length))}`,
@@ -248,11 +267,14 @@ export class SideDirector {
             granted = grantRewards(draft, { ...this.relic.reward, items: [...(this.relic.reward.items ?? []), { item: this.relic.item, count: 1 }] });
           }
         });
+        reward = granted && rewardList(granted);
         return granted && this.trialReward(granted);
       },
       onDone: (outcome) => {
         this.refreshRelic();
-        if (outcome === "won" && last) this.notice(worldContent.side.relicWon.replace("{name}", this.relic.name));
+        if (outcome !== "won" || !last) return;
+        const reveal: RelicRevealData = { name: this.relic.name, nameEn: this.relic.nameEn, sprite: this.relic.sprite, reward, returnTo: SceneKey.World };
+        this.scene.scene.launch(SceneKey.RelicReveal, reveal);
       },
     });
   }

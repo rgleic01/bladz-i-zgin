@@ -51,8 +51,9 @@
     "foundReading": "W skrzyni leży zapisana kartka.",
     "creatureGone": "{name} znika.",
     "relicStage": "Próba {n} z {total}",
-    "relicWon": "Zdobywasz skarb: {name}!",
-    "relicLocked": "Coś tu jest, ale jeszcze nie pora."
+    "relicLocked": "Coś tu jest, ale jeszcze nie pora.",
+    "relicReveal": "Zdobywasz skarb",
+    "relicRevealDone": "Dalej"
   },
   "trial": {
     "begin": "Zaczynam",

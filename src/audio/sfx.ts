@@ -3,10 +3,11 @@ import { sound } from "./sound";
 /*
  * Small synthesized sound effects (Rob, 2026-12-18: "synthesize, nothing fancy"), made on the fly
  * with Web Audio: no files. hit: you or a companion strike an enemy; hurt: one of you is struck;
- * break: an enemy's shield breaks; heal: HP comes back; levelUp: a short rising jingle.
+ * break: an enemy's shield breaks; heal: HP comes back; levelUp: a short rising jingle;
+ * relic: a slow bright chord when a relic is won.
  */
 
-export type Sfx = "hit" | "hurt" | "break" | "heal" | "levelUp";
+export type Sfx = "hit" | "hurt" | "break" | "heal" | "levelUp" | "relic";
 
 let noise: AudioBuffer | undefined;
 
@@ -74,6 +75,11 @@ export function renderSfx(name: Sfx, context: BaseAudioContext, bus: AudioNode):
       break;
     case "heal": // a soft rising shimmer
       [523.25, 659.25, 783.99].forEach((freq, i) => tone(context, bus, "sine", freq, freq * 1.5, t + i * 0.07, 0.28, 0.45));
+      break;
+    case "relic": // a low swell, then a D major chord rolled upward and left to ring
+      tone(context, bus, "sine", 73.42, 73.42, t, 0.3, 2.2);
+      [293.66, 369.99, 440, 587.33, 739.99].forEach((freq, i) => tone(context, bus, "triangle", freq, freq, t + 0.25 + i * 0.13, 0.16, 1.8 - i * 0.1));
+      burst(context, bus, t + 0.2, 0.06, 1.6, 9000, 3000, "highpass");
       break;
     case "levelUp": // four rising notes in D minor, the last one held
       [293.66, 349.23, 440, 587.33].forEach((freq, i) => {

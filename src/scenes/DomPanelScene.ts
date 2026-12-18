@@ -138,3 +138,19 @@ export function actionButton(label: string, onClick: () => void, options: { disa
   button.addEventListener("click", onClick);
   return button;
 }
+
+/** A 16×16 sprite frame drawn crisp into a canvas, to be scaled up by CSS (creature portraits, relics). */
+export function spriteCanvas({ sheet, frame }: { sheet: string; frame: number }, className: string): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = 16;
+  canvas.height = 16;
+  canvas.className = className;
+  const image = new Image();
+  image.onload = () => {
+    const columns = Math.floor(image.width / 16);
+    canvas.getContext("2d")?.drawImage(image, (frame % columns) * 16, Math.floor(frame / columns) * 16, 16, 16, 0, 0, 16, 16);
+  };
+  image.src = `${import.meta.env.BASE_URL}assets/dawnlike/${sheet}`;
+  return canvas;
+}
+

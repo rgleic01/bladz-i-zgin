@@ -11,7 +11,7 @@ export type WorldContent = {
     | "correct" | "wrong" | "question" | "score" | "passed" | "failed" | "tryAgain" | "noVoice",
     string
   >;
-  side: Record<"boardTitle" | "boardEmpty" | "chestName" | "chestEmpty" | "found" | "foundReading" | "creatureGone" | "relicStage" | "relicWon" | "relicLocked", string> & {
+  side: Record<"boardTitle" | "boardEmpty" | "chestName" | "chestEmpty" | "found" | "foundReading" | "creatureGone" | "relicStage" | "relicLocked" | "relicReveal" | "relicRevealDone", string> & {
     /** One notice board per area: where it stands, and the quest that opens it (none: open from the start). */
     noticeBoards: Array<{ area: number; map: string; x: number; y: number; afterQuest?: string }>;
   };
