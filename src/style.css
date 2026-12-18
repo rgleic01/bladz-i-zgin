@@ -645,3 +645,45 @@ body.world-mode .map-note {
   background: var(--gold);
   color: #1b1405;
 }
+
+/* Party HP in the header (hero + companions). Numbers in a plain font (the pixel font garbled them). */
+.party-hp {
+  display: inline-flex;
+  gap: 12px;
+}
+
+.hp-member {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.hp-member b {
+  font-weight: 800;
+}
+
+.hp-track {
+  width: 64px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff25;
+}
+
+.hp-track span {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.3s;
+}
+
+.hp-member.low .hp-track span {
+  background: var(--red);
+}
+
+.hp-num {
+  font: 700 13px/1 Nunito, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}

@@ -15,7 +15,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 12,
+        "money": 6,
         "xp": 18
       },
       "reviewed": true,
@@ -134,7 +134,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 12,
+        "money": 6,
         "xp": 18
       },
       "reviewed": true,
@@ -253,7 +253,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 14,
+        "money": 7,
         "xp": 20
       },
       "reviewed": true,
@@ -372,7 +372,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 12,
+        "money": 6,
         "xp": 18
       },
       "reviewed": true,
@@ -491,7 +491,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 14,
+        "money": 7,
         "xp": 20
       },
       "reviewed": true,
@@ -615,7 +615,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 14,
+        "money": 7,
         "xp": 20
       },
       "reviewed": true,
@@ -734,7 +734,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 14,
+        "money": 7,
         "xp": 20
       },
       "reviewed": true,
@@ -853,7 +853,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 15,
+        "money": 8,
         "xp": 20
       },
       "reviewed": true,
@@ -972,7 +972,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 15,
+        "money": 8,
         "xp": 20
       },
       "reviewed": true,
@@ -1096,7 +1096,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 16,
+        "money": 8,
         "xp": 22
       },
       "reviewed": true,
@@ -1220,7 +1220,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 12,
+        "money": 6,
         "xp": 18
       },
       "reviewed": true,
@@ -1339,7 +1339,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 12,
+        "money": 6,
         "xp": 18
       },
       "reviewed": true,
@@ -1463,7 +1463,7 @@
       "where": "board",
       "pass": 3,
       "reward": {
-        "money": 16,
+        "money": 8,
         "xp": 22
       },
       "reviewed": true,
@@ -1577,7 +1577,7 @@
       "where": "chest",
       "pass": 3,
       "reward": {
-        "money": 20,
+        "money": 10,
         "xp": 28
       },
       "reviewed": true,
@@ -1696,7 +1696,7 @@
       "where": "chest",
       "pass": 3,
       "reward": {
-        "money": 20,
+        "money": 10,
         "xp": 25
       },
       "reviewed": true,
@@ -1815,7 +1815,7 @@
       "where": "chest",
       "pass": 3,
       "reward": {
-        "money": 22,
+        "money": 11,
         "xp": 28
       },
       "reviewed": true,
@@ -1934,7 +1934,7 @@
       "where": "chest",
       "pass": 3,
       "reward": {
-        "money": 22,
+        "money": 11,
         "xp": 28
       },
       "reviewed": true,
@@ -2053,7 +2053,7 @@
       "where": "chest",
       "pass": 3,
       "reward": {
-        "money": 22,
+        "money": 11,
         "xp": 28
       },
       "reviewed": true,
@@ -2177,7 +2177,7 @@
       "where": "chest",
       "pass": 3,
       "reward": {
-        "money": 22,
+        "money": 11,
         "xp": 28
       },
       "reviewed": true,
@@ -2301,7 +2301,7 @@
       "where": "chest",
       "pass": 3,
       "reward": {
-        "money": 25,
+        "money": 12,
         "xp": 30
       },
       "reviewed": true,

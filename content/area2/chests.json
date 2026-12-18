@@ -52,19 +52,19 @@
   "loot": [
     {
       "weight": 6,
-      "money": 10
+      "money": 5
     },
     {
       "weight": 5,
-      "money": 15
+      "money": 8
     },
     {
       "weight": 3,
-      "money": 25
+      "money": 12
     },
     {
       "weight": 1,
-      "money": 40
+      "money": 20
     },
     {
       "weight": 4,

@@ -67,7 +67,7 @@
         }
       ],
       "reward": {
-        "money": 30,
+        "money": 15,
         "xp": 35,
         "items": [
           {
@@ -138,7 +138,7 @@
         }
       ],
       "reward": {
-        "money": 30,
+        "money": 15,
         "xp": 35,
         "items": [
           {
@@ -208,7 +208,7 @@
         }
       ],
       "reward": {
-        "money": 35,
+        "money": 18,
         "xp": 40,
         "items": [
           {
@@ -279,7 +279,7 @@
         }
       ],
       "reward": {
-        "money": 20,
+        "money": 10,
         "xp": 25,
         "items": [
           {
@@ -347,7 +347,7 @@
         }
       ],
       "reward": {
-        "money": 20,
+        "money": 10,
         "xp": 25,
         "items": [
           {
@@ -415,7 +415,7 @@
         }
       ],
       "reward": {
-        "money": 25,
+        "money": 12,
         "xp": 30,
         "items": [
           {

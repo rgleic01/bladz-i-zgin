@@ -10,6 +10,24 @@ Update it after every step (and commit it with the work). Keep it short: replace
 - Push the relevant files first, so the content session sees the current state of the repo.
 
 ## Current task
+Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
+- [x] battle music starts at full volume (no fade-in)
+- [x] bosses stay dead (no respawn on re-entry); bosses drawn bigger + glow
+- [x] party HP (hero + Jan) in the header, not energy
+- [x] less money: every money reward in Areas 1–2 halved (quests, readings, creatures, chests, gates, relics)
+- [ ] audio: „Hm” read as „harcmistrz”; „zanim… zanim…” needs a pause; Ignacy's lines start distorted
+- [ ] title screen (name, fog, Kontynuuj / Nowa gra / Notatki) + new title song (../suno/1. Title:main menu - Fugue in d minor.wav)
+- [ ] bakałarz inside the stone church, scholar-robe sprite
+- [ ] Jan: „!” and a short narration line when he joins, then into the party (kit stays fixed)
+- [ ] listening duels: big scaled-up pixel portrait of the creature
+- [ ] synthesized SFX: hit enemy, get hit, level-up jingle, heal
+- [ ] prolog road longer (~30 s now, voices overlap); more pause between voices
+- [ ] relic: intro on finding stage 1 + a real „relic obtained” moment (needs Polish: content-session prompt)
+- [ ] WAITING on Rob: word bank (click any word → dictionary popup, ★ bank, kapliczka quiz, fail = half heal?). Proposed
+      dictionary built once by script with the Claude API (needs his API key). Anvil (6,18) note: Rob re-checking.
+- Later: bestiary (Phase 6).
+
+## Earlier task
 Playtest milestone (Rob, 2026-12-17; he is low on tokens and wants long play sessions next): a new game plays
 from the prolog to the end of Area 2 without blockers, and he can note problems while playing.
 - [x] 1. Jan's real stats: Rob chose „steady” = the tank numbers Area 2 was already tuned for (companions.json).

@@ -29,7 +29,7 @@
       "lose": [
         { "voice": "creature", "text": "Upał zamącił ci w głowie. Wróć, gdy znów wybije południe.", "en": "The heat has clouded your head. Come back when noon strikes again." }
       ],
-      "reward": { "money": 15, "xp": 20, "items": [{ "item": "ziola", "count": 1 }] },
+      "reward": { "money": 8, "xp": 20, "items": [{ "item": "ziola", "count": 1 }] },
       "lore": "The Południca is a field spirit of Polish and wider Slavic folklore: a tall woman in white who walks the fields at noon during the harvest. She stops people with questions or riddles and punishes those who answer wrongly, or who work through the midday heat.",
       "reviewed": true
     },
@@ -55,7 +55,7 @@
       "lose": [
         { "voice": "creature", "text": "Mylisz się i drżysz. Idź spać… tylko nie zamykaj okna.", "en": "You get it wrong and you tremble. Go to sleep… just don't close the window." }
       ],
-      "reward": { "money": 25, "xp": 30, "items": [{ "item": "gromnica", "count": 1 }] },
+      "reward": { "money": 12, "xp": 30, "items": [{ "item": "gromnica", "count": 1 }] },
       "lore": "In Polish folklore a strzyga is someone born with two souls (often said to have two hearts or two rows of teeth). When they die, only one soul leaves; the other rises at night and preys on the living. Her name is linked to the Latin strix, a night bird, and some tales have her fly as an owl.",
       "_note": "The owl form: the strix etymology is well attested, owl-shaped strzygi less so; it only justifies the sprite and could be dropped from the lore.",
       "reviewed": true
@@ -82,7 +82,7 @@
       "lose": [
         { "voice": "child", "text": "Nudzisz mnie! Idź sobie. I uważaj na progu, bo dzisiaj łatwo się potknąć.", "en": "You bore me! Go away. And mind the threshold, it's easy to trip today." }
       ],
-      "reward": { "money": 20, "xp": 15 },
+      "reward": { "money": 10, "xp": 15 },
       "lore": "The ubożę is a small Polish house spirit that lives behind the stove or under the floor. Families left it food, such as kasza or milk, so it would bring prosperity; a neglected ubożę turns to mischief.",
       "_note": "Voice 'child' for a small spirit. The ubożę's self-references avoid past-tense forms, since its grammatical gender is unclear (the noun is neuter).",
       "reviewed": true
@@ -109,7 +109,7 @@
       "lose": [
         { "voice": "creature", "text": "Słyszysz, ale nie rozumiesz. Od dziś pójdzie za tobą trochę nieszczęścia.", "en": "You hear but you don't understand. From today a little misfortune will follow you." }
       ],
-      "reward": { "money": 20, "xp": 25, "items": [{ "item": "srebrny-denar", "count": 1 }] },
+      "reward": { "money": 10, "xp": 25, "items": [{ "item": "srebrny-denar", "count": 1 }] },
       "lore": "Licho is the Slavic spirit of misfortune; the Polish saying „Licho nie śpi” (the Licho never sleeps) warns that bad luck is always waiting. East Slavic tales picture it as a one-eyed creature.",
       "_note": "The one-eyed Licho (Лихо одноглазое) is mainly East Slavic; in Polish folklore licho is a vaguer evil or bad-luck spirit. The proverb „Licho nie śpi” is solid.",
       "reviewed": true
@@ -136,7 +136,7 @@
       "lose": [
         { "voice": "creature", "text": "Kto nie słucha, ten błądzi. A kto błądzi, ten jest mój. Przyjdź jeszcze raz.", "en": "Whoever doesn't listen goes astray. And whoever goes astray is mine. Come again." }
       ],
-      "reward": { "money": 25, "xp": 30, "items": [{ "item": "woskowy-amulet", "count": 1 }] },
+      "reward": { "money": 12, "xp": 30, "items": [{ "item": "woskowy-amulet", "count": 1 }] },
       "lore": "In old Polish, bies is simply a demon or evil spirit, a word older than the Christian devil. Forest tales tell of such spirits leading travellers off the path.",
       "_note": "Bies is a generic word for a demon; the 'leads travellers astray' role is shared by many forest spirits and kept vague on purpose.",
       "reviewed": true
@@ -163,7 +163,7 @@
       "lose": [
         { "voice": "creature", "text": "Poplątane, wszystko poplątane! Idź już, zanim wciągnie cię błoto.", "en": "Tangled, all tangled! Go now, before the mud pulls you in." }
       ],
-      "reward": { "money": 10, "xp": 20, "items": [{ "item": "suszone-grzyby", "count": 2 }] },
+      "reward": { "money": 5, "xp": 20, "items": [{ "item": "suszone-grzyby", "count": 2 }] },
       "lore": "The kikimora is a female spirit of Slavic folklore who spins and tangles thread at night and troubles sleepers. Some tales keep her behind the stove, others in the marshes.",
       "_note": "The house kikimora is mainly East Slavic; the marsh kikimora is known in Polish but partly popularised by modern fantasy. Lore kept to spinning and night mischief.",
       "reviewed": true
@@ -190,7 +190,7 @@
       "lose": [
         { "voice": "creature", "text": "Źle, źle… Odejdź od brzegu, zanim woda sięgnie ci do kolan.", "en": "Wrong, wrong… Step away from the bank before the water reaches your knees." }
       ],
-      "reward": { "money": 15, "xp": 20, "items": [{ "item": "bursztyn", "count": 1 }] },
+      "reward": { "money": 8, "xp": 20, "items": [{ "item": "bursztyn", "count": 1 }] },
       "lore": "Boginki are female water spirits of Polish folklore who live by rivers and lakes. At night they beat their washing with wooden bats, and they were feared for stealing newborns and leaving changelings in their place.",
       "reviewed": true
     },
@@ -249,7 +249,7 @@
         }
       ],
       "reward": {
-        "money": 15,
+        "money": 8,
         "xp": 20,
         "items": [
           {
@@ -316,7 +316,7 @@
         }
       ],
       "reward": {
-        "money": 20,
+        "money": 10,
         "xp": 20,
         "items": [
           {
@@ -383,7 +383,7 @@
         }
       ],
       "reward": {
-        "money": 25,
+        "money": 12,
         "xp": 30,
         "items": [
           {
@@ -451,7 +451,7 @@
         }
       ],
       "reward": {
-        "money": 20,
+        "money": 10,
         "xp": 25,
         "items": [
           {

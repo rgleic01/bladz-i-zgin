@@ -44,7 +44,7 @@
     "retry": "immediate"
   },
   "rewards": {
-    "money": 80,
+    "money": 40,
     "xp": 100,
     "items": [
       {

@@ -11,6 +11,7 @@ type Wanderer = {
 };
 
 const WANDER_RADIUS = 40;
+const BOSS_SCALE = 1.75;
 /** An enemy that wakes (afterFlag) waits until the player is at least this far (px) from its spot. */
 const WAKE_DISTANCE = 64;
 const WANDER_SPEED = 28;
@@ -44,6 +45,9 @@ export class WorldEnemies {
       if (!enemyById.has(id)) {
         throw new Error(`Map ${mapKey}: enemy object "${object.name}" has enemy="${id}", which is not in content/enemies.json.`);
       }
+      // A beaten boss stays beaten (Rob, 2026-12-18); ordinary enemies return when the map is entered again.
+      const enemy = enemyById.get(id)!;
+      if (enemy.boss && enemy.defeatFlag && this.flags()[enemy.defeatFlag]) continue;
       // Some enemies only appear later in the story (the marsh's wait until Jan has joined).
       const afterFlag = object.properties.afterFlag;
       if (afterFlag !== undefined && !this.flags()[String(afterFlag)]) this.sleeping.push({ object, flag: String(afterFlag) });
@@ -61,7 +65,13 @@ export class WorldEnemies {
     sprite.setCollideWorldBounds(true);
     if (collision) scene.physics.add.collider(sprite, collision);
     animateIdle(scene, sprite, enemy.sprite, 500 + Math.random() * 150);
-    if (enemy.boss) sprite.body.setImmovable(true);
+    if (enemy.boss) {
+      // Bosses look like bosses: bigger, with a slow cold glow.
+      sprite.body.setImmovable(true);
+      sprite.setScale(BOSS_SCALE);
+      const glow = sprite.preFX?.addGlow(0x9fd8ff, 2, 0, false, 0.1, 12);
+      if (glow) scene.tweens.add({ targets: glow, outerStrength: 5, duration: 1400, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+    }
     this.wanderers.push({ enemy, sprite, home: new Phaser.Math.Vector2(x, y), nextTurnAt: 0 });
     scene.physics.add.overlap(player, sprite, () => this.touch(enemy, sprite));
   }

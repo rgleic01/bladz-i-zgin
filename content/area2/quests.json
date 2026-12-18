@@ -581,12 +581,12 @@
         }
       ],
       "rewards": {
-        "money": 30,
+        "money": 15,
         "xp": 40,
         "items": []
       },
       "perfectBonus": {
-        "money": 10,
+        "money": 5,
         "xp": 12,
         "_note": "No wrong target and no transcript in step boy."
       },
@@ -948,7 +948,7 @@
         }
       ],
       "rewards": {
-        "money": 35,
+        "money": 18,
         "xp": 45,
         "items": []
       },
@@ -1484,7 +1484,7 @@
         }
       ],
       "rewards": {
-        "money": 35,
+        "money": 18,
         "xp": 45,
         "items": [
           {
@@ -1494,7 +1494,7 @@
         ]
       },
       "perfectBonus": {
-        "money": 12,
+        "money": 6,
         "xp": 12,
         "_note": "No wrong target and no transcript in step trap."
       },
@@ -2324,7 +2324,7 @@
         }
       ],
       "rewards": {
-        "money": 40,
+        "money": 20,
         "xp": 55,
         "items": [
           {
@@ -2610,7 +2610,7 @@
         }
       ],
       "rewards": {
-        "money": 45,
+        "money": 22,
         "xp": 60,
         "items": []
       },
@@ -3022,7 +3022,7 @@
         }
       ],
       "rewards": {
-        "money": 60,
+        "money": 30,
         "xp": 80,
         "items": []
       },
@@ -3160,7 +3160,7 @@
         }
       ],
       "rewards": {
-        "money": 40,
+        "money": 20,
         "xp": 60,
         "items": [
           {

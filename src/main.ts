@@ -27,7 +27,10 @@ import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
 import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan } from "./state/selectors";
 import { gameStore } from "./state/store";
-import { applyTrust, joinParty } from "./party/campfire";
+import { applyTrust, joinParty, partyMembers } from "./party/campfire";
+import { battleContent } from "./battle/content";
+import { companionSetup } from "./battle/session";
+import { effectiveStats } from "./progression/stats";
 import { ensureRunSeed } from "./side/run";
 import { installSoundControls } from "./audio/soundControls";
 import { installPlaytestNotes } from "./playtest/notesPanel";
@@ -52,6 +55,7 @@ const levelText = requireElement<HTMLElement>("#level");
 const xpText = requireElement<HTMLElement>("#xp-text");
 const xpBar = requireElement<HTMLElement>("#xp-bar");
 const goldText = requireElement<HTMLElement>("#gold-text");
+const partyHp = requireElement<HTMLElement>("#party-hp");
 
 function showNotice(message: string): void {
   notice.textContent = message;
@@ -77,6 +81,23 @@ function refreshHud(): void {
   xpText.textContent = span === undefined ? `${state.player.xp} XP` : `${currentXp} / ${span} XP`;
   xpBar.style.width = span === undefined ? "100%" : `${(currentXp / span) * 100}%`;
   goldText.textContent = formatMoney(state.player.gold);
+  renderPartyHp();
+}
+
+/** HP of the hero and the companions with him (Rob, 2026-12-18). Companions are always full between battles. */
+function renderPartyHp(): void {
+  const state = gameStore.state;
+  const members = [
+    { name: battleContent.player.name, hp: state.player.hp, maxHp: effectiveStats(state).maxHp },
+    ...partyMembers(state).map((id) => companionSetup(id, state)),
+  ];
+  partyHp.innerHTML = members
+    .map(({ name, hp, maxHp }) => {
+      const share = Math.max(0, Math.min(1, hp / maxHp));
+      const tone = share <= 0.3 ? " low" : "";
+      return `<span class="hp-member${tone}" title="${escapeHtml(name)}: ${hp} / ${maxHp}"><b>${escapeHtml(name)}</b><span class="hp-track"><span style="width:${share * 100}%"></span></span><span class="hp-num">${hp}/${maxHp}</span></span>`;
+    })
+    .join("");
 }
 
 function renderQuestList(): void {

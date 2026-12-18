@@ -25,7 +25,7 @@
     "_design": "No penalty beyond time: the player can retry at once with a new draw. Every missed item's keyPhrase / word goes into word mastery (and into Weles's death trial).",
     "retry": "immediate"
   },
-  "rewards": { "money": 60, "xp": 80, "items": [{ "item": "miod", "count": 2 }] },
+  "rewards": { "money": 30, "xp": 80, "items": [{ "item": "miod", "count": 2 }] },
   "intro": [
     {
       "id": "a1-gate-intro-01",

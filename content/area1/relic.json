@@ -79,7 +79,7 @@
     { "voice": "creature", "text": "Kwiat świeci w twojej dłoni jak żar z ogniska.", "en": "The flower glows in your hand like an ember from a fire." },
     { "voice": "creature", "text": "Gdzieś w lesie coś wyje, ale ty już się nie boisz. Do świtu zostało niewiele.", "en": "Somewhere in the forest something howls, but you are no longer afraid. Dawn is not far off." }
   ],
-  "reward": { "money": 60, "xp": 80 },
+  "reward": { "money": 30, "xp": 80 },
   "lore": "In Slavic folklore the fern flower blooms for a single moment on Kupala Night, the shortest night of the year. Whoever finds it gains luck and riches, but evil forces guard it and try to frighten the seeker into looking back, and in some tales the finder's fortune cannot be shared with anyone.",
   "reviewed": true
 }

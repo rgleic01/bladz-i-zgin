@@ -4,6 +4,8 @@ import { npcById, questById } from "./content";
 import { activeQuests, choose, figuresOn, finishStep, goneScenery, npcAction, npcPosition, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
 
 const q = (id: string) => questById.get(id)!;
+/** Reward amounts come from content, so rebalancing grosze doesn't break these tests. */
+const money = (id: string) => q(id).rewards.money ?? 0;
 const fresh = (): SaveData => newSave(0);
 
 /** Finishes steps until the quest's current step id is `stepId`. */
@@ -19,7 +21,7 @@ describe("quest status", () => {
     startQuest(save, "a1-q1");
     expect(questStatus(save, q("a1-q1"))).toBe("active");
     const done = finishStep(save, "a1-q1");
-    expect(done?.money).toBe(15);
+    expect(done?.money).toBe(money("a1-q1"));
     expect(questStatus(save, q("a1-q1"))).toBe("done");
     // onComplete starts a1-q2; a1-q3 is now available from the zielarka.
     expect(questStatus(save, q("a1-q2"))).toBe("active");
@@ -33,10 +35,10 @@ describe("quest status", () => {
     advanceTo(save, "a1-q2", "report");
     finishStep(save, "a1-q2");
     expect(save.flags["a1-gate-open"]).toBe(true);
-    expect(save.player.gold).toBe(35);
+    expect(save.player.gold).toBe(money("a1-q1") + money("a1-q2"));
     expect(save.player.xp).toBe(55);
     expect(finishStep(save, "a1-q2")).toBeUndefined();
-    expect(save.player.gold).toBe(35);
+    expect(save.player.gold).toBe(money("a1-q1") + money("a1-q2"));
   });
 });
 
@@ -83,7 +85,7 @@ describe("spots", () => {
     expect(perfect.inventory.koszyk).toBeUndefined();
     finishStep(perfect, "a1-q3");
     const done = finishStep(perfect, "a1-q3");
-    expect(done).toMatchObject({ perfect: true, money: 40, xp: 50 });
+    expect(done).toMatchObject({ perfect: true, money: money("a1-q3") + (q("a1-q3").perfectBonus?.money ?? 0), xp: 50 });
     expect(perfect.inventory.dziurawiec).toBeUndefined();
     expect(perfect.inventory.ziola).toBe(3);
 
@@ -91,7 +93,7 @@ describe("spots", () => {
     startQuest(sloppy, "a1-q3");
     recordMistake(sloppy, "a1-q3");
     for (let i = 0; i < 3; i += 1) finishStep(sloppy, "a1-q3");
-    expect(finishStep(sloppy, "a1-q3")).toMatchObject({ perfect: false, money: 30, xp: 40 });
+    expect(finishStep(sloppy, "a1-q3")).toMatchObject({ perfect: false, money: money("a1-q3"), xp: 40 });
     expect(sloppy.flags["quest-mistakes:a1-q3"]).toBeUndefined();
   });
 });

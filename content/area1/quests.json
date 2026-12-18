@@ -340,7 +340,7 @@
           ]
         }
       ],
-      "rewards": { "money": 15, "xp": 25, "items": [] },
+      "rewards": { "money": 8, "xp": 25, "items": [] },
       "onComplete": { "setFlags": [], "startQuests": ["a1-q2"] },
       "reviewed": true
     },
@@ -627,7 +627,7 @@
           ]
         }
       ],
-      "rewards": { "money": 20, "xp": 30, "items": [] },
+      "rewards": { "money": 10, "xp": 30, "items": [] },
       "onComplete": { "setFlags": ["a1-gate-open"], "startQuests": [] },
       "reviewed": true
     },
@@ -1020,8 +1020,8 @@
           ]
         }
       ],
-      "rewards": { "money": 30, "xp": 40, "items": [{ "item": "ziola", "count": 3 }] },
-      "perfectBonus": { "money": 10, "xp": 10, "_note": "No wrong targets and no transcript used, in both directions steps." },
+      "rewards": { "money": 15, "xp": 40, "items": [{ "item": "ziola", "count": 3 }] },
+      "perfectBonus": { "money": 5, "xp": 10, "_note": "No wrong targets and no transcript used, in both directions steps." },
       "onComplete": { "setFlags": [], "startQuests": [] },
       "reviewed": true
     },
@@ -1493,7 +1493,7 @@
           ]
         }
       ],
-      "rewards": { "money": 30, "xp": 40, "items": [], "_note": "The podkowa comes from the anvil pickup step (not also as a reward)." },
+      "rewards": { "money": 15, "xp": 40, "items": [], "_note": "The podkowa comes from the anvil pickup step (not also as a reward)." },
       "onComplete": { "setFlags": [], "startQuests": ["a1-q5"] },
       "reviewed": true
     },
@@ -1818,7 +1818,7 @@
           ]
         }
       ],
-      "rewards": { "money": 50, "xp": 60, "items": [{ "item": "topor", "count": 1 }] },
+      "rewards": { "money": 25, "xp": 60, "items": [{ "item": "topor", "count": 1 }] },
       "onComplete": { "setFlags": ["a1-letter-read"], "startQuests": [] },
       "_note": "Design: the axe (topór) is also sold by the kupiec for 35 gr. Giving it here means a player who does the language quests reaches the boss with a weapon that hits a weakness.",
       "reviewed": true

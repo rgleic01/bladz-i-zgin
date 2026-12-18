@@ -36,6 +36,8 @@ export const soundContent = soundJson as unknown as SoundContent;
 const MUSIC_DIR = "/music/";
 const FADE_IN = 1.5;
 const FADE_OUT = 1.2;
+/** Battle music: in and out at once (a few ms, so it doesn't click). */
+const SUDDEN = 0.03;
 const DUCK_TIME = 0.25;
 /** How long after the last voiced line the music comes back up (lines often follow each other). */
 const UNDUCK_DELAY_MS = 500;
@@ -99,9 +101,10 @@ class SoundDirector {
     this.apply();
   }
 
+  /** Battle music hits at once, at full volume (Rob, 2026-12-18): no fade-in, and the map music cuts quickly. */
   enterBattle(enemyId: string): void {
     this.battleMusic = battleTrack(enemyId);
-    this.apply();
+    this.apply(true);
   }
 
   leaveBattle(): void {
@@ -173,25 +176,25 @@ class SoundDirector {
     for (const [layer, bus] of this.buses) bus.gain.setTargetAtTime(this.level(layer), this.context.currentTime, DUCK_TIME / 3);
   }
 
-  private apply(): void {
+  private apply(sudden = false): void {
     if (!this.context) return;
-    for (const layer of ["music", "ambience"] as const) void this.switchTo(layer, this.want[layer]);
+    for (const layer of ["music", "ambience"] as const) void this.switchTo(layer, this.want[layer], sudden);
   }
 
-  private async switchTo(layer: Layer, id: string | undefined): Promise<void> {
+  private async switchTo(layer: Layer, id: string | undefined, sudden = false): Promise<void> {
     const context = this.context!;
     const current = this.playing.get(layer);
     if (current?.id === id) return;
     if (current) {
       this.playing.delete(layer);
       clearTimeout(current.timer);
-      for (const voice of [current, current.tail]) if (voice) fadeOut(voice, context.currentTime);
+      for (const voice of [current, current.tail]) if (voice) fadeOut(voice, context.currentTime, sudden ? SUDDEN : FADE_OUT);
     }
     if (!id) return;
     const loaded = await this.load(id);
     // The scene may have moved on while the file loaded.
     if (!loaded || this.want[layer] !== id || this.playing.get(layer)) return;
-    this.startPass(layer, id, loaded, context.currentTime, FADE_IN);
+    this.startPass(layer, id, loaded, context.currentTime, sudden ? SUDDEN : FADE_IN);
   }
 
   /**
@@ -250,13 +253,13 @@ class SoundDirector {
 }
 
 /** Fades a voice out from `now` and stops it, whatever was scheduled on it. */
-function fadeOut(voice: Voice, now: number): void {
+function fadeOut(voice: Voice, now: number, time = FADE_OUT): void {
   const param = voice.gain.gain;
   if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
   else param.cancelScheduledValues(now);
-  param.setTargetAtTime(0, now, FADE_OUT / 3);
+  param.setTargetAtTime(0, now, time / 3);
   try {
-    voice.source.stop(now + FADE_OUT * 2);
+    voice.source.stop(now + time * 2);
   } catch {
     // already stopped
   }
