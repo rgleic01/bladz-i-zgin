@@ -157,8 +157,11 @@ export class Atmosphere {
 
 const LIGHT_SIZE = 128;
 
+/** The tileable fog texture's key (the title screen drifts it too). */
+export const ATMOSPHERE_FOG = FOG_KEY;
+
 /** A soft round light (white, fading out) and a tileable fog texture, both drawn once per game. */
-function makeTextures(scene: Phaser.Scene): void {
+export function makeTextures(scene: Phaser.Scene): void {
   const textures = scene.textures;
   if (!textures.exists(LIGHT_KEY)) {
     const canvas = textures.createCanvas(LIGHT_KEY, LIGHT_SIZE, LIGHT_SIZE);

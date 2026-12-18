@@ -1,10 +1,6 @@
 {
  "format": 1,
  "tracks": {
-  "a1-forest-amb": {
-   "file": "a1-forest-amb-86860e9869fe.mp3",
-   "seconds": 60
-  },
   "prolog": {
    "file": "prolog-f02709aa8abc.mp3",
    "parts": [
@@ -83,9 +79,23 @@
    "seconds": 177.906,
    "crossfade": 6
   },
+  "a1-forest-amb": {
+   "file": "a1-forest-amb-86860e9869fe.mp3",
+   "seconds": 60
+  },
   "bagna-amb": {
    "file": "bagna-amb-1449f731bb92.mp3",
    "seconds": 60
+  },
+  "title": {
+   "file": "title-29343795ed28.mp3",
+   "parts": [
+    "title-29343795ed28.1.mp3",
+    "title-29343795ed28.2.mp3",
+    "title-29343795ed28.3.mp3"
+   ],
+   "seconds": 197.195,
+   "crossfade": 6
   }
  }
 }

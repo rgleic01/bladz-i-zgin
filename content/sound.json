@@ -4,11 +4,15 @@
     "Music from Suno (Rob, 2026-12-17): `source` is Rob's WAV outside the repo (path from the repo root). The script cuts leading silence, matches the loudness and splits the MP3 into parts under 800 KB (big pushes fail). The game joins the parts and loops the whole song, crossfading its end into its start over `crossfade` seconds. Optional: start/end (seconds, to trim), gainDb.",
     "Synthesized tracks (our own arrangements of folk tunes) use `tune` from content/music/tunes.json instead of `source`: each pass plays the whole tune once in one voice (fiddle, lowstrings, flute), then restBeats of drone only. Candidates for them live in content/music/samples.json.",
     "Ambience tracks are layers of synthesized sound: wind, birds, owl, drips, bell. perMinute is an average; times are drawn from a fixed seed, so a render is repeatable.",
-    "Suno songs not used yet (their place isn't built): 1 title screen, 10 the drowned chapel (needs music per spot on a map), 12 Pamięć I (the haven song, as Rob chose).",
+    "Suno songs not used yet (their place isn't built): 10 the drowned chapel (needs music per spot on a map), 12 Pamięć I (the haven song, as Rob chose).",
     "maps: what plays on each Tiled map (key = map file name). battle: the default battle track, and per-enemy overrides (bosses; the Leszy and the Wodnik share one song, Rob's choice). moments: music while something happens on top of the map (a companion's talk at a kapliczka, the Nawia trial). volume: the mix; duck = music and ambience level while a voiced line plays (listening first).",
     "bagna-amb: Rob (2026-12-17) wanted the marsh ambience much quieter, wind especially. labels.volume: tooltip of the music volume slider in the header (not yet reviewed)."
   ],
   "tracks": {
+    "title": {
+      "kind": "music",
+      "source": "../suno/1. Title:main menu - Fugue in d minor.wav"
+    },
     "prolog": {
       "kind": "music",
       "source": "../suno/2. Prolog \"Granica\" - The Pursuit.wav"

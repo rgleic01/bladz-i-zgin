@@ -1,0 +1,16 @@
+{
+  "_notes": [
+    "The title screen (Rob, 2026-12-18): the name over drifting fog, then a menu. Music: sound.json track `title`.",
+    "pressKey: shown until the first key or click (browsers only allow sound after one).",
+    "confirmNew: asked before a new game replaces a game in progress (the old save is kept in the browser as a backup).",
+    "notes: opens the playtest notes and save backup (an English tool on purpose)."
+  ],
+  "reviewed": false,
+  "title": "Błądź i Zgiń",
+  "subtitle": "Wędrówka przez język polski",
+  "pressKey": "Naciśnij dowolny klawisz",
+  "continue": "Kontynuuj",
+  "newGame": "Nowa gra",
+  "notes": "Notatki",
+  "confirmNew": "Zacząć od nowa? Obecna wędrówka zostanie zapisana jako kopia w tej przeglądarce."
+}

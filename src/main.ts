@@ -25,6 +25,7 @@ import { ShopScene } from "./scenes/ShopScene";
 import { BankScene } from "./scenes/BankScene";
 import { UIScene } from "./scenes/UIScene";
 import { WorldScene } from "./scenes/WorldScene";
+import { TitleScene } from "./scenes/TitleScene";
 import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan } from "./state/selectors";
 import { gameStore } from "./state/store";
 import { applyTrust, joinParty, partyMembers } from "./party/campfire";
@@ -367,7 +368,9 @@ const bootTarget: BootTarget = battleParam
   ? { scene: SceneKey.Battle, enemyId: battleParam, party: params.get("party")?.split(",").filter(Boolean) }
   : legacyMap
     ? { scene: SceneKey.WorldMap }
-    : { scene: SceneKey.World, mapKey: worldParam || undefined };
+    : window.location.search === ""
+      ? { scene: SceneKey.Title }
+      : { scene: SceneKey.World, mapKey: worldParam || undefined };
 // In the world the page is just the game: no prototype intro or quest cards.
 if (!legacyMap) document.body.classList.add("world-mode");
 const gameInstance = new Phaser.Game({
@@ -386,6 +389,7 @@ const gameInstance = new Phaser.Game({
   // ?shop[=<shopId>], ?inventory, ?bank, ?letter, ?book, ?weles and ?perks (open those panels over the start scene).
   scene: [
     new BootScene(bootTarget),
+    TitleScene,
     new WorldMapScene(openQuest, openBattle),
     WorldScene,
     UIScene,

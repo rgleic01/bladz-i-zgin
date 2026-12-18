@@ -10,6 +10,8 @@ export const ASSET = {
 } as const;
 
 export type BootTarget =
+  /** A plain page load: the title screen first. */
+  | { scene: typeof SceneKey.Title }
   | { scene: typeof SceneKey.World; mapKey?: string }
   | { scene: typeof SceneKey.WorldMap }
   /** Dev route ?battle=<enemyId>: straight into a battle. */
@@ -47,7 +49,9 @@ export class BootScene extends Phaser.Scene {
       });
     });
 
-    if (this.target.scene === SceneKey.World) {
+    if (this.target.scene === SceneKey.Title) {
+      this.scene.start(SceneKey.Title);
+    } else if (this.target.scene === SceneKey.World) {
       this.scene.start(SceneKey.World, { mapKey: this.target.mapKey });
     } else if (this.target.scene === SceneKey.Battle) {
       this.scene.start(SceneKey.Battle, { enemyId: this.target.enemyId, party: this.target.party });

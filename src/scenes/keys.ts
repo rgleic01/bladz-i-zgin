@@ -1,6 +1,7 @@
 /** Every scene key in one place, so scenes never start each other by string literal. */
 export const SceneKey = {
   Boot: "Boot",
+  Title: "Title",
   World: "World",
   UI: "UI",
   Dialogue: "Dialogue",

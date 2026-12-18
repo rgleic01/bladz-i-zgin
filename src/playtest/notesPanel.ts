@@ -14,6 +14,12 @@ const isTyping = (target: EventTarget | null): boolean => {
   return Boolean(element && (element.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(element.tagName)));
 };
 
+/** Opens the notes dialog from elsewhere (the title screen's „Notatki”). Set by installPlaytestNotes. */
+let opener: ((view: "write" | "list") => void) | undefined;
+export function openPlaytestNotes(view: "write" | "list"): void {
+  opener?.(view);
+}
+
 export function installPlaytestNotes(getGame: () => Phaser.Game | undefined, store: GameStore): void {
   let open: HTMLElement | undefined;
 
@@ -157,5 +163,6 @@ export function installPlaytestNotes(getGame: () => Phaser.Game | undefined, sto
     event.preventDefault();
     show("write");
   });
+  opener = show;
   if (new URLSearchParams(window.location.search).has("notes")) show("list");
 }
