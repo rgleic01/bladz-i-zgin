@@ -104,7 +104,7 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ("npc", "kowal", 7, 17, 1, 1, {"npc": "kowal"}),
         ("npc", "zielarka", 14, 21, 1, 1, {"npc": "zielarka"}),
         ("npc", "straznik", 34, 14, 1, 1, {"npc": "straznik"}),
-        ("npc", "bakalarz", 26, 18, 1, 1, {"npc": "bakalarz"}),  # at the stone church's door: the parish school
+        ("npc", "bakalarz", 27, 21, 1, 1, {"npc": "bakalarz"}),  # at the stone church's door: the parish school
         # Side content (SIDE.md): what stands in each slot is drawn per run.
         ("creature", "pole", 33, 18, 1, 1, {}),          # by the field gate (the południca's noon)
         ("creature", "podworze", 22, 24, 1, 1, {}),      # south yard

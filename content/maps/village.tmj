@@ -343,8 +343,8 @@
      "type": "npc",
      "visible": true,
      "width": 16,
-     "x": 416,
-     "y": 288,
+     "x": 432,
+     "y": 336,
      "properties": [
       {
        "name": "npc",
