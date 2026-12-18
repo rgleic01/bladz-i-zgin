@@ -551,6 +551,13 @@ export class WorldScene extends Phaser.Scene {
         ) <= INTERACT_RANGE,
     );
     player.setVelocity(0, 0);
+    // An active quest spot at least as near as the NPC wins (Rob, 2026-12-18: the horseshoe on the anvil at (6,18)
+    // couldn't be taken, because the blacksmith beside it always answered first).
+    const npcDistance = npc ? fromPlayer(npc.x + Math.max(npc.width, 16) / 2, npc.y + Math.max(npc.height, 16) / 2) : Infinity;
+    if (spot && spotDistance <= npcDistance) {
+      this.quests?.interactAt(feet.x, feet.y);
+      return;
+    }
     if (!npc) {
       // Quest spots first (the notice board is a quest spot in a1-q2), then side content.
       if (spot) this.quests?.interactAt(feet.x, feet.y);

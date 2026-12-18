@@ -28,7 +28,7 @@ Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
       (pass ⅔ = full heal, else half of missing HP); list + ✕ on the stats screen (T). Labels: content/wordbank.json (unreviewed).
 - [x] dictionary built (2026-12-18): 5,804 forms (1,524 from content glosses, the rest claude-opus-5-5 via one Message Batch,
       ~$3.75); 365 stray English forms in notPolish. Unreviewed. After new content: `npm run dictionary` sends only new forms.
-- Anvil (6,18): Rob re-checking.
+- [x] Anvil (6,18) fixed: an active quest spot at least as near as an NPC now wins the E press (the smith beside it always answered first).
 - Later: bestiary (Phase 6).
 - Unreviewed Polish from this round (Claude's): content/title.json labels, Jan's `found` narration (area2/quests.json a2-q2 reeds),
   both relic `found` narrations, world.json side.relicReveal „Zdobywasz skarb”.
