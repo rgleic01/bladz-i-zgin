@@ -1,6 +1,7 @@
 import { SideDirector, sideSheets } from "../world/SideDirector";
 import Phaser from "phaser";
 import { sound, tracksForMap } from "../audio/sound";
+import { playSfx } from "../audio/sfx";
 import { speak } from "../audio/speech";
 import { deathContent, deathNote } from "../death/content";
 import { readCorpse, recoverGold, settleDeath, type DeathCost, type TrialOutcome as DeathOutcome } from "../death/corpse";
@@ -385,6 +386,7 @@ export class WorldScene extends Phaser.Scene {
       state.flags[RESPAWN_FLAG] = `${this.mapKey}:${shrine.name}`;
     });
     emit(this.game, "ui:notice", worldContent.labels.shrineRest);
+    playSfx("heal");
     this.campfire();
   }
 

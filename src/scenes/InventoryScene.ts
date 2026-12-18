@@ -1,3 +1,4 @@
+import { playSfx } from "../audio/sfx";
 import { formatMoney } from "../ui/money";
 import { itemById, STAT_KEYS, type ItemContent } from "../battle/content";
 import { progressionLabels } from "../progression/content";
@@ -148,7 +149,11 @@ export class InventoryScene extends DomPanelScene {
     for (const group of byCategory(owned, ({ item }) => item)) {
       this.section(panel, categoryLabel(group.category), group.entries, (item) => {
         if (item.kind === "consumable") {
-          return item.heal ? actionButton(labels.use, () => this.report(useItem(gameStore, item.id))) : el("span", "item-tag", labels.battleOnly);
+          return item.heal ? actionButton(labels.use, () => {
+                const result = useItem(gameStore, item.id);
+                if (result.ok) playSfx("heal");
+                this.report(result);
+              }) : el("span", "item-tag", labels.battleOnly);
         }
         if (item.kind !== "weapon" && item.kind !== "armour" && item.kind !== "charm") return undefined;
         if (item.kind === "weapon" && item.sidearm) return el("span", "item-tag", labels.sidearm);

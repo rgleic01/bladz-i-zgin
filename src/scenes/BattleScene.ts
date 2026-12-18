@@ -1,6 +1,7 @@
 import { formatMoney } from "../ui/money";
 import Phaser from "phaser";
 import { sound } from "../audio/sound";
+import { playSfx } from "../audio/sfx";
 import { battleContent, battleSpriteSheets, companionById, damageTypeById, itemById, type BattleLabels, type SpriteRef } from "../battle/content";
 import { Battle, HERO, type ActorRef, type BattleEvent, type PlayerAction } from "../battle/engine";
 import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit } from "../battle/session";
@@ -368,6 +369,7 @@ export class BattleScene extends Phaser.Scene {
         await this.lunge(event.actor);
         return;
       case "damage":
+        playSfx(typeof event.target === "number" ? "hit" : "hurt");
         this.floatNumber(event.target, `−${event.amount}`, event.weakness ? "#e8a417" : "#ffffff");
         this.hitFlash(event.target);
         this.refreshEnemies();
@@ -384,6 +386,7 @@ export class BattleScene extends Phaser.Scene {
         return;
       case "break":
         this.refreshEnemies();
+        playSfx("break");
         this.cameras.main.shake(260, 0.012);
         this.flash(this.labels.break, "#ffb4ae", 38);
         this.enemyViews[event.enemy]?.sprite.setTint(0x8899aa);
@@ -412,6 +415,7 @@ export class BattleScene extends Phaser.Scene {
         await this.wait(STEP_MS);
         return;
       case "heal":
+        playSfx("heal");
         this.floatNumber(event.target, `+${event.amount}`, "#76d2a4");
         this.refreshParty();
         await this.wait(STEP_MS);

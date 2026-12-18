@@ -34,6 +34,7 @@ import { companionSetup } from "./battle/session";
 import { effectiveStats } from "./progression/stats";
 import { ensureRunSeed } from "./side/run";
 import { installSoundControls } from "./audio/soundControls";
+import { playSfx } from "./audio/sfx";
 import { installPlaytestNotes } from "./playtest/notesPanel";
 import { startPlayClock } from "./state/playClock";
 import { escapeHtml } from "./ui/html";
@@ -349,6 +350,12 @@ class WorldMapScene extends Phaser.Scene {
 }
 
 gameStore.subscribe(refreshHud);
+// A short jingle whenever the level goes up, wherever the XP came from (quests, battles, trials).
+let shownLevel = level();
+gameStore.subscribe(() => {
+  if (level() > shownLevel) playSfx("levelUp");
+  shownLevel = level();
+});
 showLoadNotice();
 refreshHud();
 renderQuestList();

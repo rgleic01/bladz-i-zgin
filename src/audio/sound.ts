@@ -36,6 +36,8 @@ export const soundContent = soundJson as unknown as SoundContent;
 const MUSIC_DIR = "/music/";
 const FADE_IN = 1.5;
 const FADE_OUT = 1.2;
+/** Sound effects' level against the music (at the same slider position). */
+const SFX_LEVEL = 0.8;
 /** Battle music: in and out at once (a few ms, so it doesn't click). */
 const SUDDEN = 0.03;
 const DUCK_TIME = 0.25;
@@ -56,6 +58,8 @@ class SoundDirector {
   private context?: AudioContext;
   private master?: GainNode;
   private buses = new Map<Layer, GainNode>();
+  /** Sound effects (src/audio/sfx.ts): their own bus, under mute and the volume slider, never ducked. */
+  private sfxBus?: GainNode;
   private playing = new Map<Layer, Playing>();
   /** What the map wants; a battle's music, then a moment's, plays over it (ambience stops meanwhile). */
   private mapWant: Want = {};
@@ -84,6 +88,9 @@ class SoundDirector {
         bus.connect(this.master);
         this.buses.set(layer, bus);
       }
+      this.sfxBus = this.context.createGain();
+      this.sfxBus.gain.value = SFX_LEVEL * this.volume;
+      this.sfxBus.connect(this.master);
     }
     if (this.context.state === "suspended") void this.context.resume();
     this.apply();
@@ -171,8 +178,14 @@ class SoundDirector {
     return soundContent.volume[layer] * this.volume * (this.speaking.size ? soundContent.volume.duck : 1);
   }
 
+  /** Where a sound effect plays; undefined until sound is unlocked. */
+  sfxOutput(): { context: AudioContext; bus: GainNode } | undefined {
+    return this.context && this.sfxBus ? { context: this.context, bus: this.sfxBus } : undefined;
+  }
+
   private rampBuses(): void {
     if (!this.context) return;
+    this.sfxBus?.gain.setTargetAtTime(SFX_LEVEL * this.volume, this.context.currentTime, 0.05);
     for (const [layer, bus] of this.buses) bus.gain.setTargetAtTime(this.level(layer), this.context.currentTime, DUCK_TIME / 3);
   }
 

@@ -20,7 +20,7 @@ Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
 - [x] bakałarz inside the stone church, scholar-robe sprite
 - [x] Jan: „!” and a short narration line when he joins, then into the party (kit stays fixed)
 - [x] listening duels: big scaled-up pixel portrait of the creature
-- [ ] synthesized SFX: hit enemy, get hit, level-up jingle, heal
+- [x] synthesized SFX (src/audio/sfx.ts, Web Audio on the fly, no files): hit enemy, get hit, level-up jingle, heal
 - [ ] prolog road longer (~30 s now, voices overlap); more pause between voices
 - [ ] relic: intro on finding stage 1 + a real „relic obtained” moment (needs Polish: content-session prompt)
 - [ ] WAITING on Rob: word bank (click any word → dictionary popup, ★ bank, kapliczka quiz, fail = half heal?). Proposed

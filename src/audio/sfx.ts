@@ -1,0 +1,85 @@
+import { sound } from "./sound";
+
+/*
+ * Small synthesized sound effects (Rob, 2026-12-18: "synthesize, nothing fancy"), made on the fly
+ * with Web Audio: no files. hit: you or a companion strike an enemy; hurt: one of you is struck;
+ * break: an enemy's shield breaks; heal: HP comes back; levelUp: a short rising jingle.
+ */
+
+export type Sfx = "hit" | "hurt" | "break" | "heal" | "levelUp";
+
+let noise: AudioBuffer | undefined;
+
+function noiseBuffer(context: BaseAudioContext): AudioBuffer {
+  if (noise && noise.sampleRate === context.sampleRate) return noise;
+  noise = context.createBuffer(1, context.sampleRate, context.sampleRate);
+  const data = noise.getChannelData(0);
+  for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+  return noise;
+}
+
+/** A gain envelope: up to `peak` in `attack` s, then down over `decay` s. */
+function envelope(context: BaseAudioContext, out: AudioNode, at: number, peak: number, attack: number, decay: number): GainNode {
+  const gain = context.createGain();
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.exponentialRampToValueAtTime(peak, at + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + attack + decay);
+  gain.connect(out);
+  return gain;
+}
+
+function tone(context: BaseAudioContext, out: AudioNode, type: OscillatorType, from: number, to: number, at: number, peak: number, decay: number): void {
+  const osc = context.createOscillator();
+  osc.type = type;
+  osc.frequency.setValueAtTime(from, at);
+  osc.frequency.exponentialRampToValueAtTime(to, at + decay);
+  osc.connect(envelope(context, out, at, peak, 0.005, decay));
+  osc.start(at);
+  osc.stop(at + decay + 0.05);
+}
+
+function burst(context: BaseAudioContext, out: AudioNode, at: number, peak: number, decay: number, filterFrom: number, filterTo: number, type: BiquadFilterType = "lowpass"): void {
+  const source = context.createBufferSource();
+  source.buffer = noiseBuffer(context);
+  const filter = context.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.setValueAtTime(filterFrom, at);
+  filter.frequency.exponentialRampToValueAtTime(filterTo, at + decay);
+  source.connect(filter);
+  filter.connect(envelope(context, out, at, peak, 0.003, decay));
+  source.start(at, Math.random() * 0.5);
+  source.stop(at + decay + 0.05);
+}
+
+export function playSfx(name: Sfx): void {
+  const output = sound.sfxOutput();
+  if (output) renderSfx(name, output.context, output.bus);
+}
+
+/** Builds one effect into any audio context (an OfflineAudioContext in checks). */
+export function renderSfx(name: Sfx, context: BaseAudioContext, bus: AudioNode): void {
+  const t = context.currentTime + 0.01;
+  switch (name) {
+    case "hit": // a sharp swish and a thump
+      burst(context, bus, t, 0.5, 0.09, 6000, 900, "bandpass");
+      tone(context, bus, "sine", 150, 55, t + 0.02, 0.6, 0.14);
+      break;
+    case "hurt": // a duller, lower blow
+      burst(context, bus, t, 0.45, 0.16, 1400, 200);
+      tone(context, bus, "triangle", 110, 40, t, 0.55, 0.22);
+      break;
+    case "break": // a crack and a heavy drop
+      burst(context, bus, t, 0.45, 0.25, 9000, 400, "highpass");
+      tone(context, bus, "square", 90, 30, t + 0.03, 0.25, 0.35);
+      break;
+    case "heal": // a soft rising shimmer
+      [523.25, 659.25, 783.99].forEach((freq, i) => tone(context, bus, "sine", freq, freq * 1.5, t + i * 0.07, 0.28, 0.45));
+      break;
+    case "levelUp": // four rising notes in D minor, the last one held
+      [293.66, 349.23, 440, 587.33].forEach((freq, i) => {
+        const last = i === 3;
+        tone(context, bus, "triangle", freq, freq, t + i * 0.11, last ? 0.35 : 0.28, last ? 0.7 : 0.16);
+      });
+      break;
+  }
+}
