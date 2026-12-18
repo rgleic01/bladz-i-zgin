@@ -57,7 +57,27 @@ export function collectLines(contentDir) {
  * (the voice's settings, the format version). Change any of them and the line is
  * generated again under a new name; the old file becomes unused and is removed.
  */
-export function audioFileName(line, voiceSettings) {
-  const hash = createHash("sha256").update(JSON.stringify([AUDIO_FORMAT, voiceSettings, line.text])).digest("hex");
+export function audioFileName(line, voiceSettings, spoken = line.text) {
+  // What is said joins the hash only when it differs from the text, so other lines keep their files.
+  const said = spoken === line.text ? [] : [spoken];
+  const hash = createHash("sha256").update(JSON.stringify([AUDIO_FORMAT, voiceSettings, line.text, ...said])).digest("hex");
   return `${line.voice}-${hash.slice(0, 16)}.mp3`;
+}
+
+/**
+ * What the voice says for a line: content/voices.json `spoken` rules (regex `find` → `say`) applied to
+ * its text. The shown text stays as written; only the recording changes (e.g. „Hm” read as „harcmistrz”).
+ * `say` may hold pause marks: [pause short], [pause], [pause long].
+ */
+export function spokenText(text, rules = []) {
+  return rules.reduce((said, rule) => said.replace(new RegExp(rule.find, "gu"), rule.say), text);
+}
+
+/** The request input for a text: pause marks go as markup (Chirp 3 HD voices) or SSML breaks (others). */
+export function speechInput(spoken, voiceName) {
+  if (!/\[pause( short| long)?\]/.test(spoken)) return { text: spoken };
+  if (/Chirp3-HD/.test(voiceName)) return { markup: spoken };
+  const ms = { "": 600, " short": 300, " long": 1200 };
+  const escaped = spoken.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return { ssml: `<speak>${escaped.replace(/\[pause( short| long)?\]/g, (_, size = "") => `<break time="${ms[size]}ms"/>`)}</speak>` };
 }

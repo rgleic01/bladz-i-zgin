@@ -10,7 +10,7 @@
 //   npm run audio -- --sample "Tekst"  render one text in every game voice to audio-samples/
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { audioFileName, AUDIO_FORMAT, collectLines } from "./lines.mjs";
+import { audioFileName, AUDIO_FORMAT, collectLines, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const outDir = join(root, "public", "audio");
@@ -63,7 +63,7 @@ async function request(path, body) {
 
 async function synthesize(text, settings, languageCode) {
   const { audioContent } = await request("text:synthesize", {
-    input: { text },
+    input: speechInput(text, settings.name),
     voice: { languageCode, name: settings.name },
     // Chirp3-HD voices refuse any pitch parameter, so send pitch only when it is set.
     audioConfig: { audioEncoding: "MP3", speakingRate: settings.speakingRate ?? 1, ...(settings.pitch ? { pitch: settings.pitch } : {}) },
@@ -104,7 +104,10 @@ async function main() {
   if (unknown.length) throw new Error(`Voices missing from content/voices.json: ${unknown.join(", ")}`);
 
   mkdirSync(outDir, { recursive: true });
-  const planned = lines.map((line) => ({ ...line, file: audioFileName(line, config.voices[line.voice]) }));
+  const planned = lines.map((line) => {
+    const spoken = spokenText(line.text, config.spoken);
+    return { ...line, spoken, file: audioFileName(line, config.voices[line.voice], spoken) };
+  });
   const onlyVoice = option("--voice");
   const rendered = planned.filter((line) => existsSync(join(outDir, line.file))).length;
   const missing = planned.filter((line) => !existsSync(join(outDir, line.file)) && (!onlyVoice || line.voice === onlyVoice));
@@ -120,7 +123,7 @@ async function main() {
 
   let done = 0;
   await pool(toMake, CONCURRENCY, async (line) => {
-    writeFileSync(join(outDir, line.file), await synthesize(line.text, config.voices[line.voice], config.languageCode));
+    writeFileSync(join(outDir, line.file), await synthesize(line.spoken, config.voices[line.voice], config.languageCode));
     done += 1;
     if (done % 25 === 0 || done === toMake.length) console.log(`  ${done}/${toMake.length}`);
   });

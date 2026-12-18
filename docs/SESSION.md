@@ -15,7 +15,7 @@ Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
 - [x] bosses stay dead (no respawn on re-entry); bosses drawn bigger + glow
 - [x] party HP (hero + Jan) in the header, not energy
 - [x] less money: every money reward in Areas 1–2 halved (quests, readings, creatures, chests, gates, relics)
-- [ ] audio: „Hm” read as „harcmistrz”; „zanim… zanim…” needs a pause; Ignacy's lines start distorted
+- [x] audio: voices.json `spoken` rules (recording only): „Hm”→„Hmm”, pause in „zanim… zanim…”, clean take of Ignacy amb-01 (it clipped at the start; his other lines were fine)
 - [ ] title screen (name, fog, Kontynuuj / Nowa gra / Notatki) + new title song (../suno/1. Title:main menu - Fugue in d minor.wav)
 - [ ] bakałarz inside the stone church, scholar-robe sprite
 - [ ] Jan: „!” and a short narration line when he joins, then into the party (kit stays fixed)

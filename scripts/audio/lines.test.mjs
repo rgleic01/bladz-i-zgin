@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { audioFileName, collectLines } from "./lines.mjs";
+import { audioFileName, collectLines, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const lines = collectLines(join(root, "content"));
@@ -40,5 +40,30 @@ describe("voiced lines", () => {
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
     const missing = Object.values(manifest.files).filter((file) => !existsSync(join(root, "public", "audio", file)));
     expect(missing).toEqual([]);
+  });
+});
+
+describe("spoken text (pronunciation fixes, recording only)", () => {
+  const rules = [
+    { find: "(^|[\\s„(])Hm([.,!?…\\s]|$)", say: "$1Hmm$2" },
+    { find: "zanim… zanim…", say: "zanim… [pause long] zanim…" },
+  ];
+
+  it("applies the rules to whole words only", () => {
+    expect(spokenText("Hm. Licho nie śpi.", rules)).toBe("Hmm. Licho nie śpi.");
+    expect(spokenText("Ohm. Hmm, a Hmmm", rules)).toBe("Ohm. Hmm, a Hmmm");
+    expect(spokenText("Wróć do domu, zanim… zanim…", rules)).toBe("Wróć do domu, zanim… [pause long] zanim…");
+  });
+
+  it("sends pause marks as markup to Chirp 3 HD voices and as SSML breaks to others", () => {
+    expect(speechInput("Tak.", "pl-PL-Chirp3-HD-Sulafat")).toEqual({ text: "Tak." });
+    expect(speechInput("A [pause long] b", "pl-PL-Chirp3-HD-Sulafat")).toEqual({ markup: "A [pause long] b" });
+    expect(speechInput("A & [pause short] b", "pl-PL-Wavenet-F")).toEqual({ ssml: '<speak>A &amp; <break time="300ms"/> b</speak>' });
+  });
+
+  it("keeps a line's file name unless what is said changes", () => {
+    const line = { voice: "man", text: "Tak." };
+    expect(audioFileName(line, { name: "x" }, "Tak.")).toBe(audioFileName(line, { name: "x" }));
+    expect(audioFileName(line, { name: "x" }, "[pause short] Tak.")).not.toBe(audioFileName(line, { name: "x" }));
   });
 });
