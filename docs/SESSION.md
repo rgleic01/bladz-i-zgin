@@ -26,9 +26,9 @@ Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
 - [x] word bank, in game (save v10 `wordBank`): click any word in a DOM panel → card (src/ui/wordPopup.ts) with base form,
       English, form note, 🔊, ★; banked words join spaced repetition; due ones → WordQuizScene when resting at a kapliczka
       (pass ⅔ = full heal, else half of missing HP); list + ✕ on the stats screen (T). Labels: content/wordbank.json (unreviewed).
-- [ ] dictionary: content/dictionary.json has only the content glosses (1,524 forms, `npm run dictionary -- --offline`).
-      The full build (`npm run dictionary`, ~4,600 forms via a Message Batch, ~$2–4) is ready but Rob's Console org has
-      no credits yet (signed in with `ant auth login`). After it runs: spot-check entries, commit the JSON. Anvil (6,18): Rob re-checking.
+- [x] dictionary built (2026-12-18): 5,804 forms (1,524 from content glosses, the rest claude-opus-5-5 via one Message Batch,
+      ~$3.75); 365 stray English forms in notPolish. Unreviewed. After new content: `npm run dictionary` sends only new forms.
+- Anvil (6,18): Rob re-checking.
 - Later: bestiary (Phase 6).
 - Unreviewed Polish from this round (Claude's): content/title.json labels, Jan's `found` narration (area2/quests.json a2-q2 reeds),
   both relic `found` narrations, world.json side.relicReveal „Zdobywasz skarb”.
