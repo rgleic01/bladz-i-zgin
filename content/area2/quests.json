@@ -878,7 +878,12 @@
             "map": "bagna",
             "x": 38,
             "y": 9,
-            "near": 3
+            "near": 3,
+            "found": {
+              "_note": "Claude's Polish (Rob, 2026-12-18: a „!” and a short line when Jan is found, then he joins). Jan is mute, so narration. Unreviewed: „długo na ciebie patrzy” word order.",
+              "narration": "Jan podnosi głowę i długo na ciebie patrzy. Potem wstaje, bierze siekierę i idzie za tobą.",
+              "narrationEn": "Jan raises his head and looks at you for a long time. Then he stands up, takes his axe and follows you."
+            }
           }
         },
         {

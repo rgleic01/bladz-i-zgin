@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { speak } from "../audio/speech";
 import { companionById, itemById } from "../battle/content";
-import { npcById, type Figure, type Npc, type Quest, type QuestStep } from "../quests/content";
+import { npcById, type DirectionsStep, type Figure, type Npc, type Quest, type QuestStep } from "../quests/content";
 import { ambientLines, choose, currentStep, figuresOn, finishStep, goneScenery, npcPosition, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
@@ -98,7 +98,7 @@ export class QuestDirector {
       if (place) this.openPanel({ narration: place.text, onDone: () => undefined });
       return Boolean(place);
     }
-    if (action.kind === "target") this.completeStep(action.quest);
+    if (action.kind === "target") this.foundTarget(action.quest, action.step);
     else if (action.kind === "wrong") this.wrongTurn(action.quest.id, action.wrong.feedback);
     else this.runStep(action.quest, action.step);
     return true;
@@ -280,6 +280,35 @@ export class QuestDirector {
     this.ambientIndex.set(npc.id, index + 1);
     const line = lines[index % lines.length];
     this.openPanel({ speaker: npc.name, lines: [line], glossary: npc.glossary, onDone: () => undefined });
+  }
+
+  /**
+   * A directions target reached. If a figure waits there with a `found` moment (Jan in the reeds):
+   * a „!” over him, a short narration, then he fades away into the party (Rob, 2026-12-18).
+   */
+  private foundTarget(quest: Quest, step: DirectionsStep): void {
+    const entry = [...this.figures.entries()].find(([key, placed]) => key.startsWith(`${quest.id}:`) && placed.figure.found && placed.figure === step.figure);
+    if (!entry) {
+      this.completeStep(quest);
+      return;
+    }
+    const [key, { figure, sprite }] = entry;
+    // Keep the sprite out of refreshFigures, which would drop it the moment the step is done.
+    this.figures.delete(key);
+    sprite.setVisible(true);
+    const mark = this.scene.add.text(sprite.x, sprite.y - 14, "!", { fontFamily: "Nunito, sans-serif", fontSize: "16px", fontStyle: "800", color: "#e8a417" })
+      .setOrigin(0.5, 1).setDepth(130).setResolution(4).setScale(0.1);
+    this.scene.tweens.add({ targets: mark, scale: 1, y: sprite.y - 18, duration: 220, ease: "Back.easeOut" });
+    this.scene.time.delayedCall(900, () => {
+      mark.destroy();
+      this.completeStep(quest);
+      const name = figure.companion ? companionById.get(figure.companion)?.name : undefined;
+      this.openPanel({
+        speaker: name,
+        narration: figure.found!.narration,
+        onDone: () => this.scene.tweens.add({ targets: sprite, alpha: 0, duration: 700, onComplete: () => sprite.destroy() }),
+      });
+    });
   }
 
   private openPanel(data: Omit<QuestPanelData, "returnTo">): void {

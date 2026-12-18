@@ -18,7 +18,7 @@ Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
 - [x] audio: voices.json `spoken` rules (recording only): „Hm”→„Hmm”, pause in „zanim… zanim…”, clean take of Ignacy amb-01 (it clipped at the start; his other lines were fine)
 - [x] title screen (name, fog, Kontynuuj / Nowa gra / Notatki) + new title song (../suno/1. Title:main menu - Fugue in d minor.wav)
 - [x] bakałarz inside the stone church, scholar-robe sprite
-- [ ] Jan: „!” and a short narration line when he joins, then into the party (kit stays fixed)
+- [x] Jan: „!” and a short narration line when he joins, then into the party (kit stays fixed)
 - [ ] listening duels: big scaled-up pixel portrait of the creature
 - [ ] synthesized SFX: hit enemy, get hit, level-up jingle, heal
 - [ ] prolog road longer (~30 s now, voices overlap); more pause between voices

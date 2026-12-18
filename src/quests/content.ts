@@ -35,7 +35,14 @@ export type StepVariant = Partial<{
 }>;
 
 /** A character standing at a spot while its step is current (README: "figure"); `near`: only within n tiles. */
-export type Figure = Spot & { companion?: string; sheet?: string; frame?: number; near?: number };
+export type Figure = Spot & {
+  companion?: string;
+  sheet?: string;
+  frame?: number;
+  near?: number;
+  /** When the step's target is found here: a „!” over the figure, this narration, then it fades away (Jan joining). */
+  found?: { narration: string; narrationEn: string };
+};
 type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[]; figure?: Figure };
 /** narration: a short unvoiced text shown with the lines (e.g. Dobrawa humming as the basket comes back). */
 export type TalkStep = StepBase & { kind: "talk"; npc: string; lines: VoicedLine[]; takesItem?: string; narration?: string; narrationEn?: string };
