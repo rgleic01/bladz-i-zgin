@@ -10,6 +10,9 @@ import type { MapObject } from "./tiledMap";
 
 /** Walking speed in the mist (px/s); the normal speed is 80. */
 export const PROLOG_SPEED = 48;
+/** Quiet after each whisper before the next queued voice. The road spaces them ~4 s apart at walking pace. */
+const VOICE_GAP_MS = 2500;
+
 /** How far behind the player the follower walks after each follower line (frames of the player's path). */
 const FOLLOW_LAG = [150, 95, 50];
 const GATE_PAUSE_MS = 450;
@@ -80,7 +83,8 @@ export class PrologDirector {
     const found = triggerLine(trigger.name);
     if (!found) return;
     if (found.kind === "follower") this.closer(found.index);
-    this.say(found.line);
+    // A breath of quiet after each voice, so two never run into each other (Rob, 2026-12-18).
+    this.say(found.line, VOICE_GAP_MS);
   }
 
   /** Lines play one after another, never over each other. */

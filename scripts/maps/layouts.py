@@ -274,6 +274,47 @@ PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
 }
 
 
+
+def _stretch_prolog(spec: dict) -> dict:
+    """Rob (2026-12-18): the road was ~30 s and the voices ran together. Lengthen it by repeating the
+    middle stretch of forest road (x 3-88, which meets itself at the seams), and space the triggers by
+    each line's length plus a quiet gap, at the mist walking speed (48 px/s = 3 tiles/s)."""
+    def grid(text):
+        # Like build_maps.parse_grid: only the newline right after/before the quotes is dropped
+        # (the props grid starts with empty rows).
+        rows = text.split("\n")
+        rows = rows[1:] if rows and rows[0] == "" else rows
+        rows = rows[:-1] if rows and rows[-1] == "" else rows
+        width = max(len(row) for row in rows)
+        return [row.ljust(width) for row in rows]
+
+    def stretch(rows):
+        return ["".join([row[:89], row[3:89], row[3:89], row[89:]]) for row in rows]
+
+    terrain = stretch(grid(spec["terrain"]))
+    props = stretch(grid(spec["props"]))
+    shift = 2 * (89 - 3)  # how far the gate and the palisade move east
+    # Seconds each line lasts (its recording), in trigger order; content/prolog.json has the texts.
+    order = [("prolog-1", 7.2), ("prolog-2", 3.9), ("follower-1", 2.8), ("prolog-3", 3.5), ("prolog-4", 3.7),
+             ("follower-2", 3.4), ("prolog-5", 4.5), ("prolog-6", 4.9), ("follower-3", 3.5), ("prolog-7", 4.5)]
+    quiet = 4.0
+    tiles_per_second = 3
+    objects = [obj for obj in spec["objects"] if obj[0] != "trigger"]
+    x = 6
+    last = x
+    for name, seconds in order:
+        objects.append(("trigger", name, x, 2, 1, 12, {}))
+        last = x
+        x += round((seconds + quiet) * tiles_per_second)
+    gate_x = 89 + shift
+    if last > gate_x - 15:
+        raise SystemExit(f"prolog: the last trigger (x {last}) is too close to the gate at {gate_x}")
+    objects.append(("trigger", "gate", gate_x, 5, 2, 7, {"guardX": str(95 + shift), "guardY": "8"}))
+    return {**spec, "terrain": "\n" + "\n".join(terrain) + "\n", "props": "\n" + "\n".join(props) + "\n", "objects": objects}
+
+
+PROLOG = _stretch_prolog(PROLOG)
+
 BAGNA = {
     "key": "bagna",
     "palette": "forest",  # cold undergrowth, grey earth: the marsh reuses the forest's ground for now
