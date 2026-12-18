@@ -26,6 +26,8 @@ Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
 - [ ] WAITING on Rob: word bank (click any word → dictionary popup, ★ bank, kapliczka quiz, fail = half heal?). Proposed
       dictionary built once by script with the Claude API (needs his API key). Anvil (6,18) note: Rob re-checking.
 - Later: bestiary (Phase 6).
+- Unreviewed Polish from this round (Claude's): content/title.json labels, Jan's `found` narration (area2/quests.json a2-q2 reeds),
+  both relic `found` narrations, world.json side.relicReveal „Zdobywasz skarb”.
 
 ## Earlier task
 Playtest milestone (Rob, 2026-12-17; he is low on tokens and wants long play sessions next): a new game plays
