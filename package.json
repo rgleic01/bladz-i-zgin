@@ -11,12 +11,14 @@
     "check": "npm test && npm run build",
     "audio": "node scripts/audio/generate.mjs",
     "music": "node scripts/music/render.mjs",
-    "music:samples": "node scripts/music/samples.mjs"
+    "music:samples": "node scripts/music/samples.mjs",
+    "dictionary": "node scripts/dictionary/build.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vitest": "^3.2.7",
