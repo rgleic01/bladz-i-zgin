@@ -35,6 +35,13 @@
         { "x": 20, "y": 22, "kind": "wisp" }, { "x": 26, "y": 25, "kind": "wisp" }, { "x": 35, "y": 27, "kind": "wisp" }
       ]
     },
-    "prolog": { "darkness": 0.25, "darknessColor": "#101a1d", "fog": 0.3, "vignette": 0.45, "saturation": -0.3, "lights": [] }
+    "prolog": { "darkness": 0.25, "darknessColor": "#101a1d", "fog": 0.3, "vignette": 0.45, "saturation": -0.3, "lights": [] },
+    "pamiec1": {
+      "darkness": 0.12, "darknessColor": "#5a3a12", "fog": 0, "vignette": 0.35, "saturation": 0.15,
+      "lights": [
+        { "x": 6, "y": 18, "kind": "fire" }, { "x": 27, "y": 12, "kind": "window" }, { "x": 9, "y": 11, "kind": "window" },
+        { "x": 18, "y": 11, "kind": "window" }, { "x": 15, "y": 20, "kind": "window" }
+      ]
+    }
   }
 }

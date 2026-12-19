@@ -13,7 +13,7 @@
   ],
   "reviewed": true,
   "startMap": "prolog",
-  "mapAreas": { "prolog": 1, "village": 1, "forest": 1, "town-test": 1, "bagna": 2 },
+  "mapAreas": { "prolog": 1, "village": 1, "forest": 1, "town-test": 1, "bagna": 2, "pamiec1": 2 },
   "player": { "walkSheet": "Commissions/Rogue.png" },
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",

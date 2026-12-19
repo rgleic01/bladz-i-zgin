@@ -10,6 +10,7 @@ import type { SaveData } from "../state/save";
 import { gameStore } from "../state/store";
 import { formatMoney } from "../ui/money";
 import { worldContent } from "./content";
+import { MEMORY_MAP } from "./memory";
 import { placeNear, places } from "./places";
 import { animateIdle, sheetKey } from "./sprites";
 
@@ -116,8 +117,9 @@ export class QuestDirector {
     if (starting) {
       gameStore.update((draft) => startQuest(draft, starting.id));
       this.notice(worldContent.quests.received.replace("{title}", starting.title));
+      // In the memory (Pamięć I) the child walks over himself: the marker shows where.
       const step = currentStep(gameStore.state, starting);
-      if (step) this.runStep(starting, step);
+      if (step && this.mapKey !== MEMORY_MAP) this.runStep(starting, step);
       return;
     }
     const action = spotAction(gameStore.state, this.mapKey, tileX, tileY, "enter");
@@ -275,7 +277,10 @@ export class QuestDirector {
 
   private sayAmbient(npc: Npc): void {
     const lines = ambientLines(gameStore.state, npc);
-    if (!lines.length) return;
+    if (!lines.length) {
+      if (npc.narration?.length) this.openPanel({ speaker: npc.name, narration: npc.narration.map((part) => part.text).join(" "), onDone: () => undefined });
+      return;
+    }
     const index = this.ambientIndex.get(npc.id) ?? 0;
     this.ambientIndex.set(npc.id, index + 1);
     const line = lines[index % lines.length];
@@ -312,7 +317,9 @@ export class QuestDirector {
   }
 
   private openPanel(data: Omit<QuestPanelData, "returnTo">): void {
-    this.scene.scene.launch(SceneKey.QuestPanel, { ...data, returnTo: SceneKey.World });
+    // In the memory everyone is understood: showing the text is free there.
+    const free = this.mapKey === MEMORY_MAP ? { freeText: true } : {};
+    this.scene.scene.launch(SceneKey.QuestPanel, { ...data, ...free, returnTo: SceneKey.World });
   }
 
   private notice(text: string): void {

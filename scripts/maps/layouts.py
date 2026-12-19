@@ -427,3 +427,21 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
         ("chest", "skrzynia-poludnie", 11, 28, 1, 1, {}),        # the dead-end path south
     ],
 }
+
+
+# Pamięć I (WORLD_PLAN §3.3): the village twenty-five years ago, lived as a small child. Same ground as VILLAGE;
+# only the memory's people (content/area2-pamiec1/npcs.json, spots from docs/plans/polish-brief-pamiec1.md).
+# No exits, kapliczka, creatures or chests: the memory ends when its last quest sets pm1-done.
+PAMIEC1 = {
+    **VILLAGE,
+    "key": "pamiec1",
+    "objects": [
+        ("spawn", "spawn", 19, 15, 1, 1, {}),                                    # by the well
+        ("npc", "pm1-dzieci", 18, 8, 1, 1, {"npc": "pm1-dzieci"}),               # market square: hide-and-seek
+        ("npc", "pm1-wojtek", 10, 8, 1, 1, {"npc": "pm1-wojtek"}),               # the sołtys's house: the elders
+        ("npc", "pm1-karczma", 28, 9, 1, 1, {"npc": "pm1-karczma"}),             # the inn
+        ("npc", "pm1-milczacy", 7, 17, 1, 1, {"npc": "pm1-milczacy"}),           # the forge yard, carving
+        ("npc", "pm1-kobieta", 14, 21, 1, 1, {"npc": "pm1-kobieta"}),            # the herb hut
+        ("npc", "pm1-akuszerka", 27, 21, 1, 1, {"npc": "pm1-akuszerka"}),        # the stone church
+    ],
+}

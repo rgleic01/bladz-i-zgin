@@ -104,6 +104,8 @@ export type Npc = {
   glossary?: GlossaryEntry[];
   /** Random line when no state matches; a line with `when` joins the rotation only while it matches. */
   ambient: Array<VoicedLine & { when?: NpcWhen }>;
+  /** Unvoiced text shown when no state matches and there is no ambient line (a mute NPC: the silent man in Pamięć I). */
+  narration?: Array<{ text: string; en: string }>;
   states: NpcState[];
   /** Where the NPC stands instead of its map object while `when` holds (first match). */
   positions?: Array<Spot & { when: NpcWhen }>;

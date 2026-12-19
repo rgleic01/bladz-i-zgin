@@ -13,11 +13,12 @@ Update it after every step (and commit it with the work). Keep it short: replace
 ## Current task
 Pamięć I, the interlude after Area 2 (WORLD_PLAN §3.3). Brief: `docs/plans/polish-brief-pamiec1.md` (pushed 2026-12-19).
 - [x] brief written and pushed; test branch content/push-test deleted
-- [ ] WAITING: PR from `content/pamiec-1` (content/area2-pamiec1/: npcs.json, quests.json, memory.json)
-- [ ] code side (can start before the PR): map `pamiec1` (village layout, memory NPC spots, no enemies/creatures/chests),
-      warm gold "memory" atmosphere, child player sprite, trigger = first kapliczka rest after `a2-gate-passed` →
-      intro + title card → pamiec1; `pm1-done` → lullaby (music „Pamięć I”, ../suno track 12) + outro → back to the kapliczka
-- [ ] voice the lines, headless check, ROADMAP/WORLD_PLAN ticks
+- [x] PR #1 merged (content/area2-pamiec1/: 6 NPCs, pm1-q1 + pm1-q2, memory.json). Plus the „We mgle” fix (a2-l-gist-002).
+- [x] code side: map `pamiec1` (layouts.py PAMIEC1 = village ground + memory NPCs), warm atmosphere, camera ×1.3,
+      music `haven`, src/world/memory.ts; first kapliczka rest after `a2-gate-passed` → intro → title card → pamiec1;
+      `pm1-done` → lullaby → outro → wake at the kapliczka (full HP). Quests start quietly there, text free. NPC `narration`.
+- [x] 34 lines voiced; headless check of entry and ending. Unreviewed Polish: all of content/area2-pamiec1/.
+- Next: Rob plays it (after the Area 2 gate). Then: Area 3 brief.
 
 Round 1 of Rob's playtest notes (2026-12-18) is done: see git log. Word bank + dictionary live (save v10).
 
