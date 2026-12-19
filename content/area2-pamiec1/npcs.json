@@ -1,0 +1,262 @@
+{
+  "_notes": [
+    "Pamięć I NPCs on map pamiec1 (the village 25 years ago). Names are how a small child sees people. Tiles from the brief's table; sprites are placeholders (DawnLike Humanoid0), please adjust. The woman deliberately does NOT use zielarka's frame (97): same sprite as present-day Dobrawa would give the reveal away.",
+    "pm1-milczacy (the silent man) has no voiced lines: `narration` (new, optional NPC field: unvoiced text shown on interact when no state matches) instead of `ambient`. His `voice` is required by the schema but never used.",
+    "No NPC at the east gate (34,14): the men at the inn mention „coś szarego” by the road; the code can show the thin grey mist edge there."
+  ],
+  "voices": {
+    "old-man": "elderly male, slow (an elder at the sołtys's house)",
+    "old-woman": "elderly female (the old midwife)",
+    "man": "adult male, brisk (young Wojtek, the future sołtys)",
+    "man-deep": "adult male, deep, warm (a neighbour at the inn and at the forge)",
+    "man-gruff": "adult male, rough (a man at the inn)",
+    "guard": "young male, nervous but firm (Teodor, the night watchman)",
+    "woman": "adult female, soft, tired (the woman at the herb hut)",
+    "child": "child (the village children)",
+    "creature": "whispering, unnatural (mist voice)"
+  },
+  "npcs": [
+    {
+      "id": "pm1-dzieci",
+      "name": "Dzieci",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 76
+      },
+      "voice": "child",
+      "map": "pamiec1",
+      "role": "Village children playing hide-and-seek on the market square (18,8). Step game of pm1-q1.",
+      "glossary": [
+        {
+          "form": "Kto się nie schował",
+          "base": "chować się",
+          "english": "whoever hasn't hidden"
+        },
+        {
+          "form": "kryje",
+          "base": "kryć",
+          "english": "to be 'it' (in hide-and-seek)"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "pm1-dzieci-amb-01",
+          "voice": "child",
+          "text": "Raz, dwa, trzy… Kto się nie schował, ten kryje!",
+          "en": "One, two, three… Whoever hasn't hidden is it!",
+          "_note": "The traditional hide-and-seek call.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "pm1-q1",
+            "status": "active",
+            "step": "game"
+          },
+          "continueQuest": "pm1-q1"
+        }
+      ]
+    },
+    {
+      "id": "pm1-wojtek",
+      "name": "Młody pan",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 73
+      },
+      "voice": "man",
+      "map": "pamiec1",
+      "role": "Young Wojciech (the future sołtys) with an old elder in front of the sołtys's house (10,8). Kind on the surface, can't look at the child. Step elders of pm1-q1.",
+      "glossary": [
+        {
+          "form": "pobaw się",
+          "base": "pobawić się",
+          "english": "to play (for a while)"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "pm1-wojtek-amb-01",
+          "voice": "man",
+          "text": "Ładny dzień, co? Idź, mały, pobaw się z dziećmi.",
+          "en": "A nice day, eh? Go on, little one, go and play with the children.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "pm1-q1",
+            "status": "active",
+            "step": "elders"
+          },
+          "continueQuest": "pm1-q1"
+        }
+      ]
+    },
+    {
+      "id": "pm1-karczma",
+      "name": "Mężczyźni w karczmie",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 74
+      },
+      "voice": "man-gruff",
+      "map": "pamiec1",
+      "role": "Men drinking at the inn (28,9). Step inn of pm1-q1.",
+      "glossary": [
+        {
+          "form": "po jednym",
+          "base": "po jednym",
+          "english": "one more each (a round)"
+        },
+        {
+          "form": "Pijemy za",
+          "base": "pić za (+ acc.)",
+          "english": "to drink to"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "pm1-karczma-amb-01",
+          "voice": "man-gruff",
+          "text": "Jeszcze po jednym! Pijemy za tych, których zaraza ominęła.",
+          "en": "One more round! We drink to those the plague passed by.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "pm1-q1",
+            "status": "active",
+            "step": "inn"
+          },
+          "continueQuest": "pm1-q1"
+        }
+      ]
+    },
+    {
+      "id": "pm1-akuszerka",
+      "name": "Stara akuszerka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 98
+      },
+      "voice": "old-woman",
+      "map": "pamiec1",
+      "role": "The old midwife (Babka Hanka, accused of witchcraft in Area 3; never named here) by the stone church (27,21). Step midwife of pm1-q2.",
+      "glossary": [
+        {
+          "form": "milczą",
+          "base": "milczeć",
+          "english": "to be silent"
+        },
+        {
+          "form": "biją",
+          "base": "bić (o dzwonach)",
+          "english": "(of bells) to ring, toll"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "pm1-akuszerka-amb-01",
+          "voice": "old-woman",
+          "text": "Dzwony milczą, a ja co wieczór i tak słyszę, jak biją. Stara głowa.",
+          "en": "The bells are silent, and still every evening I hear them ringing. An old head.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "pm1-q2",
+            "status": "active",
+            "step": "midwife"
+          },
+          "continueQuest": "pm1-q2"
+        }
+      ]
+    },
+    {
+      "id": "pm1-kobieta",
+      "name": "Kobieta",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 53
+      },
+      "voice": "woman",
+      "map": "pamiec1",
+      "role": "The woman at the herb hut (14,21): young Dobrawa, never named, never called his mother. Steps supper and evening of pm1-q2 (the last scene).",
+      "glossary": [
+        {
+          "form": "Nie odchodź daleko",
+          "base": "odchodzić",
+          "english": "don't go far"
+        },
+        {
+          "form": "z okna",
+          "base": "okno",
+          "english": "from the window"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "pm1-kobieta-amb-01",
+          "voice": "woman",
+          "text": "Nie odchodź daleko od chaty, dobrze? Chcę cię widzieć z okna.",
+          "en": "Don't go far from the hut, all right? I want to see you from the window.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "pm1-q2",
+            "status": "active",
+            "step": "supper"
+          },
+          "continueQuest": "pm1-q2"
+        },
+        {
+          "when": {
+            "quest": "pm1-q2",
+            "status": "active",
+            "step": "evening"
+          },
+          "continueQuest": "pm1-q2"
+        }
+      ]
+    },
+    {
+      "id": "pm1-milczacy",
+      "name": "Milczący mężczyzna",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 75
+      },
+      "voice": "man-deep",
+      "map": "pamiec1",
+      "role": "The silent man carving a toy by the anvil in the forge yard (7,17): the woman's husband, back mute from the castle. Never speaks, never named. Step forge of pm1-q2.",
+      "narration": [
+        {
+          "text": "Mężczyzna przy kowadle struga coś z drewna. Podnosi wzrok, uśmiecha się do ciebie i wraca do pracy.",
+          "en": "The man by the anvil is whittling something out of wood. He looks up, smiles at you and goes back to his work."
+        }
+      ],
+      "ambient": [],
+      "states": [
+        {
+          "when": {
+            "quest": "pm1-q2",
+            "status": "active",
+            "step": "forge"
+          },
+          "continueQuest": "pm1-q2"
+        }
+      ]
+    }
+  ]
+}

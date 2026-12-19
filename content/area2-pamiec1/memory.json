@@ -1,0 +1,78 @@
+{
+  "_notes": [
+    "Frame for Pamięć I: intro (after the kapliczka rest once a2-gate-passed is set), the title card, the lullaby after pm1-done, the outro back at the marsh kapliczka.",
+    "intro and outro are unvoiced narration (second person, the adult player). The lullaby is the first stanza of the kołysanka (canon; later chapters add stanzas). Original words; „Lulaj” is the traditional lullaby word. Trochaic, about 8 syllables a line, rhymed AABB, the fifth line breaks off where his name would come.",
+    "Subtitle avoids saying „twenty-five years ago”; the midwife's line about the silent bells carries the timeline."
+  ],
+  "reviewed": false,
+  "title": "Pamięć I",
+  "subtitle": "Ciepło, którego nie pamiętasz",
+  "subtitleEn": "A warmth you don't remember",
+  "intro": [
+    {
+      "text": "Siadasz przy kapliczce i zamykasz oczy tylko na chwilę.",
+      "en": "You sit down by the kapliczka and close your eyes, just for a moment."
+    },
+    {
+      "text": "Ziemia miękko zapada się pod tobą jak woda. Robi się ciepło. Pachnie chlebem i dymem z komina.",
+      "en": "The ground sinks softly beneath you, like water. It grows warm. There's a smell of bread and chimney smoke."
+    },
+    {
+      "text": "Kiedy otwierasz oczy, wszystko jest większe, niż powinno. I rozumiesz każde słowo.",
+      "en": "When you open your eyes, everything is bigger than it should be. And you understand every word."
+    }
+  ],
+  "lullaby": [
+    {
+      "id": "pm1-lul-01",
+      "voice": "woman",
+      "text": "Lulaj, lulaj, mój maleńki,",
+      "en": "Hush, hush, my little one,",
+      "reviewed": false
+    },
+    {
+      "id": "pm1-lul-02",
+      "voice": "woman",
+      "text": "posłuchaj mojej piosenki.",
+      "en": "listen to my song.",
+      "reviewed": false
+    },
+    {
+      "id": "pm1-lul-03",
+      "voice": "woman",
+      "text": "Nad doliną gwiazdy płyną,",
+      "en": "Over the valley the stars drift by,",
+      "reviewed": false
+    },
+    {
+      "id": "pm1-lul-04",
+      "voice": "woman",
+      "text": "łąki śpią pod mgły pierzyną.",
+      "en": "the meadows sleep under a featherbed of mist.",
+      "_note": "„pod mgły pierzyną” (poetic genitive before the noun) = under the mist's featherbed. Please check it sounds natural sung.",
+      "reviewed": false
+    },
+    {
+      "id": "pm1-lul-05",
+      "voice": "woman",
+      "text": "Śpij, kochanie, śpij, mój…",
+      "en": "Sleep, my love, sleep, my…",
+      "_note": "Breaks off where his name would come (brief). Later stanzas / the true ending complete it.",
+      "reviewed": false
+    }
+  ],
+  "outro": [
+    {
+      "text": "Budzisz się przy kapliczce. Ognisko zgasło, a od bagien ciągnie zimnem.",
+      "en": "You wake by the kapliczka. The fire has gone out, and cold creeps in from the marsh."
+    },
+    {
+      "text": "Pieśń brzmi ci w uszach jeszcze przez chwilę, a potem cichnie w pół słowa.",
+      "en": "The song rings in your ears a moment longer, then falls silent mid-word."
+    },
+    {
+      "text": "Nie wiesz, czyj to był głos. Wiesz tylko, że ktoś kiedyś trzymał cię tak, jakby bał się puścić.",
+      "en": "You don't know whose voice it was. You only know that someone once held you as if afraid to let go."
+    }
+  ]
+}

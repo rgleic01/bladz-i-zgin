@@ -1,0 +1,593 @@
+{
+  "_notes": [
+    "Pamięć I (Memory I), the interlude after Area 2 (WORLD_PLAN §3.3; brief docs/plans/polish-brief-pamiec1.md). Map key pamiec1 (the village layout, 25 years ago). Only talk, listen and one directions step. XP only, no money.",
+    "Route: around the well pm1-q1 starts (startsOn) → children on the market square (18,8) → elders at the sołtys's house (10,8) → men at the inn (28,9); pm1-q2 → the old midwife by the church (27,21) → the woman at the herb hut (14,21) sends the child to the forge (directions) → the silent man at the anvil (7,17) → back to the woman (14,21). pm1-q2's onComplete sets pm1-done (lullaby + outro).",
+    "Nothing is said outright: nobody names the woman, the man or the child; nobody says why the child's name slips away. Hints only: the children forget who he is, the elders can't hold his name and the young man (Wojtek) can't look at him, the men mention the bells and the mute man back from the castle, the midwife delivered him the night the bells fell silent and asks what name they gave him, the woman sings because singing helps her remember.",
+    "Not used anywhere: the player's name, the last word of the letter, any word for mother or father, the bargain itself."
+  ],
+  "quests": [
+    {
+      "id": "pm1-q1",
+      "title": "Złote popołudnie",
+      "titleEn": "A golden afternoon",
+      "giver": "pm1-dzieci",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "The child walks round the village and listens. Children playing hide-and-seek can't remember who he is, though he has always lived here. Two elders talk about the grey mist at the gate; young Wojtek hushes them („not in front of the child”), talks about the rye and can't look at him. At the inn, men drink to the plague passing them by, wonder why the castle bells have been silent since spring, mention the man who came back from the castle mute, and warn each other off the gate after dark.",
+      "requires": {
+        "quests": [],
+        "flags": []
+      },
+      "startsOn": {
+        "map": "pamiec1",
+        "x": 16,
+        "y": 12,
+        "w": 7,
+        "h": 6
+      },
+      "steps": [
+        {
+          "id": "game",
+          "kind": "listen",
+          "npc": "pm1-dzieci",
+          "lines": [
+            {
+              "id": "pm1-q1-01",
+              "voice": "child",
+              "text": "Chodź do nas! Bawimy się w chowanego. Ty szukasz, a my się chowamy.",
+              "en": "Come over here! We're playing hide-and-seek. You look, and we hide.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-02",
+              "voice": "child",
+              "text": "Czekaj… jak ty masz na imię? Przed chwilą jeszcze pamiętałam.",
+              "en": "Wait… what's your name? A moment ago I still remembered.",
+              "_note": "A girl (pamiętałam); two children, same child voice.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-03",
+              "voice": "child",
+              "text": "A kto to w ogóle jest? Jakiś nowy?",
+              "en": "And who is that anyway? Someone new?",
+              "_note": "A second child.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-04",
+              "voice": "child",
+              "text": "Głupi jesteś. Przecież on tu mieszka od zawsze. Tylko… nie wiem, w której chacie.",
+              "en": "Don't be silly. He's always lived here. Only… I don't know which hut.",
+              "_note": "The girl again.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Bawimy się w chowanego",
+              "base": "bawić się w chowanego",
+              "english": "to play hide-and-seek"
+            },
+            {
+              "form": "się chowamy",
+              "base": "chować się",
+              "english": "to hide"
+            },
+            {
+              "form": "Przed chwilą",
+              "base": "przed chwilą",
+              "english": "a moment ago"
+            },
+            {
+              "form": "w ogóle",
+              "base": "w ogóle",
+              "english": "at all, anyway"
+            },
+            {
+              "form": "od zawsze",
+              "base": "od zawsze",
+              "english": "forever, always"
+            },
+            {
+              "form": "chacie",
+              "base": "chata",
+              "english": "hut, cottage"
+            }
+          ],
+          "questions": [
+            {
+              "id": "pm1-q1-qa",
+              "lang": "en",
+              "prompt": "What is strange about the children?",
+              "answers": [
+                "They can't keep hold of who he is, though he has always lived here",
+                "They won't let him play because he is new to the village",
+                "They have forgotten the rules of hide-and-seek",
+                "They think he lives in a hut they have never been inside"
+              ],
+              "explanation": "The girl knew his name „przed chwilą” (a moment ago) and lost it; the other child asks who he is; and she says he has lived here „od zawsze” but can't say in which hut.",
+              "keyPhrase": "Przed chwilą jeszcze pamiętałam"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "elders",
+          "kind": "listen",
+          "npc": "pm1-wojtek",
+          "lines": [
+            {
+              "id": "pm1-q1-05",
+              "voice": "old-man",
+              "text": "Siadaj, Wojtek. Mówię ci, ta szara mgła przy bramie nie wróży nic dobrego.",
+              "en": "Sit down, Wojtek. I'm telling you, that grey mist by the gate bodes no good.",
+              "_note": "„Wojtek” is said once, by the elder: young Wojciech, the future sołtys. The child knows him only as „Młody pan”.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-06",
+              "voice": "man",
+              "text": "Cicho, nie przy dziecku. Popatrz lepiej, jakie dziś słońce. Żyto w tym roku będzie wysokie.",
+              "en": "Quiet, not in front of the child. Look at the sun today instead. The rye will be tall this year.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-07",
+              "voice": "old-man",
+              "text": "Przecież dziecko nic nie rozumie. Zresztą… jak mu tam? Ciągle mi ucieka.",
+              "en": "The child doesn't understand anything. Anyway… what's his name? It keeps slipping away from me.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-08",
+              "voice": "man",
+              "text": "Nie patrz tak na mnie, mały. Idź, idź się pobawić.",
+              "en": "Don't look at me like that, little one. Go on, go and play.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "nie wróży nic dobrego",
+              "base": "nie wróżyć nic dobrego",
+              "english": "to bode no good"
+            },
+            {
+              "form": "nie przy dziecku",
+              "base": "przy (+ loc.)",
+              "english": "not in front of the child"
+            },
+            {
+              "form": "Żyto",
+              "base": "żyto",
+              "english": "rye"
+            },
+            {
+              "form": "Zresztą",
+              "base": "zresztą",
+              "english": "anyway, besides"
+            },
+            {
+              "form": "jak mu tam",
+              "base": "jak mu tam",
+              "english": "what's-his-name"
+            },
+            {
+              "form": "ucieka",
+              "base": "uciekać",
+              "english": "to slip away, run away"
+            }
+          ],
+          "questions": [
+            {
+              "id": "pm1-q1-qb",
+              "lang": "en",
+              "prompt": "How does the young man behave when the child comes near?",
+              "answers": [
+                "He hushes the talk of the mist, talks about the rye and sends the child off",
+                "He warns the child to keep away from the mist by the gate",
+                "He asks the old man to explain the mist to the child",
+                "He sits the child down and tells him about the harvest"
+              ],
+              "explanation": "„Cicho, nie przy dziecku”: he stops the talk, switches to the sun and the rye, and at the end „Nie patrz tak na mnie, mały. Idź się pobawić” — he can't hold the child's gaze.",
+              "keyPhrase": "nie przy dziecku"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "inn",
+          "kind": "listen",
+          "npc": "pm1-karczma",
+          "lines": [
+            {
+              "id": "pm1-q1-09",
+              "voice": "man-gruff",
+              "text": "Zaraza nas ominęła, chwała Bogu. W sąsiedniej wsi nie został prawie nikt.",
+              "en": "The plague passed us by, thank God. In the next village almost nobody is left.",
+              "_note": "„ominęła” quietly echoes the drowned elder's line in Area 2 („żeby zaraza nas ominęła”). The neighbouring village is invented.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-10",
+              "voice": "man-deep",
+              "text": "A dzwony na zamku? Od wiosny ani razu nie zadzwoniły. Mój ojciec nie pamięta takiego roku.",
+              "en": "And the bells at the castle? Not once since spring have they rung. My father doesn't remember a year like this.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-11",
+              "voice": "man-gruff",
+              "text": "A ten, co poszedł na zamek… Wrócił, ale już nie był tym samym człowiekiem. Słowa z niego nie wyciągniesz.",
+              "en": "And the one who went to the castle… He came back, but he was no longer the same man. You won't get a word out of him.",
+              "_note": "„wrócił, ale już nie był tym samym człowiekiem” is the brief's line.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q1-12",
+              "voice": "man-deep",
+              "text": "Cicho. I nie chodź pod bramę po zmroku. Przy drodze coś szarego wisi nad ziemią.",
+              "en": "Quiet. And don't go near the gate after dark. By the road, something grey hangs over the ground.",
+              "_note": "The mist edge at the east gate (34,14).",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "ominęła",
+              "base": "omijać / ominąć",
+              "english": "to pass by, spare"
+            },
+            {
+              "form": "chwała Bogu",
+              "base": "chwała Bogu",
+              "english": "thank God"
+            },
+            {
+              "form": "sąsiedniej",
+              "base": "sąsiedni",
+              "english": "neighbouring"
+            },
+            {
+              "form": "ani razu",
+              "base": "ani razu",
+              "english": "not once"
+            },
+            {
+              "form": "tym samym człowiekiem",
+              "base": "ten sam",
+              "english": "the same (man)"
+            },
+            {
+              "form": "nie wyciągniesz",
+              "base": "wyciągać / wyciągnąć",
+              "english": "to get (something) out of (someone)"
+            },
+            {
+              "form": "po zmroku",
+              "base": "zmrok",
+              "english": "after dark"
+            },
+            {
+              "form": "wisi",
+              "base": "wisieć",
+              "english": "to hang"
+            }
+          ],
+          "questions": [
+            {
+              "id": "pm1-q1-qc",
+              "lang": "en",
+              "prompt": "Why are the men uneasy in spite of the good news?",
+              "answers": [
+                "The castle bells have fallen silent and something grey hangs by the road",
+                "The plague has reached the next village and is coming their way",
+                "The man who went to the castle has never come back",
+                "Their fathers remember a year exactly like this one"
+              ],
+              "explanation": "The good news is the plague passing them by. But the bells „od wiosny ani razu nie zadzwoniły”, the man came back „nie tym samym człowiekiem”, and „coś szarego wisi nad ziemią” by the gate. The father remembers no year like this.",
+              "keyPhrase": "coś szarego wisi nad ziemią"
+            }
+          ],
+          "pass": 1
+        }
+      ],
+      "rewards": {
+        "money": 0,
+        "xp": 40,
+        "items": []
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "pm1-q2"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "pm1-q2",
+      "title": "Wieczór",
+      "titleEn": "Evening",
+      "giver": "pm1-kobieta",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B1+",
+      "summary": "Towards evening the old midwife by the church says she helped him into the world the night the bells fell silent; she can't recall the name they gave him. The woman at the herb hut looks at him hard („Tak. Pamiętam.”) and sends him to the forge to fetch the silent man for supper (spoken directions). A neighbour teases the man about the little wooden horse he is carving; the man says nothing, cuts marks into it the child can't read, hides it and takes the child's hand. Back at the hut the woman puts him to bed: she sings to him every evening, because while she sings, she remembers. Ends with pm1-done (the lullaby).",
+      "requires": {
+        "quests": [
+          "pm1-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "midwife",
+          "kind": "listen",
+          "npc": "pm1-akuszerka",
+          "lines": [
+            {
+              "id": "pm1-q2-01",
+              "voice": "old-woman",
+              "text": "A, to ty. To ja pomogłam ci przyjść na świat, wiesz? W tamtą noc, kiedy ucichły dzwony.",
+              "en": "Ah, it's you. I'm the one who helped you into the world, you know? That night, when the bells fell silent.",
+              "_note": "„w tamtą noc, kiedy ucichły dzwony” is the brief's line.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q2-02",
+              "voice": "old-woman",
+              "text": "Wszyscy płakali, a ty nie. Patrzyłeś tylko, jakbyś już wszystko rozumiał.",
+              "en": "Everyone was crying, but you weren't. You just looked, as if you already understood everything.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q2-03",
+              "voice": "old-woman",
+              "text": "Jak ci dali na imię? Mam to na końcu języka… Stara jestem, wszystko mi ucieka.",
+              "en": "What name did they give you? It's on the tip of my tongue… I'm old, everything slips away from me.",
+              "_note": "Echoes Dobrawa's Area 1 line „Mam je na końcu języka… i znika.”",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "przyjść na świat",
+              "base": "przyjść na świat",
+              "english": "to be born, come into the world"
+            },
+            {
+              "form": "ucichły",
+              "base": "cichnąć / ucichnąć",
+              "english": "to fall silent"
+            },
+            {
+              "form": "płakali",
+              "base": "płakać",
+              "english": "to cry"
+            },
+            {
+              "form": "jakbyś",
+              "base": "jakby",
+              "english": "as if"
+            },
+            {
+              "form": "Jak ci dali na imię",
+              "base": "dać komuś na imię",
+              "english": "to name someone"
+            },
+            {
+              "form": "na końcu języka",
+              "base": "mieć coś na końcu języka",
+              "english": "to have something on the tip of one's tongue"
+            }
+          ],
+          "questions": [
+            {
+              "id": "pm1-q2-qa",
+              "lang": "en",
+              "prompt": "What does the midwife's memory tell the child about his birth?",
+              "answers": [
+                "He was born the same night the castle bells went quiet",
+                "The bells rang all night long when he was born",
+                "He cried more than any baby she had ever delivered",
+                "She remembers his name but doesn't want to say it"
+              ],
+              "explanation": "„W tamtą noc, kiedy ucichły dzwony” = that night, when the bells fell silent (ucichnąć). She says he didn't cry, and she can't remember his name: it's „na końcu języka”.",
+              "keyPhrase": "kiedy ucichły dzwony"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "supper",
+          "kind": "directions",
+          "npc": "pm1-kobieta",
+          "lines": [
+            {
+              "id": "pm1-q2-04",
+              "voice": "woman",
+              "text": "Tu jesteś. Chodź, niech na ciebie popatrzę… Tak. Pamiętam.",
+              "en": "There you are. Come, let me look at you… Yes. I remember.",
+              "_note": "She is the young Dobrawa, never named. „Pamiętam” = she is holding on to him.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q2-05",
+              "voice": "woman",
+              "text": "Idź po niego do kuźni. Powiedz mu, że zupa stygnie.",
+              "en": "Go and fetch him from the forge. Tell him the soup is getting cold.",
+              "_note": "„po niego”: the silent man is never named; the child never speaks (the code shows no reply).",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q2-06",
+              "voice": "woman",
+              "text": "Wyjdź z chaty i skręć w lewo. Idź prosto, aż zobaczysz kowadło. On siedzi przy nim i coś struga.",
+              "en": "Go out of the hut and turn left. Walk straight on until you see the anvil. He's sitting by it, whittling something.",
+              "_note": "Map check (village layout): the hut door (15,20) opens north; turning left = west; straight on along y18 reaches the forge yard and the anvil (6,18). Correct.",
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "pamiec1",
+            "x": 7,
+            "y": 18,
+            "w": 2,
+            "h": 1,
+            "interact": true,
+            "description": "In front of the silent man by the anvil (he stands at 7,17). Reaching it opens step forge."
+          },
+          "wrongTargets": [
+            {
+              "map": "pamiec1",
+              "x": 10,
+              "y": 18,
+              "feedback": "A rack of tools, nobody there. She said by the anvil. Replay her directions?"
+            },
+            {
+              "map": "pamiec1",
+              "x": 20,
+              "y": 19,
+              "feedback": "You turned right, towards the square. Was it left or right? Replay her directions?"
+            },
+            {
+              "map": "pamiec1",
+              "x": 15,
+              "y": 16,
+              "feedback": "Straight ahead, towards the well. She said turn left out of the hut. Replay her directions?"
+            }
+          ],
+          "glossary": [
+            {
+              "form": "niech na ciebie popatrzę",
+              "base": "popatrzeć",
+              "english": "let me look at you"
+            },
+            {
+              "form": "Idź po niego",
+              "base": "iść po kogoś",
+              "english": "to go and fetch someone"
+            },
+            {
+              "form": "stygnie",
+              "base": "stygnąć",
+              "english": "to get cold"
+            },
+            {
+              "form": "skręć w lewo",
+              "base": "skręcić w lewo",
+              "english": "to turn left"
+            },
+            {
+              "form": "kowadło",
+              "base": "kowadło",
+              "english": "anvil"
+            },
+            {
+              "form": "struga",
+              "base": "strugać",
+              "english": "to whittle, carve"
+            }
+          ]
+        },
+        {
+          "id": "forge",
+          "kind": "talk",
+          "npc": "pm1-milczacy",
+          "lines": [
+            {
+              "id": "pm1-q2-07",
+              "voice": "man-deep",
+              "text": "Znowu strugasz, sąsiedzie? Ładny konik ci wychodzi. Dla małego?",
+              "en": "Whittling again, neighbour? That's a fine little horse you're making. For the little one?",
+              "_note": "A neighbour passing the forge; the toy horse returns in a later chapter, its letters scratched out.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q2-08",
+              "voice": "man-deep",
+              "text": "Od kiedy wróciłeś z zamku, ani słowa. No nic. Dobranoc wam.",
+              "en": "Since you came back from the castle, not a word. Oh well. Good night to you both.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Mężczyzna przy kowadle nie odpowiada. Kończy drewnianego konika i nożem wycina na nim jakieś znaki. Nie umiesz ich przeczytać. Kiedy cię widzi, chowa konika za plecy, uśmiecha się i bierze cię za rękę.",
+          "narrationEn": "The man by the anvil doesn't answer. He finishes the little wooden horse and cuts some marks into it with his knife. You can't read them. When he sees you, he hides the horse behind his back, smiles and takes your hand.",
+          "_note": "The letters are never shown or read (brief)."
+        },
+        {
+          "id": "evening",
+          "kind": "talk",
+          "npc": "pm1-kobieta",
+          "lines": [
+            {
+              "id": "pm1-q2-09",
+              "voice": "woman",
+              "text": "Jesteście. Siadajcie, zupa jeszcze ciepła.",
+              "en": "Here you are, both of you. Sit down, the soup is still warm.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q2-10",
+              "voice": "woman",
+              "text": "Oczy ci się kleją. Chodź, położę cię spać. Zaśpiewam ci, jak co wieczór.",
+              "en": "Your eyes are closing. Come, I'll put you to bed. I'll sing to you, like every evening.",
+              "_note": "„oczy się kleją” = to be sleepy (lit. the eyes are sticking together); common idiom.",
+              "reviewed": false
+            },
+            {
+              "id": "pm1-q2-11",
+              "voice": "woman",
+              "text": "Bo kiedy śpiewam, to pamiętam. A kiedy przestaję…",
+              "en": "Because when I sing, I remember. And when I stop…",
+              "_note": "Trails off: the heart of the memory, unexplained.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Jesteście",
+              "base": "być",
+              "english": "here you are (both of you)"
+            },
+            {
+              "form": "Oczy ci się kleją",
+              "base": "oczy się komuś kleją",
+              "english": "to be sleepy"
+            },
+            {
+              "form": "położę cię spać",
+              "base": "położyć kogoś spać",
+              "english": "to put someone to bed"
+            },
+            {
+              "form": "jak co wieczór",
+              "base": "co wieczór",
+              "english": "like every evening"
+            },
+            {
+              "form": "przestaję",
+              "base": "przestawać / przestać",
+              "english": "to stop"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 0,
+        "xp": 50,
+        "items": []
+      },
+      "onComplete": {
+        "setFlags": [
+          "pm1-done"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false
+    }
+  ]
+}
