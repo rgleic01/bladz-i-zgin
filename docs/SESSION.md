@@ -4,34 +4,22 @@ Sessions sometimes die mid-task. This file says what is in progress so the next 
 Update it after every step (and commit it with the work). Keep it short: replace finished detail, don't append a diary.
 
 ## Standing workflow: Polish content
-- All Polish content is written by a separate Opus 5.5 session that can read the GitHub repo (it cannot write to it).
-- When content is needed, give Rob a ready-to-paste prompt for that session (point it at the brief and files in the repo,
-  say exactly what to return). Rob brings back the result as .md files (JSON inside); validate, wire in, voice, commit.
-- Push the relevant files first, so the content session sees the current state of the repo.
+- Polish content is written by a separate Opus 5.5 session that can now push to the repo (since 2026-12-19).
+- Loop: Claude Code pushes a brief to `docs/plans/` → Rob tells the content session "next" → it writes the content into the
+  repo, runs `npm run check`, pushes a branch `content/<round>` and opens a PR (summary + doubts) → Claude Code reviews
+  (validate, Polish sanity, tests), merges to main, then voices (`npm run audio`), wires up, commits, pushes.
+- The content session never pushes to main (main deploys). Delete merged `content/*` branches.
 
 ## Current task
-Rob's playtest notes round 1 (2026-12-18). Plan, in order (tick as done):
-- [x] battle music starts at full volume (no fade-in)
-- [x] bosses stay dead (no respawn on re-entry); bosses drawn bigger + glow
-- [x] party HP (hero + Jan) in the header, not energy
-- [x] less money: every money reward in Areas 1–2 halved (quests, readings, creatures, chests, gates, relics)
-- [x] audio: voices.json `spoken` rules (recording only): „Hm”→„Hmm”, pause in „zanim… zanim…”, clean take of Ignacy amb-01 (it clipped at the start; his other lines were fine)
-- [x] title screen (name, fog, Kontynuuj / Nowa gra / Notatki) + new title song (../suno/1. Title:main menu - Fugue in d minor.wav)
-- [x] bakałarz inside the stone church, scholar-robe sprite
-- [x] Jan: „!” and a short narration line when he joins, then into the party (kit stays fixed)
-- [x] listening duels: big scaled-up pixel portrait of the creature
-- [x] synthesized SFX (src/audio/sfx.ts, Web Audio on the fly, no files): hit enemy, get hit, level-up jingle, heal
-- [x] prolog road longer: 271 tiles to the gate (~90 s, was ~30), triggers spaced by line length + 4 s (layouts.py _stretch_prolog), 2.5 s quiet after each voice
-- [x] relic: `found` narration once before stage 1 + RelicRevealScene (glowing sprite, name, reward, jingle) after the last stage. Polish narrations drafted by Claude, unreviewed
-- [x] word bank, in game (save v10 `wordBank`): click any word in a DOM panel → card (src/ui/wordPopup.ts) with base form,
-      English, form note, 🔊, ★; banked words join spaced repetition; due ones → WordQuizScene when resting at a kapliczka
-      (pass ⅔ = full heal, else half of missing HP); list + ✕ on the stats screen (T). Labels: content/wordbank.json (unreviewed).
-- [x] dictionary built (2026-12-18): 5,804 forms (1,524 from content glosses, the rest claude-opus-5-5 via one Message Batch,
-      ~$3.75); 365 stray English forms in notPolish. Unreviewed. After new content: `npm run dictionary` sends only new forms.
-- [x] Anvil (6,18) fixed: an active quest spot at least as near as an NPC now wins the E press (the smith beside it always answered first).
-- Later: bestiary (Phase 6).
-- Unreviewed Polish from this round (Claude's): content/title.json labels, Jan's `found` narration (area2/quests.json a2-q2 reeds),
-  both relic `found` narrations, world.json side.relicReveal „Zdobywasz skarb”.
+Pamięć I, the interlude after Area 2 (WORLD_PLAN §3.3). Brief: `docs/plans/polish-brief-pamiec1.md` (pushed 2026-12-19).
+- [x] brief written and pushed; test branch content/push-test deleted
+- [ ] WAITING: PR from `content/pamiec-1` (content/area2-pamiec1/: npcs.json, quests.json, memory.json)
+- [ ] code side (can start before the PR): map `pamiec1` (village layout, memory NPC spots, no enemies/creatures/chests),
+      warm gold "memory" atmosphere, child player sprite, trigger = first kapliczka rest after `a2-gate-passed` →
+      intro + title card → pamiec1; `pm1-done` → lullaby (music „Pamięć I”, ../suno track 12) + outro → back to the kapliczka
+- [ ] voice the lines, headless check, ROADMAP/WORLD_PLAN ticks
+
+Round 1 of Rob's playtest notes (2026-12-18) is done: see git log. Word bank + dictionary live (save v10).
 
 ## Earlier task
 Playtest milestone (Rob, 2026-12-17; he is low on tokens and wants long play sessions next): a new game plays

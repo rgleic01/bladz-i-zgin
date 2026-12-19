@@ -51,4 +51,5 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
 - Small steps. After each feature, run the game and check it works before moving on.
 - Commit after every working change with a clear message.
 - Push to `main` after each working change once `npm run check` passes; no need to ask first (Rob, 2026-12-16).
+- Polish content arrives as PRs from `content/*` branches (the content session). Review and merge them; put briefs in `docs/plans/`.
 - Keep this file short. Update it only when a durable rule changes; design changes go in ROADMAP.md.
