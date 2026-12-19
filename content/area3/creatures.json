@@ -1,0 +1,435 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 3 speaking creatures (schema: content/area1/SIDE.md). Three new (boruta, skrzat, wieszczy) and three returning with their Area 1 ids, sprites, names and lore (morowa-dziewica, bies, uboze); the returning ones open with „Znowu ty? Tutaj pytania są trudniejsze…”. Own items in listening/creatures.json (a3-l-cr-<id>-NN), 6 each; Boruta has none (his duel is a haggle, Round 5).",
+    "hp 4, hearts 3 (6 items drawn) for all except Boruta (3/3, unused for a haggle). Rewards 18–30 grosze, 30–40 XP, one item each from content/items.json (Boruta gives a silver denar: a nudge for the wilkołak).",
+    "Maps: gosciniec (wieszczy, morowa-dziewica, bies: the road and the crossroads) and miasteczko (boruta, skrzat, uboze). Creature slots per map are for Claude Code.",
+    "Sprites for the new ones are placeholders: Boruta Demon0 22 (dark horned figure with gold), Skrzat Demon0 33 (tiny red imp; 32 is the ubożę), Wieszczy Humanoid0 56 (hooded man). Check they don't reuse an Area 3 enemy or NPC frame.",
+    "The Morowa Dziewica carries the brief's clue (a3-l-cr-morowa-dziewica-02: the bells fell silent the night the plague turned back, and „ktoś zapłacił”). Her -05 adds a quiet hint: the one hut she couldn't enter was one where someone was singing."
+  ],
+  "creatures": [
+    {
+      "id": "boruta",
+      "name": "Boruta",
+      "nameEn": "Boruta, the trading devil",
+      "sprite": {
+        "sheet": "Characters/Demon0.png",
+        "frame": 22
+      },
+      "voice": "creature",
+      "maps": [
+        "miasteczko"
+      ],
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "number",
+        "detail"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "No proszę, gość! Siadaj, siadaj. Boruta jestem. Kupiec, choć nie z tych, co stoją na rynku.",
+          "en": "Well, well, a guest! Sit, sit. I'm Boruta. A merchant, though not one of those who stand in the market square."
+        },
+        {
+          "voice": "creature",
+          "text": "U mnie wszystko ma swoją cenę, przybyszu. Twoje grosze, twój miecz… a może coś, o czym jeszcze nie wiesz, że to masz? Potargujmy się.",
+          "en": "With me everything has its price, stranger. Your coins, your sword… or maybe something you don't yet know you have? Let's haggle."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Ha! Utargowałeś więcej, niż myślałem. Dobrze, dobrze. Umowa to umowa, a ja umów zawsze dotrzymuję.",
+          "en": "Ha! You got more out of me than I thought. Fine, fine. A deal's a deal, and I always keep my deals."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Przepłaciłeś, przybyszu. Nie martw się, w tej dolinie wszyscy przepłacają. Jest tu umowa starsza niż ty, a ludzie wciąż spłacają po niej długi.",
+          "en": "You overpaid, stranger. Don't worry, everyone in this valley overpays. There's a contract here older than you, and people are still paying off its debts."
+        }
+      ],
+      "reward": {
+        "money": 30,
+        "xp": 40,
+        "items": [
+          {
+            "item": "srebrny-denar",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "Boruta is the best-known devil of Polish folklore, tied to the town of Łęczyca, where he is said to guard treasure in the castle cellars. He often appears as a nobleman in old Polish dress, sly rather than terrifying, and loves a bargain.",
+      "_note": "His duel is a haggle (Round 5: three haggles in haggles.json, won at or below target), so he has no listening items of his own; formats/difficulty are only there to satisfy the schema. „Umowa starsza niż ty” is the brief's line. The nobleman's dress is anachronistic for a medieval setting, but it is how he is told.",
+      "reviewed": false
+    },
+    {
+      "id": "skrzat",
+      "name": "Skrzat",
+      "nameEn": "the skrzat, a house spirit",
+      "sprite": {
+        "sheet": "Characters/Demon0.png",
+        "frame": 33
+      },
+      "voice": "child",
+      "maps": [
+        "miasteczko"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "response",
+        "number",
+        "detail",
+        "heard",
+        "sequence",
+        "gap"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "town",
+        "food",
+        "numbers",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "child",
+          "text": "Ej, przybyszu! Tutaj, na belce pod dachem. Nie, nie jestem kurą, choć tak gadają.",
+          "en": "Hey, stranger! Up here, on the beam under the roof. No, I'm not a hen, whatever they say."
+        },
+        {
+          "voice": "child",
+          "text": "Służę młynarzowi. Noszę mu zboże z cudzych spichrzy, a on stawia mi miskę kaszy. Chcesz coś dostać? To słuchaj, bo dwa razy nie powtarzam.",
+          "en": "I serve the miller. I carry him grain from other people's granaries, and he puts out a bowl of kasza for me. Want something? Then listen, because I don't say anything twice."
+        }
+      ],
+      "win": [
+        {
+          "voice": "child",
+          "text": "No, no! Ucho masz lepsze niż młynarz. Masz tu garść grosików, tylko nie mów nikomu, skąd je masz.",
+          "en": "Well, well! You've a better ear than the miller. Here's a handful of coins, just don't tell anyone where you got them."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "child",
+          "text": "Ha, pomyliłeś się! Dziś w nocy rozsypię ci sól w sakwie i pozawiązuję rzemienie na supły.",
+          "en": "Ha, you got it wrong! Tonight I'll spill salt in your bag and tie your straps in knots."
+        }
+      ],
+      "reward": {
+        "money": 25,
+        "xp": 35,
+        "items": [
+          {
+            "item": "miod",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The skrzat (or skrzot) is a small house spirit of Polish folklore, sometimes seen as a bedraggled bird or a wet chick. He brings grain or money to the household that feeds and shelters him, often taken from the neighbours, and turns spiteful when he is neglected.",
+      "reviewed": false
+    },
+    {
+      "id": "wieszczy",
+      "name": "Wieszczy",
+      "nameEn": "the wieszczy, one born with a caul",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 56
+      },
+      "voice": "man-deep",
+      "maps": [
+        "gosciniec"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "tone",
+        "notSaid",
+        "dictation",
+        "sequence",
+        "detail"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "road",
+        "faith",
+        "danger",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "man-deep",
+          "text": "Nie bój się. Jeszcze żyję. Urodziłem się w czepku, a tacy jak ja widzą to, co już postanowione.",
+          "en": "Don't be afraid. I'm still alive. I was born with a caul, and the likes of me see what has already been decided."
+        },
+        {
+          "voice": "man-deep",
+          "text": "Znam każdego, kto idzie tym gościńcem. Ciebie też znam… choć ty siebie jeszcze nie znasz. Posłuchaj, co się stanie, zanim się stanie.",
+          "en": "I know everyone who walks this road. I know you too… though you don't know yourself yet. Listen to what will happen, before it happens."
+        }
+      ],
+      "win": [
+        {
+          "voice": "man-deep",
+          "text": "Słyszysz dobrze. Ale usłyszeć to nie znaczy zmienić. Idź. To, co ma przyjść, i tak przyjdzie.",
+          "en": "You hear well. But hearing isn't changing. Go. What is to come will come anyway."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "man-deep",
+          "text": "Nie zrozumiałeś. Nic nie szkodzi. Kiedy umrę, przyjdę do ciebie nocą i powiem ci wszystko jeszcze raz.",
+          "en": "You didn't understand. Never mind. When I die, I'll come to you at night and tell you everything again."
+        }
+      ],
+      "reward": {
+        "money": 30,
+        "xp": 40,
+        "items": [
+          {
+            "item": "gromnica",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "In Kashubian and Pomeranian belief, a wieszczy is someone born with a caul (or with teeth). In life he may be restless and strange; after death, unless the family takes precautions, he rises and draws the life out of his kin, beginning with those closest to him.",
+      "_note": "Folklore kept to the common Kashubian picture. „Ciebie też znam… choć ty siebie jeszcze nie znasz” is a small identity hint; cut it if it's too much. Voice man-deep (he is a living man, not a spirit), so check his lines don't clash with other man-deep NPCs in Area 3.",
+      "reviewed": false
+    },
+    {
+      "id": "morowa-dziewica",
+      "name": "Morowa Dziewica",
+      "nameEn": "the Plague Maiden",
+      "sprite": {
+        "sheet": "Characters/Undead0.png",
+        "frame": 49
+      },
+      "voice": "creature",
+      "maps": [
+        "gosciniec"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "who",
+        "tone",
+        "gist",
+        "detail",
+        "notSaid",
+        "dictation"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "tags": [
+        "road",
+        "health",
+        "faith",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty? Tutaj pytania są trudniejsze… Chodzę teraz gościńcem od wsi do wsi, ale nikt już przede mną nie zamyka drzwi.",
+          "en": "You again? The questions are harder here… I walk the high road now, from village to village, but nobody shuts their door against me any more."
+        },
+        {
+          "voice": "creature",
+          "text": "Pamiętam rok, kiedy wszyscy je zamykali. Posłuchaj, co pamiętam. Może zrozumiesz więcej niż oni.",
+          "en": "I remember the year when everyone shut them. Listen to what I remember. Maybe you'll understand more than they did."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Zrozumiałeś. Mało kto chce dziś słuchać o tamtym roku. Weź to i idź swoją drogą.",
+          "en": "You understood. Few people want to hear about that year now. Take this and go your way."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Nie zrozumiałeś. Ale ja poczekam. Ja zawsze umiałam czekać.",
+          "en": "You didn't understand. But I'll wait. I always knew how to wait."
+        }
+      ],
+      "reward": {
+        "money": 25,
+        "xp": 35,
+        "items": [
+          {
+            "item": "ziola",
+            "count": 2
+          }
+        ]
+      },
+      "lore": "The plague maiden appears in Polish and Lithuanian folklore as a tall woman in white who brings pestilence: wherever she waves her red kerchief, people die.",
+      "reviewed": false
+    },
+    {
+      "id": "bies",
+      "name": "Bies",
+      "nameEn": "the Bies",
+      "sprite": {
+        "sheet": "Characters/Demon0.png",
+        "frame": 26
+      },
+      "voice": "creature",
+      "maps": [
+        "gosciniec"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "heard",
+        "gap",
+        "response",
+        "dictation",
+        "detail",
+        "number"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "tags": [
+        "road",
+        "directions",
+        "danger",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty? Tutaj pytania są trudniejsze… Na rozstajach łatwiej zabłądzić niż w lesie. Cztery drogi, a tylko jedna dobra.",
+          "en": "You again? The questions are harder here… It's easier to go astray at a crossroads than in the forest. Four roads, and only one is right."
+        },
+        {
+          "voice": "creature",
+          "text": "Ja mówię szybko, ty słuchasz. Pomylisz się, to pójdziesz tą złą.",
+          "en": "I talk fast, you listen. Make a mistake and you'll take the wrong one."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Znowu wybrałeś dobrą drogę. Nudny z ciebie człowiek. Idź, zanim się rozmyślę.",
+          "en": "You picked the right road again. You're a dull one. Go, before I change my mind."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Tędy do miasta? Nie, nie, tędy to prosto pod szubienicę. Ha! Przyjdź jeszcze raz.",
+          "en": "This way to town? No, no, this way leads straight to the gallows. Ha! Come again."
+        }
+      ],
+      "reward": {
+        "money": 22,
+        "xp": 35,
+        "items": [
+          {
+            "item": "podkowa",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "In old Polish, bies is simply a demon or evil spirit, a word older than the Christian devil. Forest tales tell of such spirits leading travellers off the path.",
+      "reviewed": false
+    },
+    {
+      "id": "uboze",
+      "name": "Ubożę",
+      "nameEn": "the house spirit",
+      "sprite": {
+        "sheet": "Characters/Demon0.png",
+        "frame": 32
+      },
+      "voice": "child",
+      "maps": [
+        "miasteczko"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "response",
+        "detail",
+        "gap",
+        "number",
+        "heard",
+        "sequence"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "tags": [
+        "town",
+        "food",
+        "numbers",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "child",
+          "text": "Znowu ty? Tutaj pytania są trudniejsze… Przeniosłem się do miasta, pod piec piekarza. Tu przynajmniej zostają okruchy.",
+          "en": "You again? The questions are harder here… I've moved to town, under the baker's oven. At least there are crumbs here."
+        },
+        {
+          "voice": "child",
+          "text": "Ale piekarz liczy każdy bochenek. Pomożesz mi liczyć, to coś ci dam.",
+          "en": "But the baker counts every loaf. Help me count and I'll give you something."
+        }
+      ],
+      "win": [
+        {
+          "voice": "child",
+          "text": "Dobrze liczysz! Piekarz nigdy się nie dowie, że brakuje jednej bułki. Masz, to dla ciebie.",
+          "en": "You count well! The baker will never find out a roll is missing. Here, this is for you."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "child",
+          "text": "Pomyliłeś się! Teraz piekarz pomyśli, że to ja ukradłem. Uciekaj, zanim przegoni nas obu!",
+          "en": "You got it wrong! Now the baker will think I stole it. Run, before he chases us both off!"
+        }
+      ],
+      "reward": {
+        "money": 18,
+        "xp": 30,
+        "items": [
+          {
+            "item": "suszone-grzyby",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The ubożę is a small Polish house spirit that lives behind the stove or under the floor. Families left it food, such as kasza or milk, so it would bring prosperity; a neglected ubożę turns to mischief.",
+      "reviewed": false
+    }
+  ]
+}

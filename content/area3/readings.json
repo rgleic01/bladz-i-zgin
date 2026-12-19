@@ -1,0 +1,1651 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 3 readings (schema: content/area1/SIDE.md), level B2−. 15 readings. On the board (8): the council's notice with faded words, the market law, the gate tolls, the guild's notice about the jars, the wanted notice, the charge sheet against Babka Hanka, the fair calendar and a salt merchant's tally. In chests (7): two guild ledger pages, Kasia's letter to Jan, the bestiary page on the wilkołak (silver, fire), a sermon on false witness, the town chronicle of the plague year and a pedlar's bark note from the crossroads.",
+    "New kinds: ledger, sermon, bestiary (bestiary is in the Area 1 list), note, chronicle, letter. Check the UI shows ledger and sermon.",
+    "Answer-language ramp: Polish questions for the six easiest (notice-01, notice-02, notice-03, letter-01, tally-01, note-01); English for the rest.",
+    "The letter's lemmas: przerywać / przerwać (notice-01), opłacać / opłacić (notice-04), ufać / zaufać (notice-05), wymawiać / wymówić (notice-06).",
+    "Town name: Kruczyn (invented; I don't know of a real town by that name, but a small village could share it, so please check). The inn by the road is „Pod Krukiem”. Invented minor names, unique in Area 3: Zawisza Kołodziej (guild elder), Bartłomiej Garncarz (the master who heard the jar whisper), the baker Bartosz, Mikołaj the salt merchant, Tobiasz the pedlar.",
+    "Fixed facts the later rounds should keep: market days are Tuesday and Friday; the gates close when the torch is lit on the town hall tower; tolls (wagon 4/6, halved on market days); the jar fee (master 4 gr by the 5th, journeyman 2, late = double); jars collected the first night after the new moon; the guild dates years „po wielkim morze” (now the 24th year); the trial is next Thursday at a quarter to nine; Hanka says she arrived on Saturday; the witnesses disagree (Thursday or Wednesday, one drunk at the inn); the sygnaturka has been silent since the night in spring when the plague turned back.",
+    "Story hints stay small: the jars come back heavier; a cracked jar whispered a prayer; records from 25 years ago are locked away; the steward „tylko liczy”; the stranger in the wanted notice fits the player without a name. Nothing about the first entry, Boruta's contract or Sroka."
+  ],
+  "board": {
+    "perRun": 4
+  },
+  "readings": [
+    {
+      "id": "a3-r-notice-01",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 10,
+        "xp": 28
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Obwieszczenie rady",
+        "level": "B2−",
+        "text": "OBWIESZCZENIE. Z rozkazu rady miasta Kruczyna.\n\nWszem i wobec ogłasza się, że od pierwszego dnia października targ odbywa się dwa razy w tygodniu: we wtorek i w piątek, od świtu do południa. Kupcy przyjezdni płacą za miejsce na rynku trzy grosze dziennie, miejscowi tylko jeden.\n\nPo zachodzie słońca nikt nie wychodzi za mury bez pozwolenia straży. Bramy zamyka się, gdy na wieży ratusza zapali się pochodnia, a otwiera dopiero o świcie.\n\nKto zobaczy (…), niech nie podchodzi bliżej, tylko od razu zawiadomi straż. Za wiadomość, która okaże się prawdziwa, rada zapłaci (…) groszy.\n\nNikomu nie wolno przerywać heroldowi, kiedy czyta obwieszczenie na rynku. Kto mu przerwie albo zagłuszy go krzykiem, zapłaci karę.\n\nSpisano w ratuszu, (…) dnia miesiąca.\n\n[Kilka słów wyblakło, jakby ktoś starł je mokrym palcem.]",
+        "glossary": [
+          {
+            "form": "Wszem i wobec",
+            "base": "wszem i wobec",
+            "english": "to all and sundry"
+          },
+          {
+            "form": "przyjezdni",
+            "base": "przyjezdny",
+            "english": "from out of town"
+          },
+          {
+            "form": "zawiadomi",
+            "base": "zawiadamiać / zawiadomić",
+            "english": "to notify"
+          },
+          {
+            "form": "przerywać",
+            "base": "przerywać / przerwać",
+            "english": "to interrupt"
+          },
+          {
+            "form": "zagłuszy",
+            "base": "zagłuszać / zagłuszyć",
+            "english": "to drown out"
+          },
+          {
+            "form": "wyblakło",
+            "base": "blaknąć / wyblaknąć",
+            "english": "to fade"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-notice-01-q1",
+            "lang": "pl",
+            "prompt": "Ile zapłaci kupiec z innego miasta za trzy dni na rynku?",
+            "answers": [
+              "Dziewięć groszy.",
+              "Trzy grosze.",
+              "Sześć groszy.",
+              "Dwanaście groszy."
+            ],
+            "explanation": "Merchants from out of town pay three grosze a day („trzy grosze dziennie”), so three days cost nine. A local would pay three.",
+            "keyPhrase": "Kupcy przyjezdni płacą za miejsce na rynku trzy grosze dziennie"
+          },
+          {
+            "id": "a3-r-notice-01-q2",
+            "lang": "pl",
+            "prompt": "Kiedy zamyka się bramy miasta?",
+            "answers": [
+              "Kiedy na wieży ratusza zapali się pochodnia.",
+              "Zaraz po południu, kiedy kończy się targ.",
+              "O świcie, zanim przyjadą kupcy.",
+              "Kiedy straż da na to pozwolenie."
+            ],
+            "explanation": "„Bramy zamyka się, gdy na wieży ratusza zapali się pochodnia.” The market ends at noon, and the gates open at dawn.",
+            "keyPhrase": "gdy na wieży ratusza zapali się pochodnia"
+          },
+          {
+            "id": "a3-r-notice-01-q3",
+            "lang": "pl",
+            "prompt": "Co trzeba zrobić, jeśli zobaczy się to, czego nazwa wyblakła?",
+            "answers": [
+              "Nie podchodzić i od razu zawiadomić straż.",
+              "Podejść bliżej i dobrze się przyjrzeć.",
+              "Zapłacić karę w ratuszu.",
+              "Powiedzieć o tym heroldowi na rynku."
+            ],
+            "explanation": "„Niech nie podchodzi bliżej, tylko od razu zawiadomi straż.” The thing itself is one of the faded words.",
+            "keyPhrase": "niech nie podchodzi bliżej"
+          },
+          {
+            "id": "a3-r-notice-01-q4",
+            "lang": "pl",
+            "prompt": "Czego nie można się dowiedzieć z tego obwieszczenia?",
+            "answers": [
+              "Ile rada zapłaci za prawdziwą wiadomość.",
+              "W które dni tygodnia jest targ.",
+              "Ile za miejsce płacą miejscowi kupcy.",
+              "Czy wolno przerywać heroldowi."
+            ],
+            "explanation": "The reward is one of the faded words: „rada zapłaci (…) groszy”. The market days, the locals' price and the rule about the crier are all readable.",
+            "keyPhrase": "rada zapłaci (…) groszy"
+          }
+        ]
+      },
+      "_note": "Faded words are shown as „(…)”; the bracketed last line is a description, not part of the notice (the UI may want to style it). Kruczyn is the town's invented name."
+    },
+    {
+      "id": "a3-r-notice-02",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 10,
+        "xp": 28
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Prawo targowe",
+        "level": "B2−",
+        "text": "PRAWO TARGOWE MIASTA KRUCZYNA\n\nCeny ustalone przez radę na ten miesiąc: bochenek chleba żytniego, 2 grosze. Funt soli, 5 groszy. Kopa jaj, 12 groszy. Garniec piwa, 3 grosze. Para butów, 30 groszy, a jeśli podeszwy są podwójne, 36.\n\nKażdy kupiec waży towar na wadze miejskiej przy ratuszu. Wagi i odważniki sprawdza dwóch rajców w każdy pierwszy poniedziałek miesiąca. Kto będzie ważył na własnej wadze, straci cały towar.\n\nZa fałszywy odważnik płaci się pięćdziesiąt groszy kary i stoi się do wieczora pod pręgierzem. Za drugim razem kupiec traci prawo handlu w mieście na rok i dzień.\n\nKto kupi na targu coś dla siebie, nie płaci myta. Kto kupuje, żeby sprzedać dalej, płaci myto przy bramie, kiedy wyjeżdża z miasta.\n\nSpory o cenę rozstrzyga wójt w ratuszu, w czwartki po mszy.",
+        "glossary": [
+          {
+            "form": "Kopa",
+            "base": "kopa",
+            "english": "threescore, sixty (of something)"
+          },
+          {
+            "form": "Garniec",
+            "base": "garniec",
+            "english": "an old measure for liquids and grain"
+          },
+          {
+            "form": "podeszwy",
+            "base": "podeszwa",
+            "english": "sole (of a shoe)"
+          },
+          {
+            "form": "odważniki",
+            "base": "odważnik",
+            "english": "weight (for scales)"
+          },
+          {
+            "form": "rajców",
+            "base": "rajca",
+            "english": "town councillor"
+          },
+          {
+            "form": "pręgierzem",
+            "base": "pręgierz",
+            "english": "pillory"
+          },
+          {
+            "form": "myta",
+            "base": "myto",
+            "english": "toll"
+          },
+          {
+            "form": "rozstrzyga",
+            "base": "rozstrzygać / rozstrzygnąć",
+            "english": "to settle, decide"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-notice-02-q1",
+            "lang": "pl",
+            "prompt": "Ile kosztują dwie pary butów z podwójnymi podeszwami?",
+            "answers": [
+              "72 grosze",
+              "60 groszy",
+              "66 groszy",
+              "36 groszy"
+            ],
+            "explanation": "A pair with double soles costs 36 („jeśli podeszwy są podwójne, 36”), so two pairs cost 72. Sixty is two ordinary pairs.",
+            "keyPhrase": "jeśli podeszwy są podwójne, 36"
+          },
+          {
+            "id": "a3-r-notice-02-q2",
+            "lang": "pl",
+            "prompt": "Co grozi kupcowi, który pierwszy raz użyje fałszywego odważnika?",
+            "answers": [
+              "Pięćdziesiąt groszy kary i stanie pod pręgierzem do wieczora.",
+              "Utrata prawa handlu w mieście na rok i dzień.",
+              "Utrata całego towaru, który przywiózł.",
+              "Zapłata myta dwa razy przy bramie."
+            ],
+            "explanation": "The first time: „pięćdziesiąt groszy kary i stoi się do wieczora pod pręgierzem”. Losing the right to trade comes the second time; losing all the goods is for weighing on your own scales.",
+            "keyPhrase": "Za fałszywy odważnik płaci się pięćdziesiąt groszy kary"
+          },
+          {
+            "id": "a3-r-notice-02-q3",
+            "lang": "pl",
+            "prompt": "Kto płaci myto przy bramie?",
+            "answers": [
+              "Ten, kto kupił towar, żeby go sprzedać dalej.",
+              "Każdy, kto przyjeżdża na targ.",
+              "Ten, kto kupił coś dla siebie.",
+              "Każdy kupiec, który wyjeżdża po zmroku."
+            ],
+            "explanation": "„Kto kupuje, żeby sprzedać dalej, płaci myto przy bramie.” Buying for yourself is free of toll.",
+            "keyPhrase": "Kto kupuje, żeby sprzedać dalej"
+          },
+          {
+            "id": "a3-r-notice-02-q4",
+            "lang": "pl",
+            "prompt": "Kiedy rajcy sprawdzają wagi?",
+            "answers": [
+              "W pierwszy poniedziałek każdego miesiąca.",
+              "W każdy czwartek po mszy.",
+              "Codziennie rano przy ratuszu.",
+              "Raz na rok i dzień."
+            ],
+            "explanation": "„W każdy pierwszy poniedziałek miesiąca.” Thursdays after Mass are for price disputes.",
+            "keyPhrase": "w każdy pierwszy poniedziałek miesiąca"
+          }
+        ]
+      },
+      "_note": "Kopa = 60 is standard. A garniec varied by region (roughly 3–4 litres), so the gloss stays vague."
+    },
+    {
+      "id": "a3-r-notice-03",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 10,
+        "xp": 28
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Myto przy bramie",
+        "level": "B2−",
+        "text": "MYTO PRZY BRAMIE WSCHODNIEJ\n\nPieszy z tobołkiem: 1 grosz. Pieszy bez towaru nic nie płaci.\nJeździec na koniu: 3 grosze.\nWóz z jednym koniem: 4 grosze, z dwoma: 6 groszy.\nKażda krowa albo wół: 2 grosze. Owce i kozy: grosz za dwie sztuki.\nBeczka śledzi: 5 groszy. Beczka wina: 10 groszy.\n\nMieszczanie Kruczyna nie płacą za siebie, ale za towar płacą jak wszyscy. Duchowni i żebracy przechodzą za darmo. W dni targowe, we wtorki i piątki, myto za wozy jest o połowę niższe.\n\nKto obejdzie bramę polami albo przejdzie przez mur, żeby nie zapłacić, odda dwa razy tyle, ile powinien był zapłacić, a jego towar zostanie u straży, dopóki nie zapłaci.\n\nPo zmroku bramy są zamknięte. Kto przyjedzie za późno, czeka do rana pod murem albo w karczmie „Pod Krukiem” przy gościńcu.",
+        "glossary": [
+          {
+            "form": "tobołkiem",
+            "base": "tobołek",
+            "english": "bundle"
+          },
+          {
+            "form": "Duchowni",
+            "base": "duchowny",
+            "english": "clergyman"
+          },
+          {
+            "form": "żebracy",
+            "base": "żebrak",
+            "english": "beggar"
+          },
+          {
+            "form": "obejdzie",
+            "base": "obchodzić / obejść",
+            "english": "to go round"
+          },
+          {
+            "form": "przejdzie",
+            "base": "przechodzić / przejść",
+            "english": "to cross, go over"
+          },
+          {
+            "form": "powinien był zapłacić",
+            "base": "powinien był",
+            "english": "should have (paid)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-notice-03-q1",
+            "lang": "pl",
+            "prompt": "Ile zapłaci chłop z wozem z dwoma końmi w piątek?",
+            "answers": [
+              "3 grosze",
+              "6 groszy",
+              "4 grosze",
+              "2 grosze"
+            ],
+            "explanation": "A two-horse wagon costs 6 grosze, but on market days (Tuesdays and Fridays) the toll for wagons is halved: 3.",
+            "keyPhrase": "myto za wozy jest o połowę niższe"
+          },
+          {
+            "id": "a3-r-notice-03-q2",
+            "lang": "pl",
+            "prompt": "Ile zapłaci pastuch za dziesięć owiec?",
+            "answers": [
+              "5 groszy",
+              "10 groszy",
+              "20 groszy",
+              "2 grosze"
+            ],
+            "explanation": "„Owce i kozy: grosz za dwie sztuki”: ten sheep cost five grosze. Two grosze is the price of one cow.",
+            "keyPhrase": "grosz za dwie sztuki"
+          },
+          {
+            "id": "a3-r-notice-03-q3",
+            "lang": "pl",
+            "prompt": "Kto przejdzie przez bramę za darmo?",
+            "answers": [
+              "Ksiądz.",
+              "Mieszczanin z beczką wina.",
+              "Jeździec na koniu.",
+              "Pieszy z tobołkiem."
+            ],
+            "explanation": "„Duchowni i żebracy przechodzą za darmo.” A townsman doesn't pay for himself, but he pays for his goods.",
+            "keyPhrase": "Duchowni i żebracy przechodzą za darmo"
+          },
+          {
+            "id": "a3-r-notice-03-q4",
+            "lang": "pl",
+            "prompt": "Co się stanie, jeśli ktoś obejdzie bramę polami?",
+            "answers": [
+              "Zapłaci podwójnie, a straż zatrzyma jego towar.",
+              "Będzie musiał czekać do rana pod murem.",
+              "Zapłaci o połowę mniej, jeśli jest dzień targowy.",
+              "Straż zabierze mu konia i wóz."
+            ],
+            "explanation": "„Odda dwa razy tyle, ile powinien był zapłacić, a jego towar zostanie u straży, dopóki nie zapłaci.”",
+            "keyPhrase": "odda dwa razy tyle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a3-r-notice-04",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 32
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Do braci cechowych",
+        "level": "B2−",
+        "text": "CECH KUPCÓW I RZEMIEŚLNIKÓW MIASTA KRUCZYNA. Do wiadomości wszystkich braci cechowych.\n\nPrzypominamy, że każdy mistrz musi opłacić swój słój do piątego dnia miesiąca: cztery grosze do skrzyni cechowej. Czeladnik płaci dwa grosze, uczeń nic. Kto spóźni się choćby o jeden dzień, zapłaci podwójnie.\n\nPuste słoje, gliniane, z woskową pieczęcią, przywozi w ostatnim tygodniu miesiąca pisarz pana zarządcy. Słoje wydaje się tylko mistrzom. Nie wolno ich otwierać, sprzedawać ani przestawiać. Każdy słój ma stać w piwnicy cechu przed nowiem. Pisarz zabiera je w pierwszą noc po nowiu. Wracają na zamek cięższe, choć nikt ich nie napełniał.\n\nBracia pytają, co jest w słojach. Starszy cechu odpowiada: nie nasza rzecz. Za słoje zamek obiecuje spokój na gościńcu i niższe myto przy moście. Tak było za naszych ojców i tak ma zostać.\n\nKto będzie rozpowiadał o słojach obcym, zostanie wykreślony z ksiąg cechu.\n\nPodpisano: starszy cechu, mistrz Zawisza Kołodziej.",
+        "glossary": [
+          {
+            "form": "opłacić",
+            "base": "opłacać / opłacić",
+            "english": "to pay (for)"
+          },
+          {
+            "form": "Czeladnik",
+            "base": "czeladnik",
+            "english": "journeyman"
+          },
+          {
+            "form": "pieczęcią",
+            "base": "pieczęć",
+            "english": "seal"
+          },
+          {
+            "form": "nowiem",
+            "base": "nów",
+            "english": "new moon"
+          },
+          {
+            "form": "napełniał",
+            "base": "napełniać / napełnić",
+            "english": "to fill"
+          },
+          {
+            "form": "rozpowiadał",
+            "base": "rozpowiadać",
+            "english": "to spread (talk), blab"
+          },
+          {
+            "form": "wykreślony",
+            "base": "wykreślać / wykreślić",
+            "english": "to strike out"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-notice-04-q1",
+            "lang": "en",
+            "prompt": "A master pays for his jar on the sixth day of the month. How much does he pay?",
+            "answers": [
+              "Eight grosze",
+              "Four grosze",
+              "Six grosze",
+              "Two grosze"
+            ],
+            "explanation": "The fee is four grosze, due by the fifth. „Kto spóźni się choćby o jeden dzień, zapłaci podwójnie”: one day late means eight.",
+            "keyPhrase": "zapłaci podwójnie"
+          },
+          {
+            "id": "a3-r-notice-04-q2",
+            "lang": "en",
+            "prompt": "What is strange about the jars when they go back to the castle?",
+            "answers": [
+              "They are heavier, though nobody filled them",
+              "They have been opened and sealed again",
+              "There are fewer than the clerk brought",
+              "They are full of the guild's coins"
+            ],
+            "explanation": "„Wracają na zamek cięższe, choć nikt ich nie napełniał.” They are never to be opened, and nothing says any go missing.",
+            "keyPhrase": "Wracają na zamek cięższe"
+          },
+          {
+            "id": "a3-r-notice-04-q3",
+            "lang": "en",
+            "prompt": "Why does the guild pay for the jars, according to the notice?",
+            "answers": [
+              "The castle promises a safe road and a lower toll at the bridge",
+              "The jars are needed to store the guild's wine",
+              "The town council orders it as a tax",
+              "The steward pays the guild back in silver"
+            ],
+            "explanation": "„Za słoje zamek obiecuje spokój na gościńcu i niższe myto przy moście.”",
+            "keyPhrase": "Za słoje zamek obiecuje spokój na gościńcu"
+          },
+          {
+            "id": "a3-r-notice-04-q4",
+            "lang": "en",
+            "prompt": "What happens to someone who talks about the jars to strangers?",
+            "answers": [
+              "He is struck out of the guild's books",
+              "He pays double the monthly fee",
+              "He must hand his jar back to the clerk",
+              "He is sent to the castle for judgement"
+            ],
+            "explanation": "„Kto będzie rozpowiadał o słojach obcym, zostanie wykreślony z ksiąg cechu.” Paying double is for paying late.",
+            "keyPhrase": "zostanie wykreślony z ksiąg cechu"
+          }
+        ]
+      },
+      "_note": "The steward's clerk („pisarz pana zarządcy”) is the red herring's man. „Opłacić słój” = pay one's share for a jar."
+    },
+    {
+      "id": "a3-r-notice-05",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 32
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Poszukiwany",
+        "level": "B2−",
+        "text": "POSZUKIWANY. Rada miasta Kruczyna ogłasza:\n\nOd czasu, gdy przed dwoma tygodniami mgła zeszła z bagien na pola, w mieście znikają słowa. Herold gubi zdania w połowie obwieszczenia. Na tablicach bledną litery. Matki budzą się w nocy i nie mogą sobie przypomnieć, jak wołają na własne dzieci.\n\nRada uważa, że ktoś tę mgłę sprowadza. Świadkowie mówią o obcym, który przyszedł od strony bagien. Jest młody, mówi powoli i z cudzym akcentem, często pyta o znaczenie prostych słów. Podobno nie chodzi sam. Tam, gdzie się zatrzyma, mgła gęstnieje.\n\nKto zobaczy takiego człowieka, niech mu nie ufa, nie wpuszcza go pod swój dach i nie sprzedaje mu niczego. Trzeba od razu zawiadomić straż przy ratuszu.\n\nZa wskazanie, gdzie nocuje, rada zapłaci dwadzieścia groszy. Za doprowadzenie go do lochu zapłaci sto.\n\nPamiętajcie: kto przyjmuje obcego, bierze na siebie jego winę.",
+        "glossary": [
+          {
+            "form": "zeszła",
+            "base": "schodzić / zejść",
+            "english": "to come down"
+          },
+          {
+            "form": "bledną",
+            "base": "blednąć / zblednąć",
+            "english": "to fade, go pale"
+          },
+          {
+            "form": "sprowadza",
+            "base": "sprowadzać / sprowadzić",
+            "english": "to bring (on)"
+          },
+          {
+            "form": "cudzym",
+            "base": "cudzy",
+            "english": "foreign, someone else's"
+          },
+          {
+            "form": "ufa",
+            "base": "ufać / zaufać",
+            "english": "to trust"
+          },
+          {
+            "form": "nocuje",
+            "base": "nocować",
+            "english": "to spend the night"
+          },
+          {
+            "form": "doprowadzenie",
+            "base": "doprowadzenie",
+            "english": "bringing (someone) in"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-notice-05-q1",
+            "lang": "en",
+            "prompt": "Why does the council think the stranger is to blame?",
+            "answers": [
+              "The mist grows thicker wherever he stops",
+              "He was seen scraping letters off the notice boards",
+              "He came down from the castle with the mist",
+              "He told the crier to stop reading"
+            ],
+            "explanation": "„Tam, gdzie się zatrzyma, mgła gęstnieje.” The council links him to the mist only by where it thickens.",
+            "keyPhrase": "Tam, gdzie się zatrzyma, mgła gęstnieje"
+          },
+          {
+            "id": "a3-r-notice-05-q2",
+            "lang": "en",
+            "prompt": "How much more does the council pay for bringing him to the jail than for saying where he sleeps?",
+            "answers": [
+              "Eighty grosze more",
+              "A hundred grosze more",
+              "Twenty grosze more",
+              "Sixty grosze more"
+            ],
+            "explanation": "Twenty grosze for where he sleeps („gdzie nocuje”), a hundred for bringing him to the jail: eighty more.",
+            "keyPhrase": "Za doprowadzenie go do lochu zapłaci sto"
+          },
+          {
+            "id": "a3-r-notice-05-q3",
+            "lang": "en",
+            "prompt": "When did the words begin to disappear?",
+            "answers": [
+              "Two weeks ago, when the mist came down onto the fields",
+              "Two weeks after the stranger reached the town",
+              "On the night the crier lost his first announcement",
+              "When the council started closing the gates"
+            ],
+            "explanation": "„Od czasu, gdy przed dwoma tygodniami mgła zeszła z bagien na pola, w mieście znikają słowa.”",
+            "keyPhrase": "przed dwoma tygodniami mgła zeszła z bagien na pola"
+          },
+          {
+            "id": "a3-r-notice-05-q4",
+            "lang": "en",
+            "prompt": "What warning does the last line give?",
+            "answers": [
+              "Whoever takes him in shares his guilt",
+              "Whoever sees him must leave the town",
+              "Whoever trusts him will lose his words",
+              "Whoever helps him pays a hundred grosze"
+            ],
+            "explanation": "„Kto przyjmuje obcego, bierze na siebie jego winę.”",
+            "keyPhrase": "bierze na siebie jego winę"
+          }
+        ]
+      },
+      "_note": "Deliberately fits the player (young, slow foreign-accented Polish, asks about simple words, not alone) without naming him."
+    },
+    {
+      "id": "a3-r-notice-06",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 13,
+        "xp": 34
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Akt oskarżenia",
+        "level": "B2−",
+        "text": "AKT OSKARŻENIA. Sąd miejski w Kruczynie, w sprawie Hanny, zwanej Babką Hanką, akuszerki ze wsi pod puszczą.\n\nOskarża się ją, że:\nPo pierwsze, w nocy z czwartku na piątek przed trzema tygodniami była widziana na rozstajach, gdzie zbierała zioła pod szubienicą, choć uczciwa kobieta o tej porze śpi.\nPo drugie, że od tamtej nocy mgła podchodzi pod mury miasta i co rano jest bliżej.\nPo trzecie, że mówiła do siebie po nocach i wymawiała imiona, których nikt w mieście nie zna.\nPo czwarte, że krowa piekarza Bartosza dała krwawe mleko po tym, jak oskarżona przeszła obok jego obory.\n\nOskarżona twierdzi, że tamtej nocy spała w swojej chacie pod puszczą, trzy dni drogi stąd, a do miasta przyszła dopiero w sobotę. Zioła zbiera od czterdziestu lat dla chorych. Mówi, że imiona, które wymawia, to imiona dzieci, które przyjęła na świat, i że modli się za nie, bo nikt inny już ich nie pamięta.\n\nŚwiadków przesłucha sąd w ratuszu w przyszły czwartek, za kwadrans dziewiąta. Do tego czasu oskarżona zostaje w lochu.\n\nPodpisał pisarz sądowy.",
+        "glossary": [
+          {
+            "form": "akuszerki",
+            "base": "akuszerka",
+            "english": "midwife"
+          },
+          {
+            "form": "szubienicą",
+            "base": "szubienica",
+            "english": "gallows"
+          },
+          {
+            "form": "wymawiała",
+            "base": "wymawiać / wymówić",
+            "english": "to say aloud, pronounce"
+          },
+          {
+            "form": "obory",
+            "base": "obora",
+            "english": "cowshed"
+          },
+          {
+            "form": "przyjęła na świat",
+            "base": "przyjmować / przyjąć na świat",
+            "english": "to deliver (a baby)"
+          },
+          {
+            "form": "przesłucha",
+            "base": "przesłuchiwać / przesłuchać",
+            "english": "to question, hear (a witness)"
+          },
+          {
+            "form": "za kwadrans dziewiąta",
+            "base": "za kwadrans",
+            "english": "at a quarter to (nine)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-notice-06-q1",
+            "lang": "en",
+            "prompt": "When will the court hear the witnesses?",
+            "answers": [
+              "Next Thursday at a quarter to nine",
+              "Next Thursday at a quarter past nine",
+              "On Saturday at a quarter to nine",
+              "Next Friday at nine"
+            ],
+            "explanation": "„W przyszły czwartek, za kwadrans dziewiąta”: za kwadrans = a quarter to. A quarter past would be „kwadrans po dziewiątej”.",
+            "keyPhrase": "za kwadrans dziewiąta"
+          },
+          {
+            "id": "a3-r-notice-06-q2",
+            "lang": "en",
+            "prompt": "Which part of her own account, if true, would undo the first charge?",
+            "answers": [
+              "She slept in her hut three days' walk away and came only on Saturday",
+              "She has gathered herbs for the sick for forty years",
+              "She prays for the children she delivered",
+              "She only walked past the baker's cowshed"
+            ],
+            "explanation": "The first charge puts her at the crossroads on Thursday night. If she was asleep three days away and arrived on Saturday, she couldn't have been there.",
+            "keyPhrase": "tamtej nocy spała w swojej chacie pod puszczą"
+          },
+          {
+            "id": "a3-r-notice-06-q3",
+            "lang": "en",
+            "prompt": "Whose names does she say she speaks aloud?",
+            "answers": [
+              "The children she helped into the world",
+              "Strangers she met at the crossroads",
+              "Her own dead family",
+              "The saints she prays to"
+            ],
+            "explanation": "„Imiona, które wymawia, to imiona dzieci, które przyjęła na świat.”",
+            "keyPhrase": "to imiona dzieci, które przyjęła na świat"
+          },
+          {
+            "id": "a3-r-notice-06-q4",
+            "lang": "en",
+            "prompt": "What do the four charges have in common?",
+            "answers": [
+              "None of them shows she did anything to bring the mist",
+              "The baker Bartosz witnessed all of them",
+              "They all happened on the same night",
+              "She has admitted every one of them"
+            ],
+            "explanation": "Herbs at night, mist coming closer, talking to herself and a cow's bloody milk: none shows an act that caused the mist. Only the cow involves the baker, and she denies being there.",
+            "keyPhrase": "Oskarżona twierdzi"
+          }
+        ]
+      },
+      "_note": "Seeds the trial (Round 7): Thursday night at the crossroads vs. arriving on Saturday. Keep the testimony consistent with it, or adjust here. Her full name Hanna is an assumption from „Hanka”."
+    },
+    {
+      "id": "a3-r-ledger-01",
+      "kind": "ledger",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 36
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Księga cechu: wrzesień i październik",
+        "level": "B2−",
+        "text": "KSIĘGA CECHU KUPCÓW I RZEMIEŚLNIKÓW. Rok dwudziesty czwarty po wielkim morze.\n\nMiesiąc wrzesień.\nDnia piątego: od mistrzów 22 razy po 4 grosze, od czeladników 31 razy po 2 grosze. Razem do skrzyni: 150 groszy.\nDnia dwudziestego ósmego: pisarz pana zarządcy przywiózł 22 słoje. Przyjęte do piwnicy. Pieczęcie całe.\nW noc po nowiu słoje zabrane. Przy wydawaniu jeden słój pękł. Mistrz Bartłomiej Garncarz przysięga, że słyszał z niego szept, jakby ktoś po cichu mówił pacierz. Kazano mu milczeć.\n\nMiesiąc październik.\nDnia piątego: od mistrzów 21 razy po 4 grosze. Mistrz Bartłomiej nie zapłacił. Wyjechał z miasta z żoną i nie wrócił. Jego warsztat przechodzi na czeladnika.\nDnia szóstego: z zamku przyszło pismo, że za pęknięty słój cech ma oddać dwa, a nie jeden.\nDnia dwudziestego: na gościńcu znów spokój. Myto przy moście zamkowym obniżone o grosz.\n\nDopisek innym atramentem: zapisy sprzed dwudziestu pięciu lat starszy cechu trzyma osobno, pod kluczem. Nie przepisywać.",
+        "glossary": [
+          {
+            "form": "morze",
+            "base": "mór",
+            "english": "plague, pestilence"
+          },
+          {
+            "form": "Pieczęcie",
+            "base": "pieczęć",
+            "english": "seal"
+          },
+          {
+            "form": "pękł",
+            "base": "pękać / pęknąć",
+            "english": "to crack, burst"
+          },
+          {
+            "form": "pacierz",
+            "base": "pacierz",
+            "english": "(daily) prayers"
+          },
+          {
+            "form": "warsztat",
+            "base": "warsztat",
+            "english": "workshop"
+          },
+          {
+            "form": "obniżone",
+            "base": "obniżać / obniżyć",
+            "english": "to lower"
+          },
+          {
+            "form": "Dopisek",
+            "base": "dopisek",
+            "english": "added note"
+          },
+          {
+            "form": "przepisywać",
+            "base": "przepisywać / przepisać",
+            "english": "to copy (out)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-ledger-01-q1",
+            "lang": "en",
+            "prompt": "How many masters paid in October?",
+            "answers": [
+              "Twenty-one",
+              "Twenty-two",
+              "Thirty-one",
+              "Twenty"
+            ],
+            "explanation": "„Od mistrzów 21 razy po 4 grosze”: twenty-one. In September there were twenty-two; Bartłomiej left and didn't pay.",
+            "keyPhrase": "od mistrzów 21 razy po 4 grosze"
+          },
+          {
+            "id": "a3-r-ledger-01-q2",
+            "lang": "en",
+            "prompt": "What did the castle demand after the jar cracked?",
+            "answers": [
+              "Two jars in place of the broken one",
+              "Double the fee from every master",
+              "That Bartłomiej be sent to the castle",
+              "A new seal on every jar"
+            ],
+            "explanation": "„Za pęknięty słój cech ma oddać dwa, a nie jeden.”",
+            "keyPhrase": "cech ma oddać dwa, a nie jeden"
+          },
+          {
+            "id": "a3-r-ledger-01-q3",
+            "lang": "en",
+            "prompt": "What did Bartłomiej claim about the cracked jar?",
+            "answers": [
+              "He heard a whisper from it, like someone praying",
+              "He saw mist pouring out of it",
+              "It was empty when it broke",
+              "His own name was written on the seal"
+            ],
+            "explanation": "„Słyszał z niego szept, jakby ktoś po cichu mówił pacierz.” He was told to keep quiet, and soon left town.",
+            "keyPhrase": "słyszał z niego szept"
+          },
+          {
+            "id": "a3-r-ledger-01-q4",
+            "lang": "en",
+            "prompt": "What does the note in different ink tell us?",
+            "answers": [
+              "Older records are kept apart, under lock, and must not be copied",
+              "The page was written by a different master",
+              "The October entries are false",
+              "The jars were first delivered last year"
+            ],
+            "explanation": "„Zapisy sprzed dwudziestu pięciu lat starszy cechu trzyma osobno, pod kluczem. Nie przepisywać.” It hints at the ledger's first entry (a later story beat).",
+            "keyPhrase": "Nie przepisywać"
+          }
+        ]
+      },
+      "_note": "„Rok dwudziesty czwarty po wielkim morze”: the guild counts years from the plague (morze = locative of mór). The sums add up: 22×4 + 31×2 = 150."
+    },
+    {
+      "id": "a3-r-ledger-02",
+      "kind": "ledger",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 36
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Księga cechu: listopad",
+        "level": "B2−",
+        "text": "KSIĘGA CECHU KUPCÓW I RZEMIEŚLNIKÓW. Rok dwudziesty czwarty po wielkim morze. Miesiąc listopad.\n\nDnia trzeciego: przyjechał sam pan zarządca, na czarnym koniu, z czterema zbrojnymi. Obejrzał piwnicę, policzył słoje dwa razy i kazał zapisać, że brakuje jednego. Starszy cechu przypomniał mu o słoju, który pękł we wrześniu. Pan zarządca odpowiedział, że pan na zamku nie zapomina długów.\n\nWydatki na wizytę: wino dla pana zarządcy, 2 garnce, 12 groszy. Owies dla koni, 5 groszy. Świece do piwnicy, 3 grosze. Prezent, srebrny kubek: 40 groszy. Razem: 60 groszy.\n\nPan zarządca nie wypił wina i nic nie zjadł. Pytał, czy w mieście są obcy, i kazał donosić o każdym, kto przyjdzie od strony bagien. Odjeżdżając, powiedział do starszego cicho, ale pisarz słyszał: „Ja tylko liczę. Nie ja tu jestem panem.”\n\nDnia dziesiątego: wieść z gościńca, że przy rozstajach w nocy wyje coś większego niż wilk. Kupcy z południa jeżdżą teraz razem, po pięć wozów i więcej.\n\nDnia dwunastego: ksiądz znów prosił radę o pieniądze na sygnaturkę, która milczy od roku zarazy. Serce dzwonu jest całe, lina nowa. Rada odmówiła.",
+        "glossary": [
+          {
+            "form": "zbrojnymi",
+            "base": "zbrojny",
+            "english": "armed man"
+          },
+          {
+            "form": "Wydatki",
+            "base": "wydatek",
+            "english": "expense"
+          },
+          {
+            "form": "Owies",
+            "base": "owies",
+            "english": "oats"
+          },
+          {
+            "form": "donosić",
+            "base": "donosić / donieść",
+            "english": "to inform (on someone)"
+          },
+          {
+            "form": "Odjeżdżając",
+            "base": "odjeżdżać / odjechać",
+            "english": "(while) riding away"
+          },
+          {
+            "form": "wyje",
+            "base": "wyć",
+            "english": "to howl"
+          },
+          {
+            "form": "Serce dzwonu",
+            "base": "serce dzwonu",
+            "english": "bell clapper (lit. heart)"
+          },
+          {
+            "form": "odmówiła",
+            "base": "odmawiać / odmówić",
+            "english": "to refuse"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-ledger-02-q1",
+            "lang": "en",
+            "prompt": "How much did the guild spend on the visit, not counting the gift?",
+            "answers": [
+              "Twenty grosze",
+              "Sixty grosze",
+              "Forty grosze",
+              "Seventeen grosze"
+            ],
+            "explanation": "Wine 12, oats 5 and candles 3 make 20. The whole visit cost 60, and the silver cup was 40 of it.",
+            "keyPhrase": "Razem: 60 groszy"
+          },
+          {
+            "id": "a3-r-ledger-02-q2",
+            "lang": "en",
+            "prompt": "What do the steward's quiet words suggest?",
+            "answers": [
+              "Someone above him gives the orders",
+              "He plans to take the castle for himself",
+              "He only pretends to count the jars",
+              "He will forgive the broken jar"
+            ],
+            "explanation": "„Ja tylko liczę. Nie ja tu jestem panem.” He serves a master; he also said that the lord „nie zapomina długów”.",
+            "keyPhrase": "Nie ja tu jestem panem"
+          },
+          {
+            "id": "a3-r-ledger-02-q3",
+            "lang": "en",
+            "prompt": "How do merchants from the south travel now?",
+            "answers": [
+              "Together, five wagons or more",
+              "Only by day, avoiding the crossroads",
+              "With guards paid by the guild",
+              "With armed men from the castle"
+            ],
+            "explanation": "„Kupcy z południa jeżdżą teraz razem, po pięć wozów i więcej.”",
+            "keyPhrase": "po pięć wozów i więcej"
+          },
+          {
+            "id": "a3-r-ledger-02-q4",
+            "lang": "en",
+            "prompt": "Why is the church's small bell still silent?",
+            "answers": [
+              "Nobody can say: its clapper is whole and its rope new",
+              "The council won't pay to mend its cracked clapper",
+              "The priest stopped ringing it after the plague",
+              "Its rope was cut on the night of the plague"
+            ],
+            "explanation": "„Serce dzwonu jest całe, lina nowa.” Nothing is broken, yet it has been silent since the plague year. The council refused money, but not for a repair it needs.",
+            "keyPhrase": "Serce dzwonu jest całe, lina nowa"
+          }
+        ]
+      },
+      "_note": "The steward is never named (WORLD_PLAN calls him Zarządca). Red herring with a crack in it: he only counts, someone else is lord."
+    },
+    {
+      "id": "a3-r-letter-01",
+      "kind": "letter",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 10,
+        "xp": 28
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "List do Jana",
+        "level": "B2−",
+        "text": "Janie,\n\npiszę to w karczmie przy gościńcu, bo dalej dziś już nie dojdę. Nogi mam całe w pęcherzach. Sołtys mówił, że poszedłeś na bagna i że już nie wrócisz. Nie uwierzyłam mu.\n\nTeraz ludzie z osady na bagnach mówią, że żyjesz, że idziesz na wschód z jakimś obcym i że nic nie mówisz. Nie wiem, czy to prawda. Nie wiem nawet, czy ty to jeszcze ty.\n\nZostawiam ten list u karczmarza. Będę w Kruczynie w przyszłą sobotę, a może dzień później. Jeśli tam jesteś, czekaj na mnie przy studni na rynku, w samo południe.\n\nNie musisz nic mówić. Wystarczy, że będziesz.\n\nKasia",
+        "glossary": [
+          {
+            "form": "dojdę",
+            "base": "dochodzić / dojść",
+            "english": "to get (somewhere) on foot"
+          },
+          {
+            "form": "pęcherzach",
+            "base": "pęcherz",
+            "english": "blister"
+          },
+          {
+            "form": "uwierzyłam",
+            "base": "wierzyć / uwierzyć",
+            "english": "to believe"
+          },
+          {
+            "form": "karczmarza",
+            "base": "karczmarz",
+            "english": "innkeeper"
+          },
+          {
+            "form": "w samo południe",
+            "base": "w samo południe",
+            "english": "at noon exactly"
+          },
+          {
+            "form": "Wystarczy",
+            "base": "wystarczać / wystarczyć",
+            "english": "to be enough"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-letter-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego Kasia nocuje w karczmie przy gościńcu?",
+            "answers": [
+              "Bo jest zmęczona i bolą ją nogi.",
+              "Bo czeka tam na Jana.",
+              "Bo boi się iść dalej po zmroku.",
+              "Bo sołtys kazał jej tam zostać."
+            ],
+            "explanation": "„Dalej dziś już nie dojdę. Nogi mam całe w pęcherzach.” She waits for Jan in town, not at the inn.",
+            "keyPhrase": "Nogi mam całe w pęcherzach"
+          },
+          {
+            "id": "a3-r-letter-01-q2",
+            "lang": "pl",
+            "prompt": "Kto mówi, że Jan żyje?",
+            "answers": [
+              "Ludzie z osady na bagnach.",
+              "Sołtys z jej wsi.",
+              "Karczmarz przy gościńcu.",
+              "Sam Jan w liście."
+            ],
+            "explanation": "„Ludzie z osady na bagnach mówią, że żyjesz.” The sołtys said he wouldn't come back.",
+            "keyPhrase": "ludzie z osady na bagnach mówią, że żyjesz"
+          },
+          {
+            "id": "a3-r-letter-01-q3",
+            "lang": "pl",
+            "prompt": "Kiedy Kasia chce spotkać Jana?",
+            "answers": [
+              "W sobotę albo w niedzielę, w południe.",
+              "W sobotę wieczorem w karczmie.",
+              "W niedzielę rano przy bramie.",
+              "W przyszły piątek na rynku."
+            ],
+            "explanation": "„W przyszłą sobotę, a może dzień później” (Saturday or Sunday), „przy studni na rynku, w samo południe”.",
+            "keyPhrase": "w przyszłą sobotę, a może dzień później"
+          },
+          {
+            "id": "a3-r-letter-01-q4",
+            "lang": "pl",
+            "prompt": "Czego Kasia się boi?",
+            "answers": [
+              "Że Jan nie jest już tym samym człowiekiem.",
+              "Że Jan nie chce jej widzieć.",
+              "Że obcy zrobi Janowi krzywdę.",
+              "Że karczmarz nie odda listu."
+            ],
+            "explanation": "„Nie wiem nawet, czy ty to jeszcze ty.”",
+            "keyPhrase": "czy ty to jeszcze ty"
+          }
+        ]
+      },
+      "_note": "Written before Kasia reaches town; nothing depends on Choice 1 or Jan's voice."
+    },
+    {
+      "id": "a3-r-bestiary-01",
+      "kind": "bestiary",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 13,
+        "xp": 34
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "O wilkołaku",
+        "level": "B2−",
+        "text": "O WILKOŁAKU. Spisane z opowieści starych ludzi.\n\nWilkołak to człowiek, który nocą staje się wilkiem. Jedni mówią, że to kara za ciężki grzech, inni, że ktoś rzucił na niego urok, na przykład w czasie wesela. Za dnia wygląda jak każdy z nas, tylko brwi ma zrośnięte, a oczy smutne. Nocą wychodzi na rozstaje, bo tam drogi się mieszają i łatwo zgubić trop.\n\nZwykła stal go nie rani. Rany zabliźniają się, zanim kropla krwi spadnie na ziemię. Ale srebro pali go jak rozżarzony węgiel. Dlatego myśliwi z południa przetapiają srebrne grosze na groty strzał.\n\nBoi się też ognia. Pochodnia nie zabije wilkołaka, ale zatrzyma go na tyle długo, żeby zdążyć uciec albo uderzyć drugi raz.\n\nNiektórzy wierzą, że wilkołaka można uwolnić: trzeba zawołać go po imieniu, tym prawdziwym, ludzkim. Wtedy przez chwilę pamięta, kim był. Ale kto dziś pamięta imiona?\n\nKto spotka wilkołaka na rozstajach, niech nie ucieka w las. Lepiej stanąć przy krzyżu i czekać do świtu.",
+        "glossary": [
+          {
+            "form": "urok",
+            "base": "urok",
+            "english": "spell, curse"
+          },
+          {
+            "form": "zrośnięte",
+            "base": "zrośnięty",
+            "english": "joined, grown together"
+          },
+          {
+            "form": "trop",
+            "base": "trop",
+            "english": "trail, scent"
+          },
+          {
+            "form": "zabliźniają się",
+            "base": "zabliźniać się / zabliźnić się",
+            "english": "to heal over, scar"
+          },
+          {
+            "form": "rozżarzony",
+            "base": "rozżarzony",
+            "english": "red-hot, glowing"
+          },
+          {
+            "form": "przetapiają",
+            "base": "przetapiać / przetopić",
+            "english": "to melt down"
+          },
+          {
+            "form": "groty",
+            "base": "grot",
+            "english": "arrowhead"
+          },
+          {
+            "form": "zdążyć",
+            "base": "zdążać / zdążyć",
+            "english": "to manage (in time)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-bestiary-01-q1",
+            "lang": "en",
+            "prompt": "Why do hunters melt down silver coins?",
+            "answers": [
+              "To make arrowheads that can wound the werewolf",
+              "To pay the werewolf to leave the road",
+              "To make charms that hide them from it",
+              "To cast a bell that keeps it away"
+            ],
+            "explanation": "Ordinary steel doesn't wound it, „ale srebro pali go jak rozżarzony węgiel”, so hunters „przetapiają srebrne grosze na groty strzał”.",
+            "keyPhrase": "przetapiają srebrne grosze na groty strzał"
+          },
+          {
+            "id": "a3-r-bestiary-01-q2",
+            "lang": "en",
+            "prompt": "What can fire do, according to the text?",
+            "answers": [
+              "Hold it back long enough to flee or strike again",
+              "Kill it if the torch touches its heart",
+              "Turn it back into a man until dawn",
+              "Burn away the curse for good"
+            ],
+            "explanation": "„Pochodnia nie zabije wilkołaka, ale zatrzyma go na tyle długo, żeby zdążyć uciec albo uderzyć drugi raz.”",
+            "keyPhrase": "zatrzyma go na tyle długo"
+          },
+          {
+            "id": "a3-r-bestiary-01-q3",
+            "lang": "en",
+            "prompt": "Why does the writer doubt a werewolf can be freed?",
+            "answers": [
+              "Few people remember anyone's true name now",
+              "Nobody dares to get close enough to call it",
+              "Its true name is a wolf's, not a man's",
+              "The cure only works at a wedding"
+            ],
+            "explanation": "You must call it by its true, human name, „ale kto dziś pamięta imiona?”",
+            "keyPhrase": "kto dziś pamięta imiona"
+          },
+          {
+            "id": "a3-r-bestiary-01-q4",
+            "lang": "en",
+            "prompt": "What should someone do who meets one at the crossroads?",
+            "answers": [
+              "Stand by the cross and wait for dawn",
+              "Run into the forest, where it loses the trail",
+              "Shout its name as loud as he can",
+              "Light a torch and chase it off"
+            ],
+            "explanation": "„Niech nie ucieka w las. Lepiej stanąć przy krzyżu i czekać do świtu.”",
+            "keyPhrase": "stanąć przy krzyżu"
+          }
+        ]
+      },
+      "_note": "Joined eyebrows and a curse cast at a wedding are attested in Polish werewolf lore. Silver is a later, widespread belief; fire is the game's need. Freeing it with its true name is the game's own and fits the theme."
+    },
+    {
+      "id": "a3-r-tally-01",
+      "kind": "tally",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 10,
+        "xp": 28
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Rachunek solarza",
+        "level": "B2−",
+        "text": "Rachunek Mikołaja, solarza. Targ wtorkowy.\n\nSól: miałem 40 funtów. Sprzedałem 34 po 5 groszy. Sześć funtów zamokło w drodze, bo deszcz padał od samego rana. Te sprzedam w piątek taniej, po 3.\n\nŚledzie: jedna beczka. Połowę sprzedałem karczmarzowi za 9 groszy. Drugiej połowy nikt nie chciał, bo mówią, że śmierdzi mgłą. Głupcy.\n\nMyto przy bramie: 4 grosze za wóz. Miejsce na rynku: 3 grosze. Piwo dla straży, żeby nie zaglądali do beczki: 2 grosze.\n\nWagę sprawdził rajca i powiedział, że jest dobra. Odważnik od funta trzymam w kieszeni, na wszelki wypadek.\n\nZostało mi w sakiewce: 170 groszy.",
+        "glossary": [
+          {
+            "form": "solarza",
+            "base": "solarz",
+            "english": "salt merchant"
+          },
+          {
+            "form": "zamokło",
+            "base": "zamakać / zamoknąć",
+            "english": "to get wet, soaked"
+          },
+          {
+            "form": "śmierdzi",
+            "base": "śmierdzieć",
+            "english": "to stink"
+          },
+          {
+            "form": "zaglądali",
+            "base": "zaglądać / zajrzeć",
+            "english": "to look into, peek"
+          },
+          {
+            "form": "na wszelki wypadek",
+            "base": "na wszelki wypadek",
+            "english": "just in case"
+          },
+          {
+            "form": "sakiewce",
+            "base": "sakiewka",
+            "english": "purse"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-tally-01-q1",
+            "lang": "pl",
+            "prompt": "Ile Mikołaj dostał we wtorek za sól?",
+            "answers": [
+              "170 groszy",
+              "200 groszy",
+              "34 grosze",
+              "18 groszy"
+            ],
+            "explanation": "He sold 34 pounds at 5 grosze: 170. Two hundred would be all 40 pounds; 18 is what the wet salt will bring on Friday.",
+            "keyPhrase": "Sprzedałem 34 po 5 groszy"
+          },
+          {
+            "id": "a3-r-tally-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego część soli sprzeda taniej?",
+            "answers": [
+              "Bo zamokła w czasie deszczu.",
+              "Bo rajca źle ją zważył.",
+              "Bo nikt jej nie chciał we wtorek.",
+              "Bo śmierdzi mgłą."
+            ],
+            "explanation": "„Sześć funtów zamokło w drodze, bo deszcz padał.” It's the herring that people say stinks of mist.",
+            "keyPhrase": "Sześć funtów zamokło w drodze"
+          },
+          {
+            "id": "a3-r-tally-01-q3",
+            "lang": "pl",
+            "prompt": "Za co zapłacił straży?",
+            "answers": [
+              "Za to, żeby nie sprawdzali beczki.",
+              "Za miejsce na rynku.",
+              "Za przejazd przez bramę.",
+              "Za sprawdzenie wagi."
+            ],
+            "explanation": "„Piwo dla straży, żeby nie zaglądali do beczki.” The gate and the market place are paid separately.",
+            "keyPhrase": "żeby nie zaglądali do beczki"
+          },
+          {
+            "id": "a3-r-tally-01-q4",
+            "lang": "pl",
+            "prompt": "Co można podejrzewać o Mikołaju?",
+            "answers": [
+              "Że może oszukiwać na wadze.",
+              "Że ukradł beczkę śledzi.",
+              "Że nie zapłacił myta.",
+              "Że sprzedaje sól zamkowi."
+            ],
+            "explanation": "The official scales are fine, but he keeps a pound weight in his pocket „na wszelki wypadek”: a hint of a cheating weight.",
+            "keyPhrase": "Odważnik od funta trzymam w kieszeni"
+          }
+        ]
+      },
+      "_note": "The sums add up: 170 + 9 − (4 + 3 + 2) = 170."
+    },
+    {
+      "id": "a3-r-sermon-01",
+      "kind": "sermon",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 13,
+        "xp": 34
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Kazanie o fałszywym świadectwie",
+        "level": "B2−",
+        "text": "Z kazania księdza proboszcza w niedzielę po uwięzieniu akuszerki.\n\nBracia i siostry. „Nie mów fałszywego świadectwa przeciw bliźniemu swemu.” Tak brzmi przykazanie i nie ma w nim wyjątków: ani dla strachu, ani dla mgły.\n\nWidzę, co się dzieje w naszym mieście. Kiedy pada krowa, szukamy czarownicy. Kiedy herold gubi słowa, szukamy obcego. Łatwiej jest wskazać palcem staruszkę niż spojrzeć we własne serce. Ludzie łatwo oskarżają, a niełatwo przebaczają.\n\nRozmawiałem w tym tygodniu z trzema świadkami. Pierwszy mówi, że widział ją w czwartek. Drugi, że w środę. Trzeci przysięga na krzyż, choć sam przyznaje, że tamtej nocy pił do rana w karczmie. Czy tak wygląda prawda?\n\nKto zeznaje, nie mając pewności, staje się wspólnikiem kata. Pamiętajcie o tym, zanim staniecie przed sądem w czwartek.\n\nNasza sygnaturka milczy od roku zarazy. Może milczy dlatego, że w tym mieście nikt już nie chce słuchać.",
+        "glossary": [
+          {
+            "form": "uwięzieniu",
+            "base": "uwięzienie",
+            "english": "imprisonment"
+          },
+          {
+            "form": "świadectwa",
+            "base": "świadectwo",
+            "english": "testimony, witness"
+          },
+          {
+            "form": "bliźniemu",
+            "base": "bliźni",
+            "english": "neighbour (biblical)"
+          },
+          {
+            "form": "wyjątków",
+            "base": "wyjątek",
+            "english": "exception"
+          },
+          {
+            "form": "pada krowa",
+            "base": "paść (o zwierzęciu)",
+            "english": "(of an animal) to die"
+          },
+          {
+            "form": "przebaczają",
+            "base": "przebaczać / przebaczyć",
+            "english": "to forgive"
+          },
+          {
+            "form": "zeznaje",
+            "base": "zeznawać / zeznać",
+            "english": "to testify"
+          },
+          {
+            "form": "wspólnikiem kata",
+            "base": "wspólnik kata",
+            "english": "the executioner's accomplice"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-sermon-01-q1",
+            "lang": "en",
+            "prompt": "Why does the priest doubt the witnesses?",
+            "answers": [
+              "Their days don't agree, and one was drinking all that night",
+              "They are all strangers to the town",
+              "None of them would swear on the cross",
+              "The guild paid them to speak"
+            ],
+            "explanation": "One says Thursday, one Wednesday, and the third swears on the cross though he „pił do rana w karczmie”.",
+            "keyPhrase": "Czy tak wygląda prawda"
+          },
+          {
+            "id": "a3-r-sermon-01-q2",
+            "lang": "en",
+            "prompt": "What does he say about those who testify without being sure?",
+            "answers": [
+              "They become the executioner's accomplices",
+              "They will lose their own words to the mist",
+              "They must pay a fine to the court",
+              "They should come to him before Thursday"
+            ],
+            "explanation": "„Kto zeznaje, nie mając pewności, staje się wspólnikiem kata.”",
+            "keyPhrase": "staje się wspólnikiem kata"
+          },
+          {
+            "id": "a3-r-sermon-01-q3",
+            "lang": "en",
+            "prompt": "What does he say the town does when something goes wrong?",
+            "answers": [
+              "Blames an old woman or a stranger instead of looking at itself",
+              "Rings the church bell and prays",
+              "Sends for the steward from the castle",
+              "Shuts the gates until the danger passes"
+            ],
+            "explanation": "„Kiedy pada krowa, szukamy czarownicy. Kiedy herold gubi słowa, szukamy obcego.”",
+            "keyPhrase": "Łatwiej jest wskazać palcem staruszkę"
+          },
+          {
+            "id": "a3-r-sermon-01-q4",
+            "lang": "en",
+            "prompt": "What reason does he suggest for the bell's silence?",
+            "answers": [
+              "Nobody in the town wants to listen any more",
+              "It cracked in the plague year",
+              "The council won't pay for a rope",
+              "It is waiting for the trial to end"
+            ],
+            "explanation": "„Może milczy dlatego, że w tym mieście nikt już nie chce słuchać.”",
+            "keyPhrase": "nikt już nie chce słuchać"
+          }
+        ]
+      },
+      "_note": "Seeds the trial's contradictions (Thursday vs Wednesday; the drinker at the inn). Round 7 can reuse them or I can change them here. The commandment is the traditional Polish catechism wording. „Ludzie łatwo oskarżają, a niełatwo przebaczają” returns from Area 1 as the brief asks."
+    },
+    {
+      "id": "a3-r-notice-07",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 11,
+        "xp": 30
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Jarmarki w Kruczynie",
+        "level": "B2−",
+        "text": "JARMARKI W KRUCZYNIE. Według przywileju księcia, nadanego miastu sto lat temu.\n\nJarmark wiosenny trwa trzy dni i zaczyna się w pierwszy poniedziałek po Wielkanocy. Jarmark świętojański zaczyna się w wigilię świętego Jana, dwudziestego trzeciego czerwca, i trwa do niedzieli. Największy jest jarmark świętego Michała: zaczyna się dwudziestego dziewiątego września i trwa cały tydzień.\n\nW czasie jarmarku kupcy z innych miast nie płacą za miejsce na rynku, a myto przy bramie jest o połowę niższe. Kto przybywa na jarmark, może wjechać do miasta także po zmroku, ale wóz musi zostać na przedmieściu do świtu.\n\nW tym roku jarmark świętego Michała odbędzie się jak zwykle, choć rada długo się wahała. Mgła doszła już do pól za młynem, a kupcy z zachodu piszą, że nie przyjadą. Kto przyjedzie, niech wie, że rada nie odpowiada za towar, który zginie na gościńcu.\n\nZjazd kupców i losowanie miejsc na rynku: w przeddzień jarmarku, za kwadrans szósta, przed ratuszem.",
+        "glossary": [
+          {
+            "form": "przywileju",
+            "base": "przywilej",
+            "english": "charter, privilege"
+          },
+          {
+            "form": "nadanego",
+            "base": "nadawać / nadać",
+            "english": "to grant"
+          },
+          {
+            "form": "wigilię",
+            "base": "wigilia",
+            "english": "eve (of a feast)"
+          },
+          {
+            "form": "przedmieściu",
+            "base": "przedmieście",
+            "english": "suburb (outside the walls)"
+          },
+          {
+            "form": "się wahała",
+            "base": "wahać się",
+            "english": "to hesitate"
+          },
+          {
+            "form": "doszła",
+            "base": "dochodzić / dojść",
+            "english": "to reach"
+          },
+          {
+            "form": "losowanie",
+            "base": "losowanie",
+            "english": "drawing of lots"
+          },
+          {
+            "form": "w przeddzień",
+            "base": "w przeddzień",
+            "english": "on the eve, the day before"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-notice-07-q1",
+            "lang": "en",
+            "prompt": "When are the market places drawn for the Michaelmas fair?",
+            "answers": [
+              "On 28 September at a quarter to six",
+              "On 29 September at a quarter to six",
+              "On 28 September at a quarter past six",
+              "On 29 September at six"
+            ],
+            "explanation": "The fair starts on 29 September, and the drawing is „w przeddzień” (the day before), „za kwadrans szósta” (5:45).",
+            "keyPhrase": "w przeddzień jarmarku, za kwadrans szósta"
+          },
+          {
+            "id": "a3-r-notice-07-q2",
+            "lang": "en",
+            "prompt": "What may a merchant arriving for the fair after dark do?",
+            "answers": [
+              "Come in, but leave his wagon outside the walls until dawn",
+              "Drive his wagon straight to the market square",
+              "Come in only if he pays the full toll",
+              "Nothing: he waits outside the gate till morning"
+            ],
+            "explanation": "„Może wjechać do miasta także po zmroku, ale wóz musi zostać na przedmieściu do świtu.”",
+            "keyPhrase": "wóz musi zostać na przedmieściu do świtu"
+          },
+          {
+            "id": "a3-r-notice-07-q3",
+            "lang": "en",
+            "prompt": "Why did the council hesitate about this year's fair?",
+            "answers": [
+              "The mist has reached the fields and western merchants won't come",
+              "The prince has taken back the town's charter",
+              "Merchants refused to pay the toll",
+              "The wolf at the crossroads attacked a wagon"
+            ],
+            "explanation": "„Mgła doszła już do pól za młynem, a kupcy z zachodu piszą, że nie przyjadą.”",
+            "keyPhrase": "kupcy z zachodu piszą, że nie przyjadą"
+          },
+          {
+            "id": "a3-r-notice-07-q4",
+            "lang": "en",
+            "prompt": "How long does the spring fair last?",
+            "answers": [
+              "Three days",
+              "A whole week",
+              "Until Sunday",
+              "One day"
+            ],
+            "explanation": "„Jarmark wiosenny trwa trzy dni.” A week is Michaelmas; „until Sunday” is midsummer.",
+            "keyPhrase": "Jarmark wiosenny trwa trzy dni"
+          }
+        ]
+      },
+      "_note": "Dates: St John's Eve 23 June and Michaelmas 29 September are correct; the fairs themselves are invented."
+    },
+    {
+      "id": "a3-r-chronicle-01",
+      "kind": "chronicle",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 38
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Z kroniki miasta",
+        "level": "B2−",
+        "text": "Z KRONIKI MIASTA KRUCZYNA. Rok wielkiego moru.\n\nTego roku morowe powietrze przyszło z południa, gościńcem, razem z kupcami. W lutym umarło w mieście czterdzieści osób, w marcu ponad sto. Zamknięto bramy i nikogo nie wpuszczano, ale zaraza przechodziła przez mury jak dym.\n\nWiosną, w noc z soboty na niedzielę, stało się coś, czego nikt nie umie wytłumaczyć. Około północy wszystkie dzwony w dolinie ucichły naraz, także nasza sygnaturka, choć nikt nie dotknął liny. Rano chorzy wstali z łóżek. Od tamtej nocy nikt w mieście nie zachorował.\n\nLudzie dziękowali Bogu i świętemu Rochowi. Tylko stary dzwonnik do śmierci powtarzał, że dzwony nie ucichły same. Mówił, że ktoś je uciszył, bo ktoś za to zapłacił. Nikt go nie słuchał.\n\nSygnaturka milczy do dziś. Ludwisarz z Krakowa oglądał ją dwa razy i nie znalazł żadnej wady.\n\nNa marginesie ktoś dopisał drżącą ręką: „A ile kosztowało zdrowie całej doliny?”",
+        "glossary": [
+          {
+            "form": "moru",
+            "base": "mór",
+            "english": "plague, pestilence"
+          },
+          {
+            "form": "morowe powietrze",
+            "base": "morowe powietrze",
+            "english": "plague (lit. pestilent air)"
+          },
+          {
+            "form": "wpuszczano",
+            "base": "wpuszczać / wpuścić",
+            "english": "to let in"
+          },
+          {
+            "form": "wytłumaczyć",
+            "base": "tłumaczyć / wytłumaczyć",
+            "english": "to explain"
+          },
+          {
+            "form": "naraz",
+            "base": "naraz",
+            "english": "all at once"
+          },
+          {
+            "form": "uciszył",
+            "base": "uciszać / uciszyć",
+            "english": "to silence"
+          },
+          {
+            "form": "Ludwisarz",
+            "base": "ludwisarz",
+            "english": "bell-founder"
+          },
+          {
+            "form": "wady",
+            "base": "wada",
+            "english": "flaw, defect"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-chronicle-01-q1",
+            "lang": "en",
+            "prompt": "What happened after the night the bells fell silent?",
+            "answers": [
+              "The sick got up, and nobody fell ill again",
+              "The plague came over the walls like smoke",
+              "The bell-ringer rang for the dead",
+              "The gates were opened to the merchants"
+            ],
+            "explanation": "„Rano chorzy wstali z łóżek. Od tamtej nocy nikt w mieście nie zachorował.”",
+            "keyPhrase": "Rano chorzy wstali z łóżek"
+          },
+          {
+            "id": "a3-r-chronicle-01-q2",
+            "lang": "en",
+            "prompt": "What did the old bell-ringer believe?",
+            "answers": [
+              "Someone silenced the bells because someone paid for it",
+              "The bells cracked from ringing for the dead",
+              "Saint Roch stopped the bells to end the plague",
+              "The bell-founder from Kraków had cursed them"
+            ],
+            "explanation": "„Ktoś je uciszył, bo ktoś za to zapłacił.”",
+            "keyPhrase": "bo ktoś za to zapłacił"
+          },
+          {
+            "id": "a3-r-chronicle-01-q3",
+            "lang": "en",
+            "prompt": "How many people died in the town in February and March together?",
+            "answers": [
+              "More than a hundred and forty",
+              "Exactly a hundred",
+              "Forty",
+              "More than two hundred"
+            ],
+            "explanation": "Forty in February („czterdzieści osób”) and over a hundred in March („ponad sto”): more than 140.",
+            "keyPhrase": "w marcu ponad sto"
+          },
+          {
+            "id": "a3-r-chronicle-01-q4",
+            "lang": "en",
+            "prompt": "What does the note in the margin suggest?",
+            "answers": [
+              "That the valley's health had a hidden price",
+              "That the chronicle got the numbers wrong",
+              "That the bell-founder was paid too much",
+              "That the plague will come back"
+            ],
+            "explanation": "„A ile kosztowało zdrowie całej doliny?” Like the bell-ringer, the writer thinks it was paid for.",
+            "keyPhrase": "A ile kosztowało zdrowie całej doliny"
+          }
+        ]
+      },
+      "_note": "Matches Pamięć I (the bells silent since spring, „w tamtą noc, kiedy ucichły dzwony”) and the Morowa Dziewica's clue. St Roch is the traditional patron against plague."
+    },
+    {
+      "id": "a3-r-note-01",
+      "kind": "note",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 11,
+        "xp": 30
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Kartka spod krzyża",
+        "level": "B2−",
+        "text": "Do tego, kto znajdzie ten kawałek kory pod krzyżem na rozstajach.\n\nNie idź tędy w nocy. Wczoraj wyszedłem z karczmy za późno i zanim doszedłem do krzyża, usłyszałem wycie. Najpierw z lewej, od lasu, potem z prawej, od pól. Było ich co najmniej trzech, a jeden większy niż koń.\n\nWszedłem na stopnie krzyża i stałem tam do świtu. Nie podeszły bliżej. Rano znalazłem ślady: duże, jak od wilka, ale tylne łapy stawiał jak człowiek.\n\nMój towar został na wozie, trzy mile stąd. Jeśli go znajdziesz, weź sobie. Ja tam nie wrócę.\n\nTobiasz, kramarz",
+        "glossary": [
+          {
+            "form": "kory",
+            "base": "kora",
+            "english": "bark"
+          },
+          {
+            "form": "wycie",
+            "base": "wycie",
+            "english": "howling"
+          },
+          {
+            "form": "co najmniej",
+            "base": "co najmniej",
+            "english": "at least"
+          },
+          {
+            "form": "Wszedłem",
+            "base": "wchodzić / wejść",
+            "english": "to climb, go up"
+          },
+          {
+            "form": "stopnie",
+            "base": "stopień",
+            "english": "step"
+          },
+          {
+            "form": "łapy",
+            "base": "łapa",
+            "english": "paw"
+          },
+          {
+            "form": "kramarz",
+            "base": "kramarz",
+            "english": "pedlar"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a3-r-note-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego kramarz był w nocy na drodze?",
+            "answers": [
+              "Bo za późno wyszedł z karczmy.",
+              "Bo zgubił drogę w lesie.",
+              "Bo szukał swojego wozu.",
+              "Bo chciał zobaczyć wilkołaka."
+            ],
+            "explanation": "„Wczoraj wyszedłem z karczmy za późno.”",
+            "keyPhrase": "wyszedłem z karczmy za późno"
+          },
+          {
+            "id": "a3-r-note-01-q2",
+            "lang": "pl",
+            "prompt": "Skąd słyszał wycie?",
+            "answers": [
+              "Najpierw od lasu, potem od pól.",
+              "Tylko od strony lasu.",
+              "Najpierw od pól, potem od lasu.",
+              "Spod samego krzyża."
+            ],
+            "explanation": "„Najpierw z lewej, od lasu, potem z prawej, od pól.”",
+            "keyPhrase": "Najpierw z lewej, od lasu"
+          },
+          {
+            "id": "a3-r-note-01-q3",
+            "lang": "pl",
+            "prompt": "Jak przetrwał noc?",
+            "answers": [
+              "Stał na stopniach krzyża aż do rana.",
+              "Schował się pod swoim wozem.",
+              "Uciekł z powrotem do karczmy.",
+              "Wspiął się na drzewo przy drodze."
+            ],
+            "explanation": "„Wszedłem na stopnie krzyża i stałem tam do świtu.”",
+            "keyPhrase": "stałem tam do świtu"
+          },
+          {
+            "id": "a3-r-note-01-q4",
+            "lang": "pl",
+            "prompt": "Co było dziwne w śladach?",
+            "answers": [
+              "Tylne łapy stawiał jak człowiek.",
+              "Były mniejsze niż ślady wilka.",
+              "Prowadziły prosto do karczmy.",
+              "Były tylko przy samym krzyżu."
+            ],
+            "explanation": "„Duże, jak od wilka, ale tylne łapy stawiał jak człowiek.”",
+            "keyPhrase": "tylne łapy stawiał jak człowiek"
+          }
+        ]
+      },
+      "_note": "Shorter, like the Area 2 notes. „Trzy mile”: an old Polish mile was several kilometres, so the cart is far away."
+    }
+  ]
+}
