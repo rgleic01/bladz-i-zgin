@@ -37,8 +37,12 @@ const objectsOf = (mapKey: string): Obj[] =>
 const isTrue = (value: string | undefined): boolean => value === "true";
 const exitOpen = (exit: Obj, flags: Set<string>): boolean => !isTrue(exit.props.locked) || (exit.props.unlockFlag !== undefined && flags.has(exit.props.unlockFlag));
 
-/** The last area with a built map; its gate is the end of the playable game. */
-const lastArea = Math.max(...Object.values(worldJson.mapAreas as Record<string, number>));
+/**
+ * The last finished area: the highest area with both a map and a gate. Its gate is the end of the playable game.
+ * (An area under construction, with maps but no gate yet, is left out.)
+ */
+const gateAreas = new Set(gates.map((gate) => Number(/^a(\d+)-gate$/.exec(gate.id)?.[1])));
+const lastArea = Math.max(...Object.values(worldJson.mapAreas as Record<string, number>).filter((area) => gateAreas.has(area)));
 const storyQuests = quests.filter((quest) => /^a(\d+)-/.test(quest.id) && Number(/^a(\d+)-/.exec(quest.id)![1]) <= lastArea);
 const lastGate = gates.find((gate) => gate.id === `a${lastArea}-gate`)!;
 

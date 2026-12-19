@@ -27,13 +27,14 @@ describe("creature slots, per area", () => {
     "%s has more creatures of its area than slots, so a run doesn't meet them all",
     (mapKey, slots) => {
       const area = worldContent.mapAreas[mapKey];
-      const candidates = creatures.filter((creature) => creature.area === area && creature.maps.includes(mapKey));
+      const candidates = creatures.filter((creature) => creature.area === area && creature.maps.includes(mapKey) && creature.duel !== "haggle");
       expect(candidates.length).toBeGreaterThan(slots);
     },
   );
 
   it("gives every creature enough own items in its area for a duel with no repeats", () => {
-    for (const creature of creatures) {
+    // A haggling creature (Boruta) duels with haggles (content/area<N>/haggles.json), not listening items.
+    for (const creature of creatures.filter((creature) => creature.duel !== "haggle")) {
       const own = bank.filter((item) => item.creature === creature.id && item.area === creature.area);
       expect(own.length, creature.key).toBeGreaterThanOrEqual(creature.hp + creature.hearts - 1);
     }

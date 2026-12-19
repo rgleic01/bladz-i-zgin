@@ -10,6 +10,7 @@
   "creatures": [
     {
       "id": "boruta",
+      "duel": "haggle",
       "name": "Boruta",
       "nameEn": "Boruta, the trading devil",
       "sprite": {

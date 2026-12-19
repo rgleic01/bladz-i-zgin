@@ -19,9 +19,13 @@ Code to build, in order (each before the round that needs it):
 - [x] R2: formats `crier` + `number` (validation, number box with unit, crowd bed `startCrowd` in sfx.ts, voice `crier` =
       Chirp3-HD-Rasalgethi, school drills „Herold na rynku” / „Liczby i ceny”). Gate `number` items still to add (before R5).
 - [ ] R5: haggling (haggles.json loader, HaggleScene, Boruta's duel = haggle, quest step `haggle`)
-- [ ] R6: maps gosciniec + miasteczko (layouts.py), places table into the brief, mapAreas, atmosphere, music
+- [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
+      No enemies yet (Area 3 roster not in enemies.json), no music (no Area 3 Suno song yet), relic stages wait for R5.
+- [ ] R6: places table into the brief (doors, square, crossroads) before Rob says "next" for round 6
 - [ ] R7: map loch, confiscation (save bump), `failFlags` on listen steps, Sroka in companions + party of 3, choice 3 effects
-- [ ] R1 in: waiting for the PR (readings + creatures)
+- [x] R1 merged (PR #2): 15 readings, 6 creatures (Boruta `duel: "haggle"`: no slot, no items; fixed spot comes with
+      haggling), 30 items, voiced. Town = Kruczyn. Flag to Rob: the salt merchant in a3-r-tally-01 is called Mikołaj
+      (an Area 1 name, and a salt merchant carried the baby west); the Wieszczy's „ty siebie jeszcze nie znasz”.
 
 ## Earlier task
 Pamięć I, the interlude after Area 2 (WORLD_PLAN §3.3). Brief: `docs/plans/polish-brief-pamiec1.md` (pushed 2026-12-19).

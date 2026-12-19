@@ -9,7 +9,7 @@ import { rngFor, shuffleWith, weightedPick } from "./run";
 /** Creature per slot on one map (slots left empty when there are fewer creatures than slots). */
 export function creatureSlots(seed: number, mapKey: string, slots: readonly string[], all: readonly Creature[]): Map<string, Creature> {
   // A map belongs to one area, so its candidates are that area's appearances of each creature.
-  const candidates = shuffleWith(all.filter((creature) => creature.maps.includes(mapKey)), rngFor(seed, "creatures", mapKey));
+  const candidates = shuffleWith(all.filter((creature) => creature.maps.includes(mapKey) && creature.duel !== "haggle"), rngFor(seed, "creatures", mapKey));
   const order = shuffleWith(slots, rngFor(seed, "creature-slots", mapKey));
   const plan = new Map<string, Creature>();
   order.forEach((slot, index) => {

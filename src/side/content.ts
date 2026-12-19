@@ -31,6 +31,8 @@ export type Creature = TrialRule & {
   voice: string;
   /** Maps it may roam (its slot is drawn per run). */
   maps: string[];
+  /** "haggle": the duel is a haggle (Boruta, Area 3), not a listening trial; such a creature stands at a fixed spot, never in a drawn slot. */
+  duel?: "listening" | "haggle";
   intro: BankLine[];
   win: BankLine[];
   lose: BankLine[];

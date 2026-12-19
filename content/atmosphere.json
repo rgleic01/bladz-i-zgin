@@ -36,6 +36,18 @@
       ]
     },
     "prolog": { "darkness": 0.25, "darknessColor": "#101a1d", "fog": 0.3, "vignette": 0.45, "saturation": -0.3, "lights": [] },
+    "gosciniec": {
+      "darkness": 0.16, "darknessColor": "#1d1508", "fog": 0.06, "vignette": 0.3, "saturation": -0.05,
+      "lights": []
+    },
+    "miasteczko": {
+      "darkness": 0.24, "darknessColor": "#1a1208", "fog": 0.05, "vignette": 0.32, "saturation": -0.08,
+      "lights": [
+        { "x": 21, "y": 9, "kind": "fire" }, { "x": 8, "y": 10, "kind": "window" }, { "x": 8, "y": 19, "kind": "fire" },
+        { "x": 34, "y": 11, "kind": "candle" }, { "x": 34, "y": 20, "kind": "window" }, { "x": 19, "y": 23, "kind": "window" },
+        { "x": 29, "y": 13, "kind": "candle" }
+      ]
+    },
     "pamiec1": {
       "darkness": 0.12, "darknessColor": "#5a3a12", "fog": 0, "vignette": 0.35, "saturation": 0.15,
       "lights": [
