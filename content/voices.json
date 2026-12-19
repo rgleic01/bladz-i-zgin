@@ -42,6 +42,10 @@
       "name": "pl-PL-Chirp3-HD-Leda",
       "speakingRate": 1.05
     },
+    "crier": {
+      "name": "pl-PL-Chirp3-HD-Rasalgethi",
+      "speakingRate": 1.05
+    },
     "creature": {
       "name": "pl-PL-Wavenet-F",
       "pitch": -5,

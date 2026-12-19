@@ -70,6 +70,9 @@ Item:
 | `who` | `question` (en): who speaks, to whom, where, when | English | Inferred from content, not named outright |
 | `tone` | `question` (en): attitude or intent | English | Warning, mockery, lying, pleading, irony; the words alone may mislead |
 | `sequence` | „Ułóż w kolejności, w jakiej padły.” (fixed prompt) | 3–4 English events **in the right order** | No `answer`; the panel shuffles and the player taps them in order |
+| `dictation` (Area 2+) | „Napisz, co słyszysz.” (fixed prompt) | none | One line; `answer` = the line's text; the player types it (diacritics count) |
+| `crier` (Area 3+) | an English question per item | 4 English options | Like `detail`, but every line is voice `crier` (the town crier); plays over crowd noise |
+| `number` (Area 3+) | an English question per item | none | `answer` is a whole number, typed as digits; optional `unit` (Polish) shown after the box |
 
 ## Areas
 Each area has its own folder (`content/area<N>/`); the game reads the area from the folder, so items and creatures

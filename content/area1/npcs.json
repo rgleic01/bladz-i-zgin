@@ -17,7 +17,8 @@
     "guard": "young male, nervous but firm (strażnik)",
     "woman": "adult female (Kasia; used in the gate bank)",
     "child": "child (used only in the gate bank, eerie)",
-    "creature": "whispering, unnatural (mist voice, leszy)"
+    "creature": "whispering, unnatural (mist voice, leszy)",
+    "crier": "adult male, loud, announcing (the town crier, Area 3: his items play over crowd noise)"
   },
   "npcs": [
     {

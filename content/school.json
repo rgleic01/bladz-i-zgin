@@ -36,6 +36,8 @@
     "heard": { "name": "Które słowo padło?", "en": "Which word came up? (sounds that are easy to mix up)" },
     "gap": { "name": "Luka w zdaniu", "en": "Fill the gap with the exact form you heard" },
     "dictation": { "name": "Dyktando", "en": "Type what you hear" },
+    "crier": { "name": "Herold na rynku", "en": "The town crier: announcements over the crowd" },
+    "number": { "name": "Liczby i ceny", "en": "Type the number you hear: prices, dates, counts" },
     "review": { "name": "Powtórka słów", "en": "Items with the words you are due to review or recently missed" }
   },
   "sections": {

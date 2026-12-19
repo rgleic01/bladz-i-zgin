@@ -4,7 +4,8 @@ import { burnCandle, playbackLabels, revealCost, showTextLabel, SLOW_RATE } from
 import { NoPolishVoiceError, speak, stopSpeaking } from "../audio/speech";
 import { bank } from "../side/content";
 import type { BankLine, DrawRule, ListeningItem } from "../side/listening";
-import { normalise } from "../side/listening";
+import { CRIER_VOICE, normalise, TYPED_FORMATS } from "../side/listening";
+import { startCrowd } from "../audio/sfx";
 import { shuffleWith } from "../side/run";
 import { answerTrial, currentItem, startTrial, trialOutcome, type Trial } from "../side/trial";
 import { gameStore } from "../state/store";
@@ -59,6 +60,8 @@ export class TrialScene extends DomPanelScene<TrialData> {
   private trial!: Trial;
   private phase: Phase = { kind: "intro" };
   private playing = false;
+  /** Fades out the crowd under a crier item. */
+  private stopCrowd?: () => void;
   private heardOnce = false;
   private playToken = 0;
   private voiceMessage = "";
@@ -82,6 +85,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
     this.events.once("shutdown", () => {
       this.playToken += 1;
       stopSpeaking();
+      this.stopCrowd?.();
       data.onDone(this.outcome);
     });
     void this.play(data.intro);
@@ -107,6 +111,9 @@ export class TrialScene extends DomPanelScene<TrialData> {
     this.playing = true;
     this.voiceMessage = "";
     this.rerender();
+    // The town crier shouts over the market.
+    this.stopCrowd?.();
+    this.stopCrowd = lines.some((line) => line.voice === CRIER_VOICE) ? startCrowd() : undefined;
     for (let i = 0; i < lines.length; i += 1) {
       if (token !== this.playToken) return;
       try {
@@ -116,6 +123,8 @@ export class TrialScene extends DomPanelScene<TrialData> {
       }
     }
     if (token !== this.playToken) return;
+    this.stopCrowd?.();
+    this.stopCrowd = undefined;
     this.playing = false;
     this.heardOnce = true;
     this.rerender();
@@ -147,6 +156,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
     if (!item) return;
     this.playToken += 1;
     stopSpeaking();
+    this.stopCrowd?.();
     this.playing = false;
     const right = answerTrial(this.trial, picked);
     // Switch phase before touching the store: a store change re-renders the panel.
@@ -253,6 +263,8 @@ export class TrialScene extends DomPanelScene<TrialData> {
       }
     } else if (item.format === "dictation") {
       panel.append(this.dictationField(phase));
+    } else if (item.format === "number") {
+      panel.append(this.dictationField(phase, true, item.unit));
     } else {
       if (item.format === "gap" && item.gapText) panel.append(el("p", "trial-gap", item.gapText));
       const answers = el("div", "trial-answers");
@@ -263,30 +275,38 @@ export class TrialScene extends DomPanelScene<TrialData> {
       this.row(
         this.replayButton(() => this.playItem()),
         actionButton(labels.slow, () => this.playItem(SLOW_RATE), { secondary: true, disabled: this.playing }),
-        // Dictation never shows its text before answering: the text is the answer.
-        ...(phase.textShown || item.format === "dictation" ? [] : [this.showItemTextButton(phase)]),
+        // Typed formats never show the text before answering: the text holds the answer.
+        ...(phase.textShown || TYPED_FORMATS.has(item.format) ? [] : [this.showItemTextButton(phase)]),
       ),
     );
     if (phase.textShown) {
       const transcript = el("div", "trial-transcript");
       for (const line of item.lines) transcript.append(el("p", "quest-line", line.text));
       panel.append(transcript);
-    } else if (item.format !== "dictation" && this.itemRevealCost() === "unavailable") {
+    } else if (!TYPED_FORMATS.has(item.format) && this.itemRevealCost() === "unavailable") {
       panel.append(el("p", "quest-hint", playbackLabels.noCandle));
     }
   }
 
-  /** Dictation: a text field (Enter checks), buttons for the Polish letters, and a check button. Typed text survives re-renders. */
-  private dictationField(phase: Extract<Phase, { kind: "item" }>): HTMLElement {
+  /**
+   * Dictation: a text field (Enter checks), buttons for the Polish letters, and a check button.
+   * Number (numeric): digits only, the unit after the field, no letters.
+   * Typed text survives re-renders.
+   */
+  private dictationField(phase: Extract<Phase, { kind: "item" }>, numeric = false, unit?: string): HTMLElement {
     const labels = worldContent.trial;
-    const wrap = el("div", "trial-dictation");
+    const wrap = el("div", numeric ? "trial-dictation trial-number" : "trial-dictation");
     const input = el("input", "trial-dictation-input");
     input.type = "text";
     input.value = phase.typed;
     input.autocomplete = "off";
     input.spellcheck = false;
     input.lang = "pl";
-    input.setAttribute("aria-label", labels.prompts.dictation);
+    input.setAttribute("aria-label", numeric ? labels.numberInput : labels.prompts.dictation);
+    if (numeric) {
+      input.inputMode = "numeric";
+      input.maxLength = 9;
+    }
     const submit = () => this.answer(phase.typed);
     input.addEventListener("input", () => {
       phase.typed = input.value;
@@ -298,7 +318,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
       }
     });
     const letters = el("div", "trial-letters");
-    for (const letter of labels.letters) {
+    for (const letter of numeric ? [] : labels.letters) {
       const button = actionButton(letter, () => {
         const start = input.selectionStart ?? input.value.length;
         const end = input.selectionEnd ?? start;
@@ -311,7 +331,12 @@ export class TrialScene extends DomPanelScene<TrialData> {
       button.addEventListener("mousedown", (event) => event.preventDefault());
       letters.append(button);
     }
-    wrap.append(input, letters, this.row(actionButton(labels.check, submit)));
+    if (numeric) {
+      const field = el("div", "trial-number-field");
+      field.append(input);
+      if (unit) field.append(el("span", "trial-number-unit", unit));
+      wrap.append(field, this.row(actionButton(labels.check, submit)));
+    } else wrap.append(input, letters, this.row(actionButton(labels.check, submit)));
     // Focus the field once it is in the page (after this render, and after re-renders while typing).
     requestAnimationFrame(() => {
       if (!input.isConnected || document.activeElement === input || document.activeElement?.tagName === "BUTTON") return;
@@ -348,11 +373,12 @@ export class TrialScene extends DomPanelScene<TrialData> {
         const order = el("ol", "trial-sequence");
         for (const option of item.options) order.append(el("li", undefined, option));
         panel.append(order);
-      } else if (item.format === "dictation" && item.answer) {
+      } else if (TYPED_FORMATS.has(item.format) && item.answer !== undefined) {
         panel.append(el("p", "trial-typed", labels.typed.replace("{answer}", typeof phase.picked === "string" && phase.picked.trim() ? phase.picked : "…")));
-        panel.append(el("p", undefined, labels.rightAnswer.replace("{answer}", item.answer)));
-      } else if (item.answer) {
-        panel.append(el("p", undefined, labels.rightAnswer.replace("{answer}", item.answer)));
+        const answer = item.format === "number" && item.unit ? `${item.answer} ${item.unit}` : String(item.answer);
+        panel.append(el("p", undefined, labels.rightAnswer.replace("{answer}", answer)));
+      } else if (item.answer !== undefined) {
+        panel.append(el("p", undefined, labels.rightAnswer.replace("{answer}", String(item.answer))));
       }
     }
     const transcript = el("div", "trial-transcript");

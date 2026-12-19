@@ -69,6 +69,32 @@ describe("listening bank", () => {
     expect(problems.some((p) => p.includes(" c:") && p.includes("exactly one line"))).toBe(true);
     expect(problems.some((p) => p.includes(" d:") && p.includes("lang"))).toBe(true);
   });
+
+  it("checks number and crier items (Area 3)", () => {
+    const withCrier = new Set([...voices, "crier"]);
+    const crierLine = { voice: "crier", text: "Kosa wisi w stodole.", en: "The scythe hangs in the barn." };
+    const number = (over: Partial<ListeningItem>) => base({ format: "number", question: "How many?", options: [], answer: 25, unit: "groszy", ...over });
+    const crier = (over: Partial<ListeningItem>) => base({ format: "crier", question: "What?", lines: [crierLine], ...over });
+    expect(validateBank({ f: { items: [number({}), crier({ id: "y" })] } }, withCrier)).toEqual([]);
+    const problems = validateBank(
+      {
+        f: {
+          items: [
+            number({ id: "a", answer: "25" }),
+            number({ id: "b", answer: 2.5 }),
+            number({ id: "c", options: ["1", "2", "3", "4"] }),
+            number({ id: "d", question: undefined }),
+            crier({ id: "e", lines: [base({}).lines[0]] }),
+            crier({ id: "f", question: undefined }),
+          ],
+        },
+      },
+      withCrier,
+    );
+    for (const [id, message] of [["a", "whole number"], ["b", "whole number"], ["c", "no options"], ["d", "needs a question"], ["e", "spoken by"], ["f", "needs a question"]]) {
+      expect(problems.some((p) => p.includes(` ${id}:`) && p.includes(message)), `${id}: ${message}`).toBe(true);
+    }
+  });
 });
 
 describe("drawing a trial", () => {
@@ -133,6 +159,17 @@ describe("a trial", () => {
     expect(isCorrect(item, "dzieci juz spia mow ciszej")).toBe(false);
     expect(isCorrect(item, "dzieci już śpią mów cicho")).toBe(false);
     expect(isCorrect(item, ["dzieci"])).toBe(false);
+  });
+
+  it("checks a number by its digits", async () => {
+    const { isCorrect } = await import("./trial");
+    const item = base({ format: "number", question: "How much?", options: [], answer: 1250 });
+    expect(isCorrect(item, "1250")).toBe(true);
+    expect(isCorrect(item, " 1 250 ")).toBe(true);
+    expect(isCorrect(item, "1.250")).toBe(true);
+    expect(isCorrect(item, "125")).toBe(false);
+    expect(isCorrect(item, "tysiąc dwieście pięćdziesiąt")).toBe(false);
+    expect(isCorrect(item, "")).toBe(false);
   });
 });
 

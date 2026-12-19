@@ -19,7 +19,7 @@ export type Drill = ListeningFormat | "review";
 
 /** Practice drills per tab (reading has none: it lists texts). */
 export const DRILLS: Record<SchoolCategory, readonly Drill[]> = {
-  listening: ["gist", "detail", "who", "tone", "notSaid", "sequence", "response", "dictation"],
+  listening: ["gist", "detail", "who", "tone", "notSaid", "sequence", "response", "dictation", "crier", "number"],
   vocabulary: ["heard", "review"],
   grammar: ["gap"],
   reading: [],

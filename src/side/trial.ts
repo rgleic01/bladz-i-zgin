@@ -37,12 +37,19 @@ export function isCorrect(item: ListeningItem, answer: string | readonly string[
   if (item.format === "dictation") {
     if (typeof answer !== "string") return false;
     const typed = normalise(answer);
-    return [item.answer ?? "", ...(item.accept ?? [])].some((text) => normalise(text) === typed);
+    return [String(item.answer ?? ""), ...(item.accept ?? [])].some((text) => normalise(text) === typed);
   }
+  if (item.format === "number") return typeof answer === "string" && typedNumber(answer) === item.answer;
   if (item.format === "sequence") {
     return Array.isArray(answer) && answer.length === item.options.length && answer.every((option, i) => option === item.options[i]);
   }
   return answer === item.answer;
+}
+
+/** The number in what the player typed: digits only (spaces and dots as thousands separators are fine); NaN otherwise. */
+export function typedNumber(text: string): number {
+  const digits = text.trim().replace(/[\s.]/g, "");
+  return /^\d+$/.test(digits) ? Number(digits) : Number.NaN;
 }
 
 export type TrialOutcome = "won" | "lost" | undefined;

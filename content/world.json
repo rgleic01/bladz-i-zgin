@@ -80,6 +80,7 @@
     },
     "undo": "Cofnij",
     "check": "Sprawdź",
+    "numberInput": "Wpisz liczbę cyframi",
     "typed": "Twój zapis: {answer}",
     "letters": ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"],
     "foe": "Do wygranej",

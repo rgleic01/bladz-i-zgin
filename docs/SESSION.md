@@ -16,7 +16,8 @@ from `content/area3-r<n>`. Decisions made in the brief (tell Rob): three maps (g
 Hanka but raises prices, quiet escape → trial by testimony; new formats `crier` (detail + crowd bed, voice `crier`) and
 `number` (type digits); haggling (content-defined price per reply); listen steps with `failFlags`.
 Code to build, in order (each before the round that needs it):
-- [ ] R2: formats `crier` + `number` (listening.ts validation, panel, number input, crowd bed, voice `crier` in voices.json)
+- [x] R2: formats `crier` + `number` (validation, number box with unit, crowd bed `startCrowd` in sfx.ts, voice `crier` =
+      Chirp3-HD-Rasalgethi, school drills „Herold na rynku” / „Liczby i ceny”). Gate `number` items still to add (before R5).
 - [ ] R5: haggling (haggles.json loader, HaggleScene, Boruta's duel = haggle, quest step `haggle`)
 - [ ] R6: maps gosciniec + miasteczko (layouts.py), places table into the brief, mapAreas, atmosphere, music
 - [ ] R7: map loch, confiscation (save bump), `failFlags` on listen steps, Sroka in companions + party of 3, choice 3 effects

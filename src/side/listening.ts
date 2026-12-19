@@ -7,11 +7,15 @@ import { shuffleWith, type Rng } from "./run";
  * the relic gauntlet and Weles's trial in Nawia.
  */
 
-export const LISTENING_FORMATS = ["gist", "detail", "heard", "response", "gap", "notSaid", "who", "tone", "sequence", "dictation"] as const;
+export const LISTENING_FORMATS = ["gist", "detail", "heard", "response", "gap", "notSaid", "who", "tone", "sequence", "dictation", "crier", "number"] as const;
 export type ListeningFormat = (typeof LISTENING_FORMATS)[number];
 
 /** Formats whose question is written per item (in English, so it tests listening, not reading). */
-const NEEDS_QUESTION: ReadonlySet<ListeningFormat> = new Set(["gist", "detail", "who", "tone"]);
+const NEEDS_QUESTION: ReadonlySet<ListeningFormat> = new Set(["gist", "detail", "who", "tone", "crier", "number"]);
+/** Formats the player types into (no options). */
+export const TYPED_FORMATS: ReadonlySet<ListeningFormat> = new Set(["dictation", "number"]);
+/** The town crier's voice (Area 3): his items play over crowd noise. */
+export const CRIER_VOICE = "crier";
 /** Formats whose options are Polish words or sentences. */
 export const POLISH_OPTIONS: ReadonlySet<ListeningFormat> = new Set(["heard", "response", "gap"]);
 
@@ -26,8 +30,10 @@ export type ListeningItem = {
   question?: string;
   /** 4 options (sequence: 3–4 events in the right order; the panel shuffles; dictation: none). */
   options: string[];
-  /** The right option (every format but sequence); dictation: the line's text exactly. */
-  answer?: string;
+  /** The right option (every format but sequence); dictation: the line's text exactly; number: a whole number. */
+  answer?: string | number;
+  /** number: shown after the input box (Polish, in the form that fits the answer, e.g. „groszy”). */
+  unit?: string;
   /** dictation: other spellings that also count as right (rare). */
   accept?: string[];
   /** Language of the question and options (the answer-language ramp); unset = "en". "pl": no English help under the prompt. */
@@ -100,12 +106,19 @@ export function validateBank(files: Record<string, BankFile>, voices: ReadonlySe
       if (item.format === "dictation") {
         if (item.lines?.length !== 1) fail("dictation needs exactly one line");
         if (options.length) fail("dictation has no options");
-        if (!item.answer || normalise(item.answer) !== normalise(item.lines?.[0]?.text ?? "")) fail("dictation: answer must be the line's text");
+        if (typeof item.answer !== "string" || normalise(item.answer) !== normalise(item.lines?.[0]?.text ?? "")) fail("dictation: answer must be the line's text");
         if (item.accept !== undefined && (!Array.isArray(item.accept) || item.accept.some((text) => typeof text !== "string" || !normalise(text).trim()))) {
           fail("dictation: accept must be a list of spellings");
         }
         continue;
       }
+      if (item.format === "number") {
+        if (options.length) fail("number has no options");
+        if (typeof item.answer !== "number" || !Number.isInteger(item.answer) || item.answer < 0) fail("number: answer must be a whole number");
+        if (item.unit !== undefined && (typeof item.unit !== "string" || !item.unit.trim())) fail("number: unit must be text");
+        continue;
+      }
+      if (item.format === "crier" && (item.lines ?? []).some((line) => line.voice !== CRIER_VOICE)) fail(`crier: every line is spoken by "${CRIER_VOICE}"`);
       if (new Set(options).size !== options.length) fail("options repeat");
       if (item.format === "sequence") {
         if (options.length < 3 || options.length > 4) fail("sequence needs 3–4 options");
@@ -113,16 +126,16 @@ export function validateBank(files: Record<string, BankFile>, voices: ReadonlySe
         continue;
       }
       if (options.length !== 4) fail("needs 4 options");
-      if (!item.answer || !options.includes(item.answer)) fail("answer must be one of the options");
+      if (typeof item.answer !== "string" || !options.includes(item.answer)) fail("answer must be one of the options");
       if (item.format === "heard") {
-        if (item.answer && !includesPhrase(allText, item.answer)) fail(`heard: answer "${item.answer}" is not in the lines`);
+        if (typeof item.answer === "string" && !includesPhrase(allText, item.answer)) fail(`heard: answer "${item.answer}" is not in the lines`);
         for (const option of options) {
           if (option !== item.answer && includesPhrase(allText, option)) fail(`heard: wrong option "${option}" is also in the lines`);
         }
       }
       if (item.format === "gap") {
         if (!item.gapText || item.gapText.split("___").length !== 2) fail('gap needs gapText with exactly one "___"');
-        else if (item.answer && !item.lines.some((line) => normalise(line.text) === normalise(item.gapText!.replace("___", item.answer!)))) {
+        else if (typeof item.answer === "string" && !item.lines.some((line) => normalise(line.text) === normalise(item.gapText!.replace("___", item.answer as string)))) {
           fail("gap: gapText with the answer filled in is not one of the lines");
         }
         for (const option of options) {

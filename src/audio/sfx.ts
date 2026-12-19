@@ -89,3 +89,58 @@ export function renderSfx(name: Sfx, context: BaseAudioContext, bus: AudioNode):
       break;
   }
 }
+
+/**
+ * A market crowd's murmur under the town crier (Area 3): noise in three speech-like bands, each
+ * swelling at its own syllable-ish rate. Returns a stop function (fades out).
+ */
+export function startCrowd(level = 0.22): () => void {
+  const output = sound.sfxOutput();
+  if (!output) return () => undefined;
+  return renderCrowd(output.context, output.bus, level);
+}
+
+export function renderCrowd(context: BaseAudioContext, bus: AudioNode, level = 0.22): () => void {
+  const t = context.currentTime;
+  const master = context.createGain();
+  master.gain.setValueAtTime(0.0001, t);
+  master.gain.exponentialRampToValueAtTime(level, t + 0.8);
+  master.connect(bus);
+  const nodes: AudioScheduledSourceNode[] = [];
+  for (const [band, rate] of [[450, 3.1], [1050, 4.7], [2300, 6.3]] as const) {
+    const source = context.createBufferSource();
+    source.buffer = noiseBuffer(context);
+    source.loop = true;
+    const filter = context.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = band;
+    filter.Q.value = 1.4;
+    const gain = context.createGain();
+    gain.gain.value = 0.5;
+    // Swells: a slow wobble on top of a faster "syllable" rate.
+    for (const [hz, depth] of [[rate * (0.85 + Math.random() * 0.3), 0.3], [0.23 + Math.random() * 0.2, 0.2]] as const) {
+      const lfo = context.createOscillator();
+      lfo.frequency.value = hz;
+      const amount = context.createGain();
+      amount.gain.value = depth;
+      lfo.connect(amount);
+      amount.connect(gain.gain);
+      lfo.start(t);
+      nodes.push(lfo);
+    }
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+    source.start(t, Math.random() * 0.9);
+    nodes.push(source);
+  }
+  let stopped = false;
+  return () => {
+    if (stopped) return;
+    stopped = true;
+    const now = context.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setTargetAtTime(0.0001, now, 0.25);
+    for (const node of nodes) node.stop(now + 1.2);
+  };
+}

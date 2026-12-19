@@ -301,6 +301,9 @@
 .stats-bar.empty { background: #2a3a3d; }
 .stats-chart-label { margin: 0.5rem 0 0.2rem; font-size: 0.85em; color: #9bb9c3; }
 .trial-dictation { margin: 10px 0; }
+.trial-number-field { display: flex; align-items: center; gap: 10px; }
+.trial-number .trial-dictation-input { width: 9em; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
+.trial-number-unit { font-size: 18px; color: var(--bone, #e8e0cc); }
 .trial-dictation-input { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 18px; color: inherit; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--gold); border-radius: 4px; }
 .trial-letters { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
 .trial-letters .trial-letter { min-width: 2.2em; padding: 4px 8px; text-align: center; }

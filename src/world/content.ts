@@ -16,7 +16,7 @@ export type WorldContent = {
     noticeBoards: Array<{ area: number; map: string; x: number; y: number; afterQuest?: string }>;
   };
   trial: Record<
-    "begin" | "listening" | "replay" | "slow" | "showText" | "hideText" | "undo" | "check" | "typed" | "foe" | "hearts" | "correct" | "wrong" | "rightOrder" | "rightAnswer" | "next" | "won" | "lost" | "reward" | "retry" | "leave",
+    "begin" | "listening" | "replay" | "slow" | "showText" | "hideText" | "undo" | "check" | "numberInput" | "typed" | "foe" | "hearts" | "correct" | "wrong" | "rightOrder" | "rightAnswer" | "next" | "won" | "lost" | "reward" | "retry" | "leave",
     string
   > & {
     prompts: Record<"heard" | "response" | "gap" | "notSaid" | "sequence" | "dictation", string>;
