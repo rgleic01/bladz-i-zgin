@@ -11,6 +11,18 @@ Update it after every step (and commit it with the work). Keep it short: replace
 - The content session never pushes to main (main deploys). Delete merged `content/*` branches.
 
 ## Current task
+Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
+from `content/area3-r<n>`. Decisions made in the brief (tell Rob): three maps (gosciniec, miasteczko, loch); riot frees
+Hanka but raises prices, quiet escape → trial by testimony; new formats `crier` (detail + crowd bed, voice `crier`) and
+`number` (type digits); haggling (content-defined price per reply); listen steps with `failFlags`.
+Code to build, in order (each before the round that needs it):
+- [ ] R2: formats `crier` + `number` (listening.ts validation, panel, number input, crowd bed, voice `crier` in voices.json)
+- [ ] R5: haggling (haggles.json loader, HaggleScene, Boruta's duel = haggle, quest step `haggle`)
+- [ ] R6: maps gosciniec + miasteczko (layouts.py), places table into the brief, mapAreas, atmosphere, music
+- [ ] R7: map loch, confiscation (save bump), `failFlags` on listen steps, Sroka in companions + party of 3, choice 3 effects
+- [ ] R1 in: waiting for the PR (readings + creatures)
+
+## Earlier task
 Pamięć I, the interlude after Area 2 (WORLD_PLAN §3.3). Brief: `docs/plans/polish-brief-pamiec1.md` (pushed 2026-12-19).
 - [x] brief written and pushed; test branch content/push-test deleted
 - [x] PR #1 merged (content/area2-pamiec1/: 6 NPCs, pm1-q1 + pm1-q2, memory.json). Plus the „We mgle” fix (a2-l-gist-002).
@@ -18,7 +30,7 @@ Pamięć I, the interlude after Area 2 (WORLD_PLAN §3.3). Brief: `docs/plans/po
       music `haven`, src/world/memory.ts; first kapliczka rest after `a2-gate-passed` → intro → title card → pamiec1;
       `pm1-done` → lullaby → outro → wake at the kapliczka (full HP). Quests start quietly there, text free. NPC `narration`.
 - [x] 34 lines voiced; headless check of entry and ending. Unreviewed Polish: all of content/area2-pamiec1/.
-- Next: Rob plays it (after the Area 2 gate). Then: Area 3 brief.
+- Next: Rob plays it (after the Area 2 gate).
 
 Round 1 of Rob's playtest notes (2026-12-18) is done: see git log. Word bank + dictionary live (save v10).
 
