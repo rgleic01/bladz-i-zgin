@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Cormorant+SC:wght@500;600&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;700&display=swap");
 
 :root {
   font-family: Nunito, system-ui, sans-serif;
@@ -721,3 +721,23 @@ body.world-mode .map-note {
   cursor: pointer;
 }
 .word-popup-star.banked { background: #e8a417; color: #10191c; }
+
+/* Full screen (F, or the ⛶ button): src/ui/fullscreen.ts. The game area fills what the header leaves. */
+.fullscreen-button {
+  padding: 2px 8px;
+  border: 1px solid #91b9c455;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.fullscreen-button:hover { color: var(--ink); border-color: #e8a417aa; }
+body.is-fullscreen #app { width: 100%; padding: 0 14px; }
+body.is-fullscreen .site-header { min-height: 48px; }
+body.is-fullscreen .brand { font-size: 24px; }
+body.is-fullscreen main { padding: 6px 0 0; }
+body.is-fullscreen footer { display: none; }
+body.is-fullscreen .map-frame { border-radius: 8px; }
+body.is-fullscreen #world-map { height: calc(100vh - 66px); }

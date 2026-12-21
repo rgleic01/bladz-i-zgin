@@ -10,6 +10,11 @@ Update it after every step (and commit it with the work). Keep it short: replace
   (validate, Polish sanity, tests), merges to main, then voices (`npm run audio`), wires up, commits, pushes.
 - The content session never pushes to main (main deploys). Delete merged `content/*` branches.
 
+## Done 2026-12-21 (Rob's two small asks)
+- Title screen restyled (Cinzel title, Cormorant subtitle/menu, pine silhouettes, embers, soft glow, vignette); the title
+  song tries to start on page load (`sound.tryAutoplay`): menu at once if the browser allows, else „Naciśnij…” as before.
+- Full screen: ⛶ in the header and F (`src/ui/fullscreen.ts`; the whole page, CSS body.is-fullscreen). Help row added.
+
 ## Current task
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
 from `content/area3-r<n>`. Decisions made in the brief (tell Rob): three maps (gosciniec, miasteczko, loch); riot frees

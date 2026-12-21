@@ -5,7 +5,7 @@ export type WorldContent = {
   /** Tiled map key → area (1–6). */
   mapAreas: Record<string, number>;
   player: { walkSheet: string };
-  labels: { exitLocked: string; shrineRest: string; exitUnbuilt: string };
+  labels: { exitLocked: string; shrineRest: string; exitUnbuilt: string; fullscreen: string; fullscreenExit: string };
   dialogue: Record<
     | "listen" | "replay" | "showText" | "hiddenText" | "toQuestions" | "next" | "close" | "glossary"
     | "correct" | "wrong" | "question" | "score" | "passed" | "failed" | "tryAgain" | "noVoice",
@@ -34,7 +34,7 @@ function load(raw: unknown): WorldContent {
   const data = raw as Partial<WorldContent>;
   if (typeof data.startMap !== "string" || !data.startMap) throw new Error("content/world.json: startMap is missing.");
   if (typeof data.player?.walkSheet !== "string") throw new Error("content/world.json: player.walkSheet is missing.");
-  for (const label of ["exitLocked", "shrineRest", "exitUnbuilt"] as const) {
+  for (const label of ["exitLocked", "shrineRest", "exitUnbuilt", "fullscreen", "fullscreenExit"] as const) {
     if (typeof data.labels?.[label] !== "string") throw new Error(`content/world.json: labels.${label} is missing.`);
   }
   if (!data.dialogue || !data.quests) throw new Error("content/world.json: dialogue and quests labels are missing.");

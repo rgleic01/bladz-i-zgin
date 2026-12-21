@@ -96,6 +96,19 @@ class SoundDirector {
     this.apply();
   }
 
+  /**
+   * Tries to start sound without a click (the title screen on page load). Browsers allow it only on
+   * sites the visitor plays often; elsewhere the context stays suspended until the first gesture.
+   */
+  async tryAutoplay(waitMs = 400): Promise<boolean> {
+    this.unlock();
+    const context = this.context;
+    if (!context) return false;
+    if (context.state === "running") return true;
+    await Promise.race([context.resume().catch(() => undefined), new Promise((resolve) => setTimeout(resolve, waitMs))]);
+    return (context.state as AudioContextState) === "running";
+  }
+
   private get want(): Want {
     const music = this.momentMusic ?? this.battleMusic;
     return music ? { music } : this.mapWant;

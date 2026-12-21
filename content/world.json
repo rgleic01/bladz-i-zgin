@@ -18,7 +18,9 @@
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",
     "shrineRest": "Odpoczywasz przy kapliczce. Wracają ci siły.",
-    "exitUnbuilt": "Za mgłą droga się urywa. Ta część świata jeszcze powstaje."
+    "exitUnbuilt": "Za mgłą droga się urywa. Ta część świata jeszcze powstaje.",
+    "fullscreen": "Pełny ekran (F)",
+    "fullscreenExit": "Zamknij pełny ekran (F)"
   },
   "dialogue": {
     "listen": "Posłuchaj…",

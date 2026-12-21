@@ -36,6 +36,7 @@ import { companionSetup } from "./battle/session";
 import { effectiveStats } from "./progression/stats";
 import { ensureRunSeed } from "./side/run";
 import { installSoundControls } from "./audio/soundControls";
+import { installFullscreen } from "./ui/fullscreen";
 import { playSfx } from "./audio/sfx";
 import { installWordPopup } from "./ui/wordPopup";
 import { installPlaytestNotes } from "./playtest/notesPanel";
@@ -425,6 +426,7 @@ const gameInstance = new Phaser.Game({
     StatsScene,
   ],
 });
+installFullscreen(() => gameInstance.scale.refresh());
 // Dev-only handle for debugging in the browser console and automated checks.
 if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = gameInstance;
 // Dev-only word mastery: `window.words` in the console; `?words` shows a live table.
