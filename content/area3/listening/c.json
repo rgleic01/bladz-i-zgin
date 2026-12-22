@@ -2502,18 +2502,18 @@
       "lines": [
         {
           "voice": "guard",
-          "text": "W lochu jest sześć cel.",
-          "en": "There are six cells in the jail."
+          "text": "W lochu są cztery cele.",
+          "en": "There are four cells in the jail."
         }
       ],
       "question": "How many cells are there in the jail?",
-      "answer": 6,
-      "unit": "cel",
-      "explanation": "„Sześć cel” (6); cel is the genitive plural of cela.",
-      "keyPhrase": "sześć cel",
+      "answer": 4,
+      "unit": "cele",
+      "explanation": "„Cztery cele” (4); after cztery the noun stays in the nominative plural (cele), unlike pięć/sześć cel.",
+      "keyPhrase": "cztery cele",
       "glossary": [
         {
-          "form": "cel",
+          "form": "cele",
           "base": "cela",
           "english": "cell"
         }

@@ -245,9 +245,11 @@ town (east, x 47)):
 
 ### Round 7: Loch, Sroka, the trial, Boruta's bargain (the jail map is built)
 **Places in the jail** (map `loch`, 32 × 17, stone, dark; under the town hall):
-- Cells along the south, behind iron bars on y 9, inside y 10–15: cell 1 x 2–6, **cell 2 (the player's) x 9–13**
-  (he wakes at (11, 12)), **cell 3 (Sroka's, the next cell) x 16–20**, cell 4 x 23–27. Beds at (2, 15) (13, 15) (20, 15)
-  (23, 15) (27, 15). The wall between cells 2 and 3 is x 14–15: eavesdropping spots on either side, (13, 12) or (16, 12).
+- Four cells along the south, behind iron bars on y 9, inside y 10–15: **cell 1 (Sroka's, the next cell) x 2–6**,
+  **cell 2 (the player's) x 9–13** (he wakes at (11, 12)), **cell 3 (the old woman's, Hanka; bank C's notSaid-012)
+  x 16–20**, cell 4 x 23–27. Beds at (2, 15) (13, 15) (20, 15)
+  (23, 15) (27, 15). The wall between cells 1 and 2 is x 7–8: talk through it at (9, 12) or (6, 12); the wall to cell 3 is
+  x 14–15, at (13, 12).
 - **Cell doors** are the middle bar of each front: (4, 9) (11, 9) (18, 9) (25, 9). They open through a quest's
   `scenery`: `{ "map": "loch", "x": 11, "y": 9, "goneAfter": "<step id>" }` removes the bars once that step is done.
 - Corridor y 7–8, x 1–30, candles at both ends. A barrel (12, 8).
