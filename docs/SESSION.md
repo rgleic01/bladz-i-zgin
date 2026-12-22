@@ -82,7 +82,7 @@ Code to build, in order (each before the round that needs it):
       „Ty jesteś stąd… choć sam o tym nie wiesz”.
 - [x] R4 merged (2026-12-22): listening bank C (60 items: court, jail, accusation), voiced (83 lines, 1462 total).
       Fixed a3-l-number-011 to four cells (the loch map); brief: Sroka in cell 1, the old woman (Hanka) in cell 3.
-      Open for Rob: who-015 „Pani” in court vs rougher „Wiesz ty” (content session's question).
+      who-015: Rob chose „Wiesz ty” (2026-12-22); line now „Wiesz ty, że… Jeszcze raz pytam: …”. Re-voiced.
 - [x] R2 + R3 merged (PRs #3, #4): listening banks A and B, 60 items each (5 crier + 5 number in each), voiced
       (167 lines). Fixed a3-l-gist-007 „dopiero ósmego” → „już ósmego” (the 8th is always after the first Monday).
 

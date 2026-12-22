@@ -1753,8 +1753,8 @@
       "lines": [
         {
           "voice": "man-deep",
-          "text": "Pani wie, że za fałszywe zeznanie grozi pręgierz? Proszę jeszcze raz: w środę czy w czwartek?",
-          "en": "You do know, madam, that false testimony means the pillory? Once more, please: Wednesday or Thursday?"
+          "text": "Wiesz ty, że za fałszywe zeznanie grozi pręgierz? Jeszcze raz pytam: w środę czy w czwartek?",
+          "en": "Do you know false testimony means the pillory? I'm asking once more: Wednesday or Thursday?"
         },
         {
           "voice": "woman",
@@ -1795,7 +1795,7 @@
       "difficulty": 3,
       "lang": "en",
       "reviewed": false,
-      "_note": "Same Wednesday/Thursday thread as gist-020. „Pani” for a townswoman in a medieval court is a modern touch; „Wiesz ty” would be rougher. Your call."
+      "_note": "Same Wednesday/Thursday thread as gist-020. Rob chose the rougher „Wiesz ty” over „Pani” (2026-12-22); „Proszę jeszcze raz” became „Jeszcze raz pytam” to match."
     },
     {
       "id": "a3-l-tone-007",
