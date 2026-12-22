@@ -1,0 +1,2780 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 3 listening bank A (B2−), 60 items: 7 gist, 7 detail, 6 heard, 5 response, 5 gap, 4 notSaid, 5 who, 3 tone, 4 sequence, 4 dictation, 5 crier, 5 number. Difficulty 15 × 1, 30 × 2, 15 × 3. 16 overheard items (2–3 voices).",
+    "Answer-language ramp: difficulty 1–2 items with a question (gist, detail, who, tone, notSaid, sequence) are in simple Polish; difficulty 3, crier and number are in English.",
+    "Consistent with the Round 1 readings: market on Tuesday and Friday; gates close when the torch is lit on the town hall tower; tolls (bundle 1, cow 2, wagon 4/6); scales checked on the first Monday; the jar fee (masters 4, journeymen 2, double after the 5th); Hanka's trial on Thursday at a quarter to nine; the plague came in February and left on a spring Saturday night; the sygnaturka silent for 25 years.",
+    "Story hints stay small: the crier loses words (crier-004, crier-005, notSaid-002); strangers blamed (gist-003, tone-002); the steward who „tylko liczy” (tone-003); Kasia looking for a husband who writes on bark (who-004); the old woman in the third cell (who-005)."
+  ],
+  "items": [
+    {
+      "id": "a3-l-gist-001",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Żniwa w tym roku późne, bo deszcz padał cały sierpień. Jak tak dalej pójdzie, żyto zgnije na polu.",
+          "en": "The harvest is late this year, because it rained all August. If it goes on like this, the rye will rot in the field."
+        }
+      ],
+      "question": "Czym martwi się kobieta?",
+      "options": [
+        "Że deszcz zniszczy zboże.",
+        "Że żniwa były za wcześnie.",
+        "Że nie ma ludzi do pracy.",
+        "Że żyto jest za drogie."
+      ],
+      "answer": "Że deszcz zniszczy zboże.",
+      "explanation": "„Jak tak dalej pójdzie, żyto zgnije na polu”: she fears the rain will ruin the crop. The harvest is late, not early.",
+      "keyPhrase": "żyto zgnije na polu",
+      "glossary": [
+        {
+          "form": "Żniwa",
+          "base": "żniwa",
+          "english": "harvest"
+        },
+        {
+          "form": "Jak tak dalej pójdzie",
+          "base": "jak tak dalej pójdzie",
+          "english": "if it goes on like this"
+        },
+        {
+          "form": "zgnije",
+          "base": "gnić / zgnić",
+          "english": "to rot"
+        }
+      ],
+      "tags": [
+        "fields",
+        "weather",
+        "work"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-002",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Słyszałeś? Wójt podniósł dziesięcinę. Teraz z każdych dziesięciu snopów jeden idzie dla kościoła i jeden dla zamku.",
+          "en": "Have you heard? The wójt has raised the tithe. Now out of every ten sheaves, one goes to the church and one to the castle."
+        },
+        {
+          "voice": "man",
+          "text": "Dwa z dziesięciu? To z czego mamy przeżyć zimę? Chyba z powietrza.",
+          "en": "Two out of ten? Then what are we supposed to live on through the winter? Thin air, I suppose."
+        }
+      ],
+      "question": "Co myśli drugi mężczyzna o nowej opłacie?",
+      "options": [
+        "Że zostanie im za mało, żeby przeżyć zimę.",
+        "Że to sprawiedliwe, bo zamek ich broni.",
+        "Że zapłaci ją dopiero po zimie.",
+        "Że wójt pomylił się w liczeniu."
+      ],
+      "answer": "Że zostanie im za mało, żeby przeżyć zimę.",
+      "explanation": "„Z czego mamy przeżyć zimę? Chyba z powietrza”: with two sheaves in ten taken, he thinks there won't be enough left to get through the winter.",
+      "keyPhrase": "z czego mamy przeżyć zimę",
+      "glossary": [
+        {
+          "form": "dziesięcinę",
+          "base": "dziesięcina",
+          "english": "tithe"
+        },
+        {
+          "form": "snopów",
+          "base": "snop",
+          "english": "sheaf"
+        },
+        {
+          "form": "przeżyć",
+          "base": "przeżywać / przeżyć",
+          "english": "to survive, get through"
+        }
+      ],
+      "tags": [
+        "fields",
+        "work",
+        "rumour"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "A tithe for the castle on top of the church's is the game's invention (a second levy), not a historical rule."
+    },
+    {
+      "id": "a3-l-gist-003",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Mówię ci, ten obcy na rynku pytał mnie, jak się mówi „sól”. Dorosły chłop, a nie wie, jak się mówi „sól”!",
+          "en": "I'm telling you, that stranger in the market asked me how you say „salt”. A grown man, and he doesn't know how to say „salt”!"
+        },
+        {
+          "voice": "old-woman",
+          "text": "Nie śmiej się. Mój dziadek przyjechał tu zza gór i przez rok też pytał o każde słowo.",
+          "en": "Don't laugh. My grandfather came here from beyond the mountains, and for a year he asked about every word too."
+        }
+      ],
+      "question": "Co chce powiedzieć starsza kobieta?",
+      "options": [
+        "Że z obcego nie należy się śmiać.",
+        "Że obcy na pewno kłamie.",
+        "Że jej dziadek handlował solą.",
+        "Że obcy powinien wrócić w góry."
+      ],
+      "answer": "Że z obcego nie należy się śmiać.",
+      "explanation": "„Nie śmiej się”: the old woman remembers her grandfather asking about every word, so she thinks the stranger deserves patience, not mockery.",
+      "keyPhrase": "Nie śmiej się",
+      "glossary": [
+        {
+          "form": "Dorosły chłop",
+          "base": "dorosły chłop",
+          "english": "grown man"
+        },
+        {
+          "form": "zza gór",
+          "base": "zza gór",
+          "english": "from beyond the mountains"
+        },
+        {
+          "form": "śmiej się",
+          "base": "śmiać się",
+          "english": "to laugh"
+        }
+      ],
+      "tags": [
+        "town",
+        "market",
+        "rumour",
+        "feelings"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-004",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Na gościńcu od tygodnia nie widziałem ani jednego wozu z zachodu. Kupcy wolą jechać naokoło, przez góry, choć to dwa dni dłużej. Wszyscy boją się mgły.",
+          "en": "I haven't seen a single wagon from the west on the high road for a week. The merchants prefer to go round, over the mountains, though it takes two days longer. Everyone's afraid of the mist."
+        }
+      ],
+      "question": "Dlaczego kupcy z zachodu nie jadą gościńcem?",
+      "options": [
+        "Bo boją się mgły i wolą dłuższą drogę.",
+        "Bo gościniec jest od tygodnia zamknięty.",
+        "Bo przez góry jest krócej.",
+        "Bo na gościńcu napadają zbóje."
+      ],
+      "answer": "Bo boją się mgły i wolą dłuższą drogę.",
+      "explanation": "They go „naokoło, przez góry, choć to dwa dni dłużej”, because „wszyscy boją się mgły”. The road isn't closed, and the mountain way is longer.",
+      "keyPhrase": "Wszyscy boją się mgły",
+      "glossary": [
+        {
+          "form": "naokoło",
+          "base": "naokoło",
+          "english": "the long way round"
+        },
+        {
+          "form": "dłużej",
+          "base": "długo",
+          "english": "longer"
+        }
+      ],
+      "tags": [
+        "road",
+        "trade",
+        "mist"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-005",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Straż zatrzymała mnie przy bramie, bo nie miałem przepustki. Czekałem trzy godziny, aż ktoś mnie rozpozna.",
+          "en": "The guards stopped me at the gate, because I didn't have a pass. I waited three hours for someone to recognise me."
+        },
+        {
+          "voice": "guard",
+          "text": "Takie są rozkazy. Od kiedy mgła podeszła pod mury, nikt obcy nie wejdzie, jeśli nikt z miasta za niego nie poręczy.",
+          "en": "Those are the orders. Since the mist came up to the walls, no stranger gets in unless someone from the town vouches for him."
+        }
+      ],
+      "question": "Why did the man have to wait at the gate?",
+      "options": [
+        "He needed someone from the town to vouch for him",
+        "The gate was shut because of the mist",
+        "He hadn't paid the toll for his wagon",
+        "The guard thought his pass was forged"
+      ],
+      "answer": "He needed someone from the town to vouch for him",
+      "explanation": "He waited „aż ktoś mnie rozpozna”, and the guard explains: no stranger gets in „jeśli nikt z miasta za niego nie poręczy”. He needed someone to vouch for him.",
+      "keyPhrase": "nikt z miasta za niego nie poręczy",
+      "glossary": [
+        {
+          "form": "zatrzymała",
+          "base": "zatrzymywać / zatrzymać",
+          "english": "to stop, detain"
+        },
+        {
+          "form": "przepustki",
+          "base": "przepustka",
+          "english": "pass, permit"
+        },
+        {
+          "form": "rozpozna",
+          "base": "rozpoznawać / rozpoznać",
+          "english": "to recognise"
+        },
+        {
+          "form": "poręczy",
+          "base": "poręczać / poręczyć",
+          "english": "to vouch"
+        }
+      ],
+      "tags": [
+        "town",
+        "danger",
+        "mist"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-006",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Sygnaturka milczy od roku zarazy, a ludzie się przyzwyczaili. Mnie to nie daje spać.",
+          "en": "The little bell has been silent since the plague year, and people have got used to it. It keeps me awake."
+        },
+        {
+          "voice": "old-man",
+          "text": "Dzwon, który nie dzwoni, to jak pies, który nie szczeka, kiedy obcy wchodzi na podwórze. Znaczy, że ktoś go uciszył albo że dobrze zna tego obcego.",
+          "en": "A bell that doesn't ring is like a dog that doesn't bark when a stranger walks into the yard. It means someone has silenced it, or that it knows the stranger well."
+        }
+      ],
+      "question": "What is the old man suggesting about the silent bell?",
+      "options": [
+        "Its silence is a warning sign, not just a fault",
+        "The town should keep a dog to guard the church",
+        "He can't sleep since the bell stopped waking him",
+        "A stranger stole the bell's clapper"
+      ],
+      "answer": "Its silence is a warning sign, not just a fault",
+      "explanation": "His comparison: a dog that doesn't bark has been silenced, or knows the intruder. To him the silence is a sign that something is wrong, not a broken bell.",
+      "keyPhrase": "ktoś go uciszył",
+      "glossary": [
+        {
+          "form": "przyzwyczaili",
+          "base": "przyzwyczajać się / przyzwyczaić się",
+          "english": "to get used to"
+        },
+        {
+          "form": "podwórze",
+          "base": "podwórze",
+          "english": "yard"
+        },
+        {
+          "form": "uciszył",
+          "base": "uciszać / uciszyć",
+          "english": "to silence"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-007",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Zważyłam w domu ten funt soli od solarza. Brakuje prawie ćwierci!",
+          "en": "I weighed that pound of salt from the salt merchant at home. Almost a quarter is missing!"
+        },
+        {
+          "voice": "man",
+          "text": "To idź do rajców. Oni sprawdzają wagi.",
+          "en": "Then go to the councillors. They check the scales."
+        },
+        {
+          "voice": "woman",
+          "text": "W pierwszy poniedziałek miesiąca, a dziś mamy dopiero ósmego. Do tego czasu on już dawno wyjedzie.",
+          "en": "On the first Monday of the month, and today's only the eighth. By then he'll be long gone."
+        }
+      ],
+      "question": "Dlaczego kobieta nie chce czekać na rajców?",
+      "options": [
+        "Bo solarz wyjedzie, zanim sprawdzą wagi.",
+        "Bo rajcy też oszukują.",
+        "Bo sól już się skończyła.",
+        "Bo nie wie, gdzie mieszkają rajcy."
+      ],
+      "answer": "Bo solarz wyjedzie, zanim sprawdzą wagi.",
+      "explanation": "The scales are checked „w pierwszy poniedziałek miesiąca” and it's only the eighth: „Do tego czasu on już dawno wyjedzie.” Waiting would be pointless.",
+      "keyPhrase": "on już dawno wyjedzie",
+      "glossary": [
+        {
+          "form": "Zważyłam",
+          "base": "ważyć / zważyć",
+          "english": "to weigh"
+        },
+        {
+          "form": "ćwierci",
+          "base": "ćwierć",
+          "english": "quarter"
+        },
+        {
+          "form": "rajców",
+          "base": "rajca",
+          "english": "town councillor"
+        },
+        {
+          "form": "wyjedzie",
+          "base": "wyjeżdżać / wyjechać",
+          "english": "to leave (by vehicle)"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "town"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-001",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Bochenek chleba kosztuje dziś dwa grosze, a wczoraj kosztował jeden. Wszystko przez deszcz.",
+          "en": "A loaf of bread costs two grosze today, and yesterday it cost one. All because of the rain."
+        }
+      ],
+      "question": "Ile kosztował chleb wczoraj?",
+      "options": [
+        "Jeden grosz.",
+        "Dwa grosze.",
+        "Trzy grosze.",
+        "Pół grosza."
+      ],
+      "answer": "Jeden grosz.",
+      "explanation": "„Wczoraj kosztował jeden” (grosz). Today it's two.",
+      "keyPhrase": "wczoraj kosztował jeden",
+      "glossary": [
+        {
+          "form": "Bochenek",
+          "base": "bochenek",
+          "english": "loaf"
+        },
+        {
+          "form": "kosztował",
+          "base": "kosztować",
+          "english": "to cost"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "food"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-002",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Mamo, kiedy jest targ?",
+          "en": "Mum, when is the market?"
+        },
+        {
+          "voice": "woman",
+          "text": "We wtorek i w piątek, synku. Dziś mamy środę, więc pójdziemy pojutrze.",
+          "en": "On Tuesday and Friday, son. Today's Wednesday, so we'll go the day after tomorrow."
+        }
+      ],
+      "question": "Kiedy pójdą na targ?",
+      "options": [
+        "W piątek.",
+        "We wtorek.",
+        "W środę.",
+        "W czwartek."
+      ],
+      "answer": "W piątek.",
+      "explanation": "Today is Wednesday and they'll go „pojutrze” (the day after tomorrow): Friday, which is a market day.",
+      "keyPhrase": "pójdziemy pojutrze",
+      "glossary": [
+        {
+          "form": "synku",
+          "base": "synek",
+          "english": "son, sonny"
+        },
+        {
+          "form": "pojutrze",
+          "base": "pojutrze",
+          "english": "the day after tomorrow"
+        }
+      ],
+      "tags": [
+        "market",
+        "time",
+        "family"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-003",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Bramę zamykamy, kiedy zapalą pochodnię na wieży ratusza. Dziś będzie to wcześniej niż zwykle, bo idzie mgła.",
+          "en": "We close the gate when they light the torch on the town hall tower. Today it'll be earlier than usual, because the mist is coming."
+        }
+      ],
+      "question": "Kiedy straż zamyka bramę?",
+      "options": [
+        "Kiedy zapalą pochodnię na wieży.",
+        "O północy, jak zawsze.",
+        "Kiedy mgła odejdzie.",
+        "Kiedy zadzwoni dzwon."
+      ],
+      "answer": "Kiedy zapalą pochodnię na wieży.",
+      "explanation": "„Bramę zamykamy, kiedy zapalą pochodnię na wieży ratusza.” Today it will just happen earlier, because of the mist.",
+      "keyPhrase": "kiedy zapalą pochodnię",
+      "glossary": [
+        {
+          "form": "zamykamy",
+          "base": "zamykać / zamknąć",
+          "english": "to close"
+        },
+        {
+          "form": "pochodnię",
+          "base": "pochodnia",
+          "english": "torch"
+        },
+        {
+          "form": "wieży",
+          "base": "wieża",
+          "english": "tower"
+        }
+      ],
+      "tags": [
+        "town",
+        "time",
+        "mist"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-004",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Ile chcesz za tego konia?",
+          "en": "How much do you want for this horse?"
+        },
+        {
+          "voice": "man-deep",
+          "text": "Czterdzieści groszy. Ale dla ciebie, sąsiedzie, trzydzieści pięć, jeśli zapłacisz od razu.",
+          "en": "Forty grosze. But for you, neighbour, thirty-five if you pay straight away."
+        }
+      ],
+      "question": "Ile zapłaci sąsiad, jeśli zapłaci od razu?",
+      "options": [
+        "Trzydzieści pięć groszy.",
+        "Czterdzieści groszy.",
+        "Trzydzieści groszy.",
+        "Czterdzieści pięć groszy."
+      ],
+      "answer": "Trzydzieści pięć groszy.",
+      "explanation": "The price is forty, but „trzydzieści pięć, jeśli zapłacisz od razu”.",
+      "keyPhrase": "trzydzieści pięć",
+      "glossary": [
+        {
+          "form": "sąsiedzie",
+          "base": "sąsiad",
+          "english": "neighbour"
+        },
+        {
+          "form": "od razu",
+          "base": "od razu",
+          "english": "straight away"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "animals"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-005",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mój syn wyjechał z wozem na jarmark w poniedziałek. Miał wrócić w czwartek, a dziś już sobota.",
+          "en": "My son left for the fair with the wagon on Monday. He was meant to be back on Thursday, and today's already Saturday."
+        }
+      ],
+      "question": "Ile dni spóźnia się syn?",
+      "options": [
+        "Dwa dni.",
+        "Trzy dni.",
+        "Pięć dni.",
+        "Jeden dzień."
+      ],
+      "answer": "Dwa dni.",
+      "explanation": "He was due back on Thursday („miał wrócić w czwartek”) and it's Saturday: he's two days late. Five days is how long he's been gone.",
+      "keyPhrase": "Miał wrócić w czwartek",
+      "glossary": [
+        {
+          "form": "wyjechał",
+          "base": "wyjeżdżać / wyjechać",
+          "english": "to leave (by vehicle)"
+        },
+        {
+          "form": "jarmark",
+          "base": "jarmark",
+          "english": "fair"
+        }
+      ],
+      "tags": [
+        "family",
+        "road",
+        "time"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-006",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Pieszy z tobołkiem płaci grosz, tak?",
+          "en": "Someone on foot with a bundle pays a grosz, right?"
+        },
+        {
+          "voice": "guard",
+          "text": "Tak, ale ty masz dwa tobołki i krowę. To będzie cztery grosze.",
+          "en": "Yes, but you've got two bundles and a cow. That'll be four grosze."
+        }
+      ],
+      "question": "Dlaczego mężczyzna zapłaci więcej niż grosz?",
+      "options": [
+        "Bo ma dwa tobołki i krowę.",
+        "Bo przyszedł po zmroku.",
+        "Bo nie jest z miasta.",
+        "Bo jest dzień targowy."
+      ],
+      "answer": "Bo ma dwa tobołki i krowę.",
+      "explanation": "The guard: „ty masz dwa tobołki i krowę”, so he pays for more than one bundle.",
+      "keyPhrase": "ty masz dwa tobołki i krowę",
+      "glossary": [
+        {
+          "form": "Pieszy",
+          "base": "pieszy",
+          "english": "person on foot"
+        },
+        {
+          "form": "tobołkiem",
+          "base": "tobołek",
+          "english": "bundle"
+        }
+      ],
+      "tags": [
+        "town",
+        "prices"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Matches the toll table (a3-r-notice-03): 1 per bundle, 2 per cow."
+    },
+    {
+      "id": "a3-l-detail-007",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Do rozstajów dojdziesz w godzinę, jeśli się nigdzie nie zatrzymasz. Stamtąd do miasta jeszcze dwie godziny wozem, a pieszo prawie trzy.",
+          "en": "You'll reach the crossroads in an hour if you don't stop anywhere. From there to the town it's another two hours by wagon, and nearly three on foot."
+        },
+        {
+          "voice": "man",
+          "text": "Wyjdziesz teraz, to przed zmrokiem będziesz pod bramą. Ale tylko jeśli nie wejdziesz po drodze do karczmy.",
+          "en": "Leave now and you'll be at the gate before dark. But only if you don't go into the inn on the way."
+        }
+      ],
+      "question": "On foot and without stopping, how long is the walk to the town?",
+      "options": [
+        "Almost four hours",
+        "Three hours",
+        "Two hours",
+        "Almost five hours"
+      ],
+      "answer": "Almost four hours",
+      "explanation": "An hour to the crossroads, then „pieszo prawie trzy” (nearly three hours on foot): almost four hours in all. Two hours is by wagon.",
+      "keyPhrase": "a pieszo prawie trzy",
+      "glossary": [
+        {
+          "form": "dojdziesz",
+          "base": "dochodzić / dojść",
+          "english": "to reach (on foot)"
+        },
+        {
+          "form": "zatrzymasz",
+          "base": "zatrzymywać się / zatrzymać się",
+          "english": "to stop"
+        },
+        {
+          "form": "pieszo",
+          "base": "pieszo",
+          "english": "on foot"
+        },
+        {
+          "form": "Wyjdziesz",
+          "base": "wychodzić / wyjść",
+          "english": "to set off, go out"
+        },
+        {
+          "form": "wejdziesz",
+          "base": "wchodzić / wejść",
+          "english": "to go in"
+        }
+      ],
+      "tags": [
+        "road",
+        "directions",
+        "time"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-001",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Sprzedam pięć worków żyta, tanio.",
+          "en": "I'll sell five sacks of rye, cheap."
+        }
+      ],
+      "options": [
+        "worków",
+        "worki",
+        "worek",
+        "wozów"
+      ],
+      "answer": "worków",
+      "explanation": "„Pięć worków”: from five up, the noun goes into the genitive plural. Worki follows dwa–cztery, worek is one; wozów means wagons.",
+      "keyPhrase": "pięć worków żyta",
+      "glossary": [
+        {
+          "form": "worków",
+          "base": "worek",
+          "english": "sack"
+        },
+        {
+          "form": "żyta",
+          "base": "żyto",
+          "english": "rye"
+        },
+        {
+          "form": "tanio",
+          "base": "tanio",
+          "english": "cheap(ly)"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-002",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Kup mi na targu dwie kury i jajka.",
+          "en": "Buy me two hens and some eggs at the market."
+        }
+      ],
+      "options": [
+        "dwie",
+        "dwa",
+        "dwóch",
+        "trzy"
+      ],
+      "answer": "dwie",
+      "explanation": "„Dwie kury”: dwie is the form for feminine nouns (kura). Dwa is for masculine and neuter, dwóch for men.",
+      "keyPhrase": "dwie kury",
+      "glossary": [
+        {
+          "form": "kury",
+          "base": "kura",
+          "english": "hen"
+        },
+        {
+          "form": "jajka",
+          "base": "jajko",
+          "english": "egg"
+        }
+      ],
+      "tags": [
+        "market",
+        "food",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-003",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Wszedł przez bramę o świcie, a wyszedł dopiero po zmroku.",
+          "en": "He came in through the gate at dawn, and only went out after dark."
+        }
+      ],
+      "options": [
+        "Wszedł",
+        "Zszedł",
+        "Przeszedł",
+        "Doszedł"
+      ],
+      "answer": "Wszedł",
+      "explanation": "„Wszedł przez bramę”: wejść = to go in. The others have other prefixes: zszedł (came down), przeszedł (went across), doszedł (reached).",
+      "keyPhrase": "Wszedł przez bramę",
+      "glossary": [
+        {
+          "form": "Wszedł",
+          "base": "wchodzić / wejść",
+          "english": "to go in"
+        },
+        {
+          "form": "o świcie",
+          "base": "świt",
+          "english": "at dawn"
+        },
+        {
+          "form": "wyszedł",
+          "base": "wychodzić / wyjść",
+          "english": "to go out"
+        }
+      ],
+      "tags": [
+        "town",
+        "time"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-004",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Dwudziestu dwóch kupców przyjechało na jarmark, a wyjechało tylko dwudziestu.",
+          "en": "Twenty-two merchants came to the fair, and only twenty left."
+        }
+      ],
+      "options": [
+        "dwudziestu dwóch",
+        "dwudziestu trzech",
+        "dwunastu",
+        "dwadzieścia dwa"
+      ],
+      "answer": "dwudziestu dwóch",
+      "explanation": "„Dwudziestu dwóch kupców”: for groups of men, numbers take this -u form, with the noun in the genitive and a singular verb (przyjechało). Dwadzieścia dwa would be for things.",
+      "keyPhrase": "Dwudziestu dwóch kupców",
+      "glossary": [
+        {
+          "form": "kupców",
+          "base": "kupiec",
+          "english": "merchant"
+        },
+        {
+          "form": "przyjechało",
+          "base": "przyjeżdżać / przyjechać",
+          "english": "to arrive"
+        },
+        {
+          "form": "wyjechało",
+          "base": "wyjeżdżać / wyjechać",
+          "english": "to leave"
+        }
+      ],
+      "tags": [
+        "market",
+        "numbers",
+        "trade"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-005",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Mgła doszła już do młyna. Jutro dojdzie pewnie aż pod mury.",
+          "en": "The mist has already reached the mill. Tomorrow it'll probably come right up to the walls."
+        }
+      ],
+      "options": [
+        "dojdzie",
+        "dojedzie",
+        "dojdę",
+        "wyjdzie"
+      ],
+      "answer": "dojdzie",
+      "explanation": "„Jutro dojdzie”: dojść, to reach (here, of the mist). Dojedzie is for vehicles, dojdę is I will reach, wyjdzie means will come out.",
+      "keyPhrase": "dojdzie pewnie aż pod mury",
+      "glossary": [
+        {
+          "form": "doszła",
+          "base": "dochodzić / dojść",
+          "english": "to reach"
+        },
+        {
+          "form": "młyna",
+          "base": "młyn",
+          "english": "mill"
+        },
+        {
+          "form": "pewnie",
+          "base": "pewnie",
+          "english": "probably"
+        },
+        {
+          "form": "mury",
+          "base": "mur",
+          "english": "(town) wall"
+        }
+      ],
+      "tags": [
+        "mist",
+        "fields",
+        "town"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-006",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Za kwadrans szósta mają przywieźć słoje, a przed szóstą trzeba je postawić w piwnicy.",
+          "en": "At a quarter to six they're to bring the jars, and before six they have to be put in the cellar."
+        }
+      ],
+      "options": [
+        "za kwadrans szósta",
+        "kwadrans po szóstej",
+        "za kwadrans siódma",
+        "wpół do szóstej"
+      ],
+      "answer": "za kwadrans szósta",
+      "explanation": "„Za kwadrans szósta” = a quarter to six (5:45). A quarter past six is „kwadrans po szóstej”, half past five „wpół do szóstej”.",
+      "keyPhrase": "Za kwadrans szósta",
+      "glossary": [
+        {
+          "form": "Za kwadrans szósta",
+          "base": "za kwadrans",
+          "english": "at a quarter to six"
+        },
+        {
+          "form": "przywieźć",
+          "base": "przywozić / przywieźć",
+          "english": "to bring (by vehicle)"
+        },
+        {
+          "form": "postawić",
+          "base": "stawiać / postawić",
+          "english": "to put, stand"
+        }
+      ],
+      "tags": [
+        "guild",
+        "time"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-001",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Czego szukasz, panie?",
+          "en": "What are you looking for, sir?"
+        }
+      ],
+      "options": [
+        "Szukam soli i chleba.",
+        "Szukałem cię wczoraj.",
+        "Tak, mam czas.",
+        "A ty czego szukasz?"
+      ],
+      "answer": "Szukam soli i chleba.",
+      "explanation": "„Czego szukasz?” asks what you want, so you name it. The others are in the past, answer a yes/no question, or ask back.",
+      "keyPhrase": "Czego szukasz",
+      "glossary": [
+        {
+          "form": "Czego szukasz",
+          "base": "szukać (+ gen.)",
+          "english": "what are you looking for"
+        }
+      ],
+      "tags": [
+        "market"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-002",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Zostajesz na noc? Mam jeszcze jedno wolne łóżko.",
+          "en": "Are you staying the night? I still have one free bed."
+        }
+      ],
+      "options": [
+        "Tak, zostanę do rana.",
+        "Spałem tu w zeszłym roku.",
+        "To łóżko jest bardzo duże.",
+        "A ty gdzie śpisz?"
+      ],
+      "answer": "Tak, zostanę do rana.",
+      "explanation": "She asks if you're staying the night, so you answer it. The others are about last year, the bed's size, or her.",
+      "keyPhrase": "Zostajesz na noc",
+      "glossary": [
+        {
+          "form": "Zostajesz",
+          "base": "zostawać / zostać",
+          "english": "to stay"
+        },
+        {
+          "form": "wolne",
+          "base": "wolny",
+          "english": "free"
+        }
+      ],
+      "tags": [
+        "town"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-003",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Skąd idziesz i po co przychodzisz do miasta?",
+          "en": "Where are you coming from, and why are you coming to town?"
+        }
+      ],
+      "options": [
+        "Od zachodu. Przyszedłem kupić lekarstwo dla przyjaciela.",
+        "Pójdę jutro rano na rynek.",
+        "Idę z bratem, bo sam się boję.",
+        "Do miasta jest stąd daleko?"
+      ],
+      "answer": "Od zachodu. Przyszedłem kupić lekarstwo dla przyjaciela.",
+      "explanation": "Two questions, skąd (where from) and po co (what for), and one reply answers both. The others talk about tomorrow, who you're with, or ask about the distance.",
+      "keyPhrase": "po co przychodzisz",
+      "glossary": [
+        {
+          "form": "Skąd",
+          "base": "skąd",
+          "english": "where from"
+        },
+        {
+          "form": "po co",
+          "base": "po co",
+          "english": "what for"
+        }
+      ],
+      "tags": [
+        "town",
+        "danger"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-004",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Za ten nóż chcę osiem groszy. Bierzesz czy nie?",
+          "en": "I want eight grosze for this knife. Will you take it or not?"
+        }
+      ],
+      "options": [
+        "Dam sześć, więcej nie mam.",
+        "Kupiłem nóż w zeszłym tygodniu.",
+        "Osiem groszy to dużo pieniędzy?",
+        "Weź go, jest twój."
+      ],
+      "answer": "Dam sześć, więcej nie mam.",
+      "explanation": "„Bierzesz czy nie?” calls for a decision; a counter-offer is the natural reply. „Weź go” would be the seller's line, not yours.",
+      "keyPhrase": "Bierzesz czy nie",
+      "glossary": [
+        {
+          "form": "Bierzesz",
+          "base": "brać / wziąć",
+          "english": "to take"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-005",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Gdybyś zobaczył mojego syna na gościńcu, powiedziałbyś mu, żeby wracał do domu?",
+          "en": "If you saw my son on the road, would you tell him to come home?"
+        }
+      ],
+      "options": [
+        "Powiem mu, jeśli go spotkam.",
+        "Powiedziałaś mu to już wczoraj.",
+        "Twój syn wrócił w zeszłym tygodniu?",
+        "Wróciłbym, gdybym mógł."
+      ],
+      "answer": "Powiem mu, jeśli go spotkam.",
+      "explanation": "A conditional request: if you see him, would you tell him? „Powiem mu, jeśli go spotkam” promises exactly that. The others talk about yesterday, ask back, or say what you would do yourself.",
+      "keyPhrase": "żeby wracał do domu",
+      "glossary": [
+        {
+          "form": "Gdybyś zobaczył",
+          "base": "gdyby / zobaczyć",
+          "english": "if you saw"
+        },
+        {
+          "form": "powiedziałbyś",
+          "base": "mówić / powiedzieć",
+          "english": "(you) would tell"
+        },
+        {
+          "form": "wracał",
+          "base": "wracać / wrócić",
+          "english": "to come back"
+        }
+      ],
+      "tags": [
+        "family",
+        "road"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-001",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Na rynku jest dziś dużo ludzi.",
+          "en": "There are a lot of people in the market square today."
+        }
+      ],
+      "options": [
+        "dużo",
+        "duży",
+        "dużą",
+        "duże"
+      ],
+      "answer": "dużo",
+      "gapText": "Na rynku jest dziś ___ ludzi.",
+      "explanation": "„Dużo ludzi”: dużo (a lot) takes the genitive. Duży, dużą, duże are forms of the adjective big.",
+      "keyPhrase": "dużo ludzi",
+      "glossary": [
+        {
+          "form": "rynku",
+          "base": "rynek",
+          "english": "market square"
+        },
+        {
+          "form": "ludzi",
+          "base": "ludzie",
+          "english": "people"
+        }
+      ],
+      "tags": [
+        "market",
+        "town"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-002",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Przyjechałem z dwoma wozami, a wyjadę z jednym.",
+          "en": "I came with two wagons, and I'll leave with one."
+        }
+      ],
+      "options": [
+        "dwoma",
+        "dwa",
+        "dwóch",
+        "dwiema"
+      ],
+      "answer": "dwoma",
+      "gapText": "Przyjechałem z ___ wozami, a wyjadę z jednym.",
+      "explanation": "„Z dwoma wozami”: z (with) takes the instrumental, and dwa becomes dwoma. Dwiema is the feminine instrumental.",
+      "keyPhrase": "z dwoma wozami",
+      "glossary": [
+        {
+          "form": "Przyjechałem",
+          "base": "przyjeżdżać / przyjechać",
+          "english": "to arrive"
+        },
+        {
+          "form": "wozami",
+          "base": "wóz",
+          "english": "wagon"
+        },
+        {
+          "form": "wyjadę",
+          "base": "wyjeżdżać / wyjechać",
+          "english": "to leave"
+        }
+      ],
+      "tags": [
+        "road",
+        "trade",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-003",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Do zamku idzie się stąd przez most, a potem trzeba obejść bagno.",
+          "en": "To get to the castle from here you cross the bridge, and then you have to go round the bog."
+        }
+      ],
+      "options": [
+        "obejść",
+        "przejść",
+        "wejść",
+        "odejść"
+      ],
+      "answer": "obejść",
+      "gapText": "Do zamku idzie się stąd przez most, a potem trzeba ___ bagno.",
+      "explanation": "„Obejść bagno”: ob- means round. Przejść would be to cross it, wejść to go into it, odejść to go away.",
+      "keyPhrase": "trzeba obejść bagno",
+      "glossary": [
+        {
+          "form": "most",
+          "base": "most",
+          "english": "bridge"
+        },
+        {
+          "form": "obejść",
+          "base": "obchodzić / obejść",
+          "english": "to go round"
+        },
+        {
+          "form": "bagno",
+          "base": "bagno",
+          "english": "bog"
+        }
+      ],
+      "tags": [
+        "road",
+        "directions"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-004",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Kto wyjdzie za mury po zmroku, zapłaci karę.",
+          "en": "Whoever goes outside the walls after dark will pay a fine."
+        }
+      ],
+      "options": [
+        "wyjdzie",
+        "wyjdę",
+        "wyszedł",
+        "wejdzie"
+      ],
+      "answer": "wyjdzie",
+      "gapText": "Kto ___ za mury po zmroku, zapłaci karę.",
+      "explanation": "„Kto wyjdzie”: third person, perfective future, matching „zapłaci”. Wyjdę is I, wyszedł is past, wejdzie means go in.",
+      "keyPhrase": "Kto wyjdzie za mury",
+      "glossary": [
+        {
+          "form": "wyjdzie",
+          "base": "wychodzić / wyjść",
+          "english": "to go out"
+        },
+        {
+          "form": "po zmroku",
+          "base": "zmrok",
+          "english": "after dark"
+        },
+        {
+          "form": "karę",
+          "base": "kara",
+          "english": "fine, punishment"
+        }
+      ],
+      "tags": [
+        "town",
+        "prices"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-005",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Gdyby sygnaturka zadzwoniła choć raz, cała parafia wyszłaby na ulice.",
+          "en": "If the little bell rang even once, the whole parish would pour out into the streets."
+        }
+      ],
+      "options": [
+        "wyszłaby",
+        "wyszedłby",
+        "wyjdzie",
+        "wychodziła"
+      ],
+      "answer": "wyszłaby",
+      "gapText": "Gdyby sygnaturka zadzwoniła choć raz, cała parafia ___ na ulice.",
+      "explanation": "„Wyszłaby”: conditional, feminine, to match parafia. Wyszedłby is masculine, wyjdzie a plain future, wychodziła the past.",
+      "keyPhrase": "cała parafia wyszłaby",
+      "glossary": [
+        {
+          "form": "sygnaturka",
+          "base": "sygnaturka",
+          "english": "small signal bell (on a church)"
+        },
+        {
+          "form": "zadzwoniła",
+          "base": "dzwonić / zadzwonić",
+          "english": "to ring"
+        },
+        {
+          "form": "parafia",
+          "base": "parafia",
+          "english": "parish"
+        },
+        {
+          "form": "wyszłaby",
+          "base": "wychodzić / wyjść",
+          "english": "(it) would go out"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-notSaid-001",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Na targu kupiłem chleb, ser i trochę soli. Mięsa nie było.",
+          "en": "At the market I bought bread, cheese and a little salt. There was no meat."
+        }
+      ],
+      "options": [
+        "Kupił chleb.",
+        "Kupił ser.",
+        "Kupił sól.",
+        "Kupił jajka."
+      ],
+      "answer": "Kupił jajka.",
+      "explanation": "He bought bread, cheese and salt. He never mentions eggs.",
+      "keyPhrase": "chleb, ser i trochę soli",
+      "glossary": [
+        {
+          "form": "kupiłem",
+          "base": "kupować / kupić",
+          "english": "to buy"
+        },
+        {
+          "form": "ser",
+          "base": "ser",
+          "english": "cheese"
+        },
+        {
+          "form": "Mięsa",
+          "base": "mięso",
+          "english": "meat"
+        }
+      ],
+      "tags": [
+        "market",
+        "food"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-notSaid-002",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Widziałeś, jak herold zgubił słowa? Stał na beczce i nagle zamilkł w pół zdania.",
+          "en": "Did you see the crier lose his words? He was standing on a barrel and suddenly went quiet mid-sentence."
+        },
+        {
+          "voice": "man-deep",
+          "text": "Widziałem. Ludzie zaczęli się śmiać, a potem ktoś krzyknął, że to przez obcych.",
+          "en": "I saw. People started laughing, and then someone shouted that it's because of the strangers."
+        }
+      ],
+      "options": [
+        "Herold stał na beczce.",
+        "Herold zamilkł w pół zdania.",
+        "Ktoś obwinił obcych.",
+        "Straż zabrała herolda."
+      ],
+      "answer": "Straż zabrała herolda.",
+      "explanation": "He stood on a barrel, went quiet mid-sentence, and someone blamed the strangers. Nobody says the guards took him away.",
+      "keyPhrase": "zamilkł w pół zdania",
+      "glossary": [
+        {
+          "form": "zgubił",
+          "base": "gubić / zgubić",
+          "english": "to lose"
+        },
+        {
+          "form": "beczce",
+          "base": "beczka",
+          "english": "barrel"
+        },
+        {
+          "form": "zamilkł",
+          "base": "milknąć / zamilknąć",
+          "english": "to fall silent"
+        },
+        {
+          "form": "w pół zdania",
+          "base": "w pół zdania",
+          "english": "mid-sentence"
+        }
+      ],
+      "tags": [
+        "crier",
+        "town",
+        "rumour"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-notSaid-003",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Wilk z rozstajów zagryzł w tym miesiącu trzy owce i psa pasterza. Pasterz mówi, że wilk był wielki jak cielę i miał ludzkie oczy.",
+          "en": "The wolf from the crossroads has killed three sheep and the shepherd's dog this month. The shepherd says the wolf was as big as a calf and had human eyes."
+        }
+      ],
+      "options": [
+        "Wilk zagryzł trzy owce.",
+        "Wilk zagryzł psa pasterza.",
+        "Wilk miał ludzkie oczy.",
+        "Wilk zaatakował pasterza."
+      ],
+      "answer": "Wilk zaatakował pasterza.",
+      "explanation": "Three sheep, the shepherd's dog, human eyes: all said. Nothing says it attacked the shepherd himself.",
+      "keyPhrase": "zagryzł w tym miesiącu trzy owce",
+      "glossary": [
+        {
+          "form": "zagryzł",
+          "base": "zagryzać / zagryźć",
+          "english": "to kill (by biting)"
+        },
+        {
+          "form": "pasterza",
+          "base": "pasterz",
+          "english": "shepherd"
+        },
+        {
+          "form": "cielę",
+          "base": "cielę",
+          "english": "calf"
+        }
+      ],
+      "tags": [
+        "road",
+        "animals",
+        "rumour",
+        "danger"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-notSaid-004",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Cech znowu przypomina o opłacie za słoje. Mistrzowie płacą po cztery grosze, a czeladnicy po dwa.",
+          "en": "The guild is reminding everyone about the jar fee again. Masters pay four grosze each, and journeymen two."
+        },
+        {
+          "voice": "man-gruff",
+          "text": "A kto nie zapłaci do piątego, płaci podwójnie. I nikt nie pyta, po co zamkowi tyle pustych słoi.",
+          "en": "And whoever doesn't pay by the fifth pays double. And nobody asks what the castle wants with so many empty jars."
+        }
+      ],
+      "options": [
+        "Masters pay four grosze",
+        "Late payers pay double",
+        "Nobody asks why the castle wants the jars",
+        "Apprentices pay one grosz"
+      ],
+      "answer": "Apprentices pay one grosz",
+      "explanation": "Masters pay four, late payers double, and nobody asks about the jars. Apprentices aren't mentioned (in the guild notice they pay nothing).",
+      "keyPhrase": "Mistrzowie płacą po cztery grosze",
+      "glossary": [
+        {
+          "form": "opłacie",
+          "base": "opłata",
+          "english": "fee"
+        },
+        {
+          "form": "czeladnicy",
+          "base": "czeladnik",
+          "english": "journeyman"
+        },
+        {
+          "form": "podwójnie",
+          "base": "podwójnie",
+          "english": "double"
+        },
+        {
+          "form": "pustych",
+          "base": "pusty",
+          "english": "empty"
+        }
+      ],
+      "tags": [
+        "guild",
+        "prices",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-who-001",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Tato, kup mi tego drewnianego konika! Proszę! Będę grzeczny cały tydzień.",
+          "en": "Dad, buy me that wooden horse! Please! I'll be good all week."
+        }
+      ],
+      "question": "Kto mówi?",
+      "options": [
+        "Dziecko, które prosi ojca o zabawkę.",
+        "Kupiec, który sprzedaje konie.",
+        "Ojciec, który kupuje dziecku prezent.",
+        "Chłopiec, który sprzedaje zabawki."
+      ],
+      "answer": "Dziecko, które prosi ojca o zabawkę.",
+      "explanation": "„Tato, kup mi…” and „Będę grzeczny”: a child asking his father for a toy.",
+      "keyPhrase": "kup mi tego drewnianego konika",
+      "glossary": [
+        {
+          "form": "konika",
+          "base": "konik",
+          "english": "little horse"
+        },
+        {
+          "form": "grzeczny",
+          "base": "grzeczny",
+          "english": "good, well-behaved"
+        }
+      ],
+      "tags": [
+        "market",
+        "family"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "A small echo of the wooden horse in Pamięć I."
+    },
+    {
+      "id": "a3-l-who-002",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Ręce za plecy i nie ruszaj się. Masz przy sobie nóż?",
+          "en": "Hands behind your back and don't move. Have you got a knife on you?"
+        },
+        {
+          "voice": "woman",
+          "text": "Ja? Ja tylko sprzedaję jajka! Puśćcie mnie, dzieci czekają w domu!",
+          "en": "Me? I only sell eggs! Let me go, my children are waiting at home!"
+        }
+      ],
+      "question": "Kim jest mężczyzna?",
+      "options": [
+        "Strażnikiem, który zatrzymuje kobietę.",
+        "Złodziejem, który okrada kobietę.",
+        "Mężem, który kłóci się z żoną.",
+        "Kupcem, który kupuje jajka."
+      ],
+      "answer": "Strażnikiem, który zatrzymuje kobietę.",
+      "explanation": "„Ręce za plecy i nie ruszaj się” is an order from a guard making an arrest; she protests she only sells eggs.",
+      "keyPhrase": "Ręce za plecy",
+      "glossary": [
+        {
+          "form": "Ręce za plecy",
+          "base": "ręce za plecy",
+          "english": "hands behind your back"
+        },
+        {
+          "form": "nie ruszaj się",
+          "base": "ruszać się / ruszyć się",
+          "english": "to move"
+        },
+        {
+          "form": "Puśćcie",
+          "base": "puszczać / puścić",
+          "english": "to let go"
+        }
+      ],
+      "tags": [
+        "town",
+        "jail",
+        "market"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-who-003",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Proszę księdza, zgrzeszyłem. Oszukałem na wadze kobietę z dzieckiem.",
+          "en": "Father, I have sinned. I cheated a woman with a child on the scales."
+        },
+        {
+          "voice": "old-man",
+          "text": "Oddasz jej to, co zabrałeś, i jeszcze raz tyle. Wtedy Bóg ci wybaczy.",
+          "en": "You'll give her back what you took, and the same again. Then God will forgive you."
+        }
+      ],
+      "question": "Gdzie odbywa się ta rozmowa?",
+      "options": [
+        "W kościele, przy spowiedzi.",
+        "Na rynku, przy wadze.",
+        "W ratuszu, w sądzie.",
+        "W karczmie, przy piwie."
+      ],
+      "answer": "W kościele, przy spowiedzi.",
+      "explanation": "„Proszę księdza, zgrzeszyłem” and „Bóg ci wybaczy”: a confession to a priest.",
+      "keyPhrase": "Proszę księdza, zgrzeszyłem",
+      "glossary": [
+        {
+          "form": "zgrzeszyłem",
+          "base": "grzeszyć / zgrzeszyć",
+          "english": "to sin"
+        },
+        {
+          "form": "Oszukałem",
+          "base": "oszukiwać / oszukać",
+          "english": "to cheat"
+        },
+        {
+          "form": "wybaczy",
+          "base": "wybaczać / wybaczyć",
+          "english": "to forgive"
+        }
+      ],
+      "tags": [
+        "faith",
+        "market"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-who-004",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Przyjechałam aż zza bagien, trzy dni drogi. Szukam męża. Wysoki, nic nie mówi.",
+          "en": "I've come all the way from beyond the marshes, three days' journey. I'm looking for my husband. Tall, says nothing."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Nic nie mówi? Kochana, tu każdy coś mówi, aż za dużo. Ale był tu wczoraj taki jeden, co tylko pisał na korze.",
+          "en": "Says nothing? My dear, here everybody says something, too much if anything. But there was one here yesterday who only wrote on bark."
+        }
+      ],
+      "question": "Who is the younger woman?",
+      "options": [
+        "A wife looking for her husband, who has lost his voice",
+        "A widow from the town hoping to marry again",
+        "A merchant's wife waiting for a wagon",
+        "A mother looking for her lost son"
+      ],
+      "answer": "A wife looking for her husband, who has lost his voice",
+      "explanation": "She has travelled three days looking for her husband, who „nic nie mówi”; the old woman saw a man who only writes on bark. A wife looking for a husband who can't speak.",
+      "keyPhrase": "Szukam męża",
+      "glossary": [
+        {
+          "form": "Przyjechałam",
+          "base": "przyjeżdżać / przyjechać",
+          "english": "to arrive, come"
+        },
+        {
+          "form": "Kochana",
+          "base": "kochany",
+          "english": "dear"
+        },
+        {
+          "form": "aż za dużo",
+          "base": "aż za dużo",
+          "english": "more than enough"
+        },
+        {
+          "form": "korze",
+          "base": "kora",
+          "english": "bark"
+        }
+      ],
+      "tags": [
+        "town",
+        "family",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "This is Kasia looking for Jan, unnamed; it doesn't depend on Choice 2 (whether Jan's voice came back he still doesn't speak much). Drop it if it clashes with her arrival in Round 6."
+    },
+    {
+      "id": "a3-l-who-005",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Klucze do cel oddajesz mnie, a nie pisarzowi. I nikogo nie wpuszczasz po północy, choćby przyszedł sam wójt.",
+          "en": "You hand the cell keys to me, not to the clerk. And you let nobody in after midnight, even if the wójt himself comes."
+        },
+        {
+          "voice": "guard",
+          "text": "Tak jest. A ta stara z trzeciej celi? Prosi o wodę i świecę.",
+          "en": "Yes, sir. And the old woman in the third cell? She's asking for water and a candle."
+        },
+        {
+          "voice": "man-deep",
+          "text": "Wodę dostanie. Świecy nie, jeszcze nam loch podpali.",
+          "en": "She'll get water. No candle, she might set the jail on fire."
+        }
+      ],
+      "question": "Who is giving the orders?",
+      "options": [
+        "The jailer, to a guard",
+        "The wójt, to his clerk",
+        "A guard, to a prisoner",
+        "The priest, to the sexton"
+      ],
+      "answer": "The jailer, to a guard",
+      "explanation": "He controls the cell keys and decides what a prisoner gets; the guard answers „Tak jest”. The jailer, giving orders to a guard.",
+      "keyPhrase": "Klucze do cel oddajesz mnie",
+      "glossary": [
+        {
+          "form": "cel",
+          "base": "cela",
+          "english": "cell"
+        },
+        {
+          "form": "wpuszczasz",
+          "base": "wpuszczać / wpuścić",
+          "english": "to let in"
+        },
+        {
+          "form": "choćby",
+          "base": "choćby",
+          "english": "even if"
+        },
+        {
+          "form": "Tak jest",
+          "base": "tak jest",
+          "english": "yes, sir"
+        },
+        {
+          "form": "podpali",
+          "base": "podpalać / podpalić",
+          "english": "to set on fire"
+        }
+      ],
+      "tags": [
+        "jail",
+        "town"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "„Ta stara z trzeciej celi” is Babka Hanka, unnamed. Cell numbers are free for Round 7 to keep or change."
+    },
+    {
+      "id": "a3-l-tone-001",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Jasne, jasne, moja waga jest najuczciwsza w całym Kruczynie. Rajcy sami tak mówią. Proszę, połóż sól, tylko nie patrz tak na mnie.",
+          "en": "Sure, sure, my scales are the most honest in all of Kruczyn. The councillors say so themselves. Please, put the salt down, just don't look at me like that."
+        }
+      ],
+      "question": "Jak brzmi kupiec?",
+      "options": [
+        "Jakby coś ukrywał.",
+        "Jakby był z siebie dumny.",
+        "Jakby był bardzo zmęczony.",
+        "Jakby bał się rajców."
+      ],
+      "answer": "Jakby coś ukrywał.",
+      "explanation": "He protests too much and ends with „nie patrz tak na mnie”: he sounds like he's hiding something about his scales.",
+      "keyPhrase": "nie patrz tak na mnie",
+      "glossary": [
+        {
+          "form": "Jasne",
+          "base": "jasne",
+          "english": "sure, of course"
+        },
+        {
+          "form": "najuczciwsza",
+          "base": "uczciwy",
+          "english": "honest"
+        },
+        {
+          "form": "połóż",
+          "base": "kłaść / położyć",
+          "english": "to put down"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-tone-002",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Obcy? Ależ skąd, ja nic do obcych nie mam.",
+          "en": "Strangers? Oh no, I've got nothing against strangers."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Tylko niech się trzymają z dala od mojej studni i od moich wnuków.",
+          "en": "Only they'd better keep away from my well and my grandchildren."
+        }
+      ],
+      "question": "Co naprawdę myśli kobieta o obcych?",
+      "options": [
+        "Nie ufa im, choć mówi, że nic do nich nie ma.",
+        "Lubi ich i chętnie im pomaga.",
+        "Boi się, że obcy zabiorą jej studnię.",
+        "Wcale jej nie obchodzą."
+      ],
+      "answer": "Nie ufa im, choć mówi, że nic do nich nie ma.",
+      "explanation": "She says she has nothing against them, then wants them kept away from her well and her grandchildren: she doesn't trust them.",
+      "keyPhrase": "niech się trzymają z dala",
+      "glossary": [
+        {
+          "form": "Ależ skąd",
+          "base": "ależ skąd",
+          "english": "not at all"
+        },
+        {
+          "form": "nic do obcych nie mam",
+          "base": "nie mieć nic do (+ gen.)",
+          "english": "to have nothing against"
+        },
+        {
+          "form": "z dala",
+          "base": "z dala",
+          "english": "away, at a distance"
+        },
+        {
+          "form": "wnuków",
+          "base": "wnuk",
+          "english": "grandchild"
+        }
+      ],
+      "tags": [
+        "town",
+        "rumour",
+        "feelings"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-tone-003",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Słyszałem, że zarządca znowu przyjechał po słoje.",
+          "en": "I heard the steward has come for the jars again."
+        },
+        {
+          "voice": "man-deep",
+          "text": "Zarządca, zarządca… Wszyscy krzyczą na zarządcę, jakby to on wymyślił słoje. On tylko liczy. Wiesz, kto naprawdę bierze? Ten, o którym nikt w tym mieście nie mówi głośno.",
+          "en": "The steward, the steward… Everyone shouts at the steward, as if he invented the jars. He only counts. You know who really takes them? The one nobody in this town speaks of out loud."
+        }
+      ],
+      "question": "What is the second man's attitude?",
+      "options": [
+        "Scornful of blaming the steward, and hinting at someone worse",
+        "Loyal: the steward is his friend",
+        "Afraid that the steward will overhear them",
+        "Angry that the steward comes so often"
+      ],
+      "answer": "Scornful of blaming the steward, and hinting at someone worse",
+      "explanation": "He's scornful of blaming the steward („On tylko liczy”) and drops a hint: the real taker is someone nobody names aloud.",
+      "keyPhrase": "Ten, o którym nikt w tym mieście nie mówi głośno",
+      "glossary": [
+        {
+          "form": "zarządca",
+          "base": "zarządca",
+          "english": "steward"
+        },
+        {
+          "form": "wymyślił",
+          "base": "wymyślać / wymyślić",
+          "english": "to invent, think up"
+        },
+        {
+          "form": "głośno",
+          "base": "głośno",
+          "english": "out loud"
+        }
+      ],
+      "tags": [
+        "guild",
+        "town",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Red herring with a crack, matching the ledger: the steward „tylko liczy”."
+    },
+    {
+      "id": "a3-l-sequence-001",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Rano poszłam do piekarza. Potem kupiłam jajka na rynku, a na końcu przyniosłam wodę ze studni.",
+          "en": "In the morning I went to the baker's. Then I bought eggs in the market, and last I brought water from the well."
+        }
+      ],
+      "options": [
+        "Poszła do piekarza.",
+        "Kupiła jajka.",
+        "Przyniosła wodę."
+      ],
+      "explanation": "„Rano poszłam do piekarza. Potem kupiłam jajka… a na końcu przyniosłam wodę.”",
+      "keyPhrase": "Rano poszłam do piekarza",
+      "glossary": [
+        {
+          "form": "piekarza",
+          "base": "piekarz",
+          "english": "baker"
+        },
+        {
+          "form": "przyniosłam",
+          "base": "przynosić / przynieść",
+          "english": "to bring"
+        }
+      ],
+      "tags": [
+        "town",
+        "food"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-sequence-002",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Najpierw pokaż, co masz na wozie. Potem zapłacisz myto.",
+          "en": "First show me what you've got on the wagon. Then you'll pay the toll."
+        },
+        {
+          "voice": "man",
+          "text": "A potem mogę wjechać?",
+          "en": "And then I can drive in?"
+        },
+        {
+          "voice": "guard",
+          "text": "Potem zapiszę twoje imię. Dopiero wtedy wjedziesz.",
+          "en": "Then I'll write down your name. Only then will you drive in."
+        }
+      ],
+      "options": [
+        "Pokaże, co ma na wozie.",
+        "Zapłaci myto.",
+        "Strażnik zapisze jego imię.",
+        "Wjedzie do miasta."
+      ],
+      "explanation": "Show the wagon, pay the toll, the guard writes down his name, and only then („dopiero wtedy”) he drives in.",
+      "keyPhrase": "Najpierw pokaż, co masz na wozie",
+      "glossary": [
+        {
+          "form": "pokaż",
+          "base": "pokazywać / pokazać",
+          "english": "to show"
+        },
+        {
+          "form": "myto",
+          "base": "myto",
+          "english": "toll"
+        },
+        {
+          "form": "wjechać",
+          "base": "wjeżdżać / wjechać",
+          "english": "to drive in"
+        },
+        {
+          "form": "zapiszę",
+          "base": "zapisywać / zapisać",
+          "english": "to write down"
+        }
+      ],
+      "tags": [
+        "town",
+        "prices",
+        "road"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-sequence-003",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Najpierw mgła przyszła na łąki przy rzece. Tydzień później zakryła pola za młynem. A wczoraj widziałem ją już przy szubienicy na rozstajach.",
+          "en": "First the mist came to the meadows by the river. A week later it covered the fields beyond the mill. And yesterday I saw it already by the gallows at the crossroads."
+        }
+      ],
+      "options": [
+        "Mgła przyszła na łąki.",
+        "Mgła zakryła pola.",
+        "Mgła była przy szubienicy."
+      ],
+      "explanation": "Meadows first („najpierw”), the fields a week later, and the gallows at the crossroads yesterday.",
+      "keyPhrase": "Najpierw mgła przyszła na łąki",
+      "glossary": [
+        {
+          "form": "łąki",
+          "base": "łąka",
+          "english": "meadow"
+        },
+        {
+          "form": "zakryła",
+          "base": "zakrywać / zakryć",
+          "english": "to cover"
+        },
+        {
+          "form": "szubienicy",
+          "base": "szubienica",
+          "english": "gallows"
+        }
+      ],
+      "tags": [
+        "mist",
+        "fields",
+        "road"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-sequence-004",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Dałam mu pięć groszy za sól, a on wydał mi resztę fałszywą monetą.",
+          "en": "I gave him five grosze for the salt, and he gave me my change in a false coin."
+        },
+        {
+          "voice": "man",
+          "text": "I co, poszłaś do rajców?",
+          "en": "And what, you went to the councillors?"
+        },
+        {
+          "voice": "woman",
+          "text": "Nie od razu. Najpierw wróciłam do niego, a dopiero jak mnie wyśmiał, poszłam do ratusza.",
+          "en": "Not straight away. First I went back to him, and only when he laughed at me did I go to the town hall."
+        }
+      ],
+      "options": [
+        "She paid five grosze for salt",
+        "She got her change in a false coin",
+        "She went back to the seller",
+        "She went to the town hall"
+      ],
+      "explanation": "She paid, got a false coin, went back to the seller („najpierw wróciłam do niego”), and only then went to the town hall.",
+      "keyPhrase": "Najpierw wróciłam do niego",
+      "glossary": [
+        {
+          "form": "wydał mi resztę",
+          "base": "wydawać / wydać resztę",
+          "english": "to give change"
+        },
+        {
+          "form": "fałszywą monetą",
+          "base": "fałszywa moneta",
+          "english": "false coin"
+        },
+        {
+          "form": "wyśmiał",
+          "base": "wyśmiewać / wyśmiać",
+          "english": "to laugh at"
+        },
+        {
+          "form": "ratusza",
+          "base": "ratusz",
+          "english": "town hall"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "court"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-dictation-001",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Targ jest we wtorek i w piątek.",
+          "en": "The market is on Tuesday and Friday."
+        }
+      ],
+      "answer": "Targ jest we wtorek i w piątek.",
+      "accept": [],
+      "explanation": "„We wtorek” (we before w-), „w piątek” with ą.",
+      "keyPhrase": "we wtorek",
+      "glossary": [
+        {
+          "form": "Targ",
+          "base": "targ",
+          "english": "market"
+        }
+      ],
+      "tags": [
+        "market",
+        "time"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-dictation-002",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Po zmroku nikt nie wychodzi za mury.",
+          "en": "After dark nobody goes outside the walls."
+        }
+      ],
+      "answer": "Po zmroku nikt nie wychodzi za mury.",
+      "accept": [],
+      "explanation": "„Zmroku” with a plain o (not ó), „wychodzi” with ch, and „za mury” as two words.",
+      "keyPhrase": "za mury",
+      "glossary": [
+        {
+          "form": "zmroku",
+          "base": "zmrok",
+          "english": "dusk"
+        },
+        {
+          "form": "wychodzi",
+          "base": "wychodzić / wyjść",
+          "english": "to go out"
+        },
+        {
+          "form": "mury",
+          "base": "mur",
+          "english": "(town) wall"
+        }
+      ],
+      "tags": [
+        "town"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-dictation-003",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Za trzy funty soli zapłaciłam piętnaście groszy.",
+          "en": "For three pounds of salt I paid fifteen grosze."
+        }
+      ],
+      "answer": "Za trzy funty soli zapłaciłam piętnaście groszy.",
+      "accept": [],
+      "explanation": "„Trzy funty” (nominative plural after trzy), „piętnaście groszy” (genitive after numbers from five). Piętnaście has ę, then -naście.",
+      "keyPhrase": "piętnaście groszy",
+      "glossary": [
+        {
+          "form": "funty",
+          "base": "funt",
+          "english": "pound"
+        },
+        {
+          "form": "zapłaciłam",
+          "base": "płacić / zapłacić",
+          "english": "to pay"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-dictation-004",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Sygnaturka milczy od dwudziestu pięciu lat.",
+          "en": "The little bell has been silent for twenty-five years."
+        }
+      ],
+      "answer": "Sygnaturka milczy od dwudziestu pięciu lat.",
+      "accept": [],
+      "explanation": "„Od dwudziestu pięciu lat”: od takes the genitive, and numbers go into the -u form. Lat is the genitive plural of rok in counting.",
+      "keyPhrase": "od dwudziestu pięciu lat",
+      "glossary": [
+        {
+          "form": "Sygnaturka",
+          "base": "sygnaturka",
+          "english": "small signal bell (on a church)"
+        },
+        {
+          "form": "milczy",
+          "base": "milczeć",
+          "english": "to be silent"
+        }
+      ],
+      "tags": [
+        "faith",
+        "time",
+        "numbers"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-crier-001",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie, słuchajcie! Rada miasta ogłasza, że jarmark świętego Michała zaczyna się w przyszły poniedziałek i trwa cały tydzień. Kupcy, którzy chcą dostać miejsce na rynku, zapisują się w ratuszu najpóźniej dwa dni przed jarmarkiem. Kto się spóźni, stanie za bramą, na przedmieściu.",
+          "en": "Hear ye, hear ye! The town council announces that the Michaelmas fair begins next Monday and lasts the whole week. Merchants who want a place in the market square must sign up at the town hall no later than two days before the fair. Whoever is late will stand outside the gate, in the suburb."
+        }
+      ],
+      "question": "What is the last day merchants can sign up for a place in the market?",
+      "options": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Thursday"
+      ],
+      "answer": "Saturday",
+      "explanation": "The fair starts on Monday; „najpóźniej dwa dni przed jarmarkiem” means Saturday at the latest.",
+      "keyPhrase": "najpóźniej dwa dni przed jarmarkiem",
+      "glossary": [
+        {
+          "form": "Słuchajcie",
+          "base": "słuchać",
+          "english": "listen (all of you)"
+        },
+        {
+          "form": "ogłasza",
+          "base": "ogłaszać / ogłosić",
+          "english": "to announce"
+        },
+        {
+          "form": "najpóźniej",
+          "base": "najpóźniej",
+          "english": "at the latest"
+        },
+        {
+          "form": "przedmieściu",
+          "base": "przedmieście",
+          "english": "suburb (outside the walls)"
+        }
+      ],
+      "tags": [
+        "crier",
+        "market",
+        "time"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-crier-002",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Uwaga, uwaga! Od dziś funt soli na rynku kosztuje pięć groszy, a nie cztery. Kto sprzeda drożej, zapłaci karę. Dwadzieścia groszy za pierwszy raz, a za drugi dwa razy tyle.",
+          "en": "Attention, attention! From today a pound of salt in the market costs five grosze, not four. Whoever sells it dearer will pay a fine. Twenty grosze the first time, and twice as much the second."
+        }
+      ],
+      "question": "How much is the fine for a merchant caught a second time?",
+      "options": [
+        "Forty grosze",
+        "Twenty grosze",
+        "Twenty-five grosze",
+        "Ten grosze"
+      ],
+      "answer": "Forty grosze",
+      "explanation": "Twenty the first time, „a za drugi dwa razy tyle”: forty.",
+      "keyPhrase": "a za drugi dwa razy tyle",
+      "glossary": [
+        {
+          "form": "Uwaga",
+          "base": "uwaga",
+          "english": "attention"
+        },
+        {
+          "form": "drożej",
+          "base": "drogo",
+          "english": "more expensively, dearer"
+        },
+        {
+          "form": "karę",
+          "base": "kara",
+          "english": "fine"
+        },
+        {
+          "form": "dwa razy tyle",
+          "base": "dwa razy tyle",
+          "english": "twice as much"
+        }
+      ],
+      "tags": [
+        "crier",
+        "market",
+        "prices"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-crier-003",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Wczoraj ze stajni rzeźnika uciekł koń. Koń jest siwy, ma białą plamę na czole i brakuje mu podkowy na lewej przedniej nodze. Kto go znajdzie, dostanie od rzeźnika trzy grosze, a kto przyprowadzi go przed niedzielą, pięć.",
+          "en": "Hear ye! Yesterday a horse ran away from the butcher's stable. The horse is grey, has a white spot on its forehead and is missing a shoe on its left front leg. Whoever finds it gets three grosze from the butcher, and whoever brings it back before Sunday, five."
+        }
+      ],
+      "question": "Someone brings the horse back on Saturday. How much does he get?",
+      "options": [
+        "Five grosze",
+        "Three grosze",
+        "Eight grosze",
+        "Nothing until Sunday"
+      ],
+      "answer": "Five grosze",
+      "explanation": "Saturday is before Sunday, so the finder gets five grosze („przed niedzielą, pięć”), not three.",
+      "keyPhrase": "kto przyprowadzi go przed niedzielą, pięć",
+      "glossary": [
+        {
+          "form": "rzeźnika",
+          "base": "rzeźnik",
+          "english": "butcher"
+        },
+        {
+          "form": "siwy",
+          "base": "siwy",
+          "english": "grey"
+        },
+        {
+          "form": "plamę",
+          "base": "plama",
+          "english": "spot, patch"
+        },
+        {
+          "form": "podkowy",
+          "base": "podkowa",
+          "english": "horseshoe"
+        },
+        {
+          "form": "przyprowadzi",
+          "base": "przyprowadzać / przyprowadzić",
+          "english": "to bring back (leading)"
+        }
+      ],
+      "tags": [
+        "crier",
+        "animals",
+        "prices"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-crier-004",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Wszem i wobec! Sąd miejski ogłasza, że rozprawa przeciw akuszerce z puszczy odbędzie się w czwartek, za kwadrans dziewiąta. Kto widział oskarżoną w nocy z czwartku na piątek przed trzema tygodniami, ma się stawić w ratuszu godzinę wcześniej. A kto coś wie i nie przyjdzie, zapłaci… zapłaci…",
+          "en": "To all and sundry! The town court announces that the trial of the midwife from the forest will take place on Thursday, at a quarter to nine. Whoever saw the accused on the night from Thursday to Friday three weeks ago must appear at the town hall an hour earlier. And whoever knows something and does not come will pay… will pay…"
+        }
+      ],
+      "question": "When must the witnesses be at the town hall?",
+      "options": [
+        "At a quarter to eight",
+        "At a quarter to nine",
+        "At a quarter past eight",
+        "At a quarter to ten"
+      ],
+      "answer": "At a quarter to eight",
+      "explanation": "The trial is „za kwadrans dziewiąta” (8:45), and witnesses come „godzinę wcześniej”: at a quarter to eight.",
+      "keyPhrase": "godzinę wcześniej",
+      "glossary": [
+        {
+          "form": "Wszem i wobec",
+          "base": "wszem i wobec",
+          "english": "to all and sundry"
+        },
+        {
+          "form": "rozprawa",
+          "base": "rozprawa",
+          "english": "trial, hearing"
+        },
+        {
+          "form": "akuszerce",
+          "base": "akuszerka",
+          "english": "midwife"
+        },
+        {
+          "form": "stawić",
+          "base": "stawiać się / stawić się",
+          "english": "to appear (before a court)"
+        }
+      ],
+      "tags": [
+        "crier",
+        "court",
+        "time"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "The crier loses his words at the end (story beat 1); voice it trailing off. Times match the charge sheet (a3-r-notice-06)."
+    },
+    {
+      "id": "a3-l-crier-005",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie, słuchajcie! Dziś, w poniedziałek, rada postanowiła, że od pojutrza bramy będą zamykane godzinę wcześniej niż dotąd. Kto ma wóz na gościńcu, niech wraca przed… przed… Kto nie zdąży, temu nikt nie otworzy aż do rana.",
+          "en": "Hear ye, hear ye! Today, Monday, the council has decided that from the day after tomorrow the gates will be closed an hour earlier than before. Whoever has a wagon on the high road should come back before… before… Whoever doesn't make it, nobody will open for him until morning."
+        }
+      ],
+      "question": "From which day will the gates close earlier?",
+      "options": [
+        "Wednesday",
+        "Tuesday",
+        "Thursday",
+        "Monday"
+      ],
+      "answer": "Wednesday",
+      "explanation": "Today is Monday and the change starts „od pojutrza” (the day after tomorrow): Wednesday. The crier loses the word after „przed”.",
+      "keyPhrase": "od pojutrza",
+      "glossary": [
+        {
+          "form": "postanowiła",
+          "base": "postanawiać / postanowić",
+          "english": "to decide"
+        },
+        {
+          "form": "pojutrza",
+          "base": "pojutrze",
+          "english": "the day after tomorrow"
+        },
+        {
+          "form": "dotąd",
+          "base": "dotąd",
+          "english": "until now"
+        },
+        {
+          "form": "zdąży",
+          "base": "zdążać / zdążyć",
+          "english": "to make it in time"
+        }
+      ],
+      "tags": [
+        "crier",
+        "town",
+        "time",
+        "mist"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Lost words mid-announcement again; the TTS should pause at „przed… przed…”."
+    },
+    {
+      "id": "a3-l-number-001",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Dwa bochenki chleba kosztują cztery grosze.",
+          "en": "Two loaves of bread cost four grosze."
+        }
+      ],
+      "question": "How much do two loaves of bread cost?",
+      "answer": 4,
+      "unit": "grosze",
+      "explanation": "„Cztery grosze”: four. Watch dwa (2) at the start.",
+      "keyPhrase": "cztery grosze",
+      "glossary": [
+        {
+          "form": "bochenki",
+          "base": "bochenek",
+          "english": "loaf"
+        },
+        {
+          "form": "kosztują",
+          "base": "kosztować",
+          "english": "to cost"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-number-002",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Za wóz z jednym koniem płacisz cztery grosze, a z dwoma sześć.",
+          "en": "For a wagon with one horse you pay four grosze, and with two, six."
+        }
+      ],
+      "question": "What is the toll for a wagon with two horses?",
+      "answer": 6,
+      "unit": "groszy",
+      "explanation": "„Z dwoma sześć”: a two-horse wagon pays six. Four is for one horse.",
+      "keyPhrase": "a z dwoma sześć",
+      "glossary": [
+        {
+          "form": "wóz",
+          "base": "wóz",
+          "english": "wagon"
+        },
+        {
+          "form": "płacisz",
+          "base": "płacić",
+          "english": "to pay"
+        }
+      ],
+      "tags": [
+        "town",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-number-003",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Jaja sprzedaję kopami. Kopa to sześćdziesiąt sztuk, ale dla ciebie dorzucę jeszcze pięć.",
+          "en": "I sell eggs by the threescore. A threescore is sixty, but for you I'll throw in five more."
+        }
+      ],
+      "question": "How many eggs do you get?",
+      "answer": 65,
+      "unit": "jaj",
+      "explanation": "„Sześćdziesiąt” (60) plus „dorzucę jeszcze pięć”: 65. Trap: sześćdziesiąt (60) vs szesnaście (16).",
+      "keyPhrase": "dorzucę jeszcze pięć",
+      "glossary": [
+        {
+          "form": "kopami",
+          "base": "kopa",
+          "english": "threescore, sixty"
+        },
+        {
+          "form": "sztuk",
+          "base": "sztuka",
+          "english": "piece, item"
+        },
+        {
+          "form": "dorzucę",
+          "base": "dorzucać / dorzucić",
+          "english": "to throw in (extra)"
+        }
+      ],
+      "tags": [
+        "market",
+        "food",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-number-004",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Zaraza przyszła do miasta piętnastego lutego, a odeszła dopiero wiosną, w nocy z soboty na niedzielę.",
+          "en": "The plague came to the town on the fifteenth of February, and only left in spring, on the night from Saturday to Sunday."
+        }
+      ],
+      "question": "On what day of February did the plague come to the town?",
+      "answer": 15,
+      "explanation": "„Piętnastego lutego”: the ordinal in the genitive, as dates are said. Trap: piętnastego (15th) vs pięćdziesiąt (50), or piątego (5th).",
+      "keyPhrase": "piętnastego lutego",
+      "glossary": [
+        {
+          "form": "Zaraza",
+          "base": "zaraza",
+          "english": "plague"
+        },
+        {
+          "form": "piętnastego",
+          "base": "piętnasty",
+          "english": "fifteenth"
+        },
+        {
+          "form": "odeszła",
+          "base": "odchodzić / odejść",
+          "english": "to go away"
+        }
+      ],
+      "tags": [
+        "health",
+        "time",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Matches the chronicle (a3-r-chronicle-01: deaths in February and March, gone in spring on a Saturday night)."
+    },
+    {
+      "id": "a3-l-number-005",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Za trzy łokcie sukna chciał dwadzieścia cztery grosze, ale stargowałem do dwudziestu jeden. Dałem mu pół kopy groszy i czekam na resztę.",
+          "en": "For three ells of cloth he wanted twenty-four grosze, but I haggled him down to twenty-one. I gave him half a threescore of grosze and I'm waiting for my change."
+        }
+      ],
+      "question": "How much change is the man waiting for?",
+      "answer": 9,
+      "unit": "groszy",
+      "explanation": "Pół kopy is thirty; the price was haggled to twenty-one („stargowałem do dwudziestu jeden”), so the change is nine. Twenty-four was only the first price.",
+      "keyPhrase": "stargowałem do dwudziestu jeden",
+      "glossary": [
+        {
+          "form": "łokcie",
+          "base": "łokieć",
+          "english": "ell (old length, about 60 cm)"
+        },
+        {
+          "form": "sukna",
+          "base": "sukno",
+          "english": "woollen cloth"
+        },
+        {
+          "form": "stargowałem",
+          "base": "targować się / stargować",
+          "english": "to haggle down"
+        },
+        {
+          "form": "pół kopy",
+          "base": "kopa",
+          "english": "half a threescore, thirty"
+        },
+        {
+          "form": "resztę",
+          "base": "reszta",
+          "english": "change"
+        }
+      ],
+      "tags": [
+        "market",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Two small steps (pół kopy = 30; 30 − 21). If that's too much arithmetic, change the question to the agreed price (21)."
+    }
+  ]
+}
