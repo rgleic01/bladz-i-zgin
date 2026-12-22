@@ -365,6 +365,10 @@ export class BattleScene extends Phaser.Scene {
         else if (typeof event.actor === "string") this.flash(this.nameOf(event.actor), "#e8a417");
         return;
       case "use":
+        if (this.battle.songs.some(({ def }) => def.name === event.name)) {
+          playSfx("bell");
+          this.cameras.main.flash(220, 244, 231, 176);
+        }
         this.flash(event.name, typeColor(event.damageType));
         await this.lunge(event.actor);
         return;
@@ -391,6 +395,10 @@ export class BattleScene extends Phaser.Scene {
         this.flash(this.labels.break, "#ffb4ae", 38);
         this.enemyViews[event.enemy]?.sprite.setTint(0x8899aa);
         await this.wait(STEP_MS * 1.4);
+        return;
+      case "dazed":
+        this.floatNumber(event.enemy, this.labels.stunned, "#f4e7b0");
+        await this.wait(STEP_MS * 0.5);
         return;
       case "stunned":
         this.floatNumber(event.enemy, this.labels.stunned, "#9bb9c3");
@@ -481,6 +489,10 @@ export class BattleScene extends Phaser.Scene {
       { label: this.labels.skill, detail: `${p.energy}`, enabled: true, run: () => this.openMenu(() => this.skillMenu()) },
       { label: this.labels.item, enabled: anyItems, run: () => this.openMenu(() => this.itemEntries()) },
       { label: this.labels.defend, enabled: true, run: () => this.submit({ kind: "defend" }) },
+      // Song powers (relics), the hero's, once per battle: no target, they reach every enemy.
+      ...(this.battle.active === HERO
+        ? this.battle.songs.map(({ def, usable }) => ({ label: `♪ ${def.name}`, enabled: usable, run: () => this.submit({ kind: "song", songId: def.id }) }))
+        : []),
       {
         label: this.labels.flee,
         detail: this.canFlee() ? undefined : this.labels.cannotFlee,

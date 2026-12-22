@@ -1,0 +1,167 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 3 whisper-locked chests (schema: SIDE.md). The lock draws from the Area 3 listening banks (items without a creature): heard, gap, number and dictation at difficulty 2–3 are all well stocked in banks A–C.",
+    "Loot a little richer than Area 2 (sums 6–30 grosze), more silver (srebrny-denar, a nudge for the wilkołak) and the town's goods. Same rolls (2).",
+    "Readings as loot: the seven chest readings from Round 1 (a3-r-ledger-01, a3-r-ledger-02, a3-r-letter-01, a3-r-bestiary-01, a3-r-sermon-01, a3-r-chronicle-01, a3-r-note-01), one entry each. The bestiary page weighs a little more so the silver/fire hint turns up before the boss.",
+    "Suggested new loot item (not used in the table): id woskowa-pieczec, kind loot, Polish name „Woskowa pieczęć ze słoja”, English \"A broken wax seal from one of the guild's jars; it is faintly warm\", sells for 6 grosze."
+  ],
+  "lock": {
+    "name": "Szept kłódki",
+    "voice": "creature",
+    "hp": 2,
+    "hearts": 2,
+    "formats": [
+      "heard",
+      "gap",
+      "number",
+      "dictation"
+    ],
+    "difficulty": [
+      2,
+      3
+    ],
+    "intro": [
+      {
+        "voice": "creature",
+        "text": "Stara kłódka, kupiecka. Nie otworzy się byle komu.",
+        "en": "An old padlock, a merchant's. It won't open for just anyone."
+      },
+      {
+        "voice": "creature",
+        "text": "Posłuchaj, co szepcze żelazo. Policz dobrze, to puści.",
+        "en": "Listen to what the iron whispers. Count it right, and it will let go."
+      }
+    ],
+    "win": [
+      {
+        "voice": "creature",
+        "text": "Szczęk. Puściła. Weź, co twoje, zanim właściciel wróci.",
+        "en": "Click. It's let go. Take what's yours before the owner comes back."
+      }
+    ],
+    "lose": [
+      {
+        "voice": "creature",
+        "text": "Kłódka ani drgnie. Źle policzyłeś. Spróbuj jeszcze raz.",
+        "en": "The padlock won't budge. You counted wrong. Try once more."
+      }
+    ]
+  },
+  "rolls": 2,
+  "loot": [
+    {
+      "weight": 6,
+      "money": 6
+    },
+    {
+      "weight": 5,
+      "money": 10
+    },
+    {
+      "weight": 3,
+      "money": 15
+    },
+    {
+      "weight": 2,
+      "money": 20
+    },
+    {
+      "weight": 1,
+      "money": 30
+    },
+    {
+      "weight": 4,
+      "item": "ziola",
+      "count": 2
+    },
+    {
+      "weight": 3,
+      "item": "miod",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "suszone-grzyby",
+      "count": 2
+    },
+    {
+      "weight": 3,
+      "item": "nalewka",
+      "count": 1
+    },
+    {
+      "weight": 3,
+      "item": "gromnica",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "swieca",
+      "count": 2
+    },
+    {
+      "weight": 4,
+      "item": "srebrny-denar",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "srebrny-denar",
+      "count": 2
+    },
+    {
+      "weight": 2,
+      "item": "woskowy-amulet",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "bursztyn",
+      "count": 1
+    },
+    {
+      "weight": 3,
+      "item": "mosiezny-pierscien",
+      "count": 1
+    },
+    {
+      "weight": 1,
+      "item": "wilcza-skora",
+      "count": 1
+    },
+    {
+      "weight": 1,
+      "item": "iskra",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "reading": "a3-r-ledger-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a3-r-ledger-02"
+    },
+    {
+      "weight": 2,
+      "reading": "a3-r-letter-01"
+    },
+    {
+      "weight": 3,
+      "reading": "a3-r-bestiary-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a3-r-sermon-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a3-r-chronicle-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a3-r-note-01"
+    }
+  ]
+}

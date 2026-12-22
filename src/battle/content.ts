@@ -77,6 +77,7 @@ export const battleContent = {
   },
   skills: battleData.skills as AttackDef[],
   combos: (battleData.combos ?? []) as ComboContent[],
+  songs: ((battleData as { songs?: SongContent[] }).songs ?? []) as SongContent[],
   fleeChance: battleData.fleeChance,
   labels: battleData.labels,
 };
@@ -93,6 +94,9 @@ export type CompanionContent = {
   /** What trust unlocks: the flag is set once trust reaches `at` (src/party/campfire.ts). */
   trust?: { at: number; flag: string; what?: string }[];
 };
+
+/** A Song power (battle.json songs): the hero has it while he holds the relic item. */
+export type SongContent = { id: string; relic: string; name: string; rounds: number };
 
 /** A two-person skill (battle.json combos), used on the hero's turn with a standing companion. */
 /** description: one line shown under the battle menu while the combo is selected. */
@@ -142,6 +146,10 @@ function validate(): void {
   for (const combo of battleContent.combos) {
     if (!damageTypeById.has(combo.type)) fail(`combo ${combo.id} has unknown damage type ${combo.type}`);
     if (!companionById.has(combo.with)) fail(`combo ${combo.id} needs unknown companion ${combo.with}`);
+  }
+  for (const song of battleContent.songs) {
+    if (itemById.get(song.relic)?.kind !== "relic") fail(`song ${song.id} needs a relic item, not ${song.relic}`);
+    if (!song.name || !Number.isInteger(song.rounds) || song.rounds < 1) fail(`song ${song.id} needs a name and rounds ≥ 1`);
   }
   for (const companion of companionById.values()) {
     if (companion.id === "player") fail(`companion id "player" is the hero's`);

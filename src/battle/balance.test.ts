@@ -331,6 +331,13 @@ describe("Area 1 balance (leszy at level 3 with a level-up perk)", () => {
  */
 
 /** Any member's turn: herbs for whoever is low, then the active member's weak weapon or skill, probing first. */
+/** Rings the bell (a Song power) on the hero's first turn, then plays smart. */
+const partySmartSong: Strategy = (battle, tried, weapons) => {
+  const song = battle.songs.find(({ usable }) => usable);
+  if (song) return { kind: "song", songId: song.def.id };
+  return partySmart(battle, tried, weapons);
+};
+
 const partySmart: Strategy = (battle, tried) => {
   const low = battle.party.find((member) => !member.out && member.hp < member.maxHp * 0.35);
   if (low && battle.itemCount("ziola") > 0) return { kind: "item", itemId: "ziola", target: low.id };
@@ -480,9 +487,25 @@ describe("Area 3 balance (hero + Jan)", () => {
     "L7 shop": rate("boss-wilkolak", level7),
     "L7 A3 shop": rate("boss-wilkolak", area3ShopGearAt(6)),
   };
+  /** With the Sygnaturka (the relic before the boss, Rob 2026-12-22): its Song stuns everything once. */
+  const withBell =
+    (character: Character): Character =>
+    (store) => {
+      character(store);
+      store.update((state) => {
+        state.inventory.sygnaturka = 1;
+      });
+    };
+  const bell = {
+    "L6 shop": winRate("boss-wilkolak", partySmartSong, withBell(level6), undefined, ["jan"]),
+    "L7 shop": winRate("boss-wilkolak", partySmartSong, withBell(level7), undefined, ["jan"]),
+    "L7 A3 shop": winRate("boss-wilkolak", partySmartSong, withBell(area3ShopGearAt(6)), undefined, ["jan"]),
+    "L7 shop alone": winRate("boss-wilkolak", partySmartSong, withBell(level7)),
+  };
   const a3rates = Object.fromEntries(ordinary.map((id) => [`${id} (A3 shop)`, rate(id, area3ShopGearAt(5))]));
 
   it("prints the current win rates", () => {
+    console.table(bell);
     console.table({ ...rates, ...a3rates, "straż (jailed)": straz, ...Object.fromEntries(Object.entries(wilkolak).map(([k, v]) => [`wilkołak ${k}`, v])) });
   });
 
@@ -508,6 +531,15 @@ describe("Area 3 balance (hero + Jan)", () => {
     expect(best).toBeLessThanOrEqual(0.8);
     expect(wilkolak["L6 shop"].smart).toBeLessThanOrEqual(0.25);
     expect(wilkolak["L7 shop"].smartAlone).toBeLessThanOrEqual(0.1);
+  });
+
+  it("the Sygnaturka's bell helps against the Wilkołak but doesn't win the fight for you", () => {
+    // Measured 2026-12-22 (rung on the first turn, then smart, with Jan): L6 0.12, L7 0.61, L7 A3 kit 0.84, alone 0.
+    expect(bell["L7 shop"]).toBeGreaterThan(wilkolak["L7 shop"].smart);
+    expect(bell["L7 shop"]).toBeLessThanOrEqual(0.75);
+    expect(bell["L6 shop"]).toBeLessThanOrEqual(0.3);
+    expect(bell["L7 A3 shop"]).toBeLessThanOrEqual(0.92);
+    expect(bell["L7 shop alone"]).toBeLessThanOrEqual(0.1);
   });
 
   it("the Area 3 shop's full kit helps against the Wilkołak but doesn't make him easy", () => {

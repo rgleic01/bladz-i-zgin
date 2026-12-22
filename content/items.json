@@ -40,8 +40,10 @@
     { "id": "list-jana", "name": "List Jana", "kind": "quest" },
     { "id": "kwiat-paproci", "name": "Ognisty kwiat paproci", "kind": "relic" },
     { "id": "gliniany-garnek", "name": "Gliniany garnek", "kind": "relic" },
+    { "id": "sygnaturka", "name": "Sygnaturka", "kind": "relic" },
     { "id": "wiecierz", "name": "Więcierz Łucji", "kind": "quest" },
     { "id": "kora-jana", "name": "Kora od Jana", "kind": "quest" },
+    { "id": "a3-lek-na-glos", "name": "Lek na głos", "kind": "quest" },
     { "id": "wedzony-wegorz", "name": "Wędzony węgorz", "kind": "consumable", "heal": 10 },
 
     { "id": "wilcza-skora", "name": "Wilcza skóra", "kind": "loot" },

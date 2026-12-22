@@ -7,7 +7,7 @@ import { sound } from "./sound";
  * relic: a slow bright chord when a relic is won.
  */
 
-export type Sfx = "hit" | "hurt" | "break" | "heal" | "levelUp" | "relic";
+export type Sfx = "hit" | "hurt" | "break" | "heal" | "levelUp" | "relic" | "bell";
 
 let noise: AudioBuffer | undefined;
 
@@ -80,6 +80,14 @@ export function renderSfx(name: Sfx, context: BaseAudioContext, bus: AudioNode):
       tone(context, bus, "sine", 73.42, 73.42, t, 0.3, 2.2);
       [293.66, 369.99, 440, 587.33, 739.99].forEach((freq, i) => tone(context, bus, "triangle", freq, freq, t + 0.25 + i * 0.13, 0.16, 1.8 - i * 0.1));
       burst(context, bus, t + 0.2, 0.06, 1.6, 9000, 3000, "highpass");
+      break;
+    case "bell": // a small bronze bell struck twice: inharmonic partials, long decay
+      for (const strike of [0, 0.55]) {
+        [[880, 0.22, 2.4], [880 * 2.0, 0.1, 1.6], [880 * 2.76, 0.08, 1.1], [880 * 5.4, 0.04, 0.6], [880 * 0.5, 0.08, 2.8]].forEach(([freq, gain, decay]) =>
+          tone(context, bus, "sine", freq, freq, t + strike, gain * (strike ? 0.7 : 1), decay),
+        );
+        burst(context, bus, t + strike, 0.08, 0.05, 9000, 4000, "highpass");
+      }
       break;
     case "levelUp": // four rising notes in D minor, the last one held
       [293.66, 349.23, 440, 587.33].forEach((freq, i) => {

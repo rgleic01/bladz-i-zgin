@@ -58,6 +58,9 @@ export type EnemyDef = {
 
 export type ItemDef = { id: string; name: string; heal?: number; energy?: number };
 
+/** A Song power (a relic's verse): the hero's, once per battle; stuns every enemy for `rounds` rounds (this one counts). */
+export type SongDef = { id: string; name: string; rounds: number };
+
 export type PlayerSetup = {
   name: string;
   hp: number;
@@ -77,10 +80,12 @@ export type PlayerSetup = {
   threat?: number;
   /** Combo skills (the hero's; unlocked by trust). */
   combos?: ComboDef[];
+  /** Song powers from the relics he holds (the hero's; each once per battle). */
+  songs?: SongDef[];
 };
 
 /** A companion (content/companions.json): like the hero, but no items of their own (the bag is shared). */
-export type CompanionSetup = Omit<PlayerSetup, "items" | "modifiers" | "combos"> & { id: string };
+export type CompanionSetup = Omit<PlayerSetup, "items" | "modifiers" | "combos" | "songs"> & { id: string };
 
 /** The hero's id among party members. */
 export const HERO = "player";
@@ -105,6 +110,8 @@ export type PlayerAction =
   | { kind: "skill"; skillId: string; target: number }
   /** The hero's turn only: a combo with a standing companion. */
   | { kind: "combo"; comboId: string; target: number }
+  /** The hero's turn only: a Song power, once per battle. */
+  | { kind: "song"; songId: string }
   /** target: the party member to use it on (default: whoever's turn it is). */
   | { kind: "item"; itemId: string; target?: string }
   | { kind: "defend" }
@@ -121,6 +128,8 @@ export type BattleEvent =
   | { type: "shield"; enemy: number; shield: number }
   | { type: "break"; enemy: number }
   | { type: "stunned"; enemy: number }
+  /** A Song power stunned this enemy (its shield stays). */
+  | { type: "dazed"; enemy: number }
   | { type: "recover"; enemy: number; shield: number }
   | { type: "defeated"; target: ActorRef }
   | { type: "heal"; target: string; amount: number; hp: number }
@@ -152,6 +161,8 @@ type EnemyState = {
   broken: boolean;
   /** Turns are skipped while round <= this. */
   brokenUntilRound: number;
+  /** A Song power's stun: turns are skipped while round <= this (the shield stays up). */
+  dazedUntilRound: number;
   revealed: Set<DamageTypeId>;
 };
 
@@ -186,6 +197,7 @@ export class Battle {
   private readonly itemCounts = new Map<string, number>();
   private readonly itemsUsed: Record<string, number> = {};
   private readonly newlyRevealed: string[] = [];
+  private readonly songsUsed = new Set<string>();
   private round = 0;
   private queue: TurnEntry[] = [];
   private current: ActorRef | undefined;
@@ -210,6 +222,11 @@ export class Battle {
     const partner = this.member(def.with);
     const cost = def.cost ?? 0;
     return this.current === HERO && !!partner && partner.hp > 0 && hero.energy >= cost && partner.energy >= cost;
+  }
+
+  /** The hero's Song powers, and whether each can be used now (his turn, not yet used this battle). */
+  get songs(): { def: SongDef; usable: boolean }[] {
+    return (this.setup.player.songs ?? []).map((def) => ({ def, usable: this.current === HERO && !this.songsUsed.has(def.id) }));
   }
 
   /** The weapons of whoever's turn it is (the hero's: main weapon, then the bow). */
@@ -239,6 +256,7 @@ export class Battle {
       shield: def.shield,
       broken: false,
       brokenUntilRound: 0,
+      dazedUntilRound: 0,
       revealed: new Set(def.weaknesses.filter((type) => setup.knownWeaknesses.has(`${def.id}:${type}`))),
     }));
   }
@@ -387,7 +405,7 @@ export class Battle {
       if (!enemy || enemy.hp <= 0) continue;
       this.current = actor;
       events.push({ type: "turn", actor });
-      if (enemy.broken && this.round <= enemy.brokenUntilRound) {
+      if ((enemy.broken && this.round <= enemy.brokenUntilRound) || this.round <= enemy.dazedUntilRound) {
         events.push({ type: "stunned", enemy: actor });
         continue;
       }
@@ -430,7 +448,7 @@ export class Battle {
     if (typeof actor === "string") return (this.member(actor)?.hp ?? 0) > 0;
     const enemy = this.enemyStates[actor];
     if (!enemy || enemy.hp <= 0) return false;
-    return !(enemy.broken && round <= enemy.brokenUntilRound);
+    return !(enemy.broken && round <= enemy.brokenUntilRound) && round > enemy.dazedUntilRound;
   }
 
   // ---- party ------------------------------------------------------------
@@ -465,6 +483,19 @@ export class Battle {
           events.push({ type: "energy", actor: payer.id, energy: payer.energy });
         }
         this.strike(member, combo, action.target, events, { extraAttack: partner.def.attack, breaks: combo.breaks });
+        return;
+      }
+      case "song": {
+        const song = member.id === HERO ? this.setup.player.songs?.find((candidate) => candidate.id === action.songId) : undefined;
+        if (!song) throw new Error(`Unknown song: ${action.songId}`);
+        if (this.songsUsed.has(song.id)) throw new Error(`Song ${song.id} was already used in this battle.`);
+        this.songsUsed.add(song.id);
+        events.push({ type: "use", actor: member.id, name: song.name, damageType: "swiatlo" });
+        this.enemyStates.forEach((enemy, index) => {
+          if (enemy.hp <= 0) return;
+          enemy.dazedUntilRound = Math.max(enemy.dazedUntilRound, this.round + Math.max(1, song.rounds) - 1);
+          events.push({ type: "dazed", enemy: index });
+        });
         return;
       }
       case "item": {

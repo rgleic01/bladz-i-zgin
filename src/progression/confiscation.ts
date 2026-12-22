@@ -74,5 +74,10 @@ export function buyBack(draft: SaveData, itemId: string): boolean {
   sold[itemId] -= 1;
   if (sold[itemId] <= 0) delete sold[itemId];
   draft.inventory[itemId] = (draft.inventory[itemId] ?? 0) + 1;
+  // Gear he wore at the arrest goes back on, if that slot is still empty.
+  for (const [slot, id] of Object.entries(draft.confiscated.equipment) as Array<[keyof SaveData["equipment"], string]>) {
+    if (id === itemId && !draft.equipment[slot]) draft.equipment[slot] = id;
+  }
+  syncPlayer(draft);
   return true;
 }

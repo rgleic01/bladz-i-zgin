@@ -4,7 +4,8 @@
     "Numbers are a first draft for balancing; change freely.",
     "Labels avoid inflected sentences (e.g. no '{n} obrażeń'), so they work for any enemy name and number.",
     "Unsure: 'Ogłuszenie' for a stunned (broken) enemy and 'Przełamanie!' for a shield break. Natural alternatives welcome.",
-    "combos: two-person skills (WORLD_PLAN §4.1), used on the hero's turn. `with`: the companion, who must be standing; both pay `cost` energy. Damage adds both attacks. `breaks`: breaks the shield at once, weakness or not. `needsFlag`: set by trust (companions.json). The name „Ogień i żelazo” echoes Jan's Area 1 letter („Ogień i żelazo – tylko tego on się boi.”); round 9 review, unreviewed by Rob. `description` is not shown yet."
+    "combos: two-person skills (WORLD_PLAN §4.1), used on the hero's turn. `with`: the companion, who must be standing; both pay `cost` energy. Damage adds both attacks. `breaks`: breaks the shield at once, weakness or not. `needsFlag`: set by trust (companions.json). The name „Ogień i żelazo” echoes Jan's Area 1 letter („Ogień i żelazo – tylko tego on się boi.”); round 9 review, unreviewed by Rob. `description` is not shown yet.",
+    "songs: Song powers (WORLD_PLAN 5.6), one per relic verse. Holding the relic item gives the hero the song in battle: used on his turn, once per battle; every enemy is stunned for `rounds` rounds, counting the current one. The bell-locked doors (the traversal half) come with the places that need them."
   ],
   "damageTypes": [
     { "id": "miecz", "name": "Miecz", "kind": "weapon", "color": "#c9d1d3" },
@@ -33,6 +34,15 @@
   ],
   "combos": [
     { "id": "zelazo-i-ogien", "name": "Ogień i żelazo", "description": "Twoja pochodnia i topór Jana. Razem łamią każdą tarczę.", "descriptionEn": "Your torch and Jan's axe. Together they break any shield.", "with": "jan", "needsFlag": "trust:jan:combo", "type": "zelazo", "power": 8, "cost": 3, "breaks": true }
+  ],
+  "songs": [
+    {
+      "id": "glos-dzwonu",
+      "relic": "sygnaturka",
+      "name": "Głos dzwonu",
+      "rounds": 1,
+      "_note": "The Sygnaturka's Song power (WORLD_PLAN 5.6): once per battle every enemy loses its remaining turns this round; shields stay. Two rounds made the Wilkołak too easy (L7 0.43 → 0.98); one round gives 0.61. Name from the verse („Głosie dzwonu…”); Claude's Polish, unreviewed."
+    }
   ],
   "fleeChance": 0.6,
   "labels": {

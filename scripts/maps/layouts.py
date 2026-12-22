@@ -626,12 +626,18 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
     "objects": [
         ("spawn", "spawn", 4, 15, 1, 1, {}),
         ("exit", "to-gosciniec", 0, 15, 1, 2, {"target": "gosciniec"}),
-        ("exit", "to-wybrzeze", 43, 15, 1, 2, {"target": "wybrzeze", "locked": "true", "unlockFlag": "a3-gate-passed"}),
+        # Area 3 gate „Próba targu” (content/area3/gate.json), once the Wilkołak is beaten.
+        ("exit", "to-wybrzeze", 43, 15, 1, 2, {"target": "wybrzeze", "locked": "true", "unlockFlag": "a3-gate-passed",
+                                               "challenge": "gate:a3-gate", "challengeRequires": "a3-wilkolak-defeated"}),
         ("shrine", "kapliczka", 29, 13, 1, 1, {}),        # in front of the cross (29,12)
         # Speaking creatures: 1 slot for the town's 2 (skrzat, uboze). Boruta (a haggle) has his own fixed spot.
         ("creature", "zaulek", 39, 22, 1, 1, {}),           # the alley behind the houses
         ("creature", "boruta", 26, 26, 1, 1, {"fixed": "boruta"}),
         ("trigger", "z-lochu", 21, 9, 1, 1, {}),  # out of the jail (loch): in front of the town hall door  # a quiet corner behind the baker's, by the south wall
+        # Relic „Sygnaturka”: the beggar on the church steps, the sweeper in the nave, the sexton at the tower stairs.
+        ("relic", "sygnaturka-1", 34, 11, 1, 1, {"stage": "1"}),   # the church steps, below the door (34,10)
+        ("relic", "sygnaturka-2", 34, 7, 1, 1, {"stage": "2"}),    # the nave
+        ("relic", "sygnaturka-3", 35, 5, 1, 1, {"stage": "3"}),    # the altar end, between the candles: the tower stairs
         ("chest", "skrzynia-mur", 3, 3, 1, 1, {}),          # inside the north-west corner of the wall
         ("chest", "skrzynia-podworze", 40, 28, 1, 1, {}),   # south-east yard
         ("chest", "skrzynia-piekarz", 14, 27, 1, 1, {}),    # behind the baker's

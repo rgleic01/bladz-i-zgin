@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { buyBack } from "../progression/confiscation";
 import { newSave, type SaveData } from "../state/save";
 import { npcById, questById } from "./content";
 import { activeQuests, choose, figuresOn, finishStep, goneScenery, npcAction, npcPosition, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
@@ -230,9 +231,12 @@ describe("the arrest and the heist (onComplete arrest / returnGear)", () => {
       startQuest(save, "a1-q1");
       done = finishStep(save, "a1-q1");
       for (let i = 0; i < 10 && !done; i += 1) done = finishStep(save, "a1-q1");
-      expect(done?.returned).toEqual({ sold: [] });
-      expect(save.equipment.weapon).toBe("miecz");
+      // The guards sold the sword to Boruta (a buyback haggle names it): bare fists until it's bought back.
+      expect(done?.returned).toEqual({ sold: ["miecz"] });
+      expect(save.equipment.weapon).toBeUndefined();
       expect(save.inventory.ziola).toBe(2);
+      expect(buyBack(save, "miecz")).toBe(true);
+      expect(save.equipment.weapon).toBe("miecz");
     } finally {
       quest.onComplete = saved;
       quest.rewards = savedRewards;

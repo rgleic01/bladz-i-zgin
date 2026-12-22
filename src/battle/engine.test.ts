@@ -401,3 +401,35 @@ describe("combo skills", () => {
     expect(alone.combos[0]).toMatchObject({ partner: "jan", usable: false });
   });
 });
+
+describe("Song powers", () => {
+  const bell = { id: "glos-dzwonu", name: "Głos dzwonu", rounds: 1 };
+
+  it("stuns every enemy for the rest of the round, keeps their shields, and works once per battle", () => {
+    // Boss at speed 12 acts first; its second action (speed 6) would come after the player (10).
+    const battle = new Battle(setup({ player: player({ songs: [bell] }), enemies: [enemy({ speed: 12, actionsPerRound: 2 }), enemy({ id: "wilk-2", speed: 3 })] }), mid);
+    battle.start();
+    expect(battle.songs).toEqual([{ def: bell, usable: true }]);
+    const events = battle.act({ kind: "song", songId: bell.id });
+    expect(events).toContainEqual({ type: "dazed", enemy: 0 });
+    expect(events).toContainEqual({ type: "dazed", enemy: 1 });
+    // Both enemies lose their remaining turns this round, and nobody is hurt before the next round.
+    const thisRound = events.slice(0, events.findIndex((event) => event.type === "round"));
+    expect(thisRound.filter((event) => event.type === "stunned")).toHaveLength(2);
+    expect(thisRound.some((event) => event.type === "damage")).toBe(false);
+    // Next round the boss acts again (speed 12, before the hero).
+    expect(events.slice(thisRound.length).some((event) => event.type === "damage")).toBe(true);
+    expect(battle.enemies.map((e) => e.shield)).toEqual([2, 2]);
+    // Next round they act again, and the bell is spent.
+    expect(battle.songs[0].usable).toBe(false);
+    expect(() => battle.act({ kind: "song", songId: bell.id })).toThrow();
+  });
+
+  it("is the hero's alone", () => {
+    const battle = new Battle(setup({ player: player({ speed: 1 }), companions: [{ ...player({ speed: 20 }), id: "jan", name: "Jan" }] }), mid);
+    battle.start();
+    expect(battle.active).toBe("jan");
+    expect(battle.songs).toEqual([]);
+    expect(() => battle.act({ kind: "song", songId: bell.id })).toThrow();
+  });
+});
