@@ -1,0 +1,1664 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 3 haggles (schema: the brief's haggling section). 9 haggles: 3 Boruta duels (a3-h-boruta-1…3, use duel, no item), 3 for the cure for Jan (a3-h-cure-1…3, use quest, merchant a3-kramarka, item a3-lek-na-glos, new in items.json), 3 buyback from Boruta after the jail (miecz, luk, kozuch).",
+    "Every haggle has the same shape: round 1 (first price) → round 2 (after a fair counter-offer) → round 3 (his last word, where the deal closes) and an 'angry' round reached from round 2 by an insult. Round 1 and round 3 end with a leave option for rudeness or a lowball. The listening trap is in the 'Zgoda, …' options: the number one ten higher (or the earlier price) than the one he just said (trzydzieści cztery vs czterdzieści cztery, dwadzieścia osiem vs trzydzieści osiem).",
+    "The cure's stallholder id a3-kramarka is the one I'll use in Round 6 (a market woman at a square stall). Cure prices: 45/40/50 to start, good deals at 28–32. Claude Code: check them against what the player has at that point.",
+    "Buyback prices: 30–40 to start, targets 18–20. The arrest takes the purse (banked grosze stay), so the player may be poor here: check. I picked miecz, luk and kozuch because the player most likely owns them; change to any weapon/armour id."
+  ],
+  "haggles": [
+    {
+      "id": "a3-h-boruta-1",
+      "merchant": "boruta",
+      "use": "duel",
+      "target": 30,
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Widzisz ten pierścień? Srebro z kopalni, której już nie ma. Ciekawe, ile dasz za coś, czego wcale nie potrzebujesz.",
+          "en": "See this ring? Silver from a mine that no longer exists. I wonder how much you'll give for something you don't need at all."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Pięćdziesiąt groszy. Kute srebro, nie byle co.",
+              "en": "Fifty grosze. Wrought silver, not just any old thing."
+            }
+          ],
+          "price": 50,
+          "options": [
+            {
+              "text": "Dam trzydzieści.",
+              "en": "I'll give thirty.",
+              "feedback": "A fair counter-offer: he comes down.",
+              "result": 40
+            },
+            {
+              "text": "Pięćdziesiąt? Biorę od razu.",
+              "en": "Fifty? I'll take it straight away.",
+              "feedback": "You took his first price: no haggling at all.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "Dam sześćdziesiąt.",
+              "en": "I'll give sixty.",
+              "feedback": "He asked fifty and you offered more.",
+              "result": 60,
+              "end": true
+            },
+            {
+              "text": "Ukradłeś go komuś, diable.",
+              "en": "You stole it from someone, devil.",
+              "feedback": "Too rude: he ends the talk.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Trzydzieści? Śmieszne. No dobrze, czterdzieści, bo lubię twoją twarz.",
+              "en": "Thirty? Ridiculous. Oh, all right, forty, because I like your face."
+            }
+          ],
+          "price": 40,
+          "options": [
+            {
+              "text": "Dam trzydzieści pięć.",
+              "en": "I'll give thirty-five.",
+              "feedback": "A sensible step: he comes down again.",
+              "result": 34
+            },
+            {
+              "text": "Zgoda, czterdzieści.",
+              "en": "Agreed, forty.",
+              "feedback": "A deal at forty, above the target.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt.",
+              "en": "Agreed, fifty.",
+              "feedback": "He had just said forty, not fifty.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "Pięć groszy i koniec.",
+              "en": "Five grosze and that's that.",
+              "feedback": "An insult: he raises the price.",
+              "result": 55,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Trzydzieści cztery. I to jest moje ostatnie słowo.",
+              "en": "Thirty-four. And that's my final word."
+            }
+          ],
+          "price": 34,
+          "options": [
+            {
+              "text": "Dam trzydzieści i ani grosza więcej.",
+              "en": "I'll give thirty and not a grosz more.",
+              "feedback": "Firm and fair: he takes it.",
+              "result": 30,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści cztery.",
+              "en": "Agreed, thirty-four.",
+              "feedback": "Close, but above the target.",
+              "result": 34,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści cztery.",
+              "en": "Agreed, forty-four.",
+              "feedback": "He said trzydzieści cztery (34), not czterdzieści cztery (44).",
+              "result": 44,
+              "end": true
+            },
+            {
+              "text": "Dwadzieścia, ostatnie słowo.",
+              "en": "Twenty, final word.",
+              "feedback": "Too low after his last word: he walks away.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Pięć groszy? Za taką obelgę teraz pięćdziesiąt pięć!",
+              "en": "Five grosze? For an insult like that, now it's fifty-five!"
+            }
+          ],
+          "price": 55,
+          "options": [
+            {
+              "text": "Przepraszam. Dam czterdzieści.",
+              "en": "Sorry. I'll give forty.",
+              "feedback": "The apology helps a little, but not enough.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt pięć.",
+              "en": "Agreed, fifty-five.",
+              "feedback": "You paid for your insult.",
+              "result": 55,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Trzydzieści pięć?",
+              "en": "Forgive me. Thirty-five?",
+              "feedback": "He accepts the apology, grudgingly: above the target.",
+              "result": 35,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "creature",
+            "text": "Ha! Utargowałeś więcej niż niejeden kupiec z Krakowa. Pierścień twój, choć wcale go nie chciałeś.",
+            "en": "Ha! You beat me down better than many a Kraków merchant. The ring is yours, though you never wanted it."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "creature",
+            "text": "Przepłaciłeś. Ale pierścień ładny, prawda? Noś go zdrowo.",
+            "en": "You overpaid. But it's a pretty ring, isn't it? Wear it in good health."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 50 → 40 → 34 (target 30); the insult → 55."
+    },
+    {
+      "id": "a3-h-boruta-2",
+      "merchant": "boruta",
+      "use": "duel",
+      "target": 40,
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Mam tu flakonik wody z rozstajów, nabranej o północy. Do czego służy? Tego nie powiem. Najpierw się potargujmy.",
+          "en": "I have a little flask of water from the crossroads, drawn at midnight. What's it for? That I won't say. First, let's haggle."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Sześćdziesiąt groszy. Woda z rozstajów nie leży na ulicy.",
+              "en": "Sixty grosze. Crossroads water doesn't lie about in the street."
+            }
+          ],
+          "price": 60,
+          "options": [
+            {
+              "text": "Dam czterdzieści.",
+              "en": "I'll give forty.",
+              "feedback": "A fair counter-offer: he comes down.",
+              "result": 48
+            },
+            {
+              "text": "Sześćdziesiąt? Dobrze.",
+              "en": "Sixty? Fine.",
+              "feedback": "You took his first price.",
+              "result": 60,
+              "end": true
+            },
+            {
+              "text": "Dam siedemdziesiąt.",
+              "en": "I'll give seventy.",
+              "feedback": "He asked sixty and you offered more.",
+              "result": 70,
+              "end": true
+            },
+            {
+              "text": "Nie handluję z diabłem.",
+              "en": "I don't trade with the devil.",
+              "feedback": "He ends the talk, offended.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Czterdzieści? Za wodę z rozstajów? Niech ci będzie: czterdzieści osiem.",
+              "en": "Forty? For crossroads water? Have it your way: forty-eight."
+            }
+          ],
+          "price": 48,
+          "options": [
+            {
+              "text": "Dam czterdzieści, nie więcej.",
+              "en": "I'll give forty, no more.",
+              "feedback": "You hold your ground: he comes down a little.",
+              "result": 42
+            },
+            {
+              "text": "Zgoda, czterdzieści osiem.",
+              "en": "Agreed, forty-eight.",
+              "feedback": "A deal, above the target.",
+              "result": 48,
+              "end": true
+            },
+            {
+              "text": "Zgoda, sześćdziesiąt.",
+              "en": "Agreed, sixty.",
+              "feedback": "He had come down to forty-eight; you went back to sixty.",
+              "result": 60,
+              "end": true
+            },
+            {
+              "text": "Dziesięć groszy i ani grosza więcej.",
+              "en": "Ten grosze and not a grosz more.",
+              "feedback": "An insult: he raises the price.",
+              "result": 70,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Czterdzieści dwa. Taniej nie oddam nawet własnej babce.",
+              "en": "Forty-two. I wouldn't sell it cheaper to my own grandmother."
+            }
+          ],
+          "price": 42,
+          "options": [
+            {
+              "text": "Czterdzieści i podajmy sobie ręce.",
+              "en": "Forty, and let's shake hands.",
+              "feedback": "He shakes on it.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści dwa.",
+              "en": "Agreed, forty-two.",
+              "feedback": "So close: just above the target.",
+              "result": 42,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści osiem.",
+              "en": "Agreed, forty-eight.",
+              "feedback": "He said czterdzieści dwa (42), not osiem (48).",
+              "result": 48,
+              "end": true
+            },
+            {
+              "text": "Dwadzieścia albo nic.",
+              "en": "Twenty or nothing.",
+              "feedback": "Too low: he walks away.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Dziesięć? Teraz siedemdziesiąt, za obrazę!",
+              "en": "Ten? Now it's seventy, for the insult!"
+            }
+          ],
+          "price": 70,
+          "options": [
+            {
+              "text": "Przepraszam, dam pięćdziesiąt.",
+              "en": "Sorry, I'll give fifty.",
+              "feedback": "He takes the apology, at a price.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "Zgoda, siedemdziesiąt.",
+              "en": "Agreed, seventy.",
+              "feedback": "You paid for your insult.",
+              "result": 70,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Czterdzieści osiem, jak mówiłeś.",
+              "en": "Forgive me. Forty-eight, as you said.",
+              "feedback": "He accepts, grudgingly: above the target.",
+              "result": 48,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "creature",
+            "text": "Dobrze się targujesz. Weź wodę. Jeśli kiedyś zgubisz drogę, wylej ją na rozstajach i patrz, w którą stronę popłynie.",
+            "en": "You haggle well. Take the water. If you ever lose your way, pour it out at a crossroads and see which way it runs."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "creature",
+            "text": "Za drogo, za drogo. Ale woda twoja. Tylko nie pij jej, przybyszu.",
+            "en": "Too dear, too dear. But the water is yours. Just don't drink it, stranger."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 60 → 48 → 42 (target 40); the insult → 70. The water's use is flavour only."
+    },
+    {
+      "id": "a3-h-boruta-3",
+      "merchant": "boruta",
+      "use": "duel",
+      "target": 20,
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Pióro kruka. Pisze samo, ale tylko prawdę. Dlatego w tym mieście nikt go nie chce kupić.",
+          "en": "A raven's feather. It writes by itself, but only the truth. That's why nobody in this town wants to buy it."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Trzydzieści pięć groszy. Prawda zawsze jest droga.",
+              "en": "Thirty-five grosze. The truth is always expensive."
+            }
+          ],
+          "price": 35,
+          "options": [
+            {
+              "text": "Dam piętnaście.",
+              "en": "I'll give fifteen.",
+              "feedback": "A bold but fair counter-offer: he comes down.",
+              "result": 28
+            },
+            {
+              "text": "Zgoda, trzydzieści pięć.",
+              "en": "Agreed, thirty-five.",
+              "feedback": "You took his first price.",
+              "result": 35,
+              "end": true
+            },
+            {
+              "text": "Dam czterdzieści.",
+              "en": "I'll give forty.",
+              "feedback": "He asked thirty-five and you offered more.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Kruk sam mi da pióro za darmo.",
+              "en": "A raven will give me a feather for free.",
+              "feedback": "He finds that funny, but ends the talk.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Piętnaście? Za prawdę? No dobrze: dwadzieścia osiem.",
+              "en": "Fifteen? For the truth? Oh, all right: twenty-eight."
+            }
+          ],
+          "price": 28,
+          "options": [
+            {
+              "text": "Dam dwadzieścia.",
+              "en": "I'll give twenty.",
+              "feedback": "A good step: he comes down again.",
+              "result": 24
+            },
+            {
+              "text": "Zgoda, dwadzieścia osiem.",
+              "en": "Agreed, twenty-eight.",
+              "feedback": "A deal, above the target.",
+              "result": 28,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści osiem.",
+              "en": "Agreed, thirty-eight.",
+              "feedback": "He said dwadzieścia osiem (28), not trzydzieści osiem (38).",
+              "result": 38,
+              "end": true
+            },
+            {
+              "text": "Grosz za pióro. Tyle jest warte.",
+              "en": "A grosz for the feather. That's what it's worth.",
+              "feedback": "An insult: he raises the price.",
+              "result": 40,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Dwadzieścia cztery i ani grosza mniej.",
+              "en": "Twenty-four and not a grosz less."
+            }
+          ],
+          "price": 24,
+          "options": [
+            {
+              "text": "Dwadzieścia i biorę od razu.",
+              "en": "Twenty and I'll take it now.",
+              "feedback": "He gives in.",
+              "result": 20,
+              "end": true
+            },
+            {
+              "text": "Zgoda, dwadzieścia cztery.",
+              "en": "Agreed, twenty-four.",
+              "feedback": "Just above the target.",
+              "result": 24,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści cztery.",
+              "en": "Agreed, forty-four.",
+              "feedback": "He said dwadzieścia cztery (24), not czterdzieści cztery (44).",
+              "result": 44,
+              "end": true
+            },
+            {
+              "text": "Pięć i koniec.",
+              "en": "Five and that's it.",
+              "feedback": "Too low: he walks away.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Grosz? Za taką obelgę teraz czterdzieści!",
+              "en": "A grosz? For such an insult, now forty!"
+            }
+          ],
+          "price": 40,
+          "options": [
+            {
+              "text": "Przepraszam. Dwadzieścia pięć?",
+              "en": "Sorry. Twenty-five?",
+              "feedback": "He accepts, grudgingly: above the target.",
+              "result": 25,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści.",
+              "en": "Agreed, forty.",
+              "feedback": "You paid for your insult.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Dwadzieścia osiem.",
+              "en": "Forgive me. Twenty-eight.",
+              "feedback": "He accepts the apology: above the target.",
+              "result": 28,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "creature",
+            "text": "Ha! Kupiłeś prawdę taniej niż ktokolwiek przed tobą. Uważaj, co nią napiszesz.",
+            "en": "Ha! You've bought the truth cheaper than anyone before you. Careful what you write with it."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "creature",
+            "text": "Drogo zapłaciłeś za prawdę. Ale tak to już jest: prawda zawsze kosztuje więcej, niż się myśli.",
+            "en": "You paid dearly for the truth. But that's how it is: the truth always costs more than you think."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 35 → 28 → 24 (target 20); the insult → 40."
+    },
+    {
+      "id": "a3-h-cure-1",
+      "merchant": "a3-kramarka",
+      "use": "quest",
+      "item": "a3-lek-na-glos",
+      "target": 30,
+      "intro": [
+        {
+          "voice": "woman",
+          "text": "Na głos? Mam coś lepszego niż modlitwa. Syrop z podbiału i miodu, gotuję go sama.",
+          "en": "For the voice? I've got something better than prayer. A syrup of coltsfoot and honey, I make it myself."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Czterdzieści pięć groszy za flaszkę. Taniej nigdzie nie dostaniesz.",
+              "en": "Forty-five grosze a bottle. You won't get it cheaper anywhere."
+            }
+          ],
+          "price": 45,
+          "options": [
+            {
+              "text": "Dam trzydzieści.",
+              "en": "I'll give thirty.",
+              "feedback": "A fair counter-offer: she comes down.",
+              "result": 38
+            },
+            {
+              "text": "Czterdzieści pięć? Dobrze.",
+              "en": "Forty-five? Fine.",
+              "feedback": "You took her first price.",
+              "result": 45,
+              "end": true
+            },
+            {
+              "text": "Dam pięćdziesiąt.",
+              "en": "I'll give fifty.",
+              "feedback": "She asked forty-five and you offered more.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "To zwykła woda z miodem.",
+              "en": "That's just water with honey.",
+              "feedback": "She's insulted and ends the talk. Try again later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Trzydzieści? Ja za samo zioło więcej płacę. Niech będzie trzydzieści osiem.",
+              "en": "Thirty? I pay more than that for the herb alone. Let's say thirty-eight."
+            }
+          ],
+          "price": 38,
+          "options": [
+            {
+              "text": "Dam trzydzieści dwa.",
+              "en": "I'll give thirty-two.",
+              "feedback": "A sensible step: she comes down again.",
+              "result": 34
+            },
+            {
+              "text": "Zgoda, trzydzieści osiem.",
+              "en": "Agreed, thirty-eight.",
+              "feedback": "A deal, above a good price.",
+              "result": 38,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści osiem.",
+              "en": "Agreed, forty-eight.",
+              "feedback": "She said trzydzieści osiem (38), not czterdzieści osiem (48).",
+              "result": 48,
+              "end": true
+            },
+            {
+              "text": "Dam pięć, i tak nie pomoże.",
+              "en": "I'll give five, it won't help anyway.",
+              "feedback": "An insult: she raises the price.",
+              "result": 50,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Trzydzieści cztery. To moje ostatnie słowo.",
+              "en": "Thirty-four. That's my final word."
+            }
+          ],
+          "price": 34,
+          "options": [
+            {
+              "text": "Trzydzieści i przyjdę po więcej.",
+              "en": "Thirty, and I'll come back for more.",
+              "feedback": "A promise of more trade: she agrees.",
+              "result": 30,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści cztery.",
+              "en": "Agreed, thirty-four.",
+              "feedback": "Close, but above a good price.",
+              "result": 34,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści cztery.",
+              "en": "Agreed, forty-four.",
+              "feedback": "She said trzydzieści cztery (34), not czterdzieści cztery (44).",
+              "result": 44,
+              "end": true
+            },
+            {
+              "text": "Dwadzieścia albo idę gdzie indziej.",
+              "en": "Twenty or I go elsewhere.",
+              "feedback": "Too low: she lets you go. Try again later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Nie pomoże? To teraz pięćdziesiąt, mądralo!",
+              "en": "It won't help? Then it's fifty now, smart one!"
+            }
+          ],
+          "price": 50,
+          "options": [
+            {
+              "text": "Przepraszam. Dam czterdzieści.",
+              "en": "Sorry. I'll give forty.",
+              "feedback": "She softens a little.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt.",
+              "en": "Agreed, fifty.",
+              "feedback": "You paid for your insult.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Trzydzieści osiem, jak mówiłaś.",
+              "en": "Forgive me. Thirty-eight, as you said.",
+              "feedback": "She accepts the apology.",
+              "result": 38,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "woman",
+            "text": "Dobrze się targujesz. Trzy łyżki rano i trzy wieczorem, i niech nie gada przez tydzień.",
+            "en": "You haggle well. Three spoons in the morning and three at night, and he mustn't talk for a week."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "woman",
+            "text": "Proszę, twoja flaszka. Trzy łyżki rano i wieczorem. Zapłaciłeś sporo, ale zdrowie jest droższe.",
+            "en": "Here's your bottle. Three spoons morning and night. You paid a fair bit, but health costs more."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Coltsfoot (podbiał) is a traditional folk remedy for coughs and sore throats. Spoken prices: 45 → 38 → 34 (good at 30); the insult → 50. Whether it gives Jan his voice back is Choice 2's business, not this haggle's."
+    },
+    {
+      "id": "a3-h-cure-2",
+      "merchant": "a3-kramarka",
+      "use": "quest",
+      "item": "a3-lek-na-glos",
+      "target": 28,
+      "intro": [
+        {
+          "voice": "woman",
+          "text": "Na gardło? Mam mieszankę ziół: szałwia, rumianek i trochę czegoś, czego nie powiem.",
+          "en": "For the throat? I've got a herb mix: sage, camomile, and a little of something I won't tell you."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Czterdzieści groszy za woreczek. Wystarczy na cały miesiąc.",
+              "en": "Forty grosze a little bag. It's enough for a whole month."
+            }
+          ],
+          "price": 40,
+          "options": [
+            {
+              "text": "Dam dwadzieścia pięć.",
+              "en": "I'll give twenty-five.",
+              "feedback": "A fair counter-offer: she comes down.",
+              "result": 34
+            },
+            {
+              "text": "Zgoda, czterdzieści.",
+              "en": "Agreed, forty.",
+              "feedback": "You took her first price.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Dam pięćdziesiąt.",
+              "en": "I'll give fifty.",
+              "feedback": "She asked forty and you offered more.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "Sam nazbieram za darmo.",
+              "en": "I'll pick it myself for free.",
+              "feedback": "She shrugs and ends the talk. Try again later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Dwadzieścia pięć? Za szałwię z mojego ogrodu? Trzydzieści cztery.",
+              "en": "Twenty-five? For sage from my own garden? Thirty-four."
+            }
+          ],
+          "price": 34,
+          "options": [
+            {
+              "text": "Dam trzydzieści.",
+              "en": "I'll give thirty.",
+              "feedback": "A sensible step: she comes down.",
+              "result": 30
+            },
+            {
+              "text": "Zgoda, trzydzieści cztery.",
+              "en": "Agreed, thirty-four.",
+              "feedback": "A deal, above a good price.",
+              "result": 34,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści cztery.",
+              "en": "Agreed, forty-four.",
+              "feedback": "She said trzydzieści cztery (34), not czterdzieści cztery (44).",
+              "result": 44,
+              "end": true
+            },
+            {
+              "text": "Za te chwasty? Grosz.",
+              "en": "For these weeds? A grosz.",
+              "feedback": "An insult: she raises the price.",
+              "result": 46,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Trzydzieści. Taniej już nie mogę.",
+              "en": "Thirty. I can't go any lower."
+            }
+          ],
+          "price": 30,
+          "options": [
+            {
+              "text": "Dwadzieścia osiem i biorę od razu.",
+              "en": "Twenty-eight and I'll take it now.",
+              "feedback": "She gives in.",
+              "result": 28,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści.",
+              "en": "Agreed, thirty.",
+              "feedback": "Just above a good price.",
+              "result": 30,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści.",
+              "en": "Agreed, forty.",
+              "feedback": "She said trzydzieści (30), not czterdzieści (40).",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Dziesięć, ani grosza więcej.",
+              "en": "Ten, not a grosz more.",
+              "feedback": "Too low: she lets you go. Try again later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Chwasty? To teraz czterdzieści sześć!",
+              "en": "Weeds? Then it's forty-six now!"
+            }
+          ],
+          "price": 46,
+          "options": [
+            {
+              "text": "Przepraszam. Trzydzieści cztery?",
+              "en": "Sorry. Thirty-four?",
+              "feedback": "She accepts the apology.",
+              "result": 34,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści sześć.",
+              "en": "Agreed, forty-six.",
+              "feedback": "You paid for your insult.",
+              "result": 46,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Dam czterdzieści.",
+              "en": "Forgive me. I'll give forty.",
+              "feedback": "She softens a little.",
+              "result": 40,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "woman",
+            "text": "Utargowałeś, niech ci będzie. Parz łyżkę na kubek wrzątku i niech pije ciepłe.",
+            "en": "You beat me down, have it your way. Steep a spoonful in a cup of boiling water and let him drink it warm."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "woman",
+            "text": "Proszę. Łyżka na kubek wrzątku. Drogo, ale dobre zioła kosztują.",
+            "en": "Here you are. A spoonful to a cup of boiling water. Dear, but good herbs cost money."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 40 → 34 → 30 (good at 28); the insult → 46. Sage and camomile: common folk remedies for the throat."
+    },
+    {
+      "id": "a3-h-cure-3",
+      "merchant": "a3-kramarka",
+      "use": "quest",
+      "item": "a3-lek-na-glos",
+      "target": 32,
+      "intro": [
+        {
+          "voice": "woman",
+          "text": "Głos stracił? To może olejek z szałwii z miodem. Smaruje się gardło na noc i owija wełną.",
+          "en": "Lost his voice? Then perhaps sage oil with honey. You rub it on the throat at night and wrap it in wool."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Pięćdziesiąt groszy. Olejek robię tylko raz w roku.",
+              "en": "Fifty grosze. I only make the oil once a year."
+            }
+          ],
+          "price": 50,
+          "options": [
+            {
+              "text": "Dam trzydzieści.",
+              "en": "I'll give thirty.",
+              "feedback": "A fair counter-offer: she comes down.",
+              "result": 42
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt.",
+              "en": "Agreed, fifty.",
+              "feedback": "You took her first price.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "Dam sześćdziesiąt.",
+              "en": "I'll give sixty.",
+              "feedback": "She asked fifty and you offered more.",
+              "result": 60,
+              "end": true
+            },
+            {
+              "text": "Za pięćdziesiąt to kupię konia.",
+              "en": "For fifty I could buy a horse.",
+              "feedback": "She laughs and ends the talk. Try again later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Trzydzieści? Za tyle nie zrobię nawet połowy. Czterdzieści dwa.",
+              "en": "Thirty? For that I wouldn't make even half. Forty-two."
+            }
+          ],
+          "price": 42,
+          "options": [
+            {
+              "text": "Dam trzydzieści pięć.",
+              "en": "I'll give thirty-five.",
+              "feedback": "A sensible step: she comes down.",
+              "result": 36
+            },
+            {
+              "text": "Zgoda, czterdzieści dwa.",
+              "en": "Agreed, forty-two.",
+              "feedback": "A deal, above a good price.",
+              "result": 42,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt dwa.",
+              "en": "Agreed, fifty-two.",
+              "feedback": "She said czterdzieści dwa (42), not pięćdziesiąt dwa (52).",
+              "result": 52,
+              "end": true
+            },
+            {
+              "text": "Pięć groszy za tłusty płyn.",
+              "en": "Five grosze for some greasy liquid.",
+              "feedback": "An insult: she raises the price.",
+              "result": 55,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Trzydzieści sześć. Więcej nie zejdę.",
+              "en": "Thirty-six. I won't go any lower."
+            }
+          ],
+          "price": 36,
+          "options": [
+            {
+              "text": "Trzydzieści dwa i podam ci rękę.",
+              "en": "Thirty-two and I'll shake your hand.",
+              "feedback": "She shakes on it.",
+              "result": 32,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści sześć.",
+              "en": "Agreed, thirty-six.",
+              "feedback": "Close, but above a good price.",
+              "result": 36,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści sześć.",
+              "en": "Agreed, forty-six.",
+              "feedback": "She said trzydzieści sześć (36), not czterdzieści sześć (46).",
+              "result": 46,
+              "end": true
+            },
+            {
+              "text": "Piętnaście albo nic.",
+              "en": "Fifteen or nothing.",
+              "feedback": "Too low: she lets you go. Try again later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "woman",
+              "text": "Tłusty płyn? To teraz pięćdziesiąt pięć!",
+              "en": "Greasy liquid? Then it's fifty-five now!"
+            }
+          ],
+          "price": 55,
+          "options": [
+            {
+              "text": "Przepraszam. Dam czterdzieści.",
+              "en": "Sorry. I'll give forty.",
+              "feedback": "She softens a little.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt pięć.",
+              "en": "Agreed, fifty-five.",
+              "feedback": "You paid for your insult.",
+              "result": 55,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Czterdzieści dwa.",
+              "en": "Forgive me. Forty-two.",
+              "feedback": "She accepts the apology.",
+              "result": 42,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "woman",
+            "text": "Twarda z ciebie sztuka. Smaruj mu gardło trzy noce z rzędu i nie żałuj wełny.",
+            "en": "You're a tough one. Rub it on his throat three nights in a row and don't spare the wool."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "woman",
+            "text": "Proszę, olejek. Trzy noce z rzędu. Zapłaciłeś dużo, ale nie pożałujesz.",
+            "en": "Here's the oil. Three nights in a row. You paid a lot, but you won't regret it."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 50 → 42 → 36 (good at 32); the insult → 55. „Więcej nie zejdę” = I won't come down any more (zejść with a price)."
+    },
+    {
+      "id": "a3-h-buyback-miecz",
+      "merchant": "boruta",
+      "use": "buyback",
+      "item": "miecz",
+      "target": 20,
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Twój miecz? Był twój. Straż sprzedała mi go za grosze. Teraz jest mój, ale mogę ci go odsprzedać.",
+          "en": "Your sword? It was yours. The guards sold it to me for a pittance. Now it's mine, but I can sell it back to you."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Czterdzieści groszy. Dobra stal, sam wiesz.",
+              "en": "Forty grosze. Good steel, you know that yourself."
+            }
+          ],
+          "price": 40,
+          "options": [
+            {
+              "text": "Dam dwadzieścia.",
+              "en": "I'll give twenty.",
+              "feedback": "A fair counter-offer: he comes down.",
+              "result": 32
+            },
+            {
+              "text": "Zgoda, czterdzieści.",
+              "en": "Agreed, forty.",
+              "feedback": "You took his first price.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Dam pięćdziesiąt.",
+              "en": "I'll give fifty.",
+              "feedback": "He asked forty and you offered more.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "To mój miecz, złodzieju!",
+              "en": "That's my sword, you thief!",
+              "feedback": "He ends the talk. Come back when you've calmed down.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Dwadzieścia? Wiem, że jesteś biedny, ale bez przesady. Trzydzieści dwa.",
+              "en": "Twenty? I know you're poor, but let's not overdo it. Thirty-two."
+            }
+          ],
+          "price": 32,
+          "options": [
+            {
+              "text": "Dam dwadzieścia pięć.",
+              "en": "I'll give twenty-five.",
+              "feedback": "A sensible step: he comes down.",
+              "result": 26
+            },
+            {
+              "text": "Zgoda, trzydzieści dwa.",
+              "en": "Agreed, thirty-two.",
+              "feedback": "A deal, above the target.",
+              "result": 32,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści dwa.",
+              "en": "Agreed, forty-two.",
+              "feedback": "He said trzydzieści dwa (32), not czterdzieści dwa (42).",
+              "result": 42,
+              "end": true
+            },
+            {
+              "text": "Pięć groszy i nie zawołam straży.",
+              "en": "Five grosze and I won't call the guards.",
+              "feedback": "A threat and an insult: he raises the price.",
+              "result": 45,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Dwadzieścia sześć. Ostatnie słowo.",
+              "en": "Twenty-six. Final word."
+            }
+          ],
+          "price": 26,
+          "options": [
+            {
+              "text": "Dwadzieścia i miecz wraca do mnie.",
+              "en": "Twenty and the sword comes back to me.",
+              "feedback": "He gives in.",
+              "result": 20,
+              "end": true
+            },
+            {
+              "text": "Zgoda, dwadzieścia sześć.",
+              "en": "Agreed, twenty-six.",
+              "feedback": "Just above the target.",
+              "result": 26,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści sześć.",
+              "en": "Agreed, thirty-six.",
+              "feedback": "He said dwadzieścia sześć (26), not trzydzieści sześć (36).",
+              "result": 36,
+              "end": true
+            },
+            {
+              "text": "Dziesięć albo nic.",
+              "en": "Ten or nothing.",
+              "feedback": "Too low: he walks off. Come back later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Straż? Mnie straszysz strażą? Teraz czterdzieści pięć!",
+              "en": "The guards? You threaten me with the guards? Now it's forty-five!"
+            }
+          ],
+          "price": 45,
+          "options": [
+            {
+              "text": "Przepraszam. Dam trzydzieści.",
+              "en": "Sorry. I'll give thirty.",
+              "feedback": "He takes the apology, at a price.",
+              "result": 30,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści pięć.",
+              "en": "Agreed, forty-five.",
+              "feedback": "You paid for your threat.",
+              "result": 45,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Trzydzieści dwa.",
+              "en": "Forgive me. Thirty-two.",
+              "feedback": "He accepts, grudgingly.",
+              "result": 32,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "creature",
+            "text": "Twój miecz znowu jest twój. Pilnuj go lepiej. Następnym razem mogę go nie oddać.",
+            "en": "Your sword is yours again. Look after it better. Next time I might not give it back."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "creature",
+            "text": "Przepłaciłeś za własny miecz. Śmieszne, prawda? Tak to jest z rzeczami, które się raz straciło.",
+            "en": "You overpaid for your own sword. Funny, isn't it? That's how it is with things you've lost once."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 40 → 32 → 26 (target 20); the threat → 45. The arrest takes the purse, so check what the player can have on him by then."
+    },
+    {
+      "id": "a3-h-buyback-luk",
+      "merchant": "boruta",
+      "use": "buyback",
+      "item": "luk",
+      "target": 18,
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Łuk? Ładny. Za ładny dla strażników, więc kupiłem go od nich. Chcesz go z powrotem?",
+          "en": "The bow? Nice. Too nice for the guards, so I bought it off them. Want it back?"
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Trzydzieści groszy. Cięciwa jak nowa.",
+              "en": "Thirty grosze. The string's as good as new."
+            }
+          ],
+          "price": 30,
+          "options": [
+            {
+              "text": "Dam piętnaście.",
+              "en": "I'll give fifteen.",
+              "feedback": "A fair counter-offer: he comes down.",
+              "result": 24
+            },
+            {
+              "text": "Zgoda, trzydzieści.",
+              "en": "Agreed, thirty.",
+              "feedback": "You took his first price.",
+              "result": 30,
+              "end": true
+            },
+            {
+              "text": "Dam czterdzieści.",
+              "en": "I'll give forty.",
+              "feedback": "He asked thirty and you offered more.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Ukradłeś go, a teraz chcesz zarobić?",
+              "en": "You stole it, and now you want to profit?",
+              "feedback": "He ends the talk. Come back later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Piętnaście? Hm. Dwadzieścia cztery, bo dziś jestem w dobrym humorze.",
+              "en": "Fifteen? Hm. Twenty-four, because I'm in a good mood today."
+            }
+          ],
+          "price": 24,
+          "options": [
+            {
+              "text": "Dam osiemnaście.",
+              "en": "I'll give eighteen.",
+              "feedback": "A sensible step: he comes down.",
+              "result": 21
+            },
+            {
+              "text": "Zgoda, dwadzieścia cztery.",
+              "en": "Agreed, twenty-four.",
+              "feedback": "A deal, above the target.",
+              "result": 24,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści cztery.",
+              "en": "Agreed, forty-four.",
+              "feedback": "He said dwadzieścia cztery (24), not czterdzieści cztery (44).",
+              "result": 44,
+              "end": true
+            },
+            {
+              "text": "Dwa grosze za kawałek drewna.",
+              "en": "Two grosze for a bit of wood.",
+              "feedback": "An insult: he raises the price.",
+              "result": 35,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Dwadzieścia jeden. Ani grosza mniej.",
+              "en": "Twenty-one. Not a grosz less."
+            }
+          ],
+          "price": 21,
+          "options": [
+            {
+              "text": "Osiemnaście i ani grosza więcej.",
+              "en": "Eighteen and not a grosz more.",
+              "feedback": "He gives in.",
+              "result": 18,
+              "end": true
+            },
+            {
+              "text": "Zgoda, dwadzieścia jeden.",
+              "en": "Agreed, twenty-one.",
+              "feedback": "Just above the target.",
+              "result": 21,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści jeden.",
+              "en": "Agreed, thirty-one.",
+              "feedback": "He said dwadzieścia jeden (21), not trzydzieści jeden (31).",
+              "result": 31,
+              "end": true
+            },
+            {
+              "text": "Pięć i koniec.",
+              "en": "Five and that's it.",
+              "feedback": "Too low: he walks off. Come back later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Kawałek drewna? To teraz trzydzieści pięć!",
+              "en": "A bit of wood? Then it's thirty-five now!"
+            }
+          ],
+          "price": 35,
+          "options": [
+            {
+              "text": "Przepraszam. Dam dwadzieścia.",
+              "en": "Sorry. I'll give twenty.",
+              "feedback": "He accepts the apology, just above the target.",
+              "result": 20,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści pięć.",
+              "en": "Agreed, thirty-five.",
+              "feedback": "You paid for your insult.",
+              "result": 35,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Dwadzieścia cztery.",
+              "en": "Forgive me. Twenty-four.",
+              "feedback": "He accepts, grudgingly.",
+              "result": 24,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "creature",
+            "text": "Bierz swój łuk. Tylko nie strzelaj do mnie, dobrze? Strzały i tak by mnie nie dosięgły.",
+            "en": "Take your bow. Just don't shoot at me, all right? The arrows wouldn't reach me anyway."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "creature",
+            "text": "Łuk twój, grosze moje. Uczciwy handel, prawda? Prawie uczciwy.",
+            "en": "The bow's yours, the grosze mine. Honest trade, isn't it? Almost honest."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 30 → 24 → 21 (target 18); the insult → 35."
+    },
+    {
+      "id": "a3-h-buyback-kozuch",
+      "merchant": "boruta",
+      "use": "buyback",
+      "item": "kozuch",
+      "target": 20,
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Kożuch? Ciepły, choć trochę śmierdzi lochem. Mogę ci go oddać. Nie za darmo, rzecz jasna.",
+          "en": "The sheepskin coat? Warm, though it smells a bit of the jail. I can give it back to you. Not for free, of course."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Trzydzieści pięć groszy. Zima idzie.",
+              "en": "Thirty-five grosze. Winter's coming."
+            }
+          ],
+          "price": 35,
+          "options": [
+            {
+              "text": "Dam dwadzieścia.",
+              "en": "I'll give twenty.",
+              "feedback": "A fair counter-offer: he comes down.",
+              "result": 28
+            },
+            {
+              "text": "Zgoda, trzydzieści pięć.",
+              "en": "Agreed, thirty-five.",
+              "feedback": "You took his first price.",
+              "result": 35,
+              "end": true
+            },
+            {
+              "text": "Dam czterdzieści pięć.",
+              "en": "I'll give forty-five.",
+              "feedback": "He asked thirty-five and you offered more.",
+              "result": 45,
+              "end": true
+            },
+            {
+              "text": "Śmierdzi tobą, nie lochem.",
+              "en": "It smells of you, not of the jail.",
+              "feedback": "Too rude: he ends the talk. Come back later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Dwadzieścia? Zmarzniesz, przybyszu. Dwadzieścia osiem.",
+              "en": "Twenty? You'll freeze, stranger. Twenty-eight."
+            }
+          ],
+          "price": 28,
+          "options": [
+            {
+              "text": "Dam dwadzieścia dwa.",
+              "en": "I'll give twenty-two.",
+              "feedback": "A sensible step: he comes down.",
+              "result": 24
+            },
+            {
+              "text": "Zgoda, dwadzieścia osiem.",
+              "en": "Agreed, twenty-eight.",
+              "feedback": "A deal, above the target.",
+              "result": 28,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści osiem.",
+              "en": "Agreed, thirty-eight.",
+              "feedback": "He said dwadzieścia osiem (28), not trzydzieści osiem (38).",
+              "result": 38,
+              "end": true
+            },
+            {
+              "text": "Grosz za starą skórę.",
+              "en": "A grosz for an old hide.",
+              "feedback": "An insult: he raises the price.",
+              "result": 40,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Dwadzieścia cztery. Ciepło też kosztuje.",
+              "en": "Twenty-four. Warmth costs money too."
+            }
+          ],
+          "price": 24,
+          "options": [
+            {
+              "text": "Dwadzieścia i biorę.",
+              "en": "Twenty and I'll take it.",
+              "feedback": "He gives in.",
+              "result": 20,
+              "end": true
+            },
+            {
+              "text": "Zgoda, dwadzieścia cztery.",
+              "en": "Agreed, twenty-four.",
+              "feedback": "Just above the target.",
+              "result": 24,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści cztery.",
+              "en": "Agreed, forty-four.",
+              "feedback": "He said dwadzieścia cztery (24), not czterdzieści cztery (44).",
+              "result": 44,
+              "end": true
+            },
+            {
+              "text": "Dziesięć i ani grosza więcej.",
+              "en": "Ten and not a grosz more.",
+              "feedback": "Too low: he walks off. Come back later.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "creature",
+              "text": "Stara skóra? To teraz czterdzieści!",
+              "en": "An old hide? Then it's forty now!"
+            }
+          ],
+          "price": 40,
+          "options": [
+            {
+              "text": "Przepraszam. Dam dwadzieścia osiem.",
+              "en": "Sorry. I'll give twenty-eight.",
+              "feedback": "He accepts the apology.",
+              "result": 28,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści.",
+              "en": "Agreed, forty.",
+              "feedback": "You paid for your insult.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Trzydzieści?",
+              "en": "Forgive me. Thirty?",
+              "feedback": "He accepts, grudgingly.",
+              "result": 30,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "creature",
+            "text": "Twój kożuch. Ciepły, jak obiecałem. Wypierz go, zanim ktoś pomyśli, że uciekłeś z lochu.",
+            "en": "Your coat. Warm, as I promised. Wash it, before someone thinks you escaped from the jail."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "creature",
+            "text": "Drogo kupiłeś własny kożuch. Ale przynajmniej nie zmarzniesz.",
+            "en": "You bought your own coat dearly. But at least you won't freeze."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 35 → 28 → 24 (target 20); the insult → 40."
+    }
+  ]
+}

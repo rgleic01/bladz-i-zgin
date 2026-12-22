@@ -1,0 +1,718 @@
+{
+  "_notes": [
+    "Area 3 gate „Próba targu” at the east gate of Kruczyn (miasteczko 43, 15–16, exit to-wybrzeze). Spoken by the toll-keeper (celnik), voice man-gruff: the town counts everything, so the last test is to count by ear.",
+    "36 items: 12 number (n01–n12), 10 listening (l01–l10, 3 in voice crier, over the crowd), 6 dictation, 4 vocab (words from the Area 3 readings), 4 grammar (numerals with nouns, prefixed motion verbs). Draw 10: 3 number, 3 listening, 2 dictation, 1 vocab, 1 grammar; pass at 8.",
+    "requires.flags: a3-wilkolak-defeated only for now. Add a3-escaped (the one flag every Round 7 path sets; the trial can be won or lost) once Round 7's quests set it: with it now, the story-path test fails because nothing sets it yet.",
+    "Number traps: -naście / -dziesiąt (n01, n03, n07, n10), ordinals in dates (n04, n09), pół kopy (n12), a one-step total (n06, n11), a half (n02).",
+    "Facts kept from the readings: toll halved on market days; St John's Eve 23 June; the steward's visits; the guild pays the castle monthly.",
+    "Rewards a little above Area 2 (40 gr, 100 XP)."
+  ],
+  "id": "a3-gate",
+  "area": "miasteczko",
+  "title": "Próba targu",
+  "titleEn": "The trial of the market",
+  "level": "B2−",
+  "location": {
+    "map": "miasteczko",
+    "x": 43,
+    "y": 15,
+    "w": 1,
+    "h": 2,
+    "exit": "to-wybrzeze"
+  },
+  "requires": {
+    "flags": [
+      "a3-wilkolak-defeated"
+    ],
+    "quests": []
+  },
+  "draw": {
+    "listening": 3,
+    "dictation": 2,
+    "number": 3,
+    "vocab": 1,
+    "grammar": 1
+  },
+  "passCorrect": 8,
+  "onPass": {
+    "setFlags": [
+      "a3-gate-passed"
+    ],
+    "unlockExit": "to-wybrzeze"
+  },
+  "onFail": {
+    "_design": "No penalty beyond time: retry at once with a new draw. Missed items' keyPhrase / word go into word mastery.",
+    "retry": "immediate"
+  },
+  "rewards": {
+    "money": 50,
+    "xp": 120,
+    "items": [
+      {
+        "item": "miod",
+        "count": 2
+      },
+      {
+        "item": "srebrny-denar",
+        "count": 1
+      }
+    ]
+  },
+  "intro": [
+    {
+      "id": "a3-gate-intro-01",
+      "voice": "man-gruff",
+      "text": "Stój. Wschodnią bramą wychodzi tylko ten, kto umie liczyć grosze na ucho.",
+      "en": "Halt. Only someone who can count grosze by ear goes out through the east gate.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-intro-02",
+      "voice": "man-gruff",
+      "text": "W tym mieście wszystko ma swoją cenę: sól, chleb, nawet imię. Posłuchaj, policz i zapisz. Pomylisz się, to zostaniesz.",
+      "en": "In this town everything has its price: salt, bread, even a name. Listen, count and write it down. Get it wrong, and you stay.",
+      "_note": "„nawet imię” is a small nod to the jars; cut if too pointed.",
+      "reviewed": false
+    }
+  ],
+  "outro": {
+    "pass": {
+      "id": "a3-gate-pass",
+      "voice": "man-gruff",
+      "text": "Liczysz lepiej niż niejeden kupiec. Idź. Za bramą gościniec prowadzi na wschód, aż do morza.",
+      "en": "You count better than many a merchant. Go. Beyond the gate the high road leads east, all the way to the sea.",
+      "_note": "Area 4 is the coast (wybrzeże); „aż do morza” assumes the road reaches it.",
+      "reviewed": false
+    },
+    "fail": {
+      "id": "a3-gate-fail",
+      "voice": "man-gruff",
+      "text": "Źle policzyłeś. Wracaj na rynek i słuchaj, jak kupcy mówią o pieniądzach.",
+      "en": "You counted wrong. Go back to the market and listen to how the merchants talk about money.",
+      "reviewed": false
+    }
+  },
+  "labels": {
+    "_note": "UI labels for the gate panel, copied from Area 2 with passTitle, failTitle and leave reworded for the market gate, plus typeNumber for the number items. Unreviewed.",
+    "typeListening": "Słuchanie",
+    "typeVocab": "Słownictwo",
+    "typeGrammar": "Gramatyka",
+    "showText": "Pokaż tekst",
+    "hideText": "Ukryj tekst",
+    "replay": "Posłuchaj jeszcze raz",
+    "listening": "Słuchaj…",
+    "begin": "Zaczynam próbę",
+    "question": "Pytanie {n} z {total}",
+    "correct": "Dobrze!",
+    "wrong": "Niestety nie. Poprawna odpowiedź: {answer}",
+    "next": "Dalej",
+    "toResult": "Wynik",
+    "passMark": "Próg zaliczenia: {need} z {total}",
+    "passTitle": "Brama się otwiera",
+    "failTitle": "Celnik nie przepuszcza",
+    "reward": "Nagroda:",
+    "alreadyPassed": "Tę próbę już zdano, więc tym razem bez nagrody.",
+    "continue": "Idź dalej",
+    "retry": "Spróbuj jeszcze raz",
+    "leave": "Wróć na rynek",
+    "audioError": "Nie udało się odtworzyć nagrania. Spróbuj jeszcze raz albo pokaż tekst.",
+    "noVoice": "W tej przeglądarce nie ma polskiego głosu (pl-PL). Włącz go w ustawieniach systemu albo pokaż tekst.",
+    "reviewed": false,
+    "typeDictation": "Dyktando",
+    "check": "Sprawdź",
+    "typed": "Twój zapis: {answer}",
+    "typeNumber": "Liczby"
+  },
+  "items": [
+    {
+      "id": "a3-gate-n01",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n01",
+        "voice": "woman",
+        "text": "Za kopę jaj chcę dziś dwanaście groszy.",
+        "en": "I want twelve grosze for a threescore of eggs today."
+      },
+      "prompt": "How much is a threescore of eggs today?",
+      "answer": 12,
+      "unit": "groszy",
+      "keyPhrase": "dwanaście groszy",
+      "explanation": "„Dwanaście” (12). Trap: dwanaście (12) vs dwadzieścia (20).",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n02",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n02",
+        "voice": "guard",
+        "text": "Wóz z dwoma końmi płaci sześć groszy myta, ale we wtorek o połowę mniej.",
+        "en": "A wagon with two horses pays six grosze toll, but on Tuesday half as much."
+      },
+      "prompt": "How much does a two-horse wagon pay on Tuesday?",
+      "answer": 3,
+      "unit": "grosze",
+      "keyPhrase": "o połowę mniej",
+      "explanation": "Six grosze, but „we wtorek o połowę mniej”: three.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n03",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n03",
+        "voice": "man-gruff",
+        "text": "Sprzedałem dziś czterdzieści sześć funtów soli.",
+        "en": "I sold forty-six pounds of salt today."
+      },
+      "prompt": "How many pounds of salt did he sell?",
+      "answer": 46,
+      "unit": "funtów",
+      "keyPhrase": "czterdzieści sześć funtów",
+      "explanation": "„Czterdzieści sześć” (46). Trap: czterdzieści (40) vs czternaście (14).",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n04",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n04",
+        "voice": "old-woman",
+        "text": "Mój mąż umarł piętnastego marca, w roku zarazy.",
+        "en": "My husband died on the fifteenth of March, in the plague year."
+      },
+      "prompt": "On what day of March did her husband die?",
+      "answer": 15,
+      "keyPhrase": "piętnastego marca",
+      "explanation": "„Piętnastego” (the 15th): dates use the ordinal in the genitive. Trap: piętnastego (15th) vs piątego (5th).",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n05",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n05",
+        "voice": "crier",
+        "text": "Uwaga! Od dziś funt soli kosztuje sześć groszy, a nie pięć.",
+        "en": "Attention! From today a pound of salt costs six grosze, not five."
+      },
+      "prompt": "How much does a pound of salt cost from today?",
+      "answer": 6,
+      "unit": "groszy",
+      "keyPhrase": "sześć groszy, a nie pięć",
+      "explanation": "„Sześć groszy, a nie pięć”: the new price is six; five was the old one.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n06",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n06",
+        "voice": "crier",
+        "text": "Słuchajcie! Dziś do miasta wjedzie dwudziestu dwóch kupców z południa, a jutro jeszcze ośmiu.",
+        "en": "Hear ye! Today twenty-two merchants from the south will ride into town, and tomorrow eight more."
+      },
+      "prompt": "How many merchants from the south will have come by tomorrow?",
+      "answer": 30,
+      "unit": "kupców",
+      "keyPhrase": "a jutro jeszcze ośmiu",
+      "explanation": "Twenty-two today („dwudziestu dwóch”) and eight more tomorrow („jeszcze ośmiu”): thirty.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n07",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n07",
+        "voice": "man",
+        "text": "Most na rzece ma czterdzieści osiem kroków długości.",
+        "en": "The bridge over the river is forty-eight paces long."
+      },
+      "prompt": "How many paces long is the bridge?",
+      "answer": 48,
+      "unit": "kroków",
+      "keyPhrase": "czterdzieści osiem kroków",
+      "explanation": "„Czterdzieści osiem” (48). Trap: czterdzieści (40) vs czternaście (14).",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n08",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n08",
+        "voice": "child",
+        "text": "Mam w kieszeni jedenaście kamyków.",
+        "en": "I've got eleven pebbles in my pocket."
+      },
+      "prompt": "How many pebbles does the child have?",
+      "answer": 11,
+      "unit": "kamyków",
+      "keyPhrase": "jedenaście kamyków",
+      "explanation": "„Jedenaście” (11). Trap: jedenaście (11) vs jeden (1).",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n09",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n09",
+        "voice": "man",
+        "text": "Wrócę dwudziestego trzeciego, w wigilię świętego Jana.",
+        "en": "I'll be back on the twenty-third, on St John's Eve."
+      },
+      "prompt": "On what day of the month will he come back?",
+      "answer": 23,
+      "keyPhrase": "dwudziestego trzeciego",
+      "explanation": "„Dwudziestego trzeciego” (the 23rd): both parts of the ordinal take the genitive. St John's Eve is 23 June.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n10",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n10",
+        "voice": "old-man",
+        "text": "Pracowałem w tym młynie trzydzieści dwa lata.",
+        "en": "I worked in this mill for thirty-two years."
+      },
+      "prompt": "How many years did he work in the mill?",
+      "answer": 32,
+      "unit": "lata",
+      "keyPhrase": "trzydzieści dwa lata",
+      "explanation": "„Trzydzieści dwa” (32), with lata after a number ending in 2–4. Trap: trzydzieści (30) vs trzynaście (13).",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n11",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n11",
+        "voice": "woman",
+        "text": "Za trzy bochenki zapłaciłam sześć groszy, a za czwarty już tylko jeden.",
+        "en": "I paid six grosze for three loaves, and for the fourth only one."
+      },
+      "prompt": "How much did she pay for all four loaves?",
+      "answer": 7,
+      "unit": "groszy",
+      "keyPhrase": "a za czwarty już tylko jeden",
+      "explanation": "Six grosze for three („sześć groszy”) and one for the fourth: seven.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-n12",
+      "type": "number",
+      "line": {
+        "id": "a3-gate-n12",
+        "voice": "man-gruff",
+        "text": "Dam ci pół kopy groszy za tego konia, ani grosza więcej.",
+        "en": "I'll give you half a threescore of grosze for this horse, not a grosz more."
+      },
+      "prompt": "How many grosze does he offer for the horse?",
+      "answer": 30,
+      "unit": "groszy",
+      "keyPhrase": "pół kopy groszy",
+      "explanation": "A kopa is sixty, so „pół kopy” is thirty.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l01",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l01",
+        "voice": "guard",
+        "text": "Bramę wschodnią otwieramy o świcie, ale wozy przepuszczamy dopiero po mszy.",
+        "en": "We open the east gate at dawn, but we only let wagons through after Mass."
+      },
+      "prompt": "When can wagons go through the east gate?",
+      "answers": [
+        "After Mass",
+        "At dawn",
+        "At noon",
+        "After dark"
+      ],
+      "explanation": "The gate opens at dawn, but wagons go through „dopiero po mszy” (only after Mass).",
+      "keyPhrase": "dopiero po mszy",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l02",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l02",
+        "voice": "woman",
+        "text": "Te jajka są z wczoraj, ale dla ciebie policzę jak za dzisiejsze.",
+        "en": "These eggs are from yesterday, but for you I'll charge as for today's."
+      },
+      "prompt": "What is the seller really doing?",
+      "answers": [
+        "Charging full price for yesterday's eggs",
+        "Giving a discount on old eggs",
+        "Selling eggs laid this morning",
+        "Refusing to sell old eggs"
+      ],
+      "explanation": "„Policzę jak za dzisiejsze” = I'll charge as for today's: full price for old eggs, said as if it were a favour.",
+      "keyPhrase": "policzę jak za dzisiejsze",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l03",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l03",
+        "voice": "man-gruff",
+        "text": "Most był zamknięty, więc obszedłem rzekę aż do brodu. Straciłem pół dnia.",
+        "en": "The bridge was closed, so I went round the river as far as the ford. I lost half a day."
+      },
+      "prompt": "Why did he lose half a day?",
+      "answers": [
+        "He had to walk round to the ford",
+        "He waited for the bridge to open",
+        "He crossed the river by boat",
+        "He got lost in the mist"
+      ],
+      "explanation": "„Obszedłem rzekę aż do brodu”: ob- = round. With the bridge shut he went the long way to the ford.",
+      "keyPhrase": "obszedłem rzekę aż do brodu",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l04",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l04",
+        "voice": "crier",
+        "text": "Słuchajcie! W piątek targu nie będzie, bo przyjeżdża pan zarządca z zamku. Kramy otwieramy w sobotę od świtu.",
+        "en": "Hear ye! There'll be no market on Friday, because the steward is coming from the castle. The stalls open on Saturday from dawn."
+      },
+      "prompt": "Why is there no market on Friday?",
+      "answers": [
+        "The castle steward is coming",
+        "It is a holy day",
+        "The stalls are being mended",
+        "Market day has moved for good"
+      ],
+      "explanation": "„Bo przyjeżdża pan zarządca z zamku”: the steward's visit. Saturday is a one-off.",
+      "keyPhrase": "przyjeżdża pan zarządca z zamku",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l05",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l05",
+        "voice": "old-man",
+        "text": "Kiedyś za grosz kupowałem dwa bochenki. Dziś za grosz nie dostaniesz nawet jednego.",
+        "en": "Once I used to buy two loaves for a grosz. Today you won't even get one for a grosz."
+      },
+      "prompt": "What has changed?",
+      "answers": [
+        "Bread costs more than twice what it did",
+        "Bread is cheaper than it used to be",
+        "Loaves are bigger than they were",
+        "The baker no longer takes grosze"
+      ],
+      "explanation": "Two loaves for a grosz then, not even one now: the price has more than doubled.",
+      "keyPhrase": "nie dostaniesz nawet jednego",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l06",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l06",
+        "voice": "woman",
+        "text": "Wyszłam z domu przed świtem, żeby zająć dobre miejsce na rynku, a i tak ktoś był pierwszy.",
+        "en": "I left home before dawn to get a good place in the market, and still someone was there first."
+      },
+      "prompt": "What happened?",
+      "answers": [
+        "Someone got there before her anyway",
+        "She overslept and missed the market",
+        "She got the best place in the square",
+        "The market was cancelled"
+      ],
+      "explanation": "„A i tak ktoś był pierwszy” = and even so someone was first.",
+      "keyPhrase": "a i tak ktoś był pierwszy",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l07",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l07",
+        "voice": "man-deep",
+        "text": "Cech płaci zamkowi co miesiąc. Nikt nie wie za co, a kto pyta, ten przestaje być członkiem cechu.",
+        "en": "The guild pays the castle every month. Nobody knows what for, and whoever asks stops being a member of the guild."
+      },
+      "prompt": "What happens to guild members who ask questions?",
+      "answers": [
+        "They are thrown out of the guild",
+        "They have to pay double",
+        "They are sent to the castle",
+        "The steward explains it to them"
+      ],
+      "explanation": "„Kto pyta, ten przestaje być członkiem cechu”: asking gets you thrown out.",
+      "keyPhrase": "przestaje być członkiem cechu",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l08",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l08",
+        "voice": "crier",
+        "text": "Wszem i wobec! Kto znajdzie kozę piekarza, dostanie trzy grosze. Kto przyprowadzi ją przed niedzielą, dostanie dwa razy tyle.",
+        "en": "To all and sundry! Whoever finds the baker's goat gets three grosze. Whoever brings her back before Sunday gets twice as much."
+      },
+      "prompt": "Someone brings the goat back on Friday. How much does he get?",
+      "answers": [
+        "Six grosze",
+        "Three grosze",
+        "Two grosze",
+        "Five grosze"
+      ],
+      "explanation": "Friday is before Sunday, so he gets „dwa razy tyle” (twice three): six.",
+      "keyPhrase": "dostanie dwa razy tyle",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-l09",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l09",
+        "voice": "old-woman",
+        "text": "Nie podchodź do szubienicy po zmroku. Tam stoi coś, co tylko udaje drzewo.",
+        "en": "Don't go near the gallows after dark. Something stands there that only pretends to be a tree."
+      },
+      "prompt": "What is she warning about?",
+      "answers": [
+        "Something at the gallows only looks like a tree",
+        "The gallows tree is about to fall",
+        "Thieves hide behind the gallows",
+        "The gallows are guarded at night"
+      ],
+      "explanation": "„Coś, co tylko udaje drzewo” = something that only pretends to be a tree.",
+      "keyPhrase": "co tylko udaje drzewo",
+      "reviewed": false,
+      "_note": "The gallows tree on the gościniec (34, 17); a hint for the wilkołak's lair or just folk fear."
+    },
+    {
+      "id": "a3-gate-l10",
+      "type": "listening",
+      "line": {
+        "id": "a3-gate-l10",
+        "voice": "guard",
+        "text": "Przepustkę dostaniesz w ratuszu, ale pisarz przyjmuje tylko do południa, a dziś już po dwunastej.",
+        "en": "You'll get a pass at the town hall, but the clerk only sees people until noon, and it's already past twelve today."
+      },
+      "prompt": "What does this mean for the listener?",
+      "answers": [
+        "He can't get a pass today",
+        "He'll get the pass straight away",
+        "The clerk works in the afternoon",
+        "He doesn't need a pass after all"
+      ],
+      "explanation": "The clerk sees people „tylko do południa” and it's „już po dwunastej”: no pass today.",
+      "keyPhrase": "a dziś już po dwunastej",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-d01",
+      "type": "dictation",
+      "line": {
+        "id": "a3-gate-d01",
+        "voice": "man",
+        "text": "Myto płaci się przy bramie.",
+        "en": "The toll is paid at the gate."
+      },
+      "answer": "Myto płaci się przy bramie.",
+      "accept": [],
+      "explanation": "„Myto” with y; „płaci się” (one pays); „przy bramie” with -ie.",
+      "keyPhrase": "przy bramie",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-d02",
+      "type": "dictation",
+      "line": {
+        "id": "a3-gate-d02",
+        "voice": "woman",
+        "text": "Za dwa funty soli dałam dziesięć groszy.",
+        "en": "I gave ten grosze for two pounds of salt."
+      },
+      "answer": "Za dwa funty soli dałam dziesięć groszy.",
+      "accept": [],
+      "explanation": "„Dwa funty” (nominative after dwa), „dziesięć groszy” (genitive from five up). Dziesięć has ę.",
+      "keyPhrase": "dziesięć groszy",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-d03",
+      "type": "dictation",
+      "line": {
+        "id": "a3-gate-d03",
+        "voice": "guard",
+        "text": "Po zmroku bramy są zamknięte.",
+        "en": "After dark the gates are closed."
+      },
+      "answer": "Po zmroku bramy są zamknięte.",
+      "accept": [],
+      "explanation": "„Zmroku” with a plain o; „są” with ą; „zamknięte” with ę.",
+      "keyPhrase": "są zamknięte",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-d04",
+      "type": "dictation",
+      "line": {
+        "id": "a3-gate-d04",
+        "voice": "old-man",
+        "text": "Dwudziestu kupców przyjechało na jarmark.",
+        "en": "Twenty merchants came to the fair."
+      },
+      "answer": "Dwudziestu kupców przyjechało na jarmark.",
+      "accept": [],
+      "explanation": "„Dwudziestu kupców” (men: -u form with the genitive) and a singular verb, „przyjechało”.",
+      "keyPhrase": "Dwudziestu kupców",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-d05",
+      "type": "dictation",
+      "line": {
+        "id": "a3-gate-d05",
+        "voice": "crier",
+        "text": "Targ odbędzie się w przyszły wtorek.",
+        "en": "The market will take place next Tuesday."
+      },
+      "answer": "Targ odbędzie się w przyszły wtorek.",
+      "accept": [],
+      "explanation": "„Odbędzie się” with ę; „w przyszły wtorek” (accusative for a day in the future).",
+      "keyPhrase": "w przyszły wtorek",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-d06",
+      "type": "dictation",
+      "line": {
+        "id": "a3-gate-d06",
+        "voice": "old-woman",
+        "text": "Mgła obeszła miasto i doszła do rzeki.",
+        "en": "The mist went round the town and reached the river."
+      },
+      "answer": "Mgła obeszła miasto i doszła do rzeki.",
+      "accept": [],
+      "explanation": "„Obeszła” (ob- + szła: went round) and „doszła” (reached); both feminine for mgła. „Rzeki” with rz.",
+      "keyPhrase": "doszła do rzeki",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-v01",
+      "type": "vocab",
+      "prompt": "Co znaczy „myto”?",
+      "answers": [
+        "a toll paid to pass a gate or bridge",
+        "a fine for false weights",
+        "a monthly guild fee",
+        "a tax on bread"
+      ],
+      "explanation": "„Myto przy bramie wschodniej” (the toll table): what you pay to pass the gate or a bridge.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-v02",
+      "type": "vocab",
+      "prompt": "Co znaczy „pręgierz”?",
+      "answers": [
+        "a pillory for public punishment",
+        "a prison under the town hall",
+        "the scales by the town hall",
+        "a gallows at the crossroads"
+      ],
+      "explanation": "„Stoi się do wieczora pod pręgierzem” (the market law): the post where offenders were shown to the crowd.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-v03",
+      "type": "vocab",
+      "prompt": "Co znaczy „czeladnik”?",
+      "answers": [
+        "a journeyman, between apprentice and master",
+        "a guild's elder",
+        "a town councillor",
+        "a merchant's servant"
+      ],
+      "explanation": "„Czeladnik płaci dwa grosze, uczeń nic” (the guild notice): a craftsman past his apprenticeship, not yet a master.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-v04",
+      "type": "vocab",
+      "prompt": "Co znaczy „przedmieście”?",
+      "answers": [
+        "the part of town outside the walls",
+        "the square in the middle of town",
+        "a village on the high road",
+        "the market's first day"
+      ],
+      "explanation": "„Wóz musi zostać na przedmieściu do świtu” (the fair calendar): the houses outside the town walls.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-g01",
+      "type": "grammar",
+      "prompt": "Na jarmark przyjechało ___ kupców z południa.",
+      "promptEn": "Five merchants from the south came to the fair.",
+      "answers": [
+        "pięciu",
+        "pięć",
+        "piątego",
+        "pięcioro"
+      ],
+      "explanation": "Men are counted with the -u form („pięciu kupców”) and a singular verb („przyjechało”). Pięć is for things; pięcioro for children or mixed groups.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-g02",
+      "type": "grammar",
+      "prompt": "Za dwa ___ soli zapłaciłem dziesięć groszy.",
+      "promptEn": "I paid ten grosze for two pounds of salt.",
+      "answers": [
+        "funty",
+        "funtów",
+        "funt",
+        "funtami"
+      ],
+      "explanation": "After dwa, trzy, cztery: nominative plural („dwa funty”). Funtów is for five and up.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-g03",
+      "type": "grammar",
+      "prompt": "Żeby nie płacić myta, kupiec ___ bramę polami.",
+      "promptEn": "So as not to pay the toll, the merchant went round the gate through the fields.",
+      "answers": [
+        "obszedł",
+        "wszedł",
+        "przeszedł",
+        "zszedł"
+      ],
+      "explanation": "„Obszedł bramę”: ob- = round, with the accusative. Wszedł is went in, przeszedł went through (przez), zszedł went down.",
+      "reviewed": false
+    },
+    {
+      "id": "a3-gate-g04",
+      "type": "grammar",
+      "prompt": "Mgła ___ już pod same mury miasta.",
+      "promptEn": "The mist has already come right up to the town walls.",
+      "answers": [
+        "doszła",
+        "weszła",
+        "wyszła",
+        "odeszła"
+      ],
+      "explanation": "„Doszła pod mury”: do- = reach, arrive at a point. Weszła is went in, wyszła came out, odeszła went away.",
+      "reviewed": false
+    }
+  ],
+  "reviewed": false
+}

@@ -1,0 +1,817 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Listening items for the Area 3 relic gauntlet in relic.json: a3-relic-1 on the church steps (Ślepy żebrak), a3-relic-2 in the nave (Kościelna), a3-relic-3 on the tower stairs (Głuchy kościelny). 6 own items per stage; each stage needs hp + hearts − 1 = 5.",
+    "Harder each stage: stage 1 difficulty 2 (heard, gap, response), stage 2 difficulty 2–3 (tone, who, detail, dictation), stage 3 difficulty 3 (gist, notSaid, sequence, dictation). The answer-language ramp applies: Polish questions at difficulty 2, English at 3.",
+    "The story thread: the bell swung without a sound the night the plague turned back; the deaf sexton thinks someone paid. The kościelna's „Ty jesteś stąd… choć sam o tym nie wiesz” hints at the player's origin."
+  ],
+  "items": [
+    {
+      "id": "a3-l-relic-1-01",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Siedzę na tych schodach od trzydziestu lat i każdego dnia słyszę, kto idzie do kościoła.",
+          "en": "I've been sitting on these steps for thirty years, and every day I hear who's going to church."
+        }
+      ],
+      "options": [
+        "schodach",
+        "schodami",
+        "schodów",
+        "schodkach"
+      ],
+      "answer": "schodach",
+      "explanation": "„Na tych schodach”: na + locative (schody → schodach). Schodami is instrumental, schodów genitive, schodkach the small steps.",
+      "keyPhrase": "na tych schodach",
+      "glossary": [
+        {
+          "form": "schodach",
+          "base": "schody",
+          "english": "steps, stairs"
+        },
+        {
+          "form": "trzydziestu",
+          "base": "trzydzieści",
+          "english": "thirty"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 2,
+      "creature": "a3-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-1-02",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Nie widzę was, ale po krokach poznam każdego.",
+          "en": "I can't see you, but I'll know anyone by their steps."
+        }
+      ],
+      "options": [
+        "poznam",
+        "poznaję",
+        "poznałem",
+        "poznasz"
+      ],
+      "answer": "poznam",
+      "gapText": "Nie widzę was, ale po krokach ___ każdego.",
+      "explanation": "„Poznam”: perfective future, I will recognise. Poznaję is the present, poznałem the past, poznasz is you.",
+      "keyPhrase": "po krokach poznam każdego",
+      "glossary": [
+        {
+          "form": "krokach",
+          "base": "krok",
+          "english": "step"
+        },
+        {
+          "form": "poznam",
+          "base": "poznawać / poznać",
+          "english": "to recognise"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 2,
+      "creature": "a3-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-1-03",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Dasz grosz staremu ślepcowi, panie?",
+          "en": "Will you give a grosz to an old blind man, sir?"
+        }
+      ],
+      "options": [
+        "Proszę, oto grosz.",
+        "Grosz to bardzo mało.",
+        "Widziałeś mnie tu wczoraj?",
+        "A ty masz grosz dla mnie?"
+      ],
+      "answer": "Proszę, oto grosz.",
+      "explanation": "He asks for a grosz: give it. Telling a blind man you saw him, or asking him for money, doesn't fit.",
+      "keyPhrase": "Dasz grosz staremu ślepcowi",
+      "glossary": [
+        {
+          "form": "ślepcowi",
+          "base": "ślepiec",
+          "english": "blind man"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 2,
+      "creature": "a3-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-1-04",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Dawniej dzwonek dzwonił trzy razy dziennie: rano, w południe i wieczorem.",
+          "en": "In the old days the little bell rang three times a day: morning, noon and evening."
+        }
+      ],
+      "options": [
+        "dziennie",
+        "dzienne",
+        "tygodniowo",
+        "dzisiaj"
+      ],
+      "answer": "dziennie",
+      "explanation": "„Trzy razy dziennie” (three times a day). Dzienne is the adjective, tygodniowo weekly, dzisiaj today.",
+      "keyPhrase": "trzy razy dziennie",
+      "glossary": [
+        {
+          "form": "Dawniej",
+          "base": "dawniej",
+          "english": "in the old days"
+        },
+        {
+          "form": "dzwonek",
+          "base": "dzwonek",
+          "english": "little bell"
+        },
+        {
+          "form": "dziennie",
+          "base": "dziennie",
+          "english": "a day, daily"
+        }
+      ],
+      "tags": [
+        "faith",
+        "time"
+      ],
+      "difficulty": 2,
+      "creature": "a3-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-1-05",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Odkąd dzwon zamilkł, ludzie przestali przychodzić na nieszpory.",
+          "en": "Since the bell fell silent, people have stopped coming to vespers."
+        }
+      ],
+      "options": [
+        "zamilkł",
+        "zamilknie",
+        "zamilkła",
+        "milknie"
+      ],
+      "answer": "zamilkł",
+      "gapText": "Odkąd dzwon ___, ludzie przestali przychodzić na nieszpory.",
+      "explanation": "„Odkąd dzwon zamilkł”: past, masculine (dzwon), perfective: it fell silent once. Zamilknie is future, zamilkła feminine, milknie present.",
+      "keyPhrase": "Odkąd dzwon zamilkł",
+      "glossary": [
+        {
+          "form": "Odkąd",
+          "base": "odkąd",
+          "english": "since"
+        },
+        {
+          "form": "zamilkł",
+          "base": "milknąć / zamilknąć",
+          "english": "to fall silent"
+        },
+        {
+          "form": "nieszpory",
+          "base": "nieszpory",
+          "english": "vespers"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 2,
+      "creature": "a3-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-1-06",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Chcesz wejść na wieżę? Klucz ma kościelny, ale on nic nie słyszy.",
+          "en": "You want to go up the tower? The sexton has the key, but he can't hear a thing."
+        }
+      ],
+      "options": [
+        "To jak go poproszę o klucz?",
+        "Wieża jest bardzo wysoka.",
+        "Wszedłem na wieżę wczoraj.",
+        "Klucz jest z żelaza?"
+      ],
+      "answer": "To jak go poproszę o klucz?",
+      "explanation": "The sexton has the key but is deaf: how will you ask him? The others describe the tower or the key, or talk about yesterday.",
+      "keyPhrase": "Klucz ma kościelny",
+      "glossary": [
+        {
+          "form": "wieżę",
+          "base": "wieża",
+          "english": "tower"
+        },
+        {
+          "form": "kościelny",
+          "base": "kościelny",
+          "english": "sexton"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 2,
+      "creature": "a3-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-2-01",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Zamiatam ten kościół od czterdziestu lat. Codziennie ten sam kurz, codziennie te same ławki. A Pan Bóg i tak nie patrzy.",
+          "en": "I've been sweeping this church for forty years. Every day the same dust, every day the same pews. And the Lord doesn't look anyway."
+        }
+      ],
+      "question": "Jak mówi kościelna?",
+      "options": [
+        "Z goryczą i zmęczeniem.",
+        "Z radością.",
+        "Ze strachem.",
+        "Z dumą."
+      ],
+      "answer": "Z goryczą i zmęczeniem.",
+      "explanation": "Forty years of the same dust, „a Pan Bóg i tak nie patrzy”: bitter and tired.",
+      "keyPhrase": "A Pan Bóg i tak nie patrzy",
+      "glossary": [
+        {
+          "form": "Zamiatam",
+          "base": "zamiatać",
+          "english": "to sweep"
+        },
+        {
+          "form": "kurz",
+          "base": "kurz",
+          "english": "dust"
+        },
+        {
+          "form": "ławki",
+          "base": "ławka",
+          "english": "pew, bench"
+        },
+        {
+          "form": "i tak",
+          "base": "i tak",
+          "english": "anyway"
+        }
+      ],
+      "tags": [
+        "faith",
+        "work",
+        "feelings"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a3-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-2-02",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Ksiądz prosił, żebym nie wpuszczała nikogo na wieżę. Ale ty nie jesteś byle kim, prawda?",
+          "en": "The priest asked me not to let anyone up the tower. But you're not just anyone, are you?"
+        },
+        {
+          "voice": "old-woman",
+          "text": "Ty jesteś stąd… choć sam o tym nie wiesz.",
+          "en": "You're from here… though you don't know it yourself."
+        }
+      ],
+      "question": "Who does she think the listener is?",
+      "options": [
+        "Someone from here, though he doesn't know it",
+        "A thief who wants the bell",
+        "The new priest",
+        "A stranger from beyond the mountains"
+      ],
+      "answer": "Someone from here, though he doesn't know it",
+      "explanation": "She lets him through because he is „stąd” (from here), something he himself doesn't know.",
+      "keyPhrase": "Ty jesteś stąd",
+      "glossary": [
+        {
+          "form": "wpuszczała",
+          "base": "wpuszczać / wpuścić",
+          "english": "to let in"
+        },
+        {
+          "form": "byle kim",
+          "base": "byle kto",
+          "english": "just anyone"
+        },
+        {
+          "form": "stąd",
+          "base": "stąd",
+          "english": "from here"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "a3-relic-2",
+      "reviewed": false,
+      "_note": "A hint at the player's origin; cut it if it's too strong next to the Wieszczy's line."
+    },
+    {
+      "id": "a3-l-relic-2-03",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Na wieżę prowadzą siedemdziesiąt dwa stopnie. Na pięćdziesiątym brakuje deski, więc trzeba go przeskoczyć.",
+          "en": "Seventy-two steps lead up the tower. On the fiftieth a board is missing, so you have to jump over it."
+        }
+      ],
+      "question": "Co trzeba zrobić na pięćdziesiątym stopniu?",
+      "options": [
+        "Przeskoczyć go.",
+        "Usiąść i odpocząć.",
+        "Zapalić świecę.",
+        "Wrócić na dół."
+      ],
+      "answer": "Przeskoczyć go.",
+      "explanation": "„Na pięćdziesiątym brakuje deski, więc trzeba go przeskoczyć.”",
+      "keyPhrase": "trzeba go przeskoczyć",
+      "glossary": [
+        {
+          "form": "stopnie",
+          "base": "stopień",
+          "english": "step, stair"
+        },
+        {
+          "form": "pięćdziesiątym",
+          "base": "pięćdziesiąty",
+          "english": "fiftieth"
+        },
+        {
+          "form": "brakuje",
+          "base": "brakować",
+          "english": "to be missing"
+        },
+        {
+          "form": "przeskoczyć",
+          "base": "przeskakiwać / przeskoczyć",
+          "english": "to jump over"
+        }
+      ],
+      "tags": [
+        "faith",
+        "danger",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a3-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-2-04",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Dzwon milczy od roku zarazy.",
+          "en": "The bell has been silent since the plague year."
+        }
+      ],
+      "answer": "Dzwon milczy od roku zarazy.",
+      "accept": [],
+      "explanation": "„Milczy” with cz; „od roku zarazy” (the genitive after od).",
+      "keyPhrase": "od roku zarazy",
+      "glossary": [
+        {
+          "form": "milczy",
+          "base": "milczeć",
+          "english": "to be silent"
+        },
+        {
+          "form": "zarazy",
+          "base": "zaraza",
+          "english": "plague"
+        }
+      ],
+      "tags": [
+        "faith",
+        "time"
+      ],
+      "difficulty": 2,
+      "creature": "a3-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-2-05",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Ludwisarz z Krakowa? Obejrzał dzwon, pokręcił głową, wziął pieniądze i pojechał. Wielki mistrz. Też bym tak umiała.",
+          "en": "The bell-founder from Kraków? He looked at the bell, shook his head, took the money and left. A great master. I could do that too."
+        }
+      ],
+      "question": "What is her attitude to the bell-founder?",
+      "options": [
+        "Mocking: he took the money and did nothing",
+        "Admiring: he was a great master",
+        "Grateful: he did his best",
+        "Afraid: he might come back"
+      ],
+      "answer": "Mocking: he took the money and did nothing",
+      "explanation": "„Wielki mistrz. Też bym tak umiała”: mocking. He looked, shook his head and took the money.",
+      "keyPhrase": "Też bym tak umiała",
+      "glossary": [
+        {
+          "form": "Ludwisarz",
+          "base": "ludwisarz",
+          "english": "bell-founder"
+        },
+        {
+          "form": "pokręcił głową",
+          "base": "kręcić / pokręcić głową",
+          "english": "to shake one's head"
+        },
+        {
+          "form": "umiała",
+          "base": "umieć",
+          "english": "to be able (know how)"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "a3-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-2-06",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Klucz do wieży kościelny nosi na szyi i nie zdejmuje go nawet do snu.",
+          "en": "The sexton wears the tower key round his neck and doesn't take it off even to sleep."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Ale jest głuchy jak pień, więc nie usłyszy, jak wejdziesz.",
+          "en": "But he's deaf as a post, so he won't hear you come in."
+        }
+      ],
+      "question": "Why can you get past the sexton?",
+      "options": [
+        "He's deaf and won't hear you come in",
+        "He takes the key off at night",
+        "He sleeps up in the tower",
+        "He'll hand over the key if asked"
+      ],
+      "answer": "He's deaf and won't hear you come in",
+      "explanation": "He never takes the key off, but „jest głuchy jak pień, więc nie usłyszy”: you can get past him.",
+      "keyPhrase": "nie usłyszy, jak wejdziesz",
+      "glossary": [
+        {
+          "form": "szyi",
+          "base": "szyja",
+          "english": "neck"
+        },
+        {
+          "form": "zdejmuje",
+          "base": "zdejmować / zdjąć",
+          "english": "to take off"
+        },
+        {
+          "form": "głuchy jak pień",
+          "base": "głuchy jak pień",
+          "english": "deaf as a post"
+        },
+        {
+          "form": "wejdziesz",
+          "base": "wchodzić / wejść",
+          "english": "to come in"
+        }
+      ],
+      "tags": [
+        "faith",
+        "town"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "a3-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-3-01",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Nie słyszę cię, przybyszu. Nie słyszę nic od tamtej nocy.",
+          "en": "I can't hear you, stranger. I haven't heard a thing since that night."
+        },
+        {
+          "voice": "creature",
+          "text": "Wszystkie dzwony ucichły, a ja razem z nimi.",
+          "en": "All the bells fell silent, and I went silent with them."
+        }
+      ],
+      "question": "What happened to the sexton?",
+      "options": [
+        "He went deaf the night the bells fell silent",
+        "He was born deaf",
+        "He lost his voice ringing the bells",
+        "He stopped ringing because of the plague"
+      ],
+      "answer": "He went deaf the night the bells fell silent",
+      "explanation": "He hasn't heard anything „od tamtej nocy” when the bells fell silent: he went deaf that night.",
+      "keyPhrase": "Nie słyszę nic od tamtej nocy",
+      "glossary": [
+        {
+          "form": "ucichły",
+          "base": "cichnąć / ucichnąć",
+          "english": "to fall silent"
+        },
+        {
+          "form": "razem",
+          "base": "razem",
+          "english": "together"
+        }
+      ],
+      "tags": [
+        "faith",
+        "time"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "a3-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-3-02",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Tamtej nocy wszedłem na wieżę, żeby zadzwonić o północy. Pociągnąłem linę raz, drugi raz.",
+          "en": "That night I climbed the tower to ring at midnight. I pulled the rope once, twice."
+        },
+        {
+          "voice": "creature",
+          "text": "Dzwon się kołysał, ale nie wydał żadnego dźwięku.",
+          "en": "The bell swung, but it didn't make a single sound."
+        }
+      ],
+      "options": [
+        "He climbed the tower that night",
+        "He pulled the rope twice",
+        "The bell swung without a sound",
+        "The rope broke in his hands"
+      ],
+      "answer": "The rope broke in his hands",
+      "explanation": "He climbed the tower, pulled the rope twice, and the bell swung without a sound. The rope never broke.",
+      "keyPhrase": "Dzwon się kołysał",
+      "glossary": [
+        {
+          "form": "Pociągnąłem",
+          "base": "ciągnąć / pociągnąć",
+          "english": "to pull"
+        },
+        {
+          "form": "kołysał",
+          "base": "kołysać się",
+          "english": "to swing"
+        },
+        {
+          "form": "wydał",
+          "base": "wydawać / wydać",
+          "english": "to make (a sound)"
+        },
+        {
+          "form": "dźwięku",
+          "base": "dźwięk",
+          "english": "sound"
+        }
+      ],
+      "tags": [
+        "faith",
+        "night"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "a3-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-3-03",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Tamtej nocy cała dolina zamilkła naraz.",
+          "en": "That night the whole valley fell silent at once."
+        }
+      ],
+      "answer": "Tamtej nocy cała dolina zamilkła naraz.",
+      "accept": [],
+      "explanation": "„Tamtej nocy” (genitive for a point in time), „zamilkła” with ł, „naraz” as one word.",
+      "keyPhrase": "zamilkła naraz",
+      "glossary": [
+        {
+          "form": "dolina",
+          "base": "dolina",
+          "english": "valley"
+        },
+        {
+          "form": "zamilkła",
+          "base": "milknąć / zamilknąć",
+          "english": "to fall silent"
+        },
+        {
+          "form": "naraz",
+          "base": "naraz",
+          "english": "all at once"
+        }
+      ],
+      "tags": [
+        "faith",
+        "night"
+      ],
+      "difficulty": 3,
+      "creature": "a3-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-3-04",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Najpierw zgasły świece przy ołtarzu. Potem ucichł dzwon.",
+          "en": "First the candles by the altar went out. Then the bell fell silent."
+        },
+        {
+          "voice": "creature",
+          "text": "A rano chorzy wstali z łóżek, jakby nigdy nic.",
+          "en": "And in the morning the sick got out of bed as if nothing had happened."
+        }
+      ],
+      "options": [
+        "The altar candles went out",
+        "The bell fell silent",
+        "The sick got out of bed"
+      ],
+      "explanation": "Candles first („najpierw”), then the bell, and in the morning („a rano”) the sick got up.",
+      "keyPhrase": "Najpierw zgasły świece przy ołtarzu",
+      "glossary": [
+        {
+          "form": "zgasły",
+          "base": "gasnąć / zgasnąć",
+          "english": "to go out"
+        },
+        {
+          "form": "ołtarzu",
+          "base": "ołtarz",
+          "english": "altar"
+        },
+        {
+          "form": "jakby nigdy nic",
+          "base": "jakby nigdy nic",
+          "english": "as if nothing had happened"
+        }
+      ],
+      "tags": [
+        "faith",
+        "health",
+        "night"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "a3-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-relic-3-05",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Ksiądz mówi, że to był cud. Ja mówię, że cudów się nie kupuje.",
+          "en": "The priest says it was a miracle. I say you don't buy miracles."
+        },
+        {
+          "voice": "creature",
+          "text": "A ktoś wtedy zapłacił. Nie wiem kto i nie wiem czym. Ale zapłacił.",
+          "en": "And someone paid back then. I don't know who, or with what. But they paid."
+        }
+      ],
+      "question": "What does the sexton believe?",
+      "options": [
+        "The town's rescue was paid for, not a miracle",
+        "It was a miracle from Saint Roch",
+        "The priest paid for the bell to stop",
+        "Miracles only happen on feast days"
+      ],
+      "answer": "The town's rescue was paid for, not a miracle",
+      "explanation": "„Cudów się nie kupuje. A ktoś wtedy zapłacił”: to him the town's rescue was bought, not a miracle.",
+      "keyPhrase": "A ktoś wtedy zapłacił",
+      "glossary": [
+        {
+          "form": "cud",
+          "base": "cud",
+          "english": "miracle"
+        },
+        {
+          "form": "kupuje",
+          "base": "kupować / kupić",
+          "english": "to buy"
+        },
+        {
+          "form": "czym",
+          "base": "co",
+          "english": "with what"
+        }
+      ],
+      "tags": [
+        "faith",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "a3-relic-3",
+      "reviewed": false,
+      "_note": "Same thread as the chronicle's bell-ringer and the Morowa Dziewica's clue: someone paid."
+    },
+    {
+      "id": "a3-l-relic-3-06",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Weź dzwonek i niech znowu zadzwoni.",
+          "en": "Take the little bell and let it ring again."
+        }
+      ],
+      "answer": "Weź dzwonek i niech znowu zadzwoni.",
+      "accept": [],
+      "explanation": "„Weź” with ź; „niech znowu zadzwoni”: niech with the third person for a wish.",
+      "keyPhrase": "niech znowu zadzwoni",
+      "glossary": [
+        {
+          "form": "Weź",
+          "base": "brać / wziąć",
+          "english": "to take"
+        },
+        {
+          "form": "zadzwoni",
+          "base": "dzwonić / zadzwonić",
+          "english": "to ring"
+        }
+      ],
+      "tags": [
+        "faith"
+      ],
+      "difficulty": 3,
+      "creature": "a3-relic-3",
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "The Area 3 relic gauntlet (schema: SIDE.md). Stage bank items: listening/relic.json (ids a3-l-relic-N-NN).",
+    "New item: sygnaturka (kind relic, Polish name „Sygnaturka”), added to content/items.json. English: \"The church's small signal bell, silent for twenty-five years, with four lines cast round its rim.\"",
+    "Places (map miasteczko): the church steps outside the door (34, 10–11) for stage 1, the nave (inside y 4–9) for stage 2, the altar end by the candles (33–36, 5) as the foot of the tower stairs for stage 3. The guardians are the game's own figures: Ślepy żebrak (a blind beggar who has sat on the steps for thirty years), Kościelna (the old woman who sweeps the church), Głuchy kościelny (the sexton, deaf since the night the bells stopped). Not Boruta or the speaking creatures.",
+    "Voices: the beggar old-man and the sweeper old-woman (living people), the sexton creature (he sounds hollow: deaf since that night; whether he's alive is left open).",
+    "verse: the VOICE verse of „Pieśń o Świetle”, cast round the bell's rim. Four trochaic lines of eight syllables, rhymed AABB (jasny/własny, lasy/czasy), light and sound only, no story, to stand alone in the finale.",
+    "The bell rings only once you hold it (outro): the Song power (stun once per battle, bell-locked doors) is Claude Code's. requires.flags is empty for Claude Code to fill (e.g. after the escape, or before the wilkołak so the bell's stun can help)."
+  ],
+  "id": "a3-relic",
+  "item": "sygnaturka",
+  "name": "Sygnaturka",
+  "nameEn": "The little signal bell",
+  "sprite": {
+    "sheet": "Objects/Decor0.png",
+    "frame": 24
+  },
+  "found": {
+    "_note": "Shown once, before stage 1. Sprite frame is a placeholder copied from Area 2.",
+    "narration": "Na schodach kościoła siedzi ślepy żebrak. Mówią, że od roku zarazy nikt nie wszedł na wieżę z sygnaturką. Klucz ma kościelny, ale żeby do niego dojść, trzeba najpierw minąć tych, którzy pilnują kościoła.",
+    "narrationEn": "On the church steps sits a blind beggar. They say that since the plague year nobody has climbed the tower with the little bell. The sexton has the key, but to reach him you first have to get past those who watch over the church."
+  },
+  "requires": {
+    "flags": []
+  },
+  "stages": [
+    {
+      "id": "a3-relic-1",
+      "title": "Na schodach kościoła",
+      "titleEn": "On the church steps",
+      "name": "Ślepy żebrak",
+      "voice": "old-man",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "heard",
+        "gap",
+        "response"
+      ],
+      "difficulty": [
+        2,
+        2
+      ],
+      "intro": [
+        {
+          "voice": "old-man",
+          "text": "Stój, nie spiesz się tak. Ślepy jestem, ale słyszę więcej niż wy wszyscy razem.",
+          "en": "Stop, don't be in such a hurry. I'm blind, but I hear more than all of you put together."
+        },
+        {
+          "voice": "old-man",
+          "text": "Chcesz do kościoła? Posłuchaj najpierw starego żebraka. Jak zrozumiesz, to cię wpuszczę.",
+          "en": "You want to go into the church? First listen to an old beggar. If you understand, I'll let you in."
+        }
+      ],
+      "win": [
+        {
+          "voice": "old-man",
+          "text": "Dobrze słyszysz, jak na kogoś, kto ma oczy. Wejdź. W środku zamiata stara kościelna.",
+          "en": "You hear well, for someone with eyes. Go in. Inside, the old church-woman is sweeping."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "old-man",
+          "text": "Nie, nie… Masz oczy, a słuchać nie umiesz. Przyjdź jutro, będę tu siedział jak zawsze.",
+          "en": "No, no… You've got eyes, but you can't listen. Come tomorrow, I'll be sitting here as always."
+        }
+      ]
+    },
+    {
+      "id": "a3-relic-2",
+      "title": "W nawie",
+      "titleEn": "In the nave",
+      "name": "Kościelna",
+      "voice": "old-woman",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "tone",
+        "who",
+        "detail",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "intro": [
+        {
+          "voice": "old-woman",
+          "text": "Uważaj, gdzie stajesz, dopiero co zamiotłam. Czego szukasz w pustym kościele?",
+          "en": "Watch where you step, I've only just swept. What are you looking for in an empty church?"
+        },
+        {
+          "voice": "old-woman",
+          "text": "Na wieżę? Tam od dawna nikt nie chodzi. Posłuchaj, co ci powiem, a może cię puszczę.",
+          "en": "Up the tower? Nobody's gone up there for a long time. Listen to what I tell you, and maybe I'll let you through."
+        }
+      ],
+      "win": [
+        {
+          "voice": "old-woman",
+          "text": "Słuchasz uważnie. Idź do ołtarza, tam zaczynają się schody. Kościelny siedzi na górze.",
+          "en": "You listen carefully. Go to the altar, that's where the stairs begin. The sexton sits at the top."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "old-woman",
+          "text": "Nie słuchasz, tylko patrzysz. Wróć, kiedy nauczysz się słuchać, jak się należy.",
+          "en": "You don't listen, you just look. Come back when you've learnt to listen properly."
+        }
+      ]
+    },
+    {
+      "id": "a3-relic-3",
+      "title": "Na schodach wieży",
+      "titleEn": "On the tower stairs",
+      "name": "Głuchy kościelny",
+      "voice": "creature",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "notSaid",
+        "sequence",
+        "dictation"
+      ],
+      "difficulty": [
+        3,
+        3
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Kto tam? Nie słyszę cię. Nie słyszę nic od tamtej nocy. Mów, ja patrzę na usta.",
+          "en": "Who's there? I can't hear you. I've heard nothing since that night. Speak, I'm watching your lips."
+        },
+        {
+          "voice": "creature",
+          "text": "Chcesz dzwonek? Wysłuchaj najpierw, co się stało tamtej nocy. Może ty zrozumiesz, bo ja nie umiem.",
+          "en": "You want the bell? First hear what happened that night. Maybe you'll understand, because I can't."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Zrozumiałeś. Weź go. Może w twoich rękach znowu zadzwoni.",
+          "en": "You understood. Take it. Maybe in your hands it will ring again."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Nie… Patrzę na twoje usta i widzę, że nie rozumiesz. Zejdź na dół i wróć innym razem.",
+          "en": "No… I watch your lips and I see you don't understand. Go back down and come again another time."
+        }
+      ]
+    }
+  ],
+  "outro": [
+    {
+      "voice": "creature",
+      "text": "Dzwonek jest lekki i zimny. Przez dwadzieścia pięć lat nikt nim nie poruszył, a jednak nie ma na nim ani śladu rdzy.",
+      "en": "The little bell is light and cold. For twenty-five years nobody has moved it, and yet there isn't a trace of rust on it."
+    },
+    {
+      "voice": "creature",
+      "text": "Kiedy bierzesz go do ręki, cicho dzwoni, pierwszy raz od tamtej nocy. Na brzegu ktoś wyrył cztery krótkie wersy.",
+      "en": "When you take it in your hand, it rings softly, for the first time since that night. Round its rim someone has carved four short lines."
+    }
+  ],
+  "reward": {
+    "money": 50,
+    "xp": 120
+  },
+  "verse": [
+    {
+      "voice": "creature",
+      "text": "Głosie dzwonu, głosie jasny,",
+      "en": "Voice of the bell, voice so clear,"
+    },
+    {
+      "voice": "creature",
+      "text": "w każdym dźwięku blask masz własny.",
+      "en": "in every sound you hold your own light."
+    },
+    {
+      "voice": "creature",
+      "text": "Niech cię słyszą pola, lasy,",
+      "en": "Let the fields and forests hear you,"
+    },
+    {
+      "voice": "creature",
+      "text": "światło dzwoni po wsze czasy.",
+      "en": "light rings out for ever more."
+    }
+  ],
+  "lore": "A sygnaturka is the small bell hung in a turret on a church roof, rung to signal moments of the Mass and the hours of prayer. In this valley each place kept one verse of the song sung on Kupala Night; the market town's verse, the verse of voice, was cast round the rim of its church's little bell."
+}
