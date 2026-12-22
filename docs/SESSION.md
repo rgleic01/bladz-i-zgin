@@ -33,6 +33,20 @@ Code to build, in order (each before the round that needs it):
       digits box in gateTask, crier lines over the crowd in gates too. Brief updated. Headless-checked (temporary item).
 - [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
       Relic stages wait for R5.
+- [x] R5 merged (PR #6, 2026-12-22): gate „Próba targu” (36 items), relic Sygnaturka (3 stages), chests, 9 haggles,
+      items sygnaturka + a3-lek-na-glos; voiced (141 lines, 1603 total). Code with it:
+      Song power „Głos dzwonu” (battle.json `songs`, engine action `song`, event `dazed`): held relic → once per
+      battle the hero stuns every enemy for the rest of the round, shields stay. 2 rounds was too strong (Wilkołak L7
+      0.98); 1 round: L7 0.43 → 0.61, L6 0.12, alone 0 (balance test). Bell sfx. Bell-locked doors (the traversal half)
+      come with places that need them. Relic `requires.flags: []` (Rob: the bell before the Wilkołak); the arrest takes
+      the bell too (relics aren't quest items) and the heist returns it; Boruta never sells it. Sprite Items/Music.png 32.
+      Relic stages on miasteczko (34,11) (34,7) (35,5); east exit → gate:a3-gate after a3-wilkolak-defeated.
+      Bought-back gear re-equips into its empty slot; arrest test expects Boruta to hold the sword.
+      **TODO when R7 sets it: add `a3-escaped` to gate.json requires.flags** (and challengeRequires stays the boss flag).
+      Economy: cure deals 28–60 gr (before the arrest; fine). Buyback after the jail: miecz 20–50, łuk 18–44, kożuch
+      20–45 (targets 58 for all three). The purse is gone and the only skarbiec is in Area 1, so R6 should add a town
+      treasurer with `bank` lines at the ratusz strongbox (23,5) (in the brief); otherwise riot guards (8–14 each) and
+      road fights (zbój 12–22) pay for it in a few fights.
 - [x] Area 3 shop (2026-12-22): `a3-kupiec` in shop.json (hostile 1.5× after the riot), new tier topor-bojowy 9,
       rohatyna 7, dlugi-miecz 7, kolczuga (def 3, hp 10, spd −1), srebrna-zawieszka; 90–150 gr. Placeholder names for R8;
       R6 adds the NPC a3-kupiec at (25,10). Balance: full kit at L7 → Wilkołak 0.74 (test). Headless: shop panel OK.
@@ -64,7 +78,8 @@ Code to build, in order (each before the round that needs it):
       Known gap: closing the panel before the last answer leaves the step open (a way to retry); fine for now.
 - [x] R1 merged (PR #2): 15 readings, 6 creatures (Boruta `duel: "haggle"`: no slot, no items; fixed spot comes with
       haggling), 30 items, voiced. Town = Kruczyn. Mikołaj the salt merchant (a3-r-tally-01) stays (Rob, 2026-12-22).
-      Still open for Rob: the Wieszczy's „ty siebie jeszcze nie znasz”.
+      Rob approved (2026-12-22) the Wieszczy's „ty siebie jeszcze nie znasz” and the church-sweeper's
+      „Ty jesteś stąd… choć sam o tym nie wiesz”.
 - [x] R4 merged (2026-12-22): listening bank C (60 items: court, jail, accusation), voiced (83 lines, 1462 total).
       Fixed a3-l-number-011 to four cells (the loch map); brief: Sroka in cell 1, the old woman (Hanka) in cell 3.
       Open for Rob: who-015 „Pani” in court vs rougher „Wiesz ty” (content session's question).
