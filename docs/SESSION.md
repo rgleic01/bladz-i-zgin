@@ -28,18 +28,29 @@ Code to build, in order (each before the round that needs it):
       before the reply), Boruta's duel = one of his `use: "duel"` haggles per run, at his fixed spot (miasteczko 26,26,
       object property fixed=boruta; appears only once haggles exist), quest step `haggle` (pay → item → step done).
       Brief's schema updated. Headless-checked with a throwaway haggle (duel won; buy: too poor, then paid).
-      Still to do: `buyback` haggles are validated but not wired (comes with confiscation, R7); check cure prices vs
-      the Area 3 economy when R5 arrives.
+      `buyback` haggles are wired (jail, below). Still to do: check cure prices vs the Area 3 economy when R5 arrives.
 - [x] Gate `number` items (2026-12-22): gateContent type `number` (answer = whole number, unit, label typeNumber),
       digits box in gateTask, crier lines over the crowd in gates too. Brief updated. Headless-checked (temporary item).
 - [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
       No music yet (no Area 3 Suno song), relic stages wait for R5.
 - [x] R6: places table in the brief (2026-12-22): every door, the square's stalls, well and board, the crossroads, fields, gallows tree, clearing.
 - [x] Area 3 enemies (2026-12-22): zboj, czarny-pies (pair), kruki (flock of 3), wilk-wilkolaka (pair), straz-miejska
-      (stats only: placed with the jail, retune then: the escape is fought without gear), boss-wilkolak (silver, fire;
+      (placed in the jail, tuned barehanded: see below), boss-wilkolak (silver, fire;
       defeatFlag a3-wilkolak-defeated, boss music). Balance test "Area 3" (hero + Jan, L6 ordinary, boss L7 ≈0.43).
       Placed on gosciniec (7 objects, off the road). Attack names unreviewed (round 8), defeatLine in round 8.
-- [ ] R7: map loch, confiscation (save bump), Sroka in companions + party of 3, choice 3 effects (Rob: jail next)
+- [x] R7 jail code (2026-12-22): map `loch` (32×17: 4 barred cells, the player's cell 2 at spawn "cela" (11,12), cell
+      doors (4|11|18|25, 9) opened by quest `scenery`, evidence room NW, guard room NE, stairs exit locked until
+      `a3-escaped`, arriving at trigger "z-lochu" (21,9) in front of the ratusz). Map builder: spec `opensLater` cells
+      count as open for the reachability check. Save v11 `confiscated` {items, equipment, gold, sold, returned}
+      (+ migration, tests). src/progression/confiscation.ts: quest `onComplete.arrest {map, entry}` takes all but quest
+      items + the purse (banked stays), Boruta gets one of each buyback item; `onComplete.returnGear` (the heist) gives
+      the rest back and re-equips. Event `world:travel` moves the player and sets the respawn there (cleared on
+      walking out). Boruta stays at his spot while he holds sold gear and runs his buyback haggles (buy mode).
+      Bare fists (`piesci`, battle.json player.unarmed) when no weapon is equipped. Shops: `hostile {flag, factor}`.
+      straz-miejska retuned barehanded (L6 + Jan 0.915, alone 0); two guards in the corridor after `a3-escape-riot`.
+      Story path test follows `arrest` to its map. Fixed layouts.py drift: the skarbnik was missing from VILLAGE.
+      Brief: jail places table + hooks. Headless-checked: travel → cell, bars block, guards after the riot, fists battle.
+      Party of 3 already works (MAX_COMPANIONS 2). Sroka's companion entry waits for her R7 content.
 - [x] R7: `failFlags` on listen steps (2026-12-22): one try (oneTry panel, new label dialogue.failedOnce), failing sets
       the flags and finishes the step. Validated (listen only, non-empty). Headless-checked with a throwaway step.
       Known gap: closing the panel before the last answer leaves the step open (a way to retry); fine for now.

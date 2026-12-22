@@ -3,6 +3,8 @@ import { gainXp } from "../progression/stats";
 import { perkEffects } from "../progression/perks";
 import type { SaveData } from "../state/save";
 import { joinParty } from "../party/campfire";
+import { confiscate, returnConfiscated } from "../progression/confiscation";
+import { buybackItems } from "../side/content";
 import { rngFor, runSeed } from "../side/run";
 import {
   npcById,
@@ -242,7 +244,18 @@ export function choose(draft: SaveData, questId: string, optionId: string): Ques
   return finishStep(draft, questId);
 }
 
-export type QuestCompletion = { quest: Quest; money: number; xp: number; items: Array<{ item: string; count: number }>; perfect: boolean; levelUp?: number };
+export type QuestCompletion = {
+  quest: Quest;
+  money: number;
+  xp: number;
+  items: Array<{ item: string; count: number }>;
+  perfect: boolean;
+  levelUp?: number;
+  /** The arrest happened: what was taken (the world then moves the player to onComplete.arrest). */
+  arrested?: { items: number; gold: number };
+  /** The heist gave the gear back; these items stay with Boruta (bought back by haggling). */
+  returned?: { sold: string[] };
+};
 
 /**
  * Finishes the current step: takes/gives its items, moves to the next step,
@@ -279,9 +292,12 @@ function completeQuest(draft: SaveData, quest: Quest): QuestCompletion {
   for (const { item, count } of items) giveItem(draft, item, count);
   for (const flag of quest.onComplete?.setFlags ?? []) draft.flags[flag] = true;
   for (const id of quest.onComplete?.joinParty ?? []) joinParty(draft, id);
+  // The rewards above are paid first, so the arrest takes them too (the purse goes with everything else).
+  const arrested = quest.onComplete?.arrest ? confiscate(draft, buybackItems()) : undefined;
+  const returned = quest.onComplete?.returnGear ? { sold: returnConfiscated(draft) } : undefined;
   for (const id of quest.onComplete?.startQuests ?? []) {
     const next = questById.get(id);
     if (next && questStatus(draft, next) === "available") startQuest(draft, id);
   }
-  return { quest, money, xp, items, perfect, levelUp: levelUp?.to };
+  return { quest, money, xp, items, perfect, levelUp: levelUp?.to, arrested, returned };
 }

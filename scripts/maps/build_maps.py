@@ -174,6 +174,7 @@ PROPS = {
     "U": ("Tree0", 9, 33, True),     # lone willow
     "m": ("Tree0", 3, 30, True),     # giant toadstool
     "@": ("Hill0", 11, 3, True),     # dark boulder
+    "%": ("Door0", 0, 2, True),      # iron bars (the jail's cell fronts)
 }
 
 # Terrain chars. kind: what the cell is; ground: which fill goes under it.
@@ -392,7 +393,12 @@ def build(spec: dict) -> dict:
             ]
         objects.append(obj)
 
-    check_reachability(key, spec["objects"], blocked, width, height)
+    # Doors a quest opens later (spec "opensLater": cells with a solid prop that a quest's scenery removes,
+    # e.g. the jail's cell doors) count as open for the check, so what lies behind them must still be reachable.
+    opened = [row[:] for row in blocked]
+    for ox, oy in spec.get("opensLater", []):
+        opened[oy][ox] = False
+    check_reachability(key, spec["objects"], opened, width, height)
 
     def tile_layer(layer_id, name, data, visible=True, opacity=1):
         return {
@@ -473,7 +479,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
 
 sys.dont_write_bytecode = True  # no __pycache__ next to the layouts
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from layouts import BAGNA, FOREST, GOSCINIEC, MIASTECZKO, PAMIEC1, PROLOG, VILLAGE  # noqa: E402
+from layouts import LOCH, BAGNA, FOREST, GOSCINIEC, MIASTECZKO, PAMIEC1, PROLOG, VILLAGE  # noqa: E402
 
 
 def to_json(tiled_map: dict) -> str:
@@ -496,7 +502,7 @@ def to_json(tiled_map: dict) -> str:
 
 def main() -> None:
     wanted = set(sys.argv[1:])
-    for spec in (VILLAGE, FOREST, PROLOG, BAGNA, PAMIEC1, GOSCINIEC, MIASTECZKO):
+    for spec in (VILLAGE, FOREST, PROLOG, BAGNA, PAMIEC1, GOSCINIEC, MIASTECZKO, LOCH):
         if wanted and spec["key"] not in wanted:
             continue
         out = MAPS_DIR / f"{spec['key']}.tmj"

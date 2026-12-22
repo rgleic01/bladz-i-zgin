@@ -5,12 +5,14 @@
     "Equipment slots: a weapon without 'sidearm' goes in the weapon slot, armour in armour, charm in charm.",
     "In battle you attack with the EQUIPPED weapon; a 'sidearm' weapon (the bow) is always usable too if you own it, so it cannot be equipped.",
     "bonus: added to the character's level stats (maxHp, attack, defence, speed) while equipped; may be negative.",
+    "unarmed: bare fists, never owned or sold; battle.json player.unarmed names it, and a battle uses it when no weapon is equipped (after the Area 3 arrest). Blunt, so it counts as topór.",
     "Unsure: 'Korale z jarzębiny' as a protective charm (rowan is a well-known protective plant in Slavic folk belief; beads of rowan berries are a folk ornament). 'Przeszywanica' = gambeson."
   ],
   "items": [
     { "id": "miecz", "name": "Miecz", "kind": "weapon", "type": "miecz", "power": 5 },
     { "id": "topor", "name": "Topór", "kind": "weapon", "type": "topor", "power": 7, "bonus": { "speed": -1 } },
     { "id": "wlocznia", "name": "Włócznia", "kind": "weapon", "type": "wlocznia", "power": 5, "bonus": { "speed": 1 } },
+    { "id": "piesci", "name": "Pięści", "kind": "weapon", "type": "topor", "power": 1, "unarmed": true },
     { "id": "luk", "name": "Łuk", "kind": "weapon", "type": "luk", "power": 2, "hits": 2, "sidearm": true },
 
     { "id": "kozuch", "name": "Kożuch", "kind": "armour", "bonus": { "defence": 1, "maxHp": 4 } },

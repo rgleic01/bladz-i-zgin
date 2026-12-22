@@ -216,6 +216,32 @@ describe("migrations", () => {
     expect(save.answers).toEqual(v9.answers);
   });
 
+  it("migrates a v10 save to no confiscation, keeping inventory, gear and the word bank", () => {
+    const v10 = {
+      ...JSON.parse(JSON.stringify(newSave(NOW))),
+      version: 10,
+      inventory: { topor: 1, ziola: 3 },
+      equipment: { weapon: "topor" },
+      player: { ...newSave(NOW).player, gold: 42, banked: 100 },
+      wordBank: { mgła: { form: "mgły", base: "mgła", english: "mist", at: NOW } },
+    };
+    delete v10.confiscated;
+    const save = migrate(v10, NOW);
+    expect(save.version).toBe(SAVE_VERSION);
+    expect(save.confiscated).toBeNull();
+    expect(save.inventory).toEqual({ topor: 1, ziola: 3 });
+    expect(save.equipment).toEqual({ weapon: "topor" });
+    expect(save.player.gold).toBe(42);
+    expect(save.wordBank).toEqual(v10.wordBank);
+  });
+
+  it("keeps a valid confiscation and repairs a broken one", () => {
+    const kept = { items: { topor: 1, ziola: 2 }, equipment: { weapon: "topor" }, gold: 12, sold: { przeszywanica: 1 }, returned: false };
+    expect(migrate({ ...newSave(NOW), confiscated: kept }, NOW).confiscated).toEqual(kept);
+    const broken = migrate({ ...newSave(NOW), confiscated: { items: { topor: -1, ziola: "x", miod: 2 }, equipment: { weapon: 5 }, returned: "yes" } }, NOW);
+    expect(broken.confiscated).toEqual({ items: { miod: 2 }, equipment: {}, gold: 0, sold: {}, returned: false });
+  });
+
   it("keeps valid banked words and drops broken ones", () => {
     const day = 86_400_000;
     const damaged = {

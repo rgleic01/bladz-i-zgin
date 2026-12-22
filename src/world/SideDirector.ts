@@ -7,8 +7,9 @@ import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { TrialData } from "../scenes/TrialScene";
 import type { HaggleData } from "../scenes/HaggleScene";
-import { pickHaggle } from "../side/haggle";
-import { bank, chestsByArea, creatures, duelHaggles, readingById, readingsByArea, relicByArea, type BoardReading, type ChestsFile, type Creature, type LootEntry, type RelicFile } from "../side/content";
+import { buyBack, soldItems } from "../progression/confiscation";
+import { pickHaggle, type Haggle } from "../side/haggle";
+import { bank, buybackHaggles, chestsByArea, creatures, duelHaggles, readingById, readingsByArea, relicByArea, type BoardReading, type ChestsFile, type Creature, type LootEntry, type RelicFile } from "../side/content";
 import { boardPlan, chestLoot, creatureSlots, sideFlags } from "../side/plan";
 import { grantRewards, rewardList, type Granted } from "../side/rewards";
 import { runSeed } from "../side/run";
@@ -78,8 +79,11 @@ export class SideDirector {
     for (const object of objects.filter((candidate) => candidate.type === "creature" && candidate.properties.fixed)) {
       const area = mapArea(mapKey);
       const creature = creatures.find((candidate) => candidate.id === object.properties.fixed && candidate.area === area && candidate.maps.includes(mapKey));
-      // A haggling creature waits until its haggles exist (content/area<N>/haggles.json).
-      if (!creature || flags[sideFlags.creature(creature.key)] || (creature.duel === "haggle" && duelHaggles(creature).length === 0)) continue;
+      // A haggling creature waits until its haggles exist (content/area<N>/haggles.json). Boruta also stays,
+      // duel won or not, while he holds gear the guards sold him (bought back by haggling).
+      if (!creature) continue;
+      const duelOpen = !flags[sideFlags.creature(creature.key)] && (creature.duel !== "haggle" || duelHaggles(creature).length > 0);
+      if (!duelOpen && this.buyback(creature).length === 0) continue;
       const { x, y } = objectCentre(object);
       const sprite = scene.add.sprite(x, y, sheetKey(creature.sprite.sheet), creature.sprite.frame).setDepth(95);
       animateIdle(scene, sprite, creature.sprite, 600);
@@ -113,7 +117,8 @@ export class SideDirector {
       .sort((a, b) => a.distance - b.distance)[0];
     if (near) {
       if (near.placed.kind === "creature") {
-        if (near.placed.creature.duel === "haggle") this.haggleDuel(near.placed);
+        if (this.buyback(near.placed.creature).length) this.buyBack(near.placed);
+        else if (near.placed.creature.duel === "haggle") this.haggleDuel(near.placed);
         else this.duel(near.placed);
       }
       else if (near.placed.kind === "chest") this.openChest(near.placed);
@@ -171,6 +176,47 @@ export class SideDirector {
         this.notice(worldContent.side.creatureGone.replace("{name}", creature.name));
       },
     });
+  }
+
+  /** Haggles for buying back what the creature holds from the arrest (only Boruta has any). */
+  private buyback(creature: Creature): Haggle[] {
+    return buybackHaggles(creature, soldItems(gameStore.state));
+  }
+
+  /**
+   * Buying back an item the guards sold to Boruta: a haggle in buy mode, the item he holds first in the list.
+   * He leaves once he holds nothing more and his duel is done.
+   */
+  private buyBack(placed: Extract<Placed, { kind: "creature" }>): void {
+    const { creature, sprite } = placed;
+    const candidates = this.buyback(creature);
+    const item = candidates[0]?.item;
+    const haggle = pickHaggle(runSeed(gameStore.state.flags), `${creature.key}:buyback:${item}`, candidates.filter((candidate) => candidate.item === item));
+    if (!haggle || !item) return;
+    const data: HaggleData = {
+      haggle,
+      name: creature.name,
+      portrait: creature.sprite,
+      mode: "buy",
+      returnTo: SceneKey.World,
+      buy: (price) => {
+        if (gameStore.state.player.gold < price) return false;
+        let bought = false;
+        gameStore.update((draft) => {
+          bought = buyBack(draft, item);
+          if (bought) draft.player.gold -= price;
+        });
+        return bought;
+      },
+      onDone: (result) => {
+        if (!result.paid) return;
+        const flags = gameStore.state.flags;
+        const duelOpen = !flags[sideFlags.creature(creature.key)] && duelHaggles(creature).length > 0;
+        if (duelOpen || this.buyback(creature).length) return;
+        this.scene.tweens.add({ targets: sprite, alpha: 0, duration: 700, onComplete: () => sprite.destroy() });
+      },
+    };
+    this.scene.scene.launch(SceneKey.Haggle, data);
   }
 
   /** Boruta: the duel is a haggle (one of his duel haggles, drawn per run), won at or below its target. No money changes hands. */

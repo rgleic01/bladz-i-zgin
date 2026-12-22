@@ -99,6 +99,9 @@ function playChain(): Progress {
       if (!places.every((map) => maps.has(map))) continue;
       add(done, quest.id, `quest ${quest.id}`);
       for (const flag of quest.onComplete?.setFlags ?? []) add(flags, flag, `  → ${flag}`);
+      // The arrest takes the player to its map (the Area 3 jail), which no exit leads into.
+      const arrest = quest.onComplete?.arrest;
+      if (arrest) add(maps, arrest.map, `  → taken to ${arrest.map}`);
     }
   }
   return { flags, done, maps, log };
@@ -162,7 +165,8 @@ describe("the story path (prolog → last built area)", () => {
       ...storyQuests.flatMap((quest) => quest.requires.flags),
       ...gates.flatMap((gate) => gate.requires.flags),
       ...relics.flatMap((relic) => relic.requires?.flags ?? []),
-      ...[...maps.keys()].flatMap((mapKey) =>
+      // Maps the story reaches (the jail only once the arrest is in content).
+      ...[...progress.maps].flatMap((mapKey) =>
         objectsOf(mapKey).flatMap((object) => [object.props.afterFlag, object.type === "exit" ? object.props.challengeRequires : undefined]),
       ),
     ].filter((flag): flag is string => Boolean(flag));

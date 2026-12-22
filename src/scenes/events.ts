@@ -15,6 +15,8 @@ export type GameEvents = {
   "dialogue:closed": [npcId: string];
   /** A battle finished and its result was saved. */
   "battle:ended": [enemyId: string, outcome: "won" | "lost" | "fled"];
+  /** Send the player to another map (the Area 3 arrest): wake at the named object, show the notice there. */
+  "world:travel": [mapKey: string, entry: string, notice: string];
   /** A challenge overlay finished. passed is false if it was abandoned. */
   "challenge:closed": [challengeId: string, passed: boolean];
 };

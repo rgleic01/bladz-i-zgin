@@ -87,8 +87,12 @@ export type Quest = {
   steps: QuestStep[];
   rewards: Rewards;
   perfectBonus?: { money?: number; xp?: number };
-  /** joinParty: companions who join the hero (content/companions.json ids). */
-  onComplete?: { setFlags?: string[]; startQuests?: string[]; joinParty?: string[] };
+  /**
+   * joinParty: companions who join the hero (content/companions.json ids).
+   * arrest: the town guard takes everything carried (src/progression/confiscation.ts) and the player wakes
+   * at `entry` (an object name) on `map` (the Area 3 jail). returnGear: the evidence-room heist gives it back.
+   */
+  onComplete?: { setFlags?: string[]; startQuests?: string[]; joinParty?: string[]; arrest?: { map: string; entry: string }; returnGear?: boolean };
   /** Walking into this area starts the quest, if it is available. */
   startsOn?: Spot;
   /** Prop tiles that are gone once the named step is finished (the Wodnik's pots). */
@@ -212,6 +216,11 @@ export function validateQuestContent(
       if (!questIds.has(id)) problems.push(`${where}: unknown quest "${id}"`);
     }
     for (const reward of quest.rewards.items ?? []) checkItem(reward.item, `${where} rewards`);
+    const arrest = quest.onComplete?.arrest;
+    if (arrest && (!mapExists(arrest.map) || typeof arrest.entry !== "string" || !arrest.entry)) {
+      problems.push(`${where} onComplete.arrest: needs a known map and an entry (object name)`);
+    }
+    if (arrest && quest.onComplete?.returnGear) problems.push(`${where} onComplete: arrest and returnGear can't be in one quest`);
     if (quest.startsOn) checkSpot(quest.startsOn, `${where} startsOn`);
     for (const spot of quest.scenery ?? []) {
       checkSpot(spot, `${where} scenery`);

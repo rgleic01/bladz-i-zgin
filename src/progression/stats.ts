@@ -1,5 +1,5 @@
 import { spellBonus } from "../codex/book";
-import { itemById, STAT_KEYS, type ItemContent, type Stats, type WeaponContent } from "../battle/content";
+import { battleContent, itemById, STAT_KEYS, type ItemContent, type Stats, type WeaponContent } from "../battle/content";
 import type { DeepReadonly } from "../state/GameStore";
 import { EQUIPMENT_SLOTS, type EquipmentSlot, type SaveData } from "../state/save";
 import { LEVELS, MAX_LEVEL, type LevelRow } from "./content";
@@ -79,7 +79,9 @@ export function equipped(state: State): Partial<Record<EquipmentSlot, ItemConten
 /** What the player can attack with: the equipped weapon, then any owned sidearms (the bow). */
 export function battleWeapons(state: State): WeaponContent[] {
   const main = equipped(state).weapon;
-  const weapons: WeaponContent[] = main?.kind === "weapon" ? [main] : [];
+  const unarmed = itemById.get(battleContent.player.unarmed);
+  // No weapon equipped (taken at the arrest): bare fists.
+  const weapons: WeaponContent[] = main?.kind === "weapon" ? [main] : unarmed?.kind === "weapon" ? [unarmed] : [];
   for (const item of itemById.values()) {
     if (item.kind === "weapon" && item.sidearm && owns(state, item.id)) weapons.push(item);
   }

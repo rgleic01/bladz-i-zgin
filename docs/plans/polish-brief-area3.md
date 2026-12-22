@@ -199,7 +199,9 @@ Same shape as A (`b.json`, `c.json`). Bank C may lean on the town's darker side:
 announcements (crier-style listen steps), a cure for Jan (a `haggle` step; schema then), Kasia arrives, the ledger
 (ending on the first entry), and 2–3 town fetch/task quests (**3 variants each**). NPCs (5–7): the crier, a market
 stallholder, the guild master, the steward's clerk (the red herring), the innkeeper, the parish priest, Kasia.
-The arrest ends the last quest of this round: `onComplete.setFlags ["a3-arrested"]`.
+The arrest ends the last quest of this round: `onComplete: { "setFlags": ["a3-arrested"], "arrest": { "map": "loch", "entry": "cela" } }`.
+`arrest` takes everything carried except quest items (equipped gear, items, the purse; banked grosze stay), shows
+one notice and wakes the player in his cell in the jail. Boruta gets one of each item that a `buyback` haggle names.
 
 **Places (tile x, y) for quest spots, NPC positions and `at` spots.** Indoors means inside the walls of the building;
 stand NPCs on a free floor tile and name the tile in npcs.json (`map` + the NPC's spot goes in a `_note`; Claude Code
@@ -238,9 +240,30 @@ town (east, x 47)):
   (boss, Claude Code's) is here; don't put quest spots right on it.
 - North edge of the map along y 2–3 (open ground under the forest), lone pines (2, 12) (45, 12).
 
-*The jail* (`loch`) is a separate map for Round 7; the arrest in Round 6 only sets the flag.
+*The jail* (`loch`) is a separate map (Round 7); the arrest quest's `onComplete.arrest` takes the player there.
 
-### Round 7: Loch, Sroka, the trial, Boruta's bargain (waits for the jail map)
+### Round 7: Loch, Sroka, the trial, Boruta's bargain (the jail map is built)
+**Places in the jail** (map `loch`, 32 × 17, stone, dark; under the town hall):
+- Cells along the south, behind iron bars on y 9, inside y 10–15: cell 1 x 2–6, **cell 2 (the player's) x 9–13**
+  (he wakes at (11, 12)), **cell 3 (Sroka's, the next cell) x 16–20**, cell 4 x 23–27. Beds at (2, 15) (13, 15) (20, 15)
+  (23, 15) (27, 15). The wall between cells 2 and 3 is x 14–15: eavesdropping spots on either side, (13, 12) or (16, 12).
+- **Cell doors** are the middle bar of each front: (4, 9) (11, 9) (18, 9) (25, 9). They open through a quest's
+  `scenery`: `{ "map": "loch", "x": 11, "y": 9, "goneAfter": "<step id>" }` removes the bars once that step is done.
+- Corridor y 7–8, x 1–30, candles at both ends. A barrel (12, 8).
+- **Evidence room** (north-west) x 1–10, y 1–5, door (6, 6): strongbox (2, 2), chests (4, 2) (6, 2), shelf (9, 2),
+  rack (2, 4), sack (5, 4), jars (9–10, 4). The heist's step goes here.
+- **Guard room** (north-east) x 21–30, y 1–5, door (25, 6): table (25, 3) with chairs, rack (30, 2), barrel (22, 4).
+  The jailer can stand here or in the corridor.
+- **Stairs up** x 15–16, y 0–6: the way out, an exit locked until `a3-escaped` (set it when the escape succeeds,
+  quiet or riot). It comes out in front of the town hall door.
+- Two **town guards** (straż miejska, enemies) stand in the corridor (13, 8) and on the stairs (15, 4) only after
+  `a3-escape-riot`: the riot is fought barehanded (everything was taken), with the party.
+- **The heist** is a quest whose `onComplete` has `"returnGear": true`: everything taken comes back and the worn gear
+  goes on again, except what Boruta already holds. Boruta then waits at his corner with it; talking to him runs one of
+  his `buyback` haggles for the item (buy mode: pay the deal, get it back). No quest step is needed for that.
+- **The riot's hostile town**: shops can carry `"hostile": { "flag": "a3-escape-riot", "factor": 1.5 }` in shop.json
+  (Claude Code adds the Area 3 shop in Round 8).
+
 Quests continue (`a3-q…`): the jail (eavesdropping: `sequence`/`detail`-style listen steps; the jailer; prisoners'
 slang with a glossary), meeting Sroka, **choice 3** (`a3-escape-quiet` / `a3-escape-riot`), the evidence room, the
 trial (testimony with `failFlags`), buying back gear from Boruta. Sroka in `content/companions.json` (her Polish name

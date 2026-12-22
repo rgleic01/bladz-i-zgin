@@ -282,8 +282,21 @@ export class QuestDirector {
       completion = finish(draft);
     });
     const after = gameStore.state.inventory;
+    const arrest = completion?.arrested ? completion.quest.onComplete?.arrest : undefined;
+    if (completion && arrest) {
+      // One line for the arrest, not one per item taken; the notice shows in the jail.
+      const notice = [worldContent.quests.completed.replace("{title}", completion.quest.title), worldContent.quests.confiscated].join(" · ");
+      emit(this.scene.game, "world:travel", arrest.map, arrest.entry, notice);
+      return;
+    }
     const changes = new Set([...Object.keys(before), ...Object.keys(after)]);
     const messages: string[] = [];
+    if (completion?.returned) {
+      messages.push(worldContent.quests.returned);
+      const sold = completion.returned.sold.map((id) => itemById.get(id)?.name ?? id);
+      if (sold.length) messages.push(worldContent.quests.soldToBoruta.replace("{items}", sold.join(", ")));
+      for (const id of Object.keys(after)) changes.delete(id);
+    }
     for (const id of changes) {
       const delta = (after[id] ?? 0) - (before[id] ?? 0);
       const name = itemById.get(id)?.name ?? id;

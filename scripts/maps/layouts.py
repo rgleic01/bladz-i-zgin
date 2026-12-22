@@ -12,7 +12,7 @@ PROPS legend: one character per single-tile prop; the full list with tiles and
   K wayside cross (kapliczka)   Q stone figure (forest kapliczka)   i candle
   W well   s signboard   A anvil   R/r weapon racks   L firewood   B bed
   b shelf   t round table   h chair   { - } long table   $ chest   Z strongbox
-  O barrel   u sack   j/J jars   n pots   G grave   g broken grave   k skull totem
+  O barrel   u sack   j/J jars   n pots   G grave   g broken grave   k skull totem   % iron bars
   X cobweb   c cabbage   p sprouts   " dry grass   v weeds   * red flowers
   o pebbles   x dead tree   y lone pine   Y lone oak   U lone willow
   m giant toadstool   @ boulder
@@ -104,7 +104,8 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ("npc", "kowal", 7, 17, 1, 1, {"npc": "kowal"}),
         ("npc", "zielarka", 14, 21, 1, 1, {"npc": "zielarka"}),
         ("npc", "straznik", 34, 14, 1, 1, {"npc": "straznik"}),
-        ("npc", "bakalarz", 27, 21, 1, 1, {"npc": "bakalarz"}),  # at the stone church's door: the parish school
+        ("npc", "bakalarz", 27, 21, 1, 1, {"npc": "bakalarz"}),
+        ("npc", "skarbnik", 23, 17, 1, 1, {"npc": "skarbnik"}),  # at the stone church's door: the parish school
         # Side content (SIDE.md): what stands in each slot is drawn per run.
         ("creature", "pole", 33, 18, 1, 1, {}),          # by the field gate (the południca's noon)
         ("creature", "podworze", 22, 24, 1, 1, {}),      # south yard
@@ -629,9 +630,68 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ("shrine", "kapliczka", 29, 13, 1, 1, {}),        # in front of the cross (29,12)
         # Speaking creatures: 1 slot for the town's 2 (skrzat, uboze). Boruta (a haggle) has his own fixed spot.
         ("creature", "zaulek", 39, 22, 1, 1, {}),           # the alley behind the houses
-        ("creature", "boruta", 26, 26, 1, 1, {"fixed": "boruta"}),  # a quiet corner behind the baker's, by the south wall
+        ("creature", "boruta", 26, 26, 1, 1, {"fixed": "boruta"}),
+        ("trigger", "z-lochu", 21, 9, 1, 1, {}),  # out of the jail (loch): in front of the town hall door  # a quiet corner behind the baker's, by the south wall
         ("chest", "skrzynia-mur", 3, 3, 1, 1, {}),          # inside the north-west corner of the wall
         ("chest", "skrzynia-podworze", 40, 28, 1, 1, {}),   # south-east yard
         ("chest", "skrzynia-piekarz", 14, 27, 1, 1, {}),    # behind the baker's
+    ],
+}
+
+
+LOCH = {
+    "key": "loch",
+    "palette": "village",
+    # The jail under the town hall (Area 3). Cells along the south, behind iron bars (prop %); the middle bar
+    # of each cell front is its door (a quest's `scenery` with goneAfter opens it).
+    # 0         1         2         3
+    # 01234567890123456789012345678901
+    "terrain": """
+SSSSSSSSSSSSSSS==SSSSSSSSSSSSSSS
+S==========SSSS==SSSS==========S
+S==========SSSS==SSSS==========S
+S==========SSSS==SSSS==========S
+S==========SSSS==SSSS==========S
+S==========SSSS==SSSS==========S
+SSSSSSDSSSSSSSS==SSSSSSSSDSSSSSS
+S==============================S
+S==============================S
+SS=====SS=====SS=====SS=====SSSS
+SS=====SS=====SS=====SS=====SSSS
+SS=====SS=====SS=====SS=====SSSS
+SS=====SS=====SS=====SS=====SSSS
+SS=====SS=====SS=====SS=====SSSS
+SS=====SS=====SS=====SS=====SSSS
+SS=====SS=====SS=====SS=====SSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+""",
+    "props": """
+
+
+  Z $ $  b            i       R
+                        hth
+  R  u   jJ           O       L
+
+
+ i                            i
+            O
+  %%%%%  %%%%%  %%%%%  %%%%%
+      X  X               X
+
+
+
+
+  B          B  u   B  B   B
+
+""",
+    # The cell doors (the middle bar of each cell front), opened by quests: cell 1 (4,9), the player's cell 2 (11,9),
+    # cell 3 (18,9), cell 4 (25,9).
+    "opensLater": [(4, 9), (11, 9), (18, 9), (25, 9)],
+    "objects": [
+        ("spawn", "cela", 11, 12, 1, 1, {}),               # the player's cell (cell 2); the arrest puts him here
+        # The guard wakes in the riot (choice 3, a3-escape-riot): two in the corridor between the cells and the stairs.
+        ("enemy", "straz-korytarz", 13, 8, 1, 1, {"enemy": "straz-miejska", "afterFlag": "a3-escape-riot"}),
+        ("enemy", "straz-schody", 15, 4, 1, 1, {"enemy": "straz-miejska", "afterFlag": "a3-escape-riot"}),
+        ("exit", "to-miasteczko", 15, 0, 2, 1, {"target": "miasteczko", "entry": "z-lochu", "locked": "true", "unlockFlag": "a3-escaped"}),
     ],
 }

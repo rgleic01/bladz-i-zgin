@@ -2,7 +2,7 @@ import { byCategory, categoryLabel, type ItemCategory } from "../progression/cat
 import { formatMoney } from "../ui/money";
 import { itemById } from "../battle/content";
 import { DEFAULT_SHOP_ID, shopById, shopLabels, type ShopContent } from "../progression/content";
-import { buy, sell, sellable, type ActionResult } from "../progression/inventory";
+import { buy, buyPrice, sell, sellable, type ActionResult } from "../progression/inventory";
 import { ensureStarterKit } from "../battle/session";
 import { gameStore } from "../state/store";
 import { DomPanelScene, actionButton, el, type PanelStartData } from "./DomPanelScene";
@@ -72,9 +72,10 @@ export class ShopScene extends DomPanelScene<ShopStartData> {
           const item = itemById.get(entry.item);
           if (!item) continue;
           const owned = state.inventory[entry.item] ?? 0;
-          const affordable = state.player.gold >= entry.price;
+          const price = buyPrice(shop.id, entry.item, state.flags) ?? entry.price;
+          const affordable = state.player.gold >= price;
           list.append(
-            this.row(item.name, itemSummary(item), owned > 0 ? `${shopLabels.owned}: ${owned}` : "", formatMoney(entry.price), !affordable,
+            this.row(item.name, itemSummary(item), owned > 0 ? `${shopLabels.owned}: ${owned}` : "", formatMoney(price), !affordable,
               actionButton(shopLabels.buy, () => this.report(buy(gameStore, shop.id, entry.item), shopLabels.bought, item.name), {
                 secondary: !affordable,
               })),

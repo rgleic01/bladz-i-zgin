@@ -280,6 +280,17 @@
     {
      "height": 16,
      "id": 7,
+     "name": "z-lochu",
+     "rotation": 0,
+     "type": "trigger",
+     "visible": true,
+     "width": 16,
+     "x": 336,
+     "y": 144
+    },
+    {
+     "height": 16,
+     "id": 8,
      "name": "skrzynia-mur",
      "rotation": 0,
      "type": "chest",
@@ -290,7 +301,7 @@
     },
     {
      "height": 16,
-     "id": 8,
+     "id": 9,
      "name": "skrzynia-podworze",
      "rotation": 0,
      "type": "chest",
@@ -301,7 +312,7 @@
     },
     {
      "height": 16,
-     "id": 9,
+     "id": 10,
      "name": "skrzynia-piekarz",
      "rotation": 0,
      "type": "chest",
@@ -319,7 +330,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 10,
+ "nextobjectid": 11,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

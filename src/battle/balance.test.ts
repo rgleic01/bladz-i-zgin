@@ -6,6 +6,7 @@ import { Battle, type AttackDef, type BattleSetup, type PlayerAction, type Rng }
 import { buildBattleSetup, ensureStarterKit } from "./session";
 import { bookSets, spellBonus, unlockedSkills } from "../codex/book";
 import { newSave } from "../state/save";
+import { confiscate } from "../progression/confiscation";
 
 /*
  * Balance guard: simulates each Area 1 fight many times with a fresh level-1
@@ -448,19 +449,36 @@ describe("Area 3 balance (hero + Jan)", () => {
     smart: winRate(enemyId, partySmart, character, undefined, ["jan"]),
     smartAlone: winRate(enemyId, partySmart, character),
   });
-  const ordinary = ["zboj", "czarny-pies", "kruki", "wilk-wilkolaka", "straz-miejska"];
+  const ordinary = ["zboj", "czarny-pies", "kruki", "wilk-wilkolaka"];
+  /** In the jail after the arrest: level 6, everything taken (bare fists, nothing to heal with). */
+  const jailed: Character = (store) => {
+    store.update((state) => {
+      state.player.xp = LEVELS[5].xp;
+      confiscate(state, new Set());
+      state.player.hp = 1000; // clamped to max HP by the battle setup
+    });
+  };
+  const straz = rate("straz-miejska", jailed);
   const rates = Object.fromEntries(ordinary.map((id) => [id, rate(id, level6)]));
   const wilkolak = { "L6 shop": rate("boss-wilkolak", level6), "L7 shop": rate("boss-wilkolak", level7) };
 
   it("prints the current win rates", () => {
-    console.table({ ...rates, ...Object.fromEntries(Object.entries(wilkolak).map(([k, v]) => [`wilkołak ${k}`, v])) });
+    console.table({ ...rates, "straż (jailed)": straz, ...Object.fromEntries(Object.entries(wilkolak).map(([k, v]) => [`wilkołak ${k}`, v])) });
   });
 
   it("ordinary road fights are won by a party that uses weaknesses, and punish just attacking", () => {
     // Measured 2026-12-22 (L6 shop gear + Jan; naive / smart): zbój 0.21/1, czarne psy 0.01/0.95, kruki 0.75/1,
-    // wilki z rozstajów 0/0.87, straż 0/1. The straż is retuned with the jail (the escape is fought without gear).
+    // wilki z rozstajów 0/0.87. The straż is fought in the jail, without gear (below).
     for (const [id, r] of Object.entries(rates)) expect(Math.max(r.naive, r.smart), id).toBeGreaterThanOrEqual(0.85);
     for (const id of ["zboj", "czarny-pies", "wilk-wilkolaka"]) expect(rates[id].naive, id).toBeLessThanOrEqual(0.5);
+  });
+
+  it("the town guard is beaten barehanded in the riot with the party, never alone", () => {
+    // Measured 2026-12-22 (L6, everything confiscated, fists + Jan): 0.915; alone 0. With only fists there is no
+    // weapon choice, so naive and smart play the same. Retune once Sroka fights (she joins in the jail).
+    expect(straz.smart).toBeGreaterThanOrEqual(0.8);
+    expect(straz.smart).toBeLessThanOrEqual(0.97);
+    expect(straz.smartAlone).toBeLessThanOrEqual(0.1);
   });
 
   it("the Wilkołak is a real fight for the party at level 7, and a wall alone or at level 6", () => {

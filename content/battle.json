@@ -21,7 +21,7 @@
     "sprite": { "sheet": "Commissions/Rogue.png", "frame": 4 },
     "startEnergy": 2,
     "maxEnergy": 6,
-    "starterWeapons": ["miecz", "luk"],
+    "starterWeapons": ["miecz", "luk"], "unarmed": "piesci",
     "starterItems": { "ziola": 2, "miod": 1 },
     "skills": ["pochodnia", "podkowa", "srebrny-noz", "gromnica"]
   },

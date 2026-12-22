@@ -51,6 +51,21 @@ describe("content/area1 quests and NPCs", () => {
     expect(problems).toEqual(["quest q step h: needs haggles (haggles.json ids)", 'quest q step h2: unknown haggle "nope"']);
   });
 
+  it("checks the arrest and the gear's return", () => {
+    const npcs = { voices: { man: "m" }, npcs: [{ id: "kupiec", name: "K", sprite: { sheet: "s", frame: 0 }, voice: "man", map: "village", ambient: [], states: [] }] };
+    const quest = (id: string, onComplete: unknown) => ({ id, title: "Q", titleEn: "Q", giver: "kupiec", summary: "", requires: { quests: [], flags: [] }, steps: [], rewards: {}, onComplete });
+    const problems = validateQuestContent(
+      npcs as never,
+      { quests: [quest("ok", { arrest: { map: "loch", entry: "cela" } }), quest("map", { arrest: { map: "nope", entry: "cela" } }), quest("both", { arrest: { map: "loch", entry: "cela" }, returnGear: true })] } as never,
+      () => true,
+      (map) => map === "loch",
+    );
+    expect(problems).toEqual([
+      "quest map onComplete.arrest: needs a known map and an entry (object name)",
+      "quest both onComplete: arrest and returnGear can't be in one quest",
+    ]);
+  });
+
   it("checks dictation and choice steps", () => {
     const line = (id: string) => ({ id, voice: "man", text: "t", en: "" });
     const problems = validateQuestContent(

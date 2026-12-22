@@ -62,6 +62,8 @@ const npcSheets = () => npcContent.map((npc) => npc.sprite.sheet);
 const companionSheets = () => [...companionById.values()].map((companion) => companion.sprite.sheet);
 /** Save flag holding the last kapliczka: "<mapKey>:<object name>". */
 const RESPAWN_FLAG = "respawn";
+/** The map the player was taken to (the arrest): leaving it clears the respawn point there. */
+const TAKEN_FLAG = "taken-to";
 
 const PLAYER_SPEED = 80;
 const ZOOM = 3;
@@ -316,6 +318,7 @@ export class WorldScene extends Phaser.Scene {
       });
       this.time.delayedCall(300, () => this.scene.launch(SceneKey.Help, { returnTo: SceneKey.World }));
     }
+    on(this, "world:travel", (mapKey, entry, notice) => this.travel(mapKey, entry, notice));
     on(this, "quest:replay", (questId) => {
       const quest = questById.get(questId);
       const step = quest && currentStep(gameStore.state, quest);
@@ -524,6 +527,22 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart(next));
   }
 
+  /**
+   * Taken somewhere (the Area 3 arrest): wake at `entry` on `mapKey`. That spot becomes the respawn point too,
+   * so dying in the jail doesn't let the player out.
+   */
+  private travel(mapKey: string, entry: string, notice: string): void {
+    if (this.leaving || !mapKeys().includes(mapKey)) return;
+    gameStore.update((state) => {
+      state.flags[RESPAWN_FLAG] = `${mapKey}:${entry}`;
+      state.flags[TAKEN_FLAG] = mapKey;
+    });
+    this.leaving = true;
+    if (this.player) this.player.body.enable = false;
+    this.cameras.main.fadeOut(FADE_MS * 3);
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart({ mapKey, entry, notice }));
+  }
+
   private startPoint(objects: MapObject[], mapSize: { width: number; height: number }): Point {
     if (this.from || this.entry || this.respawning) return arrivalPoint(objects, mapSize, this.from, this.entry);
     const saved = gameStore.state.location;
@@ -575,6 +594,13 @@ export class WorldScene extends Phaser.Scene {
     this.leaving = true;
     player.setVelocity(0, 0);
     player.body.enable = false;
+    // Walking out of the place you were taken to (the jail): you no longer wake up there.
+    if (String(gameStore.state.flags[RESPAWN_FLAG] ?? "").startsWith(`${this.mapKey}:`) && gameStore.state.flags[TAKEN_FLAG] === this.mapKey) {
+      gameStore.update((state) => {
+        delete state.flags[RESPAWN_FLAG];
+        delete state.flags[TAKEN_FLAG];
+      });
+    }
     const next: WorldStartData = { mapKey: info.target, from: this.mapKey, entry: info.entry };
     this.cameras.main.fadeOut(FADE_MS);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart(next));

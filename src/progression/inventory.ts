@@ -33,8 +33,13 @@ function shop(shopId: string): ShopContent | undefined {
   return shopById.get(shopId);
 }
 
-export function buyPrice(shopId: string, itemId: string): number | undefined {
-  return shop(shopId)?.stock.find((entry) => entry.item === itemId)?.price;
+/** The shop's price for one of the item; a hostile shop (its flag set) charges more, rounded up. */
+export function buyPrice(shopId: string, itemId: string, flags: State["flags"] = {}): number | undefined {
+  const content = shop(shopId);
+  const price = content?.stock.find((entry) => entry.item === itemId)?.price;
+  if (price === undefined) return undefined;
+  const hostile = content?.hostile;
+  return hostile && flags[hostile.flag] ? Math.ceil(price * hostile.factor) : price;
 }
 
 /** What the shop pays for one of the item: its "buys" price, else sellRate × its stock price. */
@@ -61,7 +66,7 @@ export function buy(store: GameStore, shopId: string, itemId: string): ActionRes
   if (!shop(shopId)) return fail("unknownShop");
   const item = itemById.get(itemId);
   if (!item) return fail("unknownItem");
-  const price = buyPrice(shopId, itemId);
+  const price = buyPrice(shopId, itemId, store.state.flags);
   if (price === undefined) return fail("notForSale");
   if (store.state.player.gold < price) return fail("notEnoughGold");
   store.update((state) => {

@@ -7,7 +7,8 @@ import { itemById, STAT_KEYS, type Stats } from "../battle/content";
 export type LevelRow = Stats & { level: number; xp: number };
 
 export type ShopEntry = { item: string; price: number };
-export type ShopContent = { id: string; name: string; stock: ShopEntry[]; buys: ShopEntry[] };
+/** hostile: once the flag is set the shop charges `factor` × its prices (the Area 3 town after the riot). */
+export type ShopContent = { id: string; name: string; stock: ShopEntry[]; buys: ShopEntry[]; hostile?: { flag: string; factor: number } };
 
 export type ProgressionLabels = typeof progressionData.labels;
 export type ShopLabels = typeof shopData.labels;
@@ -40,6 +41,7 @@ function validate(): void {
       if (!itemById.has(entry.item)) fail(`shop ${shop.id} lists unknown item ${entry.item}`);
       if (!Number.isInteger(entry.price) || entry.price <= 0) fail(`shop ${shop.id} has a bad price for ${entry.item}`);
     }
+    if (shop.hostile && (!shop.hostile.flag || !(shop.hostile.factor >= 1))) fail(`shop ${shop.id}: hostile needs a flag and a factor ≥ 1`);
   }
 }
 

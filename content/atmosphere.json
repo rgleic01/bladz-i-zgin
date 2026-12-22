@@ -48,6 +48,13 @@
         { "x": 29, "y": 13, "kind": "candle" }
       ]
     },
+    "loch": {
+      "darkness": 0.5, "darknessColor": "#0a0806", "fog": 0, "vignette": 0.45, "saturation": -0.2,
+      "lights": [
+        { "x": 1, "y": 7, "kind": "candle" }, { "x": 30, "y": 7, "kind": "candle" }, { "x": 22, "y": 2, "kind": "candle" },
+        { "x": 15, "y": 1, "kind": "fire" }
+      ]
+    },
     "pamiec1": {
       "darkness": 0.12, "darknessColor": "#5a3a12", "fog": 0, "vignette": 0.35, "saturation": 0.15,
       "lights": [

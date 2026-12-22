@@ -44,6 +44,8 @@ export type WeaponContent = {
   hits?: number;
   /** Always usable in battle if owned (the bow); never goes in the weapon slot. */
   sidearm?: boolean;
+  /** Bare fists: never owned, used only when no weapon is equipped (battle.json player.unarmed). */
+  unarmed?: boolean;
   bonus?: StatBonus;
 };
 
@@ -68,6 +70,8 @@ export const battleContent = {
     startEnergy: number;
     maxEnergy: number;
     starterWeapons: string[];
+    /** The weapon used when none is equipped (bare fists, after the Area 3 arrest). */
+    unarmed: string;
     starterItems: Record<string, number>;
     skills: string[];
   },
@@ -120,6 +124,7 @@ function validate(): void {
   for (const id of battleContent.player.starterWeapons) {
     if (itemById.get(id)?.kind !== "weapon") fail(`starter weapon ${id} is not a weapon item`);
   }
+  if (itemById.get(battleContent.player.unarmed)?.kind !== "weapon") fail(`unarmed weapon ${battleContent.player.unarmed} is not a weapon item`);
   for (const id of Object.keys(battleContent.player.starterItems)) if (!itemById.has(id)) fail(`starter item ${id} is not defined`);
   for (const item of itemById.values()) {
     if (item.kind === "weapon" && !damageTypeById.has(item.type)) fail(`weapon ${item.id} has unknown damage type ${item.type}`);

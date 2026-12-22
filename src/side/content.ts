@@ -284,6 +284,16 @@ export const haggles: readonly Haggle[] = Object.entries(haggleFiles)
 export const haggleById: ReadonlyMap<string, Haggle> = new Map(haggles.map((haggle) => [haggle.id, haggle]));
 
 /** Boruta's duel haggles: his `use: "duel"` haggles in his appearance's area. */
+/** Items Boruta can sell back after the arrest (the guards sell him these): the buyback haggles' items. */
+export function buybackItems(): Set<string> {
+  return new Set(haggles.filter((haggle) => haggle.use === "buyback" && haggle.item).map((haggle) => haggle.item!));
+}
+
+/** Boruta's buyback haggles for what he holds from the arrest: one per item (drawn per run among that item's haggles). */
+export function buybackHaggles(creature: Creature, sold: readonly string[]): Haggle[] {
+  return haggles.filter((haggle) => haggle.use === "buyback" && haggle.merchant === creature.id && haggle.item && sold.includes(haggle.item));
+}
+
 export function duelHaggles(creature: Creature): Haggle[] {
   return haggles.filter((haggle) => haggle.use === "duel" && haggle.merchant === creature.id && haggle.area === creature.area);
 }

@@ -4,8 +4,8 @@ import type { BattleResult } from "../battle/engine";
 import { GameStore, type KeyValueStorage } from "../state/GameStore";
 import { BASE_STATS, SAVE_KEY } from "../state/save";
 import { level, xpIntoLevel, xpLevelSpan } from "../state/selectors";
-import { LEVELS, MAX_LEVEL } from "./content";
-import { buy, equip, sell, sellable, sellPrice, unequip, useItem } from "./inventory";
+import { LEVELS, MAX_LEVEL, shopById } from "./content";
+import { buy, buyPrice, equip, sell, sellable, sellPrice, unequip, useItem } from "./inventory";
 import { baseStats, battleWeapons, effectiveStats, equipped, levelForXp, xpProgress } from "./stats";
 
 class MemoryStorage implements KeyValueStorage {
@@ -218,6 +218,27 @@ describe("shop", () => {
     expect(sell(store, SHOP, "topor")).toEqual({ ok: true });
     expect(store.state.inventory.topor).toBe(1);
     expect(sellable(store.state, SHOP).find((entry) => entry.itemId === "topor")?.equipped).toBe(true);
+  });
+
+  it("a hostile shop (its flag set, the Area 3 riot) charges more, rounded up", () => {
+    const shop = shopById.get(SHOP)!;
+    shop.hostile = { flag: "test-riot", factor: 1.5 };
+    try {
+      expect(buyPrice(SHOP, "topor", {})).toBe(45);
+      expect(buyPrice(SHOP, "topor", { "test-riot": true })).toBe(68);
+      const store = newStore(60);
+      store.update((state) => {
+        state.flags["test-riot"] = true;
+      });
+      expect(buy(store, SHOP, "topor")).toEqual({ ok: false, reason: "notEnoughGold" });
+      store.update((state) => {
+        state.player.gold = 68;
+      });
+      expect(buy(store, SHOP, "topor")).toEqual({ ok: true });
+      expect(store.state.player.gold).toBe(0);
+    } finally {
+      delete shop.hostile;
+    }
   });
 
   it("a refused action doesn't write the save", () => {
