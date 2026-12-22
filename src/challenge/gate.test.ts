@@ -24,7 +24,7 @@ describe("gate content", () => {
     const gate = gateById.get("a1-gate");
     expect(gate).toBeDefined();
     expect(gate?.items).toHaveLength(34);
-    expect(gate?.draw).toEqual({ listening: 6, dictation: 0, vocab: 2, grammar: 2 });
+    expect(gate?.draw).toEqual({ listening: 6, dictation: 0, number: 0, vocab: 2, grammar: 2 });
     expect(parseChallengeId("gate:a1-gate").contentId).toBe("a1-gate");
   });
 
@@ -131,7 +131,7 @@ describe("gate draw and score", () => {
   });
 
   it("falls back to avoided items when a type runs short", () => {
-    const small = { draw: { listening: 2, dictation: 0, vocab: 0, grammar: 0 }, items: gate.items.filter((item) => item.type === "listening").slice(0, 3) };
+    const small = { draw: { listening: 2, dictation: 0, number: 0, vocab: 0, grammar: 0 }, items: gate.items.filter((item) => item.type === "listening").slice(0, 3) };
     const avoid = new Set([small.items[0].id, small.items[1].id]);
     const drawn = drawGateItems(small, seededRng(1), avoid).map((item) => item.id);
     expect(drawn).toHaveLength(2);
@@ -186,5 +186,45 @@ describe("gate dictation (Area 2)", () => {
     const dictation = raw.items.find((candidate) => candidate.type === "dictation")!;
     dictation.answer = "Coś zupełnie innego.";
     expect(() => parseGate(raw)).toThrow(/answer must be the line's text/);
+  });
+});
+
+describe("gate number items (Area 3)", () => {
+  /** The Area 2 gate with one number item added (and drawn). */
+  function withNumber(extra: Record<string, unknown> = {}, labels = true): Record<string, any> {
+    const data = structuredClone(a2Raw) as Record<string, any>;
+    data.items.push({
+      id: "t-num-1",
+      type: "number",
+      line: { id: "t-num-1", voice: "man", text: "Kopa to sześćdziesiąt sztuk, ale dorzucę jeszcze pięć.", en: "…" },
+      prompt: "How many eggs do you get?",
+      answer: 65,
+      unit: "jaj",
+      keyPhrase: "dorzucę jeszcze pięć",
+      explanation: "60 + 5.",
+      ...extra,
+    });
+    data.draw.number = 1;
+    if (labels) data.labels.typeNumber = "Liczby";
+    return data;
+  }
+
+  it("parses a number item and checks typed digits", async () => {
+    const { parseGate, isGateAnswerCorrect, gateAnswerText } = await import("./gateContent");
+    const gate = parseGate(withNumber());
+    const item = gate.items.find((candidate) => candidate.type === "number")!;
+    expect(item.answers).toEqual(["65"]);
+    expect(gateAnswerText(item)).toBe("65 jaj");
+    expect(isGateAnswerCorrect(item, " 65 ")).toBe(true);
+    expect(isGateAnswerCorrect(item, "56")).toBe(false);
+    expect(isGateAnswerCorrect(item, "sześćdziesiąt pięć")).toBe(false);
+    expect(drawGateItems(gate, seededRng(2)).filter((candidate) => candidate.type === "number")).toHaveLength(1);
+  });
+
+  it("rejects a number item without a whole-number answer, and a gate without the number labels", async () => {
+    const { parseGate } = await import("./gateContent");
+    expect(() => parseGate(withNumber({ answer: "65" }))).toThrow(/answer must be a whole number/);
+    expect(() => parseGate(withNumber({ answer: 6.5 }))).toThrow(/answer must be a whole number/);
+    expect(() => parseGate(withNumber({}, false))).toThrow(/labels.typeNumber \(needed for number items\)/);
   });
 });

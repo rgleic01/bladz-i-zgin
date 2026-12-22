@@ -30,7 +30,8 @@ Code to build, in order (each before the round that needs it):
       Brief's schema updated. Headless-checked with a throwaway haggle (duel won; buy: too poor, then paid).
       Still to do: `buyback` haggles are validated but not wired (comes with confiscation, R7); check cure prices vs
       the Area 3 economy when R5 arrives.
-- [ ] Gate `number` items (before R5)
+- [x] Gate `number` items (2026-12-22): gateContent type `number` (answer = whole number, unit, label typeNumber),
+      digits box in gateTask, crier lines over the crowd in gates too. Brief updated. Headless-checked (temporary item).
 - [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
       No enemies yet (Area 3 roster not in enemies.json), no music (no Area 3 Suno song yet), relic stages wait for R5.
 - [ ] R6: places table into the brief (doors, square, crossroads) before Rob says "next" for round 6

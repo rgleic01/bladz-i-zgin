@@ -1,6 +1,7 @@
 import { itemById } from "../battle/content";
 import type { SaveData } from "../state/save";
 import { normalise } from "../side/listening";
+import { typedNumber } from "../side/trial";
 
 /*
  * Area gate challenges ("Próba mgły" etc.): typed loader, validation, and the pure
@@ -8,7 +9,7 @@ import { normalise } from "../side/listening";
  * content/area1/README.md. The UI is src/challenge/tasks/gateTask.ts.
  */
 
-export const GATE_ITEM_TYPES = ["listening", "dictation", "vocab", "grammar"] as const;
+export const GATE_ITEM_TYPES = ["listening", "dictation", "number", "vocab", "grammar"] as const;
 export type GateItemType = (typeof GATE_ITEM_TYPES)[number];
 
 /** A voiced line: audio from /audio/{id}.mp3, else browser speech. */
@@ -27,6 +28,8 @@ export type GateItem =
   | (GateItemBase & { type: "listening"; line: GateLine; keyPhrase: string })
   /** Type what you hear: answers[0] is the line's text (accept: other right spellings); no options shown. */
   | (GateItemBase & { type: "dictation"; line: GateLine; keyPhrase: string; accept: string[] })
+  /** Hear a number, type it in digits (Area 3, „Próba targu”): answers[0] is the number as text; unit is shown after the box. */
+  | (GateItemBase & { type: "number"; line: GateLine; keyPhrase: string; unit?: string })
   | (GateItemBase & { type: "vocab" })
   | (GateItemBase & { type: "grammar"; promptEn: string });
 
@@ -37,8 +40,10 @@ export const GATE_LABEL_KEYS = [
 ] as const;
 /** Labels only gates with dictation items need. */
 export const GATE_DICTATION_LABEL_KEYS = ["typeDictation", "check", "typed"] as const;
+/** Labels only gates with number items need. */
+export const GATE_NUMBER_LABEL_KEYS = ["typeNumber", "check", "typed"] as const;
 export type GateLabels = Record<(typeof GATE_LABEL_KEYS)[number], string> &
-  Partial<Record<(typeof GATE_DICTATION_LABEL_KEYS)[number], string>>;
+  Partial<Record<(typeof GATE_DICTATION_LABEL_KEYS)[number] | (typeof GATE_NUMBER_LABEL_KEYS)[number], string>>;
 
 export type Gate = {
   id: string;
@@ -133,6 +138,25 @@ export function parseGate(raw: unknown): Gate {
         keyPhrase,
       };
     }
+    if (data.type === "number") {
+      const voiced = line(data.line, `${where} line`);
+      if (voiced.id !== id) fail(`${where}: line.id must equal the item id (got "${voiced.id}")`);
+      const answer = data.answer;
+      if (!isCount(answer)) fail(`${where}: answer must be a whole number ≥ 0`);
+      const keyPhrase = text(data.keyPhrase, `${where} keyPhrase`);
+      if (!voiced.text.includes(keyPhrase)) fail(`${where}: keyPhrase "${keyPhrase}" is not in the line text`);
+      return {
+        id,
+        type: "number",
+        prompt: text(data.prompt, `${where} prompt`),
+        answers: [String(answer)],
+        unit: data.unit === undefined ? undefined : text(data.unit, `${where} unit`),
+        explanation: text(data.explanation, `${where} explanation`),
+        words: strings(data.words, `${where} words`),
+        line: voiced,
+        keyPhrase,
+      };
+    }
     const answers = Array.isArray(data.answers) ? data.answers.map((answer, n) => text(answer, `${where} answers[${n}]`)) : [];
     if (answers.length !== 4) fail(`${where} needs exactly 4 answers (answers[0] is the correct one)`);
     if (new Set(answers).size !== answers.length) fail(`${where} has duplicate answers`);
@@ -205,6 +229,9 @@ export function parseGate(raw: unknown): Gate {
   if (items.some((item) => item.type === "dictation")) {
     for (const key of GATE_DICTATION_LABEL_KEYS) labels[key] = text(labelsData[key], `labels.${key} (needed for dictation items)`);
   }
+  if (items.some((item) => item.type === "number")) {
+    for (const key of GATE_NUMBER_LABEL_KEYS) labels[key] = text(labelsData[key], `labels.${key} (needed for number items)`);
+  }
 
   return {
     id: gateId,
@@ -267,8 +294,15 @@ export function drawGateItems(gate: Pick<Gate, "draw" | "items">, rng: Rng, avoi
 
 export type GateScore = { correct: number; total: number; passed: boolean };
 
+/** The right answer as shown after a reply (a number item adds its unit). */
+export function gateAnswerText(item: GateItem): string {
+  return item.type === "number" && item.unit ? `${item.answers[0]} ${item.unit}` : item.answers[0];
+}
+
 /** Is this answer right? Dictation compares the typed text (case, punctuation and spacing ignored; diacritics count). */
 export function isGateAnswerCorrect(item: GateItem, answer: string): boolean {
+  // Number: digits only (spaces and dots between thousands allowed), compared as a number.
+  if (item.type === "number") return typedNumber(answer) === Number(item.answers[0]);
   if (item.type !== "dictation") return answer === item.answers[0];
   const typed = normalise(answer);
   return [item.answers[0], ...item.accept].some((text) => normalise(text) === typed);
