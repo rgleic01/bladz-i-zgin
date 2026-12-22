@@ -34,7 +34,7 @@ Code to build, in order (each before the round that needs it):
       digits box in gateTask, crier lines over the crowd in gates too. Brief updated. Headless-checked (temporary item).
 - [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
       No enemies yet (Area 3 roster not in enemies.json), no music (no Area 3 Suno song yet), relic stages wait for R5.
-- [ ] R6: places table into the brief (doors, square, crossroads) before Rob says "next" for round 6
+- [x] R6: places table in the brief (2026-12-22): every door, the square's stalls, well and board, the crossroads, fields, gallows tree, clearing.
 - [ ] R7: map loch, confiscation (save bump), `failFlags` on listen steps, Sroka in companions + party of 3, choice 3 effects
 - [x] R1 merged (PR #2): 15 readings, 6 creatures (Boruta `duel: "haggle"`: no slot, no items; fixed spot comes with
       haggling), 30 items, voiced. Town = Kruczyn. Mikołaj the salt merchant (a3-r-tally-01) stays (Rob, 2026-12-22).

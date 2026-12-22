@@ -193,12 +193,51 @@ Same shape as A (`b.json`, `c.json`). Bank C may lean on the town's darker side:
   3 `use: "buyback"` for buying back gear from Boruta after the jail (`item`: an existing weapon or armour id).
   Pick natural prices; Claude Code checks the cure's prices against what the player can afford and may ask for changes.
 
-### Round 6: story quests before the arrest + the town's people (waits for the maps; Claude Code adds the places table here)
+### Round 6: story quests before the arrest + the town's people (maps built; places table below)
 `content/area3/quests.json` (part 1) and `content/area3/npcs.json`. Ids `a3-q1`…. Quests: the crier's lost
 announcements (crier-style listen steps), a cure for Jan (a `haggle` step; schema then), Kasia arrives, the ledger
 (ending on the first entry), and 2–3 town fetch/task quests (**3 variants each**). NPCs (5–7): the crier, a market
 stallholder, the guild master, the steward's clerk (the red herring), the innkeeper, the parish priest, Kasia.
 The arrest ends the last quest of this round: `onComplete.setFlags ["a3-arrested"]`.
+
+**Places (tile x, y) for quest spots, NPC positions and `at` spots.** Indoors means inside the walls of the building;
+stand NPCs on a free floor tile and name the tile in npcs.json (`map` + the NPC's spot goes in a `_note`; Claude Code
+adds the map object). Quest steps can use any tile listed here; Claude Code adds props if a step needs one.
+
+*Map `miasteczko`* (the walled town, 44 × 32; the road runs west–east along y 15–16):
+- West gate (2, 15–16), from the gościniec; east gate (41, 15–16), the exit to Area 4 beyond it stays locked until
+  the gate challenge (`a3-gate-passed`). Spawn just inside the west gate (4, 15).
+- **Rynek** (market square, stone): x 15–28, y 10–21. Notice board (17, 11); well (21, 12); four stalls: north-east
+  table (25, 11) with barrels (26–27, 11), north-west table (16, 13) with a sack (17, 13), south-west table (16, 19)
+  with sacks (17–18, 19), south-east table (25, 19) with pots (26–27, 19). Barrels west of the square (13–14, 12).
+  The crier's spot: anywhere on the square (suggest one).
+- **Ratusz** (town hall, stone, north of the square): x 18–25, y 3–8, door (21, 8); inside y 4–7: a table (20, 5) and the
+  town strongbox (23, 5). The court sits here (Round 7).
+- **Kościół** (church, stone, north-east): x 31–38, y 3–10, door (34, 10); inside y 4–9, candles at the altar end
+  (33, 5) (36, 5). The silent sygnaturka is up here.
+- **Cech** (guild hall, timber, north-west): x 4–12, y 4–9, door (8, 9); inside: table (6, 6), chair (7, 6), shelf (10, 7).
+  The ledger can be found here; the padlocked cellar is under it (no tile of its own: a quest spot by the shelf works).
+- **Karczma** (inn, timber, south-west): x 4–12, y 20–26, door (8, 20); inside: long table (6–8, 22), barrel (11, 24).
+- **Piekarnia** (baker's, timber, south): x 16–23, y 24–28, door (19, 24).
+- **Houses** (timber, south-east): x 31–38, y 21–26, door (34, 21); the alley east of them (39, 20–26).
+- Wayside cross and kapliczka by the square's east edge (29, 12–13). Boruta's corner behind the baker's (26, 26).
+- Inside the walls, open ground: the north-west corner (3–5, 3–4), the yard south of the inn (3–15, 27–28), the
+  south-east yard (36–40, 27–28).
+
+*Map `gosciniec`* (the high road, 48 × 30; the road runs west–east along y 14–15, from the marsh (west, x 0) to the
+town (east, x 47)):
+- **Rozstaje** (crossroads): the north–south track crosses the road at x 27–34, y 12–17; the track goes on north
+  (x 30–31) to the forest edge (y 2) and south to (30–31, 24). Wayside cross (28, 12) and kapliczka (28, 13).
+  **The gallows tree** (34, 17), south-east of the crossing.
+- Five fenced fields, each with a gap in its fence: north-west (x 4–14, y 5–11, gap at 9, 11), north (x 17–26,
+  y 4–11, gap at 21, 11), north-east (x 35–44, y 4–11, gap at 39, 11), south-west (x 4–15, y 18–25, gap at 9, 18),
+  south-east (x 35–44, y 18–24, gap at 39, 18).
+- Two lone oaks south of the road (24, 20) (16, 21); dropped sacks between them (20–21, 23).
+- **The south clearing** (x 2–41, y 25–27): boulders (29, 26) (33, 27), a dead tree (31, 27). The Wilkołak's lair
+  (boss, Claude Code's) is here; don't put quest spots right on it.
+- North edge of the map along y 2–3 (open ground under the forest), lone pines (2, 12) (45, 12).
+
+*The jail* (`loch`) is a separate map for Round 7; the arrest in Round 6 only sets the flag.
 
 ### Round 7: Loch, Sroka, the trial, Boruta's bargain (waits for the jail map)
 Quests continue (`a3-q…`): the jail (eavesdropping: `sequence`/`detail`-style listen steps; the jailer; prisoners'
