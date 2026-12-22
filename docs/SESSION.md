@@ -58,6 +58,9 @@ Code to build, in order (each before the round that needs it):
 - [x] R1 merged (PR #2): 15 readings, 6 creatures (Boruta `duel: "haggle"`: no slot, no items; fixed spot comes with
       haggling), 30 items, voiced. Town = Kruczyn. Mikołaj the salt merchant (a3-r-tally-01) stays (Rob, 2026-12-22).
       Still open for Rob: the Wieszczy's „ty siebie jeszcze nie znasz”.
+- [x] R4 merged (2026-12-22): listening bank C (60 items: court, jail, accusation), voiced (83 lines, 1462 total).
+      Fixed a3-l-number-011 to four cells (the loch map); brief: Sroka in cell 1, the old woman (Hanka) in cell 3.
+      Open for Rob: who-015 „Pani” in court vs rougher „Wiesz ty” (content session's question).
 - [x] R2 + R3 merged (PRs #3, #4): listening banks A and B, 60 items each (5 crier + 5 number in each), voiced
       (167 lines). Fixed a3-l-gist-007 „dopiero ósmego” → „już ósmego” (the 8th is always after the first Monday).
 
