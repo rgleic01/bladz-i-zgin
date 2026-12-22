@@ -46,7 +46,11 @@ export type Figure = Spot & {
 type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[]; figure?: Figure };
 /** narration: a short unvoiced text shown with the lines (e.g. Dobrawa humming as the basket comes back). */
 export type TalkStep = StepBase & { kind: "talk"; npc: string; lines: VoicedLine[]; takesItem?: string; narration?: string; narrationEn?: string };
-export type ListenStep = StepBase & { kind: "listen"; npc: string; lines: VoicedLine[]; questions: Question[]; pass: number };
+/**
+ * failFlags (Area 3's trial testimony): one try only; failing sets these flags and the quest goes on anyway
+ * (e.g. `a3-hanka-hanged`). Without it, a failed listen step is retried until passed.
+ */
+export type ListenStep = StepBase & { kind: "listen"; npc: string; lines: VoicedLine[]; questions: Question[]; pass: number; failFlags?: string[] };
 export type DirectionsStep = StepBase & { kind: "directions"; npc: string; lines: VoicedLine[]; target: Target; wrongTargets: WrongTarget[] };
 /** readingId: the reading in readings.json this step copies (Jan's bark notes); for reference only. */
 export type ReadStep = StepBase & { kind: "read"; at: Spot | { item: string }; reading: Reading; pass: number; readingId?: string };
@@ -226,6 +230,12 @@ export function validateQuestContent(
       }
       if ("npc" in step && step.npc && !npcIds.has(step.npc)) problems.push(`${at}: unknown npc "${step.npc}"`);
       if ("lines" in step) step.lines?.forEach((line) => checkLine(line, at));
+      if ("failFlags" in step && step.failFlags !== undefined) {
+        if (step.kind !== "listen") problems.push(`${at}: only listen steps can have failFlags`);
+        else if (!Array.isArray(step.failFlags) || step.failFlags.length === 0 || step.failFlags.some((flag) => typeof flag !== "string" || !flag)) {
+          problems.push(`${at}: failFlags must be a non-empty list of flag names`);
+        }
+      }
       if (step.kind === "listen") {
         step.questions.forEach((question) => checkQuestion(question, at));
         if (step.pass > step.questions.length) problems.push(`${at}: pass ${step.pass} > ${step.questions.length} questions`);

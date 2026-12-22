@@ -31,6 +31,18 @@ describe("content/area1 quests and NPCs", () => {
     expect(validateQuestContent(npcsFile, questsFile, (id) => itemById.has(id), (key) => mapKeys.has(key), (id) => haggleById.has(id))).toEqual([]);
   });
 
+  it("checks failFlags (listen steps only, a non-empty list)", () => {
+    const npcs = { voices: { man: "m" }, npcs: [{ id: "sedzia", name: "S", sprite: { sheet: "s", frame: 0 }, voice: "man", map: "village", ambient: [], states: [] }] };
+    const question = (id: string) => ({ id, lang: "en", prompt: "p", answers: ["a", "b", "c", "d"] });
+    const listen = (id: string, failFlags: unknown) => ({ id, kind: "listen", npc: "sedzia", lines: [], questions: [question(`${id}-q`)], pass: 1, failFlags });
+    const talk = { id: "t", kind: "talk", npc: "sedzia", lines: [], failFlags: ["x"] };
+    const quest = { id: "q", title: "Q", titleEn: "Q", giver: "sedzia", summary: "", requires: { quests: [], flags: [] }, steps: [listen("ok", ["a3-hanka-hanged"]), listen("empty", []), talk], rewards: {} };
+    expect(validateQuestContent(npcs as never, { quests: [quest] } as never, () => true, () => true)).toEqual([
+      "quest q step empty: failFlags must be a non-empty list of flag names",
+      "quest q step t: only listen steps can have failFlags",
+    ]);
+  });
+
   it("checks haggle steps", () => {
     const npcs = { voices: { man: "m" }, npcs: [{ id: "kupiec", name: "K", sprite: { sheet: "s", frame: 0 }, voice: "man", map: "village", ambient: [], states: [] }] };
     const step = (haggles: string[]) => ({ id: "h", kind: "haggle", npc: "kupiec", haggles });

@@ -145,7 +145,7 @@ counter-offer brings the price down; an insulting offer makes him raise it or en
 The trial is a chain of `listen` steps (2–3 witnesses per step, `who`-style voices, overheard), each with 1–2
 questions that need the player to **catch a contradiction** (a time, a day, a count, a place). These steps carry one
 extra field: **`"failFlags": ["a3-hanka-hanged"]`**. With it, failing the step sets those flags and the quest goes on
-(no retry). Claude Code adds the field to the engine before Round 7.
+(no retry: the panel offers only „Zamknij”). Built 2026-12-22.
 
 ---
 

@@ -167,10 +167,19 @@ export class QuestDirector {
           questions: step.questions,
           pass: step.pass,
           glossary: step.glossary,
+          // Testimony at the trial: one try; failing sets the step's failFlags and the story moves on.
+          oneTry: Boolean(step.failFlags?.length),
           onDone: (result) => {
             // Showing the text without a candle costs the perfect bonus, even if the panel is closed early.
             if (result.revealed) gameStore.update((draft) => recordMistake(draft, quest.id));
             if (result.completed && result.passed) this.completeStep(quest);
+            else if (result.completed && step.failFlags?.length) {
+              const flags = step.failFlags;
+              this.completeStep(quest, (draft) => {
+                for (const flag of flags) draft.flags[flag] = true;
+                return finishStep(draft, quest.id);
+              });
+            }
           },
         });
         break;

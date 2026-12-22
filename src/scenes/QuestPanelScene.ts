@@ -411,7 +411,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     const passed = this.score >= needed;
     panel.append(
       el("p", "quest-score", labels.score.replace("{score}", String(this.score)).replace("{total}", String(total))),
-      el("p", `quest-feedback ${passed ? "good" : "bad"}`, passed ? labels.passed : labels.failed),
+      el("p", `quest-feedback ${passed ? "good" : "bad"}`, passed ? labels.passed : this.startData.oneTry ? labels.failedOnce : labels.failed),
     );
     const buttons = el("div", "button-row");
     if (passed) buttons.append(actionButton(labels.next, () => this.finish(true)));

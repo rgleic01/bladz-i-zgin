@@ -37,6 +37,7 @@
     "score": "Wynik: {score} z {total}",
     "passed": "Zaliczone!",
     "failed": "Za mało dobrych odpowiedzi. Posłuchaj jeszcze raz i spróbuj ponownie.",
+    "failedOnce": "Za mało dobrych odpowiedzi.",
     "tryAgain": "Spróbuj jeszcze raz",
     "noVoice": "Nie słychać głosu? Włącz polski głos (pl-PL) w ustawieniach systemu."
   },
