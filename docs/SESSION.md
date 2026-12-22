@@ -51,6 +51,7 @@ Code to build, in order (each before the round that needs it):
       Story path test follows `arrest` to its map. Fixed layouts.py drift: the skarbnik was missing from VILLAGE.
       Brief: jail places table + hooks. Headless-checked: travel → cell, bars block, guards after the riot, fists battle.
       Party of 3 already works (MAX_COMPANIONS 2). Sroka's companion entry waits for her R7 content.
+      Rob 2026-12-22: the arrest quest pays no reward (validated); sold-off gear beyond the buyback items stays in the evidence room.
 - [x] R7: `failFlags` on listen steps (2026-12-22): one try (oneTry panel, new label dialogue.failedOnce), failing sets
       the flags and finishes the step. Validated (listen only, non-empty). Headless-checked with a throwaway step.
       Known gap: closing the panel before the last answer leaves the step open (a way to retry); fine for now.

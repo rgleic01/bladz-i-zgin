@@ -56,13 +56,21 @@ describe("content/area1 quests and NPCs", () => {
     const quest = (id: string, onComplete: unknown) => ({ id, title: "Q", titleEn: "Q", giver: "kupiec", summary: "", requires: { quests: [], flags: [] }, steps: [], rewards: {}, onComplete });
     const problems = validateQuestContent(
       npcs as never,
-      { quests: [quest("ok", { arrest: { map: "loch", entry: "cela" } }), quest("map", { arrest: { map: "nope", entry: "cela" } }), quest("both", { arrest: { map: "loch", entry: "cela" }, returnGear: true })] } as never,
+      {
+        quests: [
+          quest("ok", { arrest: { map: "loch", entry: "cela" } }),
+          quest("map", { arrest: { map: "nope", entry: "cela" } }),
+          quest("both", { arrest: { map: "loch", entry: "cela" }, returnGear: true }),
+          { ...quest("paid", { arrest: { map: "loch", entry: "cela" } }), rewards: { money: 5 } },
+        ],
+      } as never,
       () => true,
       (map) => map === "loch",
     );
     expect(problems).toEqual([
       "quest map onComplete.arrest: needs a known map and an entry (object name)",
       "quest both onComplete: arrest and returnGear can't be in one quest",
+      "quest paid onComplete.arrest: the quest that ends in the arrest pays no reward",
     ]);
   });
 

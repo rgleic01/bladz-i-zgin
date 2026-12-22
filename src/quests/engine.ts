@@ -292,7 +292,7 @@ function completeQuest(draft: SaveData, quest: Quest): QuestCompletion {
   for (const { item, count } of items) giveItem(draft, item, count);
   for (const flag of quest.onComplete?.setFlags ?? []) draft.flags[flag] = true;
   for (const id of quest.onComplete?.joinParty ?? []) joinParty(draft, id);
-  // The rewards above are paid first, so the arrest takes them too (the purse goes with everything else).
+  // The arrest quest pays no reward (validated); the purse goes with everything else.
   const arrested = quest.onComplete?.arrest ? confiscate(draft, buybackItems()) : undefined;
   const returned = quest.onComplete?.returnGear ? { sold: returnConfiscated(draft) } : undefined;
   for (const id of quest.onComplete?.startQuests ?? []) {

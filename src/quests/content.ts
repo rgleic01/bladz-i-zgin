@@ -220,6 +220,8 @@ export function validateQuestContent(
     if (arrest && (!mapExists(arrest.map) || typeof arrest.entry !== "string" || !arrest.entry)) {
       problems.push(`${where} onComplete.arrest: needs a known map and an entry (object name)`);
     }
+    const paid = Boolean(quest.rewards.money || quest.rewards.xp || quest.rewards.items?.length || quest.perfectBonus);
+    if (arrest && paid) problems.push(`${where} onComplete.arrest: the quest that ends in the arrest pays no reward`);
     if (arrest && quest.onComplete?.returnGear) problems.push(`${where} onComplete: arrest and returnGear can't be in one quest`);
     if (quest.startsOn) checkSpot(quest.startsOn, `${where} startsOn`);
     for (const spot of quest.scenery ?? []) {

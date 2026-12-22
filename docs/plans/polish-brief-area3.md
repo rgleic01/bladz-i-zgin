@@ -202,6 +202,7 @@ stallholder, the guild master, the steward's clerk (the red herring), the innkee
 The arrest ends the last quest of this round: `onComplete: { "setFlags": ["a3-arrested"], "arrest": { "map": "loch", "entry": "cela" } }`.
 `arrest` takes everything carried except quest items (equipped gear, items, the purse; banked grosze stay), shows
 one notice and wakes the player in his cell in the jail. Boruta gets one of each item that a `buyback` haggle names.
+The arrest quest has **no rewards** (`"rewards": {}`, no perfectBonus): validation refuses any (Rob, 2026-12-22).
 
 **Places (tile x, y) for quest spots, NPC positions and `at` spots.** Indoors means inside the walls of the building;
 stand NPCs on a free floor tile and name the tile in npcs.json (`map` + the NPC's spot goes in a `_note`; Claude Code

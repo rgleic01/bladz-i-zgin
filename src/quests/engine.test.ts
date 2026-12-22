@@ -204,19 +204,22 @@ describe("quest wiring on the map (startsOn, scenery, figures, NPC positions)", 
 });
 
 describe("the arrest and the heist (onComplete arrest / returnGear)", () => {
-  it("pays the quest's reward, then takes it with everything else; the heist gives it back", () => {
+  it("takes everything carried but banked grosze; the heist gives it back", () => {
     const quest = q("a1-q1");
     const saved = quest.onComplete;
+    const savedRewards = quest.rewards;
     try {
       const save = fresh();
       save.inventory = { miecz: 1, ziola: 2 };
       save.equipment = { weapon: "miecz" };
       save.player.banked = 50;
+      save.player.gold = 12;
+      quest.rewards = {};
       quest.onComplete = { ...saved, arrest: { map: "loch", entry: "cela" } };
       startQuest(save, "a1-q1");
       let done = finishStep(save, "a1-q1");
       for (let i = 0; i < 10 && !done; i += 1) done = finishStep(save, "a1-q1");
-      expect(done?.arrested?.gold).toBe(money("a1-q1"));
+      expect(done?.arrested?.gold).toBe(12);
       expect(save.player.gold).toBe(0);
       expect(save.player.banked).toBe(50);
       expect(save.equipment).toEqual({});
@@ -232,6 +235,7 @@ describe("the arrest and the heist (onComplete arrest / returnGear)", () => {
       expect(save.inventory.ziola).toBe(2);
     } finally {
       quest.onComplete = saved;
+      quest.rewards = savedRewards;
     }
   });
 });
