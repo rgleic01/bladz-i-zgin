@@ -29,8 +29,10 @@ Code to build, in order (each before the round that needs it):
 - [ ] R6: places table into the brief (doors, square, crossroads) before Rob says "next" for round 6
 - [ ] R7: map loch, confiscation (save bump), `failFlags` on listen steps, Sroka in companions + party of 3, choice 3 effects
 - [x] R1 merged (PR #2): 15 readings, 6 creatures (Boruta `duel: "haggle"`: no slot, no items; fixed spot comes with
-      haggling), 30 items, voiced. Town = Kruczyn. Flag to Rob: the salt merchant in a3-r-tally-01 is called Mikołaj
-      (an Area 1 name, and a salt merchant carried the baby west); the Wieszczy's „ty siebie jeszcze nie znasz”.
+      haggling), 30 items, voiced. Town = Kruczyn. Mikołaj the salt merchant (a3-r-tally-01) stays (Rob, 2026-12-22).
+      Still open for Rob: the Wieszczy's „ty siebie jeszcze nie znasz”.
+- [x] R2 + R3 merged (PRs #3, #4): listening banks A and B, 60 items each (5 crier + 5 number in each), voiced
+      (167 lines). Fixed a3-l-gist-007 „dopiero ósmego” → „już ósmego” (the 8th is always after the first Monday).
 
 ## Earlier task
 Pamięć I, the interlude after Area 2 (WORLD_PLAN §3.3). Brief: `docs/plans/polish-brief-pamiec1.md` (pushed 2026-12-19).

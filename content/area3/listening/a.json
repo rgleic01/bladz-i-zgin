@@ -320,8 +320,8 @@
         },
         {
           "voice": "woman",
-          "text": "W pierwszy poniedziałek miesiąca, a dziś mamy dopiero ósmego. Do tego czasu on już dawno wyjedzie.",
-          "en": "On the first Monday of the month, and today's only the eighth. By then he'll be long gone."
+          "text": "W pierwszy poniedziałek miesiąca, a dziś mamy już ósmego. Do tego czasu on już dawno wyjedzie.",
+          "en": "On the first Monday of the month, and today's already the eighth, so it's just gone. By then he'll be long gone."
         }
       ],
       "question": "Dlaczego kobieta nie chce czekać na rajców?",
@@ -332,7 +332,7 @@
         "Bo nie wie, gdzie mieszkają rajcy."
       ],
       "answer": "Bo solarz wyjedzie, zanim sprawdzą wagi.",
-      "explanation": "The scales are checked „w pierwszy poniedziałek miesiąca” and it's only the eighth: „Do tego czasu on już dawno wyjedzie.” Waiting would be pointless.",
+      "explanation": "The scales are checked „w pierwszy poniedziałek miesiąca” and today's already the eighth, so the next check is weeks away: „Do tego czasu on już dawno wyjedzie.” Waiting would be pointless.",
       "keyPhrase": "on już dawno wyjedzie",
       "glossary": [
         {
