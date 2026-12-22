@@ -32,7 +32,11 @@ Code to build, in order (each before the round that needs it):
 - [x] Gate `number` items (2026-12-22): gateContent type `number` (answer = whole number, unit, label typeNumber),
       digits box in gateTask, crier lines over the crowd in gates too. Brief updated. Headless-checked (temporary item).
 - [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
-      No music yet (no Area 3 Suno song), relic stages wait for R5.
+      Relic stages wait for R5.
+- [x] Area 3 music (2026-12-22): Rob's Suno 13 road (gosciniec), 14 market (miasteczko), 15 jail (loch), 17 boss2
+      (boss-wilkolak; Rob reuses it for 20 Smętek). New ambience gosciniec-amb, loch-amb. Haven WAV renamed
+      ("7, 12, 22-": 22 Pamięć II reuses it), re-encoded. 21 Powrót: wind only. Not placed yet: 10, 16 witch trial,
+      18, 19, 23 (places not built). Headless: each map loads its song.
 - [x] R6: places table in the brief (2026-12-22): every door, the square's stalls, well and board, the crossroads, fields, gallows tree, clearing.
 - [x] Area 3 enemies (2026-12-22): zboj, czarny-pies (pair), kruki (flock of 3), wilk-wilkolaka (pair), straz-miejska
       (placed in the jail, tuned barehanded: see below), boss-wilkolak (silver, fire;
