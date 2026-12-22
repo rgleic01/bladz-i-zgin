@@ -2,6 +2,7 @@ import { itemById } from "../battle/content";
 import { encounters } from "../challenge/content";
 import type { Reading, Rewards } from "../quests/content";
 import { voices } from "../quests/content";
+import { validateHaggles, type Haggle, type HagglesFile } from "./haggle";
 import { LISTENING_FORMATS, validateBank, type BankFile, type BankLine, type ListeningFormat, type ListeningItem } from "./listening";
 
 /*
@@ -98,6 +99,7 @@ const bankFiles = import.meta.glob<BankFile>("../../content/area*/listening/*.js
 const chestFiles = import.meta.glob<ChestsFile>("../../content/area*/chests.json", { eager: true, import: "default" });
 const relicFiles = import.meta.glob<RelicFile>("../../content/area*/relic.json", { eager: true, import: "default" });
 const readingFiles = import.meta.glob<ReadingsFile>("../../content/area*/readings.json", { eager: true, import: "default" });
+const haggleFiles = import.meta.glob<HagglesFile>("../../content/area*/haggles.json", { eager: true, import: "default" });
 const creatureFiles = import.meta.glob<{ creatures: Omit<Creature, "area" | "key">[] }>("../../content/area*/creatures.json", { eager: true, import: "default" });
 
 /** The area number of a content path, from its content/area<N>/ folder. */
@@ -274,3 +276,17 @@ const problems = validateSide(
   new Set(Object.keys(voices)),
 );
 if (problems.length) throw new Error(`Side content problems:\n${problems.join("\n")}`);
+
+/** Every area's haggles (content/area<N>/haggles.json), stamped with their area. */
+export const haggles: readonly Haggle[] = Object.entries(haggleFiles)
+  .sort(([a], [b]) => areaOfPath(a) - areaOfPath(b))
+  .flatMap(([path, file]) => (file.haggles ?? []).map((haggle) => ({ ...haggle, area: areaOfPath(path) })));
+export const haggleById: ReadonlyMap<string, Haggle> = new Map(haggles.map((haggle) => [haggle.id, haggle]));
+
+/** Boruta's duel haggles: his `use: "duel"` haggles in his appearance's area. */
+export function duelHaggles(creature: Creature): Haggle[] {
+  return haggles.filter((haggle) => haggle.use === "duel" && haggle.merchant === creature.id && haggle.area === creature.area);
+}
+
+const haggleProblems = validateHaggles(haggles, new Set(Object.keys(voices)), (id) => itemById.has(id));
+if (haggleProblems.length) throw new Error(`Haggle content problems:\n${haggleProblems.join("\n")}`);

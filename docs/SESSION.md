@@ -22,8 +22,15 @@ Hanka but raises prices, quiet escape → trial by testimony; new formats `crier
 `number` (type digits); haggling (content-defined price per reply); listen steps with `failFlags`.
 Code to build, in order (each before the round that needs it):
 - [x] R2: formats `crier` + `number` (validation, number box with unit, crowd bed `startCrowd` in sfx.ts, voice `crier` =
-      Chirp3-HD-Rasalgethi, school drills „Herold na rynku” / „Liczby i ceny”). Gate `number` items still to add (before R5).
-- [ ] R5: haggling (haggles.json loader, HaggleScene, Boruta's duel = haggle, quest step `haggle`)
+      Chirp3-HD-Rasalgethi, school drills „Herold na rynku” / „Liczby i ceny”).
+- [x] R5: haggling (2026-12-22). src/side/haggle.ts (engine, validation: rounds branch via `next`, the next round's
+      spoken `price` must equal the reply's `result`), content/area*/haggles.json loader, HaggleScene (price never shown
+      before the reply), Boruta's duel = one of his `use: "duel"` haggles per run, at his fixed spot (miasteczko 26,26,
+      object property fixed=boruta; appears only once haggles exist), quest step `haggle` (pay → item → step done).
+      Brief's schema updated. Headless-checked with a throwaway haggle (duel won; buy: too poor, then paid).
+      Still to do: `buyback` haggles are validated but not wired (comes with confiscation, R7); check cure prices vs
+      the Area 3 economy when R5 arrives.
+- [ ] Gate `number` items (before R5)
 - [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
       No enemies yet (Area 3 roster not in enemies.json), no music (no Area 3 Suno song yet), relic stages wait for R5.
 - [ ] R6: places table into the brief (doors, square, crossroads) before Rob says "next" for round 6

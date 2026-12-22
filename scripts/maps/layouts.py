@@ -20,7 +20,7 @@ PROPS legend: one character per single-tile prop; the full list with tiles and
 
 OBJECTS: (type, name, x, y, width, height, properties) in tiles.
   type is one of spawn / npc / enemy / exit / shrine / creature / chest / relic (the game rejects anything else).
-  creature: a slot for a speaking creature (which one is drawn per run); chest: a whisper-locked chest;
+  creature: a slot for a speaking creature (which one is drawn per run; property fixed=<id>: that creature's own spot); chest: a whisper-locked chest;
   relic: a relic-gauntlet stage, property "stage" (1, 2, 3).
 """
 
@@ -619,8 +619,9 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ("exit", "to-gosciniec", 0, 15, 1, 2, {"target": "gosciniec"}),
         ("exit", "to-wybrzeze", 43, 15, 1, 2, {"target": "wybrzeze", "locked": "true", "unlockFlag": "a3-gate-passed"}),
         ("shrine", "kapliczka", 29, 13, 1, 1, {}),        # in front of the cross (29,12)
-        # Speaking creatures: 1 slot for the town's 2 (skrzat, uboze). Boruta (a haggle) gets a fixed spot with haggling.
+        # Speaking creatures: 1 slot for the town's 2 (skrzat, uboze). Boruta (a haggle) has his own fixed spot.
         ("creature", "zaulek", 39, 22, 1, 1, {}),           # the alley behind the houses
+        ("creature", "boruta", 26, 26, 1, 1, {"fixed": "boruta"}),  # a quiet corner behind the baker's, by the south wall
         ("chest", "skrzynia-mur", 3, 3, 1, 1, {}),          # inside the north-west corner of the wall
         ("chest", "skrzynia-podworze", 40, 28, 1, 1, {}),   # south-east yard
         ("chest", "skrzynia-piekarz", 14, 27, 1, 1, {}),    # behind the baker's

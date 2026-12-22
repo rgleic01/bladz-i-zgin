@@ -3,13 +3,17 @@ import { worldContent } from "../world/content";
 import { drawItems } from "./listening";
 import { areaOfPath, bank, creatureKey, creatures } from "./content";
 
-type RawMap = { layers: Array<{ objects?: Array<{ class?: string; type?: string }> }> };
+type RawObject = { class?: string; type?: string; properties?: Array<{ name: string; value: unknown }> };
+type RawMap = { layers: Array<{ objects?: RawObject[] }> };
+const fixedOf = (object: RawObject) => object.properties?.find((property) => property.name === "fixed")?.value as string | undefined;
 
 const files = import.meta.glob<string>("../../content/maps/*.tmj", { eager: true, query: "?raw", import: "default" });
 const maps = Object.entries(files).map(([path, raw]) => {
   const map = JSON.parse(raw) as RawMap;
-  const slots = map.layers.flatMap((layer) => layer.objects ?? []).filter((object) => (object.class ?? object.type) === "creature");
-  return { mapKey: path.replace(/^.*\/|\.tmj$/g, ""), slots: slots.length };
+  const creatureObjects = map.layers.flatMap((layer) => layer.objects ?? []).filter((object) => (object.class ?? object.type) === "creature");
+  // A `fixed` creature object is one creature's own spot (Boruta), not a drawn slot.
+  const slots = creatureObjects.filter((object) => !fixedOf(object));
+  return { mapKey: path.replace(/^.*\/|\.tmj$/g, ""), slots: slots.length, fixed: creatureObjects.map(fixedOf).filter((id): id is string => Boolean(id)) };
 });
 
 describe("creature slots, per area", () => {
@@ -31,6 +35,18 @@ describe("creature slots, per area", () => {
       expect(candidates.length).toBeGreaterThan(slots);
     },
   );
+
+  it("gives each fixed spot a creature of the map's area that may stand there, and every haggling creature a spot", () => {
+    for (const { mapKey, fixed } of maps) {
+      for (const id of fixed) {
+        const creature = creatures.find((candidate) => candidate.id === id && candidate.area === worldContent.mapAreas[mapKey]);
+        expect(creature?.maps, `${id} on ${mapKey}`).toContain(mapKey);
+      }
+    }
+    for (const creature of creatures.filter((candidate) => candidate.duel === "haggle")) {
+      expect(maps.some(({ mapKey, fixed }) => fixed.includes(creature.id) && creature.maps.includes(mapKey)), creature.key).toBe(true);
+    }
+  });
 
   it("gives every creature enough own items in its area for a duel with no repeats", () => {
     // A haggling creature (Boruta) duels with haggles (content/area<N>/haggles.json), not listening items.

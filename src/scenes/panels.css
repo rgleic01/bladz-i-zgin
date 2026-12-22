@@ -229,6 +229,12 @@
 .trial-result { font-size: 22px; }
 .trial-reward { font-weight: 800; color: var(--gold); }
 
+/* Haggling (HaggleScene): what the player said, and the price now on the table (a plain font for the number). */
+.haggle-said { padding: 8px 12px; border-left: 3px solid var(--gold); }
+.haggle-said .help-en { display: block; }
+.haggle-price { font-family: Nunito, sans-serif; font-weight: 800; color: var(--gold); }
+.haggle-panel .trial-meters { color: var(--gold); }
+
 /* The letter (LetterScene). */
 .letter-paper {
   padding: 18px 22px;

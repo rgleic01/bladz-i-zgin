@@ -1,8 +1,12 @@
 import Phaser from "phaser";
 import { speak } from "../audio/speech";
 import { companionById, itemById } from "../battle/content";
-import { npcById, type DirectionsStep, type Figure, type Npc, type Quest, type QuestStep } from "../quests/content";
-import { ambientLines, choose, currentStep, figuresOn, finishStep, goneScenery, npcPosition, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
+import { npcById, type DirectionsStep, type Figure, type HaggleStep, type Npc, type Quest, type QuestStep } from "../quests/content";
+import type { HaggleData } from "../scenes/HaggleScene";
+import { haggleById } from "../side/content";
+import { pickHaggle, type Haggle } from "../side/haggle";
+import { runSeed } from "../side/run";
+import { ambientLines, choose, currentStep, figuresOn, finishStep, giveItem, goneScenery, npcPosition, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
@@ -218,6 +222,11 @@ export class QuestDirector {
           }),
         });
         break;
+      case "haggle":
+        // The stallholder's lines first (if any), then the haggle.
+        if (step.lines?.length) this.openPanel({ speaker, lines: step.lines, glossary: step.glossary, onDone: done(() => this.scene.time.delayedCall(60, () => this.haggle(quest, step))) });
+        else this.haggle(quest, step);
+        break;
       case "pickup":
         this.openPanel({
           speaker,
@@ -228,6 +237,33 @@ export class QuestDirector {
         });
         break;
     }
+  }
+
+  /** A haggle step: one of its haggles for this run; paying for the deal finishes the step. */
+  private haggle(quest: Quest, step: HaggleStep): void {
+    const candidates = step.haggles.map((id) => haggleById.get(id)).filter((haggle): haggle is Haggle => Boolean(haggle));
+    const haggle = pickHaggle(runSeed(gameStore.state.flags), `${quest.id}:${step.id}`, candidates);
+    const npc = npcById.get(step.npc);
+    if (!haggle || !npc) return;
+    const data: HaggleData = {
+      haggle,
+      name: npc.name,
+      portrait: npc.sprite,
+      mode: "buy",
+      returnTo: SceneKey.World,
+      buy: (price) => {
+        if (gameStore.state.player.gold < price) return false;
+        gameStore.update((draft) => {
+          draft.player.gold -= price;
+          if (haggle.item) giveItem(draft, haggle.item);
+        });
+        return true;
+      },
+      onDone: (result) => {
+        if (result.paid) this.scene.time.delayedCall(60, () => this.completeStep(quest));
+      },
+    };
+    this.scene.scene.launch(SceneKey.Haggle, data);
   }
 
   private completeStep(quest: Quest, finish: (draft: SaveData) => QuestCompletion | undefined = (draft) => finishStep(draft, quest.id)): void {

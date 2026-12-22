@@ -25,10 +25,14 @@ export type WorldContent = {
     letters: string[];
   };
   questLog: Record<"title" | "active" | "done" | "none" | "replay" | "readAgain" | "close", string> & {
-    steps: Record<"talk" | "listen" | "directions" | "read" | "pickup" | "dictation" | "choice", string>;
+    steps: Record<"talk" | "listen" | "directions" | "read" | "pickup" | "dictation" | "choice" | "haggle", string>;
   };
   quests: Record<"received" | "completed" | "rewards" | "perfect" | "levelUp" | "got" | "taken", string>;
+  haggle: Record<HaggleLabel, string>;
 };
+
+const HAGGLE_LABELS = ["title", "begin", "listening", "question", "questionEn", "youSaid", "priceNow", "deal", "walked", "target", "won", "lost", "pay", "tooPoor", "bought", "next"] as const;
+type HaggleLabel = (typeof HAGGLE_LABELS)[number];
 
 function load(raw: unknown): WorldContent {
   const data = raw as Partial<WorldContent>;
@@ -40,9 +44,12 @@ function load(raw: unknown): WorldContent {
   if (!data.dialogue || !data.quests) throw new Error("content/world.json: dialogue and quests labels are missing.");
   if (!data.questLog) throw new Error("content/world.json: questLog labels are missing.");
   if (!data.trial?.prompts || !data.trial.promptsEn) throw new Error("content/world.json: trial labels are missing.");
+  for (const label of HAGGLE_LABELS) {
+    if (typeof data.haggle?.[label] !== "string") throw new Error(`content/world.json: haggle.${label} is missing.`);
+  }
   if (!data.side?.noticeBoards?.length) throw new Error("content/world.json: side labels are missing.");
   if (!data.mapAreas || typeof data.mapAreas !== "object") throw new Error("content/world.json: mapAreas is missing.");
-  return { side: data.side, mapAreas: data.mapAreas, startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog, trial: data.trial };
+  return { side: data.side, mapAreas: data.mapAreas, startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog, trial: data.trial, haggle: data.haggle! };
 }
 
 export const worldContent = load(worldJson);

@@ -13,6 +13,7 @@ export const SceneKey = {
   QuestLog: "QuestLog",
   Help: "Help",
   Trial: "Trial",
+  Haggle: "Haggle",
   RelicReveal: "RelicReveal",
   WordQuiz: "WordQuiz",
   School: "School",

@@ -99,6 +99,24 @@
     "retry": "Spróbuj jeszcze raz",
     "leave": "Odejdź"
   },
+  "haggle": {
+    "title": "Targowanie",
+    "begin": "Targujmy się",
+    "listening": "Słuchaj…",
+    "question": "Co odpowiesz?",
+    "questionEn": "Listen for the price he names, then answer. Offering more than he asked costs you; an insult raises it.",
+    "youSaid": "Powiedziałeś: {text}",
+    "priceNow": "Cena teraz: {price}",
+    "deal": "Umowa: {price}",
+    "walked": "Kupiec nie chce dalej rozmawiać.",
+    "target": "Cel: najwyżej {price}",
+    "won": "Dobry interes!",
+    "lost": "Przepłaciłeś.",
+    "pay": "Zapłać {price}",
+    "tooPoor": "Masz przy sobie tylko {gold}. Wróć, kiedy uzbierasz więcej.",
+    "bought": "Kupiłeś: {item}",
+    "next": "Dalej"
+  },
   "questLog": {
     "title": "Dziennik zadań",
     "active": "W toku",
@@ -114,7 +132,8 @@
       "read": "Czytanie: {title}",
       "pickup": "Poszukiwania",
       "dictation": "Dyktando",
-      "choice": "Wybór"
+      "choice": "Wybór",
+      "haggle": "Targowanie: {npc}"
     }
   },
   "quests": {

@@ -102,30 +102,44 @@ Hear a price, count, date or time and **type the number** (digits). Trains numer
 - Let some items need a small step of thought (a total, a change, a day count), never real arithmetic.
 - Good traps: *-naście / -dziesiąt* (*piętnaście / pięćdziesiąt*), *dwa / dwie / dwóch*, ordinals in dates, *pół*.
 
-### New activity: haggling (new: code comes with Round 5)
+### New activity: haggling (code built 2026-12-22: src/side/haggle.ts, HaggleScene)
 A merchant names prices **out loud** (the number is never shown) and the player picks Polish replies. The listening
 test: you must hear the current price to answer well. Offering more than he just asked costs you; a sensible
 counter-offer brings the price down; an insulting offer makes him raise it or end the talk.
 ```json
-{ "id": "a3-h-001", "merchant": "boruta", "item": "<item id>",
-  "intro": { "voice": "creature", "text": "…", "en": "…" },
+{ "id": "a3-h-boruta-1", "merchant": "boruta", "use": "duel", "item": "<item id, optional for duel>", "target": 30,
+  "intro": [ { "voice": "creature", "text": "…", "en": "…" } ],
   "rounds": [
     { "lines": [ { "voice": "creature", "text": "Za ten flakonik? Czterdzieści groszy, ani grosza mniej.", "en": "…" } ],
       "price": 40,
       "options": [
-        { "text": "Dam trzydzieści.", "en": "I'll give thirty.", "result": 34, "feedback": "English: a fair counter-offer." },
-        { "text": "Dam pięćdziesiąt.", "en": "…", "result": 50, "end": true, "feedback": "English: he said 40; you offered more." },
-        { "text": "Pięć groszy i ani grosza więcej.", "en": "…", "result": 45, "feedback": "English: an insult; he raises it." },
-        { "text": "Dobrze, biorę za czterdzieści.", "en": "…", "result": 40, "end": true, "feedback": "English: you accepted." }
-      ] }
+        { "text": "Dam trzydzieści.", "en": "I'll give thirty.", "result": 34, "feedback": "A fair counter-offer: he comes down." },
+        { "text": "Dam pięćdziesiąt.", "en": "…", "result": 50, "end": true, "feedback": "He said forty; you offered more." },
+        { "text": "Pięć groszy i ani grosza więcej.", "en": "…", "result": 45, "next": "angry", "feedback": "An insult: he raises it." },
+        { "text": "…", "en": "…", "leave": true, "feedback": "Too rude: he ends the talk." }
+      ] },
+    { "lines": [ { "voice": "creature", "text": "No dobrze… trzydzieści cztery.", "en": "…" } ], "price": 34, "options": [ … ] },
+    { "id": "angry", "lines": [ { "voice": "creature", "text": "Za taką obelgę? Teraz czterdzieści pięć!", "en": "…" } ], "price": 45, "options": [ … ] }
   ],
-  "outro": { "won": { "voice": "creature", "text": "…", "en": "…" }, "lost": { "voice": "creature", "text": "…", "en": "…" } },
-  "target": 30, "reviewed": false }
+  "outro": { "won": [ { "voice": "creature", "text": "…", "en": "…" } ], "lost": [ { "voice": "creature", "text": "…", "en": "…" } ] },
+  "reviewed": false }
 ```
-- 3–4 rounds. `price` = the price he names in that round's lines (it must be said in the lines). Each option's `result`
-  is the price after that reply; `end: true` closes the deal there. After the last round the deal closes at the last
-  `result`. Haggles in a quest just set what you pay; Boruta's duel is won when the deal closes at or below `target`.
-- Options: 3–4, all natural Polish, close in wording; the numbers in them are the trap.
+- **`use`**: `"duel"` (Boruta's duel: won when the deal closes at or below `target`; no money changes hands),
+  `"quest"` (a quest's `haggle` step buys `item`; the player pays the deal price), `"buyback"` (after the jail).
+  `quest` and `buyback` need `item`. `merchant`: Boruta's creature id, or the selling NPC's id.
+- **Rounds branch.** Each option's `result` is the price after that reply. The next round is the one named by
+  `next` (a round `id`, always a *later* round), or else simply the following round in the list. **The next round's
+  `price` must equal the reply's `result`** (the merchant says that price aloud, so the lines must match the reply
+  that led there); the checker rejects a mismatch. Branches may rejoin a later round if the prices agree.
+- `end: true` closes the deal at `result`. `leave: true` (no `result`) means he ends the talk: no deal (duel lost,
+  quest: try again). A reply with no round after it closes the deal at its `result`.
+- `intro`, `outro.won`, `outro.lost` are **lists** of lines. The duel plays Boruta's creature intro first, then
+  the haggle's intro; `won` = a deal at or below `target`, `lost` = above it (or walked away).
+- 3–4 rounds on any path. Options: 2–4, all natural Polish, close in wording; the numbers in them are the trap.
+  Every haggle must have at least one path to a deal at or below `target`.
+- Quest step: `{ "id": "…", "kind": "haggle", "npc": "<stallholder>", "lines": [optional voiced lines first],
+  "haggles": ["a3-h-cure-1", "a3-h-cure-2", "a3-h-cure-3"] }`: one of the listed haggles is drawn per run; the
+  step is done once a deal closes and the player pays.
 
 ### Testimony (quest steps at the trial)
 The trial is a chain of `listen` steps (2–3 witnesses per step, `who`-style voices, overheard), each with 1–2
@@ -167,8 +181,12 @@ Same shape as A (`b.json`, `c.json`). Bank C may lean on the town's darker side:
 - `content/area3/relic.json` + `content/area3/listening/relic.json`: „Sygnaturka”, 3 stages × 6 items, harder each
   stage; the verse of voice (see how Area 2's relic carries its verse of the Song).
 - `content/area3/chests.json`: as Area 2 (existing item ids; ask in `_notes` for new items).
-- `content/area3/haggles.json`: **9 haggles**: 3 for Boruta's duel, 3 for the cure for Jan (one is picked per run),
-  3 for buying back gear from Boruta after the jail.
+- `content/area3/haggles.json`: **9 haggles** (schema above): 3 `use: "duel"` for Boruta (`merchant: "boruta"`;
+  one is drawn per run; Boruta waits at his own spot in the town, behind the baker's, and appears once these exist),
+  3 `use: "quest"` for the cure for Jan (`merchant`: the stallholder's NPC id you will use in Round 6; `item`: add one
+  new quest item to `content/items.json`, e.g. `{ "id": "a3-lek-na-glos", "name": "…", "kind": "quest" }`),
+  3 `use: "buyback"` for buying back gear from Boruta after the jail (`item`: an existing weapon or armour id).
+  Pick natural prices; Claude Code checks the cure's prices against what the player can afford and may ask for changes.
 
 ### Round 6: story quests before the arrest + the town's people (waits for the maps; Claude Code adds the places table here)
 `content/area3/quests.json` (part 1) and `content/area3/npcs.json`. Ids `a3-q1`…. Quests: the crier's lost
@@ -197,6 +215,7 @@ panel, the number input, the confiscation notice). Return corrected entries only
   from `content/voices.json` plus the new `crier`, every glossary form in the text, inference questions).
 - [ ] Difficulty 1–2: Polish question and options (`"lang": "pl"`); difficulty 3, `crier` and `number`: English.
 - [ ] `number`: `answer` is the number actually said (or a one-step result of it); `unit` in the right Polish form.
-- [ ] Haggles: every round's `price` is said aloud in its lines; every option has a `result`.
+- [ ] Haggles: every round's `price` is said aloud in its lines; every option has a `result` (or `leave`); a round
+  reached by a reply names exactly that reply's `result`.
 - [ ] No name for the player; Sroka's forgery and the player's identity are only hinted.
 - [ ] Anything uncertain is in `_note` / `_notes` and listed in the PR.

@@ -56,6 +56,11 @@ export type DictationStep = StepBase & { kind: "dictation"; npc?: string; at?: S
 export type ChoiceOption = { id: string; text: string; en: string; flag: string; after: VoicedLine[] };
 /** A story choice (WORLD_PLAN §2.6): the lines play, then the player picks one option, once and for good. */
 export type ChoiceStep = StepBase & { kind: "choice"; npc?: string; at?: Spot; lines: VoicedLine[]; options: ChoiceOption[] };
+/**
+ * Haggling at a stall (Area 3: the cure for Jan): one of `haggles` (haggles.json ids, `use: "quest"`) is drawn
+ * per run; the step is done once a deal closes and the player pays. `lines` play before the haggle.
+ */
+export type HaggleStep = StepBase & { kind: "haggle"; npc: string; lines?: VoicedLine[]; haggles: string[] };
 export type PickupStep = StepBase & {
   kind: "pickup";
   at: Spot;
@@ -64,7 +69,7 @@ export type PickupStep = StepBase & {
   foundText?: string;
   foundTextEn?: string;
 };
-export type QuestStep = TalkStep | ListenStep | DirectionsStep | ReadStep | PickupStep | DictationStep | ChoiceStep;
+export type QuestStep = TalkStep | ListenStep | DirectionsStep | ReadStep | PickupStep | DictationStep | ChoiceStep | HaggleStep;
 
 export type Rewards = { money?: number; xp?: number; items?: Array<{ item: string; count: number }> };
 
@@ -114,7 +119,7 @@ export type Npc = {
 type NpcsFile = { voices: Record<string, string>; npcs: Npc[] };
 type QuestsFile = { quests: Quest[] };
 
-const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup", "dictation", "choice"] as const;
+const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup", "dictation", "choice", "haggle"] as const;
 
 /** Which fields a variant may replace, per step kind. */
 const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
@@ -125,6 +130,7 @@ const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
   pickup: ["lines", "foundText", "foundTextEn", "glossary"],
   dictation: [],
   choice: [],
+  haggle: [],
 };
 
 /**
@@ -142,7 +148,14 @@ export function variantCount(quest: Quest): number {
 }
 
 /** Collects every problem instead of stopping at the first, so one test run shows them all. */
-export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile, itemExists: (id: string) => boolean, mapExists: (key: string) => boolean): string[] {
+export function validateQuestContent(
+  npcsFile: NpcsFile,
+  questsFile: QuestsFile,
+  itemExists: (id: string) => boolean,
+  mapExists: (key: string) => boolean,
+  /** haggles.json ids (side content); checked by the test, since side content loads after quests. */
+  haggleExists: (id: string) => boolean = () => true,
+): string[] {
   const problems: string[] = [];
   const lineIds = new Set<string>();
   const questionIds = new Set<string>();
@@ -238,6 +251,10 @@ export function validateQuestContent(npcsFile: NpcsFile, questsFile: QuestsFile,
           if (!option.id || !option.text || !option.flag) problems.push(`${at}: option needs id, text and flag`);
           option.after.forEach((line) => checkLine(line, `${at} option ${option.id}`));
         }
+      }
+      if (step.kind === "haggle") {
+        if (!Array.isArray(step.haggles) || step.haggles.length === 0) problems.push(`${at}: needs haggles (haggles.json ids)`);
+        for (const id of step.haggles ?? []) if (!haggleExists(id)) problems.push(`${at}: unknown haggle "${id}"`);
       }
       if (step.kind === "pickup") {
         checkSpot(step.at, at);

@@ -6,7 +6,9 @@ import type { RelicRevealData } from "../scenes/RelicRevealScene";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { TrialData } from "../scenes/TrialScene";
-import { bank, chestsByArea, creatures, readingById, readingsByArea, relicByArea, type BoardReading, type ChestsFile, type Creature, type LootEntry, type RelicFile } from "../side/content";
+import type { HaggleData } from "../scenes/HaggleScene";
+import { pickHaggle } from "../side/haggle";
+import { bank, chestsByArea, creatures, duelHaggles, readingById, readingsByArea, relicByArea, type BoardReading, type ChestsFile, type Creature, type LootEntry, type RelicFile } from "../side/content";
 import { boardPlan, chestLoot, creatureSlots, sideFlags } from "../side/plan";
 import { grantRewards, rewardList, type Granted } from "../side/rewards";
 import { runSeed } from "../side/run";
@@ -59,7 +61,8 @@ export class SideDirector {
     this.relic = relicByArea.get(area) ?? NO_RELIC;
     const flags = gameStore.state.flags;
     const seed = runSeed(flags);
-    const creatureObjects = objects.filter((object) => object.type === "creature");
+    // A creature object with a `fixed` property is that creature's own spot (Boruta's stall), never a drawn slot.
+    const creatureObjects = objects.filter((object) => object.type === "creature" && !object.properties.fixed);
     const plan = creatureSlots(seed, mapKey, creatureObjects.map((object) => object.name), creatures);
     this.creatureKeys = [...plan.values()].map((creature) => creature.key);
     for (const object of creatureObjects) {
@@ -69,6 +72,17 @@ export class SideDirector {
       const sprite = scene.add.sprite(x, y, sheetKey(creature.sprite.sheet), creature.sprite.frame).setDepth(95);
       animateIdle(scene, sprite, creature.sprite, 600);
       // A faint shimmer marks it as something to talk to, not something to fight.
+      scene.tweens.add({ targets: sprite, alpha: { from: 1, to: 0.65 }, duration: 1400, yoyo: true, repeat: -1 });
+      this.placed.push({ kind: "creature", creature, sprite });
+    }
+    for (const object of objects.filter((candidate) => candidate.type === "creature" && candidate.properties.fixed)) {
+      const area = mapArea(mapKey);
+      const creature = creatures.find((candidate) => candidate.id === object.properties.fixed && candidate.area === area && candidate.maps.includes(mapKey));
+      // A haggling creature waits until its haggles exist (content/area<N>/haggles.json).
+      if (!creature || flags[sideFlags.creature(creature.key)] || (creature.duel === "haggle" && duelHaggles(creature).length === 0)) continue;
+      const { x, y } = objectCentre(object);
+      const sprite = scene.add.sprite(x, y, sheetKey(creature.sprite.sheet), creature.sprite.frame).setDepth(95);
+      animateIdle(scene, sprite, creature.sprite, 600);
       scene.tweens.add({ targets: sprite, alpha: { from: 1, to: 0.65 }, duration: 1400, yoyo: true, repeat: -1 });
       this.placed.push({ kind: "creature", creature, sprite });
     }
@@ -98,7 +112,10 @@ export class SideDirector {
       .filter(({ placed, distance }) => distance <= REACH && this.visible(placed))
       .sort((a, b) => a.distance - b.distance)[0];
     if (near) {
-      if (near.placed.kind === "creature") this.duel(near.placed);
+      if (near.placed.kind === "creature") {
+        if (near.placed.creature.duel === "haggle") this.haggleDuel(near.placed);
+        else this.duel(near.placed);
+      }
       else if (near.placed.kind === "chest") this.openChest(near.placed);
       else this.relicStage(near.placed);
       return true;
@@ -154,6 +171,37 @@ export class SideDirector {
         this.notice(worldContent.side.creatureGone.replace("{name}", creature.name));
       },
     });
+  }
+
+  /** Boruta: the duel is a haggle (one of his duel haggles, drawn per run), won at or below its target. No money changes hands. */
+  private haggleDuel(placed: Extract<Placed, { kind: "creature" }>): void {
+    const { creature, sprite } = placed;
+    const haggle = pickHaggle(runSeed(gameStore.state.flags), creature.key, duelHaggles(creature));
+    if (!haggle) return;
+    const data: HaggleData = {
+      haggle,
+      name: creature.name,
+      portrait: creature.sprite,
+      intro: creature.intro,
+      won: creature.win,
+      lost: creature.lose,
+      mode: "duel",
+      returnTo: SceneKey.World,
+      onWin: () => {
+        let granted: Granted | undefined;
+        gameStore.update((draft) => {
+          draft.flags[sideFlags.creature(creature.key)] = true;
+          granted = grantRewards(draft, creature.reward);
+        });
+        return granted && this.trialReward(granted);
+      },
+      onDone: (result) => {
+        if (!result.good) return;
+        this.scene.tweens.add({ targets: sprite, alpha: 0, duration: 700, onComplete: () => sprite.destroy() });
+        this.notice(worldContent.side.creatureGone.replace("{name}", creature.name));
+      },
+    };
+    this.scene.scene.launch(SceneKey.Haggle, data);
   }
 
   // ---- chests -------------------------------------------------------------------

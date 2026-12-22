@@ -1,5 +1,6 @@
 import { SchoolScene } from "./scenes/SchoolScene";
 import { TrialScene, type TrialData } from "./scenes/TrialScene";
+import { HaggleScene } from "./scenes/HaggleScene";
 import { RelicRevealScene } from "./scenes/RelicRevealScene";
 import { WordQuizScene } from "./scenes/WordQuizScene";
 import { schoolContent } from "./side/school";
@@ -415,6 +416,7 @@ const gameInstance = new Phaser.Game({
     QuestLogScene,
     HelpScene,
     TrialScene,
+    HaggleScene,
     RelicRevealScene,
     WordQuizScene,
     SchoolScene,

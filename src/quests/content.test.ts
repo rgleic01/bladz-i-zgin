@@ -4,8 +4,11 @@ import questsJson from "../../content/area1/quests.json";
 import a2NpcsJson from "../../content/area2/npcs.json";
 import a2QuestsJson from "../../content/area2/quests.json";
 import { itemById } from "../battle/content";
+import { haggleById } from "../side/content";
 import { mergeQuestFiles, questById, resolveStep, validateQuestContent, variantCount, type ListenStep, type Quest } from "./content";
 
+const allNpcFiles = import.meta.glob<never>("../../content/area*/npcs.json", { eager: true, import: "default" });
+const allQuestFiles = import.meta.glob<never>("../../content/area*/quests.json", { eager: true, import: "default" });
 const mapFiles = import.meta.glob<string>("../../content/maps/*.tmj", { eager: true, query: "?raw", import: "default" });
 const mapKeys = new Set(Object.keys(mapFiles).map((path) => path.replace(/^.*\/|\.tmj$/g, "")));
 
@@ -20,9 +23,20 @@ describe("content/area1 quests and NPCs", () => {
     expect(problems).toEqual([]);
   });
 
-  it("has no broken references in all areas together (ids unique across areas, maps exist)", () => {
-    const { npcsFile, questsFile } = mergeQuestFiles([npcsJson as never, a2NpcsJson as never], [questsJson as never, a2QuestsJson as never]);
-    expect(validateQuestContent(npcsFile, questsFile, (id) => itemById.has(id), (key) => mapKeys.has(key))).toEqual([]);
+  it("has no broken references in all areas together (ids unique across areas, maps and haggles exist)", () => {
+    const byArea = <T>(files: Record<string, T>) => Object.entries(files).sort(([x], [y]) => Number(/area(\d+)/.exec(x)?.[1]) - Number(/area(\d+)/.exec(y)?.[1])).map(([, file]) => file);
+    const { npcsFile, questsFile } = mergeQuestFiles(byArea(allNpcFiles), byArea(allQuestFiles));
+    expect(npcsFile.npcs.length).toBeGreaterThanOrEqual([npcsJson, a2NpcsJson].reduce((sum, file) => sum + file.npcs.length, 0));
+    expect(questsFile.quests.length).toBeGreaterThanOrEqual(questsJson.quests.length + a2QuestsJson.quests.length);
+    expect(validateQuestContent(npcsFile, questsFile, (id) => itemById.has(id), (key) => mapKeys.has(key), (id) => haggleById.has(id))).toEqual([]);
+  });
+
+  it("checks haggle steps", () => {
+    const npcs = { voices: { man: "m" }, npcs: [{ id: "kupiec", name: "K", sprite: { sheet: "s", frame: 0 }, voice: "man", map: "village", ambient: [], states: [] }] };
+    const step = (haggles: string[]) => ({ id: "h", kind: "haggle", npc: "kupiec", haggles });
+    const quest = (steps: unknown[]) => ({ id: "q", title: "Q", titleEn: "Q", giver: "kupiec", summary: "", requires: { quests: [], flags: [] }, steps, rewards: {} });
+    const problems = validateQuestContent(npcs as never, { quests: [quest([step([]), { ...step(["nope"]), id: "h2" }, { ...step(["ok"]), id: "h3" }])] } as never, () => true, () => true, (id) => id === "ok");
+    expect(problems).toEqual(["quest q step h: needs haggles (haggles.json ids)", 'quest q step h2: unknown haggle "nope"']);
   });
 
   it("checks dictation and choice steps", () => {
