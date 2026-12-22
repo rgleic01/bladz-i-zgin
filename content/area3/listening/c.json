@@ -1,0 +1,2668 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 3 listening bank C (B2−), 60 items, same shape as banks A and B: 7 gist, 7 detail, 6 heard, 5 response, 5 gap, 4 notSaid, 5 who, 3 tone, 4 sequence, 4 dictation, 5 crier, 5 number. Difficulty 15 × 1, 30 × 2, 15 × 3. 15 overheard items. Ids continue bank B's numbering (gist-015…, number-011…).",
+    "As the brief asks, it leans on the town's darker side: the court (oaths, witnesses pressed to change Wednesday into Thursday, a verdict decided in advance, paid testimony), the jail (under the town hall, six cells, bread and water once a day, bail, confiscated belongings, prison slang), the accusation (the midwife's neighbours for and against her, punishments for helping prisoners escape).",
+    "Seeds for Round 7, all free to keep or drop: the jail under the town hall (gist-015); five prisoners now (detail-018); the clerk bending Wednesday into Thursday (gist-020, who-015); a trial order of charge → witnesses → the accused (sequence-010); the old woman in the third cell singing a lullaby and saying names (notSaid-012); the wójt's new rope (tone-009).",
+    "Hanka is never named; the old-woman voice speaks as her in notSaid-010, tone-008 and number-013."
+  ],
+  "items": [
+    {
+      "id": "a3-l-gist-015",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Do lochu wchodzi się przez ratusz, schodami w dół. Bez klucza strażnika nikt tam nie zejdzie.",
+          "en": "You get into the jail through the town hall, down the stairs. Without the guard's key nobody goes down there."
+        }
+      ],
+      "question": "Gdzie jest loch?",
+      "options": [
+        "Pod ratuszem.",
+        "Za murami miasta.",
+        "Pod kościołem.",
+        "W wieży przy bramie."
+      ],
+      "answer": "Pod ratuszem.",
+      "explanation": "„Do lochu wchodzi się przez ratusz, schodami w dół”: the jail is under the town hall.",
+      "keyPhrase": "schodami w dół",
+      "glossary": [
+        {
+          "form": "lochu",
+          "base": "loch",
+          "english": "dungeon, jail"
+        },
+        {
+          "form": "schodami",
+          "base": "schody",
+          "english": "stairs"
+        },
+        {
+          "form": "w dół",
+          "base": "w dół",
+          "english": "down"
+        },
+        {
+          "form": "zejdzie",
+          "base": "schodzić / zejść",
+          "english": "to go down"
+        }
+      ],
+      "tags": [
+        "jail",
+        "town"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Puts the jail under the town hall; change if the loch map places it elsewhere."
+    },
+    {
+      "id": "a3-l-gist-016",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Słyszałeś? Zamknęli akuszerkę z puszczy. Mówią, że to ona sprowadziła mgłę.",
+          "en": "Have you heard? They've locked up the midwife from the forest. They say she brought the mist."
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Ona? Przecież przyjmowała na świat połowę dzieci w tej dolinie. Moje też.",
+          "en": "Her? She delivered half the children in this valley. Mine too."
+        }
+      ],
+      "question": "Co myśli mężczyzna o oskarżeniu?",
+      "options": [
+        "Nie wierzy w nie, bo zna akuszerkę.",
+        "Uważa, że akuszerka jest winna.",
+        "Boi się, że jego dzieci zachorują.",
+        "Cieszy się, że ją zamknęli."
+      ],
+      "answer": "Nie wierzy w nie, bo zna akuszerkę.",
+      "explanation": "„Ona? … Moje też”: he knows her as the midwife who delivered his own children and doesn't believe she brought the mist.",
+      "keyPhrase": "Moje też",
+      "glossary": [
+        {
+          "form": "Zamknęli",
+          "base": "zamykać / zamknąć",
+          "english": "to lock up"
+        },
+        {
+          "form": "sprowadziła",
+          "base": "sprowadzać / sprowadzić",
+          "english": "to bring (on)"
+        },
+        {
+          "form": "przyjmowała na świat",
+          "base": "przyjmować / przyjąć na świat",
+          "english": "to deliver (babies)"
+        }
+      ],
+      "tags": [
+        "court",
+        "rumour",
+        "family"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-017",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "W lochu jest zimno i mokro nawet latem. Kto tam posiedzi tydzień, wychodzi z kaszlem, a kto miesiąc, ten często nie wychodzi wcale.",
+          "en": "The jail is cold and wet even in summer. Whoever sits there a week comes out with a cough, and whoever sits a month often doesn't come out at all."
+        }
+      ],
+      "question": "Co mówi stary człowiek o lochu?",
+      "options": [
+        "Że w lochu można stracić zdrowie, a nawet życie.",
+        "Że w lochu jest ciepło tylko latem.",
+        "Że z lochu łatwo uciec.",
+        "Że w lochu siedzi się najwyżej tydzień."
+      ],
+      "answer": "Że w lochu można stracić zdrowie, a nawet życie.",
+      "explanation": "A week brings a cough, a month „często nie wychodzi wcale”: the jail can kill.",
+      "keyPhrase": "często nie wychodzi wcale",
+      "glossary": [
+        {
+          "form": "posiedzi",
+          "base": "posiedzieć",
+          "english": "to sit (for a while)"
+        },
+        {
+          "form": "kaszlem",
+          "base": "kaszel",
+          "english": "cough"
+        },
+        {
+          "form": "wcale",
+          "base": "wcale",
+          "english": "at all"
+        }
+      ],
+      "tags": [
+        "jail",
+        "health"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-018",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Nie możesz jej odwiedzić. Rozkaz wójta.",
+          "en": "You can't visit her. The wójt's orders."
+        },
+        {
+          "voice": "man",
+          "text": "Chcę jej tylko dać chleb i koc. Przecież to stara kobieta.",
+          "en": "I only want to give her bread and a blanket. She's an old woman, for heaven's sake."
+        },
+        {
+          "voice": "guard",
+          "text": "Zostaw u mnie. Przekażę. Ale nikomu ani słowa.",
+          "en": "Leave them with me. I'll pass them on. But not a word to anyone."
+        }
+      ],
+      "question": "Co w końcu robi strażnik?",
+      "options": [
+        "Po cichu pomaga i obiecuje dać jej te rzeczy.",
+        "Wpuszcza mężczyznę do lochu.",
+        "Zabiera chleb dla siebie.",
+        "Wyrzuca mężczyznę z ratusza."
+      ],
+      "answer": "Po cichu pomaga i obiecuje dać jej te rzeczy.",
+      "explanation": "He refuses the visit, then quietly takes the bread and blanket: „Przekażę. Ale nikomu ani słowa.”",
+      "keyPhrase": "Zostaw u mnie. Przekażę",
+      "glossary": [
+        {
+          "form": "odwiedzić",
+          "base": "odwiedzać / odwiedzić",
+          "english": "to visit"
+        },
+        {
+          "form": "Rozkaz",
+          "base": "rozkaz",
+          "english": "order"
+        },
+        {
+          "form": "koc",
+          "base": "koc",
+          "english": "blanket"
+        },
+        {
+          "form": "Przekażę",
+          "base": "przekazywać / przekazać",
+          "english": "to pass on"
+        },
+        {
+          "form": "ani słowa",
+          "base": "ani słowa",
+          "english": "not a word"
+        }
+      ],
+      "tags": [
+        "jail",
+        "town"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-019",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Sąd w Kruczynie nie szuka prawdy, tylko winnego. Kiedy winny już siedzi, wszyscy śpią spokojnie, nawet jeśli mgła dalej podchodzi pod mury.",
+          "en": "The court in Kruczyn doesn't look for the truth, only for someone guilty. Once the guilty one is locked up, everyone sleeps soundly, even if the mist keeps creeping up to the walls."
+        }
+      ],
+      "question": "What is the speaker's view of the court?",
+      "options": [
+        "It wants someone to blame, not the truth",
+        "It is too slow to find the guilty",
+        "It only ever judges strangers",
+        "It protects the town from the mist"
+      ],
+      "answer": "It wants someone to blame, not the truth",
+      "explanation": "„Nie szuka prawdy, tylko winnego”: the court wants someone to blame, and the town is calmed even though nothing changes.",
+      "keyPhrase": "nie szuka prawdy, tylko winnego",
+      "glossary": [
+        {
+          "form": "winnego",
+          "base": "winny",
+          "english": "guilty (person)"
+        },
+        {
+          "form": "spokojnie",
+          "base": "spokojnie",
+          "english": "peacefully, soundly"
+        }
+      ],
+      "tags": [
+        "court",
+        "town"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gist-020",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Mówiłam pisarzowi, że widziałam ją w środę, a on zapisał czwartek. Poprawiłam go, a on na to, że czwartek lepiej pasuje.",
+          "en": "I told the clerk I saw her on Wednesday, and he wrote down Thursday. I corrected him, and he said Thursday fits better."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Lepiej pasuje? Do czego? Chyba do tego, co już postanowili.",
+          "en": "Fits better? Fits what? What they've already decided, I suppose."
+        }
+      ],
+      "question": "What do the women suspect?",
+      "options": [
+        "The clerk is bending the testimony to fit a verdict already decided",
+        "The clerk is careless with dates",
+        "The witness can't remember the day",
+        "The trial has been moved to Thursday"
+      ],
+      "answer": "The clerk is bending the testimony to fit a verdict already decided",
+      "explanation": "The clerk changes Wednesday to Thursday because it „lepiej pasuje”, and the old woman concludes it fits „to, co już postanowili”: the record is bent to fit a verdict.",
+      "keyPhrase": "czwartek lepiej pasuje",
+      "glossary": [
+        {
+          "form": "pisarzowi",
+          "base": "pisarz",
+          "english": "clerk"
+        },
+        {
+          "form": "zapisał",
+          "base": "zapisywać / zapisać",
+          "english": "to write down"
+        },
+        {
+          "form": "Poprawiłam",
+          "base": "poprawiać / poprawić",
+          "english": "to correct"
+        },
+        {
+          "form": "pasuje",
+          "base": "pasować",
+          "english": "to fit"
+        },
+        {
+          "form": "postanowili",
+          "base": "postanawiać / postanowić",
+          "english": "to decide"
+        }
+      ],
+      "tags": [
+        "court",
+        "rumour"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Matches the sermon (one witness said Wednesday) and the charge sheet's Thursday night. Material for the Round 7 testimony."
+    },
+    {
+      "id": "a3-l-gist-021",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Za uwolnienie więźnia grozi szubienica. Za pomoc w ucieczce: chłosta i wygnanie z miasta. Tak stoi w prawie miejskim.",
+          "en": "Freeing a prisoner means the gallows. Helping one escape: the lash and banishment from the town. That's what the town law says."
+        },
+        {
+          "voice": "man-gruff",
+          "text": "A jeśli pomoże ktoś z rady?",
+          "en": "And if someone from the council helps?"
+        },
+        {
+          "voice": "man",
+          "text": "To pewnie prawo nagle się zmieni.",
+          "en": "Then I expect the law will suddenly change."
+        }
+      ],
+      "question": "O czym rozmawiają mężczyźni?",
+      "options": [
+        "O karach za pomoc więźniom.",
+        "O tym, jak uciec z lochu.",
+        "O nowym wójcie.",
+        "O cenach na targu."
+      ],
+      "answer": "O karach za pomoc więźniom.",
+      "explanation": "He lists the punishments for helping prisoners, then jokes that for a councillor „prawo nagle się zmieni”.",
+      "keyPhrase": "Tak stoi w prawie miejskim",
+      "glossary": [
+        {
+          "form": "uwolnienie",
+          "base": "uwolnienie",
+          "english": "freeing, release"
+        },
+        {
+          "form": "więźnia",
+          "base": "więzień",
+          "english": "prisoner"
+        },
+        {
+          "form": "grozi",
+          "base": "grozić",
+          "english": "to threaten, carry (a penalty)"
+        },
+        {
+          "form": "chłosta",
+          "base": "chłosta",
+          "english": "flogging"
+        },
+        {
+          "form": "wygnanie",
+          "base": "wygnanie",
+          "english": "banishment"
+        }
+      ],
+      "tags": [
+        "court",
+        "jail"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-015",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Więźniowie dostają chleb i wodę raz dziennie, wieczorem.",
+          "en": "The prisoners get bread and water once a day, in the evening."
+        }
+      ],
+      "question": "Kiedy więźniowie dostają jedzenie?",
+      "options": [
+        "Wieczorem.",
+        "Rano.",
+        "Dwa razy dziennie.",
+        "W południe."
+      ],
+      "answer": "Wieczorem.",
+      "explanation": "„Raz dziennie, wieczorem.”",
+      "keyPhrase": "raz dziennie, wieczorem",
+      "glossary": [
+        {
+          "form": "Więźniowie",
+          "base": "więzień",
+          "english": "prisoner"
+        },
+        {
+          "form": "raz dziennie",
+          "base": "raz dziennie",
+          "english": "once a day"
+        }
+      ],
+      "tags": [
+        "jail",
+        "food"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-016",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Mój brat siedzi w lochu, bo nie zapłacił długu. Wyjdzie, kiedy zapłacimy dwadzieścia groszy.",
+          "en": "My brother is in the jail because he didn't pay a debt. He'll come out when we pay twenty grosze."
+        }
+      ],
+      "question": "Dlaczego brat jest w lochu?",
+      "options": [
+        "Bo nie zapłacił długu.",
+        "Bo ukradł dwadzieścia groszy.",
+        "Bo pobił strażnika.",
+        "Bo jest obcy."
+      ],
+      "answer": "Bo nie zapłacił długu.",
+      "explanation": "„Bo nie zapłacił długu.” The twenty grosze is what frees him.",
+      "keyPhrase": "nie zapłacił długu",
+      "glossary": [
+        {
+          "form": "długu",
+          "base": "dług",
+          "english": "debt"
+        },
+        {
+          "form": "Wyjdzie",
+          "base": "wychodzić / wyjść",
+          "english": "to come out"
+        }
+      ],
+      "tags": [
+        "jail",
+        "family",
+        "prices"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-017",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Sąd jest w ratuszu, na pierwszym piętrze. Na dole siedzi pisarz.",
+          "en": "The court is in the town hall, on the first floor. The clerk sits downstairs."
+        }
+      ],
+      "question": "Gdzie jest sąd?",
+      "options": [
+        "Na pierwszym piętrze ratusza.",
+        "Na dole w ratuszu.",
+        "W kościele.",
+        "W lochu."
+      ],
+      "answer": "Na pierwszym piętrze ratusza.",
+      "explanation": "„Na pierwszym piętrze.” Downstairs is the clerk.",
+      "keyPhrase": "na pierwszym piętrze",
+      "glossary": [
+        {
+          "form": "piętrze",
+          "base": "piętro",
+          "english": "floor, storey"
+        },
+        {
+          "form": "Na dole",
+          "base": "na dole",
+          "english": "downstairs"
+        }
+      ],
+      "tags": [
+        "court",
+        "town"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-018",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Ile osób jest teraz w lochu?",
+          "en": "How many people are in the jail now?"
+        },
+        {
+          "voice": "guard",
+          "text": "Czterech mężczyzn i jedna stara kobieta. Wczoraj było sześć osób, ale jednego wypuścili rano.",
+          "en": "Four men and one old woman. Yesterday there were six, but they let one out this morning."
+        }
+      ],
+      "question": "Ile osób jest teraz w lochu?",
+      "options": [
+        "Pięć.",
+        "Cztery.",
+        "Sześć.",
+        "Jedna."
+      ],
+      "answer": "Pięć.",
+      "explanation": "Four men and one woman: five now. Six was yesterday.",
+      "keyPhrase": "Czterech mężczyzn i jedna stara kobieta",
+      "glossary": [
+        {
+          "form": "wypuścili",
+          "base": "wypuszczać / wypuścić",
+          "english": "to let out, release"
+        }
+      ],
+      "tags": [
+        "jail",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Five prisoners including Hanka; Round 7 can keep or change the number."
+    },
+    {
+      "id": "a3-l-detail-019",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Do sądu wolno przyjść każdemu, ale mówić mogą tylko świadkowie. Kto będzie krzyczał z ławki, tego wyprowadzą.",
+          "en": "Anyone may come to the court, but only witnesses may speak. Whoever shouts from the benches will be taken out."
+        }
+      ],
+      "question": "Kto może mówić w sądzie?",
+      "options": [
+        "Tylko świadkowie.",
+        "Każdy, kto przyjdzie.",
+        "Każdy, kto siedzi w ławce.",
+        "Tylko strażnicy."
+      ],
+      "answer": "Tylko świadkowie.",
+      "explanation": "„Mówić mogą tylko świadkowie.” Anyone may come, but not speak.",
+      "keyPhrase": "mówić mogą tylko świadkowie",
+      "glossary": [
+        {
+          "form": "świadkowie",
+          "base": "świadek",
+          "english": "witness"
+        },
+        {
+          "form": "ławki",
+          "base": "ławka",
+          "english": "bench"
+        },
+        {
+          "form": "wyprowadzą",
+          "base": "wyprowadzać / wyprowadzić",
+          "english": "to lead out"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-020",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Za kradzież kury dostał trzy dni w lochu, a za kradzież konia rok.",
+          "en": "For stealing a hen he got three days in the jail, and for stealing a horse a year."
+        },
+        {
+          "voice": "woman",
+          "text": "A za kradzież słoja z piwnicy cechu?",
+          "en": "And for stealing a jar from the guild's cellar?"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Za to? Za to nikt jeszcze nie odpowiadał. Nikt nie był taki głupi.",
+          "en": "For that? Nobody has ever answered for that. Nobody's been that stupid."
+        }
+      ],
+      "question": "Dlaczego nikt jeszcze nie odpowiadał za kradzież słoja?",
+      "options": [
+        "Bo nikt nie odważył się go ukraść.",
+        "Bo słoje są tanie.",
+        "Bo cech nie mówi o kradzieżach.",
+        "Bo złodzieja nigdy nie złapano."
+      ],
+      "answer": "Bo nikt nie odważył się go ukraść.",
+      "explanation": "„Nikt nie był taki głupi”: nobody has ever dared to steal a jar.",
+      "keyPhrase": "Nikt nie był taki głupi",
+      "glossary": [
+        {
+          "form": "kradzież",
+          "base": "kradzież",
+          "english": "theft"
+        },
+        {
+          "form": "odpowiadał",
+          "base": "odpowiadać (za)",
+          "english": "to answer (for)"
+        },
+        {
+          "form": "głupi",
+          "base": "głupi",
+          "english": "stupid"
+        }
+      ],
+      "tags": [
+        "jail",
+        "guild"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-detail-021",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Rozprawa zaczyna się za kwadrans dziewiąta. Najpierw pisarz czyta oskarżenie, to trwa z pół godziny.",
+          "en": "The hearing begins at a quarter to nine. First the clerk reads the charge, that takes about half an hour."
+        },
+        {
+          "voice": "man",
+          "text": "Potem mówią świadkowie, każdy po kwadransie, a jest ich trzech.",
+          "en": "Then the witnesses speak, a quarter of an hour each, and there are three of them."
+        }
+      ],
+      "question": "Roughly when will the last witness finish?",
+      "options": [
+        "Around ten o'clock",
+        "Around half past nine",
+        "Around a quarter to ten",
+        "Around a quarter past ten"
+      ],
+      "answer": "Around ten o'clock",
+      "explanation": "8:45 plus half an hour is 9:15; three witnesses „każdy po kwadransie” add 45 minutes: about ten.",
+      "keyPhrase": "każdy po kwadransie",
+      "glossary": [
+        {
+          "form": "Rozprawa",
+          "base": "rozprawa",
+          "english": "hearing, trial"
+        },
+        {
+          "form": "oskarżenie",
+          "base": "oskarżenie",
+          "english": "charge, indictment"
+        },
+        {
+          "form": "z pół godziny",
+          "base": "z pół godziny",
+          "english": "about half an hour"
+        },
+        {
+          "form": "po kwadransie",
+          "base": "po kwadransie",
+          "english": "a quarter of an hour each"
+        }
+      ],
+      "tags": [
+        "court",
+        "time",
+        "numbers"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-013",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Klucz od celi mam zawsze przy pasie.",
+          "en": "I always keep the cell key on my belt."
+        }
+      ],
+      "options": [
+        "pasie",
+        "psie",
+        "piasku",
+        "pasku"
+      ],
+      "answer": "pasie",
+      "explanation": "„Przy pasie” (pas, belt). Psie is a dog, piasku sand, pasku a smaller belt.",
+      "keyPhrase": "przy pasie",
+      "glossary": [
+        {
+          "form": "celi",
+          "base": "cela",
+          "english": "cell"
+        },
+        {
+          "form": "pasie",
+          "base": "pas",
+          "english": "belt"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-014",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Sędzia ma siwą brodę i czarny płaszcz.",
+          "en": "The judge has a grey beard and a black cloak."
+        }
+      ],
+      "options": [
+        "siwą",
+        "szarą",
+        "długą",
+        "rudą"
+      ],
+      "answer": "siwą",
+      "explanation": "„Siwą brodę”: siwy is grey (of hair). Szarą is grey (of things), długą long, rudą red.",
+      "keyPhrase": "siwą brodę",
+      "glossary": [
+        {
+          "form": "Sędzia",
+          "base": "sędzia",
+          "english": "judge"
+        },
+        {
+          "form": "siwą",
+          "base": "siwy",
+          "english": "grey (hair)"
+        },
+        {
+          "form": "brodę",
+          "base": "broda",
+          "english": "beard"
+        },
+        {
+          "form": "płaszcz",
+          "base": "płaszcz",
+          "english": "cloak"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-015",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Strażnik zszedł do lochu i zamknął za sobą kratę.",
+          "en": "The guard went down to the jail and shut the grille behind him."
+        }
+      ],
+      "options": [
+        "zszedł",
+        "wszedł",
+        "odszedł",
+        "przeszedł"
+      ],
+      "answer": "zszedł",
+      "explanation": "„Zszedł do lochu”: z(e)- = down. Wszedł went in, odszedł went away, przeszedł went across.",
+      "keyPhrase": "zszedł do lochu",
+      "glossary": [
+        {
+          "form": "zszedł",
+          "base": "schodzić / zejść",
+          "english": "to go down"
+        },
+        {
+          "form": "kratę",
+          "base": "krata",
+          "english": "grille, bars"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-016",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Trzech świadków przysięgło, że ją widzieli.",
+          "en": "Three witnesses swore they had seen her."
+        }
+      ],
+      "options": [
+        "trzech",
+        "trzej",
+        "troje",
+        "trzy"
+      ],
+      "answer": "trzech",
+      "explanation": "„Trzech świadków przysięgło”: the virile numeral trzech with the genitive and a singular verb. Trzej would need „trzej świadkowie przysięgli”.",
+      "keyPhrase": "Trzech świadków przysięgło",
+      "glossary": [
+        {
+          "form": "świadków",
+          "base": "świadek",
+          "english": "witness"
+        },
+        {
+          "form": "przysięgło",
+          "base": "przysięgać / przysiąc",
+          "english": "to swear"
+        },
+        {
+          "form": "widzieli",
+          "base": "widzieć",
+          "english": "to see"
+        }
+      ],
+      "tags": [
+        "court",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-017",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Obcego przyprowadzili do ratusza o świcie.",
+          "en": "They brought the stranger to the town hall at dawn."
+        }
+      ],
+      "options": [
+        "przyprowadzili",
+        "przywieźli",
+        "wyprowadzili",
+        "odprowadzili"
+      ],
+      "answer": "przyprowadzili",
+      "explanation": "„Przyprowadzili”: przy- = towards here, leading someone on foot. Przywieźli is by cart, wyprowadzili led out, odprowadzili escorted away.",
+      "keyPhrase": "przyprowadzili do ratusza",
+      "glossary": [
+        {
+          "form": "Obcego",
+          "base": "obcy",
+          "english": "stranger"
+        },
+        {
+          "form": "przyprowadzili",
+          "base": "przyprowadzać / przyprowadzić",
+          "english": "to bring (leading)"
+        }
+      ],
+      "tags": [
+        "town",
+        "jail"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-heard-018",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Wyrok zapadnie piętnastego, w czwartek po południu.",
+          "en": "The verdict will be given on the fifteenth, on Thursday afternoon."
+        }
+      ],
+      "options": [
+        "piętnastego",
+        "piątego",
+        "szesnastego",
+        "pięćdziesiątego"
+      ],
+      "answer": "piętnastego",
+      "explanation": "„Piętnastego” (the 15th). Piątego is the 5th, szesnastego the 16th, pięćdziesiątego the 50th.",
+      "keyPhrase": "zapadnie piętnastego",
+      "glossary": [
+        {
+          "form": "Wyrok",
+          "base": "wyrok",
+          "english": "verdict, sentence"
+        },
+        {
+          "form": "zapadnie",
+          "base": "zapadać / zapaść",
+          "english": "to be reached (of a verdict)"
+        }
+      ],
+      "tags": [
+        "court",
+        "time",
+        "numbers"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-011",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Skąd jesteś?",
+          "en": "Where are you from?"
+        }
+      ],
+      "options": [
+        "Z daleka, zza bagien.",
+        "Jestem bardzo zmęczony.",
+        "Byłem tu wczoraj.",
+        "A ty skąd jesteś?"
+      ],
+      "answer": "Z daleka, zza bagien.",
+      "explanation": "„Skąd?” asks where from. The others answer other questions or ask back.",
+      "keyPhrase": "Skąd jesteś",
+      "glossary": [
+        {
+          "form": "Skąd",
+          "base": "skąd",
+          "english": "where from"
+        }
+      ],
+      "tags": [
+        "town"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-012",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Masz trochę wody?",
+          "en": "Have you got a little water?"
+        }
+      ],
+      "options": [
+        "Mam, proszę, napij się.",
+        "Ta woda jest zimna.",
+        "Piłem rano.",
+        "A ty masz chleb?"
+      ],
+      "answer": "Mam, proszę, napij się.",
+      "explanation": "She asks for water: give it. The others describe the water, talk about yourself, or ask back.",
+      "keyPhrase": "Masz trochę wody",
+      "glossary": [
+        {
+          "form": "wody",
+          "base": "woda",
+          "english": "water"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-013",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Czego tu szukasz o tej porze?",
+          "en": "What are you doing here at this hour?"
+        }
+      ],
+      "options": [
+        "Przyniosłem jedzenie dla starej kobiety z celi.",
+        "Szukałem cię wczoraj na rynku.",
+        "To dobra pora na spacer.",
+        "A ty co tu robisz?"
+      ],
+      "answer": "Przyniosłem jedzenie dla starej kobiety z celi.",
+      "explanation": "„Czego tu szukasz?” wants your reason for being there. The others are about yesterday, the hour, or turn the question round.",
+      "keyPhrase": "o tej porze",
+      "glossary": [
+        {
+          "form": "o tej porze",
+          "base": "o tej porze",
+          "english": "at this hour"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-014",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Pójdziesz w czwartek do sądu? Ja się boję iść sama.",
+          "en": "Will you go to the court on Thursday? I'm afraid to go alone."
+        }
+      ],
+      "options": [
+        "Pójdę z tobą, nie bój się.",
+        "Byłem w sądzie w zeszłym roku.",
+        "Sąd jest w ratuszu.",
+        "Boisz się sądu?"
+      ],
+      "answer": "Pójdę z tobą, nie bój się.",
+      "explanation": "She's afraid to go alone: offer to go with her. The others don't answer her.",
+      "keyPhrase": "się boję iść sama",
+      "glossary": [
+        {
+          "form": "Pójdziesz",
+          "base": "iść / pójść",
+          "english": "to go"
+        },
+        {
+          "form": "sama",
+          "base": "sam",
+          "english": "alone"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-response-015",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Gdybyś coś wiedział o tej starej, powiedziałbyś nam, prawda?",
+          "en": "If you knew anything about that old woman, you'd tell us, wouldn't you?"
+        }
+      ],
+      "options": [
+        "Oczywiście, ale nic nie wiem.",
+        "Wiedziałbym, gdybyś mi powiedział.",
+        "Ta stara kobieta siedzi w celi.",
+        "A ty byś powiedział?"
+      ],
+      "answer": "Oczywiście, ale nic nie wiem.",
+      "explanation": "A conditional question with „prawda?”: of course, but you don't know anything. The others twist the grammar, state a fact, or ask back.",
+      "keyPhrase": "powiedziałbyś nam, prawda",
+      "glossary": [
+        {
+          "form": "Gdybyś",
+          "base": "gdyby",
+          "english": "if (you)"
+        },
+        {
+          "form": "wiedział",
+          "base": "wiedzieć",
+          "english": "to know"
+        },
+        {
+          "form": "powiedziałbyś",
+          "base": "mówić / powiedzieć",
+          "english": "(you) would tell"
+        }
+      ],
+      "tags": [
+        "court",
+        "jail"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-011",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Loch jest ciemny i zimny.",
+          "en": "The jail is dark and cold."
+        }
+      ],
+      "options": [
+        "ciemny",
+        "ciemna",
+        "ciemne",
+        "ciemno"
+      ],
+      "answer": "ciemny",
+      "gapText": "Loch jest ___ i zimny.",
+      "explanation": "„Loch” is masculine, so ciemny. Ciemna and ciemne are other genders; ciemno is the adverb.",
+      "keyPhrase": "Loch jest ciemny",
+      "glossary": [
+        {
+          "form": "Loch",
+          "base": "loch",
+          "english": "dungeon, jail"
+        },
+        {
+          "form": "ciemny",
+          "base": "ciemny",
+          "english": "dark"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-012",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Wczoraj zamknęliśmy w lochu dwóch złodziei.",
+          "en": "Yesterday we locked two thieves in the jail."
+        }
+      ],
+      "options": [
+        "dwóch",
+        "dwa",
+        "dwie",
+        "dwoma"
+      ],
+      "answer": "dwóch",
+      "gapText": "Wczoraj zamknęliśmy w lochu ___ złodziei.",
+      "explanation": "„Dwóch złodziei”: men, so dwóch with the genitive. Dwa is for things, dwie feminine, dwoma instrumental.",
+      "keyPhrase": "dwóch złodziei",
+      "glossary": [
+        {
+          "form": "zamknęliśmy",
+          "base": "zamykać / zamknąć",
+          "english": "to lock up"
+        },
+        {
+          "form": "złodziei",
+          "base": "złodziej",
+          "english": "thief"
+        }
+      ],
+      "tags": [
+        "jail",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-013",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Świadek wszedł na salę i stanął przed sędzią.",
+          "en": "The witness came into the hall and stood before the judge."
+        }
+      ],
+      "options": [
+        "wszedł",
+        "wyszedł",
+        "zszedł",
+        "odszedł"
+      ],
+      "answer": "wszedł",
+      "gapText": "Świadek ___ na salę i stanął przed sędzią.",
+      "explanation": "„Wszedł na salę”: w- = in. Wyszedł went out, zszedł went down, odszedł went away.",
+      "keyPhrase": "Świadek wszedł na salę",
+      "glossary": [
+        {
+          "form": "Świadek",
+          "base": "świadek",
+          "english": "witness"
+        },
+        {
+          "form": "salę",
+          "base": "sala",
+          "english": "hall, courtroom"
+        },
+        {
+          "form": "stanął",
+          "base": "stawać / stanąć",
+          "english": "to stand, take one's place"
+        },
+        {
+          "form": "sędzią",
+          "base": "sędzia",
+          "english": "judge"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-014",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Kiedyś więźniów trzymano w wieży, a dopiero potem wykopano loch.",
+          "en": "Once prisoners were kept in the tower, and only later was the dungeon dug."
+        }
+      ],
+      "options": [
+        "trzymano",
+        "trzymali",
+        "trzymamy",
+        "trzyma"
+      ],
+      "answer": "trzymano",
+      "gapText": "Kiedyś więźniów ___ w wieży, a dopiero potem wykopano loch.",
+      "explanation": "„Trzymano”: the impersonal past (-no), like „wykopano” later in the line. Trzymali names a 'they'; trzymamy and trzyma are present.",
+      "keyPhrase": "więźniów trzymano w wieży",
+      "glossary": [
+        {
+          "form": "więźniów",
+          "base": "więzień",
+          "english": "prisoner"
+        },
+        {
+          "form": "trzymano",
+          "base": "trzymać",
+          "english": "(they) kept (impersonal)"
+        },
+        {
+          "form": "wieży",
+          "base": "wieża",
+          "english": "tower"
+        },
+        {
+          "form": "wykopano",
+          "base": "wykopywać / wykopać",
+          "english": "(was) dug"
+        }
+      ],
+      "tags": [
+        "jail",
+        "time"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-gap-015",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Gdyby świadkowie mówili prawdę, akuszerka już dawno byłaby wolna.",
+          "en": "If the witnesses told the truth, the midwife would have been free long ago."
+        }
+      ],
+      "options": [
+        "byłaby",
+        "byłby",
+        "będzie",
+        "była"
+      ],
+      "answer": "byłaby",
+      "gapText": "Gdyby świadkowie mówili prawdę, akuszerka już dawno ___ wolna.",
+      "explanation": "„Byłaby”: conditional, feminine (akuszerka). Byłby is masculine, będzie future, była past.",
+      "keyPhrase": "byłaby wolna",
+      "glossary": [
+        {
+          "form": "Gdyby",
+          "base": "gdyby",
+          "english": "if (conditional)"
+        },
+        {
+          "form": "byłaby",
+          "base": "być",
+          "english": "(she) would be"
+        },
+        {
+          "form": "wolna",
+          "base": "wolny",
+          "english": "free"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-notSaid-009",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "W celi jest słoma, wiadro i mały stołek.",
+          "en": "In the cell there's straw, a bucket and a small stool."
+        }
+      ],
+      "options": [
+        "W celi jest słoma.",
+        "W celi jest wiadro.",
+        "W celi jest stołek.",
+        "W celi jest łóżko."
+      ],
+      "answer": "W celi jest łóżko.",
+      "explanation": "Straw, a bucket and a stool. No bed.",
+      "keyPhrase": "słoma, wiadro i mały stołek",
+      "glossary": [
+        {
+          "form": "słoma",
+          "base": "słoma",
+          "english": "straw"
+        },
+        {
+          "form": "wiadro",
+          "base": "wiadro",
+          "english": "bucket"
+        },
+        {
+          "form": "stołek",
+          "base": "stołek",
+          "english": "stool"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-notSaid-010",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Zabrali mi kosz z ziołami, chustę i różaniec. Zostawili tylko ten kubek.",
+          "en": "They took my basket of herbs, my headscarf and my rosary. They left me only this cup."
+        }
+      ],
+      "options": [
+        "Zabrali jej kosz.",
+        "Zabrali jej chustę.",
+        "Zabrali jej różaniec.",
+        "Zabrali jej kubek."
+      ],
+      "answer": "Zabrali jej kubek.",
+      "explanation": "They took the basket, the headscarf and the rosary; the cup is what they left her.",
+      "keyPhrase": "kosz z ziołami, chustę i różaniec",
+      "glossary": [
+        {
+          "form": "Zabrali",
+          "base": "zabierać / zabrać",
+          "english": "to take away"
+        },
+        {
+          "form": "różaniec",
+          "base": "różaniec",
+          "english": "rosary"
+        },
+        {
+          "form": "kubek",
+          "base": "kubek",
+          "english": "cup, mug"
+        }
+      ],
+      "tags": [
+        "jail",
+        "faith"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Confiscation in the jail, before the player's own (Round 7). The speaker could be Hanka; nothing names her."
+    },
+    {
+      "id": "a3-l-notSaid-011",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Na rynku postawili nowy pręgierz. Większy niż stary.",
+          "en": "They've put up a new pillory in the market square. Bigger than the old one."
+        },
+        {
+          "voice": "woman",
+          "text": "I od razu przywiązali do niego piekarza za fałszywą wagę. Ludzie rzucali w niego zgniłymi jajkami.",
+          "en": "And they tied the baker to it straight away for false weights. People threw rotten eggs at him."
+        }
+      ],
+      "options": [
+        "Postawili nowy pręgierz.",
+        "Przywiązali piekarza.",
+        "Ludzie rzucali jajkami.",
+        "Piekarz zapłacił karę."
+      ],
+      "answer": "Piekarz zapłacił karę.",
+      "explanation": "A new pillory, the baker tied to it, rotten eggs. Nobody says he paid a fine.",
+      "keyPhrase": "postawili nowy pręgierz",
+      "glossary": [
+        {
+          "form": "pręgierz",
+          "base": "pręgierz",
+          "english": "pillory"
+        },
+        {
+          "form": "przywiązali",
+          "base": "przywiązywać / przywiązać",
+          "english": "to tie (to)"
+        },
+        {
+          "form": "zgniłymi",
+          "base": "zgniły",
+          "english": "rotten"
+        }
+      ],
+      "tags": [
+        "court",
+        "market"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "The baker Bartosz again (the false-weight complaint in bank B, who-010)."
+    },
+    {
+      "id": "a3-l-notSaid-012",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Stara z trzeciej celi w nocy śpiewała. Cicho, ale całą noc.",
+          "en": "The old woman in the third cell was singing in the night. Quietly, but all night long."
+        },
+        {
+          "voice": "man-deep",
+          "text": "Co śpiewała?",
+          "en": "What was she singing?"
+        },
+        {
+          "voice": "guard",
+          "text": "Chyba kołysankę. I wymieniała imiona, jedno po drugim. Przy niektórych płakała.",
+          "en": "A lullaby, I think. And she was saying names, one after another. At some of them she cried."
+        }
+      ],
+      "options": [
+        "She sang all night",
+        "She sang what sounded like a lullaby",
+        "She said names one after another",
+        "She called the guard by his name"
+      ],
+      "answer": "She called the guard by his name",
+      "explanation": "She sang all night, a lullaby, and said names one by one. Nothing says she called the guard by name.",
+      "keyPhrase": "Stara z trzeciej celi w nocy śpiewała",
+      "glossary": [
+        {
+          "form": "kołysankę",
+          "base": "kołysanka",
+          "english": "lullaby"
+        },
+        {
+          "form": "wymieniała",
+          "base": "wymieniać",
+          "english": "to list, name"
+        },
+        {
+          "form": "jedno po drugim",
+          "base": "jedno po drugim",
+          "english": "one after another"
+        },
+        {
+          "form": "płakała",
+          "base": "płakać",
+          "english": "to cry"
+        }
+      ],
+      "tags": [
+        "jail",
+        "feelings"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Echo of the charge sheet (she prays for the children she delivered) and the Pamięć I lullaby. Not the same song, just a lullaby."
+    },
+    {
+      "id": "a3-l-who-011",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Otwierać! Straż miejska! Mamy rozkaz przeszukać ten dom!",
+          "en": "Open up! Town watch! We have orders to search this house!"
+        },
+        {
+          "voice": "woman",
+          "text": "Nie ma tu nikogo! Jestem sama z dziećmi!",
+          "en": "There's nobody here! I'm alone with the children!"
+        }
+      ],
+      "question": "Kto mówi pierwszy?",
+      "options": [
+        "Strażnik, który chce wejść do domu.",
+        "Złodziej, który chce coś ukraść.",
+        "Sąsiad, który prosi o pomoc.",
+        "Właściciel domu."
+      ],
+      "answer": "Strażnik, który chce wejść do domu.",
+      "explanation": "„Straż miejska! Mamy rozkaz przeszukać ten dom”: a guard who wants to get in.",
+      "keyPhrase": "Straż miejska",
+      "glossary": [
+        {
+          "form": "Otwierać",
+          "base": "otwierać",
+          "english": "open up! (order)"
+        },
+        {
+          "form": "przeszukać",
+          "base": "przeszukiwać / przeszukać",
+          "english": "to search"
+        }
+      ],
+      "tags": [
+        "town",
+        "jail"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-who-012",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Chłopcze, przynieś mi trochę ciepłej wody. Kości mnie bolą od tej wilgoci.",
+          "en": "Lad, bring me a little warm water. My bones ache from this damp."
+        },
+        {
+          "voice": "guard",
+          "text": "Nie jestem twoim chłopcem, babko. A wody dostaniesz wieczorem, jak wszyscy.",
+          "en": "I'm not your lad, granny. And you'll get water in the evening, like everyone else."
+        }
+      ],
+      "question": "Gdzie jest starsza kobieta?",
+      "options": [
+        "W lochu, jako więźniarka.",
+        "W domu, z synem.",
+        "W karczmie, przy ogniu.",
+        "W kościele, na modlitwie."
+      ],
+      "answer": "W lochu, jako więźniarka.",
+      "explanation": "Damp, a guard, and water „wieczorem, jak wszyscy”, like the other prisoners: she's in the jail.",
+      "keyPhrase": "wody dostaniesz wieczorem, jak wszyscy",
+      "glossary": [
+        {
+          "form": "Chłopcze",
+          "base": "chłopiec",
+          "english": "lad, boy"
+        },
+        {
+          "form": "Kości",
+          "base": "kość",
+          "english": "bone"
+        },
+        {
+          "form": "wilgoci",
+          "base": "wilgoć",
+          "english": "damp"
+        },
+        {
+          "form": "babko",
+          "base": "babka",
+          "english": "granny"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-who-013",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Przysięgasz mówić prawdę, całą prawdę i tylko prawdę?",
+          "en": "Do you swear to tell the truth, the whole truth and nothing but the truth?"
+        },
+        {
+          "voice": "man",
+          "text": "Przysięgam. Widziałem ją przy szubienicy. Tak mi się przynajmniej wydaje.",
+          "en": "I swear. I saw her by the gallows. At least, I think so."
+        }
+      ],
+      "question": "Kim jest drugi mężczyzna?",
+      "options": [
+        "Świadkiem, który nie jest pewny tego, co widział.",
+        "Sędzią, który ogłasza wyrok.",
+        "Oskarżonym, który się broni.",
+        "Strażnikiem, który pilnuje szubienicy."
+      ],
+      "answer": "Świadkiem, który nie jest pewny tego, co widział.",
+      "explanation": "He takes the oath and testifies, then adds „tak mi się przynajmniej wydaje”: a witness who isn't sure.",
+      "keyPhrase": "Tak mi się przynajmniej wydaje",
+      "glossary": [
+        {
+          "form": "Przysięgasz",
+          "base": "przysięgać / przysiąc",
+          "english": "to swear"
+        },
+        {
+          "form": "szubienicy",
+          "base": "szubienica",
+          "english": "gallows"
+        },
+        {
+          "form": "przynajmniej",
+          "base": "przynajmniej",
+          "english": "at least"
+        },
+        {
+          "form": "wydaje",
+          "base": "wydawać się",
+          "english": "to seem"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-who-014",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Hej, nowy. Za co cię wsadzili?",
+          "en": "Hey, new boy. What did they put you in for?"
+        },
+        {
+          "voice": "man",
+          "text": "Za nic. Spałem pod murem, bo nie zdążyłem przed zamknięciem bramy.",
+          "en": "Nothing. I slept by the wall because I didn't make it before they shut the gate."
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Za nic, mówisz? Wszyscy tu siedzą za nic. Ja też. Ukradłem tylko jednego konia, a on sam za mną poszedł.",
+          "en": "Nothing, you say? Everyone in here is in for nothing. Me too. I only stole one horse, and it followed me of its own accord."
+        }
+      ],
+      "question": "Who is the first speaker?",
+      "options": [
+        "A prisoner who jokes about his own crime",
+        "A guard questioning a new arrival",
+        "A horse dealer in the market",
+        "An innkeeper turning away a guest"
+      ],
+      "answer": "A prisoner who jokes about his own crime",
+      "explanation": "„Wsadzili” (slang for locked up), „wszyscy tu siedzą za nic”, and the joke about the horse that followed him: a prisoner mocking his own crime.",
+      "keyPhrase": "Ukradłem tylko jednego konia",
+      "glossary": [
+        {
+          "form": "wsadzili",
+          "base": "wsadzać / wsadzić",
+          "english": "to lock up (slang)"
+        },
+        {
+          "form": "zdążyłem",
+          "base": "zdążać / zdążyć",
+          "english": "to make it in time"
+        },
+        {
+          "form": "zamknięciem",
+          "base": "zamknięcie",
+          "english": "closing"
+        },
+        {
+          "form": "siedzą",
+          "base": "siedzieć",
+          "english": "to sit; to do time (slang)"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Prison slang („wsadzić”, „siedzieć za coś”) for Round 7's jail."
+    },
+    {
+      "id": "a3-l-who-015",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Pani wie, że za fałszywe zeznanie grozi pręgierz? Proszę jeszcze raz: w środę czy w czwartek?",
+          "en": "You do know, madam, that false testimony means the pillory? Once more, please: Wednesday or Thursday?"
+        },
+        {
+          "voice": "woman",
+          "text": "W… w czwartek. Tak. Na pewno w czwartek.",
+          "en": "On… on Thursday. Yes. Definitely Thursday."
+        }
+      ],
+      "question": "What is the man doing?",
+      "options": [
+        "Pressing a witness until she changes her answer",
+        "Hearing a woman's confession",
+        "Arguing about a delivery day",
+        "Asking when she'll visit a prisoner"
+      ],
+      "answer": "Pressing a witness until she changes her answer",
+      "explanation": "He reminds her of the pillory and asks again until she stammers „w czwartek”: an official pressing a witness to change her answer.",
+      "keyPhrase": "w środę czy w czwartek",
+      "glossary": [
+        {
+          "form": "fałszywe zeznanie",
+          "base": "fałszywe zeznanie",
+          "english": "false testimony"
+        },
+        {
+          "form": "grozi",
+          "base": "grozić",
+          "english": "to threaten (a penalty)"
+        },
+        {
+          "form": "Na pewno",
+          "base": "na pewno",
+          "english": "definitely"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Same Wednesday/Thursday thread as gist-020. „Pani” for a townswoman in a medieval court is a modern touch; „Wiesz ty” would be rougher. Your call."
+    },
+    {
+      "id": "a3-l-tone-007",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Niech ją powieszą! Niech ją spalą! Przez nią mój mąż zapomniał, jak mam na imię!",
+          "en": "Let them hang her! Let them burn her! Because of her my husband has forgotten my name!"
+        }
+      ],
+      "question": "Jak mówi kobieta?",
+      "options": [
+        "Jest wściekła i zrozpaczona.",
+        "Jest spokojna.",
+        "Jest wesoła.",
+        "Jest zawstydzona."
+      ],
+      "answer": "Jest wściekła i zrozpaczona.",
+      "explanation": "She shouts for hanging and burning, and gives a painful reason: furious and in despair.",
+      "keyPhrase": "Niech ją powieszą",
+      "glossary": [
+        {
+          "form": "powieszą",
+          "base": "wieszać / powiesić",
+          "english": "to hang"
+        },
+        {
+          "form": "spalą",
+          "base": "palić / spalić",
+          "english": "to burn"
+        }
+      ],
+      "tags": [
+        "court",
+        "feelings",
+        "mist"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-tone-008",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Nie boję się ich sądu. Byłam przy narodzinach połowy tych, którzy będą mnie sądzić. Niech mi spojrzą w oczy.",
+          "en": "I'm not afraid of their court. I was there when half of those who'll judge me were born. Let them look me in the eye."
+        }
+      ],
+      "question": "Jaka jest starsza kobieta?",
+      "options": [
+        "Spokojna i dumna.",
+        "Przestraszona.",
+        "Zła i krzycząca.",
+        "Smutna i zrezygnowana."
+      ],
+      "answer": "Spokojna i dumna.",
+      "explanation": "„Nie boję się… Niech mi spojrzą w oczy”: calm and proud, not frightened or angry.",
+      "keyPhrase": "Nie boję się ich sądu",
+      "glossary": [
+        {
+          "form": "narodzinach",
+          "base": "narodziny",
+          "english": "birth"
+        },
+        {
+          "form": "sądzić",
+          "base": "sądzić",
+          "english": "to judge"
+        },
+        {
+          "form": "spojrzą",
+          "base": "patrzeć / spojrzeć",
+          "english": "to look"
+        }
+      ],
+      "tags": [
+        "court",
+        "jail",
+        "feelings"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Hanka's voice in all but name; keep or cut depending on how Round 7 plays her."
+    },
+    {
+      "id": "a3-l-tone-009",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Wyrok? Jaki wyrok. Wyrok już jest, tylko jeszcze nie przeczytany.",
+          "en": "The verdict? What verdict. The verdict's already there, it just hasn't been read out yet."
+        },
+        {
+          "voice": "guard",
+          "text": "Jak to?",
+          "en": "What do you mean?"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Normalnie. A myślisz, po co wójt zamówił nową linę?",
+          "en": "Just that. Why do you think the wójt ordered a new rope?"
+        }
+      ],
+      "question": "What is the first speaker's attitude?",
+      "options": [
+        "Cynical: he thinks the verdict was decided in advance",
+        "Hopeful: he expects the woman to be freed",
+        "Afraid: he fears the wójt",
+        "Confused: he doesn't know what's happening"
+      ],
+      "answer": "Cynical: he thinks the verdict was decided in advance",
+      "explanation": "„Wyrok już jest, tylko jeszcze nie przeczytany” and the new rope: he's cynical, sure the verdict was decided in advance.",
+      "keyPhrase": "Wyrok już jest",
+      "glossary": [
+        {
+          "form": "Wyrok",
+          "base": "wyrok",
+          "english": "verdict"
+        },
+        {
+          "form": "przeczytany",
+          "base": "przeczytać",
+          "english": "read out"
+        },
+        {
+          "form": "zamówił",
+          "base": "zamawiać / zamówić",
+          "english": "to order"
+        },
+        {
+          "form": "linę",
+          "base": "lina",
+          "english": "rope"
+        }
+      ],
+      "tags": [
+        "court",
+        "jail"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-sequence-009",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Najpierw zamykam bramę. Potem idę do lochu, a na końcu sprawdzam więźniów.",
+          "en": "First I lock the gate. Then I go to the jail, and last I check on the prisoners."
+        }
+      ],
+      "options": [
+        "Zamyka bramę.",
+        "Idzie do lochu.",
+        "Sprawdza więźniów."
+      ],
+      "explanation": "„Najpierw zamykam bramę. Potem idę do lochu, a na końcu sprawdzam więźniów.”",
+      "keyPhrase": "Najpierw zamykam bramę",
+      "glossary": [
+        {
+          "form": "zamykam",
+          "base": "zamykać",
+          "english": "to lock, close"
+        },
+        {
+          "form": "sprawdzam",
+          "base": "sprawdzać",
+          "english": "to check"
+        }
+      ],
+      "tags": [
+        "jail",
+        "town"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-sequence-010",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Najpierw pisarz przeczyta oskarżenie. Potem sąd wysłucha świadków. Na końcu oskarżona powie, co ma do powiedzenia.",
+          "en": "First the clerk will read out the charge. Then the court will hear the witnesses. Last, the accused will say what she has to say."
+        }
+      ],
+      "options": [
+        "Pisarz przeczyta oskarżenie.",
+        "Sąd wysłucha świadków.",
+        "Oskarżona powie, co ma do powiedzenia."
+      ],
+      "explanation": "Charge, witnesses, and last („na końcu”) the accused.",
+      "keyPhrase": "Najpierw pisarz przeczyta oskarżenie",
+      "glossary": [
+        {
+          "form": "przeczyta",
+          "base": "czytać / przeczytać",
+          "english": "to read (out)"
+        },
+        {
+          "form": "wysłucha",
+          "base": "wysłuchiwać / wysłuchać",
+          "english": "to hear (out)"
+        },
+        {
+          "form": "oskarżona",
+          "base": "oskarżony",
+          "english": "accused"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "One possible order for the trial; Round 7 can follow it or not."
+    },
+    {
+      "id": "a3-l-sequence-011",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Jak go złapali?",
+          "en": "How did they catch him?"
+        },
+        {
+          "voice": "man",
+          "text": "Najpierw ukradł chleb z kramu. Potem uciekał przez rynek i przewrócił beczkę. A na końcu wpadł prosto na strażnika.",
+          "en": "First he stole bread from a stall. Then he ran across the square and knocked over a barrel. And in the end he ran straight into a guard."
+        }
+      ],
+      "options": [
+        "Ukradł chleb.",
+        "Przewrócił beczkę.",
+        "Wpadł na strażnika."
+      ],
+      "explanation": "Stole bread, knocked over a barrel, ran into a guard.",
+      "keyPhrase": "Najpierw ukradł chleb",
+      "glossary": [
+        {
+          "form": "złapali",
+          "base": "łapać / złapać",
+          "english": "to catch"
+        },
+        {
+          "form": "kramu",
+          "base": "kram",
+          "english": "market stall"
+        },
+        {
+          "form": "przewrócił",
+          "base": "przewracać / przewrócić",
+          "english": "to knock over"
+        },
+        {
+          "form": "wpadł",
+          "base": "wpadać / wpaść (na)",
+          "english": "to run into"
+        }
+      ],
+      "tags": [
+        "market",
+        "jail"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-sequence-012",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Najpierw zabrali jej kosz z ziołami. Dzień później przyszli po świadków.",
+          "en": "First they took her basket of herbs. A day later they came looking for witnesses."
+        },
+        {
+          "voice": "old-man",
+          "text": "A dopiero kiedy mieli już trzech, pisarz napisał akt oskarżenia. Normalnie bywa odwrotnie.",
+          "en": "And only when they had three did the clerk write the charge. Normally it's the other way round."
+        }
+      ],
+      "options": [
+        "They took her basket of herbs",
+        "They went looking for witnesses",
+        "They had three witnesses",
+        "The clerk wrote the charge"
+      ],
+      "explanation": "Basket taken, witnesses sought, three found, and only then („dopiero kiedy”) the charge written: backwards, as he says.",
+      "keyPhrase": "Najpierw zabrali jej kosz",
+      "glossary": [
+        {
+          "form": "zabrali",
+          "base": "zabierać / zabrać",
+          "english": "to take away"
+        },
+        {
+          "form": "akt oskarżenia",
+          "base": "akt oskarżenia",
+          "english": "indictment, charge sheet"
+        },
+        {
+          "form": "odwrotnie",
+          "base": "odwrotnie",
+          "english": "the other way round"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-dictation-009",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Więzień siedzi w celi.",
+          "en": "The prisoner is sitting in the cell."
+        }
+      ],
+      "answer": "Więzień siedzi w celi.",
+      "accept": [],
+      "explanation": "„Więzień” with ę and ń; „celi” (locative of cela).",
+      "keyPhrase": "w celi",
+      "glossary": [
+        {
+          "form": "Więzień",
+          "base": "więzień",
+          "english": "prisoner"
+        },
+        {
+          "form": "celi",
+          "base": "cela",
+          "english": "cell"
+        }
+      ],
+      "tags": [
+        "jail"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-dictation-010",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Sąd zbierze się w czwartek rano.",
+          "en": "The court will meet on Thursday morning."
+        }
+      ],
+      "answer": "Sąd zbierze się w czwartek rano.",
+      "accept": [],
+      "explanation": "„Sąd” with ą and d (you hear t); „zbierze” with rz; „czwartek” with cz.",
+      "keyPhrase": "w czwartek rano",
+      "glossary": [
+        {
+          "form": "zbierze się",
+          "base": "zbierać się / zebrać się",
+          "english": "to gather, meet"
+        }
+      ],
+      "tags": [
+        "court",
+        "time"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-dictation-011",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Świadek przysiągł na krzyż, że mówi prawdę.",
+          "en": "The witness swore on the cross that he was telling the truth."
+        }
+      ],
+      "answer": "Świadek przysiągł na krzyż, że mówi prawdę.",
+      "accept": [],
+      "explanation": "„Przysiągł” with ą and ł; „krzyż” with rz and ż; a comma before „że”.",
+      "keyPhrase": "przysiągł na krzyż",
+      "glossary": [
+        {
+          "form": "Świadek",
+          "base": "świadek",
+          "english": "witness"
+        },
+        {
+          "form": "przysiągł",
+          "base": "przysięgać / przysiąc",
+          "english": "to swear"
+        }
+      ],
+      "tags": [
+        "court",
+        "faith"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-dictation-012",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Wyrok zapadł, zanim ktokolwiek wysłuchał oskarżonej.",
+          "en": "The verdict was reached before anyone had heard the accused."
+        }
+      ],
+      "answer": "Wyrok zapadł, zanim ktokolwiek wysłuchał oskarżonej.",
+      "accept": [],
+      "explanation": "„Zapadł” with ł; a comma before „zanim”; „ktokolwiek” as one word; „oskarżonej” with ż after r.",
+      "keyPhrase": "zanim ktokolwiek wysłuchał",
+      "glossary": [
+        {
+          "form": "zapadł",
+          "base": "zapadać / zapaść",
+          "english": "to be reached (of a verdict)"
+        },
+        {
+          "form": "ktokolwiek",
+          "base": "ktokolwiek",
+          "english": "anyone"
+        },
+        {
+          "form": "oskarżonej",
+          "base": "oskarżona",
+          "english": "the accused (woman)"
+        }
+      ],
+      "tags": [
+        "court"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-crier-011",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Z rozkazu wójta: od dziś nikt nie może odwiedzać więźniów bez pozwolenia z ratusza. Pozwolenie kosztuje dwa grosze i jest ważne przez trzy dni, licząc z dniem wydania.",
+          "en": "Hear ye! By order of the wójt: from today nobody may visit prisoners without a permit from the town hall. A permit costs two grosze and is valid for three days, counting the day it is issued."
+        }
+      ],
+      "question": "Someone gets a permit on Monday. What is the last day he can use it?",
+      "options": [
+        "Wednesday",
+        "Thursday",
+        "Tuesday",
+        "Monday"
+      ],
+      "answer": "Wednesday",
+      "explanation": "Three days counting the day it's issued: Monday, Tuesday, Wednesday.",
+      "keyPhrase": "ważne przez trzy dni",
+      "glossary": [
+        {
+          "form": "odwiedzać",
+          "base": "odwiedzać / odwiedzić",
+          "english": "to visit"
+        },
+        {
+          "form": "pozwolenia",
+          "base": "pozwolenie",
+          "english": "permit"
+        },
+        {
+          "form": "ważne",
+          "base": "ważny",
+          "english": "valid"
+        },
+        {
+          "form": "wydania",
+          "base": "wydanie",
+          "english": "issuing"
+        }
+      ],
+      "tags": [
+        "crier",
+        "jail",
+        "prices",
+        "time"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-crier-012",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Uwaga! W czwartek, w dniu rozprawy, targu nie będzie. Kramy zostaną zamknięte od świtu do południa. Kupcy mogą je otworzyć po południu, kiedy sąd skończy.",
+          "en": "Attention! On Thursday, the day of the hearing, there will be no market. The stalls will stay shut from dawn till noon. Merchants may open them in the afternoon, when the court is done."
+        }
+      ],
+      "question": "When can the stalls open on Thursday?",
+      "options": [
+        "In the afternoon, once the court is done",
+        "At dawn, as usual",
+        "Not at all on Thursday",
+        "At noon, before the court sits"
+      ],
+      "answer": "In the afternoon, once the court is done",
+      "explanation": "Shut „od świtu do południa”, open „po południu, kiedy sąd skończy”.",
+      "keyPhrase": "kiedy sąd skończy",
+      "glossary": [
+        {
+          "form": "rozprawy",
+          "base": "rozprawa",
+          "english": "hearing, trial"
+        },
+        {
+          "form": "Kramy",
+          "base": "kram",
+          "english": "stall"
+        },
+        {
+          "form": "zostaną zamknięte",
+          "base": "zostać zamkniętym",
+          "english": "will be closed"
+        }
+      ],
+      "tags": [
+        "crier",
+        "market",
+        "court"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-crier-013",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Kto widział akuszerkę z puszczy w nocy z czwartku na piątek, trzy tygodnie temu, niech przyjdzie do ratusza. Za każde świadectwo rada płaci pięć groszy.",
+          "en": "Hear ye! Whoever saw the midwife from the forest on the night from Thursday to Friday, three weeks ago, let him come to the town hall. For every testimony the council pays five grosze."
+        }
+      ],
+      "question": "Why might people come forward even if they saw nothing?",
+      "options": [
+        "The council pays five grosze for any testimony",
+        "Anyone who stays silent will be jailed",
+        "The midwife is well known in town",
+        "The hearing has been moved to Friday"
+      ],
+      "answer": "The council pays five grosze for any testimony",
+      "explanation": "The council pays five grosze „za każde świadectwo” (for any testimony, true or not): people may come forward for the money.",
+      "keyPhrase": "rada płaci pięć groszy",
+      "glossary": [
+        {
+          "form": "akuszerkę",
+          "base": "akuszerka",
+          "english": "midwife"
+        },
+        {
+          "form": "świadectwo",
+          "base": "świadectwo",
+          "english": "testimony"
+        }
+      ],
+      "tags": [
+        "crier",
+        "court",
+        "prices"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-crier-014",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Wszem i wobec! Rada ogłasza, że kto pomoże oskarżonej uciec albo ukryje ją w swoim domu, sam stanie przed sądem. Kto zaś wskaże, gdzie się ukrywa, jeśli ucieknie, dostanie… dostanie…",
+          "en": "To all and sundry! The council announces that whoever helps the accused escape or hides her in his house will himself stand trial. And whoever points out where she is hiding, should she escape, will get… will get…"
+        }
+      ],
+      "question": "Who will be put on trial, according to the announcement?",
+      "options": [
+        "Anyone who helps her escape or hides her",
+        "Anyone who visits her in the jail",
+        "Anyone who speaks for her in court",
+        "Anyone who saw her that night"
+      ],
+      "answer": "Anyone who helps her escape or hides her",
+      "explanation": "Helping her escape or hiding her means „sam stanie przed sądem”. The reward is lost: the crier forgets the word.",
+      "keyPhrase": "sam stanie przed sądem",
+      "glossary": [
+        {
+          "form": "ukryje",
+          "base": "ukrywać / ukryć",
+          "english": "to hide"
+        },
+        {
+          "form": "zaś",
+          "base": "zaś",
+          "english": "and, whereas"
+        },
+        {
+          "form": "wskaże",
+          "base": "wskazywać / wskazać",
+          "english": "to point out"
+        },
+        {
+          "form": "ucieknie",
+          "base": "uciekać / uciec",
+          "english": "to escape"
+        }
+      ],
+      "tags": [
+        "crier",
+        "court",
+        "jail"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Lost words again; foreshadows the escape (choice 3)."
+    },
+    {
+      "id": "a3-l-crier-015",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie, słuchajcie! Z powodu mgły bramy będą od dziś zamykane o zachodzie słońca, a nie godzinę po nim. Dziś słońce zachodzi kwadrans po piątej. Kto nie zdąży, przenocuje za murami.",
+          "en": "Hear ye, hear ye! Because of the mist, from today the gates will be shut at sunset, not an hour after it. Today the sun sets at a quarter past five. Whoever doesn't make it will spend the night outside the walls."
+        }
+      ],
+      "question": "What time do the gates close today?",
+      "options": [
+        "A quarter past five",
+        "A quarter past six",
+        "A quarter to five",
+        "Six o'clock"
+      ],
+      "answer": "A quarter past five",
+      "explanation": "From today they shut at sunset itself, and today's sunset is „kwadrans po piątej”: 5:15. An hour after would be 6:15, the old time.",
+      "keyPhrase": "kwadrans po piątej",
+      "glossary": [
+        {
+          "form": "Z powodu",
+          "base": "z powodu",
+          "english": "because of"
+        },
+        {
+          "form": "zachodzie słońca",
+          "base": "zachód słońca",
+          "english": "sunset"
+        },
+        {
+          "form": "zachodzi",
+          "base": "zachodzić",
+          "english": "to set (of the sun)"
+        },
+        {
+          "form": "przenocuje",
+          "base": "nocować / przenocować",
+          "english": "to spend the night"
+        }
+      ],
+      "tags": [
+        "crier",
+        "town",
+        "time",
+        "mist"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-number-011",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "W lochu jest sześć cel.",
+          "en": "There are six cells in the jail."
+        }
+      ],
+      "question": "How many cells are there in the jail?",
+      "answer": 6,
+      "unit": "cel",
+      "explanation": "„Sześć cel” (6); cel is the genitive plural of cela.",
+      "keyPhrase": "sześć cel",
+      "glossary": [
+        {
+          "form": "cel",
+          "base": "cela",
+          "english": "cell"
+        }
+      ],
+      "tags": [
+        "jail",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-number-012",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Kara za bójkę na rynku to dziesięć groszy.",
+          "en": "The fine for a brawl in the market square is ten grosze."
+        }
+      ],
+      "question": "How much is the fine for a brawl?",
+      "answer": 10,
+      "unit": "groszy",
+      "explanation": "„Dziesięć groszy” (10).",
+      "keyPhrase": "dziesięć groszy",
+      "glossary": [
+        {
+          "form": "Kara",
+          "base": "kara",
+          "english": "fine"
+        },
+        {
+          "form": "bójkę",
+          "base": "bójka",
+          "english": "brawl, fight"
+        }
+      ],
+      "tags": [
+        "court",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-number-013",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Siedzę tu już siedemnaście dni. Liczę je na ścianie, kreska po kresce.",
+          "en": "I've been sitting here seventeen days now. I count them on the wall, line by line."
+        }
+      ],
+      "question": "How many days has she been locked up?",
+      "answer": 17,
+      "unit": "dni",
+      "explanation": "„Siedemnaście” (17). Trap: siedemnaście (17) vs siedemdziesiąt (70).",
+      "keyPhrase": "siedemnaście dni",
+      "glossary": [
+        {
+          "form": "Siedzę",
+          "base": "siedzieć",
+          "english": "to sit; to be locked up"
+        },
+        {
+          "form": "kreska po kresce",
+          "base": "kreska",
+          "english": "line by line"
+        }
+      ],
+      "tags": [
+        "jail",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Hanka's time in the jail, if it's her; fits the charge sheet's „three weeks ago”."
+    },
+    {
+      "id": "a3-l-number-014",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Żeby wyjść z lochu za poręczeniem, trzeba zapłacić czterdzieści groszy.",
+          "en": "To get out of the jail on bail, you have to pay forty grosze."
+        }
+      ],
+      "question": "How much is bail?",
+      "answer": 40,
+      "unit": "groszy",
+      "explanation": "„Czterdzieści” (40). Trap: czterdzieści (40) vs czternaście (14).",
+      "keyPhrase": "czterdzieści groszy",
+      "glossary": [
+        {
+          "form": "poręczeniem",
+          "base": "poręczenie",
+          "english": "bail, surety"
+        }
+      ],
+      "tags": [
+        "jail",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a3-l-number-015",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "W tym roku sąd skazał trzydzieści jeden osób. Dwanaście z nich to obcy.",
+          "en": "This year the court has sentenced thirty-one people. Twelve of them were strangers."
+        }
+      ],
+      "question": "How many of those sentenced were not strangers?",
+      "answer": 19,
+      "unit": "osób",
+      "explanation": "Thirty-one sentenced, twelve of them strangers: nineteen were from the town. Trap: dwanaście (12) vs dwadzieścia (20).",
+      "keyPhrase": "Dwanaście z nich to obcy",
+      "glossary": [
+        {
+          "form": "skazał",
+          "base": "skazywać / skazać",
+          "english": "to sentence"
+        },
+        {
+          "form": "obcy",
+          "base": "obcy",
+          "english": "stranger"
+        }
+      ],
+      "tags": [
+        "court",
+        "numbers"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false
+    }
+  ]
+}
