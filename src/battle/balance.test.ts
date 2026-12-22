@@ -391,6 +391,21 @@ const partyNaive: Strategy = (battle) => {
   return { kind: "attack", weaponId: battle.weapons[0].id, target: battle.enemies.findIndex((enemy) => enemy.alive) };
 };
 
+/** The Area 3 shop's best pieces (a3-kupiec): battle axe, mail, the silver charm. */
+const area3ShopGearAt =
+  (levelIndex: number): Character =>
+  (store) => {
+    store.update((state) => {
+      state.player.xp = LEVELS[levelIndex].xp;
+      state.player.gold = 1000;
+    });
+    for (const id of ["topor-bojowy", "kolczuga", "srebrna-zawieszka"]) expect(buy(store, "a3-kupiec", id).ok).toBe(true);
+    equip(store, "topor-bojowy");
+    store.update((state) => {
+      state.player.hp = 1000;
+    });
+  };
+
 const shopGearAt =
   (levelIndex: number): Character =>
   (store) => {
@@ -460,10 +475,15 @@ describe("Area 3 balance (hero + Jan)", () => {
   };
   const straz = rate("straz-miejska", jailed);
   const rates = Object.fromEntries(ordinary.map((id) => [id, rate(id, level6)]));
-  const wilkolak = { "L6 shop": rate("boss-wilkolak", level6), "L7 shop": rate("boss-wilkolak", level7) };
+  const wilkolak = {
+    "L6 shop": rate("boss-wilkolak", level6),
+    "L7 shop": rate("boss-wilkolak", level7),
+    "L7 A3 shop": rate("boss-wilkolak", area3ShopGearAt(6)),
+  };
+  const a3rates = Object.fromEntries(ordinary.map((id) => [`${id} (A3 shop)`, rate(id, area3ShopGearAt(5))]));
 
   it("prints the current win rates", () => {
-    console.table({ ...rates, "straż (jailed)": straz, ...Object.fromEntries(Object.entries(wilkolak).map(([k, v]) => [`wilkołak ${k}`, v])) });
+    console.table({ ...rates, ...a3rates, "straż (jailed)": straz, ...Object.fromEntries(Object.entries(wilkolak).map(([k, v]) => [`wilkołak ${k}`, v])) });
   });
 
   it("ordinary road fights are won by a party that uses weaknesses, and punish just attacking", () => {
@@ -488,5 +508,14 @@ describe("Area 3 balance (hero + Jan)", () => {
     expect(best).toBeLessThanOrEqual(0.8);
     expect(wilkolak["L6 shop"].smart).toBeLessThanOrEqual(0.25);
     expect(wilkolak["L7 shop"].smartAlone).toBeLessThanOrEqual(0.1);
+  });
+
+  it("the Area 3 shop's full kit helps against the Wilkołak but doesn't make him easy", () => {
+    // Measured 2026-12-22 (L7, topór bojowy + kolczuga + srebrna zawieszka, 350 gr): 0.74 smart, alone 0.
+    // With it the road fights get easy (zbój naive 0.88), which is what 350 grosze should buy.
+    const kit = wilkolak["L7 A3 shop"];
+    expect(kit.smart).toBeGreaterThan(wilkolak["L7 shop"].smart);
+    expect(kit.smart).toBeLessThanOrEqual(0.85);
+    expect(kit.smartAlone).toBeLessThanOrEqual(0.1);
   });
 });

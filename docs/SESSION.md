@@ -33,6 +33,9 @@ Code to build, in order (each before the round that needs it):
       digits box in gateTask, crier lines over the crowd in gates too. Brief updated. Headless-checked (temporary item).
 - [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
       Relic stages wait for R5.
+- [x] Area 3 shop (2026-12-22): `a3-kupiec` in shop.json (hostile 1.5× after the riot), new tier topor-bojowy 9,
+      rohatyna 7, dlugi-miecz 7, kolczuga (def 3, hp 10, spd −1), srebrna-zawieszka; 90–150 gr. Placeholder names for R8;
+      R6 adds the NPC a3-kupiec at (25,10). Balance: full kit at L7 → Wilkołak 0.74 (test). Headless: shop panel OK.
 - [x] Area 3 music (2026-12-22): Rob's Suno 13 road (gosciniec), 14 market (miasteczko), 15 jail (loch), 17 boss2
       (boss-wilkolak; Rob reuses it for 20 Smętek). New ambience gosciniec-amb, loch-amb. Haven WAV renamed
       ("7, 12, 22-": 22 Pamięć II reuses it), re-encoded. 21 Powrót: wind only. Not placed yet: 10, 16 witch trial,

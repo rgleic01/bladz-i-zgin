@@ -6,6 +6,7 @@
     "In battle you attack with the EQUIPPED weapon; a 'sidearm' weapon (the bow) is always usable too if you own it, so it cannot be equipped.",
     "bonus: added to the character's level stats (maxHp, attack, defence, speed) while equipped; may be negative.",
     "unarmed: bare fists, never owned or sold; battle.json player.unarmed names it, and a battle uses it when no weapon is equipped (after the Area 3 arrest). Blunt, so it counts as topór.",
+    "Area 3 shop tier (a3-kupiec in shop.json; Claude Code 2026-12-22): topor-bojowy, rohatyna, dlugi-miecz, kolczuga, srebrna-zawieszka. Their Polish names are placeholders for round 8 to confirm or replace (unreviewed).",
     "Unsure: 'Korale z jarzębiny' as a protective charm (rowan is a well-known protective plant in Slavic folk belief; beads of rowan berries are a folk ornament). 'Przeszywanica' = gambeson."
   ],
   "items": [
@@ -20,6 +21,11 @@
 
     { "id": "wilczy-kiel", "name": "Wilczy kieł", "kind": "charm", "bonus": { "attack": 1, "speed": 1 } },
     { "id": "jarzebina", "name": "Korale z jarzębiny", "kind": "charm", "bonus": { "maxHp": 8 } },
+    { "id": "topor-bojowy", "name": "Topór bojowy", "kind": "weapon", "type": "topor", "power": 9, "bonus": { "speed": -1 } },
+    { "id": "rohatyna", "name": "Rohatyna", "kind": "weapon", "type": "wlocznia", "power": 7, "bonus": { "speed": 1 } },
+    { "id": "dlugi-miecz", "name": "Długi miecz", "kind": "weapon", "type": "miecz", "power": 7, "bonus": { "defence": 1 } },
+    { "id": "kolczuga", "name": "Kolczuga", "kind": "armour", "bonus": { "defence": 3, "maxHp": 10, "speed": -1 } },
+    { "id": "srebrna-zawieszka", "name": "Srebrna zawieszka", "kind": "charm", "bonus": { "attack": 1, "defence": 1, "maxHp": 6 } },
     { "id": "podkowa", "name": "Podkowa na szczęście", "kind": "charm", "bonus": { "defence": 1, "maxHp": 4 } },
 
     { "id": "ziola", "name": "Zioła lecznicze", "kind": "consumable", "heal": 15 },

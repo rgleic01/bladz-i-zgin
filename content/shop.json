@@ -3,6 +3,7 @@
     "Shops. stock: what the shop sells, at 'price' grosze. buys: what it buys and for how much.",
     "Anything in stock can also be sold back at sellRate × its price (rounded down). Equipped items cannot be sold; take them off first.",
     "Area 1 economy: ordinary fights pay 1–8 gr, the leszy 25–40 gr, listening duels pay grosze too. The axe is the key buy for the leszy (weak to topór).",
+    "a3-kupiec: the Area 3 shop (the market town). The town NPC with id a3-kupiec opens it (round 6 adds him, with shop lines); his name „Kupiec z Kruczyna” is a placeholder for round 8 (unreviewed). After the riot (a3-escape-riot) he charges 1.5×. Prices assume ~200–300 gr on arrival: one or two pieces before the arrest.",
     "Unsure: 'Sakiewka' (purse) as the label for carried money; 'Najpierw zdejmij ten przedmiot' for 'unequip it first'."
   ],
   "sellRate": 0.5,
@@ -34,6 +35,38 @@
         { "item": "mosiezny-pierscien", "price": 8 },
         { "item": "suszone-grzyby", "price": 2 },
         { "item": "nalewka", "price": 9 },
+        { "item": "gromnica", "price": 5 }
+      ]
+    },
+    {
+      "id": "a3-kupiec",
+      "name": "Kupiec z Kruczyna",
+      "hostile": { "flag": "a3-escape-riot", "factor": 1.5 },
+      "stock": [
+        { "item": "ziola", "price": 10 },
+        { "item": "nalewka", "price": 22 },
+        { "item": "miod", "price": 15 },
+        { "item": "swieca", "price": 4 },
+        { "item": "topor-bojowy", "price": 110 },
+        { "item": "rohatyna", "price": 90 },
+        { "item": "dlugi-miecz", "price": 100 },
+        { "item": "kolczuga", "price": 150 },
+        { "item": "srebrna-zawieszka", "price": 90 }
+      ],
+      "buys": [
+        { "item": "topor", "price": 20 },
+        { "item": "wlocznia", "price": 15 },
+        { "item": "miecz", "price": 15 },
+        { "item": "luk", "price": 15 },
+        { "item": "kozuch", "price": 10 },
+        { "item": "przeszywanica", "price": 25 },
+        { "item": "wilczy-kiel", "price": 15 },
+        { "item": "jarzebina", "price": 18 },
+        { "item": "srebrny-denar", "price": 14 },
+        { "item": "bursztyn", "price": 18 },
+        { "item": "mosiezny-pierscien", "price": 8 },
+        { "item": "wilcza-skora", "price": 6 },
+        { "item": "wedzony-wegorz", "price": 4 },
         { "item": "gromnica", "price": 5 }
       ]
     }

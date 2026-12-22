@@ -203,6 +203,10 @@ The arrest ends the last quest of this round: `onComplete: { "setFlags": ["a3-ar
 `arrest` takes everything carried except quest items (equipped gear, items, the purse; banked grosze stay), shows
 one notice and wakes the player in his cell in the jail. Boruta gets one of each item that a `buyback` haggle names.
 The arrest quest has **no rewards** (`"rewards": {}`, no perfectBonus): validation refuses any (Rob, 2026-12-22).
+**The town's shop** is already in `content/shop.json` as `a3-kupiec` (stock and prices set by Claude Code). Add an NPC with
+exactly that id, standing behind the north-east stall (25, 10), with the usual `shop` lines (`open`, `buy`, `sell`,
+`cantAfford`, `leave`; see Area 1's kupiec) and 2–3 ambient lines. He can be the market stallholder of the cure quest
+or someone else. After the riot he charges 1.5×; a line that shows he hasn't forgotten is welcome (optional).
 
 **Places (tile x, y) for quest spots, NPC positions and `at` spots.** Indoors means inside the walls of the building;
 stand NPCs on a free floor tile and name the tile in npcs.json (`map` + the NPC's spot goes in a `_note`; Claude Code
@@ -276,7 +280,8 @@ Jan gets 2–3 new campfire talks about Kasia.
 
 ### Round 8 (small): review and fill-ins
 Polish attack names for the Area 3 enemies and the boss, the **Wilkołak's dying line** (one voiced line, voice
-`creature`, a hint), Area 3 shop items (names and English descriptions), labels for the new screens (the haggling
+`creature`, a hint), Area 3 shop items (placeholder names in `content/items.json`: Topór bojowy, Rohatyna, Długi miecz, Kolczuga, Srebrna
+zawieszka; the shop's name „Kupiec z Kruczyna” in shop.json: confirm or replace, with English descriptions), labels for the new screens (the haggling
 panel, the number input, the confiscation notice). Return corrected entries only, with a note of what changed.
 
 ---
