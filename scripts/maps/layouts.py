@@ -533,6 +533,14 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ("chest", "skrzynia-las", 6, 2, 1, 1, {}),          # the north-west forest edge
         ("chest", "skrzynia-polana", 40, 27, 1, 1, {}),     # south-east, below the last field
         ("chest", "skrzynia-miedza", 3, 26, 1, 1, {}),      # the south-west balk
+        # Enemies (content/enemies.json, Area 3), off the road itself so the way to town stays open.
+        ("enemy", "zboj-las", 9, 3, 1, 1, {"enemy": "zboj"}),              # by the north-west chest
+        ("enemy", "zboj-wschod", 41, 2, 1, 1, {"enemy": "zboj"}),          # the north-east forest edge
+        ("enemy", "kruki-pole", 21, 7, 1, 1, {"enemy": "kruki"}),          # in the north field
+        ("enemy", "kruki-poludnie", 40, 21, 1, 1, {"enemy": "kruki"}),     # in the south-east field
+        ("enemy", "psy-szubienica", 36, 20, 1, 1, {"enemy": "czarny-pies"}),  # below the gallows tree
+        ("enemy", "wilki-polana", 20, 26, 1, 1, {"enemy": "wilk-wilkolaka"}),  # the south clearing, west of the lair
+        ("enemy", "boss-wilkolak", 30, 26, 1, 1, {"enemy": "boss-wilkolak"}),  # his lair among the boulders
     ],
 }
 

@@ -178,6 +178,7 @@ Same shape as A (`b.json`, `c.json`). Bank C may lean on the town's darker side:
 ### Round 5: gate, relic, chests, haggles (code adds haggling first)
 - `content/area3/gate.json`: id `a3-gate`, „Próba targu”, a bank of **36 items**: **12 number**, 10 listening (incl.
   crier), 6 dictation, 4 vocab, 4 grammar (numerals with nouns, prefixed motion verbs). Intro/outro voiced like Area 2.
+  `requires.flags`: `["a3-wilkolak-defeated"]` (set when the boss falls) plus whatever story flag ends Round 7.
   **Gate `number` items** (code built 2026-12-22): `{ "id": "a3-gate-n01", "type": "number", "line": { "id": "a3-gate-n01",
   "voice": "…", "text": "…", "en": "…" }, "prompt": "<English question>", "answer": 65, "unit": "jaj",
   "keyPhrase": "<words in the line>", "explanation": "…" }`. `answer` is a whole number, `unit` optional (Polish, in the

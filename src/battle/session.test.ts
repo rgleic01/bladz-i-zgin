@@ -21,7 +21,7 @@ const newStore = () => new GameStore(new MemoryStorage(), () => 1);
 describe("battle content", () => {
   it("has enemies and a boss for each built area, all with sprites and weaknesses", () => {
     const enemies = [...enemyById.values()];
-    expect(enemies.filter((enemy) => enemy.boss).map((enemy) => enemy.id)).toEqual(["boss-wodnik", "boss-leszy"]);
+    expect(enemies.filter((enemy) => enemy.boss).map((enemy) => enemy.id)).toEqual(["boss-wodnik", "boss-wilkolak", "boss-leszy"]);
     expect(enemies.filter((enemy) => !enemy.boss).length).toBeGreaterThanOrEqual(3);
     for (const enemy of enemies) expect(enemy.weaknesses.length).toBeGreaterThan(0);
   });

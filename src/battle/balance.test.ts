@@ -434,3 +434,41 @@ describe("Area 2 balance (hero + Jan)", () => {
     expect(wodnik["L5 shop"].smartAlone).toBeLessThanOrEqual(0.1);
   });
 });
+
+/*
+ * Area 3 (Gościniec i Miasteczko): the hero and Jan at about level 6 for ordinary fights, the Wilkołak at about level 7
+ * (Sroka, the third companion, joins in the jail; retune the boss once she can fight). Gear is still the village shop's
+ * (Area 3 shop items come with round 8).
+ */
+describe("Area 3 balance (hero + Jan)", () => {
+  const level6 = shopGearAt(5);
+  const level7 = shopGearAt(6);
+  const rate = (enemyId: string, character: Character) => ({
+    naive: winRate(enemyId, partyNaive, character, undefined, ["jan"]),
+    smart: winRate(enemyId, partySmart, character, undefined, ["jan"]),
+    smartAlone: winRate(enemyId, partySmart, character),
+  });
+  const ordinary = ["zboj", "czarny-pies", "kruki", "wilk-wilkolaka", "straz-miejska"];
+  const rates = Object.fromEntries(ordinary.map((id) => [id, rate(id, level6)]));
+  const wilkolak = { "L6 shop": rate("boss-wilkolak", level6), "L7 shop": rate("boss-wilkolak", level7) };
+
+  it("prints the current win rates", () => {
+    console.table({ ...rates, ...Object.fromEntries(Object.entries(wilkolak).map(([k, v]) => [`wilkołak ${k}`, v])) });
+  });
+
+  it("ordinary road fights are won by a party that uses weaknesses, and punish just attacking", () => {
+    // Measured 2026-12-22 (L6 shop gear + Jan; naive / smart): zbój 0.21/1, czarne psy 0.01/0.95, kruki 0.75/1,
+    // wilki z rozstajów 0/0.87, straż 0/1. The straż is retuned with the jail (the escape is fought without gear).
+    for (const [id, r] of Object.entries(rates)) expect(Math.max(r.naive, r.smart), id).toBeGreaterThanOrEqual(0.85);
+    for (const id of ["zboj", "czarny-pies", "wilk-wilkolaka"]) expect(rates[id].naive, id).toBeLessThanOrEqual(0.5);
+  });
+
+  it("the Wilkołak is a real fight for the party at level 7, and a wall alone or at level 6", () => {
+    // Measured 2026-12-22: L6 0.08, L7 0.43 (smart), alone 0.
+    const best = Math.max(wilkolak["L7 shop"].naive, wilkolak["L7 shop"].smart);
+    expect(best).toBeGreaterThanOrEqual(0.35);
+    expect(best).toBeLessThanOrEqual(0.8);
+    expect(wilkolak["L6 shop"].smart).toBeLessThanOrEqual(0.25);
+    expect(wilkolak["L7 shop"].smartAlone).toBeLessThanOrEqual(0.1);
+  });
+});

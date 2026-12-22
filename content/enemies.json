@@ -7,7 +7,8 @@
     "defeatFlag: story flag set when the enemy is beaten (the leszy opens the Area 1 gate challenge).",
     "upior: rises from the player's corpse after a failed Nawia trial and carries their grosze (content/death.json); not placed on maps. It grows with the player (\"mirror\"): HP with the player's attack + weapon power, attack with the player's defence and max HP, so the fight feels the same at every level (balance.test.ts: about half the fights lost by just attacking, nearly all won by using its weaknesses). Unsure: \"Wysysanie sił\" as an attack name.",
     "Stats are tuned by src/battle/balance.test.ts (win-rate bands for a fresh level-1 character); retune after playtesting. The leszy's weaknesses are reachable with the starting skills (Pochodnia, Żelazna podkowa); the axe comes from the shop.",
-    "Area 2 (Bagna, B1+): Topielica, Żmija bagienna, Błotnik, Stary utopiec, a swarm of ogniki, and the boss Wodnik (WORLD_PLAN §6). Tuned for the hero AND Jan at about level 4–5 (balance.test.ts, \"Area 2\"). Attack names are Claude's Polish, unreviewed: „Zimny uścisk”, „Pieśń z toni”, „Ukąszenie”, „Jadowite ukąszenie”, „Błotna łapa”, „Grzęzawisko”, „Duszenie”, „Na dno”, „Fala”, „Topiel”, „Zew głębiny” (round 9 review: Jad, Wciągnięcie w błoto and the stary utopiec's Wciągnięcie w toń renamed)."
+    "Area 2 (Bagna, B1+): Topielica, Żmija bagienna, Błotnik, Stary utopiec, a swarm of ogniki, and the boss Wodnik (WORLD_PLAN §6). Tuned for the hero AND Jan at about level 4–5 (balance.test.ts, \"Area 2\"). Attack names are Claude's Polish, unreviewed: „Zimny uścisk”, „Pieśń z toni”, „Ukąszenie”, „Jadowite ukąszenie”, „Błotna łapa”, „Grzęzawisko”, „Duszenie”, „Na dno”, „Fala”, „Topiel”, „Zew głębiny” (round 9 review: Jad, Wciągnięcie w błoto and the stary utopiec's Wciągnięcie w toń renamed).",
+    "Area 3 (Gościniec i Miasteczko, B2−): Zbój, Czarny pies (pairs), Kruki (a flock of three), Wilk z rozstajów (the Wilkołak's pack, pairs), Straż miejska (only during the escape, placed with the jail), boss Wilkołak z rozstajów (weak to silver and fire, as the readings hint). Tuned for the hero and Jan at about level 6–7 (balance.test.ts, \"Area 3\"). Attack names are Claude's Polish, unreviewed (round 8): „Cios pałką”, „Nóż spod płaszcza”, „Skok do gardła”, „Dziobnięcie”, „W oczy”, „Cios halabardą”, „Do lochu!”, „Kły”, „Rozszarpanie”, „Pazury”, „Wycie”, „Pełnia”."
   ],
   "enemies": [
     {
@@ -101,6 +102,104 @@
       ],
       "xp": 160, "gold": [60, 90],
       "loot": [{"item": "rybia-luska", "chance": 1}]
+    },
+    {
+      "id": "zboj",
+      "name": "Zbój",
+      "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 56},
+      "hp": 170, "attack": 14, "defence": 4, "speed": 10, "shield": 3,
+      "weaknesses": ["wlocznia", "luk", "zelazo"],
+      "attacks": [
+        {"name": "Cios pałką", "type": "cios", "power": 8, "weight": 3},
+        {"name": "Nóż spod płaszcza", "type": "ostrze", "power": 12, "weight": 1}
+      ],
+      "xp": 30, "gold": [12, 22],
+      "loot": [{"item": "srebrny-denar", "chance": 0.3}, {"item": "ziola", "chance": 0.3}]
+    },
+    {
+      "id": "czarny-pies",
+      "name": "Czarny pies",
+      "sprite": {"sheet": "Characters/Dog0.png", "frame": 33},
+      "hp": 80, "attack": 12, "defence": 3, "speed": 14, "shield": 2,
+      "weaknesses": ["ogien", "srebro"],
+      "companions": ["czarny-pies"],
+      "attacks": [
+        {"name": "Ugryzienie", "type": "kly", "power": 6, "weight": 3},
+        {"name": "Skok do gardła", "type": "kly", "power": 9, "weight": 1}
+      ],
+      "xp": 22, "gold": [6, 12],
+      "loot": [{"item": "wilcza-skora", "chance": 0.4}]
+    },
+    {
+      "id": "kruki",
+      "name": "Kruk",
+      "sprite": {"sheet": "Characters/Avian0.png", "frame": 38},
+      "hp": 30, "attack": 12, "defence": 1, "speed": 16, "shield": 2,
+      "weaknesses": ["luk", "ogien", "wlocznia"],
+      "companions": ["kruki-2", "kruki-2"],
+      "attacks": [
+        {"name": "Dziobnięcie", "type": "dziob", "power": 5, "weight": 3},
+        {"name": "W oczy", "type": "dziob", "power": 8, "weight": 1}
+      ],
+      "xp": 14, "gold": [3, 7],
+      "loot": []
+    },
+    {
+      "id": "kruki-2",
+      "name": "Kruk",
+      "sprite": {"sheet": "Characters/Avian0.png", "frame": 38},
+      "hp": 30, "attack": 12, "defence": 1, "speed": 16, "shield": 2,
+      "weaknesses": ["luk", "ogien", "wlocznia"],
+      "attacks": [
+        {"name": "Dziobnięcie", "type": "dziob", "power": 5, "weight": 3},
+        {"name": "W oczy", "type": "dziob", "power": 8, "weight": 1}
+      ],
+      "xp": 14, "gold": [3, 7],
+      "loot": []
+    },
+    {
+      "id": "straz-miejska",
+      "name": "Straż miejska",
+      "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 32},
+      "hp": 190, "attack": 15, "defence": 6, "speed": 8, "shield": 4,
+      "weaknesses": ["wlocznia", "luk"],
+      "attacks": [
+        {"name": "Cios halabardą", "type": "ostrze", "power": 9, "weight": 3},
+        {"name": "Do lochu!", "type": "cios", "power": 12, "weight": 1}
+      ],
+      "xp": 28, "gold": [8, 14],
+      "loot": [{"item": "ziola", "chance": 0.4}]
+    },
+    {
+      "id": "wilk-wilkolaka",
+      "name": "Wilk z rozstajów",
+      "sprite": {"sheet": "Characters/Dog0.png", "frame": 9},
+      "hp": 85, "attack": 12, "defence": 3, "speed": 13, "shield": 3,
+      "weaknesses": ["srebro", "ogien", "luk"],
+      "companions": ["wilk-wilkolaka"],
+      "attacks": [
+        {"name": "Kły", "type": "kly", "power": 7, "weight": 3},
+        {"name": "Rozszarpanie", "type": "kly", "power": 10, "weight": 1}
+      ],
+      "xp": 26, "gold": [5, 10],
+      "loot": [{"item": "wilcza-skora", "chance": 0.6}]
+    },
+    {
+      "id": "boss-wilkolak",
+      "name": "Wilkołak z rozstajów",
+      "sprite": {"sheet": "Characters/Dog0.png", "frame": 13},
+      "boss": true,
+      "defeatFlag": "a3-wilkolak-defeated",
+      "hp": 165, "attack": 8, "defence": 5, "speed": 12, "shield": 5,
+      "actionsPerRound": 3,
+      "weaknesses": ["srebro", "ogien"],
+      "attacks": [
+        {"name": "Pazury", "type": "kly", "power": 8, "weight": 3},
+        {"name": "Wycie", "type": "strach", "power": 10, "weight": 2},
+        {"name": "Pełnia", "type": "kly", "power": 13, "weight": 1}
+      ],
+      "xp": 240, "gold": [90, 130],
+      "loot": [{"item": "wilcza-skora", "chance": 1}, {"item": "srebrny-denar", "chance": 0.5}]
     },
     {
       "id": "wilk",

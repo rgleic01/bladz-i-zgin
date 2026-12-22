@@ -33,9 +33,13 @@ Code to build, in order (each before the round that needs it):
 - [x] Gate `number` items (2026-12-22): gateContent type `number` (answer = whole number, unit, label typeNumber),
       digits box in gateTask, crier lines over the crowd in gates too. Brief updated. Headless-checked (temporary item).
 - [x] maps gosciniec + miasteczko (first draft, pulled forward for PR #2), mapAreas, atmosphere, town notice board (17,11).
-      No enemies yet (Area 3 roster not in enemies.json), no music (no Area 3 Suno song yet), relic stages wait for R5.
+      No music yet (no Area 3 Suno song), relic stages wait for R5.
 - [x] R6: places table in the brief (2026-12-22): every door, the square's stalls, well and board, the crossroads, fields, gallows tree, clearing.
-- [ ] R7: map loch, confiscation (save bump), Sroka in companions + party of 3, choice 3 effects
+- [x] Area 3 enemies (2026-12-22): zboj, czarny-pies (pair), kruki (flock of 3), wilk-wilkolaka (pair), straz-miejska
+      (stats only: placed with the jail, retune then: the escape is fought without gear), boss-wilkolak (silver, fire;
+      defeatFlag a3-wilkolak-defeated, boss music). Balance test "Area 3" (hero + Jan, L6 ordinary, boss L7 ≈0.43).
+      Placed on gosciniec (7 objects, off the road). Attack names unreviewed (round 8), defeatLine in round 8.
+- [ ] R7: map loch, confiscation (save bump), Sroka in companions + party of 3, choice 3 effects (Rob: jail next)
 - [x] R7: `failFlags` on listen steps (2026-12-22): one try (oneTry panel, new label dialogue.failedOnce), failing sets
       the flags and finishes the step. Validated (listen only, non-empty). Headless-checked with a throwaway step.
       Known gap: closing the panel before the last answer leaves the step open (a way to retry); fine for now.

@@ -126,7 +126,8 @@
     "default": "battle",
     "enemies": {
       "boss-leszy": "boss",
-      "boss-wodnik": "boss"
+      "boss-wodnik": "boss",
+      "boss-wilkolak": "boss"
     }
   },
   "moments": {

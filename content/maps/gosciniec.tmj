@@ -284,6 +284,132 @@
      "width": 16,
      "x": 48,
      "y": 416
+    },
+    {
+     "height": 16,
+     "id": 10,
+     "name": "zboj-las",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 144,
+     "y": 48,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "zboj"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 11,
+     "name": "zboj-wschod",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 656,
+     "y": 32,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "zboj"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 12,
+     "name": "kruki-pole",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 336,
+     "y": 112,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "kruki"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 13,
+     "name": "kruki-poludnie",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 640,
+     "y": 336,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "kruki"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 14,
+     "name": "psy-szubienica",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 320,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "czarny-pies"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 15,
+     "name": "wilki-polana",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 416,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "wilk-wilkolaka"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 16,
+     "name": "boss-wilkolak",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 416,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "boss-wilkolak"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -294,7 +420,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 10,
+ "nextobjectid": 17,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",
