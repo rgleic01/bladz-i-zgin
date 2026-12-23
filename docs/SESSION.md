@@ -58,8 +58,8 @@ Code to build, in order (each before the round that needs it):
       Retuned: Strażnik miejski 100 HP/att 9 (fists + Sroka 0.935, alone 0); Wilkołak 260 HP/att 11 for the trio
       (L6 0.25, L7 0.455, bell 0.69, A3 kit 0.63; Jan only 0: fight him after the jail). 87 lines voiced (1772).
       Open: Sroka has the plain "woman" voice (a voice of her own would help).
-- [ ] Dictionary batch for 1,061 new forms (Area 3) running: msgbatch_01LpGywzRkqzpuuTYZyGA4p9 (re-run
-      `npm run dictionary` resumes it).
+- [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
+      Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
       what was said (engine `heardLines`: finished steps in this run's variant, the chosen option of a choice), with ▶
       and English; a passed listening/quiz result shows its lines. Word cards work on both. Trials, haggles and gate
