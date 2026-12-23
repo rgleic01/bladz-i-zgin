@@ -107,8 +107,11 @@ describe("content/maps exits", () => {
 });
 
 describe("quest spots", () => {
-  /** Tiles reachable on foot from the map's spawn point (4-way, Collision layer). */
-  function reachable(map: RawMap): Set<string> {
+  /** Tiles a quest takes away as the story goes on (the jail's cell bars): walkable for this check. */
+  const opened = new Set(quests.flatMap((quest) => (quest.scenery ?? []).map((spot) => `${spot.map}:${spot.x},${spot.y}`)));
+
+  /** Tiles reachable on foot from the map's spawn point (4-way, Collision layer), through bars a quest opens. */
+  function reachable(map: RawMap, mapKey: string): Set<string> {
     const spawn = objectsOf(map).find((object) => object.type === "spawn");
     if (!spawn) throw new Error("map has no spawn");
     const start = [Math.floor(spawn.x / map.tilewidth), Math.floor(spawn.y / map.tileheight)];
@@ -121,7 +124,7 @@ describe("quest spots", () => {
         const ny = y + dy;
         const key = `${nx},${ny}`;
         if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height || seen.has(key)) continue;
-        if (!walkable(map, nx * map.tilewidth, ny * map.tileheight)) continue;
+        if (!walkable(map, nx * map.tilewidth, ny * map.tileheight) && !opened.has(`${mapKey}:${nx},${ny}`)) continue;
         seen.add(key);
         queue.push([nx, ny]);
       }
@@ -148,7 +151,7 @@ describe("quest spots", () => {
   it.each(spots)("$label can be reached on foot", ({ spot }) => {
     const map = maps.get(spot.map);
     expect(map, `map ${spot.map}`).toBeDefined();
-    const tiles = reachable(map!);
+    const tiles = reachable(map!, spot.map);
     // E reaches spots on or next to the player's tile.
     const near = [];
     for (let x = spot.x - 1; x <= spot.x + (spot.w ?? 1); x++) {

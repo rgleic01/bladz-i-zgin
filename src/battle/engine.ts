@@ -31,6 +31,10 @@ export type AttackDef = {
   cost?: number;
   /** Shield points one weak hit removes (Księga spells). Default 1. */
   shieldHits?: number;
+  /** Takes the target's grosze (rolled from its range), once per enemy; kept on a win or a flight (Sroka). */
+  steals?: boolean;
+  /** Lowers the target's attack by `attack` for `rounds` rounds, this one counting (Sroka's sand). */
+  weakens?: { attack: number; rounds: number };
 };
 
 /** A two-person skill: the hero uses it with a standing companion; both pay the cost; both attacks count. */
@@ -130,6 +134,10 @@ export type BattleEvent =
   | { type: "stunned"; enemy: number }
   /** A Song power stunned this enemy (its shield stays). */
   | { type: "dazed"; enemy: number }
+  /** A thief's skill took this many grosze from the enemy. */
+  | { type: "steal"; enemy: number; gold: number }
+  /** The enemy's attack is lowered for a while. */
+  | { type: "weakened"; enemy: number }
   | { type: "recover"; enemy: number; shield: number }
   | { type: "defeated"; target: ActorRef }
   | { type: "heal"; target: string; amount: number; hp: number }
@@ -163,6 +171,11 @@ type EnemyState = {
   brokenUntilRound: number;
   /** A Song power's stun: turns are skipped while round <= this (the shield stays up). */
   dazedUntilRound: number;
+  /** Already robbed (steals work once per enemy). */
+  robbed: boolean;
+  /** Attack lowered by `weakenedBy` while round <= this. */
+  weakenedUntilRound: number;
+  weakenedBy: number;
   revealed: Set<DamageTypeId>;
 };
 
@@ -203,6 +216,8 @@ export class Battle {
   private current: ActorRef | undefined;
   private finished: BattleOutcome | undefined;
   private rewards?: Pick<BattleResult, "xp" | "gold" | "loot">;
+  /** Grosze stolen during the fight (kept unless the battle is lost). */
+  private stolenGold = 0;
 
   /** The skills of whoever's turn it is (the hero's: base skills plus unlocked spells). */
   get skills(): readonly AttackDef[] {
@@ -257,6 +272,9 @@ export class Battle {
       broken: false,
       brokenUntilRound: 0,
       dazedUntilRound: 0,
+      robbed: false,
+      weakenedUntilRound: 0,
+      weakenedBy: 0,
       revealed: new Set(def.weaknesses.filter((type) => setup.knownWeaknesses.has(`${def.id}:${type}`))),
     }));
   }
@@ -358,7 +376,7 @@ export class Battle {
       // A knocked-out hero in a won (or fled) fight gets up with 1 HP.
       playerHp: this.finished === "lost" ? hero : Math.max(1, hero),
       xp: this.rewards?.xp ?? 0,
-      gold: this.rewards?.gold ?? 0,
+      gold: (this.rewards?.gold ?? 0) + (this.finished === "lost" ? 0 : this.stolenGold),
       loot: this.rewards?.loot ?? {},
       itemsUsed: { ...this.itemsUsed },
       revealed: [...this.newlyRevealed],
@@ -573,6 +591,18 @@ export class Battle {
       }
       if (enemy.hp === 0) events.push({ type: "defeated", target });
     }
+    if (attack.steals && !enemy.robbed) {
+      enemy.robbed = true;
+      const [min, max] = enemy.def.gold;
+      const gold = min + Math.floor(this.rng() * (max - min + 1));
+      this.stolenGold += gold;
+      events.push({ type: "steal", enemy: target, gold });
+    }
+    if (attack.weakens && enemy.hp > 0) {
+      enemy.weakenedBy = Math.max(enemy.weakenedUntilRound >= this.round ? enemy.weakenedBy : 0, attack.weakens.attack);
+      enemy.weakenedUntilRound = Math.max(enemy.weakenedUntilRound, this.round + Math.max(1, attack.weakens.rounds) - 1);
+      events.push({ type: "weakened", enemy: target });
+    }
     // A breaking combo shatters the shield outright, weakness or not.
     if (breaks && enemy.hp > 0 && !enemy.broken) {
       enemy.shield = 0;
@@ -588,7 +618,8 @@ export class Battle {
     const attack = pickWeighted(enemy.def.attacks, this.rng);
     const target = this.pickTarget();
     events.push({ type: "use", actor: index, name: attack.name, damageType: attack.type });
-    const amount = this.damage(attack.power + enemy.def.attack, target.def.defence, {
+    const weakened = this.round <= enemy.weakenedUntilRound ? enemy.weakenedBy : 0;
+    const amount = this.damage(Math.max(0, attack.power + enemy.def.attack - weakened), target.def.defence, {
       weak: false,
       broken: false,
       defending: target.defending,

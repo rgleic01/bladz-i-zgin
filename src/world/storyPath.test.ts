@@ -53,8 +53,11 @@ function npcMap(id: string): string | undefined {
 
 type Progress = { flags: Set<string>; done: Set<string>; maps: Set<string>; log: string[] };
 
-/** Plays the story chain forward until nothing more can happen. */
-function playChain(): Progress {
+/**
+ * Plays the story chain forward until nothing more can happen. `pick` chooses the option of every story choice
+ * ("first" or "last"): Area 3's choice 3 has two paths (quiet escape + trial, or the riot), each must reach the gate.
+ */
+function playChain(pick: "first" | "last"): Progress {
   const flags = new Set<string>(["prolog-done"]);
   const done = new Set<string>();
   const maps = new Set<string>([worldJson.startMap, (prologJson as unknown as { arrive: { map: string } }).arrive.map]);
@@ -98,7 +101,15 @@ function playChain(): Progress {
       ])].filter((map): map is string => Boolean(map));
       if (!places.every((map) => maps.has(map))) continue;
       add(done, quest.id, `quest ${quest.id}`);
+      for (const step of quest.steps) {
+        if (step.kind !== "choice") continue;
+        const option = pick === "first" ? step.options[0] : step.options[step.options.length - 1];
+        add(flags, option.flag, `  choose ${option.id} → ${option.flag}`);
+      }
       for (const flag of quest.onComplete?.setFlags ?? []) add(flags, flag, `  → ${flag}`);
+      for (const { when, flags: set } of quest.onComplete?.setFlagsWhen ?? []) {
+        if ((!when.flag || flags.has(when.flag)) && (!when.flagNot || !flags.has(when.flagNot))) for (const flag of set) add(flags, flag, `  → ${flag}`);
+      }
       // The arrest takes the player to its map (the Area 3 jail), which no exit leads into.
       const arrest = quest.onComplete?.arrest;
       if (arrest) add(maps, arrest.map, `  → taken to ${arrest.map}`);
@@ -145,10 +156,21 @@ function spotReachable(spot: Spot): boolean {
 }
 
 describe("the story path (prolog → last built area)", () => {
-  const progress = playChain();
+  const paths = { first: playChain("first"), last: playChain("last") };
+  // Everything either path reaches: every story quest must be done on one of them.
+  const progress: Progress = {
+    flags: new Set([...paths.first.flags, ...paths.last.flags]),
+    done: new Set([...paths.first.done, ...paths.last.done]),
+    maps: new Set([...paths.first.maps, ...paths.last.maps]),
+    log: paths.first.log,
+  };
 
   it("prints the path", () => {
     console.log(progress.log.join("\n"));
+  });
+
+  it.each(["first", "last"] as const)("passes the last gate whichever option the choices take (%s)", (pick) => {
+    for (const flag of lastGate.onPass.setFlags) expect(paths[pick].flags.has(flag), `${flag}\n${paths[pick].log.join("\n")}`).toBe(true);
   });
 
   it("finishes every story quest", () => {
@@ -160,9 +182,9 @@ describe("the story path (prolog → last built area)", () => {
     for (const flag of lastGate.onPass.setFlags) expect(progress.flags.has(flag), flag).toBe(true);
   });
 
-  // Flags a later content round will set. The jail's riot guards wait on a3-escape-riot, which Round 7's escape
-  // choice sets. Remove an entry once its round lands (the next test fails as a reminder).
-  const awaited = new Set(["a3-escape-riot"]);
+  // Flags a later content round will set (e.g. a3-escape-riot until Round 7 landed). Remove an entry once its
+  // round lands (the next test fails as a reminder).
+  const awaited = new Set<string>();
 
   it("only excuses awaited flags that are still unset", () => {
     expect([...awaited].filter((flag) => progress.flags.has(flag))).toEqual([]);
@@ -183,9 +205,17 @@ describe("the story path (prolog → last built area)", () => {
   });
 
   it("can walk to every NPC, quest spot and story figure", () => {
+    // NPCs heard only through a wall (Sroka and Hanka in the next cells): every step naming them plays at a spot
+    // (`at`), which is checked below; the NPC itself may stand out of reach.
+    const steps = storyQuests.flatMap((quest) => quest.steps);
+    const throughWall = (id: string): boolean => {
+      const theirs = steps.filter((step) => "npc" in step && step.npc === id);
+      return theirs.length > 0 && theirs.every((step) => "at" in step && step.at);
+    };
     const spots: Array<[string, Spot]> = [];
     for (const mapKey of progress.maps) {
       for (const object of objectsOf(mapKey).filter((o) => ["npc", "shrine", "relic", "enemy"].includes(o.type))) {
+        if (object.type === "npc" && throughWall(object.props.npc ?? object.name)) continue;
         spots.push([`${mapKey} ${object.type} ${object.name}`, { map: mapKey, x: object.tx, y: object.ty }]);
       }
     }

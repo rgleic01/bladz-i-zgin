@@ -134,6 +134,60 @@
     {
      "height": 16,
      "id": 2,
+     "name": "a3-sroka",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 96,
+     "y": 192,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a3-sroka"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 3,
+     "name": "a3-klucznik",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 64,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a3-klucznik"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 4,
+     "name": "a3-hanka",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 288,
+     "y": 192,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a3-hanka"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 5,
      "name": "straz-korytarz",
      "rotation": 0,
      "type": "enemy",
@@ -156,7 +210,7 @@
     },
     {
      "height": 16,
-     "id": 3,
+     "id": 6,
      "name": "straz-schody",
      "rotation": 0,
      "type": "enemy",
@@ -179,7 +233,7 @@
     },
     {
      "height": 16,
-     "id": 4,
+     "id": 7,
      "name": "to-miasteczko",
      "rotation": 0,
      "type": "exit",
@@ -219,7 +273,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 5,
+ "nextobjectid": 8,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

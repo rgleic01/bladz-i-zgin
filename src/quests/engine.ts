@@ -133,7 +133,8 @@ export type NpcAction =
  */
 export function npcAction(state: State, npcId: string): NpcAction {
   for (const { quest, step } of activeQuests(state)) {
-    if ("npc" in step && step.npc === npcId) return { kind: "step", quest, step };
+    // A step played at a spot (`at`) is done there, not by talking to its NPC.
+    if ("npc" in step && step.npc === npcId && !("at" in step && step.at)) return { kind: "step", quest, step };
   }
   const npc = npcById.get(npcId);
   for (const npcState of npc?.states ?? []) {
@@ -171,7 +172,9 @@ type SpotFound =
   | { kind: "read"; quest: Quest; step: Extract<QuestStep, { kind: "read" }> }
   | { kind: "pickup"; quest: Quest; step: Extract<QuestStep, { kind: "pickup" }> }
   | { kind: "dictation"; quest: Quest; step: Extract<QuestStep, { kind: "dictation" }> }
-  | { kind: "choice"; quest: Quest; step: Extract<QuestStep, { kind: "choice" }> };
+  | { kind: "choice"; quest: Quest; step: Extract<QuestStep, { kind: "choice" }> }
+  | { kind: "talk"; quest: Quest; step: Extract<QuestStep, { kind: "talk" }> }
+  | { kind: "listen"; quest: Quest; step: Extract<QuestStep, { kind: "listen" }> };
 export type SpotAction = SpotFound & { distance: number; spot: Spot };
 
 /**
@@ -199,6 +202,8 @@ export function spotAction(state: State, map: string, tileX: number, tileY: numb
     if (step.kind === "pickup") consider(step.at, { kind: "pickup", quest, step });
     if (step.kind === "dictation" && step.at) consider(step.at, { kind: "dictation", quest, step });
     if (step.kind === "choice" && step.at) consider(step.at, { kind: "choice", quest, step });
+    if (step.kind === "talk" && step.at) consider(step.at, { kind: "talk", quest, step });
+    if (step.kind === "listen" && step.at) consider(step.at, { kind: "listen", quest, step });
   }
   return found.sort((a, b) => a.distance - b.distance || Number(a.kind === "wrong") - Number(b.kind === "wrong"))[0];
 }
@@ -321,6 +326,9 @@ function completeQuest(draft: SaveData, quest: Quest): QuestCompletion {
   const items = quest.rewards.items ?? [];
   for (const { item, count } of items) giveItem(draft, item, count);
   for (const flag of quest.onComplete?.setFlags ?? []) draft.flags[flag] = true;
+  for (const { when, flags } of quest.onComplete?.setFlagsWhen ?? []) {
+    if (whenMatches(draft, when)) for (const flag of flags) draft.flags[flag] = true;
+  }
   for (const id of quest.onComplete?.leaveParty ?? []) leaveParty(draft, id);
   for (const id of quest.onComplete?.joinParty ?? []) joinParty(draft, id);
   // The arrest quest pays no reward (validated); the purse goes with everything else.

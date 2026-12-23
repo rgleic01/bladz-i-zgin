@@ -2884,10 +2884,20 @@
         "setFlags": [
           "a3-trial-done"
         ],
+        "setFlagsWhen": [
+          {
+            "when": {
+              "flagNot": "a3-hanka-hanged"
+            },
+            "flags": [
+              "a3-hanka-saved"
+            ]
+          }
+        ],
         "startQuests": []
       },
       "reviewed": false,
-      "_note": "Testimony: three listen steps with failFlags a3-hanka-hanged (one try each; failing any sets it). The verdict lines are neutral; the outcome shows afterwards (NPC lines). Claude Code: set a3-hanka-saved when a3-q12 completes without a3-hanka-hanged (content can't express 'flag not set' in onComplete). Judge's position: the town hall table (20, 5), standing at (20, 4)."
+      "_note": "Testimony: three listen steps with failFlags a3-hanka-hanged (one try each; failing any sets it). The verdict lines are neutral; the outcome shows afterwards (NPC lines). [Claude Code] onComplete.setFlagsWhen sets a3-hanka-saved unless a3-hanka-hanged. Judge's position: the town hall table (20, 5), standing at (20, 4)."
     },
     {
       "id": "a3-q13",

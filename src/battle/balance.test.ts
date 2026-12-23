@@ -463,9 +463,10 @@ describe("Area 2 balance (hero + Jan)", () => {
  * (Sroka, the third companion, joins in the jail; retune the boss once she can fight). Gear is still the village shop's
  * (Area 3 shop items come with round 8).
  */
-describe("Area 3 balance (hero + Jan)", () => {
+describe("Area 3 balance (hero + Jan; Sroka from the jail on)", () => {
   const level6 = shopGearAt(5);
   const level7 = shopGearAt(6);
+  const trio = ["jan", "sroka"];
   const rate = (enemyId: string, character: Character) => ({
     naive: winRate(enemyId, partyNaive, character, undefined, ["jan"]),
     smart: winRate(enemyId, partySmart, character, undefined, ["jan"]),
@@ -480,12 +481,10 @@ describe("Area 3 balance (hero + Jan)", () => {
       state.player.hp = 1000; // clamped to max HP by the battle setup
     });
   };
-  const straz = rate("straz-miejska", jailed);
-  const rates = Object.fromEntries(ordinary.map((id) => [id, rate(id, level6)]));
-  const wilkolak = {
-    "L6 shop": rate("boss-wilkolak", level6),
-    "L7 shop": rate("boss-wilkolak", level7),
-    "L7 A3 shop": rate("boss-wilkolak", area3ShopGearAt(6)),
+  /** The riot (Round 7): fists and Sroka; Jan waits at the inn (a3-q5 leaveParty). */
+  const straz = {
+    sroka: winRate("straz-miejska", partySmart, jailed, undefined, ["sroka"]),
+    alone: winRate("straz-miejska", partySmart, jailed),
   };
   /** With the Sygnaturka (the relic before the boss, Rob 2026-12-22): its Song stuns everything once. */
   const withBell =
@@ -496,17 +495,21 @@ describe("Area 3 balance (hero + Jan)", () => {
         state.inventory.sygnaturka = 1;
       });
     };
-  const bell = {
-    "L6 shop": winRate("boss-wilkolak", partySmartSong, withBell(level6), undefined, ["jan"]),
-    "L7 shop": winRate("boss-wilkolak", partySmartSong, withBell(level7), undefined, ["jan"]),
-    "L7 A3 shop": winRate("boss-wilkolak", partySmartSong, withBell(area3ShopGearAt(6)), undefined, ["jan"]),
-    "L7 shop alone": winRate("boss-wilkolak", partySmartSong, withBell(level7)),
+  /** The gate needs the escape too, so the boss is meant for the party of three; Jan alone (before the arrest) is a wall. */
+  const wilkolak = {
+    "L6 shop": winRate("boss-wilkolak", partySmart, level6, undefined, trio),
+    "L7 shop": winRate("boss-wilkolak", partySmart, level7, undefined, trio),
+    "L7 shop + bell": winRate("boss-wilkolak", partySmartSong, withBell(level7), undefined, trio),
+    "L7 A3 shop": winRate("boss-wilkolak", partySmart, area3ShopGearAt(6), undefined, trio),
+    "L7 shop, Jan only": winRate("boss-wilkolak", partySmart, level7, undefined, ["jan"]),
+    "L7 shop + bell, alone": winRate("boss-wilkolak", partySmartSong, withBell(level7)),
   };
+  const rates = Object.fromEntries(ordinary.map((id) => [id, rate(id, level6)]));
   const a3rates = Object.fromEntries(ordinary.map((id) => [`${id} (A3 shop)`, rate(id, area3ShopGearAt(5))]));
 
   it("prints the current win rates", () => {
-    console.table(bell);
-    console.table({ ...rates, ...a3rates, "straż (jailed)": straz, ...Object.fromEntries(Object.entries(wilkolak).map(([k, v]) => [`wilkołak ${k}`, v])) });
+    console.table({ ...rates, ...a3rates });
+    console.table({ ...Object.fromEntries(Object.entries(wilkolak).map(([k, v]) => [`wilkołak ${k}`, v])), "straż, fists + Sroka": straz.sroka, "straż alone": straz.alone });
   });
 
   it("ordinary road fights are won by a party that uses weaknesses, and punish just attacking", () => {
@@ -516,38 +519,28 @@ describe("Area 3 balance (hero + Jan)", () => {
     for (const id of ["zboj", "czarny-pies", "wilk-wilkolaka"]) expect(rates[id].naive, id).toBeLessThanOrEqual(0.5);
   });
 
-  it("the town guard is beaten barehanded in the riot with the party, never alone", () => {
-    // Measured 2026-12-22 (L6, everything confiscated, fists + Jan): 0.915; alone 0. With only fists there is no
-    // weapon choice, so naive and smart play the same. Retune once Sroka fights (she joins in the jail).
-    expect(straz.smart).toBeGreaterThanOrEqual(0.8);
-    expect(straz.smart).toBeLessThanOrEqual(0.97);
-    expect(straz.smartAlone).toBeLessThanOrEqual(0.1);
+  it("the town guard is beaten barehanded in the riot with Sroka, never alone", () => {
+    // Measured 2026-12-23 (L6, everything confiscated, fists + Sroka; guard 100 HP, attack 9): 0.935; alone 0.
+    // There are two guards, fought one after the other without healing, so each fight is kept well above even.
+    expect(straz.sroka).toBeGreaterThanOrEqual(0.85);
+    expect(straz.sroka).toBeLessThanOrEqual(0.98);
+    expect(straz.alone).toBeLessThanOrEqual(0.1);
   });
 
-  it("the Wilkołak is a real fight for the party at level 7, and a wall alone or at level 6", () => {
-    // Measured 2026-12-22: L6 0.08, L7 0.43 (smart), alone 0.
-    const best = Math.max(wilkolak["L7 shop"].naive, wilkolak["L7 shop"].smart);
-    expect(best).toBeGreaterThanOrEqual(0.35);
-    expect(best).toBeLessThanOrEqual(0.8);
-    expect(wilkolak["L6 shop"].smart).toBeLessThanOrEqual(0.25);
-    expect(wilkolak["L7 shop"].smartAlone).toBeLessThanOrEqual(0.1);
+  it("the Wilkołak is a real fight for the party of three at level 7, and a wall at level 6, with Jan only or alone", () => {
+    // Measured 2026-12-23 (260 HP, attack 11, 3 actions): L6 0.25, L7 0.455, Jan only 0, alone 0.
+    expect(wilkolak["L7 shop"]).toBeGreaterThanOrEqual(0.35);
+    expect(wilkolak["L7 shop"]).toBeLessThanOrEqual(0.7);
+    expect(wilkolak["L6 shop"]).toBeLessThanOrEqual(0.35);
+    expect(wilkolak["L7 shop, Jan only"]).toBeLessThanOrEqual(0.1);
+    expect(wilkolak["L7 shop + bell, alone"]).toBeLessThanOrEqual(0.1);
   });
 
-  it("the Sygnaturka's bell helps against the Wilkołak but doesn't win the fight for you", () => {
-    // Measured 2026-12-22 (rung on the first turn, then smart, with Jan): L6 0.12, L7 0.61, L7 A3 kit 0.84, alone 0.
-    expect(bell["L7 shop"]).toBeGreaterThan(wilkolak["L7 shop"].smart);
-    expect(bell["L7 shop"]).toBeLessThanOrEqual(0.75);
-    expect(bell["L6 shop"]).toBeLessThanOrEqual(0.3);
-    expect(bell["L7 A3 shop"]).toBeLessThanOrEqual(0.92);
-    expect(bell["L7 shop alone"]).toBeLessThanOrEqual(0.1);
-  });
-
-  it("the Area 3 shop's full kit helps against the Wilkołak but doesn't make him easy", () => {
-    // Measured 2026-12-22 (L7, topór bojowy + kolczuga + srebrna zawieszka, 350 gr): 0.74 smart, alone 0.
-    // With it the road fights get easy (zbój naive 0.88), which is what 350 grosze should buy.
-    const kit = wilkolak["L7 A3 shop"];
-    expect(kit.smart).toBeGreaterThan(wilkolak["L7 shop"].smart);
-    expect(kit.smart).toBeLessThanOrEqual(0.85);
-    expect(kit.smartAlone).toBeLessThanOrEqual(0.1);
+  it("the Sygnaturka's bell and the Area 3 kit help against the Wilkołak but don't make him easy", () => {
+    // Measured 2026-12-23: bell 0.69, A3 kit (topór bojowy + kolczuga + srebrny wisior) 0.63.
+    expect(wilkolak["L7 shop + bell"]).toBeGreaterThan(wilkolak["L7 shop"]);
+    expect(wilkolak["L7 shop + bell"]).toBeLessThanOrEqual(0.85);
+    expect(wilkolak["L7 A3 shop"]).toBeGreaterThan(wilkolak["L7 shop"]);
+    expect(wilkolak["L7 A3 shop"]).toBeLessThanOrEqual(0.85);
   });
 });

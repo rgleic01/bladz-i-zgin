@@ -61,6 +61,9 @@
       },
       "weapon": "miecz",
       "skills": [
+        "rzut-nozem",
+        "lepkie-palce",
+        "piasek-w-oczy",
         "srebrny-noz"
       ],
       "threat": 1,
