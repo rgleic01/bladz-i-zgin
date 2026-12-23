@@ -118,6 +118,22 @@
       "kind": "music",
       "source": "../suno/17, 20. - Charge of the Undead.wav"
     },
+    "coast": {
+      "kind": "music",
+      "source": "../suno/18. A4 Baltic dunes and shore - Grey-blue Coast.wav"
+    },
+    "harbour": {
+      "kind": "music",
+      "source": "../suno/19. A4 Hanseatic port - Dockside Shuffle.wav"
+    },
+    "wybrzeze-amb": {
+      "kind": "ambience",
+      "seconds": 60,
+      "layers": [
+        { "type": "wind", "gain": 0.06, "low": 80, "high": 320 },
+        { "type": "birds", "perMinute": 3, "gain": 0.04 }
+      ]
+    },
     "gosciniec-amb": {
       "kind": "ambience",
       "seconds": 60,
@@ -182,6 +198,13 @@
     "loch": {
       "music": "jail",
       "ambience": "loch-amb"
+    },
+    "wybrzeze": {
+      "music": "coast",
+      "ambience": "wybrzeze-amb"
+    },
+    "port": {
+      "music": "harbour"
     }
   },
   "battle": {

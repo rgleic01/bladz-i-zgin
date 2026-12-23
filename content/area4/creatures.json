@@ -4,7 +4,7 @@
     "Area 4 speaking creatures (schema: content/area1/SIDE.md). New: klobuk (the fishing village), purtk (the port), syrena (the shore). Returning with their Area 1 ids, names, sprites and lore: zmora (the port), boginka (the shore); they open with „Znowu ty? Tutaj pytania są trudniejsze…”. Own items in listening/creatures.json (a4-l-cr-<id>-NN), 6 each.",
     "Maps: wybrzeze (the shore and fishing village) and port, as placeholders; use the real map keys when the maps exist (creature slots are Claude Code's).",
     "hp 4, hearts 3 for all; rewards 30–35 grosze, 45–50 XP (a little above Area 3).",
-    "Sprites for the new ones are placeholders: Kłobuk Avian0 2 (a bird), Purtk Demon0 7, Syrena Humanoid0 160. Check they exist and don't clash.",
+    "Sprites (Claude Code, 2026-12-23): Kłobuk Avian0 6 (the dark, bedraggled bird), Purtk Demon0 0 (a small green imp), Syrena Humanoid0 144 (the mermaid, beside the boginka's 145). No clashes.",
     "`pace: \"fast\"`: all of Purtk's lines, the Kłobuk's intro, and 6 items (klobuk-02, klobuk-05, purtk-01–03, zmora-02). Being the first fast items, their questions/options are in English; everything else is in Polish (the brief's default)."
   ],
   "creatures": [
@@ -14,7 +14,7 @@
       "nameEn": "the kłobuk, a wet-feathered house spirit",
       "sprite": {
         "sheet": "Characters/Avian0.png",
-        "frame": 2
+        "frame": 6
       },
       "voice": "creature",
       "maps": [
@@ -87,7 +87,7 @@
       "nameEn": "Purtk, the Kashubian devil",
       "sprite": {
         "sheet": "Characters/Demon0.png",
-        "frame": 7
+        "frame": 0
       },
       "voice": "creature",
       "maps": [
@@ -162,7 +162,7 @@
       "nameEn": "the syrena, a sea maiden",
       "sprite": {
         "sheet": "Characters/Humanoid0.png",
-        "frame": 160
+        "frame": 144
       },
       "voice": "woman",
       "maps": [

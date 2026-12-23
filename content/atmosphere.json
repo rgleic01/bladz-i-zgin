@@ -48,6 +48,20 @@
         { "x": 29, "y": 13, "kind": "candle" }
       ]
     },
+    "wybrzeze": {
+      "darkness": 0.14, "darknessColor": "#0c1418", "fog": 0.14, "vignette": 0.3, "saturation": -0.18,
+      "lights": [
+        { "x": 25, "y": 6, "kind": "fire" }, { "x": 16, "y": 6, "kind": "window" }, { "x": 33, "y": 6, "kind": "window" },
+        { "x": 24, "y": 10, "kind": "candle" }, { "x": 38, "y": 25, "kind": "candle" }, { "x": 42, "y": 25, "kind": "candle" }
+      ]
+    },
+    "port": {
+      "darkness": 0.2, "darknessColor": "#0e1216", "fog": 0.08, "vignette": 0.32, "saturation": -0.12,
+      "lights": [
+        { "x": 39, "y": 7, "kind": "fire" }, { "x": 7, "y": 7, "kind": "window" }, { "x": 18, "y": 6, "kind": "window" },
+        { "x": 27, "y": 6, "kind": "window" }, { "x": 30, "y": 11, "kind": "candle" }, { "x": 39, "y": 14, "kind": "window" }
+      ]
+    },
     "loch": {
       "darkness": 0.5, "darknessColor": "#0a0806", "fog": 0, "vignette": 0.45, "saturation": -0.2,
       "lights": [

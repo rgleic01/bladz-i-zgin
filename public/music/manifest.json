@@ -135,12 +135,35 @@
    "seconds": 172.219,
    "crossfade": 6
   },
+  "gosciniec-amb": {
+   "file": "gosciniec-amb-a2f1548758d1.mp3",
+   "seconds": 60
+  },
   "loch-amb": {
    "file": "loch-amb-a4d1a9ec9915.mp3",
    "seconds": 60
   },
-  "gosciniec-amb": {
-   "file": "gosciniec-amb-a2f1548758d1.mp3",
+  "coast": {
+   "file": "coast-1de9c17dd9a8.mp3",
+   "parts": [
+    "coast-1de9c17dd9a8.1.mp3",
+    "coast-1de9c17dd9a8.2.mp3",
+    "coast-1de9c17dd9a8.3.mp3"
+   ],
+   "seconds": 187.017,
+   "crossfade": 6
+  },
+  "harbour": {
+   "file": "harbour-4bc1ae8324ab.mp3",
+   "parts": [
+    "harbour-4bc1ae8324ab.1.mp3",
+    "harbour-4bc1ae8324ab.2.mp3"
+   ],
+   "seconds": 95.12,
+   "crossfade": 6
+  },
+  "wybrzeze-amb": {
+   "file": "wybrzeze-amb-5e5955feceb2.mp3",
    "seconds": 60
   }
  }

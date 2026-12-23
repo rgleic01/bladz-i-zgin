@@ -114,6 +114,8 @@ COLLISION_TILE = ("Floor", 15, 0)  # red swatch; only marks blocked cells
 PALETTES = {
     "village": {"grass": GRASS_MOSS, "earth": MUD},
     "forest": {"grass": GRASS_DARK, "earth": FOREST_EARTH},
+    # Area 4: blue-grey dune grass on pale sand; paths and the beach are bare sand.
+    "coast": {"grass": ("Floor", 7, 3), "earth": ("Floor", 1, 16)},
 }
 
 # Tree0.png blocks (6x3 cells: 3x3 mass, single tree, inner corners).
@@ -125,10 +127,12 @@ WILLOWS = ("Tree0", 6, 33)        # grey-blue drooping trees (bog)
 LOG_WALL = ("Wall", 7, 9)         # weathered log walls of huts
 PALISADE = ("Wall", 7, 12)        # darker logs for the palisade
 STONE_WALL = ("Wall", 0, 12)      # dark stone for the skarbiec
+BRICK_WALL = ("Wall", 14, 21)     # red-brown brick: the Hanseatic port (Area 4)
 FENCE = ("Fence", 0, 6)           # grey weathered wooden fence
 
 # Pit0.png water block (8x2 cells).
 WATER = ("Pit0", 0, 16)           # dark water with an earth bank
+SEA = ("Pit0", 0, 14)             # the Baltic: grey-blue water with a stony bank (Area 4)
 
 DOOR = ("Door0", 0, 0)            # plain wooden door
 
@@ -185,20 +189,22 @@ TERRAIN = {
     "_": "planks",
     "=": "flagstones",
     "w": "water",
+    "~": "sea",
     "T": "oaks",
     "P": "pines",
     "V": "willows",
     "#": "logwall",
     "H": "palisade",
     "S": "stonewall",
+    "B": "brickwall",
     "D": "door",
     "f": "fence",
     "|": "bridge_ns",
     "/": "bridge_ew",
 }
 TREE_KINDS = {"oaks": OAKS, "pines": PINES, "willows": WILLOWS}
-WALL_KINDS = {"logwall": LOG_WALL, "palisade": PALISADE, "stonewall": STONE_WALL}
-BLOCKING_KINDS = {"water", "oaks", "pines", "willows", "logwall", "palisade", "stonewall", "fence"}
+WALL_KINDS = {"logwall": LOG_WALL, "palisade": PALISADE, "stonewall": STONE_WALL, "brickwall": BRICK_WALL}
+BLOCKING_KINDS = {"water", "sea", "brickwall", "oaks", "pines", "willows", "logwall", "palisade", "stonewall", "fence"}
 # Kinds that count as "grass" for the grass edge autotile (grass is drawn under them).
 GRASSY = {"grass", "oaks", "pines", "willows", "fence", "palisade", "water"}
 
@@ -329,14 +335,14 @@ def build(spec: dict) -> dict:
                 ground[i] = at(grass_block, floor_patch(g(0, -1), g(0, 1), g(1, 0), g(-1, 0)))
             elif k in ("planks", "door", "logwall"):
                 ground[i] = TS.gid(*PLANKS)
-            elif k in ("flagstones", "stonewall"):
+            elif k in ("flagstones", "stonewall", "brickwall"):
                 ground[i] = TS.gid(*FLAGSTONES)
             else:  # path, soil, bridges
                 ground[i] = TS.gid(*earth)
 
-            if k == "water":
-                same = lambda dx, dy: kind(x + dx, y + dy) in ("water", "bridge_ew", "bridge_ns", None)
-                ground[i] = at(WATER, pit(same(0, -1), same(1, 0), same(-1, 0)))
+            if k in ("water", "sea"):
+                same = lambda dx, dy: kind(x + dx, y + dy) in (k, "bridge_ew", "bridge_ns", None)
+                ground[i] = at(WATER if k == "water" else SEA, pit(same(0, -1), same(1, 0), same(-1, 0)))
             elif k == "bridge_ew":
                 ground[i] = TS.gid("Floor", 5, 31)
             elif k == "bridge_ns":
@@ -479,7 +485,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
 
 sys.dont_write_bytecode = True  # no __pycache__ next to the layouts
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from layouts import LOCH, BAGNA, FOREST, GOSCINIEC, MIASTECZKO, PAMIEC1, PROLOG, VILLAGE  # noqa: E402
+from layouts import LOCH, BAGNA, FOREST, GOSCINIEC, MIASTECZKO, PAMIEC1, PORT, PROLOG, VILLAGE, WYBRZEZE  # noqa: E402
 
 
 def to_json(tiled_map: dict) -> str:
@@ -502,7 +508,7 @@ def to_json(tiled_map: dict) -> str:
 
 def main() -> None:
     wanted = set(sys.argv[1:])
-    for spec in (VILLAGE, FOREST, PROLOG, BAGNA, PAMIEC1, GOSCINIEC, MIASTECZKO, LOCH):
+    for spec in (VILLAGE, FOREST, PROLOG, BAGNA, PAMIEC1, GOSCINIEC, MIASTECZKO, LOCH, WYBRZEZE, PORT):
         if wanted and spec["key"] not in wanted:
             continue
         out = MAPS_DIR / f"{spec['key']}.tmj"

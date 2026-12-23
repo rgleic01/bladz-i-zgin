@@ -4,7 +4,8 @@ TERRAIN legend (autotiled; see TERRAIN in build_maps.py)
   .  grass             ,  earth path / yard    :  tilled soil
   _  wooden floor      =  stone floor          w  water
   T  oak forest        P  pine forest          V  willow thicket
-  #  log wall (hut)    H  palisade             S  stone wall
+  #  log wall (hut)    H  palisade             S  stone wall       B  brick wall (port)
+  ~  sea (Area 4)
   D  door              f  fence                /  bridge (east-west)   |  bridge (north-south)
 
 PROPS legend: one character per single-tile prop; the full list with tiles and
@@ -716,5 +717,172 @@ SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
         ("enemy", "straz-korytarz", 13, 8, 1, 1, {"enemy": "straz-miejska", "afterFlag": "a3-escape-riot"}),
         ("enemy", "straz-schody", 15, 4, 1, 1, {"enemy": "straz-miejska", "afterFlag": "a3-escape-riot"}),
         ("exit", "to-miasteczko", 15, 0, 2, 1, {"target": "miasteczko", "entry": "z-lochu", "locked": "true", "unlockFlag": "a3-escaped"}),
+    ],
+}
+
+
+# wybrzeze: Area 4's shore. The road along the dunes runs from Kruczyn's east gate (west edge) to Mewin (east edge).
+# North of it the fishing village: hut 1 (door 16,7), Gertruda's smokehouse (door 25,7), hut 2 (door 33,7), a fenced
+# drying yard (gate 17,10); south of it hut 3, the kłobuk's house (door 28,11). The beach below, a pier (22, 22–26),
+# and the lighthouse on its spit (door 40,24; inside 38–42, 25–28). A wayside cross is the kapliczka (24,10).
+WYBRZEZE = {
+    "key": "wybrzeze",
+    "palette": "coast",
+    # 0         1         2         3         4
+    # 012345678901234567890123456789012345678901234567
+    "terrain": """
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+PPPPPPPPPP............#######...........PPPPPPPP
+PPPPPPPPPP....######..#_____#..######...PPPPPPPP
+PPPPPPPPPP....#____#..#_____#..#____#...PPPPPPPP
+PPPPPPPPPP....#____#..#_____#..#____#...........
+PPPP..........#____#..#_____#..#____#...........
+..............##D###..###D###..##D###...........
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+.........,,..ffff,ffff..............,,..........
+.........,,..f,,,,,,,f....##D###....,,..........
+PPPPPP...,,..f,,,,,,,f....#____#....,,..........
+PPPPPP...,,..f,,,,,,,f....#____#....,,..........
+PPPPPP...,,..fffffffff....#____#....,,..........
+PPPPPP...,,...............######....,,..........
+PPPPPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PPPPPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~,,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~,,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~SSSDSSS~~~~
+~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~S=====S~~~~
+~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~S=====S~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~S=====S~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~S=====S~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSSSS~~~~
+""",
+    "props": """
+                                                
+                                                
+                                                
+           y           LL  n                    
+               B  b             B ht            
+            y                         y         
+               O       O   j       u   "    y   
+      "     O       u        O                  
+                                                
+                    "                           
+                        K                       
+        v     O     u                           
+            "              t  B          "   y  
+       y      u    OO  "          y             
+                         v j  n  "          "   
+                  "                           v 
+                                                
+        @                         x           o 
+                 x         o                    
+              o                              @  
+       x    o        O u       @                
+                                            o   
+                                                
+                                                
+                                                
+                                      i   i     
+                                                
+                                                
+                                      O   Z     
+                                                
+""",
+    "objects": [
+        ("spawn", "spawn", 2, 9, 1, 1, {}),
+        ("exit", "to-miasteczko", 0, 8, 1, 2, {"target": "miasteczko"}),
+        ("exit", "to-port", 47, 8, 1, 2, {"target": "port"}),
+        ("shrine", "kapliczka", 24, 11, 1, 1, {}),        # in front of the wayside cross (24,10)
+        # Speaking creatures: 2 slots for the shore's 3 (klobuk, syrena, boginka), drawn per run.
+        ("creature", "wies", 32, 11, 1, 1, {}),           # by hut 3, the kłobuk's house
+        ("creature", "plaza", 16, 19, 1, 1, {}),          # on the beach, west of the pier
+    ],
+}
+
+# port: Mewin, the walled Hanseatic port. West gate (0, 11–12) from the shore. North row: the kantor (counting house,
+# door 7,8), the customs house (door 18,7), the harbour master (door 27,7), the tavern by the quay (door 39,8). South
+# row: warehouse 1 (door 7,13), warehouse 2 (door 17,14), houses (door 39,13). The square in the middle with the well
+# (27,13) and the notice board (25,11); the quay (rows 22–23) and three piers into the harbour (x 8–9, 20–21, 33–34).
+PORT = {
+    "key": "port",
+    "palette": "village",
+    # 0         1         2         3         4
+    # 012345678901234567890123456789012345678901234567
+    "terrain": """
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+B==============================================B
+B==BBBBBBBBBB==BBBBBBB==BBBBBBBB==BBBBBBBBBBB==B
+B==B________B==B_____B==B______B==B_________B==B
+B==B________B==B_____B==B______B==B_________B==B
+B==B________B==B_____B==B______B==B_________B==B
+B==B________B==B_____B==B______B==B_________B==B
+B==B________B==BBBDBBB==BBBDBBBB==B_________B==B
+B==BBBBDBBBBB=====================BBBBBDBBBBB==B
+B==============================================B
+B==============================================B
+===============================================B
+===============================================B
+B==BBBBDBBBB======================BBBBBDBBBBB==B
+B==B_______B==BBBDBBB=============B_________B==B
+B==B_______B==B_____B=============B_________B==B
+B==B_______B==B_____B=============B_________B==B
+B==B_______B==B_____B=============B_________B==B
+B==B_______B==B_____B=============B_________B==B
+B==BBBBBBBBB==BBBBBBB=============BBBBBBBBBBB==B
+B==============================================B
+B==============================================B
+B______________________________________________B
+B______________________________________________B
+~~~~~~~~||~~~~~~~~~~||~~~~~~~~~~~||~~~~~~~~~~~~~
+~~~~~~~~||~~~~~~~~~~||~~~~~~~~~~~||~~~~~~~~~~~~~
+~~~~~~~~||~~~~~~~~~~||~~~~~~~~~~~||~~~~~~~~~~~~~
+~~~~~~~~||~~~~~~~~~~||~~~~~~~~~~~||~~~~~~~~~~~~~
+~~~~~~~~||~~~~~~~~~~||~~~~~~~~~~~||~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+""",
+    "props": """
+                                                
+                                                
+                                                
+    Zb     b    b   Z    b   ht    OO      b    
+                                                
+         {-}                          {-}       
+                O   u    j               ht     
+    $      $                       B            
+                                                
+                                                
+                                                
+                         s    K
+                                                
+                           W                    
+    OO    u                        B       b    
+               O   u                            
+      $                                         
+          O      u                              
+    uu    O    j   J                t      Z    
+                                                
+                                                
+  OO                                        O   
+            uuO           O$  R         u       
+                                                
+                                                
+                                                
+                                                
+                                                
+                                                
+                                                
+""",
+    "objects": [
+        ("spawn", "spawn", 2, 11, 1, 1, {}),
+        ("exit", "to-wybrzeze", 0, 11, 1, 2, {"target": "wybrzeze"}),
+        ("shrine", "kapliczka", 30, 12, 1, 1, {}),        # in front of the cross in the square (30,11)
+        # Speaking creatures: 1 slot for the port's 2 (purtk, zmora), drawn per run.
+        ("creature", "nabrzeze", 31, 21, 1, 1, {}),       # on the quay
     ],
 }
