@@ -47,6 +47,19 @@ Code to build, in order (each before the round that needs it):
       20–45 (targets 58 for all three). Rob (2026-12-23): the heist gives back half the purse (HEIST_PURSE_SHARE,
       confiscation.ts; notice `quests.returnedGold`, unreviewed Polish). R6 still adds a town treasurer with `bank`
       lines at the ratusz strongbox (23,5) (in the brief); riot guards (8–14 each) and zbój (12–22) cover the rest.
+- [x] R7 merged (2026-12-23, content/area3-r7b; r7 was an earlier draft, both branches deleted). Code:
+      talk/listen `at` (played at a spot; NPC only names the speaker; npcAction skips them), onComplete.setFlagsWhen
+      (a3-q12: a3-hanka-saved unless hanged), storyPath plays both choice branches (first/last option) and both reach
+      the gate; `awaited` now empty; exits test walks through quest-opened bars; through-wall NPCs exempt from the
+      walk check. NPC objects: loch a3-sroka (6,12), a3-klucznik (24,4), a3-hanka (18,12); town a3-sedzia (20,4),
+      a3-hanka-sad (21,6). Gate already requires a3-escaped (content). Sroka: skills rzut-nozem (hits 2),
+      lepkie-palce (`steals`: enemy's grosze once, kept unless lost), piasek-w-oczy (`weakens` attack 5, 2 rounds),
+      srebrny-noz; combo „Szybka ręka” (trust 2; description unreviewed). Labels „Kradzież”, „Osłabienie”.
+      Retuned: Strażnik miejski 100 HP/att 9 (fists + Sroka 0.935, alone 0); Wilkołak 260 HP/att 11 for the trio
+      (L6 0.25, L7 0.455, bell 0.69, A3 kit 0.63; Jan only 0: fight him after the jail). 87 lines voiced (1772).
+      Open: Sroka has the plain "woman" voice (a voice of her own would help).
+- [ ] Dictionary batch for 1,061 new forms (Area 3) running: msgbatch_01LpGywzRkqzpuuTYZyGA4p9 (re-run
+      `npm run dictionary` resumes it).
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
       what was said (engine `heardLines`: finished steps in this run's variant, the chosen option of a choice), with ▶
       and English; a passed listening/quiz result shows its lines. Word cards work on both. Trials, haggles and gate
