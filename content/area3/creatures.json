@@ -46,6 +46,11 @@
           "voice": "creature",
           "text": "U mnie wszystko ma swoją cenę, przybyszu. Twoje grosze, twój miecz… a może coś, o czym jeszcze nie wiesz, że to masz? Potargujmy się.",
           "en": "With me everything has its price, stranger. Your coins, your sword… or maybe something you don't yet know you have? Let's haggle."
+        },
+        {
+          "voice": "creature",
+          "text": "Zarządca? Ha! Zarządca liczy słoje i myśli, że coś wie. A ja byłem przy tym, jak podpisywano pierwszą umowę. Atrament jeszcze nie wysechł, a już było po wszystkim.",
+          "en": "The steward? Ha! The steward counts jars and thinks he knows something. But I was there when the first contract was signed. The ink hadn't dried yet, and it was all over."
         }
       ],
       "win": [
@@ -73,7 +78,7 @@
         ]
       },
       "lore": "Boruta is the best-known devil of Polish folklore, tied to the town of Łęczyca, where he is said to guard treasure in the castle cellars. He often appears as a nobleman in old Polish dress, sly rather than terrifying, and loves a bargain.",
-      "_note": "His duel is a haggle (Round 5: three haggles in haggles.json, won at or below target), so he has no listening items of his own; formats/difficulty are only there to satisfy the schema. „Umowa starsza niż ty” is the brief's line. The nobleman's dress is anachronistic for a medieval setting, but it is how he is told.",
+      "_note": "His duel is a haggle (Round 5: three haggles in haggles.json, won at or below target), so he has no listening items of his own; formats/difficulty are only there to satisfy the schema. „Umowa starsza niż ty” is the brief's line. The nobleman's dress is anachronistic for a medieval setting, but it is how he is told. Round 7: a third intro line hints at the castle's oldest contract (beat 8); he was there when it was signed.",
       "reviewed": false
     },
     {

@@ -8,7 +8,9 @@
     "Answer language: talks 1–3 Polish (lang pl), 4–6 English, for both the note and the spoken question. The older campfire brief said spoken versions keep English answers; flip jan-01…03-sq to English if you prefer that.",
     "Labels: {name} is always the subject, so it never inflects; {skill} stands uninflected in quotes.",
     "Unsure Polish (please check): „stawaj na kępach trawy” (habitual imperative; „stąpaj” would be more literary); „śpię twarzą do ciebie”; „To to zielone i miękkie” (the doubled „to” is intended: „that's the green soft thing”).",
-    "Not used: „Szukają ciebie.”, the player's name, Racibor, the pact, anything from Area 3."
+    "Not used: „Szukają ciebie.”, the player's name, Racibor, the pact, anything from Area 3.",
+    "Sroka's six campfire talks (Area 3 round 7), kind listen, voice woman, fast and slangy but correct Polish: how she was caught (1); her street name and why she keeps her real one (2); her brother in the castle mines (3, matches the jailer's letter); at trust 2+ she half-admits writing paid, untrue letters (4); any seal can be faked, she has harmed 'almost nobody' (5); a stone in the shoe, no confession (6, trust 4+). Never says she forged the player's letter. Answer language: 1–3 Polish, 4–6 English.",
+    "Jan's talks 7–9 (after a3-kasia-arrived): Kasia's cold hands and her name written on her palm (in the spoken version he says it aloud); she's right to be angry, and the one thing the mist didn't take; her 'go, but come back' and his first promise since the forest. Notes 40–90 words; spoken versions halting, voice man."
   ],
   "_spec": {
     "what": "Campfire talks (WORLD_PLAN §4.3, docs/plans/party-battles.md). When the player rests at a kapliczka with a companion in the party, that companion may share something: a short voiced story (kind \"listen\": 2–4 lines) or, for Jan, who is mute, a short birch-bark note (kind \"note\": a mini reading). Then one comprehension question. Understanding it raises the companion's trust by 1 (companions.json `trust` says what that unlocks); missing it costs nothing, and the same talk comes back at a later rest.",
@@ -583,6 +585,489 @@
             "When the two of you are through the marshes"
           ],
           "explanation": "„Dług… chyba spłaciłem. Ale nie odejdę. Nawet gdyby mgła wołała… głosem Kasi.” The debt is paid and he stays anyway."
+        }
+      }
+    },
+    {
+      "id": "sroka-01",
+      "companion": "sroka",
+      "kind": "listen",
+      "lines": [
+        {
+          "id": "sroka-01-l1",
+          "voice": "woman",
+          "text": "Złapali mnie przez głupotę. Frajer z ratusza nosił sakiewkę przywiązaną rzemieniem do pasa. Kto tak robi?",
+          "en": "They caught me out of stupidity. Some sucker from the town hall wore his purse tied to his belt with a strap. Who does that?"
+        },
+        {
+          "id": "sroka-01-l2",
+          "voice": "woman",
+          "text": "Ciągnę, a ona nie puszcza. On się odwraca, ja się uśmiecham, a za mną stoi straż. Pięknie.",
+          "en": "I pull, and it won't come. He turns round, I smile, and behind me stand the guards. Lovely."
+        }
+      ],
+      "question": {
+        "id": "sroka-01-q",
+        "lang": "pl",
+        "prompt": "Dlaczego złapali Srokę?",
+        "answers": [
+          "Bo sakiewka była przywiązana do pasa i nie dała się wyrwać.",
+          "Bo pisarz z ratusza od razu ją rozpoznał.",
+          "Bo uśmiechnęła się do strażnika.",
+          "Bo próbowała ukraść coś strażnikowi."
+        ],
+        "explanation": "The purse was tied „rzemieniem do pasa”: „Ciągnę, a ona nie puszcza”, and the guards were right behind her."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "sroka-02",
+      "companion": "sroka",
+      "kind": "listen",
+      "lines": [
+        {
+          "id": "sroka-02-l1",
+          "voice": "woman",
+          "text": "Sroka, bo biorę, co się błyszczy. Tak mnie nazwali na ulicy i tak zostało.",
+          "en": "Sroka, because I take what glitters. That's what they called me on the street, and it stuck."
+        },
+        {
+          "id": "sroka-02-l2",
+          "voice": "woman",
+          "text": "Prawdziwego imienia ci nie powiem. Dziś imiona są drogie. Sam widzisz, co się w tej dolinie z nimi dzieje.",
+          "en": "My real name I won't tell you. Names are expensive these days. You can see for yourself what happens to them in this valley."
+        }
+      ],
+      "question": {
+        "id": "sroka-02-q",
+        "lang": "pl",
+        "prompt": "Dlaczego Sroka nie mówi, jak naprawdę ma na imię?",
+        "answers": [
+          "Bo w tej dolinie imiona są cenne i łatwo je stracić.",
+          "Bo sama już go nie pamięta.",
+          "Bo strażnicy szukają jej po imieniu.",
+          "Bo wstydzi się swojego imienia."
+        ],
+        "explanation": "„Dziś imiona są drogie. Sam widzisz, co się w tej dolinie z nimi dzieje”: names get lost or taken here, so she keeps hers."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "sroka-03",
+      "companion": "sroka",
+      "kind": "listen",
+      "lines": [
+        {
+          "id": "sroka-03-l1",
+          "voice": "woman",
+          "text": "Mam brata. Młodszego. Siedzi w kopalni pod zamkiem, za długi ojca. Ojciec umarł, a dług został.",
+          "en": "I've got a brother. Younger. He's down in the mine under the castle, for our father's debts. Father died, but the debt stayed."
+        },
+        {
+          "id": "sroka-03-l2",
+          "voice": "woman",
+          "text": "Każdy grosz, który zwinę, idzie na niego. Jeszcze trochę i go stamtąd wykupię. Nie śmiej się.",
+          "en": "Every grosz I nick goes to him. A bit more and I'll buy him out of there. Don't laugh."
+        }
+      ],
+      "question": {
+        "id": "sroka-03-q",
+        "lang": "pl",
+        "prompt": "Na co Sroka zbiera pieniądze?",
+        "answers": [
+          "Żeby wykupić brata z kopalni.",
+          "Żeby spłacić własne długi w mieście.",
+          "Żeby zapłacić za pogrzeb ojca.",
+          "Żeby uciec daleko od doliny."
+        ],
+        "explanation": "„Każdy grosz, który zwinę, idzie na niego… go stamtąd wykupię.” The debt was her father's, and he is dead."
+      },
+      "reviewed": false,
+      "_note": "Matches the jailer's letter in a3-q8 (the boy from Kruczyn who believes his sister will buy him out)."
+    },
+    {
+      "id": "sroka-04",
+      "companion": "sroka",
+      "kind": "listen",
+      "lines": [
+        {
+          "id": "sroka-04-l1",
+          "voice": "woman",
+          "text": "Skąd umiem pisać? A co, kradzieje nie mogą znać liter?",
+          "en": "How come I can write? What, can't thieves know their letters?"
+        },
+        {
+          "id": "sroka-04-l2",
+          "voice": "woman",
+          "text": "Dobra, powiem tyle: kiedyś pisałam dla ludzi, którzy płacili za ładne litery. Ładne i nie zawsze prawdziwe.",
+          "en": "All right, I'll say this much: I used to write for people who paid for pretty letters. Pretty, and not always true."
+        },
+        {
+          "id": "sroka-04-l3",
+          "voice": "woman",
+          "text": "Teraz kradnę. Przynajmniej nie muszę kłamać na pergaminie.",
+          "en": "Now I steal. At least I don't have to lie on parchment."
+        }
+      ],
+      "question": {
+        "id": "sroka-04-q",
+        "lang": "en",
+        "prompt": "What does Sroka admit about her past?",
+        "answers": [
+          "She used to write for money, and not always the truth",
+          "She learnt to write in the jail",
+          "She stole the letters she writes",
+          "She was a teacher before she stole"
+        ],
+        "explanation": "„Pisałam dla ludzi, którzy płacili za ładne litery. Ładne i nie zawsze prawdziwe.” Her scribe past, half-said."
+      },
+      "reviewed": false,
+      "when": {
+        "flag": "trust:sroka:combo"
+      },
+      "_note": "Trust 4–6 crack the surface: a scribe who wrote untrue things for pay. No word about a letter for the player."
+    },
+    {
+      "id": "sroka-05",
+      "companion": "sroka",
+      "kind": "listen",
+      "lines": [
+        {
+          "id": "sroka-05-l1",
+          "voice": "woman",
+          "text": "Pieczęć? To tylko wosk. Kto ma pewną rękę i dobre oko, ten zrobi każdą. Nawet zamkową.",
+          "en": "A seal? It's only wax. Anyone with a steady hand and a good eye can make any one. Even the castle's."
+        },
+        {
+          "id": "sroka-05-l2",
+          "voice": "woman",
+          "text": "Co się tak patrzysz? Ja tylko mówię. Nikomu nic nie zrobiłam. Prawie nikomu.",
+          "en": "Why are you staring like that? I'm only saying. I haven't done anything to anyone. Almost anyone."
+        },
+        {
+          "id": "sroka-05-l3",
+          "voice": "woman",
+          "text": "Śpij już. Jutro długa droga.",
+          "en": "Go to sleep. Long road tomorrow."
+        }
+      ],
+      "question": {
+        "id": "sroka-05-q",
+        "lang": "en",
+        "prompt": "What does Sroka's 'almost anyone' suggest?",
+        "answers": [
+          "She has done harm to someone, and won't say whom",
+          "She has never forged anything",
+          "She only ever stole from the castle",
+          "She is joking about the guards"
+        ],
+        "explanation": "After explaining that any seal can be faked, she says „Nikomu nic nie zrobiłam. Prawie nikomu.” and changes the subject."
+      },
+      "reviewed": false,
+      "_note": "A small hint at the forged letter (its castle seal). Nothing more."
+    },
+    {
+      "id": "sroka-06",
+      "companion": "sroka",
+      "kind": "listen",
+      "lines": [
+        {
+          "id": "sroka-06-l1",
+          "voice": "woman",
+          "text": "Czasem człowiek robi coś złego dla kogoś, kogo kocha. Wtedy wydaje się, że to nic.",
+          "en": "Sometimes a person does something bad for someone they love. At the time it seems like nothing."
+        },
+        {
+          "id": "sroka-06-l2",
+          "voice": "woman",
+          "text": "Potem nosi to w sobie jak kamień w bucie. Idzie dalej, ale każdy krok boli.",
+          "en": "Afterwards they carry it inside like a stone in a shoe. They keep walking, but every step hurts."
+        },
+        {
+          "id": "sroka-06-l3",
+          "voice": "woman",
+          "text": "Nie pytaj, o co chodzi. Kiedyś ci powiem. Może. Jak będziesz mnie mniej lubił.",
+          "en": "Don't ask what it's about. One day I'll tell you. Maybe. When you like me less."
+        }
+      ],
+      "question": {
+        "id": "sroka-06-q",
+        "lang": "en",
+        "prompt": "What is Sroka really telling him?",
+        "answers": [
+          "She is carrying a guilt she isn't ready to confess",
+          "She has a stone in her shoe and is limping",
+          "She wants to leave the party",
+          "She regrets stealing from the guild"
+        ],
+        "explanation": "The stone in the shoe is a metaphor for guilt („robi coś złego dla kogoś, kogo kocha”). „Kiedyś ci powiem. Może.”: no confession."
+      },
+      "reviewed": false,
+      "when": {
+        "flag": "trust:sroka:quest"
+      },
+      "_note": "Closest to the confession; never says it (that's Area 4)."
+    },
+    {
+      "id": "jan-07",
+      "companion": "jan",
+      "kind": "note",
+      "when": {
+        "flag": "a3-kasia-arrived"
+      },
+      "note": {
+        "title": "Ręce",
+        "level": "B1+",
+        "text": "Kasia trzymała mnie za rękę przy studni. Ma dalej zimne ręce. Zawsze miała. Kiedyś grzałem je w swoich, przy piecu, i śmiała się, że jestem jak piec. Przy studni chciałem powiedzieć jej imię. Głośno. Nie umiałem. Napisałem je palcem na jej dłoni. Zrozumiała. Chyba.",
+        "en": "Kasia held my hand by the well. Her hands are still cold. They always were. I used to warm them in mine, by the stove, and she laughed that I was like a stove. By the well I wanted to say her name. Out loud. I couldn't. I wrote it with my finger on her palm. She understood. I think.",
+        "glossary": [
+          {
+            "form": "dalej",
+            "base": "dalej",
+            "english": "still"
+          },
+          {
+            "form": "grzałem",
+            "base": "grzać",
+            "english": "to warm"
+          },
+          {
+            "form": "piecu",
+            "base": "piec",
+            "english": "stove"
+          },
+          {
+            "form": "Głośno",
+            "base": "głośno",
+            "english": "out loud"
+          },
+          {
+            "form": "dłoni",
+            "base": "dłoń",
+            "english": "palm"
+          }
+        ]
+      },
+      "question": {
+        "id": "jan-07-q",
+        "lang": "pl",
+        "prompt": "Jak Jan powiedział Kasi jej imię?",
+        "answers": [
+          "Napisał je palcem na jej dłoni.",
+          "Powiedział je głośno przy studni.",
+          "Napisał je na korze brzozy.",
+          "Nie powiedział go wcale."
+        ],
+        "explanation": "„Chciałem powiedzieć jej imię. Głośno. Nie umiałem. Napisałem je palcem na jej dłoni.”"
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-07-s1",
+            "voice": "man",
+            "text": "Kasia… ma zimne ręce. Zawsze miała.",
+            "en": "Kasia… has cold hands. She always did."
+          },
+          {
+            "id": "jan-07-s2",
+            "voice": "man",
+            "text": "Przy studni… chciałem powiedzieć jej imię. Wyszło… cicho. Ledwo.",
+            "en": "By the well… I wanted to say her name. It came out… quiet. Barely."
+          },
+          {
+            "id": "jan-07-s3",
+            "voice": "man",
+            "text": "Powiedziałem jeszcze raz. Głośniej. Uśmiechnęła się. Pierwszy raz… od dawna.",
+            "en": "I said it again. Louder. She smiled. First time… in a long while."
+          }
+        ],
+        "question": {
+          "id": "jan-07-sq",
+          "lang": "pl",
+          "prompt": "Co się stało, kiedy Jan powiedział imię Kasi drugi raz?",
+          "answers": [
+            "Kasia się uśmiechnęła.",
+            "Kasia się rozpłakała.",
+            "Kasia go nie usłyszała.",
+            "Kasia odeszła od studni."
+          ],
+          "explanation": "„Powiedziałem jeszcze raz. Głośniej. Uśmiechnęła się.”"
+        }
+      }
+    },
+    {
+      "id": "jan-08",
+      "companion": "jan",
+      "kind": "note",
+      "when": {
+        "flag": "a3-kasia-arrived"
+      },
+      "note": {
+        "title": "Złość",
+        "level": "B1+",
+        "text": "Kasia jest zła. Ma rację. Wyszedłem we wtorek przed świtem, bez słowa, a ona szła za mną przez bagna trzy dni. Wczoraj powiedziała, że nie wie, czy mnie jeszcze zna. Ja też nie wiem, czy siebie znam. W lesie coś ze mnie wyszło i nie wróciło. Ale ją znam. Tego mgła mi nie zabrała.",
+        "en": "Kasia is angry. She's right. I left on Tuesday before dawn, without a word, and she walked after me through the marshes for three days. Yesterday she said she doesn't know if she still knows me. I don't know if I know myself either. In the forest something went out of me and didn't come back. But I know her. That the mist didn't take from me.",
+        "glossary": [
+          {
+            "form": "Ma rację",
+            "base": "mieć rację",
+            "english": "to be right"
+          },
+          {
+            "form": "bez słowa",
+            "base": "bez słowa",
+            "english": "without a word"
+          },
+          {
+            "form": "wyszło",
+            "base": "wychodzić / wyjść",
+            "english": "to go out"
+          },
+          {
+            "form": "zabrała",
+            "base": "zabierać / zabrać",
+            "english": "to take away"
+          }
+        ]
+      },
+      "question": {
+        "id": "jan-08-q",
+        "lang": "pl",
+        "prompt": "Czego mgła nie zabrała Janowi?",
+        "answers": [
+          "Tego, że zna i pamięta Kasię.",
+          "Jego głosu i słów.",
+          "Drogi do domu.",
+          "Tego, kim był w lesie."
+        ],
+        "explanation": "„Ale ją znam. Tego mgła mi nie zabrała.” He's unsure about himself, not about her."
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-08-s1",
+            "voice": "man",
+            "text": "Kasia jest zła. Ma… rację.",
+            "en": "Kasia is angry. She's… right."
+          },
+          {
+            "id": "jan-08-s2",
+            "voice": "man",
+            "text": "Wyszedłem bez słowa. Ona szła za mną… trzy dni. Przez bagna.",
+            "en": "I left without a word. She walked after me… three days. Through the marshes."
+          },
+          {
+            "id": "jan-08-s3",
+            "voice": "man",
+            "text": "Ja siebie… nie znam. Ale ją znam. Tego mgła… nie wzięła.",
+            "en": "Myself… I don't know. But her I know. That the mist… didn't take."
+          }
+        ],
+        "question": {
+          "id": "jan-08-sq",
+          "lang": "pl",
+          "prompt": "Dlaczego Jan mówi, że Kasia ma rację?",
+          "answers": [
+            "Bo odszedł bez słowa, a ona szła za nim przez bagna.",
+            "Bo nie chciał z nią rozmawiać przy studni.",
+            "Bo wziął jej pieniądze na drogę.",
+            "Bo zostawił ją samą w karczmie."
+          ],
+          "explanation": "„Wyszedłem bez słowa. Ona szła za mną… trzy dni.” He left without a goodbye (as in his Area 2 talk 3)."
+        }
+      }
+    },
+    {
+      "id": "jan-09",
+      "companion": "jan",
+      "kind": "note",
+      "when": {
+        "flag": "a3-kasia-arrived"
+      },
+      "note": {
+        "title": "Dom",
+        "level": "B1+",
+        "text": "Kasia chce, żebym wrócił z nią do wioski. Mówi, że ty sobie poradzisz. Może tak. Ale jestem ci winien więcej niż życie. I chcę zobaczyć, kto nam to wszystko zrobił. Napisałem jej to. Długo czytała. Potem powiedziała: to idź, ale wróć. Obiecałem. Pierwsza obietnica od lasu.",
+        "en": "Kasia wants me to go back to the village with her. She says you'll manage. Maybe so. But I owe you more than my life. And I want to see who did all this to us. I wrote it to her. She read it for a long time. Then she said: then go, but come back. I promised. The first promise since the forest.",
+        "glossary": [
+          {
+            "form": "poradzisz",
+            "base": "radzić / poradzić sobie",
+            "english": "to manage, cope"
+          },
+          {
+            "form": "winien",
+            "base": "winien",
+            "english": "owing (I owe)"
+          },
+          {
+            "form": "Obiecałem",
+            "base": "obiecywać / obiecać",
+            "english": "to promise"
+          },
+          {
+            "form": "obietnica",
+            "base": "obietnica",
+            "english": "promise"
+          }
+        ]
+      },
+      "question": {
+        "id": "jan-09-q",
+        "lang": "en",
+        "prompt": "What did Jan and Kasia agree?",
+        "answers": [
+          "He goes on with you, and promises to come back to her",
+          "He goes home with her to the village",
+          "She comes with you both to the castle",
+          "He stays with her in Kruczyn until spring"
+        ],
+        "explanation": "„To idź, ale wróć. Obiecałem.” He keeps going: he owes you, and wants to see who did this."
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-09-s1",
+            "voice": "man",
+            "text": "Kasia chce… żebym wrócił. Do wioski. Z nią.",
+            "en": "Kasia wants… me to go back. To the village. With her."
+          },
+          {
+            "id": "jan-09-s2",
+            "voice": "man",
+            "text": "Ale ja… idę z tobą. Muszę zobaczyć, kto nam to zrobił.",
+            "en": "But I… am going with you. I have to see who did this to us."
+          },
+          {
+            "id": "jan-09-s3",
+            "voice": "man",
+            "text": "Powiedziała: idź. Ale wróć. Obiecałem.",
+            "en": "She said: go. But come back. I promised."
+          }
+        ],
+        "question": {
+          "id": "jan-09-sq",
+          "lang": "en",
+          "prompt": "Why does Jan keep going instead of going home?",
+          "answers": [
+            "He wants to see who did all this to them",
+            "Kasia told him to stay away",
+            "He doesn't remember the way home",
+            "He's afraid of the village elders"
+          ],
+          "explanation": "„Muszę zobaczyć, kto nam to zrobił.” And Kasia lets him go if he comes back."
         }
       }
     }

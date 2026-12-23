@@ -4,7 +4,8 @@
     "Spots, all from the brief's places table: the crier on the square (19, 14); the notice board (17, 11); the market woman at the south-west stall (16, 20); the guild hall shelf (10, 7); the inn; the barrels west of the square (13–14, 12); the yard south of the inn.",
     "Quest questions: Polish for the easier ones, English for the harder (the Area 3 answer-language ramp).",
     "Story hints only: words slip most when the stranger stands near (a3-q1); the mist gives back only part of what it took (a3-q2); the ledger's first entry, word for word, with nobody commenting (a3-q4); the town blames the stranger (a3-q1, a3-q5).",
-    "New flags: a3-cure-bought, a3-kasia-arrived, a3-ledger-read, a3-arrested. New quest item a3-pakunek (items.json)."
+    "New flags: a3-cure-bought, a3-kasia-arrived, a3-ledger-read, a3-arrested. New quest item a3-pakunek (items.json).",
+    "Round 7 (the jail and the trial): a3-q8 the cell (Sroka through the wall, the guard rotation overheard, thieves' cant, the jailer's letter for his blind eye, Hanka through the other wall; Sroka joins, flag a3-sroka-joined) → a3-q9 choice 3 → a3-q10 quiet escape (cells 1–2 open; evidence room; returnGear; a3-escaped), then a3-q12 the trial (3 testimony steps, failFlags a3-hanka-hanged); or a3-q11 the riot (all four cells open; Hanka freed; returnGear; a3-escaped + a3-hanka-saved). Both escapes start a3-q13: Jan rejoins at the inn. Steps that play at a spot carry `at` (and keep `npc` until talk/listen take `at`): a3-q8 wall, rotation, cant, bargain, hanka; a3-q9 choice; a3-q10 out, stairs; a3-q11 riot, stairs. Boruta's buyback needs no quest step."
   ],
   "quests": [
     {
@@ -992,7 +993,10 @@
         "arrest": {
           "map": "loch",
           "entry": "cela"
-        }
+        },
+        "startQuests": [
+          "a3-q8"
+        ]
       },
       "reviewed": false,
       "_note": "No rewards and no perfectBonus, as the brief says. [Claude Code] leaveParty jan: Jan stays with Kasia at the inn while the hero is in the jail; Round 7's escape brings him back (joinParty). The guard's „Miecz” assumes a sword; the arrest takes whatever he carries, so the line is only a figure of speech if he has another weapon."
@@ -1603,6 +1607,1342 @@
       },
       "reviewed": false,
       "_note": "The clerk is the red herring's man: the steward counts, someone else takes. Variant 1's rope is a dark joke for the trial (the wójt's new rope, bank C tone-009)."
+    },
+    {
+      "id": "a3-q8",
+      "title": "W lochu",
+      "titleEn": "In the jail",
+      "giver": "a3-sroka",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "He wakes in cell 2. Through the wall: Sroka, a thief, a week in the next cell, who knows every step of the guards. Eavesdropping on the jailer and a guard gives the rotation: after midnight the corridor is empty for a quarter of an hour. A prisoner in cell 4 talks thieves' cant and threatens to tell if they leave him. The jailer can't read: reading him a letter from his son in the castle mines buys his blind eye (a boy from Kruczyn works there, sure his sister will buy him out). Through the other wall, the old midwife awaits trial on Thursday. Then Sroka asks: out quietly, the two of them, or open every cell (choice 3). Sroka joins the party.",
+      "requires": {
+        "quests": [
+          "a3-q5"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "wall",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "loch",
+            "x": 9,
+            "y": 12
+          },
+          "lines": [
+            {
+              "id": "a3-q8-01",
+              "voice": "woman",
+              "text": "Ej, nowy. Słyszysz mnie? Przyłóż ucho do ściany, bo krzyczeć nie będę.",
+              "en": "Hey, new boy. Can you hear me? Put your ear to the wall, because I'm not going to shout.",
+              "_note": "Sroka: fast, clipped, street speech. The player is at (9, 12), she at (6, 12).",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-02",
+              "voice": "woman",
+              "text": "Mów mi Sroka. Bo biorę wszystko, co się błyszczy. Ciebie wzięli za mgłę? Ładnie. Mnie tylko za sakiewkę.",
+              "en": "Call me Sroka. Because I take anything that glitters. They took you in for the mist? Nice. Me, only for a purse.",
+              "_note": "Her name line: the magpie that steals shiny things (a common folk belief).",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-03",
+              "voice": "woman",
+              "text": "Siedzę tu od tygodnia. Znam każdy krok klawisza. Chcesz stąd wyjść? To słuchaj, co gadają na korytarzu.",
+              "en": "I've been in here a week. I know every step the screw takes. Want to get out of here? Then listen to what they say in the corridor.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Przyłóż ucho",
+              "base": "przykładać / przyłożyć ucho",
+              "english": "to put one's ear (to)"
+            },
+            {
+              "form": "błyszczy",
+              "base": "błyszczeć",
+              "english": "to glitter, shine"
+            },
+            {
+              "form": "wzięli",
+              "base": "brać / wziąć",
+              "english": "to take (here: arrest)"
+            },
+            {
+              "form": "klawisza",
+              "base": "klawisz",
+              "english": "jailer, screw (prison slang)"
+            },
+            {
+              "form": "gadają",
+              "base": "gadać",
+              "english": "to talk, chatter"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q8-qa",
+              "lang": "en",
+              "prompt": "Why could Sroka be useful?",
+              "answers": [
+                "She's been here a week and knows the guards' movements",
+                "She has a key to the cells",
+                "She was arrested for the mist too",
+                "She knows the jailer from outside"
+              ],
+              "explanation": "„Siedzę tu od tygodnia. Znam każdy krok klawisza.” She was taken for a purse, not the mist.",
+              "keyPhrase": "Znam każdy krok klawisza"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "rotation",
+          "kind": "listen",
+          "npc": "a3-klucznik",
+          "at": {
+            "map": "loch",
+            "x": 11,
+            "y": 10
+          },
+          "lines": [
+            {
+              "id": "a3-q8-04",
+              "voice": "man-gruff",
+              "text": "Józek, dziś stoisz na korytarzu do północy. Potem idziesz na kolację, a Bartek schodzi ze schodów.",
+              "en": "Józek, tonight you're on the corridor until midnight. Then you go to supper, and Bartek comes down from the stairs.",
+              "_note": "The jailer, overheard from the cell.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-05",
+              "voice": "guard",
+              "text": "A kto pilnuje, jak ja jem, a Bartek jeszcze nie zszedł?",
+              "en": "And who keeps watch while I'm eating and Bartek hasn't come down yet?",
+              "_note": "Józek, the guard from bank B (sequence-008).",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-06",
+              "voice": "man-gruff",
+              "text": "Nikt. Przez kwadrans. A kto stąd ucieknie? Kraty są z żelaza, a klucz mam przy pasie.",
+              "en": "Nobody. For a quarter of an hour. And who'd escape from here? The bars are iron, and I've got the key on my belt.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "korytarzu",
+              "base": "korytarz",
+              "english": "corridor"
+            },
+            {
+              "form": "kolację",
+              "base": "kolacja",
+              "english": "supper"
+            },
+            {
+              "form": "schodzi",
+              "base": "schodzić / zejść",
+              "english": "to come down"
+            },
+            {
+              "form": "pilnuje",
+              "base": "pilnować",
+              "english": "to keep watch"
+            },
+            {
+              "form": "Kraty",
+              "base": "krata",
+              "english": "bars, grille"
+            },
+            {
+              "form": "przy pasie",
+              "base": "pas",
+              "english": "on (one's) belt"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q8-qb",
+              "lang": "en",
+              "prompt": "When is the corridor unguarded?",
+              "answers": [
+                "For a quarter of an hour after midnight",
+                "All night after midnight",
+                "At dawn, when the shifts change",
+                "Never: the jailer sits in the corridor"
+              ],
+              "explanation": "Józek leaves at midnight for supper and Bartek hasn't come down yet: „Nikt. Przez kwadrans.”",
+              "keyPhrase": "Nikt. Przez kwadrans"
+            },
+            {
+              "id": "a3-q8-qc",
+              "lang": "en",
+              "prompt": "Where is the key to the cells?",
+              "answers": [
+                "On the jailer's belt",
+                "With Józek on the corridor",
+                "In the guard room on the table",
+                "With Bartek on the stairs"
+              ],
+              "explanation": "„Klucz mam przy pasie” = I keep the key on my belt (the jailer).",
+              "keyPhrase": "klucz mam przy pasie"
+            }
+          ],
+          "pass": 2
+        },
+        {
+          "id": "cant",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "loch",
+            "x": 9,
+            "y": 12
+          },
+          "lines": [
+            {
+              "id": "a3-q8-07",
+              "voice": "man-gruff",
+              "text": "Ej, Sroka! A nowy to kapuś czy frajer?",
+              "en": "Hey, Sroka! The new one, is he a snitch or a sucker?",
+              "_note": "A prisoner in cell 4, shouting down the row.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-08",
+              "voice": "woman",
+              "text": "Ani to, ani to. Siedzi za mgłę. Zamknij jadaczkę, bo klawisz usłyszy.",
+              "en": "Neither. He's in for the mist. Shut your trap, or the screw'll hear.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-09",
+              "voice": "man-gruff",
+              "text": "Jak nawiejecie, to mnie też weźcie. Bo jak nie, to zakapuję. Słowo daję.",
+              "en": "If you two clear out, take me too. Because if not, I'll grass on you. I swear.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-10",
+              "voice": "woman",
+              "text": "Słyszałeś? Jak będziemy wiać, to albo cicho we dwoje, albo cały loch naraz. Pomyśl nad tym.",
+              "en": "Did you hear? When we run, it's either quietly, the two of us, or the whole jail at once. Think about it.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "kapuś",
+              "base": "kapuś",
+              "english": "snitch, informer (slang)"
+            },
+            {
+              "form": "frajer",
+              "base": "frajer",
+              "english": "sucker, mug (slang)"
+            },
+            {
+              "form": "jadaczkę",
+              "base": "jadaczka",
+              "english": "trap, gob (slang: mouth)"
+            },
+            {
+              "form": "klawisz",
+              "base": "klawisz",
+              "english": "jailer, screw (slang)"
+            },
+            {
+              "form": "nawiejecie",
+              "base": "nawiać",
+              "english": "to clear out, escape (slang)"
+            },
+            {
+              "form": "zakapuję",
+              "base": "zakapować",
+              "english": "to grass on, snitch (slang)"
+            },
+            {
+              "form": "wiać",
+              "base": "wiać",
+              "english": "to run, leg it (slang)"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q8-qd",
+              "lang": "en",
+              "prompt": "What does the prisoner threaten?",
+              "answers": [
+                "To tell the guards if they leave him behind",
+                "To start a riot on his own",
+                "To keep Sroka's share of the loot",
+                "To tell the town where they're hiding"
+              ],
+              "explanation": "„Jak nie, to zakapuję” = if not (if you don't take me), I'll grass. Zakapować from kapuś.",
+              "keyPhrase": "Bo jak nie, to zakapuję"
+            },
+            {
+              "id": "a3-q8-qe",
+              "lang": "en",
+              "prompt": "Who is the „klawisz” in their talk?",
+              "answers": [
+                "The jailer or guard",
+                "A fellow prisoner",
+                "The judge",
+                "The town crier"
+              ],
+              "explanation": "„Zamknij jadaczkę, bo klawisz usłyszy”: the one who mustn't hear is the jailer or a guard. Klawisz is old prison slang.",
+              "keyPhrase": "bo klawisz usłyszy"
+            }
+          ],
+          "pass": 2,
+          "_note": "Thieves' cant from Polish prison slang (grypsera-flavoured: klawisz, kapuś, frajer, nawiać, zakapować, jadaczka); anachronistic, but real and useful."
+        },
+        {
+          "id": "letter",
+          "kind": "read",
+          "at": {
+            "map": "loch",
+            "x": 11,
+            "y": 10,
+            "object": "the jailer's letter, pushed through the bars of cell 2"
+          },
+          "pass": 3,
+          "reading": {
+            "title": "List od syna",
+            "level": "B2−",
+            "text": "Ojcze,\n\npiszę przez pisarza, bo sam nie umiem, a Ty i tak nie przeczytasz, więc niech Ci ktoś przeczyta. Jestem zdrowy. W kopalni pod zamkiem pracujemy od świtu do zmroku, a w niedzielę tylko do południa. Jedzenie jest marne, ale jest.\n\nNadzorca mówi, że dług spłacę za dwa lata, jeśli nie będę chorował. Albo za rok, jeśli ktoś dopłaci dwadzieścia groszy.\n\nPracuje ze mną chłopak z Kruczyna, młodszy ode mnie. Mówi, że ma siostrę, która go stąd wykupi. Inni się z niego śmieją, ale on wierzy.\n\nNie martw się o mnie. Pozdrów matkę.\n\nTwój syn Maciek",
+            "en": "Father, I'm writing through a clerk, because I can't write myself, and you won't be able to read it anyway, so let someone read it to you. I'm healthy. In the mine under the castle we work from dawn to dusk, and on Sunday only until noon. The food is poor, but there is some. The overseer says I'll pay off my debt in two years, if I don't fall ill. Or in one year, if someone pays twenty grosze extra. A boy from Kruczyn works with me, younger than me. He says he has a sister who will buy him out of here. The others laugh at him, but he believes it. Don't worry about me. Give my love to mother. Your son Maciek",
+            "glossary": [
+              {
+                "form": "przez pisarza",
+                "base": "przez (+ acc.)",
+                "english": "through (by means of) a clerk"
+              },
+              {
+                "form": "kopalni",
+                "base": "kopalnia",
+                "english": "mine"
+              },
+              {
+                "form": "marne",
+                "base": "marny",
+                "english": "poor, meagre"
+              },
+              {
+                "form": "Nadzorca",
+                "base": "nadzorca",
+                "english": "overseer"
+              },
+              {
+                "form": "spłacę",
+                "base": "spłacać / spłacić",
+                "english": "to pay off"
+              },
+              {
+                "form": "dopłaci",
+                "base": "dopłacać / dopłacić",
+                "english": "to pay extra"
+              },
+              {
+                "form": "wykupi",
+                "base": "wykupywać / wykupić",
+                "english": "to buy out, ransom"
+              },
+              {
+                "form": "Pozdrów",
+                "base": "pozdrawiać / pozdrowić",
+                "english": "to give one's regards"
+              }
+            ],
+            "questions": [
+              {
+                "id": "a3-q8-r-q1",
+                "lang": "en",
+                "prompt": "How long will Maciek need to pay off his debt if he stays healthy?",
+                "answers": [
+                  "Two years",
+                  "One year",
+                  "Until Sunday noon",
+                  "Twenty years"
+                ],
+                "explanation": "„Dług spłacę za dwa lata, jeśli nie będę chorował.” One year only if someone pays extra.",
+                "keyPhrase": "za dwa lata, jeśli nie będę chorował"
+              },
+              {
+                "id": "a3-q8-r-q2",
+                "lang": "en",
+                "prompt": "What could shorten his time in the mine?",
+                "answers": [
+                  "Someone paying twenty grosze extra",
+                  "Working on Sundays too",
+                  "Not falling ill for a year",
+                  "Writing to the overseer"
+                ],
+                "explanation": "„Albo za rok, jeśli ktoś dopłaci dwadzieścia groszy.”",
+                "keyPhrase": "jeśli ktoś dopłaci dwadzieścia groszy"
+              },
+              {
+                "id": "a3-q8-r-q3",
+                "lang": "en",
+                "prompt": "Why does Maciek write through a clerk?",
+                "answers": [
+                  "He can't write himself",
+                  "His hands are hurt from the mine",
+                  "The overseer reads every letter",
+                  "His father asked him to"
+                ],
+                "explanation": "„Piszę przez pisarza, bo sam nie umiem.” And his father can't read either.",
+                "keyPhrase": "bo sam nie umiem"
+              },
+              {
+                "id": "a3-q8-r-q4",
+                "lang": "en",
+                "prompt": "What do the other miners laugh at?",
+                "answers": [
+                  "The boy's belief that his sister will buy him out",
+                  "The boy's accent from Kruczyn",
+                  "Maciek's letters home",
+                  "The poor food in the mine"
+                ],
+                "explanation": "„Mówi, że ma siostrę, która go stąd wykupi. Inni się z niego śmieją.”",
+                "keyPhrase": "Inni się z niego śmieją"
+              }
+            ]
+          },
+          "_note": "The boy from Kruczyn is Sroka's brother (WORLD_PLAN §4.2): a tiny hint, nobody says so."
+        },
+        {
+          "id": "bargain",
+          "kind": "talk",
+          "npc": "a3-klucznik",
+          "at": {
+            "map": "loch",
+            "x": 11,
+            "y": 10
+          },
+          "lines": [
+            {
+              "id": "a3-q8-11",
+              "voice": "man-gruff",
+              "text": "Dwa lata… Albo dwadzieścia groszy. Nie mam ani tego, ani tego.",
+              "en": "Two years… Or twenty grosze. I've got neither.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-12",
+              "voice": "man-gruff",
+              "text": "Dobra, przybyszu. Za list nic ci nie dam, bo nie mam. Ale dziś po północy będę spał jak zabity. Nic nie słyszałem i nic nie widziałem.",
+              "en": "All right, stranger. I won't give you anything for the letter, because I've nothing to give. But tonight after midnight I'll sleep like a log. I heard nothing and saw nothing.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "hanka",
+          "kind": "listen",
+          "npc": "a3-hanka",
+          "at": {
+            "map": "loch",
+            "x": 13,
+            "y": 12
+          },
+          "lines": [
+            {
+              "id": "a3-q8-13",
+              "voice": "old-woman",
+              "text": "Kto tam? Nowy? Słyszałam, jak cię przyprowadzili. Też za mgłę?",
+              "en": "Who's there? Someone new? I heard them bring you in. For the mist too?",
+              "_note": "Babka Hanka in cell 3 (NPC at 18, 12), through the wall from (13, 12).",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-14",
+              "voice": "old-woman",
+              "text": "Mnie sądzą w czwartek. Mówią, że zbierałam zioła pod szubienicą. A ja tamtej nocy spałam we własnej chacie, dwa dni drogi stąd.",
+              "en": "They're trying me on Thursday. They say I was gathering herbs under the gallows. But that night I was asleep in my own hut, two days' walk from here.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-15",
+              "voice": "old-woman",
+              "text": "Twój głos… gdzieś go już słyszałam. Dawno. Albo mi się zdaje. Stara jestem, wszystko mi się miesza.",
+              "en": "Your voice… I've heard it somewhere before. Long ago. Or I'm imagining it. I'm old, everything gets muddled.",
+              "_note": "A tiny hint (she delivered him); nothing more.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "przyprowadzili",
+              "base": "przyprowadzać / przyprowadzić",
+              "english": "to bring in"
+            },
+            {
+              "form": "sądzą",
+              "base": "sądzić",
+              "english": "to try (in court)"
+            },
+            {
+              "form": "szubienicą",
+              "base": "szubienica",
+              "english": "gallows"
+            },
+            {
+              "form": "dwa dni drogi",
+              "base": "dzień drogi",
+              "english": "two days' walk"
+            },
+            {
+              "form": "miesza",
+              "base": "mieszać się",
+              "english": "to get muddled"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q8-qf",
+              "lang": "en",
+              "prompt": "Why does Hanka say the charge can't be true?",
+              "answers": [
+                "That night she was asleep in her hut, two days' walk away",
+                "She has never gathered herbs",
+                "The gallows are inside the town walls",
+                "She was already in the jail that night"
+              ],
+              "explanation": "„Tamtej nocy spałam we własnej chacie, dwa dni drogi stąd.”",
+              "keyPhrase": "spałam we własnej chacie"
+            }
+          ],
+          "pass": 1
+        }
+      ],
+      "rewards": {
+        "xp": 90
+      },
+      "onComplete": {
+        "setFlags": [
+          "a3-sroka-joined"
+        ],
+        "startQuests": [
+          "a3-q9"
+        ],
+        "joinParty": [
+          "sroka"
+        ]
+      },
+      "reviewed": false,
+      "_note": "No grosze: everything was taken. XP only. Sroka joins here, before the choice, so the riot guards are fought with her (brief, Round 7 details). Steps wall, rotation, cant, bargain and hanka also carry `at` (a spot in cell 2) for when talk/listen steps take `at` in place of `npc`; `npc` stays so today's validation passes."
+    },
+    {
+      "id": "a3-q9",
+      "title": "Wybór",
+      "titleEn": "The choice",
+      "giver": "a3-sroka",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Choice 3. Sroka has a wire and can open any grate: out quietly, the two of them, while Józek eats (the old woman goes to trial), or every cell open and a racket that frees everyone, Hanka too, and turns the town against them.",
+      "requires": {
+        "quests": [
+          "a3-q8"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "choice",
+          "kind": "choice",
+          "at": {
+            "map": "loch",
+            "x": 9,
+            "y": 12,
+            "object": "the wall between cells 1 and 2"
+          },
+          "lines": [
+            {
+              "id": "a3-q8-16",
+              "voice": "woman",
+              "text": "Chłopak z Kruczyna, mówisz… Nieważne. Słuchaj. Mam drut, ukradłam go temu frajerowi z ratusza. Otworzę każdą kratę.",
+              "en": "A boy from Kruczyn, you say… Never mind. Listen. I've got a wire, I nicked it off that sucker from the town hall. I can open any grate.",
+              "_note": "Her one slip about her brother.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-17",
+              "voice": "woman",
+              "text": "Możemy wyjść po cichu, we dwoje, kiedy Józek pójdzie na kolację. Do rana nikt się nie połapie. Stara pójdzie pod sąd, ale może ją z tego wyciągniesz.",
+              "en": "We can slip out quietly, the two of us, when Józek goes to supper. Nobody'll catch on before morning. The old woman will go to trial, but maybe you'll get her out of it.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-18",
+              "voice": "woman",
+              "text": "Albo otworzę wszystkie cele i zrobimy taki raban, że cały ratusz się zatrzęsie. Wyjdą wszyscy, stara też. Tylko potem całe miasto będzie nas nienawidzić.",
+              "en": "Or I open every cell and we kick up such a racket that the whole town hall shakes. Everyone gets out, the old woman too. Only then the whole town will hate us.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q8-19",
+              "voice": "woman",
+              "text": "Wybieraj, przybyszu. I szybko, bo zaraz północ.",
+              "en": "Choose, stranger. And quick, because it's nearly midnight.",
+              "reviewed": false
+            }
+          ],
+          "options": [
+            {
+              "id": "quiet",
+              "text": "Wyjdźmy po cichu, we dwoje.",
+              "en": "Let's slip out quietly, the two of us.",
+              "flag": "a3-escape-quiet",
+              "after": [
+                {
+                  "id": "a3-q8-20",
+                  "voice": "woman",
+                  "text": "Rozsądnie. Czekamy, aż Józek pójdzie jeść. Ani słowa.",
+                  "en": "Sensible. We wait till Józek goes to eat. Not a word.",
+                  "reviewed": false
+                }
+              ]
+            },
+            {
+              "id": "riot",
+              "text": "Otwórz wszystkie cele.",
+              "en": "Open every cell.",
+              "flag": "a3-escape-riot",
+              "after": [
+                {
+                  "id": "a3-q8-21",
+                  "voice": "man-gruff",
+                  "text": "Wreszcie! Słyszeliście? Wychodzimy wszyscy!",
+                  "en": "At last! Did you hear? We're all getting out!",
+                  "_note": "The prisoner in cell 4.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a3-q8-22",
+                  "voice": "woman",
+                  "text": "No to jazda. Ręce masz gołe, więc bij mocno.",
+                  "en": "Off we go then. Your hands are bare, so hit hard.",
+                  "reviewed": false
+                }
+              ]
+            }
+          ],
+          "glossary": [
+            {
+              "form": "drut",
+              "base": "drut",
+              "english": "wire"
+            },
+            {
+              "form": "połapie",
+              "base": "połapać się",
+              "english": "to catch on, realise"
+            },
+            {
+              "form": "wyciągniesz",
+              "base": "wyciągać / wyciągnąć (z czegoś)",
+              "english": "to get (someone) out of (trouble)"
+            },
+            {
+              "form": "raban",
+              "base": "raban",
+              "english": "racket, uproar"
+            },
+            {
+              "form": "zatrzęsie",
+              "base": "trząść się / zatrząść się",
+              "english": "to shake"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "xp": 30
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "a3-q10",
+          "a3-q11"
+        ]
+      },
+      "reviewed": false,
+      "_note": "Sroka has already joined (a3-q8) and her cell NPC is hidden, so the choice plays at the wall spot (9, 12). a3-q10 or a3-q11 starts, whichever flag the choice set."
+    },
+    {
+      "id": "a3-q10",
+      "title": "Po cichu",
+      "titleEn": "Quietly",
+      "giver": "a3-sroka",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Past midnight, in the guard's quarter-hour, Sroka picks the two locks. In the evidence room the confiscated things lie wrapped in a rag (the purse lighter: the guards drank half). Up the stairs and out behind the town hall. Sroka won't show her face at the trial: if he wants to help the old woman, he must go and listen to the witnesses.",
+      "requires": {
+        "quests": [
+          "a3-q9"
+        ],
+        "flags": [
+          "a3-escape-quiet"
+        ]
+      },
+      "scenery": [
+        {
+          "map": "loch",
+          "x": 11,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "goneAfter": "out"
+        },
+        {
+          "map": "loch",
+          "x": 4,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "goneAfter": "out"
+        }
+      ],
+      "steps": [
+        {
+          "id": "out",
+          "kind": "talk",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "loch",
+            "x": 11,
+            "y": 10
+          },
+          "narration": "Sroka grzebie drutem w zamku. Krata cicho skrzypi i ustępuje. Korytarz jest pusty, z wartowni dochodzi stukanie łyżki o miskę.",
+          "narrationEn": "Sroka works the lock with the wire. The grate creaks softly and gives. The corridor is empty; from the guard room comes the clink of a spoon on a bowl.",
+          "lines": [
+            {
+              "id": "a3-q10-01",
+              "voice": "woman",
+              "text": "Teraz. Józek poszedł jeść. Cicho… jeszcze chwila… Jest.",
+              "en": "Now. Józek's gone to eat. Quiet… just a moment… Got it.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q10-02",
+              "voice": "woman",
+              "text": "Twoje rzeczy trzymają w izbie po lewej, przy schodach. Bierz swoje i nic więcej, bo nas powieszą za dwóch.",
+              "en": "They keep your things in the room on the left, by the stairs. Take yours and nothing else, or they'll hang us twice over.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "kind": "pickup",
+          "at": {
+            "map": "loch",
+            "x": 4,
+            "y": 3,
+            "object": "the chests in the evidence room (4, 2)"
+          },
+          "givesItem": "a3-zawiniatko",
+          "foundText": "W skrzyni leżą twoje rzeczy, owinięte w brudną szmatę. Miecz, buty, sakiewka. Sakiewka jest lżejsza, niż była.",
+          "foundTextEn": "Your things lie in the chest, wrapped in a dirty rag. Sword, boots, purse. The purse is lighter than it was.",
+          "glossary": [
+            {
+              "form": "owinięte",
+              "base": "owijać / owinąć",
+              "english": "to wrap"
+            },
+            {
+              "form": "szmatę",
+              "base": "szmata",
+              "english": "rag"
+            },
+            {
+              "form": "lżejsza",
+              "base": "lekki",
+              "english": "lighter"
+            }
+          ]
+        },
+        {
+          "id": "stairs",
+          "kind": "talk",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "loch",
+            "x": 15,
+            "y": 5
+          },
+          "lines": [
+            {
+              "id": "a3-q10-03",
+              "voice": "woman",
+              "text": "Na górę i za ratusz. Do rana nikt się nie połapie.",
+              "en": "Up the stairs and round behind the town hall. Nobody'll catch on before morning.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q10-04",
+              "voice": "woman",
+              "text": "A stara? Sąd w czwartek. Chcesz jej pomóc, to idź i słuchaj, co gadają świadkowie. Ja się w ratuszu nie pokażę, mnie tam każdy pies zna.",
+              "en": "And the old woman? The trial's on Thursday. If you want to help her, go and listen to what the witnesses say. I won't show my face in the town hall, every dog there knows me.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "xp": 60
+      },
+      "onComplete": {
+        "setFlags": [
+          "a3-escaped"
+        ],
+        "returnGear": true,
+        "startQuests": [
+          "a3-q12",
+          "a3-q13"
+        ]
+      },
+      "reviewed": false,
+      "_note": "The evidence-room tile (4, 3) is the free floor south of the chests. a3-zawiniatko is a quest item for the pickup only; returnGear brings the real things back. The foundText's „Miecz” is a figure of speech if he carried another weapon."
+    },
+    {
+      "id": "a3-q11",
+      "title": "Raban",
+      "titleEn": "Uproar",
+      "giver": "a3-sroka",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Sroka opens every cell. The prisoners pour into the corridor; the old midwife thanks him and is gone with the others. The guards come down: a barehanded fight (map enemies after a3-escape-riot). In the evidence room the confiscated things, then up the stairs. Hanka lives, but the town won't forget.",
+      "requires": {
+        "quests": [
+          "a3-q9"
+        ],
+        "flags": [
+          "a3-escape-riot"
+        ]
+      },
+      "scenery": [
+        {
+          "map": "loch",
+          "x": 4,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "goneAfter": "riot"
+        },
+        {
+          "map": "loch",
+          "x": 11,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "goneAfter": "riot"
+        },
+        {
+          "map": "loch",
+          "x": 18,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "goneAfter": "riot"
+        },
+        {
+          "map": "loch",
+          "x": 25,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "goneAfter": "riot"
+        }
+      ],
+      "steps": [
+        {
+          "id": "riot",
+          "kind": "talk",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "loch",
+            "x": 11,
+            "y": 10
+          },
+          "narration": "Sroka otwiera kratę za kratą. Więźniowie wybiegają na korytarz, krzyczą, walą kubkami w ściany. Z góry słychać tupot straży.",
+          "narrationEn": "Sroka opens one grate after another. The prisoners run out into the corridor, shouting, banging cups on the walls. From above comes the thud of the guards' boots.",
+          "lines": [
+            {
+              "id": "a3-q11-01",
+              "voice": "man-gruff",
+              "text": "Wolność! Bracia, wolność!",
+              "en": "Freedom! Brothers, freedom!",
+              "_note": "The prisoner from cell 4.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q11-02",
+              "voice": "old-woman",
+              "text": "Dziecko… Dziękuję. Niech cię Bóg prowadzi, bo ludzie już nie poprowadzą.",
+              "en": "Child… Thank you. May God guide you, because people won't any more.",
+              "_note": "Hanka, freed in the chaos.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q11-03",
+              "voice": "woman",
+              "text": "Straż idzie! Gołymi rękami, przybyszu, innych nie masz!",
+              "en": "The guards are coming! Bare hands, stranger, you haven't got anything else!",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "kind": "pickup",
+          "at": {
+            "map": "loch",
+            "x": 4,
+            "y": 3,
+            "object": "the chests in the evidence room (4, 2)"
+          },
+          "givesItem": "a3-zawiniatko",
+          "foundText": "Ktoś już przewrócił skrzynie. Twoje rzeczy leżą na podłodze, owinięte w szmatę. Sakiewka jest lżejsza, niż była.",
+          "foundTextEn": "Someone has already knocked the chests over. Your things lie on the floor, wrapped in a rag. The purse is lighter than it was.",
+          "glossary": [
+            {
+              "form": "przewrócił",
+              "base": "przewracać / przewrócić",
+              "english": "to knock over"
+            },
+            {
+              "form": "szmatę",
+              "base": "szmata",
+              "english": "rag"
+            },
+            {
+              "form": "lżejsza",
+              "base": "lekki",
+              "english": "lighter"
+            }
+          ]
+        },
+        {
+          "id": "stairs",
+          "kind": "talk",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "loch",
+            "x": 15,
+            "y": 5
+          },
+          "lines": [
+            {
+              "id": "a3-q11-04",
+              "voice": "woman",
+              "text": "Na górę, szybko! Stara wyszła z innymi, widziałam.",
+              "en": "Up the stairs, quick! The old woman got out with the others, I saw.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q11-05",
+              "voice": "woman",
+              "text": "Od dziś całe miasto będzie na nas krzywo patrzeć. Trudno. Warto było.",
+              "en": "From today the whole town will look at us askance. Too bad. It was worth it.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "xp": 60
+      },
+      "onComplete": {
+        "setFlags": [
+          "a3-escaped",
+          "a3-hanka-saved"
+        ],
+        "returnGear": true,
+        "startQuests": [
+          "a3-q13"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a3-q12",
+      "title": "Sąd nad akuszerką",
+      "titleEn": "The midwife's trial",
+      "giver": "a3-sedzia",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "After the quiet escape the trial goes ahead in the town hall; the stranger stands at the back with his hood up. Three rounds of testimony, one try each: a full moon against a new moon; a carter who saw her walk in through a gate that is shut from dusk to dawn; a clerk's record that says Thursday where the witness said Wednesday. Missing a contradiction sets a3-hanka-hanged. The judge adjourns until dawn; Hanka says the town's old line: „Ludzie łatwo oskarżają, a niełatwo przebaczają.”",
+      "requires": {
+        "quests": [
+          "a3-q10"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "court",
+          "kind": "talk",
+          "npc": "a3-sedzia",
+          "narration": "Stoisz z tyłu sali, w tłumie, z kapturem na głowie. Nikt na ciebie nie patrzy. Wszyscy patrzą na starą kobietę przy stole.",
+          "narrationEn": "You stand at the back of the hall, in the crowd, with your hood up. Nobody looks at you. Everyone is looking at the old woman at the table.",
+          "lines": [
+            {
+              "id": "a3-q12-01",
+              "voice": "man-deep",
+              "text": "Sąd miejski w Kruczynie otwiera sprawę Hanny, zwanej Babką Hanką, oskarżonej o sprowadzenie mgły. Wprowadzić świadków.",
+              "en": "The town court of Kruczyn opens the case of Hanna, called Babka Hanka, accused of bringing the mist. Bring in the witnesses.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "kind": "listen",
+          "npc": "a3-sedzia",
+          "lines": [
+            {
+              "id": "a3-q12-02",
+              "voice": "man-deep",
+              "text": "Pierwszy świadek: piekarz Bartosz.",
+              "en": "First witness: Bartosz the baker.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-03",
+              "voice": "man-gruff",
+              "text": "Widziałem ją w nocy z czwartku na piątek, przy szubienicy na rozstajach. Księżyc był w pełni, widziałem jej twarz jak w dzień.",
+              "en": "I saw her on the night from Thursday to Friday, by the gallows at the crossroads. The moon was full, I saw her face as if it were day.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-04",
+              "voice": "man-deep",
+              "text": "Drugi świadek: szewcowa Agnieszka.",
+              "en": "Second witness: Agnieszka, the shoemaker's wife.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-05",
+              "voice": "woman",
+              "text": "Tej samej nocy wracałam od siostry spod rozstajów. Ciemno było, choć oko wykol. Był nów, pamiętam, bo pisarz zarządcy akurat zabierał słoje z cechu.",
+              "en": "That same night I was coming back from my sister's near the crossroads. It was pitch dark. It was the new moon, I remember, because the steward's clerk was just taking the jars from the guild.",
+              "_note": "The jars go the first night after the new moon (a3-r-notice-04).",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "w pełni",
+              "base": "pełnia",
+              "english": "full (moon)"
+            },
+            {
+              "form": "choć oko wykol",
+              "base": "choć oko wykol",
+              "english": "pitch dark (lit. you could poke an eye out)"
+            },
+            {
+              "form": "nów",
+              "base": "nów",
+              "english": "new moon"
+            },
+            {
+              "form": "akurat",
+              "base": "akurat",
+              "english": "just then"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q12-qa",
+              "lang": "en",
+              "prompt": "What doesn't add up between the two witnesses?",
+              "answers": [
+                "The baker saw a full moon; the shoemaker's wife says it was a new moon, pitch dark",
+                "They name two different nights",
+                "They saw her in two different places",
+                "One saw her alone, the other with someone"
+              ],
+              "explanation": "Same night, same place: Bartosz „Księżyc był w pełni”, Agnieszka „Ciemno było, choć oko wykol. Był nów.” Both can't be true, and in the dark he couldn't have seen her face.",
+              "keyPhrase": "Księżyc był w pełni"
+            }
+          ],
+          "pass": 1,
+          "failFlags": [
+            "a3-hanka-hanged"
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "listen",
+          "npc": "a3-sedzia",
+          "lines": [
+            {
+              "id": "a3-q12-06",
+              "voice": "man-deep",
+              "text": "Trzeci świadek: strażnik Józek.",
+              "en": "Third witness: Józek the guard.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-07",
+              "voice": "guard",
+              "text": "Tej nocy stałem na murach przy bramie zachodniej, do północy. Bramę zamknęliśmy o zmroku, jak co dzień, a otworzyliśmy dopiero o świcie.",
+              "en": "That night I stood on the walls by the west gate, until midnight. We shut the gate at dusk, as every day, and only opened it at dawn.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-08",
+              "voice": "man-deep",
+              "text": "Czwarty świadek: woźnica Mateusz.",
+              "en": "Fourth witness: Mateusz the carter.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-09",
+              "voice": "man",
+              "text": "A ja widziałem, jak zaraz po północy wchodziła do miasta zachodnią bramą. Brama była otwarta na oścież. Wracałem z karczmy, ale głowę miałem jasną.",
+              "en": "And I saw her walk into the town through the west gate just after midnight. The gate was wide open. I was coming back from the inn, but my head was clear.",
+              "_note": "The drunk from the sermon (a3-r-sermon-01) and Józek from bank B.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "murach",
+              "base": "mur",
+              "english": "(town) wall"
+            },
+            {
+              "form": "o zmroku",
+              "base": "zmrok",
+              "english": "at dusk"
+            },
+            {
+              "form": "woźnica",
+              "base": "woźnica",
+              "english": "carter, driver"
+            },
+            {
+              "form": "na oścież",
+              "base": "na oścież",
+              "english": "wide open"
+            },
+            {
+              "form": "jasną",
+              "base": "jasny",
+              "english": "clear"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q12-qb",
+              "lang": "en",
+              "prompt": "Why can't the carter's story be true?",
+              "answers": [
+                "The gate was shut from dusk until dawn, so nobody walked in after midnight",
+                "Józek was still on the walls after midnight",
+                "The carter was asleep at the inn all night",
+                "She came in through the east gate, not the west"
+              ],
+              "explanation": "Józek: „Bramę zamknęliśmy o zmroku… a otworzyliśmy dopiero o świcie.” Mateusz: just after midnight the gate was „otwarta na oścież”. Józek left at midnight, so that's not the point: the gate was shut all night.",
+              "keyPhrase": "otworzyliśmy dopiero o świcie"
+            }
+          ],
+          "pass": 1,
+          "failFlags": [
+            "a3-hanka-hanged"
+          ]
+        },
+        {
+          "id": "record",
+          "kind": "listen",
+          "npc": "a3-sedzia",
+          "lines": [
+            {
+              "id": "a3-q12-10",
+              "voice": "man-deep",
+              "text": "Pisarzu, przeczytaj zeznanie ostatniego świadka.",
+              "en": "Clerk, read the statement of the last witness.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-11",
+              "voice": "man",
+              "text": "Praczka Dorota zeznała, że widziała oskarżoną w czwartek wieczorem przy studni na rynku.",
+              "en": "Dorota the washerwoman testified that she saw the accused on Thursday evening by the well in the market square.",
+              "_note": "The court clerk (pisarz sądowy); voice man.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-12",
+              "voice": "woman",
+              "text": "Ja? Ja mówiłam pisarzowi, że w środę. W środę wieczorem. A on mi powiedział, że czwartek lepiej pasuje.",
+              "en": "Me? I told the clerk it was Wednesday. Wednesday evening. And he told me Thursday fits better.",
+              "_note": "The bank C thread (gist-020).",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-13",
+              "voice": "old-woman",
+              "text": "W środę? W środę byłam jeszcze w swojej chacie pod puszczą. Do miasta przyszłam dopiero w sobotę.",
+              "en": "On Wednesday? On Wednesday I was still in my hut by the forest. I only came to town on Saturday.",
+              "_note": "Hanka.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "zeznanie",
+              "base": "zeznanie",
+              "english": "statement, testimony"
+            },
+            {
+              "form": "Praczka",
+              "base": "praczka",
+              "english": "washerwoman"
+            },
+            {
+              "form": "zeznała",
+              "base": "zeznawać / zeznać",
+              "english": "to testify"
+            },
+            {
+              "form": "oskarżoną",
+              "base": "oskarżona",
+              "english": "the accused (woman)"
+            },
+            {
+              "form": "pasuje",
+              "base": "pasować",
+              "english": "to fit"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q12-qc",
+              "lang": "en",
+              "prompt": "What does the last testimony show?",
+              "answers": [
+                "The clerk wrote down a different day from the one the witness gave",
+                "The washerwoman saw her on Thursday by the well",
+                "Hanka admits she was in town on Wednesday",
+                "The witness changed her story out of fear of the court"
+              ],
+              "explanation": "The record says „w czwartek”; Dorota says she told him „w środę… A on mi powiedział, że czwartek lepiej pasuje.” The day was bent to fit the charge.",
+              "keyPhrase": "czwartek lepiej pasuje"
+            }
+          ],
+          "pass": 1,
+          "failFlags": [
+            "a3-hanka-hanged"
+          ]
+        },
+        {
+          "id": "verdict",
+          "kind": "talk",
+          "npc": "a3-sedzia",
+          "lines": [
+            {
+              "id": "a3-q12-14",
+              "voice": "man-deep",
+              "text": "Sąd wysłuchał świadków. Wyrok ogłosimy o świcie, na rynku. Wyprowadzić oskarżoną.",
+              "en": "The court has heard the witnesses. We'll announce the verdict at dawn, in the market square. Take the accused out.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q12-15",
+              "voice": "old-woman",
+              "text": "Ludzie łatwo oskarżają, a niełatwo przebaczają. Pamiętajcie o tym, kiedy przyjdzie wasza kolej.",
+              "en": "People are quick to accuse and slow to forgive. Remember that when your turn comes.",
+              "_note": "The Area 1 line returns, as the brief asks.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 20,
+        "xp": 100
+      },
+      "onComplete": {
+        "setFlags": [
+          "a3-trial-done"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "Testimony: three listen steps with failFlags a3-hanka-hanged (one try each; failing any sets it). The verdict lines are neutral; the outcome shows afterwards (NPC lines). Claude Code: set a3-hanka-saved when a3-q12 completes without a3-hanka-hanged (content can't express 'flag not set' in onComplete). Judge's position: the town hall table (20, 5), standing at (20, 4)."
+    },
+    {
+      "id": "a3-q13",
+      "title": "Powrót do karczmy",
+      "titleEn": "Back at the inn",
+      "giver": "a3-kasia",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Out of the jail, back at the inn: Kasia, who thought she'd never see him again, and Jan, who sat by the door all night. Jan joins the party again.",
+      "requires": {
+        "quests": [
+          "a3-q9"
+        ],
+        "flags": [
+          "a3-escaped"
+        ]
+      },
+      "steps": [
+        {
+          "id": "inn",
+          "kind": "talk",
+          "npc": "a3-kasia",
+          "narration": "Jan wstaje od stołu tak szybko, że przewraca ławę. Nic nie mówi. Tylko kładzie ci rękę na ramieniu i długo jej nie zdejmuje.",
+          "narrationEn": "Jan gets up from the table so fast that he knocks the bench over. He says nothing. He just puts his hand on your shoulder and doesn't take it away for a long time.",
+          "lines": [
+            {
+              "id": "a3-q13-01",
+              "voice": "woman",
+              "text": "Wróciłeś. Myślałam, że już cię nie zobaczę. Jan całą noc siedział przy drzwiach.",
+              "en": "You're back. I thought I'd never see you again. Jan sat by the door all night.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q13-02",
+              "voice": "woman",
+              "text": "Idźcie już. Tylko tym razem wracajcie obaj. Słyszysz, Janie? Obaj.",
+              "en": "Go on, then. Only this time both of you come back. Do you hear, Jan? Both.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "xp": 20
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [],
+        "joinParty": [
+          "jan"
+        ]
+      },
+      "reviewed": false,
+      "_note": "Jan rejoins (a3-q5 set leaveParty jan). Kasia stands at the inn (6, 23). Jan stays wordless here: his voice belongs to the campfire talks. Started by both escape quests."
     }
   ]
 }

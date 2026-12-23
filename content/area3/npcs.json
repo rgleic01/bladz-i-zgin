@@ -3,7 +3,8 @@
     "Area 3 NPCs (Round 6), all on map miasteczko. Positions from the brief's places table are in each _note (Claude Code adds the map objects). Sprites are placeholders from Humanoid0; some reuse a village frame on purpose (skarbnik, karczmarz, straznik).",
     "a3-kupiec (shop a3-kupiec) behind the north-east stall (25, 10), with shop lines; his after-the-riot line waits for Round 7. a3-skarbnik at the town-hall strongbox (23, 5) with bank.open: the same skarbiec as the village (the guild's merchants' letters explain it). a3-kramarka sells the cure (haggles a3-h-cure-1…3).",
     "Ambient lines with when: {flag: a3-arrested} only join the rotation once that flag is set.",
-    "Kasia: she should appear only from a3-q3 on; there is no visibility field, so Claude Code needs to hide her until then (or place her outside the walls)."
+    "Kasia: she should appear only from a3-q3 on; there is no visibility field, so Claude Code needs to hide her until then (or place her outside the walls).",
+    "Round 7 NPCs: a3-sroka (cell 1, 6, 12), a3-klucznik (the jailer, guard room 24, 4), a3-hanka (cell 3, 18, 12) on map loch, each with visibleWhen (until she joins / until the escape); a3-sedzia (the judge, 20, 4) and a3-hanka-sad (the accused, 21, 6) in the town hall, visible during the trial. Flag-gated ambient lines: after the riot the shopkeeper, the crier and the market woman; after the verdict the priest (hanged / saved). Kasia's reunion is quest a3-q13."
   ],
   "voices": {
     "old-man": "elderly male, slow, tired (Benedykt, the hamlet's elder)",
@@ -55,6 +56,16 @@
           "text": "Dwadzieścia lat wołam na tym rynku i nigdy nie zgubiłem ani słowa. Aż do tej jesieni.",
           "en": "For twenty years I've been calling out in this square and I never lost a single word. Until this autumn.",
           "reviewed": false
+        },
+        {
+          "id": "a3-herold-amb-03",
+          "voice": "crier",
+          "text": "Słuchajcie! Rada ostrzega: zbiegli więźniowie chodzą po mieście. Kto ich ukrywa, sam pójdzie do lochu!",
+          "en": "Hear ye! The council warns: escaped prisoners are walking about the town. Whoever hides them will go to the jail himself!",
+          "reviewed": false,
+          "when": {
+            "flag": "a3-escape-riot"
+          }
         }
       ],
       "states": [
@@ -137,6 +148,16 @@
             "quest": "a3-q2",
             "status": "done"
           }
+        },
+        {
+          "id": "a3-kramarka-amb-04",
+          "voice": "woman",
+          "text": "Ty? Po tym, co zrobiliście w ratuszu? Sprzedam ci, bo grosz to grosz, ale uśmiechać się nie muszę.",
+          "en": "You? After what you lot did in the town hall? I'll sell to you, because a grosz is a grosz, but I don't have to smile.",
+          "reviewed": false,
+          "when": {
+            "flag": "a3-escape-riot"
+          }
         }
       ],
       "states": [
@@ -176,7 +197,7 @@
       "voice": "man",
       "map": "miasteczko",
       "role": "The town's shopkeeper behind the north-east stall (shop a3-kupiec in shop.json). Answers the clerk's question in a3-q7.",
-      "_note": "Stands behind the north-east stall at (25, 10). After the riot (flag a3-escape-riot) he charges 1.5×. His „I haven't forgotten” line comes in Round 7, once a quest sets a3-escape-riot (the story-path test refuses a flag nothing sets yet).",
+      "_note": "Stands behind the north-east stall at (25, 10). After the riot (flag a3-escape-riot) he charges 1.5×; ambient line 3 says he hasn't forgotten.",
       "glossary": [
         {
           "form": "towar",
@@ -213,6 +234,16 @@
           "text": "Od kiedy kupcy z zachodu nie przyjeżdżają, wszystko drożeje. Nie patrz tak na mnie, to nie ja wymyśliłem mgłę.",
           "en": "Since the merchants from the west stopped coming, everything's getting dearer. Don't look at me like that, I didn't invent the mist.",
           "reviewed": false
+        },
+        {
+          "id": "a3-kupiec-amb-03",
+          "voice": "man",
+          "text": "A, to ty. Pamiętam, jak mi przewróciliście stragan, kiedy cały loch uciekał przez rynek. Zapamiętałem. Dopłacisz.",
+          "en": "Ah, it's you. I remember how you lot knocked over my stall when the whole jail ran across the square. I've made a note. You'll pay extra.",
+          "reviewed": false,
+          "when": {
+            "flag": "a3-escape-riot"
+          }
         }
       ],
       "shop": {
@@ -584,6 +615,26 @@
           "when": {
             "flag": "a3-arrested"
           }
+        },
+        {
+          "id": "a3-proboszcz-amb-04",
+          "voice": "old-man",
+          "text": "Powiesili ją o świcie. Ludzie łatwo oskarżają, a niełatwo przebaczają. Teraz będą się za nią modlić ci sami, którzy krzyczeli najgłośniej.",
+          "en": "They hanged her at dawn. People are quick to accuse and slow to forgive. Now the same ones who shouted loudest will pray for her.",
+          "reviewed": false,
+          "when": {
+            "flag": "a3-hanka-hanged"
+          }
+        },
+        {
+          "id": "a3-proboszcz-amb-05",
+          "voice": "old-man",
+          "text": "Wypuścili akuszerkę. Stara Hanka żyje. Może jednak ktoś w tym mieście jeszcze słucha.",
+          "en": "They've let the midwife go. Old Hanka is alive. Maybe someone in this town still listens after all.",
+          "reviewed": false,
+          "when": {
+            "flag": "a3-hanka-saved"
+          }
         }
       ],
       "states": []
@@ -675,6 +726,14 @@
             "step": "stay"
           },
           "continueQuest": "a3-q3"
+        },
+        {
+          "when": {
+            "quest": "a3-q13",
+            "status": "active",
+            "step": "inn"
+          },
+          "continueQuest": "a3-q13"
         }
       ]
     },
@@ -730,6 +789,311 @@
             "step": "seized"
           },
           "continueQuest": "a3-q5"
+        }
+      ]
+    },
+    {
+      "id": "a3-sroka",
+      "name": "Sroka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 102
+      },
+      "voice": "woman",
+      "map": "loch",
+      "role": "A sharp-tongued thief in cell 1, the next cell; a former castle scribe (never said). Meets the stranger through the wall, joins the party in a3-q8 (companion id sroka).",
+      "_note": "Cell 1 (x 2–6), NPC object at (6, 12) by the wall; her steps play at the spot (9, 12) in cell 2. visibleWhen: until she joins (a3-sroka-joined). Voice: woman, but faster and younger than Kasia's; a voice of her own would help.",
+      "glossary": [
+        {
+          "form": "klawisz",
+          "base": "klawisz",
+          "english": "jailer, screw (slang)"
+        },
+        {
+          "form": "frajer",
+          "base": "frajer",
+          "english": "sucker (slang)"
+        },
+        {
+          "form": "kima",
+          "base": "kima",
+          "english": "kip, sleep (slang)"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-sroka-amb-01",
+          "voice": "woman",
+          "text": "Co się gapisz? W lochu nie ma nic do oglądania. Chyba że lubisz szczury.",
+          "en": "What are you staring at? There's nothing to see in a jail. Unless you like rats.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-sroka-amb-02",
+          "voice": "woman",
+          "text": "Klawisz chrapie jak niedźwiedź. Dobrze. Jak chrapie, to nie liczy.",
+          "en": "The screw snores like a bear. Good. When he snores, he doesn't count.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q8",
+            "status": "active",
+            "step": "wall"
+          },
+          "continueQuest": "a3-q8"
+        },
+        {
+          "when": {
+            "quest": "a3-q8",
+            "status": "active",
+            "step": "cant"
+          },
+          "continueQuest": "a3-q8"
+        }
+      ],
+      "visibleWhen": {
+        "flagNot": "a3-sroka-joined"
+      }
+    },
+    {
+      "id": "a3-klucznik",
+      "name": "Klucznik",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 33
+      },
+      "voice": "man-gruff",
+      "map": "loch",
+      "role": "The jailer. Can't read. Overheard giving the guard rotation; reading him his son's letter buys his blind eye (a3-q8).",
+      "_note": "Stands in the guard room by the table, at (24, 4). His steps (the rotation overheard, the bargain) play at the spot (11, 10) inside cell 2's bars. visibleWhen: until the escape.",
+      "visibleWhen": {
+        "flagNot": "a3-escaped"
+      },
+      "glossary": [
+        {
+          "form": "Gęba",
+          "base": "gęba",
+          "english": "mug, gob (slang: mouth, face)"
+        },
+        {
+          "form": "chlebie",
+          "base": "chleb",
+          "english": "bread"
+        },
+        {
+          "form": "wodzie",
+          "base": "woda",
+          "english": "water"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-klucznik-amb-01",
+          "voice": "man-gruff",
+          "text": "Na chlebie i wodzie jeszcze nikt nie umarł. No, prawie nikt.",
+          "en": "Nobody's died on bread and water yet. Well, almost nobody.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-klucznik-amb-02",
+          "voice": "man-gruff",
+          "text": "Gęba na kłódkę i siedź spokojnie. Ja tu tylko pilnuję kluczy.",
+          "en": "Keep your mouth shut and sit quietly. I only look after the keys here.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q8",
+            "status": "active",
+            "step": "rotation"
+          },
+          "continueQuest": "a3-q8"
+        },
+        {
+          "when": {
+            "quest": "a3-q8",
+            "status": "active",
+            "step": "bargain"
+          },
+          "continueQuest": "a3-q8"
+        }
+      ]
+    },
+    {
+      "id": "a3-hanka",
+      "name": "Babka Hanka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 98
+      },
+      "voice": "old-woman",
+      "map": "loch",
+      "role": "The old midwife from the forest, accused of bringing the mist; cell 3. The same woman as the midwife in Pamięć I (never said).",
+      "_note": "Cell 3 (x 16–20), at (18, 12); her step plays at the spot (13, 12) in cell 2, through the wall. Same sprite as pm1-akuszerka on purpose (25 years older). visibleWhen: until the escape. At the trial she is a3-hanka-sad.",
+      "visibleWhen": {
+        "flagNot": "a3-escaped"
+      },
+      "glossary": [
+        {
+          "form": "przyjęłam",
+          "base": "przyjmować / przyjąć (na świat)",
+          "english": "to deliver (a baby)"
+        },
+        {
+          "form": "kołysanki",
+          "base": "kołysanka",
+          "english": "lullaby"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-hanka-amb-01",
+          "voice": "old-woman",
+          "text": "Przyjęłam na świat połowę tej doliny. Teraz połowa doliny chce mnie powiesić.",
+          "en": "I delivered half this valley. Now half the valley wants to hang me.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-hanka-amb-02",
+          "voice": "old-woman",
+          "text": "Śpiewam po nocach, żeby nie zapomnieć imion. Kołysanki trzymają imiona lepiej niż księgi.",
+          "en": "I sing at night so as not to forget the names. Lullabies hold names better than books do.",
+          "_note": "Echo of the woman in Pamięć I („kiedy śpiewam, to pamiętam”).",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q8",
+            "status": "active",
+            "step": "hanka"
+          },
+          "continueQuest": "a3-q8"
+        }
+      ]
+    },
+    {
+      "id": "a3-hanka-sad",
+      "name": "Babka Hanka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 98
+      },
+      "voice": "old-woman",
+      "map": "miasteczko",
+      "role": "Babka Hanka at her trial in the town hall (a3-q12): the accused at the table.",
+      "_note": "At the town hall table opposite the judge, at (21, 6). visibleWhen: during the trial.",
+      "visibleWhen": {
+        "quest": "a3-q12",
+        "status": "active"
+      },
+      "glossary": [
+        {
+          "form": "Prawdę",
+          "base": "prawda",
+          "english": "truth"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-hanka-sad-amb-01",
+          "voice": "old-woman",
+          "text": "Niech mówią. Prawdę i tak słychać, tylko trzeba umieć słuchać.",
+          "en": "Let them talk. The truth can be heard anyway, you just have to know how to listen.",
+          "reviewed": false
+        }
+      ],
+      "states": []
+    },
+    {
+      "id": "a3-sedzia",
+      "name": "Sędzia",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 130
+      },
+      "voice": "man-deep",
+      "map": "miasteczko",
+      "role": "The town judge at the midwife's trial in the town hall (a3-q12).",
+      "_note": "Stands by the town hall table (20, 5), at (20, 4). visibleWhen: during the trial (a3-q12).",
+      "visibleWhen": {
+        "quest": "a3-q12",
+        "status": "active"
+      },
+      "glossary": [
+        {
+          "form": "Wysoki sąd",
+          "base": "wysoki sąd",
+          "english": "the honourable court"
+        },
+        {
+          "form": "rozprawa",
+          "base": "rozprawa",
+          "english": "hearing, trial"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-sedzia-amb-01",
+          "voice": "man-deep",
+          "text": "Sąd ma czas. Prawda też. Tylko ludzie się spieszą.",
+          "en": "The court has time. So does the truth. Only people are in a hurry.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-sedzia-amb-02",
+          "voice": "man-deep",
+          "text": "Rozprawa w czwartek. Kto ma coś do powiedzenia, niech przyjdzie i powie to pod przysięgą.",
+          "en": "The hearing is on Thursday. Whoever has something to say, let him come and say it under oath.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q12",
+            "status": "active",
+            "step": "court"
+          },
+          "continueQuest": "a3-q12"
+        },
+        {
+          "when": {
+            "quest": "a3-q12",
+            "status": "active",
+            "step": "moon"
+          },
+          "continueQuest": "a3-q12"
+        },
+        {
+          "when": {
+            "quest": "a3-q12",
+            "status": "active",
+            "step": "gate"
+          },
+          "continueQuest": "a3-q12"
+        },
+        {
+          "when": {
+            "quest": "a3-q12",
+            "status": "active",
+            "step": "record"
+          },
+          "continueQuest": "a3-q12"
+        },
+        {
+          "when": {
+            "quest": "a3-q12",
+            "status": "active",
+            "step": "verdict"
+          },
+          "continueQuest": "a3-q12"
         }
       ]
     }

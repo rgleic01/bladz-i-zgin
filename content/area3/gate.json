@@ -2,7 +2,7 @@
   "_notes": [
     "Area 3 gate „Próba targu” at the east gate of Kruczyn (miasteczko 43, 15–16, exit to-wybrzeze). Spoken by the toll-keeper (celnik), voice man-gruff: the town counts everything, so the last test is to count by ear.",
     "36 items: 12 number (n01–n12), 10 listening (l01–l10, 3 in voice crier, over the crowd), 6 dictation, 4 vocab (words from the Area 3 readings), 4 grammar (numerals with nouns, prefixed motion verbs). Draw 10: 3 number, 3 listening, 2 dictation, 1 vocab, 1 grammar; pass at 8.",
-    "requires.flags: a3-wilkolak-defeated only for now. Add a3-escaped (the one flag every Round 7 path sets; the trial can be won or lost) once Round 7's quests set it: with it now, the story-path test fails because nothing sets it yet.",
+    "requires.flags: a3-wilkolak-defeated and a3-escaped (set by both escape quests, a3-q9 and a3-q10).",
     "Number traps: -naście / -dziesiąt (n01, n03, n07, n10), ordinals in dates (n04, n09), pół kopy (n12), a one-step total (n06, n11), a half (n02).",
     "Facts kept from the readings: toll halved on market days; St John's Eve 23 June; the steward's visits; the guild pays the castle monthly.",
     "Rewards a little above Area 2 (40 gr, 100 XP)."
@@ -22,7 +22,8 @@
   },
   "requires": {
     "flags": [
-      "a3-wilkolak-defeated"
+      "a3-wilkolak-defeated",
+      "a3-escaped"
     ],
     "quests": []
   },
