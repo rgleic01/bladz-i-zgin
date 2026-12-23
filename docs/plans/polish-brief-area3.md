@@ -315,6 +315,21 @@ Polish attack names for the Area 3 enemies and the boss, the **Wilkołak's dying
 zawieszka; the shop's name „Kupiec z Kruczyna” in shop.json: confirm or replace, with English descriptions), labels for the new screens (the haggling
 panel, the number input, the confiscation notice). Return corrected entries only, with a note of what changed.
 
+**Round 8 status (Claude Code, 2026-12-23).** Already done in the Polish review: the shop items (Srebrny wisior),
+the haggle labels, „Strażnik miejski”; the shop name and the rest were kept. Still to do:
+- The **Wilkołak's dying line** (`defeatLine` on boss-wilkolak in content/enemies.json, voice `creature`; see the
+  Leszy's and the Wodnik's for the form). He is now fought after the jail, with Jan and Sroka.
+- **Attack names** for the Area 3 enemies and the boss (list in the enemies.json Area 3 note): confirm or replace.
+- **New labels:** battle „Kradzież” (Sroka stole grosze) and „Osłabienie” (her sand lowered an attack), battle.json
+  labels; quest log „Tekst” / „Ukryj tekst” (world.json questLog).
+- **Sroka's combo** „Szybka ręka” (battle.json combos): the description is Claude Code's Polish, check it. Her
+  skill names (Rzut nożem, Lepkie palce, Piasek w oczy) are yours from Round 7.
+- **The act ending** (story beat 9): a short last quest after the gate („Próba targu”, flag `a3-gate-passed`),
+  like a2-q7: the ledger's first entry and the arrest have done the work; leave the player with the sense that *he*
+  was the first payment, without anyone saying it. Requires `a3-gate-passed`; no new places needed (the east gate
+  (41, 15–16) or the inn).
+- Sroka now has her own voice (`sroka` in voices.json and area3/npcs.json voices): use it for her lines from now on.
+
 ---
 
 ## Checklist before every PR
