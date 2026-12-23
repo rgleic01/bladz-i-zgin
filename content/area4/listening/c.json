@@ -1,0 +1,2460 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 4 listening bank C (early B2), the last bank: 55 items, ids numbered on from bank B: 5 gist, 5 detail, 5 heard, 5 response, 4 gap, 4 notSaid, 5 who, 5 tone, 4 sequence, 4 dictation, 4 crier, 5 number. Difficulty 12 × 1, 30 × 2, 13 × 3. 18 overheard items.",
+    "Fast (`pace: \"fast\"`, 14 items, all difficulty 1–2, Polish): gist-013, gist-016, detail-016, heard-012, heard-014, response-010, response-012, gap-011, notSaid-010, who-014, who-016, tone-012, sequence-010, number-012. No fast dictation. Across banks A–C: 14 + 14 + 14 = 42 fast items.",
+    "Answer language: Polish everywhere except number items (English).",
+    "Register: response-011 (the harbour master to the player), response-014 and who-012 (a child to an adult / an official), who-013 (a widow to the priest: „proszę księdza”), who-015 (the harbour master to skipper Wendt), tone-015 (a guard switches from ty to pani mid-speech).",
+    "Reported speech: gist-015, detail-013 (the children's dare), detail-015 and sequence-011 (an order passed down a chain: kapitan kazał bosmanowi…), notSaid-011 (the innkeeper's story; kazał mu zamknąć gębę).",
+    "Aspect: detail-014 (zapalał / zapalił), heard-015 (tonął), gap-009 (zapalał), gap-010 (szukaliśmy / znaleźliśmy), gap-011 (zgasła), gap-012 (utonął). Participle for recognition: heard-013 (zapalona).",
+    "Topics: the lighthouse and its keeper (gist-015, detail-013, detail-014, detail-017, notSaid-012, who-013, tone-015, gap-009, gap-011, crier-011, dictation-012, dictation-013, number-013); the fishing village and its families (gist-016, heard-011, response-010, response-014, who-012, who-014, tone-011, tone-014, sequence-009, dictation-010, number-011, number-014); the tavern (gist-013, detail-016, heard-012, notSaid-010, notSaid-011, tone-012, number-012); sea beliefs (gist-012, gist-014, heard-013, notSaid-009, tone-013, dictation-011, crier-012); night on the coast (detail-015, heard-014, response-013, sequence-010, sequence-012, crier-010, crier-013, number-015).",
+    "Sea beliefs hint at Smętek's weaknesses without naming him: iron nails and an iron knife (gist-012, notSaid-009), a lit lamp in the window (heard-013), amber in the pocket „for memory” (gist-014, dictation-011: the game's own belief), never whistling at sea (tone-013, crier-012: a real superstition). The utopiec (heard-013) is a real Slavic drowned spirit.",
+    "Story hints (a notch stronger than bank B): singing from the spit; those who went came back nameless, and one of three didn't come back (sequence-012, crier-013, response-013); a tall wet figure on the gallery after midnight though the tower is locked (detail-017); the jars carried aboard the „Święta Gertruda” by night, „do wieży”, hushed (notSaid-011, sequence-010); the forgetting spreads to faces (gist-014) and Bartek forgets his own boat and his catch (who-014, number-014); a wedding put off because the groom forgets (gist-016). Nothing about the letter, Sroka's forgery, the elders or Racibor.",
+    "New facts: the harbour master locked the tower after the keeper's funeral and keeps the key and the oil, enough for five nights (gist-015, number-013); the keeper lit the light for thirty years and on his last night lit it twice because it went out twice (detail-014); he was found in the morning on the stairs, halfway up, an iron bar in his hand, the lamp cold, the door locked from the inside (notSaid-012); children dare each other to touch the tower door after dark (detail-013); the harbour master wants a new keeper at two grosze a night (crier-011); a night watch walks the dunes, changing at nine, midnight and three (crier-010, number-015); the town council bans whistling on the quay after dark at the fishermen's request (crier-012); Wendt claims the kantor's permission to sail at night, and the harbour master refuses (who-015); the innkeeper saw six sailors carry jars aboard by night (notSaid-011); a tavern fight between Lübeck sailors and locals, ended by the innkeeper (gist-013). Names used once: Zośka and Tomek (a couple whose wedding is put off). The priest uses voice old-man; the harbour master uses guard.",
+    "Kept from Round 1 and banks A–B: the keeper died a month ago; the light goes out just after midnight; Wendt and the „Święta Gertruda” going north; fish soup two grosze; Bartek losing words; Sroka known on the coast; the merchant's broken Polish only in his own lines (he does not appear in this bank)."
+  ],
+  "items": [
+    {
+      "id": "a4-l-gist-012",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Dziadku, czemu rybacy wbijają w łodzie żelazne gwoździe, nawet tam, gdzie nic nie trzymają?",
+          "en": "Grandad, why do the fishermen hammer iron nails into their boats, even where they don't hold anything?"
+        },
+        {
+          "voice": "old-man",
+          "text": "Bo żelazo odpędza to, co mieszka w wodzie. Mój dziadek tak robił i jego dziadek też.",
+          "en": "Because iron drives away what lives in the water. My grandfather did it, and his grandfather too."
+        }
+      ],
+      "question": "Po co rybacy wbijają w łodzie żelazne gwoździe?",
+      "options": [
+        "Żeby odpędzić to, co mieszka w wodzie.",
+        "Żeby łódź była mocniejsza.",
+        "Żeby łódź była cięższa w sztormie.",
+        "Bo tak każe kapitan portu."
+      ],
+      "answer": "Żeby odpędzić to, co mieszka w wodzie.",
+      "explanation": "„Żelazo odpędza to, co mieszka w wodzie”: the nails are protection, not for strength.",
+      "keyPhrase": "żelazo odpędza to, co mieszka w wodzie",
+      "glossary": [
+        {
+          "form": "wbijają",
+          "base": "wbijać / wbić",
+          "english": "to drive in, hammer in"
+        },
+        {
+          "form": "gwoździe",
+          "base": "gwóźdź",
+          "english": "nail"
+        },
+        {
+          "form": "żelazo",
+          "base": "żelazo",
+          "english": "iron"
+        },
+        {
+          "form": "odpędza",
+          "base": "odpędzać / odpędzić",
+          "english": "to drive away"
+        }
+      ],
+      "tags": [
+        "beliefs",
+        "fishing",
+        "family"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Sea belief; quietly hints Smętek's weakness to iron."
+    },
+    {
+      "id": "a4-l-gist-013",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Słyszałeś? Wczoraj w tawernie znowu się pobili. Marynarze z Lubeki i nasi.",
+          "en": "Have you heard? There was another fight in the tavern yesterday. The Lübeck sailors and ours.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "A karczmarz co?",
+          "en": "And what did the innkeeper do?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "Wylał na nich wiadro wody i wyrzucił wszystkich za drzwi.",
+          "en": "He threw a bucket of water over them and put the lot of them out the door.",
+          "pace": "fast"
+        }
+      ],
+      "question": "Jak skończyła się bójka?",
+      "options": [
+        "Karczmarz oblał ich wodą i wyrzucił.",
+        "Przyszli celnicy i zabrali marynarzy.",
+        "Marynarze z Lubeki uciekli na statek.",
+        "Nasi wygrali i zostali w tawernie."
+      ],
+      "answer": "Karczmarz oblał ich wodą i wyrzucił.",
+      "explanation": "„Wylał na nich wiadro wody i wyrzucił wszystkich za drzwi”: the innkeeper ended it himself.",
+      "keyPhrase": "wyrzucił wszystkich za drzwi",
+      "glossary": [
+        {
+          "form": "pobili",
+          "base": "bić się / pobić się",
+          "english": "to fight"
+        },
+        {
+          "form": "Wylał",
+          "base": "wylewać / wylać",
+          "english": "to pour"
+        },
+        {
+          "form": "wiadro",
+          "base": "wiadro",
+          "english": "bucket"
+        },
+        {
+          "form": "wyrzucił",
+          "base": "wyrzucać / wyrzucić",
+          "english": "to throw out"
+        }
+      ],
+      "tags": [
+        "tavern"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-gist-014",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Wczoraj obudziłam się i spojrzałam na męża. I przez chwilę nie wiedziałam, kto leży obok mnie. Twarz obca, jakbym go pierwszy raz widziała.",
+          "en": "Yesterday I woke up and looked at my husband. And for a moment I didn't know who was lying next to me. A stranger's face, as if I was seeing him for the first time."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Najpierw imiona, potem słowa, a teraz twarze. Trzymaj się, dziecko. I noś bursztyn w kieszeni.",
+          "en": "First names, then words, and now faces. Hold on, child. And carry amber in your pocket."
+        }
+      ],
+      "question": "Co przydarzyło się kobiecie?",
+      "options": [
+        "Na chwilę nie poznała twarzy własnego męża.",
+        "Obudziła się obok obcego człowieka.",
+        "Zapomniała, jak ma na imię jej mąż.",
+        "Rano mąż jej nie poznał."
+      ],
+      "answer": "Na chwilę nie poznała twarzy własnego męża.",
+      "explanation": "For a moment she didn't recognise her own husband's face („twarz obca”). He knew her; she didn't lose his name.",
+      "keyPhrase": "Twarz obca",
+      "glossary": [
+        {
+          "form": "obudziłam",
+          "base": "budzić się / obudzić się",
+          "english": "to wake up"
+        },
+        {
+          "form": "obok",
+          "base": "obok",
+          "english": "next to"
+        },
+        {
+          "form": "obca",
+          "base": "obcy",
+          "english": "strange, a stranger's"
+        },
+        {
+          "form": "Trzymaj się",
+          "base": "trzymać się",
+          "english": "hold on, take care"
+        }
+      ],
+      "tags": [
+        "mist",
+        "family",
+        "beliefs"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: the forgetting spreads from names to words to faces. Amber „for memory” is the game's own belief."
+    },
+    {
+      "id": "a4-l-gist-015",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Kapitan portu powiedział, że zamknął latarnię na klucz zaraz po pogrzebie latarnika i że klucz zostaje u niego. Oliwę też trzyma u siebie, żeby nikt jej nie ukradł.",
+          "en": "The harbour master said he locked the lighthouse right after the keeper's funeral and that the key stays with him. He keeps the oil at his place too, so nobody steals it."
+        }
+      ],
+      "question": "Dlaczego nikt nie może teraz zapalić latarni?",
+      "options": [
+        "Bo klucz i oliwę ma kapitan portu.",
+        "Bo latarnik zabrał klucz do grobu.",
+        "Bo ktoś ukradł oliwę.",
+        "Bo nikt nie umie wejść na górę."
+      ],
+      "answer": "Bo klucz i oliwę ma kapitan portu.",
+      "explanation": "The tower is locked, and both the key and the oil are with the harbour master: nobody else can light it.",
+      "keyPhrase": "klucz zostaje u niego",
+      "glossary": [
+        {
+          "form": "pogrzebie",
+          "base": "pogrzeb",
+          "english": "funeral"
+        },
+        {
+          "form": "klucz",
+          "base": "klucz",
+          "english": "key"
+        },
+        {
+          "form": "Oliwę",
+          "base": "oliwa",
+          "english": "(lamp) oil"
+        },
+        {
+          "form": "ukradł",
+          "base": "kraść / ukraść",
+          "english": "to steal"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech. New fact: the harbour master keeps the tower's key and the oil."
+    },
+    {
+      "id": "a4-l-gist-016",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Ślub Zośki i Tomka przełożyli na wiosnę.",
+          "en": "Zośka and Tomek's wedding has been put off till spring.",
+          "pace": "fast"
+        },
+        {
+          "voice": "old-woman",
+          "text": "Na wiosnę? A czemu?",
+          "en": "Till spring? Why?",
+          "pace": "fast"
+        },
+        {
+          "voice": "woman",
+          "text": "Bo Tomek nie pamięta, kiedy się oświadczył. Mówi, że ją kocha, ale nie wie od kiedy.",
+          "en": "Because Tomek can't remember when he proposed. He says he loves her, but he doesn't know since when.",
+          "pace": "fast"
+        }
+      ],
+      "question": "Dlaczego ślub przełożono?",
+      "options": [
+        "Bo Tomek zapomina, co się wydarzyło.",
+        "Bo Zośka nie chce wyjść za Tomka.",
+        "Bo na wiosnę jest więcej ryb.",
+        "Bo ksiądz wyjechał z osady."
+      ],
+      "answer": "Bo Tomek zapomina, co się wydarzyło.",
+      "explanation": "Tomek has forgotten when he proposed: the forgetting, not a change of heart.",
+      "keyPhrase": "Tomek nie pamięta, kiedy się oświadczył",
+      "glossary": [
+        {
+          "form": "Ślub",
+          "base": "ślub",
+          "english": "wedding"
+        },
+        {
+          "form": "przełożyli",
+          "base": "przekładać / przełożyć",
+          "english": "to postpone"
+        },
+        {
+          "form": "oświadczył",
+          "base": "oświadczać się / oświadczyć się",
+          "english": "to propose (marriage)"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "mist"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "New names, once: Zośka and Tomek, a village couple."
+    },
+    {
+      "id": "a4-l-detail-013",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Chłopaki mówili, że kto dotknie drzwi latarni po zmroku, ten straci głos. Ja dotknąłem w dzień, to chyba się nie liczy?",
+          "en": "The boys said whoever touches the lighthouse door after dark will lose his voice. I touched it in the daytime, so that doesn't count, does it?"
+        }
+      ],
+      "question": "Kiedy chłopiec dotknął drzwi latarni?",
+      "options": [
+        "W dzień.",
+        "Po zmroku.",
+        "O północy.",
+        "Wcale ich nie dotknął."
+      ],
+      "answer": "W dzień.",
+      "explanation": "„Ja dotknąłem w dzień”: in the daytime. After dark is what the boys dared.",
+      "keyPhrase": "Ja dotknąłem w dzień",
+      "glossary": [
+        {
+          "form": "dotknie",
+          "base": "dotykać / dotknąć",
+          "english": "to touch"
+        },
+        {
+          "form": "straci",
+          "base": "tracić / stracić",
+          "english": "to lose"
+        },
+        {
+          "form": "liczy",
+          "base": "liczyć się",
+          "english": "to count"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "family"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech (mówili, że…): the children's dare."
+    },
+    {
+      "id": "a4-l-detail-014",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mąż zapalał latarnię co wieczór przez trzydzieści lat. A tej ostatniej nocy zapalił ją dwa razy, bo dwa razy zgasła.",
+          "en": "My husband lit the lighthouse every evening for thirty years. And that last night he lit it twice, because it went out twice."
+        }
+      ],
+      "question": "Co było inne w ostatnią noc?",
+      "options": [
+        "Musiał zapalić latarnię dwa razy.",
+        "Wcale jej nie zapalił.",
+        "Zapalił ją wcześniej niż zwykle.",
+        "Zapalił ją pierwszy raz od lat."
+      ],
+      "answer": "Musiał zapalić latarnię dwa razy.",
+      "explanation": "„Zapalał” (imperfective) is the habit of thirty years; „zapalił ją dwa razy” (perfective) is what happened that last night.",
+      "keyPhrase": "zapalił ją dwa razy",
+      "glossary": [
+        {
+          "form": "zapalał",
+          "base": "zapalać / zapalić",
+          "english": "to light"
+        },
+        {
+          "form": "zgasła",
+          "base": "gasnąć / zgasnąć",
+          "english": "to go out"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Aspect in context: zapalać / zapalić. The keeper's widow."
+    },
+    {
+      "id": "a4-l-detail-015",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Kapitan kazał bosmanowi, żeby powiedział nam, że w nocy nikt nie schodzi na ląd. A bosman dodał od siebie, że kto zejdzie, ten już nie wróci na pokład.",
+          "en": "The captain told the bosun to tell us that nobody goes ashore at night. And the bosun added on his own that whoever goes ashore won't come back on board."
+        }
+      ],
+      "question": "Co powiedział bosman od siebie?",
+      "options": [
+        "Że kto zejdzie na ląd, nie wróci na statek.",
+        "Że w nocy nikt nie schodzi na ląd.",
+        "Że kapitan zostaje na noc na lądzie.",
+        "Że wszyscy muszą zejść na ląd."
+      ],
+      "answer": "Że kto zejdzie na ląd, nie wróci na statek.",
+      "explanation": "The order passes captain → bosun → crew: nobody goes ashore at night. „Bosman dodał od siebie”: whoever goes won't be let back on board.",
+      "keyPhrase": "bosman dodał od siebie",
+      "glossary": [
+        {
+          "form": "bosmanowi",
+          "base": "bosman",
+          "english": "bosun"
+        },
+        {
+          "form": "schodzi na ląd",
+          "base": "schodzić / zejść na ląd",
+          "english": "to go ashore"
+        },
+        {
+          "form": "dodał od siebie",
+          "base": "dodać od siebie",
+          "english": "to add on one's own"
+        },
+        {
+          "form": "pokład",
+          "base": "pokład",
+          "english": "deck, (on) board"
+        }
+      ],
+      "tags": [
+        "ships",
+        "night"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech: an order passed down a chain (kazał bosmanowi, żeby…)."
+    },
+    {
+      "id": "a4-l-detail-016",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "A gdzie masz płaszcz?",
+          "en": "And where's your cloak?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "A, przegrałem. W kości, w tawernie. Najpierw szło mi dobrze, potem straciłem wszystkie grosze, a płaszcz na samym końcu.",
+          "en": "Oh, I lost it. At dice, in the tavern. First it went well, then I lost all my grosze, and the cloak at the very end.",
+          "pace": "fast"
+        }
+      ],
+      "question": "Co mężczyzna przegrał na samym końcu?",
+      "options": [
+        "Płaszcz.",
+        "Wszystkie grosze.",
+        "Swoje kości.",
+        "Buty."
+      ],
+      "answer": "Płaszcz.",
+      "explanation": "„Płaszcz na samym końcu”: the cloak went last, after the money.",
+      "keyPhrase": "płaszcz na samym końcu",
+      "glossary": [
+        {
+          "form": "przegrałem",
+          "base": "przegrywać / przegrać",
+          "english": "to lose (a game)"
+        },
+        {
+          "form": "kości",
+          "base": "kości",
+          "english": "dice"
+        },
+        {
+          "form": "szło mi dobrze",
+          "base": "iść (komuś) dobrze",
+          "english": "to go well (for someone)"
+        }
+      ],
+      "tags": [
+        "tavern"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-detail-017",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Po północy ktoś stał na galerii latarni. Wysoki, mokry, jakby dopiero wyszedł z morza.",
+          "en": "After midnight someone was standing on the lighthouse gallery. Tall, wet, as if he'd just come out of the sea."
+        },
+        {
+          "voice": "guard",
+          "text": "Niemożliwe. Wieża jest zamknięta, a klucz ma kapitan portu. Sam sprawdzałem drzwi wieczorem.",
+          "en": "Impossible. The tower's locked, and the harbour master has the key. I checked the door myself in the evening."
+        }
+      ],
+      "question": "Dlaczego strażnik nie wierzy staremu?",
+      "options": [
+        "Bo wieża była zamknięta i nikt nie mógł wejść.",
+        "Bo stary w nocy źle widzi.",
+        "Bo na galerii nie ma miejsca.",
+        "Bo po północy była gęsta mgła."
+      ],
+      "answer": "Bo wieża była zamknięta i nikt nie mógł wejść.",
+      "explanation": "The guard checked the door himself: „wieża jest zamknięta”, nobody could get in. (That's what makes it frightening.)",
+      "keyPhrase": "Wieża jest zamknięta",
+      "glossary": [
+        {
+          "form": "galerii",
+          "base": "galeria",
+          "english": "gallery (of a tower)"
+        },
+        {
+          "form": "mokry",
+          "base": "mokry",
+          "english": "wet"
+        },
+        {
+          "form": "sprawdzałem",
+          "base": "sprawdzać / sprawdzić",
+          "english": "to check"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "night"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: a figure on the gallery after midnight, though the tower is locked."
+    },
+    {
+      "id": "a4-l-heard-011",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Mama mówi, że tata wróci, jak skończy naprawiać łódź.",
+          "en": "Mum says Dad will come back when he's finished mending the boat."
+        }
+      ],
+      "options": [
+        "łódź",
+        "łodzie",
+        "łodzi",
+        "łódkę"
+      ],
+      "answer": "łódź",
+      "explanation": "„Łódź”: one boat, the object of naprawiać. Łodzi and łodzie are other forms.",
+      "keyPhrase": "naprawiać łódź",
+      "glossary": [
+        {
+          "form": "naprawiać",
+          "base": "naprawiać / naprawić",
+          "english": "to mend"
+        },
+        {
+          "form": "łódź",
+          "base": "łódź",
+          "english": "boat"
+        }
+      ],
+      "tags": [
+        "village",
+        "family"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-heard-012",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Nalej jeszcze, karczmarzu, dziś płacę ja!",
+          "en": "Pour another, innkeeper, I'm paying today!",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Nalej",
+        "Nalał",
+        "Nalejesz",
+        "Lej"
+      ],
+      "answer": "Nalej",
+      "explanation": "„Nalej”: the imperative (pour!). Nalał is past, nalejesz is future, lej is the imperfective imperative.",
+      "keyPhrase": "Nalej jeszcze",
+      "glossary": [
+        {
+          "form": "Nalej",
+          "base": "nalewać / nalać",
+          "english": "pour (imperative)"
+        },
+        {
+          "form": "karczmarzu",
+          "base": "karczmarz",
+          "english": "innkeeper"
+        }
+      ],
+      "tags": [
+        "tavern"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-heard-013",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Zapalona lampa w oknie trzyma utopców z daleka.",
+          "en": "A lit lamp in the window keeps the drowned ones away."
+        }
+      ],
+      "options": [
+        "Zapalona",
+        "Zapalana",
+        "Zapalony",
+        "Zapalające"
+      ],
+      "answer": "Zapalona",
+      "explanation": "„Zapalona lampa”: the passive participle (lit), feminine to agree with lampa.",
+      "keyPhrase": "Zapalona lampa",
+      "glossary": [
+        {
+          "form": "Zapalona",
+          "base": "zapalony (zapalić)",
+          "english": "lit"
+        },
+        {
+          "form": "utopców",
+          "base": "utopiec",
+          "english": "utopiec, a drowned spirit"
+        },
+        {
+          "form": "z daleka",
+          "base": "z daleka",
+          "english": "away, at a distance"
+        }
+      ],
+      "tags": [
+        "beliefs",
+        "night"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Participle, for recognition. Sea belief; hints Smętek's weakness to light. The utopiec is a real Slavic drowned spirit."
+    },
+    {
+      "id": "a4-l-heard-014",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "sroka",
+          "text": "Cicho, ktoś idzie.",
+          "en": "Quiet, someone's coming.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "idzie",
+        "idą",
+        "jedzie",
+        "szedł"
+      ],
+      "answer": "idzie",
+      "explanation": "„Idzie”: someone (one person) is coming on foot. Idą is they, jedzie is riding, szedł is past.",
+      "keyPhrase": "ktoś idzie",
+      "glossary": [
+        {
+          "form": "Cicho",
+          "base": "cicho",
+          "english": "quiet"
+        }
+      ],
+      "tags": [
+        "night",
+        "sroka"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Sroka, short and plain."
+    },
+    {
+      "id": "a4-l-heard-015",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Tonął tuż przy brzegu, a nikt go nie słyszał.",
+          "en": "He was drowning right by the shore, and nobody heard him."
+        }
+      ],
+      "options": [
+        "Tonął",
+        "Utonął",
+        "Tonęła",
+        "Utonie"
+      ],
+      "answer": "Tonął",
+      "explanation": "„Tonął”: imperfective, he was drowning (the struggle nobody heard). Utonął would mean he drowned.",
+      "keyPhrase": "Tonął tuż przy brzegu",
+      "glossary": [
+        {
+          "form": "Tonął",
+          "base": "tonąć / utonąć",
+          "english": "to drown, sink"
+        },
+        {
+          "form": "tuż przy",
+          "base": "tuż przy",
+          "english": "right by"
+        }
+      ],
+      "tags": [
+        "sea",
+        "night"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "Aspect: tonąć / utonąć."
+    },
+    {
+      "id": "a4-l-response-010",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Pomożesz mi wyciągnąć łódź na piasek?",
+          "en": "Will you help me pull the boat up onto the sand?",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Jasne, już idę.",
+        "Wyciągnąłem ją wczoraj.",
+        "Łódź jest już na piasku.",
+        "Piasek jest mokry."
+      ],
+      "answer": "Jasne, już idę.",
+      "explanation": "A request for help: say yes (or no).",
+      "keyPhrase": "Pomożesz mi wyciągnąć łódź",
+      "glossary": [
+        {
+          "form": "wyciągnąć",
+          "base": "wyciągać / wyciągnąć",
+          "english": "to pull out, haul"
+        },
+        {
+          "form": "piasek",
+          "base": "piasek",
+          "english": "sand"
+        }
+      ],
+      "tags": [
+        "village",
+        "fishing"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-response-011",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Czym mogę panu służyć? Tylko proszę krótko, mam trzy statki w kolejce.",
+          "en": "How can I help you, sir? Only please be brief, I have three ships waiting."
+        }
+      ],
+      "options": [
+        "Chcę zapytać o latarnię. To krótka sprawa.",
+        "Służyłem w porcie trzy lata.",
+        "Trzy statki to dużo pracy.",
+        "A ty czym się tu zajmujesz?"
+      ],
+      "answer": "Chcę zapytać o latarnię. To krótka sprawa.",
+      "explanation": "The harbour master asks what you need and wants it short: say it briefly and politely. „A ty…” to an official is rude.",
+      "keyPhrase": "Czym mogę panu służyć",
+      "glossary": [
+        {
+          "form": "służyć",
+          "base": "służyć (komuś)",
+          "english": "to be of service"
+        },
+        {
+          "form": "kolejce",
+          "base": "kolejka",
+          "english": "queue"
+        }
+      ],
+      "tags": [
+        "port",
+        "register"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Register item: the harbour master (voice guard) to the player."
+    },
+    {
+      "id": "a4-l-response-012",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "sroka",
+          "text": "Idziesz czy będziesz tu stał do rana?",
+          "en": "Are you coming, or are you going to stand here till morning?",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Idę, idę.",
+        "Stałem tu wczoraj.",
+        "Rano będzie zimno.",
+        "Do rana daleko."
+      ],
+      "answer": "Idę, idę.",
+      "explanation": "She wants you to move: „Idę, idę.”",
+      "keyPhrase": "Idziesz czy będziesz tu stał",
+      "glossary": [
+        {
+          "form": "stał",
+          "base": "stać",
+          "english": "to stand"
+        }
+      ],
+      "tags": [
+        "sroka"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-response-013",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Słyszysz to? Od strony cypla. Tylko mi nie mów, że to wiatr.",
+          "en": "Do you hear that? From the spit. Just don't tell me it's the wind."
+        }
+      ],
+      "options": [
+        "Słyszę. To brzmi jak śpiew.",
+        "To na pewno tylko wiatr.",
+        "Cypel jest daleko stąd.",
+        "Wczoraj mnie tu nie było."
+      ],
+      "answer": "Słyszę. To brzmi jak śpiew.",
+      "explanation": "He asks if you hear it and forbids „it's the wind”. The fitting reply: yes, it sounds like singing.",
+      "keyPhrase": "Tylko mi nie mów, że to wiatr",
+      "glossary": [
+        {
+          "form": "cypla",
+          "base": "cypel",
+          "english": "spit (of land)"
+        },
+        {
+          "form": "Tylko mi nie mów",
+          "base": "tylko mi nie mów",
+          "english": "just don't tell me"
+        }
+      ],
+      "tags": [
+        "night",
+        "lighthouse"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "Story hint: singing from the spit."
+    },
+    {
+      "id": "a4-l-response-014",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Proszę pana, czy pan jest z daleka? Mama mówi, że obcym nie wolno chodzić na cypel.",
+          "en": "Excuse me, sir, are you from far away? Mum says strangers mustn't go to the spit."
+        }
+      ],
+      "options": [
+        "Tak, z daleka. Dzięki, będę uważał.",
+        "Mama chodzi na cypel.",
+        "Byłem z daleka.",
+        "Nie, to ty jesteś z daleka."
+      ],
+      "answer": "Tak, z daleka. Dzięki, będę uważał.",
+      "explanation": "A polite child asks if you're from far away and passes on a warning: answer and thank him.",
+      "keyPhrase": "czy pan jest z daleka",
+      "glossary": [
+        {
+          "form": "z daleka",
+          "base": "z daleka",
+          "english": "from far away"
+        },
+        {
+          "form": "obcym",
+          "base": "obcy",
+          "english": "stranger"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "register"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Register item: a child addresses the player as „pan”."
+    },
+    {
+      "id": "a4-l-gap-009",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Każdego wieczoru latarnik zapalał lampę o zmroku.",
+          "en": "Every evening the keeper lit the lamp at dusk."
+        }
+      ],
+      "options": [
+        "zapalał",
+        "zapalił",
+        "zapali",
+        "zapala"
+      ],
+      "answer": "zapalał",
+      "gapText": "Każdego wieczoru latarnik ___ lampę o zmroku.",
+      "explanation": "„Każdego wieczoru” is a habit: imperfective zapalał. Zapalił is one time.",
+      "keyPhrase": "latarnik zapalał lampę",
+      "glossary": [
+        {
+          "form": "latarnik",
+          "base": "latarnik",
+          "english": "lighthouse keeper"
+        },
+        {
+          "form": "zapalał",
+          "base": "zapalać / zapalić",
+          "english": "to light"
+        },
+        {
+          "form": "zmroku",
+          "base": "zmrok",
+          "english": "dusk"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Aspect in context."
+    },
+    {
+      "id": "a4-l-gap-010",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Szukaliśmy go całą noc, ale znaleźliśmy dopiero rano.",
+          "en": "We searched for him all night, but only found him in the morning."
+        }
+      ],
+      "options": [
+        "znaleźliśmy",
+        "szukaliśmy",
+        "znajdowaliśmy",
+        "znajdziemy"
+      ],
+      "answer": "znaleźliśmy",
+      "gapText": "Szukaliśmy go całą noc, ale ___ dopiero rano.",
+      "explanation": "Searching (szukać) is the process; finding is the result, perfective znaleźć: znaleźliśmy.",
+      "keyPhrase": "znaleźliśmy dopiero rano",
+      "glossary": [
+        {
+          "form": "Szukaliśmy",
+          "base": "szukać",
+          "english": "to search, look for"
+        },
+        {
+          "form": "znaleźliśmy",
+          "base": "znajdować / znaleźć",
+          "english": "to find"
+        }
+      ],
+      "tags": [
+        "village",
+        "night"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Aspect in context: szukać / znaleźć."
+    },
+    {
+      "id": "a4-l-gap-011",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Wczoraj latarnia zgasła zaraz po północy.",
+          "en": "Yesterday the light went out just after midnight.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "zgasła",
+        "gasła",
+        "zgaśnie",
+        "gaśnie"
+      ],
+      "answer": "zgasła",
+      "gapText": "Wczoraj latarnia ___ zaraz po północy.",
+      "explanation": "One moment yesterday: perfective zgasła. Gasła would be a slow or repeated going out.",
+      "keyPhrase": "latarnia zgasła",
+      "glossary": [
+        {
+          "form": "zgasła",
+          "base": "gasnąć / zgasnąć",
+          "english": "to go out"
+        },
+        {
+          "form": "północy",
+          "base": "północ",
+          "english": "midnight"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "night"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Aspect in context."
+    },
+    {
+      "id": "a4-l-gap-012",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mój brat utonął, zanim łódź dopłynęła do brzegu.",
+          "en": "My brother drowned before the boat reached the shore."
+        }
+      ],
+      "options": [
+        "utonął",
+        "tonął",
+        "utonie",
+        "tonie"
+      ],
+      "answer": "utonął",
+      "gapText": "Mój brat ___, zanim łódź dopłynęła do brzegu.",
+      "explanation": "A finished event before another: perfective utonął. Tonął would be the drowning still going on.",
+      "keyPhrase": "Mój brat utonął",
+      "glossary": [
+        {
+          "form": "utonął",
+          "base": "tonąć / utonąć",
+          "english": "to drown"
+        },
+        {
+          "form": "dopłynęła",
+          "base": "dopływać / dopłynąć",
+          "english": "to reach (by water)"
+        }
+      ],
+      "tags": [
+        "sea",
+        "family"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "Aspect in context."
+    },
+    {
+      "id": "a4-l-notSaid-009",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Na morze zawsze zabieram trzy rzeczy: żelazny nóż, kawałek bursztynu i suchy chleb.",
+          "en": "I always take three things to sea: an iron knife, a piece of amber and dry bread."
+        }
+      ],
+      "options": [
+        "Bierze żelazny nóż.",
+        "Bierze kawałek bursztynu.",
+        "Bierze chleb.",
+        "Bierze lampę."
+      ],
+      "answer": "Bierze lampę.",
+      "explanation": "Knife, amber, bread. No lamp.",
+      "keyPhrase": "żelazny nóż, kawałek bursztynu i suchy chleb",
+      "glossary": [
+        {
+          "form": "zabieram",
+          "base": "zabierać / zabrać",
+          "english": "to take (along)"
+        },
+        {
+          "form": "nóż",
+          "base": "nóż",
+          "english": "knife"
+        },
+        {
+          "form": "suchy",
+          "base": "suchy",
+          "english": "dry"
+        }
+      ],
+      "tags": [
+        "beliefs",
+        "sea"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Sea belief: iron and amber (Smętek's weaknesses, quietly)."
+    },
+    {
+      "id": "a4-l-notSaid-010",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Dziś w tawernie pełno: marynarze z Rygi, z Lubeki, nawet dwóch Duńczyków.",
+          "en": "The tavern's packed today: sailors from Riga, from Lübeck, even two Danes.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "A nasi?",
+          "en": "And ours?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "Nasi siedzą w kącie i grają w kości.",
+          "en": "Ours are sitting in the corner playing dice.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Są marynarze z Rygi.",
+        "Są marynarze z Lubeki.",
+        "Jest dwóch Duńczyków.",
+        "Są marynarze ze Szwecji."
+      ],
+      "answer": "Są marynarze ze Szwecji.",
+      "explanation": "Riga, Lübeck, two Danes, and the locals. Nobody mentions Swedes.",
+      "keyPhrase": "marynarze z Rygi, z Lubeki",
+      "glossary": [
+        {
+          "form": "pełno",
+          "base": "pełno",
+          "english": "full, packed"
+        },
+        {
+          "form": "Duńczyków",
+          "base": "Duńczyk",
+          "english": "Dane"
+        },
+        {
+          "form": "kącie",
+          "base": "kąt",
+          "english": "corner"
+        }
+      ],
+      "tags": [
+        "tavern"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-notSaid-011",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Karczmarz mówił, że w nocy marynarze nosili słoje na „Świętą Gertrudę”, że było ich sześciu i że jeden powiedział „do wieży”, a drugi kazał mu zamknąć gębę.",
+          "en": "The innkeeper said that in the night sailors were carrying jars onto the „Święta Gertruda”, that there were six of them, and that one said „to the tower” and another told him to shut his mouth."
+        }
+      ],
+      "options": [
+        "Marynarze nosili słoje na statek.",
+        "Było ich sześciu.",
+        "Jeden powiedział „do wieży”.",
+        "Karczmarz pomagał nosić słoje."
+      ],
+      "answer": "Karczmarz pomagał nosić słoje.",
+      "explanation": "Sailors carried the jars, six of them, one said „do wieży”. The innkeeper only reports it; he didn't carry anything.",
+      "keyPhrase": "kazał mu zamknąć gębę",
+      "glossary": [
+        {
+          "form": "nosili",
+          "base": "nosić",
+          "english": "to carry"
+        },
+        {
+          "form": "wieży",
+          "base": "wieża",
+          "english": "tower"
+        },
+        {
+          "form": "gębę",
+          "base": "gęba",
+          "english": "mouth (rude)"
+        }
+      ],
+      "tags": [
+        "tavern",
+        "jars",
+        "ships"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech. Story hint: the jars go aboard the cog by night, „do wieży”, and someone hushes it."
+    },
+    {
+      "id": "a4-l-notSaid-012",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Znaleźli go rano na schodach, w połowie drogi na górę. Miał w ręku żelazny pręt, a lampa na górze była zimna.",
+          "en": "They found him in the morning on the stairs, halfway up. He had an iron bar in his hand, and the lamp at the top was cold."
+        },
+        {
+          "voice": "woman",
+          "text": "A drzwi?",
+          "en": "And the door?"
+        },
+        {
+          "voice": "old-woman",
+          "text": "Drzwi były zamknięte od środka.",
+          "en": "The door was locked from the inside."
+        }
+      ],
+      "options": [
+        "Znaleziono go na schodach.",
+        "Trzymał żelazny pręt.",
+        "Lampa była zimna.",
+        "Drzwi były otwarte."
+      ],
+      "answer": "Drzwi były otwarte.",
+      "explanation": "On the stairs, an iron bar, the lamp cold, and „drzwi były zamknięte od środka”: the door was not open.",
+      "keyPhrase": "zamknięte od środka",
+      "glossary": [
+        {
+          "form": "schodach",
+          "base": "schody",
+          "english": "stairs"
+        },
+        {
+          "form": "połowie",
+          "base": "połowa",
+          "english": "half"
+        },
+        {
+          "form": "pręt",
+          "base": "pręt",
+          "english": "bar, rod"
+        },
+        {
+          "form": "od środka",
+          "base": "od środka",
+          "english": "from the inside"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "The widow on how the keeper was found a month ago. Fits the Round 1 lighthouse log (his wife brought him an iron bar)."
+    },
+    {
+      "id": "a4-l-who-012",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Panie celniku, czy pan widział mojego tatę? Wypłynął rano i jeszcze go nie ma.",
+          "en": "Mr Customs Officer, have you seen my dad? He sailed out this morning and he isn't back yet."
+        },
+        {
+          "voice": "guard",
+          "text": "Nie widziałem, mały. Idź do domu, zanim się ściemni.",
+          "en": "I haven't, little one. Go home before it gets dark."
+        }
+      ],
+      "question": "Kto rozmawia?",
+      "options": [
+        "Dziecko pyta celnika o ojca.",
+        "Celnik pyta dziecko o ojca.",
+        "Ojciec szuka dziecka w porcie.",
+        "Dziecko pyta matkę o celnika."
+      ],
+      "answer": "Dziecko pyta celnika o ojca.",
+      "explanation": "„Panie celniku, czy pan widział…”: a child asking an officer, politely, about his father. The officer answers with ty („Idź”).",
+      "keyPhrase": "Panie celniku",
+      "glossary": [
+        {
+          "form": "ściemni",
+          "base": "ściemniać się / ściemnić się",
+          "english": "to get dark"
+        },
+        {
+          "form": "mały",
+          "base": "mały",
+          "english": "little one"
+        }
+      ],
+      "tags": [
+        "port",
+        "family",
+        "register"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Register item: a child to an official."
+    },
+    {
+      "id": "a4-l-who-013",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Proszę księdza, niech ksiądz się pomodli za mojego męża. Latarnik był dobrym człowiekiem.",
+          "en": "Please, Father, pray for my husband. The lighthouse keeper was a good man."
+        },
+        {
+          "voice": "old-man",
+          "text": "Pomodlę się, córko. A ty nie chodź sama na cypel.",
+          "en": "I'll pray, my daughter. And don't you go to the spit alone."
+        }
+      ],
+      "question": "Kim są te osoby?",
+      "options": [
+        "Wdowa po latarniku i ksiądz.",
+        "Żona latarnika i jej ojciec.",
+        "Wdowa i kapitan portu.",
+        "Córka latarnika i ksiądz."
+      ],
+      "answer": "Wdowa po latarniku i ksiądz.",
+      "explanation": "„Proszę księdza” and „mojego męża… latarnik”: the keeper's widow and the priest. „Córko” is how a priest addresses her, not a real daughter.",
+      "keyPhrase": "Proszę księdza",
+      "glossary": [
+        {
+          "form": "Proszę księdza",
+          "base": "ksiądz",
+          "english": "Father (addressing a priest)"
+        },
+        {
+          "form": "pomodli",
+          "base": "modlić się / pomodlić się",
+          "english": "to pray"
+        },
+        {
+          "form": "córko",
+          "base": "córka",
+          "english": "daughter"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "register",
+        "faith"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Register item: a widow to the priest (ksiądz in the 3rd person). The priest uses voice old-man."
+    },
+    {
+      "id": "a4-l-who-014",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Weź no, Bartek, gdzie twoja łódź?",
+          "en": "Come on, Bartek, where's your boat?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Łódź? Jaka łódź? Ja nie mam łodzi…",
+          "en": "Boat? What boat? I haven't got a boat…",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "Przecież stoi tam, na piasku. Sam ją wczoraj smołowałeś!",
+          "en": "But it's standing right there on the sand. You tarred it yourself yesterday!",
+          "pace": "fast"
+        }
+      ],
+      "question": "Kim jest drugi mężczyzna?",
+      "options": [
+        "Rybakiem, który zapomniał o własnej łodzi.",
+        "Kupcem, który chce kupić łódź.",
+        "Przybyszem, który nie ma łodzi.",
+        "Złodziejem, który ukradł łódź."
+      ],
+      "answer": "Rybakiem, który zapomniał o własnej łodzi.",
+      "explanation": "Bartek tarred his boat yesterday and today says „Ja nie mam łodzi”: a fisherman who has forgotten his own boat.",
+      "keyPhrase": "Ja nie mam łodzi",
+      "glossary": [
+        {
+          "form": "Weź no",
+          "base": "weź no (colloq.)",
+          "english": "come on"
+        },
+        {
+          "form": "smołowałeś",
+          "base": "smołować",
+          "english": "to tar"
+        }
+      ],
+      "tags": [
+        "village",
+        "mist"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: Bartek (bank B) gets worse: now he forgets his boat."
+    },
+    {
+      "id": "a4-l-who-015",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Szyprze Wendt, z całym szacunkiem: nocą nikt nie wypływa. Nawet pan.",
+          "en": "Skipper Wendt, with all respect: nobody sails at night. Not even you."
+        },
+        {
+          "voice": "man-deep",
+          "text": "Panie kapitanie, ja mam pozwolenie od kantoru.",
+          "en": "Captain, I have permission from the counting house."
+        },
+        {
+          "voice": "guard",
+          "text": "Kantor rządzi w kantorze. W porcie rządzę ja.",
+          "en": "The counting house rules in the counting house. In the port, I rule."
+        }
+      ],
+      "question": "Kim są ci mężczyźni?",
+      "options": [
+        "Kapitan portu i szyper Klaus Wendt.",
+        "Celnik i kupiec z Lubeki.",
+        "Starszy kantoru i szyper.",
+        "Dwaj szyprzy, którzy się kłócą."
+      ],
+      "answer": "Kapitan portu i szyper Klaus Wendt.",
+      "explanation": "„Szyprze Wendt” and „W porcie rządzę ja”: the harbour master and the skipper Klaus Wendt. Both stay formal, but the harbour master makes clear who's in charge.",
+      "keyPhrase": "W porcie rządzę ja",
+      "glossary": [
+        {
+          "form": "Szyprze",
+          "base": "szyper",
+          "english": "skipper"
+        },
+        {
+          "form": "pozwolenie",
+          "base": "pozwolenie",
+          "english": "permission"
+        },
+        {
+          "form": "rządzi",
+          "base": "rządzić",
+          "english": "to rule, be in charge"
+        }
+      ],
+      "tags": [
+        "port",
+        "ships",
+        "register"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Register item: the harbour master to a skipper. Voice man-deep here is Wendt (correct Polish), not the Lübeck merchant. New fact: Wendt claims the kantor's permission to sail at night; the harbour master refuses."
+    },
+    {
+      "id": "a4-l-who-016",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Dziewczyno, a ty czyja jesteś?",
+          "en": "Girl, whose are you, then?",
+          "pace": "fast"
+        },
+        {
+          "voice": "sroka",
+          "text": "Niczyja. I tak jest lepiej.",
+          "en": "Nobody's. And it's better that way.",
+          "pace": "fast"
+        }
+      ],
+      "question": "Kto pyta i o co?",
+      "options": [
+        "Starszy człowiek pyta młodą kobietę, z jakiej jest rodziny.",
+        "Ojciec pyta córkę, gdzie była.",
+        "Młoda kobieta pyta starszego człowieka o drogę.",
+        "Celnik pyta złodziejkę o imię."
+      ],
+      "answer": "Starszy człowiek pyta młodą kobietę, z jakiej jest rodziny.",
+      "explanation": "„Czyja jesteś?” is an old way of asking which family you belong to; the young woman (Sroka) says „Niczyja”.",
+      "keyPhrase": "a ty czyja jesteś",
+      "glossary": [
+        {
+          "form": "czyja",
+          "base": "czyj",
+          "english": "whose"
+        },
+        {
+          "form": "Niczyja",
+          "base": "niczyj",
+          "english": "nobody's"
+        }
+      ],
+      "tags": [
+        "sroka",
+        "village"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Sroka, short and plain."
+    },
+    {
+      "id": "a4-l-tone-011",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Tata wrócił! Tata wrócił! Mamo, chodź szybko, przywiózł pełną łódź ryb!",
+          "en": "Dad's back! Dad's back! Mum, come quick, he's brought a whole boat full of fish!"
+        }
+      ],
+      "question": "Jak brzmi dziecko?",
+      "options": [
+        "Jest szczęśliwe.",
+        "Jest przestraszone.",
+        "Jest smutne.",
+        "Jest zmęczone."
+      ],
+      "answer": "Jest szczęśliwe.",
+      "explanation": "Repeated „Tata wrócił!” and „chodź szybko”: pure happiness.",
+      "keyPhrase": "Tata wrócił",
+      "glossary": [
+        {
+          "form": "przywiózł",
+          "base": "przywozić / przywieźć",
+          "english": "to bring (back)"
+        },
+        {
+          "form": "pełną",
+          "base": "pełny",
+          "english": "full"
+        }
+      ],
+      "tags": [
+        "village",
+        "family"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-tone-012",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Ty, karczmarzu, nic nie słyszałeś, jasne?",
+          "en": "You, innkeeper, you didn't hear anything, got it?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Ja? Ja nigdy nic nie słyszę. Dlatego jeszcze żyję.",
+          "en": "Me? I never hear anything. That's why I'm still alive.",
+          "pace": "fast"
+        }
+      ],
+      "question": "Jak mówi karczmarz?",
+      "options": [
+        "Spokojnie i trochę ironicznie.",
+        "Ze złością.",
+        "Ze strachem.",
+        "Z dumą i radością."
+      ],
+      "answer": "Spokojnie i trochę ironicznie.",
+      "explanation": "„Dlatego jeszcze żyję”: calm, dry, a little ironic. He has heard it all before.",
+      "keyPhrase": "Dlatego jeszcze żyję",
+      "glossary": [
+        {
+          "form": "karczmarzu",
+          "base": "karczmarz",
+          "english": "innkeeper"
+        },
+        {
+          "form": "jasne",
+          "base": "jasne",
+          "english": "got it, clear"
+        }
+      ],
+      "tags": [
+        "tavern"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "The keeper who hears everything (Round 6 NPC)."
+    },
+    {
+      "id": "a4-l-tone-013",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Nigdy nie gwiżdż na morzu, synu. Gwizdem wołasz wiatr, a wiatr nie zawsze przychodzi sam.",
+          "en": "Never whistle at sea, son. With a whistle you call the wind, and the wind doesn't always come alone."
+        }
+      ],
+      "question": "Jak mówi stary rybak?",
+      "options": [
+        "Poważnie, jak ktoś, kto ostrzega.",
+        "Wesoło, jak ktoś, kto żartuje.",
+        "Ze złością, bo syn gwiżdże.",
+        "Ze smutkiem, bo wiatr ucichł."
+      ],
+      "answer": "Poważnie, jak ktoś, kto ostrzega.",
+      "explanation": "„Nigdy nie gwiżdż… wiatr nie zawsze przychodzi sam”: serious, a warning.",
+      "keyPhrase": "wiatr nie zawsze przychodzi sam",
+      "glossary": [
+        {
+          "form": "gwiżdż",
+          "base": "gwizdać",
+          "english": "whistle (imperative)"
+        },
+        {
+          "form": "Gwizdem",
+          "base": "gwizd",
+          "english": "whistle"
+        },
+        {
+          "form": "wołasz",
+          "base": "wołać",
+          "english": "to call"
+        }
+      ],
+      "tags": [
+        "beliefs",
+        "sea"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Sea belief: never whistle at sea (a real sailors' superstition)."
+    },
+    {
+      "id": "a4-l-tone-014",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Chodź do domu, dziecko. Zimno, inne żony już dawno poszły.",
+          "en": "Come home, child. It's cold, the other wives went long ago."
+        },
+        {
+          "voice": "woman",
+          "text": "Jeszcze trochę. Jeszcze chwilę poczekam. On zawsze wraca.",
+          "en": "A little longer. I'll wait a moment more. He always comes back."
+        }
+      ],
+      "question": "Co czuje młodsza kobieta?",
+      "options": [
+        "Martwi się, ale nie traci nadziei.",
+        "Jest zła na inne żony.",
+        "Jest zmęczona i chce iść do domu.",
+        "Cieszy się, że mąż wrócił."
+      ],
+      "answer": "Martwi się, ale nie traci nadziei.",
+      "explanation": "„Jeszcze chwilę poczekam. On zawsze wraca”: she's worried but holds on to hope.",
+      "keyPhrase": "On zawsze wraca",
+      "glossary": [
+        {
+          "form": "żony",
+          "base": "żona",
+          "english": "wife"
+        },
+        {
+          "form": "poczekam",
+          "base": "czekać / poczekać",
+          "english": "to wait"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "sea"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-tone-015",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Hej, ty! Co tu robisz po zmroku? … Ach, to pani. Przepraszam, nie poznałem. Proszę wracać do domu, tu nie jest bezpiecznie.",
+          "en": "Hey, you! What are you doing here after dark? … Oh, it's you, madam. I'm sorry, I didn't recognise you. Please go home, it isn't safe here."
+        }
+      ],
+      "question": "Jak zmienia się ton strażnika?",
+      "options": [
+        "Najpierw jest szorstki, potem grzeczny i pełen szacunku.",
+        "Najpierw jest grzeczny, potem zły.",
+        "Cały czas jest przestraszony.",
+        "Cały czas jest wesoły."
+      ],
+      "answer": "Najpierw jest szorstki, potem grzeczny i pełen szacunku.",
+      "explanation": "He starts rough („Hej, ty!”), then recognises her and switches to „pani”, apologises, and speaks with respect.",
+      "keyPhrase": "Ach, to pani",
+      "glossary": [
+        {
+          "form": "po zmroku",
+          "base": "po zmroku",
+          "english": "after dark"
+        },
+        {
+          "form": "nie poznałem",
+          "base": "poznawać / poznać",
+          "english": "to recognise"
+        },
+        {
+          "form": "bezpiecznie",
+          "base": "bezpiecznie",
+          "english": "safe"
+        }
+      ],
+      "tags": [
+        "night",
+        "lighthouse",
+        "register"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Register item (ty → pani mid-speech). The woman is implied to be the keeper's widow; not said."
+    },
+    {
+      "id": "a4-l-sequence-009",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Najpierw smołujemy łódź, potem wbijamy nowe gwoździe, a na końcu zostawiamy ją na noc, żeby wyschła.",
+          "en": "First we tar the boat, then we drive in new nails, and last we leave it overnight to dry."
+        }
+      ],
+      "options": [
+        "Smołują łódź.",
+        "Wbijają gwoździe.",
+        "Zostawiają ją do wyschnięcia."
+      ],
+      "explanation": "„Najpierw smołujemy… potem wbijamy… a na końcu zostawiamy.”",
+      "keyPhrase": "Najpierw smołujemy łódź",
+      "glossary": [
+        {
+          "form": "smołujemy",
+          "base": "smołować",
+          "english": "to tar"
+        },
+        {
+          "form": "wbijamy",
+          "base": "wbijać / wbić",
+          "english": "to drive in"
+        },
+        {
+          "form": "wyschła",
+          "base": "wysychać / wyschnąć",
+          "english": "to dry"
+        }
+      ],
+      "tags": [
+        "village",
+        "fishing"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-sequence-010",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Najpierw czekamy, aż straż przejdzie na drugą stronę portu.",
+          "en": "First we wait for the watch to go over to the other side of the port.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "A potem?",
+          "en": "And then?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Potem słoje na pokład „Gertrudy”. A na końcu wszyscy do tawerny, jakby nigdy nic.",
+          "en": "Then the jars go aboard the „Gertruda”. And last, everyone to the tavern as if nothing happened.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Straż przechodzi na drugą stronę portu.",
+        "Słoje idą na pokład statku.",
+        "Wszyscy idą do tawerny."
+      ],
+      "explanation": "„Najpierw… straż przejdzie… Potem słoje na pokład… A na końcu… do tawerny.”",
+      "keyPhrase": "jakby nigdy nic",
+      "glossary": [
+        {
+          "form": "straż",
+          "base": "straż",
+          "english": "the watch, guard"
+        },
+        {
+          "form": "pokład",
+          "base": "pokład",
+          "english": "deck, (on) board"
+        },
+        {
+          "form": "jakby nigdy nic",
+          "base": "jakby nigdy nic",
+          "english": "as if nothing had happened"
+        }
+      ],
+      "tags": [
+        "night",
+        "jars",
+        "ships"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: the jars loaded aboard the cog by night."
+    },
+    {
+      "id": "a4-l-sequence-011",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Kapitan kazał bosmanowi, a bosman nam: najpierw zapalić latarnię na rufie, potem rzucić kotwicę, a dopiero potem iść spać.",
+          "en": "The captain told the bosun, and the bosun told us: first light the lantern at the stern, then drop anchor, and only then go to sleep."
+        }
+      ],
+      "options": [
+        "Zapalili latarnię na rufie.",
+        "Rzucili kotwicę.",
+        "Poszli spać."
+      ],
+      "explanation": "„Najpierw zapalić latarnię na rufie, potem rzucić kotwicę, a dopiero potem iść spać.”",
+      "keyPhrase": "najpierw zapalić latarnię na rufie",
+      "glossary": [
+        {
+          "form": "bosmanowi",
+          "base": "bosman",
+          "english": "bosun"
+        },
+        {
+          "form": "rufie",
+          "base": "rufa",
+          "english": "stern"
+        },
+        {
+          "form": "kotwicę",
+          "base": "kotwica",
+          "english": "anchor"
+        }
+      ],
+      "tags": [
+        "ships",
+        "night"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech: an order passed down a chain. A ship's lantern (latarnia) on the stern, not the lighthouse."
+    },
+    {
+      "id": "a4-l-sequence-012",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Najpierw usłyszał śpiew. Potem wstał od ogniska i poszedł w stronę cypla.",
+          "en": "First he heard the singing. Then he got up from the fire and walked towards the spit."
+        },
+        {
+          "voice": "child",
+          "text": "I co, dziadku?",
+          "en": "And then what, Grandad?"
+        },
+        {
+          "voice": "old-man",
+          "text": "Wrócił rano. Mokry. I nie umiał powiedzieć, jak się nazywa.",
+          "en": "He came back in the morning. Wet. And he couldn't say what his name was."
+        }
+      ],
+      "options": [
+        "Usłyszał śpiew.",
+        "Poszedł w stronę cypla.",
+        "Wrócił rano, mokry.",
+        "Nie umiał powiedzieć, jak się nazywa."
+      ],
+      "explanation": "Singing → he walks to the spit → back in the morning → no name.",
+      "keyPhrase": "Najpierw usłyszał śpiew",
+      "glossary": [
+        {
+          "form": "ogniska",
+          "base": "ognisko",
+          "english": "campfire"
+        },
+        {
+          "form": "cypla",
+          "base": "cypel",
+          "english": "spit (of land)"
+        },
+        {
+          "form": "Mokry",
+          "base": "mokry",
+          "english": "wet"
+        }
+      ],
+      "tags": [
+        "night",
+        "lighthouse",
+        "beliefs"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: those who went towards the singing came back without their names."
+    },
+    {
+      "id": "a4-l-dictation-010",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Tata naprawia łódź na plaży.",
+          "en": "Dad is mending the boat on the beach."
+        }
+      ],
+      "answer": "Tata naprawia łódź na plaży.",
+      "accept": [],
+      "explanation": "„Łódź” with ł and ó, ending in dź; „plaży” with ż.",
+      "keyPhrase": "naprawia łódź",
+      "glossary": [
+        {
+          "form": "naprawia",
+          "base": "naprawiać",
+          "english": "to mend"
+        },
+        {
+          "form": "łódź",
+          "base": "łódź",
+          "english": "boat"
+        }
+      ],
+      "tags": [
+        "village",
+        "family"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-dictation-011",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Bursztyn w kieszeni pomaga pamiętać.",
+          "en": "Amber in your pocket helps you remember."
+        }
+      ],
+      "answer": "Bursztyn w kieszeni pomaga pamiętać.",
+      "accept": [],
+      "explanation": "„Kieszeni” (ie), „pamiętać” with ę.",
+      "keyPhrase": "pomaga pamiętać",
+      "glossary": [
+        {
+          "form": "kieszeni",
+          "base": "kieszeń",
+          "english": "pocket"
+        },
+        {
+          "form": "pamiętać",
+          "base": "pamiętać",
+          "english": "to remember"
+        }
+      ],
+      "tags": [
+        "beliefs",
+        "amber"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "The game's own belief (amber „for memory”)."
+    },
+    {
+      "id": "a4-l-dictation-012",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Wieża jest zamknięta, a klucz ma kapitan portu.",
+          "en": "The tower is locked, and the harbour master has the key."
+        }
+      ],
+      "answer": "Wieża jest zamknięta, a klucz ma kapitan portu.",
+      "accept": [],
+      "explanation": "„Wieża” with ż; a comma before „a”.",
+      "keyPhrase": "klucz ma kapitan portu",
+      "glossary": [
+        {
+          "form": "Wieża",
+          "base": "wieża",
+          "english": "tower"
+        },
+        {
+          "form": "klucz",
+          "base": "klucz",
+          "english": "key"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-dictation-013",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Latarnik zgasł razem ze swoją latarnią.",
+          "en": "The keeper went out along with his light."
+        }
+      ],
+      "answer": "Latarnik zgasł razem ze swoją latarnią.",
+      "accept": [],
+      "explanation": "„Zgasł” (used of a person: he died, he went out like a light), „ze swoją latarnią” (ze before sw-, instrumental -ą).",
+      "keyPhrase": "zgasł razem ze swoją latarnią",
+      "glossary": [
+        {
+          "form": "zgasł",
+          "base": "gasnąć / zgasnąć",
+          "english": "to go out; (of a person) to pass away"
+        },
+        {
+          "form": "latarnią",
+          "base": "latarnia",
+          "english": "lighthouse"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-crier-010",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie, słuchajcie! Od dziś na wydmach co noc chodzi straż. Kto spotka strażnika, ma się zatrzymać i powiedzieć, kim jest.",
+          "en": "Hear ye, hear ye! From today a watch walks the dunes every night. Whoever meets a watchman must stop and say who he is."
+        }
+      ],
+      "question": "Co trzeba zrobić, gdy spotka się strażnika na wydmach?",
+      "options": [
+        "Zatrzymać się i powiedzieć, kim się jest.",
+        "Szybko uciec z wydm.",
+        "Pokazać pozwolenie od kantoru.",
+        "Zapłacić grosz za przejście."
+      ],
+      "answer": "Zatrzymać się i powiedzieć, kim się jest.",
+      "explanation": "„Ma się zatrzymać i powiedzieć, kim jest.”",
+      "keyPhrase": "ma się zatrzymać i powiedzieć, kim jest",
+      "glossary": [
+        {
+          "form": "straż",
+          "base": "straż",
+          "english": "the watch"
+        },
+        {
+          "form": "zatrzymać",
+          "base": "zatrzymywać się / zatrzymać się",
+          "english": "to stop"
+        }
+      ],
+      "tags": [
+        "night",
+        "port"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "New fact: a night watch on the dunes from now on."
+    },
+    {
+      "id": "a4-l-crier-011",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Kapitan portu szuka uczciwego człowieka, który będzie co noc zapalał latarnię na cyplu. Płaci dwa grosze za noc. Kto boi się ciemności, niech się nie zgłasza.",
+          "en": "Hear ye! The harbour master is looking for an honest man who will light the lighthouse on the spit every night. He pays two grosze a night. Whoever is afraid of the dark need not come forward."
+        }
+      ],
+      "question": "Kogo szuka kapitan portu?",
+      "options": [
+        "Kogoś, kto będzie co noc zapalał latarnię.",
+        "Kogoś, kto naprawi latarnię.",
+        "Kogoś, kto będzie pilnował wydm.",
+        "Kogoś, kto przyniesie oliwę."
+      ],
+      "answer": "Kogoś, kto będzie co noc zapalał latarnię.",
+      "explanation": "„Który będzie co noc zapalał latarnię”: a new keeper, lighting it every night.",
+      "keyPhrase": "będzie co noc zapalał latarnię",
+      "glossary": [
+        {
+          "form": "zapalał",
+          "base": "zapalać / zapalić",
+          "english": "to light"
+        },
+        {
+          "form": "zgłasza",
+          "base": "zgłaszać się / zgłosić się",
+          "english": "to come forward, apply"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "New fact (a quest seed if wanted): the harbour master wants a new keeper, two grosze a night."
+    },
+    {
+      "id": "a4-l-crier-012",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Rada miasta zakazuje gwizdania na nabrzeżu po zmroku. Tak prosili rybacy i tak będzie.",
+          "en": "Hear ye! The town council forbids whistling on the quay after dark. The fishermen asked for it, and so it shall be."
+        }
+      ],
+      "question": "Dlaczego rada wprowadziła zakaz?",
+      "options": [
+        "Bo prosili o to rybacy.",
+        "Bo gwizdanie budzi kupców.",
+        "Bo kapitan portu nie lubi hałasu.",
+        "Bo gwizdem dają znaki przemytnicy."
+      ],
+      "answer": "Bo prosili o to rybacy.",
+      "explanation": "„Tak prosili rybacy”: the fishermen asked for the ban.",
+      "keyPhrase": "Tak prosili rybacy",
+      "glossary": [
+        {
+          "form": "zakazuje",
+          "base": "zakazywać / zakazać",
+          "english": "to forbid"
+        },
+        {
+          "form": "gwizdania",
+          "base": "gwizdanie",
+          "english": "whistling"
+        },
+        {
+          "form": "prosili",
+          "base": "prosić",
+          "english": "to ask"
+        }
+      ],
+      "tags": [
+        "beliefs",
+        "port"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-crier-013",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Kto w nocy usłyszy śpiew od strony cypla, niech nie idzie sprawdzać. Niech zamknie okno, zapali lampę i obudzi sąsiada. W tym miesiącu poszło trzech. Wróciło dwóch.",
+          "en": "Hear ye! Whoever hears singing from the spit at night must not go to look. He should shut the window, light a lamp and wake his neighbour. This month three went. Two came back."
+        }
+      ],
+      "question": "Co stało się z jednym z tych, którzy poszli?",
+      "options": [
+        "Nie wrócił.",
+        "Wrócił bez imienia.",
+        "Obudził sąsiada.",
+        "Zapalił lampę na cyplu."
+      ],
+      "answer": "Nie wrócił.",
+      "explanation": "„Poszło trzech. Wróciło dwóch”: one never came back.",
+      "keyPhrase": "Wróciło dwóch",
+      "glossary": [
+        {
+          "form": "sprawdzać",
+          "base": "sprawdzać / sprawdzić",
+          "english": "to check"
+        },
+        {
+          "form": "zapali",
+          "base": "zapalać / zapalić",
+          "english": "to light"
+        },
+        {
+          "form": "obudzi",
+          "base": "budzić / obudzić",
+          "english": "to wake"
+        }
+      ],
+      "tags": [
+        "night",
+        "lighthouse",
+        "beliefs"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: the singing; three went, one didn't come back."
+    },
+    {
+      "id": "a4-l-number-011",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Złowiłem dziś siedem ryb, a tata dwanaście!",
+          "en": "I caught seven fish today, and Dad caught twelve!"
+        }
+      ],
+      "question": "How many fish did the boy catch?",
+      "answer": 7,
+      "unit": "ryb",
+      "explanation": "„Siedem”: 7. Dwanaście (12) is his father's.",
+      "keyPhrase": "Złowiłem dziś siedem ryb",
+      "glossary": [
+        {
+          "form": "Złowiłem",
+          "base": "łowić / złowić",
+          "english": "to catch"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-number-012",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Piwo po groszu, zupa rybna po dwa. Za dwa piwa i zupę płacisz cztery.",
+          "en": "Beer a grosz, fish soup two. For two beers and a soup you pay four.",
+          "pace": "fast"
+        }
+      ],
+      "question": "How much for two beers and a soup?",
+      "answer": 4,
+      "unit": "grosze",
+      "explanation": "Two beers (1 + 1) and a soup (2): „płacisz cztery”, 4.",
+      "keyPhrase": "płacisz cztery",
+      "glossary": [
+        {
+          "form": "po groszu",
+          "base": "po (+ loc.)",
+          "english": "at (a grosz) each"
+        }
+      ],
+      "tags": [
+        "tavern",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fish soup at two grosze, as in Round 1's merchant letter."
+    },
+    {
+      "id": "a4-l-number-013",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mąż palił w latarni dwa dzbany oliwy na noc. Kapitan portu trzyma teraz u siebie oliwę na pięć nocy.",
+          "en": "My husband burned two jugs of oil a night in the lighthouse. The harbour master now keeps enough oil for five nights."
+        }
+      ],
+      "question": "How many jugs of oil does the harbour master keep?",
+      "answer": 10,
+      "unit": "dzbanów",
+      "explanation": "Two jugs a night × five nights = 10.",
+      "keyPhrase": "oliwę na pięć nocy",
+      "glossary": [
+        {
+          "form": "dzbany",
+          "base": "dzban",
+          "english": "jug"
+        },
+        {
+          "form": "oliwy",
+          "base": "oliwa",
+          "english": "(lamp) oil"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-number-014",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Ile śledzi przywiózł Bartek?",
+          "en": "How much herring did Bartek bring in?"
+        },
+        {
+          "voice": "woman",
+          "text": "Trzy kopy. Ale połowę zostawił w łodzi, bo zapomniał, po co je łowił.",
+          "en": "Three kopy. But he left half in the boat, because he forgot what he'd caught them for."
+        }
+      ],
+      "question": "How many herrings did Bartek leave in the boat?",
+      "answer": 90,
+      "unit": "śledzi",
+      "explanation": "A kopa is sixty: three kopy = 180; he left half, 90, in the boat.",
+      "keyPhrase": "połowę zostawił w łodzi",
+      "glossary": [
+        {
+          "form": "kopy",
+          "base": "kopa",
+          "english": "a kopa (sixty pieces)"
+        },
+        {
+          "form": "połowę",
+          "base": "połowa",
+          "english": "half"
+        },
+        {
+          "form": "łowił",
+          "base": "łowić",
+          "english": "to fish, catch"
+        }
+      ],
+      "tags": [
+        "village",
+        "fishing",
+        "mist",
+        "numbers"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "A kopa = 60 (glossed in banks A and B). Story hint: Bartek."
+    },
+    {
+      "id": "a4-l-number-015",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Straż na wydmach zmienia się trzy razy w nocy: o dziewiątej, o północy i o trzeciej.",
+          "en": "The watch on the dunes changes three times a night: at nine, at midnight and at three."
+        }
+      ],
+      "question": "At what hour is the last change of the watch?",
+      "answer": 3,
+      "unit": "w nocy",
+      "explanation": "The last change is „o trzeciej”: 3.",
+      "keyPhrase": "o trzeciej",
+      "glossary": [
+        {
+          "form": "zmienia się",
+          "base": "zmieniać się",
+          "english": "to change"
+        }
+      ],
+      "tags": [
+        "night",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false
+    }
+  ]
+}
