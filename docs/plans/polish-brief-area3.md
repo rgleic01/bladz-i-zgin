@@ -203,8 +203,8 @@ The arrest ends the last quest of this round: `onComplete: { "setFlags": ["a3-ar
 `arrest` takes everything carried except quest items (equipped gear, items, the purse; banked grosze stay), shows
 one notice and wakes the player in his cell in the jail. Boruta gets one of each item that a `buyback` haggle names.
 The arrest quest has **no rewards** (`"rewards": {}`, no perfectBonus): validation refuses any (Rob, 2026-12-22).
-**The town's strongbox:** the arrest takes the purse, and the only skarbiec is in the Area 1 village, so banked grosze
-can't pay for the buyback. Add a town treasurer (e.g. the ratusz's keeper of the strongbox at (23, 5); id
+**The town's strongbox:** the arrest takes the purse (the heist gives half of it back), and the only skarbiec is in the
+Area 1 village, so banked grosze can't pay for the buyback. Add a town treasurer (e.g. the ratusz's keeper of the strongbox at (23, 5); id
 `a3-skarbnik` or similar) with `bank: { open: line }` like Area 1's skarbnik, plus 2 ambient lines. One shared
 skarbiec: what was banked in the village is there too (a line may say so, e.g. the guild's letters of credit).
 **The town's shop** is already in `content/shop.json` as `a3-kupiec` (stock and prices set by Claude Code). Add an NPC with

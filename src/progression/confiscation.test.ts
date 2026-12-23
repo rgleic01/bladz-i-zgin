@@ -37,16 +37,18 @@ describe("the arrest (confiscation)", () => {
     expect(save.inventory.ziola).toBe(1);
   });
 
-  it("gives back what wasn't sold and puts the gear on again", () => {
+  it("gives back what wasn't sold, half the purse, and puts the gear on again", () => {
     const save = carrying();
     confiscate(save, new Set(["topor"]));
     expect(soldItems(save)).toEqual([]);
-    expect(returnConfiscated(save)).toEqual(["topor"]);
+    expect(returnConfiscated(save)).toEqual({ sold: ["topor"], gold: 18 });
     expect(save.inventory).toEqual({ koszyk: 1, miecz: 1, przeszywanica: 1, ziola: 3 });
     // The axe went to Boruta: the weapon slot stays empty, the armour is worn again.
     expect(save.equipment).toEqual({ armour: "przeszywanica" });
-    expect(save.player.gold).toBe(0);
-    expect(returnConfiscated(save)).toEqual([]);
+    // 37 taken, half (rounded down) back; only once.
+    expect(save.player.gold).toBe(18);
+    expect(returnConfiscated(save)).toEqual({ sold: [], gold: 0 });
+    expect(save.player.gold).toBe(18);
   });
 
   it("lets the player buy back what Boruta holds, once each", () => {

@@ -254,7 +254,7 @@ export type QuestCompletion = {
   /** The arrest happened: what was taken (the world then moves the player to onComplete.arrest). */
   arrested?: { items: number; gold: number };
   /** The heist gave the gear back; these items stay with Boruta (bought back by haggling). */
-  returned?: { sold: string[] };
+  returned?: { sold: string[]; gold: number };
 };
 
 /**
@@ -294,7 +294,7 @@ function completeQuest(draft: SaveData, quest: Quest): QuestCompletion {
   for (const id of quest.onComplete?.joinParty ?? []) joinParty(draft, id);
   // The arrest quest pays no reward (validated); the purse goes with everything else.
   const arrested = quest.onComplete?.arrest ? confiscate(draft, buybackItems()) : undefined;
-  const returned = quest.onComplete?.returnGear ? { sold: returnConfiscated(draft) } : undefined;
+  const returned = quest.onComplete?.returnGear ? returnConfiscated(draft) : undefined;
   for (const id of quest.onComplete?.startQuests ?? []) {
     const next = questById.get(id);
     if (next && questStatus(draft, next) === "available") startQuest(draft, id);

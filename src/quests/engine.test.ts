@@ -232,7 +232,8 @@ describe("the arrest and the heist (onComplete arrest / returnGear)", () => {
       done = finishStep(save, "a1-q1");
       for (let i = 0; i < 10 && !done; i += 1) done = finishStep(save, "a1-q1");
       // The guards sold the sword to Boruta (a buyback haggle names it): bare fists until it's bought back.
-      expect(done?.returned).toEqual({ sold: ["miecz"] });
+      expect(done?.returned).toEqual({ sold: ["miecz"], gold: 6 });
+      expect(save.player.gold).toBe(6);
       expect(save.equipment.weapon).toBeUndefined();
       expect(save.inventory.ziola).toBe(2);
       expect(buyBack(save, "miecz")).toBe(true);

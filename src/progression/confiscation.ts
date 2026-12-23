@@ -6,7 +6,7 @@ import { syncPlayer } from "./stats";
 /*
  * The Area 3 arrest (docs/plans/polish-brief-area3.md, story beat 5): the town guard takes everything the
  * player carries. Quest items stay (the story needs them), banked grosze stay (that is what the skarbiec is
- * for), words stay („Mogą ci zabrać miecz, ale nie słowa”). The purse is gone for good. The rest comes back
+ * for), words stay („Mogą ci zabrać miecz, ale nie słowa”). Half the purse comes back with the heist (the guards drank the rest). The rest comes back
  * with the evidence-room heist, except what the guards sold to Boruta first: that is bought back by haggling.
  * Pure functions over the save, called inside gameStore.update().
  */
@@ -45,10 +45,18 @@ export function confiscate(draft: SaveData, sellable: ReadonlySet<string>): { it
   return { items: taken, gold };
 }
 
-/** The heist: everything not sold comes back, and the gear he wore is put on again. Returns the item ids that stay with Boruta. */
-export function returnConfiscated(draft: SaveData): string[] {
+/** How much of the confiscated purse the heist gives back (rounded down). Enough to start buying gear back. */
+export const HEIST_PURSE_SHARE = 0.5;
+
+/**
+ * The heist: everything not sold comes back, with part of the purse, and the gear he wore is put on again.
+ * Returns the item ids that stay with Boruta and the grosze recovered.
+ */
+export function returnConfiscated(draft: SaveData): { sold: string[]; gold: number } {
   const taken = draft.confiscated;
-  if (!taken || taken.returned) return [];
+  if (!taken || taken.returned) return { sold: [], gold: 0 };
+  const gold = Math.floor(taken.gold * HEIST_PURSE_SHARE);
+  draft.player.gold += gold;
   for (const [id, count] of Object.entries(taken.items)) draft.inventory[id] = (draft.inventory[id] ?? 0) + count;
   for (const [slot, id] of Object.entries(taken.equipment) as Array<[keyof SaveData["equipment"], string]>) {
     // Only gear that came back, and only into an empty slot (he may have picked up something in the jail).
@@ -57,7 +65,7 @@ export function returnConfiscated(draft: SaveData): string[] {
   taken.items = {};
   taken.returned = true;
   syncPlayer(draft);
-  return soldItems(draft);
+  return { sold: soldItems(draft), gold };
 }
 
 /** What Boruta holds (sold by the guards) and can be bought back, once the player has his things back. */

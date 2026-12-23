@@ -293,6 +293,7 @@ export class QuestDirector {
     const messages: string[] = [];
     if (completion?.returned) {
       messages.push(worldContent.quests.returned);
+      if (completion.returned.gold > 0) messages.push(worldContent.quests.returnedGold.replace("{money}", formatMoney(completion.returned.gold)));
       const sold = completion.returned.sold.map((id) => itemById.get(id)?.name ?? id);
       if (sold.length) messages.push(worldContent.quests.soldToBoruta.replace("{items}", sold.join(", ")));
       for (const id of Object.keys(after)) changes.delete(id);

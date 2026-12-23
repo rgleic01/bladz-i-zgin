@@ -147,6 +147,7 @@
     "taken": "Oddajesz: {item}",
     "confiscated": "Straż zabrała ci wszystko, co miałeś przy sobie. Grosze w skarbcu są bezpieczne.",
     "returned": "Odzyskujesz swoje rzeczy.",
+    "returnedGold": "Z sakiewki zostało: {money}. Resztę strażnicy przepili.",
     "soldToBoruta": "Strażnicy zdążyli sprzedać Borucie: {items}."
   }
 }
