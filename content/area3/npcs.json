@@ -735,6 +735,21 @@
             "step": "inn"
           },
           "continueQuest": "a3-q13"
+        },
+        {
+          "when": {
+            "quest": "a3-q14",
+            "status": "available"
+          },
+          "startQuest": "a3-q14"
+        },
+        {
+          "when": {
+            "quest": "a3-q14",
+            "status": "active",
+            "step": "farewell"
+          },
+          "continueQuest": "a3-q14"
         }
       ]
     },
