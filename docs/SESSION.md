@@ -62,7 +62,20 @@ Code to build, in order (each before the round that needs it):
       after). Code ready for it: `"pace": "fast"` on any voiced line renders at 1.2× (lines.mjs FAST_PACE, own file
       hash; no existing file changed). Still to build for Area 4: maps (before R6), choice 4 `leaveParty: ["sroka"]`
       on the sent-away option's quest, the Bursztynowe serce Song power, Smętek + new enemies' numbers.
-- [ ] Round 8 (Area 3 fill-ins) waiting on the content session; prompt given to Rob.
+- [x] Area 3 R8 merged (PR #11, 2026-12-23): Wilkołak defeatLine, „Szał pełni”, „Pokaż tekst”, act ending a3-q14
+      „Wschodnia brama” (Kasia at the inn after the gate; a3-act-done). Voiced. PRs #9/#10 were already closed (R7
+      merged last session, with the campfire/storyPath/reachability/trial-flag fixes Rob listed).
+- [x] Area 4 R1 merged (PR #12): 13 readings (port town Mewin), 5 creatures, 30 creature items (13 fast lines, 1.2×).
+      All 59 new lines voiced (1,831 total).
+- [x] Area 4 maps (2026-12-23): `wybrzeze` (dunes road, fishing village, beach, pier, lighthouse spit) and `port`
+      (Mewin: kantor, customs, harbour master, tavern, 2 warehouses, houses, square, quay, 3 piers). Builder gained `~`
+      sea (Pit0 0,14), `B` brick (Wall 14,21) and a `coast` palette (dune grass on sand). Creature slots: 2 shore,
+      1 port; board at port (25,11); kapliczki (24,11) / (30,12). Kept the PR's keys (no rename needed). Music: Rob's
+      Suno 18 `coast`, 19 `harbour`; ambience `wybrzeze-amb` (low surf wind 0.06). Sprites: Kłobuk Avian0 6, Purtk
+      Demon0 0, Syrena Humanoid0 144. Headless: both maps load, sprites show, no errors. No enemies placed yet.
+- [x] Brief: Area 4 Round 2 in detail (bank A, 60 items) + the places table for both maps.
+- [ ] Next for Area 4 (code): enemies (Morski upiór, Przemytnik, Stolem, Topielica morska) + Smętek numbers and
+      map spots; chests (R5); the port shop and skarbiec NPC (R6); choice 4 `leaveParty`; the amber heart's Song power.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows

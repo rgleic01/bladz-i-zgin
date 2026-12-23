@@ -111,6 +111,69 @@ every Sroka line from now on.
 - **Register items:** some `who` / `tone` items hinge on Pan/Pani vs *ty* (who is speaking to whom, how formal, why).
 - **Reported speech items:** someone retells what another said; the question checks what was actually said.
 
+### Round 2 in detail: listening bank A (`content/area4/listening/a.json`, 60 items)
+Copy the shape of `content/area3/listening/a.json` (top-level `reviewed`, `_notes`, `items`), ids `a4-l-<format>-NNN`
+(e.g. `a4-l-gist-001`; the creature items already use `a4-l-cr-…`, so no clash).
+- **Mix (60):** 6 gist, 6 detail, 5 heard, 5 response, 4 gap, 4 notSaid, 6 who, 5 tone, 4 sequence, 4 dictation,
+  5 crier, 6 number. Difficulty about 12 × 1, 30 × 2, 18 × 3. At least 18 overheard items (2–3 voices).
+- **Fast lines:** about 20 items carry `"pace": "fast"` on their lines (the quay, the tavern, the smugglers, the
+  fishwives). The first 10 fast items you write (mark them in `_note`) keep English questions and options; after that,
+  fast items are in Polish like everything else. Never a fast dictation in bank A (fast dictation comes in the gate).
+- **Answer language:** Polish by default, a level below the lines (`"lang": "pl"`). English only for the first fast
+  items above and for `number` items (as in Area 3). Polish question and options for `crier` from now on.
+- **Register (6+ items):** `who` and `tone` items where the answer turns on Pan/Pani vs *ty*: who is the stranger,
+  who is the servant, who is being polite on purpose, who drops the formal address mid-sentence and why.
+- **Reported speech (6+ items):** someone retells what another said (*Mówił, że…*, *Kazała, żeby…*, *Pytał, czy…*);
+  the question checks what was *actually* said, or who said it.
+- **Aspect in context:** 4+ `gap` / `detail` items where the right answer is the other aspect of the same verb
+  (*zamykali / zamknęli*, *płynął / dopłynął*).
+- **Participles:** let them occur naturally (*zatopiony statek*, *przemycone słoje*, *zapalona latarnia*); one or two
+  `heard` items may turn on one.
+- **Keep the Round 1 facts** (readings `_notes`): Mewin; Bertold the scribe; Klaus Wendt and the cog „Święta
+  Gertruda”; Gertruda's smokehouse, where smugglers meet; Szczupak and Rudy; the light goes out just after midnight;
+  the keeper died a month ago; the evening customs officer is bought; the port closes to foreign ships from St Martin's
+  to Candlemas; Sroka is known on the coast. Don't contradict them; build on them.
+- **Story hints, small:** the jars going north „do wieży”; the light going out; the mist that comes in from the sea
+  and takes the names of ships; a fisherwoman who can't remember her drowned son's name. Nothing about the letter
+  turning, Sroka's forgery, the elders or Racibor.
+- **Voices:** old-man, old-woman, man, man-deep, man-gruff, guard, woman, child, crier (the port's crier), sroka
+  (only if Sroka speaks; she can comment on overheard talk in 2–3 items). No creature voice in the bank.
+- **Topics to spread across the 60:** the quay and unloading; customs and tolls; the counting house and its
+  foreigners; ships, wind and weather; fishing and the smokehouse; amber gathering; the tavern; the lighthouse; the
+  mist from the sea; prices and tides (`number`).
+- `_notes`: the counts, the fast items, the English ones, and any new facts you fix (for later rounds).
+
+### Places (Area 4 maps, built 2026-12-23; x, y in tiles, the map's top-left is 0, 0)
+For quests (Round 6–7): steps that play at a spot give `at: {map, x, y}`; NPCs need a map and a tile.
+**`wybrzeze`** (the shore: dunes, fishing village, beach, lighthouse; 48 × 30):
+- **Road** along the dunes, rows 8–9, from Kruczyn's east gate (west edge, 0, 8–9) to Mewin (east edge, 47, 8–9).
+- **Fishing village**, north of the road: hut 1 (door 16, 7; inside 15–18, 4–6), **Gertruda's smokehouse** (door
+  25, 7; inside 23–27, 3–6), hut 2 (door 33, 7; inside 32–35, 4–6). A fenced **drying yard** for nets (gate 17, 10;
+  inside 14–20, 11–13). South of the road, **hut 3** (door 28, 11; inside 27–30, 12–14): a good house for the kłobuk.
+- **Kapliczka:** a wayside cross at (24, 10), rest spot (24, 11).
+- **Beach:** rows 16–21, all along. Driftwood, boulders, stones. Paths from the road down at x 9–10 and x 36–37.
+- **Pier:** a wooden jetty into the sea at x 22, rows 22–26.
+- **Lighthouse:** on a spit at the beach's east end (39–41, 22–23); the tower's door (40, 24); inside 38–42, 25–28
+  (two candles, a barrel, a strongbox). Smętek's fight is here.
+- Creature slots: by hut 3 (32, 11) and on the beach (16, 19).
+- Free for NPCs: the road, the beach, the grass around the huts (e.g. 11, 7; 30, 9; 40, 12; 8, 15).
+
+**`port`** (Mewin, the walled Hanseatic port; 48 × 30):
+- **West gate** (0, 11–12) from the shore.
+- **North row**, left to right: the **kantor** (counting house: door 7, 8; inside 4–11, 3–7; strongbox, shelves,
+  a long table, chests: the archive), the **customs house** (door 18, 7; inside 16–20, 3–6), the **harbour master**
+  (door 27, 7; inside 25–30, 3–6), the **tavern** by the quay (door 39, 8; inside 35–43, 3–7; barrels, a long table).
+- **South row:** **warehouse 1** (door 7, 13; inside 4–10, 14–18; barrels, sacks, a chest), **warehouse 2** (door
+  17, 14; inside 15–19, 15–18; jars), **houses** (door 39, 13; inside 35–43, 14–18): the skarbiec branch can go here.
+- **The square** (23–31, 10–17): the well (27, 13), the **notice board** (25, 11), a cross: the kapliczka (30, 11;
+  rest spot 30, 12). The crier stands here.
+- **The quay**, rows 22–23, all along, with crates and barrels; **three piers** into the harbour (x 8–9, 20–21,
+  33–34; rows 24–28). A ship's arrival can play on a pier.
+- Creature slot: on the quay (31, 21).
+- Free for NPCs: the streets (rows 1, 9–10, 20–21; columns 1–2, 13–14, 22, 32–33, 45–46), the square, the quay.
+
+Round 5 adds the chests (dunes, wreck, warehouse): suggest spots from these lists; Claude Code places them.
+
 ### Round 5: gate, relic, chests, haggles
 - `content/area4/gate.json` „Próba fal”: 30–40 items, mostly **fast** listening and dictation of fast lines; a few
   register and reported-speech items. Shape of Area 3's gate.
