@@ -1,0 +1,734 @@
+{
+  "_notes": [
+    "Area 3 NPCs (Round 6), all on map miasteczko. Positions from the brief's places table are in each _note (Claude Code adds the map objects). Sprites are placeholders from Humanoid0; some reuse a village frame on purpose (skarbnik, karczmarz, straznik).",
+    "a3-kupiec (shop a3-kupiec) behind the north-east stall (25, 10), with shop lines; his after-the-riot line waits for Round 7. a3-skarbnik at the town-hall strongbox (23, 5) with bank.open: the same skarbiec as the village (the guild's merchants' letters explain it). a3-kramarka sells the cure (haggles a3-h-cure-1…3).",
+    "Ambient lines with when: {flag: a3-arrested} only join the rotation once that flag is set.",
+    "Kasia: she should appear only from a3-q3 on; there is no visibility field, so Claude Code needs to hide her until then (or place her outside the walls)."
+  ],
+  "voices": {
+    "old-man": "elderly male, slow, tired (Benedykt, the hamlet's elder)",
+    "old-woman": "elderly female, dry, knowing (a drowned voice in the pots)",
+    "man": "adult male, brisk (Leon the watchman; Jan, if his voice is freed)",
+    "man-deep": "adult male, deep, warm (Ignacy, keeper of the boardwalk)",
+    "man-gruff": "adult male, rough, short sentences",
+    "guard": "young male, nervous but firm (Teodor, the night watchman)",
+    "woman": "adult female (Łucja; the drowned girl Zuzanna)",
+    "child": "child (Tadek; the drowned children in the last pot)",
+    "creature": "whispering, unnatural (mist voice)",
+    "crier": "town crier, loud and declaiming (Area 3 herold)"
+  },
+  "npcs": [
+    {
+      "id": "a3-herold",
+      "name": "Herold",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 104
+      },
+      "voice": "crier",
+      "map": "miasteczko",
+      "role": "The town crier on the market square; loses words mid-announcement. Gives a3-q1 and a3-q5.",
+      "_note": "Stands on the square at (19, 14).",
+      "glossary": [
+        {
+          "form": "ogłaszam",
+          "base": "ogłaszać / ogłosić",
+          "english": "to announce"
+        },
+        {
+          "form": "w gardle",
+          "base": "gardło",
+          "english": "in the throat"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-herold-amb-01",
+          "voice": "crier",
+          "text": "Słuchajcie, słuchajcie! Rada miasta ogłasza… ogłasza… Zaraz, zaraz, miałem to w gardle.",
+          "en": "Hear ye, hear ye! The town council announces… announces… Wait, wait, I had it on the tip of my tongue.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-herold-amb-02",
+          "voice": "crier",
+          "text": "Dwadzieścia lat wołam na tym rynku i nigdy nie zgubiłem ani słowa. Aż do tej jesieni.",
+          "en": "For twenty years I've been calling out in this square and I never lost a single word. Until this autumn.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q1",
+            "status": "active",
+            "step": "crier"
+          },
+          "continueQuest": "a3-q1"
+        },
+        {
+          "when": {
+            "quest": "a3-q1",
+            "status": "active",
+            "step": "back"
+          },
+          "continueQuest": "a3-q1"
+        },
+        {
+          "when": {
+            "quest": "a3-q5",
+            "status": "active",
+            "step": "crowd"
+          },
+          "continueQuest": "a3-q5"
+        }
+      ]
+    },
+    {
+      "id": "a3-kramarka",
+      "name": "Kramarka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 101
+      },
+      "voice": "woman",
+      "map": "miasteczko",
+      "role": "The market woman at the south-west stall: herbs, syrups and remedies. Sells the cure for Jan (haggles a3-h-cure-1…3).",
+      "_note": "Stands at the south-west stall, on the free tile south of the table (16, 20).",
+      "glossary": [
+        {
+          "form": "Syropy",
+          "base": "syrop",
+          "english": "syrup"
+        },
+        {
+          "form": "napary",
+          "base": "napar",
+          "english": "infusion"
+        },
+        {
+          "form": "gorzkie",
+          "base": "gorzki",
+          "english": "bitter"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-kramarka-amb-01",
+          "voice": "woman",
+          "text": "Syropy, napary, maści! Na kaszel, na gardło, na złe sny!",
+          "en": "Syrups, infusions, ointments! For coughs, for sore throats, for bad dreams!",
+          "reviewed": false
+        },
+        {
+          "id": "a3-kramarka-amb-02",
+          "voice": "woman",
+          "text": "Dobre lekarstwo musi być gorzkie. Słodkie to tylko miód.",
+          "en": "A good medicine has to be bitter. Only honey is sweet.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-kramarka-amb-03",
+          "voice": "woman",
+          "text": "Jak twój towarzysz? Pije lek? Mówiłam, że nie od razu.",
+          "en": "How's your companion? Is he taking the remedy? I told you, not at once.",
+          "reviewed": false,
+          "when": {
+            "quest": "a3-q2",
+            "status": "done"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q2",
+            "status": "active",
+            "step": "ask"
+          },
+          "continueQuest": "a3-q2"
+        },
+        {
+          "when": {
+            "quest": "a3-q2",
+            "status": "active",
+            "step": "buy"
+          },
+          "continueQuest": "a3-q2"
+        },
+        {
+          "when": {
+            "quest": "a3-q2",
+            "status": "active",
+            "step": "drink"
+          },
+          "continueQuest": "a3-q2"
+        }
+      ]
+    },
+    {
+      "id": "a3-kupiec",
+      "name": "Kupiec Wit",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 96
+      },
+      "voice": "man",
+      "map": "miasteczko",
+      "role": "The town's shopkeeper behind the north-east stall (shop a3-kupiec in shop.json). Answers the clerk's question in a3-q7.",
+      "_note": "Stands behind the north-east stall at (25, 10). After the riot (flag a3-escape-riot) he charges 1.5×. His „I haven't forgotten” line comes in Round 7, once a quest sets a3-escape-riot (the story-path test refuses a flag nothing sets yet).",
+      "glossary": [
+        {
+          "form": "towar",
+          "base": "towar",
+          "english": "goods, wares"
+        },
+        {
+          "form": "Kruczyn",
+          "base": "Kruczyn",
+          "english": "the town's name"
+        },
+        {
+          "form": "zapamiętałem",
+          "base": "zapamiętywać / zapamiętać",
+          "english": "to remember, take note"
+        },
+        {
+          "form": "dopłacisz",
+          "base": "dopłacać / dopłacić",
+          "english": "to pay extra"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-kupiec-amb-01",
+          "voice": "man",
+          "text": "Najlepszy towar w Kruczynie. Inni kupcy powiedzą to samo, ale oni kłamią.",
+          "en": "The best goods in Kruczyn. The other merchants will say the same, but they're lying.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-kupiec-amb-02",
+          "voice": "man",
+          "text": "Od kiedy kupcy z zachodu nie przyjeżdżają, wszystko drożeje. Nie patrz tak na mnie, to nie ja wymyśliłem mgłę.",
+          "en": "Since the merchants from the west stopped coming, everything's getting dearer. Don't look at me like that, I didn't invent the mist.",
+          "reviewed": false
+        }
+      ],
+      "shop": {
+        "_note": "Lines for the shop UI, played on the matching event.",
+        "open": {
+          "id": "a3-kupiec-shop-open",
+          "voice": "man",
+          "text": "Czego potrzebujesz? Broń, zbroja, zioła. W Kruczynie wszystko ma swoją cenę.",
+          "en": "What do you need? Weapons, armour, herbs. In Kruczyn everything has its price.",
+          "reviewed": false
+        },
+        "buy": {
+          "id": "a3-kupiec-shop-buy",
+          "voice": "man",
+          "text": "Dobry wybór. Za taką cenę to prawie prezent.",
+          "en": "Good choice. At that price it's almost a gift.",
+          "reviewed": false
+        },
+        "sell": {
+          "id": "a3-kupiec-shop-sell",
+          "voice": "man",
+          "text": "Hm. Dam ci za to tyle, ile jest warte. No, prawie tyle.",
+          "en": "Hm. I'll give you what it's worth. Well, almost.",
+          "reviewed": false
+        },
+        "cantAfford": {
+          "id": "a3-kupiec-shop-poor",
+          "voice": "man",
+          "text": "Na to cię nie stać. Wróć, kiedy będziesz miał więcej w sakiewce.",
+          "en": "You can't afford that. Come back when you've got more in your purse.",
+          "reviewed": false
+        },
+        "leave": {
+          "id": "a3-kupiec-shop-bye",
+          "voice": "man",
+          "text": "Wracaj, kiedy chcesz. Tylko nie przyprowadzaj ze sobą mgły.",
+          "en": "Come back whenever you like. Just don't bring the mist with you.",
+          "reviewed": false
+        }
+      },
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q7",
+            "status": "active",
+            "step": "prices"
+          },
+          "continueQuest": "a3-q7"
+        }
+      ]
+    },
+    {
+      "id": "a3-skarbnik",
+      "name": "Skarbnik miejski",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 99
+      },
+      "voice": "old-man",
+      "map": "miasteczko",
+      "role": "Keeps the town's strongbox in the town hall. Opens the skarbiec, the same one as in the village: grosze banked anywhere are safe here, and the arrest can't touch them.",
+      "_note": "Stands by the strongbox inside the town hall, on the free tile below it (23, 6). Same sprite as the village skarbnik on purpose (a colleague); change if confusing.",
+      "glossary": [
+        {
+          "form": "listy",
+          "base": "list",
+          "english": "letter"
+        },
+        {
+          "form": "listy kupieckie",
+          "base": "list kupiecki",
+          "english": "merchant's letter of credit"
+        },
+        {
+          "form": "strażnik",
+          "base": "strażnik",
+          "english": "guard"
+        },
+        {
+          "form": "ruszy",
+          "base": "ruszyć",
+          "english": "to touch"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-skarbnik-amb-01",
+          "voice": "old-man",
+          "text": "Cech ma listy kupieckie z każdym skarbnikiem w dolinie. Co zostawiłeś u skarbnika na wsi, to masz i u mnie.",
+          "en": "The guild has merchants' letters with every treasurer in the valley. What you left with the treasurer in the village, you have with me too.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-skarbnik-amb-02",
+          "voice": "old-man",
+          "text": "Skrzynia stoi w ratuszu, pod okiem rady. Bezpieczniej niż tu nie ma nigdzie w mieście.",
+          "en": "The strongbox stands in the town hall, under the council's eye. There's nowhere safer in town.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-skarbnik-amb-03",
+          "voice": "old-man",
+          "text": "Słyszałem, co się stało. Straż zabrała ci sakiewkę, ale do skrzyni nikt nie ma prawa zajrzeć. Twoje grosze czekają.",
+          "en": "I heard what happened. The guards took your purse, but nobody has the right to look into the strongbox. Your grosze are waiting.",
+          "reviewed": false,
+          "when": {
+            "flag": "a3-arrested"
+          }
+        }
+      ],
+      "bank": {
+        "_note": "Spoken when the skarbiec panel opens.",
+        "open": {
+          "id": "a3-skarbnik-bank-open",
+          "voice": "old-man",
+          "text": "Przynosisz czy zabierasz? Co zostawisz w tej skrzyni, tego nie ruszy ani złodziej, ani strażnik.",
+          "en": "Are you bringing or taking? What you leave in this strongbox, neither a thief nor a guard will touch.",
+          "_note": "Echoes the village skarbnik („nie ruszy ani wilk, ani upiór”), and points at the arrest.",
+          "reviewed": false
+        }
+      },
+      "states": []
+    },
+    {
+      "id": "a3-mistrz-cechu",
+      "name": "Mistrz Zawisza",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 82
+      },
+      "voice": "man-deep",
+      "map": "miasteczko",
+      "role": "Zawisza Kołodziej, elder of the guild (signs the guild notice). Proud, defensive about the jars. Step master of a3-q4.",
+      "_note": "Stands in the guild hall by the table, at (7, 7).",
+      "glossary": [
+        {
+          "form": "rachunki",
+          "base": "rachunek",
+          "english": "account"
+        },
+        {
+          "form": "obcy",
+          "base": "obcy",
+          "english": "stranger"
+        },
+        {
+          "form": "terminowo",
+          "base": "terminowo",
+          "english": "on time"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-mistrz-amb-01",
+          "voice": "man-deep",
+          "text": "Cech płaci terminowo i dlatego na gościńcu jest spokój. Obcy tego nie rozumieją.",
+          "en": "The guild pays on time and that's why the high road is quiet. Strangers don't understand that.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-mistrz-amb-02",
+          "voice": "man-deep",
+          "text": "Czego tu szukasz? Do cechu wchodzą mistrzowie i czeladnicy, a nie przybłędy z bagien.",
+          "en": "What are you looking for here? Masters and journeymen come into the guild hall, not strays from the marshes.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q4",
+            "status": "active",
+            "step": "master"
+          },
+          "continueQuest": "a3-q4"
+        }
+      ]
+    },
+    {
+      "id": "a3-pisarz",
+      "name": "Pisarz zarządcy",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 72
+      },
+      "voice": "man",
+      "map": "miasteczko",
+      "role": "The steward's clerk (the red herring's man): collects the jars and counts everything. Gives a3-q7; overheard in a3-q4.",
+      "_note": "Sits at the long table in the inn, standing tile (9, 22) east of it. During the jail rounds he can move to the town hall.",
+      "glossary": [
+        {
+          "form": "liczę",
+          "base": "liczyć",
+          "english": "to count"
+        },
+        {
+          "form": "grosza",
+          "base": "grosz",
+          "english": "grosz (here: to the last grosz)"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-pisarz-amb-01",
+          "voice": "man",
+          "text": "Ja tylko liczę. Słoje, grosze, beczki. Liczby nie zadają pytań.",
+          "en": "I only count. Jars, grosze, barrels. Numbers don't ask questions.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-pisarz-amb-02",
+          "voice": "man",
+          "text": "Pan zarządca przyjeżdża w piątek. Do tego czasu wszystko musi się zgadzać co do grosza.",
+          "en": "The steward comes on Friday. By then everything must add up to the last grosz.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q7",
+            "status": "available"
+          },
+          "startQuest": "a3-q7"
+        },
+        {
+          "when": {
+            "quest": "a3-q7",
+            "status": "active",
+            "step": "ask"
+          },
+          "continueQuest": "a3-q7"
+        },
+        {
+          "when": {
+            "quest": "a3-q7",
+            "status": "active",
+            "step": "report"
+          },
+          "continueQuest": "a3-q7"
+        },
+        {
+          "when": {
+            "quest": "a3-q4",
+            "status": "active",
+            "step": "clerk"
+          },
+          "continueQuest": "a3-q4"
+        }
+      ]
+    },
+    {
+      "id": "a3-karczmarz",
+      "name": "Karczmarz",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 4
+      },
+      "voice": "man-gruff",
+      "map": "miasteczko",
+      "role": "The innkeeper of „Pod Krukiem”, the town's inn. Gives a3-q6; tells the stranger about Kasia (a3-q3).",
+      "_note": "Stands by the barrel in the inn, at (10, 24). Same frame as the village karczmarz; change if confusing.",
+      "glossary": [
+        {
+          "form": "dolewam",
+          "base": "dolewać / dolać",
+          "english": "to add (water)"
+        },
+        {
+          "form": "Plotki",
+          "base": "plotka",
+          "english": "gossip, rumour"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-karczmarz-amb-01",
+          "voice": "man-gruff",
+          "text": "Piwo? Mam dobre i mam tańsze. Do tańszego nie dolewam wody. Za dużo.",
+          "en": "Beer? I've got good and I've got cheaper. I don't add water to the cheaper one. Not too much.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-karczmarz-amb-02",
+          "voice": "man-gruff",
+          "text": "Plotki są za darmo. Tylko piwo kosztuje.",
+          "en": "Gossip is free. Only the beer costs money.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q6",
+            "status": "available"
+          },
+          "startQuest": "a3-q6"
+        },
+        {
+          "when": {
+            "quest": "a3-q6",
+            "status": "active",
+            "step": "fetch"
+          },
+          "continueQuest": "a3-q6"
+        },
+        {
+          "when": {
+            "quest": "a3-q6",
+            "status": "active",
+            "step": "return"
+          },
+          "continueQuest": "a3-q6"
+        },
+        {
+          "when": {
+            "quest": "a3-q3",
+            "status": "active",
+            "step": "inn"
+          },
+          "continueQuest": "a3-q3"
+        }
+      ]
+    },
+    {
+      "id": "a3-proboszcz",
+      "name": "Proboszcz",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 138
+      },
+      "voice": "old-man",
+      "map": "miasteczko",
+      "role": "The parish priest. Gave the sermon on false witness (a3-r-sermon-01); worried about the silent sygnaturka and the town's mood. Ambient only in this round.",
+      "_note": "Stands inside the church near the door, at (32, 9) (clear of the relic stages at 34, 11 / 34, 7 / 35, 5).",
+      "glossary": [
+        {
+          "form": "obwiniać",
+          "base": "obwiniać",
+          "english": "to blame"
+        },
+        {
+          "form": "sygnaturka",
+          "base": "sygnaturka",
+          "english": "small signal bell"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-proboszcz-amb-01",
+          "voice": "old-man",
+          "text": "Łatwiej obwiniać obcego niż spojrzeć we własne serce. Mówię im to co niedzielę.",
+          "en": "It's easier to blame a stranger than to look into your own heart. I tell them so every Sunday.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-proboszcz-amb-02",
+          "voice": "old-man",
+          "text": "Sygnaturka milczy od roku zarazy. Rada nie chce dać ani grosza, a ja już nie wiem, czy to sprawa ludwisarza, czy Pana Boga.",
+          "en": "The little bell has been silent since the plague year. The council won't give a grosz, and I no longer know whether it's a matter for a bell-founder or for the Lord.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-proboszcz-amb-03",
+          "voice": "old-man",
+          "text": "Zabrali cię jak złodzieja, na oczach całego rynku. Będę się modlił, żeby sąd pamiętał o przykazaniach.",
+          "en": "They took you like a thief, in front of the whole square. I'll pray that the court remembers the commandments.",
+          "reviewed": false,
+          "when": {
+            "flag": "a3-arrested"
+          }
+        }
+      ],
+      "states": []
+    },
+    {
+      "id": "a3-kasia",
+      "name": "Kasia",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 100
+      },
+      "voice": "woman",
+      "map": "miasteczko",
+      "role": "Jan's wife, come after him across the marshes. Bitter, devoted, unsure. Gives a3-q3.",
+      "_note": "Waits by the well (21, 12) on the tile west of it, (20, 12), until a3-q3 is done; then she stays in the inn (positions, e.g. 6, 23). Should only appear once a3-q2 is done (a3-q3 active); nothing here can hide her before that.",
+      "positions": [
+        {
+          "map": "miasteczko",
+          "x": 6,
+          "y": 23,
+          "w": 1,
+          "h": 1,
+          "when": {
+            "quest": "a3-q3",
+            "status": "done"
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "form": "Pilnuję",
+          "base": "pilnować",
+          "english": "to keep watch over"
+        },
+        {
+          "form": "odezwał się",
+          "base": "odzywać się / odezwać się",
+          "english": "to speak up, say something"
+        },
+        {
+          "form": "ufam",
+          "base": "ufać / zaufać",
+          "english": "to trust"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-kasia-amb-01",
+          "voice": "woman",
+          "text": "Pilnuję go. Siedzi, patrzy w ogień i czasem się uśmiecha. Do kogo, nie wiem.",
+          "en": "I'm keeping watch over him. He sits, looks into the fire and sometimes smiles. At whom, I don't know.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-kasia-amb-02",
+          "voice": "woman",
+          "text": "Wczoraj w nocy coś do mnie powiedział. Albo mi się zdawało. W tym mieście już niczemu nie ufam.",
+          "en": "Last night he said something to me. Or I imagined it. In this town I don't trust anything any more.",
+          "_note": "Works whether Jan has his voice or not.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-kasia-amb-03",
+          "voice": "woman",
+          "text": "Zabrali cię, a ja stałam i patrzyłam. Jan chciał biec za tobą. Ledwo go utrzymałam.",
+          "en": "They took you, and I stood and watched. Jan wanted to run after you. I barely held him back.",
+          "reviewed": false,
+          "when": {
+            "flag": "a3-arrested"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q3",
+            "status": "active",
+            "step": "kasia"
+          },
+          "continueQuest": "a3-q3"
+        },
+        {
+          "when": {
+            "quest": "a3-q3",
+            "status": "active",
+            "step": "stay"
+          },
+          "continueQuest": "a3-q3"
+        }
+      ]
+    },
+    {
+      "id": "a3-straznik",
+      "name": "Strażnik miejski",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 33
+      },
+      "voice": "guard",
+      "map": "miasteczko",
+      "role": "A town guard on the square. Seizes the stranger in a3-q5 (step seized).",
+      "_note": "Stands at the south edge of the square, at (22, 20). Same frame as the village straznik.",
+      "glossary": [
+        {
+          "form": "rozkaz",
+          "base": "rozkaz",
+          "english": "order"
+        },
+        {
+          "form": "Rozejdźcie się",
+          "base": "rozchodzić się / rozejść się",
+          "english": "break it up, disperse"
+        },
+        {
+          "form": "Przepustka",
+          "base": "przepustka",
+          "english": "pass, permit"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "a3-straznik-amb-01",
+          "voice": "guard",
+          "text": "Przepustka? Nie masz? To nie kręć się koło ratusza.",
+          "en": "A pass? You haven't got one? Then don't hang around the town hall.",
+          "reviewed": false
+        },
+        {
+          "id": "a3-straznik-amb-02",
+          "voice": "guard",
+          "text": "Rozejdźcie się, nie ma tu nic do oglądania. Rozkaz rady.",
+          "en": "Break it up, there's nothing to see here. Council's orders.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a3-q5",
+            "status": "active",
+            "step": "seized"
+          },
+          "continueQuest": "a3-q5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1605 @@
+{
+  "_notes": [
+    "Area 3 story quests, part 1 (Round 6 of docs/plans/polish-brief-area3.md), map miasteczko. Order: a3-q1 crier (starts on walking in through the west gate) → a3-q2 cure (haggle step) → a3-q3 Kasia → a3-q4 the ledger (first entry) → a3-q5 the arrest (onComplete arrest, no rewards). Side quests after a3-q1: a3-q6 the innkeeper's errand (directions, 3 variants) and a3-q7 the steward's clerk's order (listening, 3 variants).",
+    "Spots, all from the brief's places table: the crier on the square (19, 14); the notice board (17, 11); the market woman at the south-west stall (16, 20); the guild hall shelf (10, 7); the inn; the barrels west of the square (13–14, 12); the yard south of the inn.",
+    "Quest questions: Polish for the easier ones, English for the harder (the Area 3 answer-language ramp).",
+    "Story hints only: words slip most when the stranger stands near (a3-q1); the mist gives back only part of what it took (a3-q2); the ledger's first entry, word for word, with nobody commenting (a3-q4); the town blames the stranger (a3-q1, a3-q5).",
+    "New flags: a3-cure-bought, a3-kasia-arrived, a3-ledger-read, a3-arrested. New quest item a3-pakunek (items.json)."
+  ],
+  "quests": [
+    {
+      "id": "a3-q1",
+      "title": "Zgubione słowa",
+      "titleEn": "Lost words",
+      "giver": "a3-herold",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Inside the west gate the crier on the market square loses his words mid-announcement and asks the stranger to read him the council's notice on the board. Half of it has faded: every stranger staying in town must report to the town hall, and the townsfolk are told not to let in anyone they don't know. Back at the crier, the crowd starts to mutter that the mist came with the stranger, and even the crier notices his words slip away most when the stranger stands near.",
+      "requires": {
+        "quests": [],
+        "flags": []
+      },
+      "startsOn": {
+        "map": "miasteczko",
+        "x": 3,
+        "y": 15,
+        "w": 3,
+        "h": 2
+      },
+      "steps": [
+        {
+          "id": "crier",
+          "kind": "listen",
+          "npc": "a3-herold",
+          "lines": [
+            {
+              "id": "a3-q1-01",
+              "voice": "crier",
+              "text": "Słuchajcie, słuchajcie! Rada miasta Kruczyna ogłasza, że od jutra targ będzie we wtorki i w piątki, od świtu do… do…",
+              "en": "Hear ye, hear ye! The council of the town of Kruczyn announces that from tomorrow the market will be on Tuesdays and Fridays, from dawn until… until…",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q1-02",
+              "voice": "crier",
+              "text": "…do południa. Tak. Kupcy przyjezdni płacą za miejsce trzy grosze, a miejscowi… miejscowi… Nie pamiętam. Przed chwilą jeszcze pamiętałem.",
+              "en": "…until noon. Yes. Merchants from out of town pay three grosze for a place, and locals… locals… I don't remember. A moment ago I still remembered.",
+              "_note": "Echoes the children in Pamięć I („Przed chwilą jeszcze pamiętałam”).",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q1-03",
+              "voice": "crier",
+              "text": "Ty, przybyszu! Umiesz czytać? Obwieszczenie wisi na tablicy obok studni. Przeczytaj, co tam jest napisane, bo mnie słowa uciekają.",
+              "en": "You, stranger! Can you read? The notice is hanging on the board next to the well. Read what's written there, because my words keep running away.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Słuchajcie",
+              "base": "słuchać",
+              "english": "listen (all of you)"
+            },
+            {
+              "form": "przyjezdni",
+              "base": "przyjezdny",
+              "english": "from out of town"
+            },
+            {
+              "form": "miejscowi",
+              "base": "miejscowy",
+              "english": "local"
+            },
+            {
+              "form": "Przed chwilą",
+              "base": "przed chwilą",
+              "english": "a moment ago"
+            },
+            {
+              "form": "Obwieszczenie",
+              "base": "obwieszczenie",
+              "english": "public notice"
+            },
+            {
+              "form": "uciekają",
+              "base": "uciekać",
+              "english": "to run away, escape"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q1-qa",
+              "lang": "pl",
+              "prompt": "Czego herold nie może sobie przypomnieć?",
+              "answers": [
+                "Ile płacą kupcy miejscowi.",
+                "W które dni jest targ.",
+                "Do której godziny trwa targ.",
+                "Ile płacą kupcy przyjezdni."
+              ],
+              "explanation": "He gets the days, „do południa” and the three grosze for outsiders; he loses the word at „a miejscowi… Nie pamiętam”.",
+              "keyPhrase": "a miejscowi… miejscowi… Nie pamiętam"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "notice",
+          "kind": "read",
+          "at": {
+            "map": "miasteczko",
+            "x": 17,
+            "y": 11,
+            "object": "notice board on the market square"
+          },
+          "pass": 3,
+          "reading": {
+            "title": "Obwieszczenie rady",
+            "level": "B2−",
+            "text": "OBWIESZCZENIE RADY MIASTA KRUCZYNA\n\nKupcy miejscowi płacą za miejsce na rynku jeden grosz dziennie. Kto przyjechał z daleka, płaci trzy.\n\nKażdy obcy, który nocuje w mieście, musi w ciągu dwóch dni pokazać się w ratuszu i powiedzieć pisarzowi, skąd przyszedł i po co. Kto tego nie zrobi, (…) z miasta.\n\nOd kiedy mgła podeszła pod mury, w mieście (…) słowa. Rada prosi mieszkańców, żeby nie wpuszczali do domu nikogo, kogo nie znają, i żeby (…).\n\n[Reszta tekstu wyblakła, jakby ktoś starł ją mokrym palcem.]",
+            "en": "NOTICE FROM THE COUNCIL OF THE TOWN OF KRUCZYN. Local merchants pay one grosz a day for a place in the market square. Whoever has come from far away pays three. Every stranger who spends the night in town must, within two days, show himself at the town hall and tell the clerk where he has come from and why. Whoever fails to do so (…) from the town. Since the mist came up to the walls, words (…) in the town. The council asks the townsfolk not to let into their homes anyone they do not know, and to (…). [The rest of the text has faded, as if someone had rubbed it out with a wet finger.]",
+            "glossary": [
+              {
+                "form": "Kupcy",
+                "base": "kupiec",
+                "english": "merchant"
+              },
+              {
+                "form": "dziennie",
+                "base": "dziennie",
+                "english": "a day, per day"
+              },
+              {
+                "form": "nocuje",
+                "base": "nocować",
+                "english": "to spend the night"
+              },
+              {
+                "form": "w ciągu dwóch dni",
+                "base": "w ciągu",
+                "english": "within (two days)"
+              },
+              {
+                "form": "pisarzowi",
+                "base": "pisarz",
+                "english": "clerk"
+              },
+              {
+                "form": "wpuszczali",
+                "base": "wpuszczać / wpuścić",
+                "english": "to let in"
+              },
+              {
+                "form": "wyblakła",
+                "base": "blaknąć / wyblaknąć",
+                "english": "to fade"
+              }
+            ],
+            "questions": [
+              {
+                "id": "a3-q1-r-q1",
+                "lang": "pl",
+                "prompt": "Ile zapłaci kupiec miejscowy za dwa dni na rynku?",
+                "answers": [
+                  "Dwa grosze.",
+                  "Sześć groszy.",
+                  "Jeden grosz.",
+                  "Trzy grosze."
+                ],
+                "explanation": "Locals pay „jeden grosz dziennie”: two days cost two grosze. Six would be an outsider.",
+                "keyPhrase": "jeden grosz dziennie"
+              },
+              {
+                "id": "a3-q1-r-q2",
+                "lang": "pl",
+                "prompt": "Co musi zrobić obcy, który nocuje w mieście?",
+                "answers": [
+                  "Pokazać się w ratuszu w ciągu dwóch dni.",
+                  "Zapłacić straży trzy grosze.",
+                  "Wyjechać z miasta przed zmrokiem.",
+                  "Zgłosić się do karczmarza."
+                ],
+                "explanation": "„Musi w ciągu dwóch dni pokazać się w ratuszu i powiedzieć pisarzowi, skąd przyszedł i po co.”",
+                "keyPhrase": "pokazać się w ratuszu"
+              },
+              {
+                "id": "a3-q1-r-q3",
+                "lang": "pl",
+                "prompt": "Czego nie wiemy, bo słowo wyblakło?",
+                "answers": [
+                  "Co spotka obcego, który nie pójdzie do ratusza.",
+                  "Ile płacą kupcy z daleka.",
+                  "Gdzie obcy musi się zgłosić.",
+                  "Komu obcy mówi, skąd przyszedł."
+                ],
+                "explanation": "The punishment is a faded word: „Kto tego nie zrobi, (…) z miasta.” The rest is readable.",
+                "keyPhrase": "Kto tego nie zrobi, (…) z miasta"
+              },
+              {
+                "id": "a3-q1-r-q4",
+                "lang": "pl",
+                "prompt": "Kogo mieszkańcy nie powinni wpuszczać do domu?",
+                "answers": [
+                  "Nikogo, kogo nie znają.",
+                  "Kupców z daleka.",
+                  "Pisarza z ratusza.",
+                  "Nikogo po zmroku."
+                ],
+                "explanation": "„Nie wpuszczali do domu nikogo, kogo nie znają.”",
+                "keyPhrase": "nikogo, kogo nie znają"
+              }
+            ]
+          },
+          "_note": "A new reading, not one of the board readings in readings.json (it overlaps a3-r-notice-01 only in the locals' one grosz)."
+        },
+        {
+          "id": "back",
+          "kind": "talk",
+          "npc": "a3-herold",
+          "lines": [
+            {
+              "id": "a3-q1-04",
+              "voice": "crier",
+              "text": "Jeden grosz! Teraz pamiętam. Dziękuję, przybyszu. Przynajmniej do jutra będę pamiętał.",
+              "en": "One grosz! Now I remember. Thank you, stranger. At least I'll remember until tomorrow.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q1-05",
+              "voice": "man-gruff",
+              "text": "A ty skąd się wziąłeś? Od kiedy przyszedłeś, mgła stoi pod samym murem.",
+              "en": "And where did you come from? Since you arrived, the mist has been standing right under the wall.",
+              "_note": "A man in the crowd; voice man-gruff.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q1-06",
+              "voice": "crier",
+              "text": "Nie słuchaj ich. Ludzie zawsze szukają winnego. Choć to dziwne… słowa uciekają mi najczęściej wtedy, kiedy stoisz blisko.",
+              "en": "Don't listen to them. People always look for someone to blame. Though it's strange… my words run away most often when you're standing close.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 20,
+        "xp": 50
+      },
+      "perfectBonus": {
+        "money": 6,
+        "xp": 12
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "a3-q2"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a3-q2",
+      "title": "Lek na głos",
+      "titleEn": "A remedy for the voice",
+      "giver": "a3-kramarka",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "The market woman at the south-west stall sees that Jan's voice isn't right and offers a remedy: it helps, slowly and never completely. The player haggles for it (one of three remedies per run). Jan takes it; something eases, not everything. She says the mist gives back only part of what it took.",
+      "requires": {
+        "quests": [
+          "a3-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "ask",
+          "kind": "listen",
+          "npc": "a3-kramarka",
+          "lines": [
+            {
+              "id": "a3-q2-01",
+              "voice": "woman",
+              "text": "Twój towarzysz… z głosem coś nie tak, prawda? Widzę, jak się męczy, kiedy chce coś powiedzieć.",
+              "en": "Your companion… something's wrong with his voice, isn't it? I can see how he struggles when he wants to say something.",
+              "_note": "Neutral whether a2-jan-voice is set or not (mute or broken speech).",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q2-02",
+              "voice": "woman",
+              "text": "Nie on pierwszy. Od roku przychodzą do mnie ludzie z bagien. Jeden nie pamięta imienia żony, drugi nie umie wymówić słowa „chleb”.",
+              "en": "He's not the first. For a year people from the marshes have been coming to me. One can't remember his wife's name, another can't say the word „bread”.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q2-03",
+              "voice": "woman",
+              "text": "Mam coś, co pomaga. Nie od razu i nie całkiem, ale pomaga. Tylko tanio nie będzie.",
+              "en": "I've got something that helps. Not at once and not completely, but it helps. Only it won't be cheap.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "towarzysz",
+              "base": "towarzysz",
+              "english": "companion"
+            },
+            {
+              "form": "męczy",
+              "base": "męczyć się",
+              "english": "to struggle, toil"
+            },
+            {
+              "form": "wymówić",
+              "base": "wymawiać / wymówić",
+              "english": "to say, pronounce"
+            },
+            {
+              "form": "od razu",
+              "base": "od razu",
+              "english": "at once"
+            },
+            {
+              "form": "całkiem",
+              "base": "całkiem",
+              "english": "completely"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q2-qa",
+              "lang": "en",
+              "prompt": "What does the market woman promise?",
+              "answers": [
+                "Her remedy helps, but slowly and not completely",
+                "Her remedy cures at once",
+                "She has never seen anything like it",
+                "She'll give it away for free"
+              ],
+              "explanation": "„Nie od razu i nie całkiem, ale pomaga” = not at once and not completely, but it helps. And „tanio nie będzie”.",
+              "keyPhrase": "Nie od razu i nie całkiem"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "buy",
+          "kind": "haggle",
+          "npc": "a3-kramarka",
+          "lines": [
+            {
+              "id": "a3-q2-04",
+              "voice": "woman",
+              "text": "No to się potargujmy. Słuchaj uważnie, bo dwa razy ceny nie powtarzam.",
+              "en": "Well then, let's haggle. Listen carefully, because I don't say a price twice.",
+              "reviewed": false
+            }
+          ],
+          "haggles": [
+            "a3-h-cure-1",
+            "a3-h-cure-2",
+            "a3-h-cure-3"
+          ]
+        },
+        {
+          "id": "drink",
+          "kind": "talk",
+          "npc": "a3-kramarka",
+          "narration": "Jan bierze lek i krzywi się. Długo stoi bez ruchu. Potem oddycha głębiej, jakby coś w gardle się rozluźniło. Nie odzyskał wszystkiego, ale coś drgnęło.",
+          "narrationEn": "Jan takes the remedy and grimaces. For a long time he stands still. Then he breathes more deeply, as if something in his throat had loosened. He hasn't got everything back, but something has stirred.",
+          "lines": [
+            {
+              "id": "a3-q2-05",
+              "voice": "woman",
+              "text": "Mówiłam: pomaga, ale nie od razu. Mgła oddaje tylko część tego, co zabrała. Resztę trzeba odebrać inaczej.",
+              "en": "I told you: it helps, but not at once. The mist gives back only part of what it took. The rest has to be won back some other way.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "xp": 60
+      },
+      "onComplete": {
+        "setFlags": [
+          "a3-cure-bought"
+        ],
+        "startQuests": [
+          "a3-q3"
+        ]
+      },
+      "reviewed": false,
+      "_note": "No money reward: the player just paid. The haggle's lost/won outcome only changes the price."
+    },
+    {
+      "id": "a3-q3",
+      "title": "Kasia",
+      "titleEn": "Kasia",
+      "giver": "a3-kasia",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "The innkeeper says a woman from the village beyond the forest asked about Jan and is waiting by the well. Kasia has crossed the marshes after him: angry, devoted and unsure whether this is still her Jan. She thanks the stranger, barely, and stays at the inn to look after Jan.",
+      "requires": {
+        "quests": [
+          "a3-q2"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "inn",
+          "kind": "talk",
+          "npc": "a3-karczmarz",
+          "lines": [
+            {
+              "id": "a3-q3-01",
+              "voice": "man-gruff",
+              "text": "Była tu rano jakaś kobieta. Pytała o drwala z wioski za lasem. Wysoki, chudy… Wiesz, o kogo chodzi.",
+              "en": "A woman was here this morning. She was asking about a woodcutter from the village beyond the forest. Tall, thin… You know who I mean.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q3-02",
+              "voice": "man-gruff",
+              "text": "Powiedziałem jej, że widziałem takiego z tobą. Czeka przy studni na rynku. Od samego rana.",
+              "en": "I told her I'd seen someone like that with you. She's waiting by the well in the market square. Since first thing this morning.",
+              "_note": "Matches her letter (a3-r-letter-01): the well, at noon.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "kasia",
+          "kind": "listen",
+          "npc": "a3-kasia",
+          "lines": [
+            {
+              "id": "a3-q3-03",
+              "voice": "woman",
+              "text": "Jan. Przeszłam za tobą bagna, trzy dni drogi. Sołtys mówił, że nie żyjesz. Wszyscy tak mówili.",
+              "en": "Jan. I crossed the marshes after you, three days' walk. The sołtys said you were dead. Everyone said so.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q3-04",
+              "voice": "woman",
+              "text": "A ty żyjesz. Stoisz tu, cały, tylko patrzysz na mnie, jakbyś musiał sobie przypomnieć, kim jestem.",
+              "en": "And you're alive. You're standing here, in one piece, only you look at me as if you had to remember who I am.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q3-05",
+              "voice": "woman",
+              "text": "Nie płaczę. Jestem zła. Na ciebie, na mgłę, na siebie. I nie wiem, czy jeszcze cię znam.",
+              "en": "I'm not crying. I'm angry. At you, at the mist, at myself. And I don't know if I still know you.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q3-06",
+              "voice": "woman",
+              "text": "A ty? Obcy, który go przyprowadził. Dziękuję. Chyba. Pilnuj go, bo ja już nie umiem.",
+              "en": "And you? The stranger who brought him. Thank you. I suppose. Look after him, because I don't know how any more.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Przeszłam",
+              "base": "przechodzić / przejść",
+              "english": "to cross"
+            },
+            {
+              "form": "cały",
+              "base": "cały",
+              "english": "in one piece, whole"
+            },
+            {
+              "form": "jakbyś",
+              "base": "jakby",
+              "english": "as if (you)"
+            },
+            {
+              "form": "zła",
+              "base": "zły",
+              "english": "angry"
+            },
+            {
+              "form": "przyprowadził",
+              "base": "przyprowadzać / przyprowadzić",
+              "english": "to bring (someone) along"
+            },
+            {
+              "form": "Pilnuj",
+              "base": "pilnować",
+              "english": "to look after, keep an eye on"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q3-qa",
+              "lang": "en",
+              "prompt": "How does Kasia feel?",
+              "answers": [
+                "Angry and unsure, though she followed him across the marshes",
+                "Relieved and happy that he's safe",
+                "Indifferent: she only came for his things",
+                "Afraid of the stranger beside him"
+              ],
+              "explanation": "„Nie płaczę. Jestem zła… I nie wiem, czy jeszcze cię znam.” Yet she walked three days after him.",
+              "keyPhrase": "Nie płaczę. Jestem zła"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "stay",
+          "kind": "talk",
+          "npc": "a3-kasia",
+          "narration": "Jan podchodzi do niej powoli. Długo nic się nie dzieje. Potem Kasia bierze go za rękę, jakby sprawdzała, czy jest prawdziwy.",
+          "narrationEn": "Jan walks up to her slowly. For a long time nothing happens. Then Kasia takes his hand, as if checking that he's real.",
+          "lines": [
+            {
+              "id": "a3-q3-07",
+              "voice": "woman",
+              "text": "Zostanę w karczmie. Ktoś musi go pilnować, kiedy ty będziesz chodził po tym przeklętym mieście.",
+              "en": "I'll stay at the inn. Someone has to look after him while you walk round this cursed town.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 15,
+        "xp": 60
+      },
+      "perfectBonus": {
+        "money": 5,
+        "xp": 10
+      },
+      "onComplete": {
+        "setFlags": [
+          "a3-kasia-arrived"
+        ],
+        "startQuests": [
+          "a3-q4"
+        ]
+      },
+      "reviewed": false,
+      "_note": "Nothing depends on Choice 1 or on Jan's voice. Whether Jan stays in the party or with Kasia at the inn is Claude Code's call; the lines say only that she will watch him."
+    },
+    {
+      "id": "a3-q4",
+      "title": "Księga cechu",
+      "titleEn": "The guild's ledger",
+      "giver": "a3-mistrz-cechu",
+      "taskType": "reading",
+      "skill": "reading",
+      "level": "B2−",
+      "summary": "At the inn the steward's clerk tells the innkeeper the jars must be in the guild's cellar before the new moon; what's in them is not his business, he only counts. The guild master denies there's anything to see, and lets slip that the old records sit locked on the shelf in the guild hall. The ledger's first page: the agreement with the castle made on a spring night in the plague year, and „Pierwsza zapłata: imię dziecka wdowy. Przyjęte.”, the witnesses' names scratched out.",
+      "requires": {
+        "quests": [
+          "a3-q3"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "clerk",
+          "kind": "listen",
+          "npc": "a3-pisarz",
+          "lines": [
+            {
+              "id": "a3-q4-01",
+              "voice": "man",
+              "text": "Słoje mają stać w piwnicy cechu przed nowiem. Pan zarządca nie lubi czekać.",
+              "en": "The jars are to be standing in the guild's cellar before the new moon. The steward doesn't like waiting.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q4-02",
+              "voice": "man-gruff",
+              "text": "A co w nich jest, panie pisarzu? Bo ludzie gadają różne rzeczy.",
+              "en": "And what's in them, master clerk? Because people say all sorts of things.",
+              "_note": "The innkeeper, overheard.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q4-03",
+              "voice": "man",
+              "text": "Nie twoja rzecz. I nie moja. Ja tylko liczę. Kto bierze, ten wie.",
+              "en": "None of your business. And none of mine. I only count. Whoever takes them knows.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Słoje",
+              "base": "słój",
+              "english": "(earthenware) jar"
+            },
+            {
+              "form": "piwnicy",
+              "base": "piwnica",
+              "english": "cellar"
+            },
+            {
+              "form": "nowiem",
+              "base": "nów",
+              "english": "new moon"
+            },
+            {
+              "form": "gadają",
+              "base": "gadać",
+              "english": "to talk, gossip"
+            },
+            {
+              "form": "Nie twoja rzecz",
+              "base": "nie twoja rzecz",
+              "english": "none of your business"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q4-qa",
+              "lang": "en",
+              "prompt": "What do we learn about the clerk?",
+              "answers": [
+                "He handles the jars for the steward but says he doesn't know what's in them",
+                "He fills the jars himself before the new moon",
+                "He wants to buy beer from the innkeeper",
+                "He is afraid of what people say about him"
+              ],
+              "explanation": "„Nie twoja rzecz. I nie moja. Ja tylko liczę. Kto bierze, ten wie.” He counts; someone else takes.",
+              "keyPhrase": "Ja tylko liczę"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "master",
+          "kind": "listen",
+          "npc": "a3-mistrz-cechu",
+          "lines": [
+            {
+              "id": "a3-q4-04",
+              "voice": "man-deep",
+              "text": "Księga? Jaka księga? Cech prowadzi rachunki jak każdy porządny cech. Nie ma tu nic dla obcych.",
+              "en": "A ledger? What ledger? The guild keeps accounts like any decent guild. There's nothing here for strangers.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q4-05",
+              "voice": "man-deep",
+              "text": "Słoje to sprawa cechu i zamku. Tak było za naszych ojców i tak zostanie.",
+              "en": "The jars are the business of the guild and the castle. That's how it was in our fathers' day and that's how it'll stay.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q4-06",
+              "voice": "man-deep",
+              "text": "A starych zapisów i tak nikt nie czyta. Leżą zamknięte na półce i niech leżą.",
+              "en": "And nobody reads the old records anyway. They're lying locked up on the shelf, and let them lie.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "prowadzi rachunki",
+              "base": "prowadzić rachunki",
+              "english": "to keep accounts"
+            },
+            {
+              "form": "porządny",
+              "base": "porządny",
+              "english": "decent, proper"
+            },
+            {
+              "form": "za naszych ojców",
+              "base": "za (+ gen.)",
+              "english": "in our fathers' day"
+            },
+            {
+              "form": "zapisów",
+              "base": "zapis",
+              "english": "record, entry"
+            },
+            {
+              "form": "zamknięte",
+              "base": "zamknięty",
+              "english": "locked"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q4-qb",
+              "lang": "pl",
+              "prompt": "Gdzie są stare zapisy cechu?",
+              "answers": [
+                "Zamknięte na półce w cechu.",
+                "W piwnicy pod cechem.",
+                "W ratuszu u pisarza.",
+                "Na zamku u zarządcy."
+              ],
+              "explanation": "He gives it away himself: „Leżą zamknięte na półce i niech leżą.”",
+              "keyPhrase": "Leżą zamknięte na półce"
+            }
+          ],
+          "pass": 1,
+          "_note": "Zawisza Kołodziej, the guild elder who signed the guild notice (a3-r-notice-04)."
+        },
+        {
+          "id": "ledger",
+          "kind": "read",
+          "at": {
+            "map": "miasteczko",
+            "x": 10,
+            "y": 7,
+            "object": "the locked shelf in the guild hall (prop at 10, 7)"
+          },
+          "pass": 3,
+          "reading": {
+            "title": "Księga cechu: pierwsza strona",
+            "level": "B2−",
+            "text": "KSIĘGA CECHU KUPCÓW I RZEMIEŚLNIKÓW MIASTA KRUCZYNA. Zaczęta w roku wielkiego moru.\n\nRok wielkiego moru, wiosna, noc z soboty na niedzielę.\n\nUmowa z zamkiem zawarta. Zaraza odejdzie od miasta i od całej doliny. W zamian cech będzie co miesiąc oddawał zamkowi słoje, dopóki zamek będzie ich żądał.\n\nPierwsza zapłata: imię dziecka wdowy. Przyjęte.\n\nŚwiadkowie: (…), starszy z wioski za lasem. (…), starszy z wioski za lasem. (…), starszy cechu. (…).\n\n[Imiona świadków ktoś zdrapał nożem, tak głęboko, że w pergaminie zostały dziury.]",
+            "en": "LEDGER OF THE GUILD OF MERCHANTS AND CRAFTSMEN OF THE TOWN OF KRUCZYN. Begun in the year of the great plague. The year of the great plague, spring, the night from Saturday to Sunday. The agreement with the castle is made. The plague will leave the town and the whole valley. In return the guild will hand the castle jars every month, for as long as the castle demands them. First payment: the name of the widow's child. Accepted. Witnesses: (…), elder of the village beyond the forest. (…), elder of the village beyond the forest. (…), elder of the guild. (…). [Someone has scratched out the witnesses' names with a knife, so deep that there are holes in the parchment.]",
+            "glossary": [
+              {
+                "form": "Zaczęta",
+                "base": "zaczynać / zacząć",
+                "english": "begun"
+              },
+              {
+                "form": "moru",
+                "base": "mór",
+                "english": "plague, pestilence"
+              },
+              {
+                "form": "zawarta",
+                "base": "zawierać / zawrzeć (umowę)",
+                "english": "to make (an agreement)"
+              },
+              {
+                "form": "W zamian",
+                "base": "w zamian",
+                "english": "in return"
+              },
+              {
+                "form": "żądał",
+                "base": "żądać",
+                "english": "to demand"
+              },
+              {
+                "form": "wdowy",
+                "base": "wdowa",
+                "english": "widow"
+              },
+              {
+                "form": "Przyjęte",
+                "base": "przyjmować / przyjąć",
+                "english": "accepted"
+              },
+              {
+                "form": "zdrapał",
+                "base": "zdrapywać / zdrapać",
+                "english": "to scratch off"
+              },
+              {
+                "form": "pergaminie",
+                "base": "pergamin",
+                "english": "parchment"
+              }
+            ],
+            "questions": [
+              {
+                "id": "a3-q4-r-q1",
+                "lang": "en",
+                "prompt": "When was the agreement with the castle made?",
+                "answers": [
+                  "On a spring night in the plague year",
+                  "In autumn, after the plague had passed",
+                  "In the twenty-fourth year after the plague",
+                  "On the night the guild was founded"
+                ],
+                "explanation": "„Rok wielkiego moru, wiosna, noc z soboty na niedzielę”: the same night the chronicle and the Morowa Dziewica remember.",
+                "keyPhrase": "Rok wielkiego moru, wiosna"
+              },
+              {
+                "id": "a3-q4-r-q2",
+                "lang": "en",
+                "prompt": "What did the castle promise?",
+                "answers": [
+                  "That the plague would leave the town and the valley",
+                  "A lower toll at the castle bridge",
+                  "Safe roads for the guild's merchants",
+                  "Silver for every jar"
+                ],
+                "explanation": "„Zaraza odejdzie od miasta i od całej doliny.” The safe road and lower toll are what the guild tells its members now (a3-r-notice-04).",
+                "keyPhrase": "Zaraza odejdzie od miasta"
+              },
+              {
+                "id": "a3-q4-r-q3",
+                "lang": "en",
+                "prompt": "What was the first payment?",
+                "answers": [
+                  "The name of a widow's child",
+                  "The widow's child herself",
+                  "A jar full of silver",
+                  "The guild's first month of jars"
+                ],
+                "explanation": "„Pierwsza zapłata: imię dziecka wdowy.” Not the child: the child's name.",
+                "keyPhrase": "Pierwsza zapłata: imię dziecka wdowy"
+              },
+              {
+                "id": "a3-q4-r-q4",
+                "lang": "en",
+                "prompt": "What has happened to the witnesses' names?",
+                "answers": [
+                  "Someone scratched them out with a knife",
+                  "They faded like the notices in town",
+                  "They were never written down",
+                  "The page with them was torn out"
+                ],
+                "explanation": "„Imiona świadków ktoś zdrapał nożem.” Two of the witnesses were elders of the village beyond the forest.",
+                "keyPhrase": "zdrapał nożem"
+              }
+            ]
+          },
+          "_note": "The brief's canon line „Pierwsza zapłata: imię dziecka wdowy. Przyjęte.” is used word for word. Nobody comments on it. The gender in distractor 2 („herself”) is only in the English option; the Polish never says boy or girl."
+        }
+      ],
+      "rewards": {
+        "money": 25,
+        "xp": 80
+      },
+      "perfectBonus": {
+        "money": 8,
+        "xp": 15
+      },
+      "onComplete": {
+        "setFlags": [
+          "a3-ledger-read"
+        ],
+        "startQuests": [
+          "a3-q5"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a3-q5",
+      "title": "Na rynku",
+      "titleEn": "In the market square",
+      "giver": "a3-herold",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "The crier announces that the council holds the stranger from the marshes responsible for the mist. The crowd turns on him: a woman whose husband forgot her name, a man who saw him going through the guild's old books. The guard seizes him in the middle of the square and takes everything he carries. Kasia's last words: „Mogą ci zabrać miecz, ale nie słowa.” He wakes in a cell.",
+      "requires": {
+        "quests": [
+          "a3-q4"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "crowd",
+          "kind": "listen",
+          "npc": "a3-herold",
+          "lines": [
+            {
+              "id": "a3-q5-01",
+              "voice": "crier",
+              "text": "Słuchajcie, słuchajcie! Rada miasta ogłasza, że mgła, która podeszła pod mury, przyszła razem z obcym z bagien.",
+              "en": "Hear ye, hear ye! The town council announces that the mist that came up to the walls came together with the stranger from the marshes.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q5-02",
+              "voice": "woman",
+              "text": "To on! Od kiedy tu jest, mój mąż nie pamięta, jak mam na imię!",
+              "en": "It's him! Since he's been here, my husband can't remember my name!",
+              "_note": "A woman in the crowd.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q5-03",
+              "voice": "man-gruff",
+              "text": "Widziałem go w cechu! Grzebał w starych księgach, jak złodziej!",
+              "en": "I saw him in the guild hall! He was rummaging in the old books, like a thief!",
+              "_note": "A man in the crowd.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q5-04",
+              "voice": "crier",
+              "text": "Rada każe go zatrzymać i osądzić. Kto mu pomoże, sam stanie przed sądem.",
+              "en": "The council orders him to be seized and judged. Whoever helps him will stand trial himself.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "podeszła",
+              "base": "podchodzić / podejść",
+              "english": "to come up (to)"
+            },
+            {
+              "form": "Grzebał",
+              "base": "grzebać",
+              "english": "to rummage"
+            },
+            {
+              "form": "zatrzymać",
+              "base": "zatrzymywać / zatrzymać",
+              "english": "to seize, detain"
+            },
+            {
+              "form": "osądzić",
+              "base": "sądzić / osądzić",
+              "english": "to judge, try"
+            },
+            {
+              "form": "stanie przed sądem",
+              "base": "stanąć przed sądem",
+              "english": "to stand trial"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q5-qa",
+              "lang": "en",
+              "prompt": "Why does the town want to seize the stranger?",
+              "answers": [
+                "They believe the mist came with him",
+                "He stole the guild's ledger",
+                "He didn't pay the toll at the gate",
+                "He started a fight at the inn"
+              ],
+              "explanation": "„Mgła… przyszła razem z obcym z bagien.” Rummaging in the guild's books is a complaint, not the charge.",
+              "keyPhrase": "przyszła razem z obcym z bagien"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "seized",
+          "kind": "talk",
+          "npc": "a3-straznik",
+          "narration": "Straż otacza cię na środku rynku. Ktoś rzuca zgniłym jajkiem. Jan próbuje się przepchnąć, ale dwóch strażników go odpycha. Ostatnie, co widzisz, to Kasia, która trzyma go za rękaw.",
+          "narrationEn": "The guards surround you in the middle of the square. Someone throws a rotten egg. Jan tries to push through, but two guards shove him back. The last thing you see is Kasia holding him by the sleeve.",
+          "lines": [
+            {
+              "id": "a3-q5-05",
+              "voice": "guard",
+              "text": "Ręce za plecy, przybyszu. Z rozkazu rady.",
+              "en": "Hands behind your back, stranger. By order of the council.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q5-06",
+              "voice": "guard",
+              "text": "Miecz, sakiewka, wszystko, co masz przy sobie. W lochu i tak ci się nie przyda.",
+              "en": "Sword, purse, everything you've got on you. You won't need it in the jail anyway.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q5-07",
+              "voice": "woman",
+              "text": "Mogą ci zabrać miecz, ale nie słowa. Pamiętaj o tym.",
+              "en": "They can take your sword, but not your words. Remember that.",
+              "_note": "Kasia, shouting after him; the brief's line.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {},
+      "onComplete": {
+        "setFlags": [
+          "a3-arrested"
+        ],
+        "arrest": {
+          "map": "loch",
+          "entry": "cela"
+        }
+      },
+      "reviewed": false,
+      "_note": "No rewards and no perfectBonus, as the brief says. The guard's „Miecz” assumes a sword; the arrest takes whatever he carries, so the line is only a figure of speech if he has another weapon."
+    },
+    {
+      "id": "a3-q6",
+      "title": "Przysługa dla karczmarza",
+      "titleEn": "A favour for the innkeeper",
+      "giver": "a3-karczmarz",
+      "taskType": "directions",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "The innkeeper can't leave the inn and sends the stranger to fetch something left in the wrong place: a barrel by the market (variant 0), a sack of flour from the market woman's stall (variant 1), or a bundle left in the yard behind the inn (variant 2). Spoken directions from the inn door.",
+      "requires": {
+        "quests": [
+          "a3-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "fetch",
+          "kind": "directions",
+          "npc": "a3-karczmarz",
+          "lines": [
+            {
+              "id": "a3-q6-01",
+              "voice": "man-gruff",
+              "text": "Dobrze, że jesteś. Woźnica zostawił moją beczkę piwa nie tam, gdzie trzeba, a ja nie mogę zostawić karczmy. Przyniesiesz?",
+              "en": "Good thing you're here. The carter left my barrel of beer in the wrong place, and I can't leave the inn. Will you bring it?",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q6-02",
+              "voice": "man-gruff",
+              "text": "Wyjdź z karczmy i idź prosto na północ, aż do drogi. Przejdź przez drogę i skręć w prawo, w stronę rynku.",
+              "en": "Go out of the inn and walk straight north as far as the road. Cross the road and turn right, towards the market square.",
+              "_note": "Map check: from the inn door (8, 20) north to the road (y 15–16), across it and east: the barrels at (13–14, 12) lie on the left before the square begins at x 15.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q6-03",
+              "voice": "man-gruff",
+              "text": "Beczki stoją po lewej, zanim wejdziesz na plac. Moja ma wypalonego kruka. Tych od kupca nie ruszaj, bo mnie zabije.",
+              "en": "The barrels stand on the left, before you step onto the square. Mine has a raven burnt into it. Don't touch the merchant's, or he'll kill me.",
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "miasteczko",
+            "x": 13,
+            "y": 13,
+            "w": 2,
+            "h": 1,
+            "interact": true,
+            "description": "In front of the barrels west of the square (13–14, 12).",
+            "givesItem": "a3-pakunek"
+          },
+          "wrongTargets": [
+            {
+              "map": "miasteczko",
+              "x": 26,
+              "y": 12,
+              "feedback": "The merchant's barrels by the north-east stall. He said not those. Replay his directions?"
+            },
+            {
+              "map": "miasteczko",
+              "x": 21,
+              "y": 13,
+              "feedback": "The well. He said before you step onto the square. Replay his directions?"
+            },
+            {
+              "map": "miasteczko",
+              "x": 17,
+              "y": 12,
+              "feedback": "The notice board. The barrels were on the left, before the square. Replay his directions?"
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Woźnica",
+              "base": "woźnica",
+              "english": "carter, driver"
+            },
+            {
+              "form": "nie tam, gdzie trzeba",
+              "base": "tam, gdzie trzeba",
+              "english": "in the wrong place"
+            },
+            {
+              "form": "Przejdź",
+              "base": "przechodzić / przejść",
+              "english": "to cross"
+            },
+            {
+              "form": "skręć w prawo",
+              "base": "skręcić w prawo",
+              "english": "to turn right"
+            },
+            {
+              "form": "wypalonego",
+              "base": "wypalony",
+              "english": "burnt in, branded"
+            },
+            {
+              "form": "nie ruszaj",
+              "base": "ruszać / ruszyć",
+              "english": "to touch"
+            }
+          ],
+          "variants": [
+            {
+              "lines": [
+                {
+                  "id": "a3-q6-01-v1",
+                  "voice": "man-gruff",
+                  "text": "Kramarka obiecała mi worek mąki, ale sama go nie przyniesie, bo nie zostawi straganu. Skoczysz po niego?",
+                  "en": "The market woman promised me a sack of flour, but she won't bring it herself, because she won't leave her stall. Will you run and get it?",
+                  "reviewed": false
+                },
+                {
+                  "id": "a3-q6-02-v1",
+                  "voice": "man-gruff",
+                  "text": "Wyjdź z karczmy i idź na wschód, aż dojdziesz do rynku. Na północ nie skręcaj, droga ci niepotrzebna.",
+                  "en": "Go out of the inn and walk east until you reach the market square. Don't turn north, you don't need the road.",
+                  "_note": "Map check: from the inn door (8, 20) east to the square (x 15); the south-west stall (table 16, 19, sacks 17–18, 19) is the first one there.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a3-q6-03-v1",
+                  "voice": "man-gruff",
+                  "text": "Jej stragan jest pierwszy od tej strony, w dolnym rogu placu. Worki leżą tuż obok stołu. Nie pomyl go ze straganem z garnkami.",
+                  "en": "Her stall is the first one from this side, in the lower corner of the square. The sacks lie right next to the table. Don't mix it up with the stall with the pots.",
+                  "reviewed": false
+                }
+              ],
+              "target": {
+                "map": "miasteczko",
+                "x": 17,
+                "y": 20,
+                "w": 2,
+                "h": 1,
+                "interact": true,
+                "description": "In front of the sacks at the south-west stall (17–18, 19).",
+                "givesItem": "a3-pakunek"
+              },
+              "wrongTargets": [
+                {
+                  "map": "miasteczko",
+                  "x": 26,
+                  "y": 20,
+                  "feedback": "The stall with the pots, on the far side of the square. He said not to mix them up. Replay his directions?"
+                },
+                {
+                  "map": "miasteczko",
+                  "x": 17,
+                  "y": 14,
+                  "feedback": "A sack at the north-west stall, the upper corner. He said the lower corner. Replay his directions?"
+                },
+                {
+                  "map": "miasteczko",
+                  "x": 19,
+                  "y": 23,
+                  "feedback": "The baker's door. You've gone past the square. Replay his directions?"
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "Kramarka",
+                  "base": "kramarka",
+                  "english": "market woman, stallholder"
+                },
+                {
+                  "form": "Skoczysz",
+                  "base": "skakać / skoczyć (po coś)",
+                  "english": "to run and fetch"
+                },
+                {
+                  "form": "dojdziesz",
+                  "base": "dochodzić / dojść",
+                  "english": "to reach"
+                },
+                {
+                  "form": "niepotrzebna",
+                  "base": "niepotrzebny",
+                  "english": "not needed"
+                },
+                {
+                  "form": "Nie pomyl",
+                  "base": "mylić / pomylić",
+                  "english": "to mix up"
+                }
+              ]
+            },
+            {
+              "lines": [
+                {
+                  "id": "a3-q6-01-v2",
+                  "voice": "man-gruff",
+                  "text": "Wczoraj w nocy ktoś zostawił dla mnie pakunek za karczmą. Nie wiem, co w nim jest, a po ciemku wolę nie wychodzić.",
+                  "en": "Last night someone left a bundle for me behind the inn. I don't know what's in it, and I'd rather not go out in the dark.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a3-q6-02-v2",
+                  "voice": "man-gruff",
+                  "text": "Wyjdź z karczmy, obejdź ją dookoła i idź na podwórze, za karczmę, na południe.",
+                  "en": "Go out of the inn, walk round it and go into the yard, behind the inn, to the south.",
+                  "_note": "Map check: the yard south of the inn (3–15, 27–28); the bundle in its west corner by the town wall.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a3-q6-03-v2",
+                  "voice": "man-gruff",
+                  "text": "Pakunek leży pod murem, w zachodnim rogu podwórza. Na wschód nie idź, tam tylko śmieci od piekarza.",
+                  "en": "The bundle is lying against the wall, in the west corner of the yard. Don't go east, there's only the baker's rubbish there.",
+                  "reviewed": false
+                }
+              ],
+              "target": {
+                "map": "miasteczko",
+                "x": 4,
+                "y": 27,
+                "w": 3,
+                "h": 1,
+                "interact": true,
+                "description": "The west corner of the yard south of the inn, by the town wall.",
+                "givesItem": "a3-pakunek"
+              },
+              "wrongTargets": [
+                {
+                  "map": "miasteczko",
+                  "x": 12,
+                  "y": 28,
+                  "feedback": "The east end of the yard, towards the baker's: only rubbish. He said the west corner. Replay his directions?"
+                },
+                {
+                  "map": "miasteczko",
+                  "x": 38,
+                  "y": 27,
+                  "feedback": "The south-east yard, across town. He said behind the inn. Replay his directions?"
+                },
+                {
+                  "map": "miasteczko",
+                  "x": 4,
+                  "y": 4,
+                  "feedback": "The north-west corner of the town. He said south, behind the inn. Replay his directions?"
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "pakunek",
+                  "base": "pakunek",
+                  "english": "bundle, package"
+                },
+                {
+                  "form": "po ciemku",
+                  "base": "po ciemku",
+                  "english": "in the dark"
+                },
+                {
+                  "form": "obejdź",
+                  "base": "obchodzić / obejść",
+                  "english": "to go round"
+                },
+                {
+                  "form": "dookoła",
+                  "base": "dookoła",
+                  "english": "all the way round"
+                },
+                {
+                  "form": "podwórze",
+                  "base": "podwórze",
+                  "english": "yard"
+                },
+                {
+                  "form": "śmieci",
+                  "base": "śmieci",
+                  "english": "rubbish"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "return",
+          "kind": "talk",
+          "npc": "a3-karczmarz",
+          "takesItem": "a3-pakunek",
+          "lines": [
+            {
+              "id": "a3-q6-04",
+              "voice": "man-gruff",
+              "text": "Dzięki. W tym mieście nikt nic nie robi za darmo, ale ty chyba nie jesteś stąd.",
+              "en": "Thanks. In this town nobody does anything for free, but I suppose you're not from here.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q6-05",
+              "voice": "man-gruff",
+              "text": "Masz tu za fatygę. I nie słuchaj, co gadają na rynku. Ludzie zawsze muszą kogoś obwiniać.",
+              "en": "Here's something for your trouble. And don't listen to what they say in the square. People always have to blame someone.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 18,
+        "xp": 45
+      },
+      "perfectBonus": {
+        "money": 6,
+        "xp": 12
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "„ty chyba nie jesteś stąd” is a deliberate irony against the church-sweeper's „Ty jesteś stąd” (relic stage 2). New quest item a3-pakunek („Pakunek dla karczmarza”), added to items.json; it stands for the barrel, the sack or the bundle."
+    },
+    {
+      "id": "a3-q7",
+      "title": "Zamówienie dla zamku",
+      "titleEn": "An order for the castle",
+      "giver": "a3-pisarz",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "The steward's clerk, too busy (or too proud) to go himself, sends the stranger to ask the merchant on the square what the castle's order will cost: wax and salt (variant 0), tar and rope (variant 1), or sealing wax because the merchant won't sell jars to the castle (variant 2). The clerk writes it down: he only counts.",
+      "requires": {
+        "quests": [
+          "a3-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "ask",
+          "kind": "talk",
+          "npc": "a3-pisarz",
+          "lines": [
+            {
+              "id": "a3-q7-01",
+              "voice": "man",
+              "text": "Ty, przybyszu. Masz wolną chwilę? Idź do kupca przy rynku i dowiedz się, ile zażąda za zamówienie dla zamku.",
+              "en": "You, stranger. Have you got a moment? Go to the merchant by the square and find out how much he'll ask for the castle's order.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q7-02",
+              "voice": "man",
+              "text": "Mnie nie wypada targować się na rynku. A pan zarządca chce wiedzieć wszystko co do grosza.",
+              "en": "It isn't proper for me to haggle in the market. And the steward wants to know everything to the last grosz.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "prices",
+          "kind": "listen",
+          "npc": "a3-kupiec",
+          "lines": [
+            {
+              "id": "a3-q7-03",
+              "voice": "man",
+              "text": "Wosk dla zamku? Osiem groszy za funt. Pan zarządca bierze zawsze dziesięć funtów, ani mniej, ani więcej.",
+              "en": "Wax for the castle? Eight grosze a pound. The steward always takes ten pounds, no less, no more.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q7-04",
+              "voice": "man",
+              "text": "Do tego sól. Dla wszystkich pięć groszy za funt, ale dla zamku cztery, bo zamek płaci w terminie.",
+              "en": "And salt. Five grosze a pound for everyone, but four for the castle, because the castle pays on time.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Wosk",
+              "base": "wosk",
+              "english": "wax"
+            },
+            {
+              "form": "funt",
+              "base": "funt",
+              "english": "pound"
+            },
+            {
+              "form": "ani mniej, ani więcej",
+              "base": "ani… ani…",
+              "english": "no less, no more"
+            },
+            {
+              "form": "w terminie",
+              "base": "w terminie",
+              "english": "on time"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a3-q7-qa",
+              "lang": "en",
+              "prompt": "How much will the castle's ten pounds of wax cost?",
+              "answers": [
+                "Eighty grosze",
+                "Eighteen grosze",
+                "Forty grosze",
+                "Fifty grosze"
+              ],
+              "explanation": "„Osiem groszy za funt” and always „dziesięć funtów”: eighty.",
+              "keyPhrase": "Osiem groszy za funt"
+            },
+            {
+              "id": "a3-q7-qb",
+              "lang": "en",
+              "prompt": "Why is salt cheaper for the castle?",
+              "answers": [
+                "The castle always pays on time",
+                "The castle buys so much of it",
+                "The salt for the castle is damp",
+                "The council fixed the castle's price"
+              ],
+              "explanation": "„Dla zamku cztery, bo zamek płaci w terminie.”",
+              "keyPhrase": "bo zamek płaci w terminie"
+            }
+          ],
+          "pass": 2,
+          "variants": [
+            {
+              "lines": [
+                {
+                  "id": "a3-q7-03-v1",
+                  "voice": "man",
+                  "text": "Smoła i liny? Smoła po sześć groszy za garniec, lina po trzy grosze za sążeń.",
+                  "en": "Tar and rope? Tar at six grosze a pot, rope at three grosze a fathom.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a3-q7-04-v1",
+                  "voice": "man",
+                  "text": "Pan zarządca bierze dwa garnce smoły i dwadzieścia sążni liny. Po co mu tyle liny, nie pytam. Wolę nie wiedzieć.",
+                  "en": "The steward takes two pots of tar and twenty fathoms of rope. What he needs so much rope for, I don't ask. I'd rather not know.",
+                  "reviewed": false
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a3-q7-qa-v1",
+                  "lang": "en",
+                  "prompt": "How much do the steward's two pots of tar cost?",
+                  "answers": [
+                    "Twelve grosze",
+                    "Six grosze",
+                    "Twenty grosze",
+                    "Sixty grosze"
+                  ],
+                  "explanation": "„Smoła po sześć groszy za garniec” and he takes „dwa garnce”: twelve.",
+                  "keyPhrase": "po sześć groszy za garniec"
+                },
+                {
+                  "id": "a3-q7-qb-v1",
+                  "lang": "en",
+                  "prompt": "What does the merchant avoid asking?",
+                  "answers": [
+                    "Why the steward needs so much rope",
+                    "Why the steward pays so little",
+                    "Where the castle keeps its tar",
+                    "Who will collect the order"
+                  ],
+                  "explanation": "„Po co mu tyle liny, nie pytam. Wolę nie wiedzieć.”",
+                  "keyPhrase": "Po co mu tyle liny, nie pytam"
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "Smoła",
+                  "base": "smoła",
+                  "english": "tar, pitch"
+                },
+                {
+                  "form": "garniec",
+                  "base": "garniec",
+                  "english": "pot (an old measure)"
+                },
+                {
+                  "form": "sążeń",
+                  "base": "sążeń",
+                  "english": "fathom (old length)"
+                },
+                {
+                  "form": "sążni",
+                  "base": "sążeń",
+                  "english": "fathoms"
+                }
+              ]
+            },
+            {
+              "lines": [
+                {
+                  "id": "a3-q7-03-v2",
+                  "voice": "man",
+                  "text": "Gliniane słoje? Mam, ale nie dla zamku. Zamek bierze słoje tylko od garncarza z cechu. Tak jest od lat.",
+                  "en": "Earthenware jars? I have some, but not for the castle. The castle takes jars only from the guild's potter. It's been that way for years.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a3-q7-04-v2",
+                  "voice": "man",
+                  "text": "Mogę mu za to sprzedać wosk do pieczęci. Trzy grosze za laskę, a pięć lasek za czternaście.",
+                  "en": "I can sell him sealing wax instead. Three grosze a stick, and five sticks for fourteen.",
+                  "reviewed": false
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a3-q7-qa-v2",
+                  "lang": "en",
+                  "prompt": "How much would five sticks of sealing wax cost?",
+                  "answers": [
+                    "Fourteen grosze",
+                    "Fifteen grosze",
+                    "Forty grosze",
+                    "Three grosze"
+                  ],
+                  "explanation": "„Pięć lasek za czternaście”: fourteen, one less than five times three.",
+                  "keyPhrase": "pięć lasek za czternaście"
+                },
+                {
+                  "id": "a3-q7-qb-v2",
+                  "lang": "en",
+                  "prompt": "Where does the castle get its jars?",
+                  "answers": [
+                    "Only from the guild's potter",
+                    "From this merchant",
+                    "From the market woman",
+                    "From its own kiln"
+                  ],
+                  "explanation": "„Zamek bierze słoje tylko od garncarza z cechu.” Bartłomiej Garncarz, who heard a jar whisper, was that potter (a3-r-ledger-01).",
+                  "keyPhrase": "tylko od garncarza z cechu"
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "Gliniane",
+                  "base": "gliniany",
+                  "english": "earthenware, clay"
+                },
+                {
+                  "form": "garncarza",
+                  "base": "garncarz",
+                  "english": "potter"
+                },
+                {
+                  "form": "pieczęci",
+                  "base": "pieczęć",
+                  "english": "seal"
+                },
+                {
+                  "form": "laskę",
+                  "base": "laska",
+                  "english": "stick (of wax)"
+                },
+                {
+                  "form": "lasek",
+                  "base": "laska",
+                  "english": "sticks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "kind": "talk",
+          "npc": "a3-pisarz",
+          "lines": [
+            {
+              "id": "a3-q7-05",
+              "voice": "man",
+              "text": "Dobrze. Zapiszę. Pan zarządca lubi wiedzieć, ile co kosztuje.",
+              "en": "Good. I'll write it down. The steward likes to know what everything costs.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q7-06",
+              "voice": "man",
+              "text": "Ja tylko liczę, przybyszu. Kto płaci, a kto bierze, to już nie moja sprawa.",
+              "en": "I only count, stranger. Who pays and who takes is not my business.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 20,
+        "xp": 50
+      },
+      "perfectBonus": {
+        "money": 6,
+        "xp": 12
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "The clerk is the red herring's man: the steward counts, someone else takes. Variant 1's rope is a dark joke for the trial (the wójt's new rope, bank C tone-009)."
+    }
+  ]
+}
