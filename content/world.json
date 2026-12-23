@@ -125,6 +125,8 @@
     "none": "Nie masz jeszcze żadnych zadań. Porozmawiaj z ludźmi we wsi.",
     "replay": "Posłuchaj jeszcze raz",
     "readAgain": "Przeczytaj",
+    "transcript": "Tekst",
+    "hideTranscript": "Ukryj tekst",
     "close": "Zamknij",
     "steps": {
       "talk": "Rozmowa: {npc}",

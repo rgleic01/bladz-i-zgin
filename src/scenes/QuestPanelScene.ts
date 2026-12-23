@@ -413,6 +413,19 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
       el("p", "quest-score", labels.score.replace("{score}", String(this.score)).replace("{total}", String(total))),
       el("p", `quest-feedback ${passed ? "good" : "bad"}`, passed ? labels.passed : this.startData.oneTry ? labels.failedOnce : labels.failed),
     );
+    // Passed: the recording is no longer a test, so its text is free (click any word to look it up or bank it).
+    // Not after a miss: the player tries again (or, for a campfire talk, hears it again at a later rest).
+    const lines = this.startData.lines ?? [];
+    if (passed && lines.length) {
+      const transcript = el("div", "trial-transcript");
+      for (const line of lines) {
+        transcript.append(el("p", "quest-line", line.text));
+        const en = el("p", "quest-log-en", line.en);
+        en.lang = "en";
+        transcript.append(en);
+      }
+      panel.append(transcript);
+    }
     const buttons = el("div", "button-row");
     if (passed) buttons.append(actionButton(labels.next, () => this.finish(true)));
     else if (this.startData.oneTry) buttons.append(actionButton(labels.close, () => this.finish(false)));

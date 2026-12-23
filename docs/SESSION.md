@@ -47,6 +47,10 @@ Code to build, in order (each before the round that needs it):
       20–45 (targets 58 for all three). Rob (2026-12-23): the heist gives back half the purse (HEIST_PURSE_SHARE,
       confiscation.ts; notice `quests.returnedGold`, unreviewed Polish). R6 still adds a town treasurer with `bank`
       lines at the ratusz strongbox (23,5) (in the brief); riot guards (8–14 each) and zbój (12–22) cover the rest.
+- [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
+      what was said (engine `heardLines`: finished steps in this run's variant, the chosen option of a choice), with ▶
+      and English; a passed listening/quiz result shows its lines. Word cards work on both. Trials, haggles and gate
+      duels already showed text after each answer. Not after a miss (retry / campfire talk comes back).
 - [x] R6 merged (2026-12-23, PR #8): a3-q1–q5 story, a3-q6/q7 side, 10 NPCs placed (layouts.py; all reachable).
       Code: NPC `visibleWhen` (Kasia from a3-cure-bought), NPC talk uses the sprite's current spot (fixes `positions`
       NPCs answering at their old tile), quest `onComplete.leaveParty` (a3-q5: Jan waits at the inn; R7 rejoins him).

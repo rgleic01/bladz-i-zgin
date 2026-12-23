@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buyBack } from "../progression/confiscation";
 import { newSave, type SaveData } from "../state/save";
 import { npcById, questById } from "./content";
-import { activeQuests, choose, figuresOn, finishStep, goneScenery, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
+import { activeQuests, choose, figuresOn, finishStep, goneScenery, heardLines, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
 
 const q = (id: string) => questById.get(id)!;
 /** Reward amounts come from content, so rebalancing grosze doesn't break these tests. */
@@ -266,5 +266,32 @@ describe("Area 3: Kasia and Jan around the arrest", () => {
     for (let i = 0; i < 10 && !done; i += 1) done = finishStep(save, "a3-q5");
     expect(done?.arrested).toBeDefined();
     expect(save.party.members).toEqual([]);
+  });
+});
+
+describe("heard lines (the quest log's free transcript)", () => {
+  it("lists the lines of finished steps only, then all of them once the quest is done", () => {
+    const save = fresh();
+    const quest = q("a1-q1");
+    expect(heardLines(save, quest)).toEqual([]);
+    startQuest(save, "a1-q1");
+    expect(heardLines(save, quest)).toEqual([]);
+    while (questStatus(save, quest) === "active") finishStep(save, "a1-q1");
+    const spoken = quest.steps.filter((step) => "lines" in step && step.lines?.length);
+    expect(heardLines(save, quest).map((heard) => heard.stepId)).toEqual(spoken.map((step) => step.id));
+    expect(heardLines(save, quest).every((heard) => heard.lines.every((line) => line.text && line.en))).toBe(true);
+  });
+
+  it("adds only the option the player chose", () => {
+    const quest = [...questById.values()].find((candidate) => candidate.steps.some((step) => step.kind === "choice"))!;
+    const save = fresh();
+    save.quests[quest.id] = { status: "done" };
+    const choice = quest.steps.find((step) => step.kind === "choice")!;
+    if (choice.kind !== "choice") throw new Error("no choice step");
+    const [first, second] = choice.options;
+    save.flags[first.flag] = true;
+    const heard = heardLines(save, quest).find((entry) => entry.stepId === choice.id)!;
+    expect(heard.lines).toEqual([...choice.lines, ...first.after]);
+    expect(heard.lines.some((line) => second.after.includes(line))).toBe(false);
   });
 });

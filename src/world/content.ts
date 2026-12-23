@@ -24,7 +24,7 @@ export type WorldContent = {
     /** Buttons that type the Polish letters (dictation). */
     letters: string[];
   };
-  questLog: Record<"title" | "active" | "done" | "none" | "replay" | "readAgain" | "close", string> & {
+  questLog: Record<"title" | "active" | "done" | "none" | "replay" | "readAgain" | "close" | "transcript" | "hideTranscript", string> & {
     steps: Record<"talk" | "listen" | "directions" | "read" | "pickup" | "dictation" | "choice" | "haggle", string>;
   };
   quests: Record<"received" | "completed" | "rewards" | "perfect" | "levelUp" | "got" | "taken" | "confiscated" | "returned" | "returnedGold" | "soldToBoruta", string>;
