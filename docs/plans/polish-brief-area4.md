@@ -143,6 +143,37 @@ Copy the shape of `content/area3/listening/a.json` (top-level `reviewed`, `_note
   mist from the sea; prices and tides (`number`).
 - `_notes`: the counts, the fast items, the English ones, and any new facts you fix (for later rounds).
 
+### Round 3 in detail: listening bank B (`content/area4/listening/b.json`, 55 items)
+Same shape and id pattern as bank A (`a4-l-<format>-NNN`), numbering **on from bank A** (e.g. `a4-l-gist-007`), so
+no id clashes. Read bank A's `_notes` first and keep every fact it fixed (listed under Round 6 below).
+- **Mix (55):** 5 gist, 6 detail, 5 heard, 4 response, 4 gap, 4 notSaid, 5 who, 5 tone, 4 sequence, 5 dictation,
+  4 crier, 4 number. Difficulty a step up from bank A: about 8 × 1, 27 × 2, 20 × 3. At least 18 overheard items.
+- **Fast lines: about 18 items**, all in Polish now (the English warm-up ended with bank A's first 10). Two of the
+  dictations may be fast, but only short ones (8 words or fewer, one voice): a warm-up for the gate's fast dictation.
+  Sroka's fast lines: keep them short and plain. Her voice is already quick, so at 1.2× long or run-together
+  phrases blur (in bank A, the speech engine slurred „Weź nie żartuj”).
+- **Answer language:** Polish for everything except `number` items (English, as before).
+- **Register (5+), reported speech (5+), aspect (4+):** as in bank A, with new situations: a foreign merchant who
+  gets Pan/Pani wrong, a servant retelling her master's orders (*kazał, żeby…*), a fisherwoman telling what the
+  customs officer *asked* (*pytał, czy…*), aspect pairs such as *ważyć / zważyć*, *wędzić / uwędzić*,
+  *zbierać / zebrać*.
+- **Topics bank A covered lightly; give each about 8–10 items:**
+  - **Amber gathering:** the morning after a storm, sieving seaweed, raw vs polished amber, telling amber from glass
+    or resin (it floats in salt water, it smells of pine when warmed), children racing the gatherers, Marta (bank A).
+  - **The smokehouse:** Gertruda's work (rinse, salt overnight, hang in smoke: bank A's sequence-001), wood for the
+    smoke (alder, juniper), her prices (a kopa for ten), who comes in at night and why she pretends not to see.
+  - **Weather at sea:** wind direction and what it means for sailing (from the land: ships leave; bank A's gist-005),
+    squalls, autumn storms, fog banks, water under the keel (wind, not tides: number-004), sailors' sayings.
+  - **The counting house's foreign merchants:** Lübeck merchants and their Polish (a foreign accent can be written
+    as slightly wrong word order or a missing ending in the *text*, but keep it understandable and flag it in
+    `_note`), weights and measures, the ledger and the scribe Bertold, the closure at St Martin's two weeks away.
+- **Also keep some** of the quay, customs, the tavern and the lighthouse, so the bank still feels like the port.
+- **Story hints, a notch stronger than bank A:** the jars' seal is the castle's; the eight missing jars; the torch
+  signal seen on a night the light was out; someone in the fishing village who has started forgetting words, not
+  only names. Still nothing about the letter turning, Sroka's forgery, the elders or Racibor.
+- **Voices:** as bank A. The scribe Bertold keeps voice `man` (Claude Code may give him his own voice later).
+- `_notes`: the counts, the fast items, the two fast dictations, and any new facts you fix.
+
 ### Places (Area 4 maps, built 2026-12-23; x, y in tiles, the map's top-left is 0, 0)
 For quests (Round 6–7): steps that play at a spot give `at: {map, x, y}`; NPCs need a map and a tile.
 **`wybrzeze`** (the shore: dunes, fishing village, beach, lighthouse; 48 × 30):
@@ -189,6 +220,22 @@ Arrival (a4-q1) → the scribe (Pan/Pani) → the ship log → the smugglers' pl
 the sealed contract in the counting house archive. 2 side quests (3 variants each). NPCs (6–8): the scribe, a harbour
 master, a customs officer, a tavern keeper, a fisherwoman, an amber gatherer, a smuggler, the lighthouse keeper's
 widow. A **shop** NPC for the port (Claude Code adds stock) and a **skarbiec** NPC (bank lines, same skarbiec).
+
+**Facts fixed by bank A (Round 2), for the story quests and NPCs.** Build on them; don't contradict them:
+- **The scribe Bertold's servant is Agnieszka** (who-003): she calls him „panie pisarzu”, he says *ty*.
+- **The smugglers' signal:** a torch waved three times on the dune, a pause, then once more; only then do the boats
+  go out. In mist they can't see it, so they wait for the next night (detail-006). Good for an overheard plan or a
+  night watch on the dunes.
+- **Klaus Wendt is hiring two men „who can keep quiet”** (*którzy umieją milczeć*) for a voyage north on the
+  „Święta Gertruda”, and tells talkers not to bother coming (crier-005). A way aboard, or a way to the jars.
+- **The counting house's ledger is eight jars short:** forty jars arrived this year, thirty-two are written down
+  (number-006).
+- **Late October:** St Martin's is about two weeks away (crier-003), so the port's closure is close and Lübeck's
+  merchants are in a hurry. Weather, light and talk should fit late autumn.
+- Also from bank A: when the bought evening officer is off, a young honest one stands in, and the smugglers wait
+  for the old one to come back (gist-004); the old keeper said the light had gone out before, but only for a moment
+  (detail-005); Marta, an old amber gatherer (could be Round 6's amber gatherer); Józef, a widow's drowned husband
+  (tone-004).
 
 ### Round 7: story quests, part 2
 Smętek's lighthouse (the boss fight is Claude Code's; write the approach and the aftermath), **the letter turns**

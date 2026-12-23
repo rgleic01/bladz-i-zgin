@@ -74,6 +74,17 @@ Code to build, in order (each before the round that needs it):
       Suno 18 `coast`, 19 `harbour`; ambience `wybrzeze-amb` (low surf wind 0.06). Sprites: Kłobuk Avian0 6, Purtk
       Demon0 0, Syrena Humanoid0 144. Headless: both maps load, sprites show, no errors. No enemies placed yet.
 - [x] Brief: Area 4 Round 2 in detail (bank A, 60 items) + the places table for both maps.
+- [x] Area 4 R2 merged (PR #13): bank A, 60 items (`content/area4/listening/a.json`), 85 lines voiced (39 fast, 1.2×);
+      manifest 1,916/1,916. Hooked in like Area 3's banks: duels draw by area (creature items first, bank A on
+      rematches), the parish school, and later the chests and relic; the board is readings only and quests carry
+      their own lines. New test `src/side/areaBanks.test.ts`.
+      Fast check (Whisper `small` on 10 fast lines): 1.2× is clear for every voice except **Sroka**, whose base rate is
+      1.12, so her fast lines run at 1.34×; „Weź nie żartuj” (tone-003) was heard as „we śnie żartuj”. Left as is; if
+      Rob hears slurring, cap fast Sroka (e.g. skip the 1.2× for voices already ≥ 1.1). Brief for R3 asks for short
+      fast Sroka lines. The scribe Bertold still uses voice `man`.
+- [x] Brief: bank A's new facts (Agnieszka, the torch signal, Wendt's quiet men, eight jars short, late October)
+      added under Round 6; "Round 3 in detail" (bank B, 55 items, ≈18 fast, 2 short fast dictations; amber, the
+      smokehouse, weather at sea, the foreign merchants).
 - [ ] Next for Area 4 (code): enemies (Morski upiór, Przemytnik, Stolem, Topielica morska) + Smętek numbers and
       map spots; chests (R5); the port shop and skarbiec NPC (R6); choice 4 `leaveParty`; the amber heart's Song power.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
