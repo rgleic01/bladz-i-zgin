@@ -32,6 +32,7 @@ import { TitleScene } from "./scenes/TitleScene";
 import { isQuestDone, level as levelOf, questBestScore, xpIntoLevel, xpLevelSpan } from "./state/selectors";
 import { gameStore } from "./state/store";
 import { applyTrust, joinParty, partyMembers } from "./party/campfire";
+import { applyStartParams } from "./dev/startParams";
 import { battleContent } from "./battle/content";
 import { companionSetup } from "./battle/session";
 import { effectiveStats } from "./progression/stats";
@@ -439,6 +440,13 @@ if (import.meta.env.DEV) {
   });
 }
 game = gameInstance;
+
+// Playtest start routes: ?start=area3, ?level=<n>, ?gold=<n> (src/dev/startParams.ts). They change the save.
+if (["start", "level", "gold"].some((key) => params.has(key))) {
+  gameStore.update((state) => {
+    applyStartParams(state, params);
+  });
+}
 
 // Test route until Jan joins in Area 2: ?join=jan puts a companion in the saved party; &trust=<n> sets
 // their trust (and its unlocks, e.g. trust=2 → the combo). Kept in the save, like a real join.
