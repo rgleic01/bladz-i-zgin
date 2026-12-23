@@ -591,6 +591,9 @@
     {
       "id": "a3-kasia",
       "name": "Kasia",
+      "visibleWhen": {
+        "flag": "a3-cure-bought"
+      },
       "sprite": {
         "sheet": "Characters/Humanoid0.png",
         "frame": 100

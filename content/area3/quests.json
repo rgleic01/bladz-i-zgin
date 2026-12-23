@@ -986,13 +986,16 @@
         "setFlags": [
           "a3-arrested"
         ],
+        "leaveParty": [
+          "jan"
+        ],
         "arrest": {
           "map": "loch",
           "entry": "cela"
         }
       },
       "reviewed": false,
-      "_note": "No rewards and no perfectBonus, as the brief says. The guard's „Miecz” assumes a sword; the arrest takes whatever he carries, so the line is only a figure of speech if he has another weapon."
+      "_note": "No rewards and no perfectBonus, as the brief says. [Claude Code] leaveParty jan: Jan stays with Kasia at the inn while the hero is in the jail; Round 7's escape brings him back (joinParty). The guard's „Miecz” assumes a sword; the arrest takes whatever he carries, so the line is only a figure of speech if he has another weapon."
     },
     {
       "id": "a3-q6",
@@ -1234,7 +1237,7 @@
                 },
                 {
                   "map": "miasteczko",
-                  "x": 4,
+                  "x": 3,
                   "y": 4,
                   "feedback": "The north-west corner of the town. He said south, behind the inn. Replay his directions?"
                 }

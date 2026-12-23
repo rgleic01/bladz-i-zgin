@@ -6,7 +6,7 @@ import type { HaggleData } from "../scenes/HaggleScene";
 import { haggleById } from "../side/content";
 import { pickHaggle, type Haggle } from "../side/haggle";
 import { runSeed } from "../side/run";
-import { ambientLines, choose, currentStep, figuresOn, finishStep, giveItem, goneScenery, npcPosition, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
+import { ambientLines, choose, currentStep, figuresOn, finishStep, giveItem, goneScenery, npcPosition, npcVisible, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
@@ -394,6 +394,13 @@ export class QuestDirector {
       const home = this.homes.get(npcId)!;
       const x = spot ? spot.x * TILE + TILE / 2 : home.x;
       const y = spot ? spot.y * TILE + TILE / 2 : home.y;
+      const visible = !npc || npcVisible(state, npc);
+      if (sprite.active && sprite.visible !== visible) {
+        sprite.setVisible(visible);
+        const body = sprite.body as Phaser.Physics.Arcade.StaticBody | null;
+        if (body) body.enable = visible;
+        this.markers.get(npcId)?.setVisible(visible);
+      }
       if (sprite.active && (sprite.x !== x || sprite.y !== y)) {
         sprite.setPosition(x, y);
         (sprite.body as Phaser.Physics.Arcade.StaticBody | null)?.updateFromGameObject();

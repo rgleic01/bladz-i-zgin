@@ -160,6 +160,14 @@ describe("the story path (prolog → last built area)", () => {
     for (const flag of lastGate.onPass.setFlags) expect(progress.flags.has(flag), flag).toBe(true);
   });
 
+  // Flags a later content round will set. The jail's riot guards wait on a3-escape-riot, which Round 7's escape
+  // choice sets. Remove an entry once its round lands (the next test fails as a reminder).
+  const awaited = new Set(["a3-escape-riot"]);
+
+  it("only excuses awaited flags that are still unset", () => {
+    expect([...awaited].filter((flag) => progress.flags.has(flag))).toEqual([]);
+  });
+
   it("never waits on a flag that nothing sets", () => {
     const needed = [
       ...storyQuests.flatMap((quest) => quest.requires.flags),
@@ -170,7 +178,7 @@ describe("the story path (prolog → last built area)", () => {
         objectsOf(mapKey).flatMap((object) => [object.props.afterFlag, object.type === "exit" ? object.props.challengeRequires : undefined]),
       ),
     ].filter((flag): flag is string => Boolean(flag));
-    const unset = [...new Set(needed)].filter((flag) => !progress.flags.has(flag));
+    const unset = [...new Set(needed)].filter((flag) => !progress.flags.has(flag) && !awaited.has(flag));
     expect(unset).toEqual([]);
   });
 

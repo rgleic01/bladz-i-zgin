@@ -2,7 +2,7 @@ import type { DeepReadonly } from "../state/GameStore";
 import { gainXp } from "../progression/stats";
 import { perkEffects } from "../progression/perks";
 import type { SaveData } from "../state/save";
-import { joinParty } from "../party/campfire";
+import { joinParty, leaveParty } from "../party/campfire";
 import { confiscate, returnConfiscated } from "../progression/confiscation";
 import { buybackItems } from "../side/content";
 import { rngFor, runSeed } from "../side/run";
@@ -206,6 +206,11 @@ export function figuresOn(state: State, map: string): Array<{ questId: string; f
   return activeQuests(state).flatMap(({ quest, step }) => (step.figure && step.figure.map === map ? [{ questId: quest.id, figure: step.figure }] : []));
 }
 
+/** Whether the NPC is on the map at all now (`visibleWhen`). */
+export function npcVisible(state: State, npc: Npc): boolean {
+  return !npc.visibleWhen || whenMatches(state, npc.visibleWhen);
+}
+
 /** Where an NPC stands now: its first matching `positions` entry on this map, else undefined (its map object). */
 export function npcPosition(state: State, npc: Npc, map: string): Spot | undefined {
   return npc.positions?.find((position) => position.map === map && whenMatches(state, position.when));
@@ -291,6 +296,7 @@ function completeQuest(draft: SaveData, quest: Quest): QuestCompletion {
   const items = quest.rewards.items ?? [];
   for (const { item, count } of items) giveItem(draft, item, count);
   for (const flag of quest.onComplete?.setFlags ?? []) draft.flags[flag] = true;
+  for (const id of quest.onComplete?.leaveParty ?? []) leaveParty(draft, id);
   for (const id of quest.onComplete?.joinParty ?? []) joinParty(draft, id);
   // The arrest quest pays no reward (validated); the purse goes with everything else.
   const arrested = quest.onComplete?.arrest ? confiscate(draft, buybackItems()) : undefined;

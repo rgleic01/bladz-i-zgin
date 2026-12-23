@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buyBack } from "../progression/confiscation";
 import { newSave, type SaveData } from "../state/save";
 import { npcById, questById } from "./content";
-import { activeQuests, choose, figuresOn, finishStep, goneScenery, npcAction, npcPosition, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
+import { activeQuests, choose, figuresOn, finishStep, goneScenery, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
 
 const q = (id: string) => questById.get(id)!;
 /** Reward amounts come from content, so rebalancing grosze doesn't break these tests. */
@@ -242,5 +242,29 @@ describe("the arrest and the heist (onComplete arrest / returnGear)", () => {
       quest.onComplete = saved;
       quest.rewards = savedRewards;
     }
+  });
+});
+
+describe("Area 3: Kasia and Jan around the arrest", () => {
+  it("shows Kasia only once the cure is bought (a3-q3 on), then moves her to the inn", () => {
+    const save = fresh();
+    const kasia = npcById.get("a3-kasia")!;
+    expect(npcVisible(save, kasia)).toBe(false);
+    save.flags["a3-cure-bought"] = true;
+    expect(npcVisible(save, kasia)).toBe(true);
+    expect(npcPosition(save, kasia, "miasteczko")).toBeUndefined();
+    save.quests["a3-q3"] = { status: "done" };
+    expect(npcPosition(save, kasia, "miasteczko")).toMatchObject({ x: 6, y: 23 });
+  });
+
+  it("leaves Jan with Kasia at the arrest", () => {
+    const save = fresh();
+    save.party.members = ["jan"];
+    for (const id of ["a3-q1", "a3-q2", "a3-q3", "a3-q4"]) save.quests[id] = { status: "done" };
+    startQuest(save, "a3-q5");
+    let done = finishStep(save, "a3-q5");
+    for (let i = 0; i < 10 && !done; i += 1) done = finishStep(save, "a3-q5");
+    expect(done?.arrested).toBeDefined();
+    expect(save.party.members).toEqual([]);
   });
 });

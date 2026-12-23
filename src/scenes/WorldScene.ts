@@ -91,6 +91,8 @@ export class WorldScene extends Phaser.Scene {
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
   private npcs: MapObject[] = [];
+  /** Content NPCs' sprites: where they stand now (`positions`) and whether they're there (`visibleWhen`). */
+  private npcSprites = new Map<string, Phaser.GameObjects.Sprite>();
   private shrines: MapObject[] = [];
   private side?: SideDirector;
   private quests?: QuestDirector;
@@ -152,6 +154,7 @@ export class WorldScene extends Phaser.Scene {
     // NPCs with content (content/area1/npcs.json) get their sprite; others (test NPCs) a debug marker.
     useNearestFilter(this, [...npcSheets(), ...sideSheets(), ...companionSheets()]);
     const npcSprites = new Map<string, Phaser.GameObjects.Sprite>();
+    this.npcSprites = npcSprites;
     for (const object of this.npcs) {
       const npc = npcById.get(String(object.properties.npc ?? object.name));
       if (!npc) continue;
@@ -631,19 +634,21 @@ export class WorldScene extends Phaser.Scene {
       this.rest(shrine);
       return;
     }
-    const npc = this.npcs.find(
-      (candidate) =>
-        Phaser.Math.Distance.Between(
-          player.x,
-          player.y,
-          candidate.x + Math.max(candidate.width, 16) / 2,
-          candidate.y + Math.max(candidate.height, 16) / 2,
-        ) <= INTERACT_RANGE,
-    );
+    // A content NPC is where its sprite is (it may have moved: `positions`) and only if shown (`visibleWhen`).
+    const npcCentre = (candidate: MapObject): { x: number; y: number } | undefined => {
+      const sprite = this.npcSprites.get(String(candidate.properties.npc ?? candidate.name));
+      if (sprite) return sprite.visible ? { x: sprite.x, y: sprite.y } : undefined;
+      return { x: candidate.x + Math.max(candidate.width, 16) / 2, y: candidate.y + Math.max(candidate.height, 16) / 2 };
+    };
+    const npc = this.npcs.find((candidate) => {
+      const centre = npcCentre(candidate);
+      return centre !== undefined && fromPlayer(centre.x, centre.y) <= INTERACT_RANGE;
+    });
     player.setVelocity(0, 0);
     // An active quest spot at least as near as the NPC wins (Rob, 2026-12-18: the horseshoe on the anvil at (6,18)
     // couldn't be taken, because the blacksmith beside it always answered first).
-    const npcDistance = npc ? fromPlayer(npc.x + Math.max(npc.width, 16) / 2, npc.y + Math.max(npc.height, 16) / 2) : Infinity;
+    const npcCentreNow = npc && npcCentre(npc);
+    const npcDistance = npcCentreNow ? fromPlayer(npcCentreNow.x, npcCentreNow.y) : Infinity;
     if (spot && spotDistance <= npcDistance) {
       this.quests?.interactAt(feet.x, feet.y);
       return;
