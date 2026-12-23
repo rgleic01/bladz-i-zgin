@@ -1119,6 +1119,11 @@
           "voice": "creature",
           "text": "Twój miecz? Był twój. Straż sprzedała mi go za grosze. Teraz jest mój, ale mogę ci go odsprzedać.",
           "en": "Your sword? It was yours. The guards sold it to me for a pittance. Now it's mine, but I can sell it back to you."
+        },
+        {
+          "voice": "creature",
+          "text": "Zarządca? Ha! Zarządca liczy słoje i myśli, że coś wie. A ja byłem przy tym, jak podpisywano pierwszą umowę. Atrament jeszcze nie wysechł, a już było po wszystkim.",
+          "en": "The steward? Ha! The steward counts jars and thinks he knows something. But I was there when the first contract was signed. The ink hadn't dried yet, and it was all over."
         }
       ],
       "rounds": [
