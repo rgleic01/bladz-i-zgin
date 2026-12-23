@@ -613,12 +613,12 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
                                         O
       hh   b   u            O
       {-} t                     B    B
-      hhh h   O             Y
+       hh h   O             Y
            O                    b  ht   "
      L    OO     O   uu         L    n  v
 
-   "  LL         nj  tL u   OO      L   v
-          O                          u
+   "             nj  tL u   OO      L   v
+        LLO                          u
 
 
 
@@ -629,6 +629,17 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         # Area 3 gate „Próba targu” (content/area3/gate.json), once the Wilkołak is beaten.
         ("exit", "to-wybrzeze", 43, 15, 1, 2, {"target": "wybrzeze", "locked": "true", "unlockFlag": "a3-gate-passed",
                                                "challenge": "gate:a3-gate", "challengeRequires": "a3-wilkolak-defeated"}),
+        # Area 3 people (round 6, content/area3/npcs.json _notes).
+        ("npc", "a3-herold", 19, 14, 1, 1, {"npc": "a3-herold"}),             # the crier on the square
+        ("npc", "a3-kramarka", 16, 20, 1, 1, {"npc": "a3-kramarka"}),         # south-west stall (the cure)
+        ("npc", "a3-kupiec", 25, 10, 1, 1, {"npc": "a3-kupiec"}),             # behind the north-east stall (shop)
+        ("npc", "a3-skarbnik", 23, 6, 1, 1, {"npc": "a3-skarbnik"}),          # below the town strongbox (bank)
+        ("npc", "a3-mistrz-cechu", 7, 7, 1, 1, {"npc": "a3-mistrz-cechu"}),   # guild hall, by the table
+        ("npc", "a3-pisarz", 9, 22, 1, 1, {"npc": "a3-pisarz"}),              # inn, east of the long table
+        ("npc", "a3-karczmarz", 10, 24, 1, 1, {"npc": "a3-karczmarz"}),       # inn, by the barrel
+        ("npc", "a3-proboszcz", 32, 9, 1, 1, {"npc": "a3-proboszcz"}),        # church, inside the door
+        ("npc", "a3-kasia", 20, 12, 1, 1, {"npc": "a3-kasia"}),               # by the well (visibleWhen a3-q3); later the inn (positions)
+        ("npc", "a3-straznik", 22, 20, 1, 1, {"npc": "a3-straznik"}),         # south edge of the square
         ("shrine", "kapliczka", 29, 13, 1, 1, {}),        # in front of the cross (29,12)
         # Speaking creatures: 1 slot for the town's 2 (skrzat, uboze). Boruta (a haggle) has his own fixed spot.
         ("creature", "zaulek", 39, 22, 1, 1, {}),           # the alley behind the houses

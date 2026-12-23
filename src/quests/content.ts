@@ -88,11 +88,12 @@ export type Quest = {
   rewards: Rewards;
   perfectBonus?: { money?: number; xp?: number };
   /**
-   * joinParty: companions who join the hero (content/companions.json ids).
+   * joinParty: companions who join the hero (content/companions.json ids). leaveParty: companions who stay behind
+   * (Jan waits at the inn with Kasia while the hero is in the jail; a later quest's joinParty brings him back).
    * arrest: the town guard takes everything carried (src/progression/confiscation.ts) and the player wakes
    * at `entry` (an object name) on `map` (the Area 3 jail). returnGear: the evidence-room heist gives it back.
    */
-  onComplete?: { setFlags?: string[]; startQuests?: string[]; joinParty?: string[]; arrest?: { map: string; entry: string }; returnGear?: boolean };
+  onComplete?: { setFlags?: string[]; startQuests?: string[]; joinParty?: string[]; leaveParty?: string[]; arrest?: { map: string; entry: string }; returnGear?: boolean };
   /** Walking into this area starts the quest, if it is available. */
   startsOn?: Spot;
   /** Prop tiles that are gone once the named step is finished (the Wodnik's pots). */
@@ -122,6 +123,8 @@ export type Npc = {
   states: NpcState[];
   /** Where the NPC stands instead of its map object while `when` holds (first match). */
   positions?: Array<Spot & { when: NpcWhen }>;
+  /** Only on the map while this holds (Kasia from a3-q3 on). Absent: always there. */
+  visibleWhen?: NpcWhen;
 };
 
 type NpcsFile = { voices: Record<string, string>; npcs: Npc[] };
@@ -203,6 +206,7 @@ export function validateQuestContent(
       }
     }
     for (const position of npc.positions ?? []) checkSpot(position, `${where} position`);
+    if (npc.visibleWhen?.quest && !questIds.has(npc.visibleWhen.quest)) problems.push(`${where}: visibleWhen refers to unknown quest "${npc.visibleWhen.quest}"`);
     for (const key of ["shop", "school", "bank"] as const) {
       const lines = (npc as unknown as Record<string, Record<string, VoicedLine | string> | undefined>)[key];
       for (const line of Object.values(lines ?? {})) if (typeof line === "object") checkLine(line, `${where} ${key}`);
