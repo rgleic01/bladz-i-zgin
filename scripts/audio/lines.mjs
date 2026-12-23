@@ -7,6 +7,9 @@ import { join, relative } from "node:path";
 /** Bump to regenerate every file (e.g. after changing how audio is requested). */
 export const AUDIO_FORMAT = 1;
 
+/** How much faster a line marked `"pace": "fast"` is spoken (Area 4: the port, the smugglers, Sroka at speed). */
+export const FAST_PACE = 1.2;
+
 /** Folders under /content that hold no voiced lines. */
 const SKIP_DIRS = new Set(["maps"]);
 
@@ -25,7 +28,7 @@ function walk(value, found, source) {
   } else if (value && typeof value === "object") {
     // Placeholders ("TODO_PL") in content skeletons are not voiced.
     if (typeof value.voice === "string" && typeof value.text === "string" && value.text.trim() && !value.text.includes("TODO_PL")) {
-      found.push({ voice: value.voice, text: value.text, source });
+      found.push({ voice: value.voice, text: value.text, source, fast: value.pace === "fast" });
     }
     for (const [key, child] of Object.entries(value)) if (!key.startsWith("_")) walk(child, found, source);
   }
@@ -45,8 +48,10 @@ export function collectLines(contentDir) {
   const byKey = new Map();
   for (const line of found) {
     const key = lineKey(line.voice, line.text);
-    const entry = byKey.get(key) ?? { key, voice: line.voice, text: line.text, sources: [] };
+    const entry = byKey.get(key) ?? { key, voice: line.voice, text: line.text, sources: [], fast: false };
     if (!entry.sources.includes(line.source)) entry.sources.push(line.source);
+    // The game finds a recording by voice and text, so one line has one pace: fast if any copy says so.
+    entry.fast ||= line.fast;
     byKey.set(key, entry);
   }
   return [...byKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
@@ -58,6 +63,7 @@ export function collectLines(contentDir) {
  * generated again under a new name; the old file becomes unused and is removed.
  */
 export function audioFileName(line, voiceSettings, spoken = line.text) {
+  voiceSettings = lineSettings(line, voiceSettings);
   // What is said joins the hash only when it differs from the text, so other lines keep their files.
   const said = spoken === line.text ? [] : [spoken];
   const hash = createHash("sha256").update(JSON.stringify([AUDIO_FORMAT, voiceSettings, line.text, ...said])).digest("hex");
@@ -80,4 +86,10 @@ export function speechInput(spoken, voiceName) {
   const ms = { "": 600, " short": 300, " long": 1200 };
   const escaped = spoken.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return { ssml: `<speak>${escaped.replace(/\[pause( short| long)?\]/g, (_, size = "") => `<break time="${ms[size]}ms"/>`)}</speak>` };
+}
+
+/** The voice settings a line is rendered with: a fast line speaks FAST_PACE times quicker. */
+export function lineSettings(line, voiceSettings) {
+  if (!line.fast) return voiceSettings;
+  return { ...voiceSettings, speakingRate: Math.round((voiceSettings.speakingRate ?? 1) * FAST_PACE * 100) / 100 };
 }

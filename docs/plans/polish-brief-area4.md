@@ -79,9 +79,9 @@ Read first:
 Each of these lemmas must appear in at least one Area 4 glossary with `base` **exactly** as written:
 **pisać / napisać, podróż, umowa.**
 
-### New: `"pace": "fast"` on a listening line (code comes with Round 3)
+### New: `"pace": "fast"` on a listening line (built 2026-12-23: scripts/audio/lines.mjs, 1.2×)
 Any listening line can carry `"pace": "fast"`: Claude Code renders it about 20% faster (the slow-replay button still
-works). Use it for the port, the smugglers, Sroka at speed, the crowd on the quay; **not** for the scribe or officials.
+works; it applies to any voiced line, so creature, gate and quest lines can use it too). Use it for the port, the smugglers, Sroka at speed, the crowd on the quay; **not** for the scribe or officials.
 Fast lines should be natural connected speech (*dzie idziesz? / gdzie idziesz?* is too far; but *no to co, idziemy?*,
 *weź no*, *a bo ja wiem*), always correct Polish in writing. Give each fast item a `keyPhrase` the explanation quotes.
 
@@ -105,8 +105,7 @@ every Sroka line from now on.
 
 ### Round 2–4: the listening bank (≈170 items in 3 files: `content/area4/listening/a.json`, `b.json`, `c.json`)
 - All existing formats (incl. `crier` for the port's crier and `number` for prices and tides) at B2; **about a third
-  of the items fast** (`pace`), from Round 3 on (Round 2 can include a few, marked; they render at normal speed until
-  the code lands).
+  of the items fast** (`pace`).
 - Topics: the port, the counting house, customs, ships and weather, fishing, amber, smuggling, the lighthouse, the
   mist arriving by sea, the jars. Seeds for later rounds are welcome (as in Area 3's bank C notes).
 - **Register items:** some `who` / `tone` items hinge on Pan/Pani vs *ty* (who is speaking to whom, how formal, why).

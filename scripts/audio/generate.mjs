@@ -10,7 +10,7 @@
 //   npm run audio -- --sample "Tekst"  render one text in every game voice to audio-samples/
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { audioFileName, AUDIO_FORMAT, collectLines, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, AUDIO_FORMAT, collectLines, lineSettings, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const outDir = join(root, "public", "audio");
@@ -123,7 +123,7 @@ async function main() {
 
   let done = 0;
   await pool(toMake, CONCURRENCY, async (line) => {
-    writeFileSync(join(outDir, line.file), await synthesize(line.spoken, config.voices[line.voice], config.languageCode));
+    writeFileSync(join(outDir, line.file), await synthesize(line.spoken, lineSettings(line, config.voices[line.voice]), config.languageCode));
     done += 1;
     if (done % 25 === 0 || done === toMake.length) console.log(`  ${done}/${toMake.length}`);
   });

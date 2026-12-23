@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { audioFileName, collectLines, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, collectLines, FAST_PACE, lineSettings, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const lines = collectLines(join(root, "content"));
@@ -23,6 +23,14 @@ describe("voiced lines", () => {
   it("uses only voices that content/voices.json defines", () => {
     const unknown = [...new Set(lines.map((line) => line.voice))].filter((voice) => !voices[voice]);
     expect(unknown).toEqual([]);
+  });
+
+  it("renders a fast line quicker, under its own file name, and leaves other lines alone", () => {
+    const settings = { name: "x", speakingRate: 1.05 };
+    const line = { voice: "man", text: "No to co, idziemy?" };
+    expect(lineSettings(line, settings)).toBe(settings);
+    expect(lineSettings({ ...line, fast: true }, settings).speakingRate).toBeCloseTo(1.05 * FAST_PACE, 2);
+    expect(audioFileName({ ...line, fast: true }, settings)).not.toBe(audioFileName(line, settings));
   });
 
   it("names files by text and voice settings", () => {

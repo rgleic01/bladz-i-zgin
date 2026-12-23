@@ -58,6 +58,11 @@ Code to build, in order (each before the round that needs it):
       Retuned: Strażnik miejski 100 HP/att 9 (fists + Sroka 0.935, alone 0); Wilkołak 260 HP/att 11 for the trio
       (L6 0.25, L7 0.455, bell 0.69, A3 kit 0.63; Jan only 0: fight him after the jail). 87 lines voiced (1772).
       Open: Sroka has the plain "woman" voice (a voice of her own would help).
+- [x] Area 4 brief written (docs/plans/polish-brief-area4.md, 8 rounds; Powrót + Pamięć II get their own brief
+      after). Code ready for it: `"pace": "fast"` on any voiced line renders at 1.2× (lines.mjs FAST_PACE, own file
+      hash; no existing file changed). Still to build for Area 4: maps (before R6), choice 4 `leaveParty: ["sroka"]`
+      on the sent-away option's quest, the Bursztynowe serce Song power, Smętek + new enemies' numbers.
+- [ ] Round 8 (Area 3 fill-ins) waiting on the content session; prompt given to Rob.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
