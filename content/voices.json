@@ -38,6 +38,7 @@
       "name": "pl-PL-Chirp3-HD-Sulafat",
       "speakingRate": 1.0
     },
+    "sroka": { "name": "pl-PL-Chirp3-HD-Zephyr", "speakingRate": 1.12 },
     "child": {
       "name": "pl-PL-Chirp3-HD-Leda",
       "speakingRate": 1.05

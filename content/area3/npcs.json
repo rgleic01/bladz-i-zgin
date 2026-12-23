@@ -16,7 +16,8 @@
     "woman": "adult female (Łucja; the drowned girl Zuzanna)",
     "child": "child (Tadek; the drowned children in the last pot)",
     "creature": "whispering, unnatural (mist voice)",
-    "crier": "town crier, loud and declaiming (Area 3 herold)"
+    "crier": "town crier, loud and declaiming (Area 3 herold)",
+    "sroka": "young female, quick, sharp street speech (Sroka, Area 3 on)"
   },
   "npcs": [
     {
@@ -799,7 +800,7 @@
         "sheet": "Characters/Humanoid0.png",
         "frame": 102
       },
-      "voice": "woman",
+      "voice": "sroka",
       "map": "loch",
       "role": "A sharp-tongued thief in cell 1, the next cell; a former castle scribe (never said). Meets the stranger through the wall, joins the party in a3-q8 (companion id sroka).",
       "_note": "Cell 1 (x 2–6), NPC object at (6, 12) by the wall; her steps play at the spot (9, 12) in cell 2. visibleWhen: until she joins (a3-sroka-joined). Voice: woman, but faster and younger than Kasia's; a voice of her own would help.",
@@ -823,14 +824,14 @@
       "ambient": [
         {
           "id": "a3-sroka-amb-01",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Co się gapisz? W lochu nie ma nic do oglądania. Chyba że lubisz szczury.",
           "en": "What are you staring at? There's nothing to see in a jail. Unless you like rats.",
           "reviewed": false
         },
         {
           "id": "a3-sroka-amb-02",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Klawisz chrapie jak niedźwiedź. Dobrze. Jak chrapie, to nie liczy.",
           "en": "The screw snores like a bear. Good. When he snores, he doesn't count.",
           "reviewed": false

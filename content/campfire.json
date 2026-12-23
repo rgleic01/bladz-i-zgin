@@ -595,13 +595,13 @@
       "lines": [
         {
           "id": "sroka-01-l1",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Złapali mnie przez głupotę. Frajer z ratusza nosił sakiewkę przywiązaną rzemieniem do pasa. Kto tak robi?",
           "en": "They caught me out of stupidity. Some sucker from the town hall wore his purse tied to his belt with a strap. Who does that?"
         },
         {
           "id": "sroka-01-l2",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Ciągnę, a ona nie puszcza. On się odwraca, ja się uśmiecham, a za mną stoi straż. Pięknie.",
           "en": "I pull, and it won't come. He turns round, I smile, and behind me stand the guards. Lovely."
         }
@@ -627,13 +627,13 @@
       "lines": [
         {
           "id": "sroka-02-l1",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Sroka, bo biorę, co się błyszczy. Tak mnie nazwali na ulicy i tak zostało.",
           "en": "Sroka, because I take what glitters. That's what they called me on the street, and it stuck."
         },
         {
           "id": "sroka-02-l2",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Prawdziwego imienia ci nie powiem. Dziś imiona są drogie. Sam widzisz, co się w tej dolinie z nimi dzieje.",
           "en": "My real name I won't tell you. Names are expensive these days. You can see for yourself what happens to them in this valley."
         }
@@ -659,13 +659,13 @@
       "lines": [
         {
           "id": "sroka-03-l1",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Mam brata. Młodszego. Siedzi w kopalni pod zamkiem, za długi ojca. Ojciec umarł, a dług został.",
           "en": "I've got a brother. Younger. He's down in the mine under the castle, for our father's debts. Father died, but the debt stayed."
         },
         {
           "id": "sroka-03-l2",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Każdy grosz, który zwinę, idzie na niego. Jeszcze trochę i go stamtąd wykupię. Nie śmiej się.",
           "en": "Every grosz I nick goes to him. A bit more and I'll buy him out of there. Don't laugh."
         }
@@ -692,19 +692,19 @@
       "lines": [
         {
           "id": "sroka-04-l1",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Skąd umiem pisać? A co, kradzieje nie mogą znać liter?",
           "en": "How come I can write? What, can't thieves know their letters?"
         },
         {
           "id": "sroka-04-l2",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Dobra, powiem tyle: kiedyś pisałam dla ludzi, którzy płacili za ładne litery. Ładne i nie zawsze prawdziwe.",
           "en": "All right, I'll say this much: I used to write for people who paid for pretty letters. Pretty, and not always true."
         },
         {
           "id": "sroka-04-l3",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Teraz kradnę. Przynajmniej nie muszę kłamać na pergaminie.",
           "en": "Now I steal. At least I don't have to lie on parchment."
         }
@@ -734,19 +734,19 @@
       "lines": [
         {
           "id": "sroka-05-l1",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Pieczęć? To tylko wosk. Kto ma pewną rękę i dobre oko, ten zrobi każdą. Nawet zamkową.",
           "en": "A seal? It's only wax. Anyone with a steady hand and a good eye can make any one. Even the castle's."
         },
         {
           "id": "sroka-05-l2",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Co się tak patrzysz? Ja tylko mówię. Nikomu nic nie zrobiłam. Prawie nikomu.",
           "en": "Why are you staring like that? I'm only saying. I haven't done anything to anyone. Almost anyone."
         },
         {
           "id": "sroka-05-l3",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Śpij już. Jutro długa droga.",
           "en": "Go to sleep. Long road tomorrow."
         }
@@ -773,19 +773,19 @@
       "lines": [
         {
           "id": "sroka-06-l1",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Czasem człowiek robi coś złego dla kogoś, kogo kocha. Wtedy wydaje się, że to nic.",
           "en": "Sometimes a person does something bad for someone they love. At the time it seems like nothing."
         },
         {
           "id": "sroka-06-l2",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Potem nosi to w sobie jak kamień w bucie. Idzie dalej, ale każdy krok boli.",
           "en": "Afterwards they carry it inside like a stone in a shoe. They keep walking, but every step hurts."
         },
         {
           "id": "sroka-06-l3",
-          "voice": "woman",
+          "voice": "sroka",
           "text": "Nie pytaj, o co chodzi. Kiedyś ci powiem. Może. Jak będziesz mnie mniej lubił.",
           "en": "Don't ask what it's about. One day I'll tell you. Maybe. When you like me less."
         }

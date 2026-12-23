@@ -1636,7 +1636,7 @@
           "lines": [
             {
               "id": "a3-q8-01",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Ej, nowy. Słyszysz mnie? Przyłóż ucho do ściany, bo krzyczeć nie będę.",
               "en": "Hey, new boy. Can you hear me? Put your ear to the wall, because I'm not going to shout.",
               "_note": "Sroka: fast, clipped, street speech. The player is at (9, 12), she at (6, 12).",
@@ -1644,7 +1644,7 @@
             },
             {
               "id": "a3-q8-02",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Mów mi Sroka. Bo biorę wszystko, co się błyszczy. Ciebie wzięli za mgłę? Ładnie. Mnie tylko za sakiewkę.",
               "en": "Call me Sroka. Because I take anything that glitters. They took you in for the mist? Nice. Me, only for a purse.",
               "_note": "Her name line: the magpie that steals shiny things (a common folk belief).",
@@ -1652,7 +1652,7 @@
             },
             {
               "id": "a3-q8-03",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Siedzę tu od tygodnia. Znam każdy krok klawisza. Chcesz stąd wyjść? To słuchaj, co gadają na korytarzu.",
               "en": "I've been in here a week. I know every step the screw takes. Want to get out of here? Then listen to what they say in the corridor.",
               "reviewed": false
@@ -1818,7 +1818,7 @@
             },
             {
               "id": "a3-q8-08",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Ani to, ani to. Siedzi za mgłę. Zamknij jadaczkę, bo klawisz usłyszy.",
               "en": "Neither. He's in for the mist. Shut your trap, or the screw'll hear.",
               "reviewed": false
@@ -1832,7 +1832,7 @@
             },
             {
               "id": "a3-q8-10",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Słyszałeś? Jak będziemy wiać, to albo cicho we dwoje, albo cały loch naraz. Pomyśl nad tym.",
               "en": "Did you hear? When we run, it's either quietly, the two of us, or the whole jail at once. Think about it.",
               "reviewed": false
@@ -2170,7 +2170,7 @@
           "lines": [
             {
               "id": "a3-q8-16",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Chłopak z Kruczyna, mówisz… Nieważne. Słuchaj. Mam drut, ukradłam go temu frajerowi z ratusza. Otworzę każdą kratę.",
               "en": "A boy from Kruczyn, you say… Never mind. Listen. I've got a wire, I nicked it off that sucker from the town hall. I can open any grate.",
               "_note": "Her one slip about her brother.",
@@ -2178,21 +2178,21 @@
             },
             {
               "id": "a3-q8-17",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Możemy wyjść po cichu, we dwoje, kiedy Józek pójdzie na kolację. Do rana nikt się nie połapie. Stara pójdzie pod sąd, ale może ją z tego wyciągniesz.",
               "en": "We can slip out quietly, the two of us, when Józek goes to supper. Nobody'll catch on before morning. The old woman will go to trial, but maybe you'll get her out of it.",
               "reviewed": false
             },
             {
               "id": "a3-q8-18",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Albo otworzę wszystkie cele i zrobimy taki raban, że cały ratusz się zatrzęsie. Wyjdą wszyscy, stara też. Tylko potem całe miasto będzie nas nienawidzić.",
               "en": "Or I open every cell and we kick up such a racket that the whole town hall shakes. Everyone gets out, the old woman too. Only then the whole town will hate us.",
               "reviewed": false
             },
             {
               "id": "a3-q8-19",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Wybieraj, przybyszu. I szybko, bo zaraz północ.",
               "en": "Choose, stranger. And quick, because it's nearly midnight.",
               "reviewed": false
@@ -2207,7 +2207,7 @@
               "after": [
                 {
                   "id": "a3-q8-20",
-                  "voice": "woman",
+                  "voice": "sroka",
                   "text": "Rozsądnie. Czekamy, aż Józek pójdzie jeść. Ani słowa.",
                   "en": "Sensible. We wait till Józek goes to eat. Not a word.",
                   "reviewed": false
@@ -2230,7 +2230,7 @@
                 },
                 {
                   "id": "a3-q8-22",
-                  "voice": "woman",
+                  "voice": "sroka",
                   "text": "No to jazda. Ręce masz gołe, więc bij mocno.",
                   "en": "Off we go then. Your hands are bare, so hit hard.",
                   "reviewed": false
@@ -2330,14 +2330,14 @@
           "lines": [
             {
               "id": "a3-q10-01",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Teraz. Józek poszedł jeść. Cicho… jeszcze chwila… Jest.",
               "en": "Now. Józek's gone to eat. Quiet… just a moment… Got it.",
               "reviewed": false
             },
             {
               "id": "a3-q10-02",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Twoje rzeczy trzymają w izbie po lewej, przy schodach. Bierz swoje i nic więcej, bo nas powieszą za dwóch.",
               "en": "They keep your things in the room on the left, by the stairs. Take yours and nothing else, or they'll hang us twice over.",
               "reviewed": false
@@ -2386,14 +2386,14 @@
           "lines": [
             {
               "id": "a3-q10-03",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Na górę i za ratusz. Do rana nikt się nie połapie.",
               "en": "Up the stairs and round behind the town hall. Nobody'll catch on before morning.",
               "reviewed": false
             },
             {
               "id": "a3-q10-04",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "A stara? Sąd w czwartek. Chcesz jej pomóc, to idź i słuchaj, co gadają świadkowie. Ja się w ratuszu nie pokażę, mnie tam każdy pies zna.",
               "en": "And the old woman? The trial's on Thursday. If you want to help her, go and listen to what the witnesses say. I won't show my face in the town hall, every dog there knows me.",
               "reviewed": false
@@ -2499,7 +2499,7 @@
             },
             {
               "id": "a3-q11-03",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Straż idzie! Gołymi rękami, przybyszu, innych nie masz!",
               "en": "The guards are coming! Bare hands, stranger, you haven't got anything else!",
               "reviewed": false
@@ -2548,14 +2548,14 @@
           "lines": [
             {
               "id": "a3-q11-04",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Na górę, szybko! Stara wyszła z innymi, widziałam.",
               "en": "Up the stairs, quick! The old woman got out with the others, I saw.",
               "reviewed": false
             },
             {
               "id": "a3-q11-05",
-              "voice": "woman",
+              "voice": "sroka",
               "text": "Od dziś całe miasto będzie na nas krzywo patrzeć. Trudno. Warto było.",
               "en": "From today the whole town will look at us askance. Too bad. It was worth it.",
               "reviewed": false
