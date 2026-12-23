@@ -85,6 +85,12 @@ Code to build, in order (each before the round that needs it):
 - [x] Brief: bank A's new facts (Agnieszka, the torch signal, Wendt's quiet men, eight jars short, late October)
       added under Round 6; "Round 3 in detail" (bank B, 55 items, ≈18 fast, 2 short fast dictations; amber, the
       smokehouse, weather at sea, the foreign merchants).
+- [x] Gentler difficulty (Rob, 2026-12-23: Area 3 is already a challenge; the top is upper B2 at 1.2×). Ladder now
+      1 B1, 2 B1+, 3 B2− (unchanged), 4 early B2, 5 B2, 6 upper B2 (CLAUDE rules, ROADMAP, WORLD_PLAN §3, §7, Area 4
+      brief, letter note). Fast pace by area in scripts/audio/lines.mjs: 1.1× (A4), 1.15× (A5), 1.2× (A6), capped at
+      rate 1.2 but never below the voice's own (Sroka 1.12 → 1.2 in A6, 1.12×1.1 → 1.2 cap in A4). Bank A: fast pace
+      removed from the 6 difficulty-3 items (14 fast left); 52 lines re-rendered. Bank B brief: 14 fast, no fast
+      dictation, difficulty ≤ bank A. Area 3 content untouched.
 - [ ] Next for Area 4 (code): enemies (Morski upiór, Przemytnik, Stolem, Topielica morska) + Smętek numbers and
       map spots; chests (R5); the port shop and skarbiec NPC (R6); choice 4 `leaveParty`; the amber heart's Song power.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed

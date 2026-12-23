@@ -16,7 +16,7 @@ quests and open-world activities, and the language work is what makes you strong
 4. **Enemies are visible** in the world and can be avoided. No random encounters.
 5. **Gated areas:** to leave an area you must beat its boss AND pass a language challenge
    that reviews that area's vocabulary and grammar.
-6. **Difficulty rises area by area,** from B1 in the first village to lower C1 at the castle.
+6. **Difficulty rises area by area,** from B1 in the first village to upper B2 at the castle, gently after Area 3 (Rob, 2026-12-23: the final level is upper B2, fast speech at most 1.2×).
 7. **Tone:** grim Slavic folk horror, medieval Poland. Atmospheric, not gory.
 8. **Content is data:** areas, quests, enemies, items and language tasks live in JSON in
    `/content`. Code never hard-codes Polish text.
@@ -169,16 +169,16 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
 - [ ] All LLM output is checked against a JSON schema; bad output is discarded
 
 ## Phase 5: The world (one area at a time, repeating the Phase 1 pattern)
-The full plan for every area (story arc and clue trail, monster roster per biome, B1 → lower C1, music and look): `docs/WORLD_PLAN.md`.
+The full plan for every area (story arc and clue trail, monster roster per biome, B1 → upper B2, music and look): `docs/WORLD_PLAN.md`.
 
 | # | Area | Biome | Level | New language tasks introduced |
 |---|------|-------|-------|-------------------------------|
 | 1 | Wieś i Puszcza | village, forest | B1 | dialogue comprehension, spoken directions, notices |
 | 2 | Bagna | swamp | B1+ | **dictation** (type what you hear), overheard conversations |
 | 3 | Gościniec i Miasteczko | fields, market town | B2− | town crier (numbers, dates, prices), haggling, verbs of motion |
-| 4 | Wybrzeże | Baltic coast, Hanseatic port | B2 | fast/connected speech, letters and contracts, aspect choices |
-| 5 | Góry | Tatra mountains | B2+ | dialect and colloquial speech, case-based "inscriptions" at the forge |
-| 6 | Zamek | castle | lower C1 | court intrigue: irony and implication, NPC interrogation, final review |
+| 4 | Wybrzeże | Baltic coast, Hanseatic port | early B2 | fast/connected speech (1.1×), letters and contracts, aspect choices |
+| 5 | Góry | Tatra mountains | B2 | dialect and colloquial speech, case-based "inscriptions" at the forge |
+| 6 | Zamek | castle | upper B2 | court intrigue: irony and implication, NPC interrogation, final review |
 
 Each area: 1 tileset theme, 3–4 enemies + boss, 6–10 quests (main story quests fixed, fetch/task quests
 with variants), a shop tier, a gate challenge, a listening bank, speaking creatures (3 new + 2–3 returning),

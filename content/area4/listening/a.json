@@ -3,6 +3,7 @@
   "_notes": [
     "Area 4 listening bank A (B2), 60 items: 6 gist, 6 detail, 5 heard, 5 response, 4 gap, 4 notSaid, 6 who, 5 tone, 4 sequence, 4 dictation, 5 crier, 6 number. Difficulty 12 × 1, 30 × 2, 18 × 3. 18 overheard items (2–3 voices).",
     "Fast (`pace: \"fast\"`, 20 items): gist-002, gist-004, detail-003, detail-006, heard-003, heard-005, response-003, response-005, gap-003, notSaid-002, notSaid-004, who-002, who-005, who-006, tone-003, tone-005, sequence-002, number-001, number-002, number-005. The first 10 fast items keep English questions and options (marked in `_note`): gist-002, detail-003, detail-006, notSaid-002, who-002, who-005, tone-003, sequence-002, number-002, number-005. The other fast items are in Polish. No fast dictation.",
+    "Gentler gradient (Rob, 2026-12-23): fast lines are 1.1× in Area 4, and the fast pace was taken off the six difficulty-3 items (gist-004, detail-006, notSaid-004, who-006, tone-005, number-005), so a fast item is never also among the hardest. 14 fast items remain.",
     "Answer language: Polish by default, a level below the lines (`lang: pl`), crier included. English: the first 10 fast items and all number items.",
     "Register (Pan/Pani vs ty): who-002 (a fisherman asks to drop the „pan”), who-003 (servant: she says „pan”, he says ty), who-004 (the skipper switches to ty), who-006 (the bought officer drops the courtesy so nobody knows they're acquainted), tone-002 (polite on purpose, losing patience), tone-003 (Sroka mocks „szanowna pani”); also response-002, response-004 and dictation-004.",
     "Reported speech: gist-004, detail-001, detail-004 (what the harbour master did and did not say), detail-005, sequence-003 (kazał + infinitive), number-006; detail-003 retells a sale.",
@@ -184,20 +185,17 @@
         {
           "voice": "man",
           "text": "Słuchaj, jutro nie da rady. Wieczorny celnik ma wolne, przyjdzie ten nowy, młody, a ten jeszcze nic nie wziął.",
-          "en": "Listen, tomorrow's no good. The evening customs officer has the day off, the new young one's coming, and he hasn't taken anything yet.",
-          "pace": "fast"
+          "en": "Listen, tomorrow's no good. The evening customs officer has the day off, the new young one's coming, and he hasn't taken anything yet."
         },
         {
           "voice": "man-gruff",
           "text": "To co, czekamy do piątku?",
-          "en": "So what, we wait till Friday?",
-          "pace": "fast"
+          "en": "So what, we wait till Friday?"
         },
         {
           "voice": "man",
           "text": "No a co mamy robić? W piątek stary wraca. Szczupak mówi, że do piątku słoje poleżą w wędzarni u Gertrudy.",
-          "en": "Well, what else can we do? On Friday the old one's back. Szczupak says the jars can stay at Gertruda's smokehouse till Friday.",
-          "pace": "fast"
+          "en": "Well, what else can we do? On Friday the old one's back. Szczupak says the jars can stay at Gertruda's smokehouse till Friday."
         }
       ],
       "question": "O czym rozmawiają mężczyźni?",
@@ -620,20 +618,17 @@
         {
           "voice": "man-gruff",
           "text": "Znak taki: na wydmie trzy razy machną pochodnią, potem chwila przerwy, i jeszcze raz. Dopiero wtedy wypływacie.",
-          "en": "The signal's this: on the dune they'll wave a torch three times, then a short pause, and once more. Only then do you sail.",
-          "pace": "fast"
+          "en": "The signal's this: on the dune they'll wave a torch three times, then a short pause, and once more. Only then do you sail."
         },
         {
           "voice": "man",
           "text": "A jak będzie mgła i nic nie zobaczymy?",
-          "en": "And what if there's mist and we can't see anything?",
-          "pace": "fast"
+          "en": "And what if there's mist and we can't see anything?"
         },
         {
           "voice": "man-gruff",
           "text": "To czekacie do następnej nocy. Nikt nie płynie na ślepo, zrozumiano?",
-          "en": "Then you wait till the next night. Nobody sails blind, understood?",
-          "pace": "fast"
+          "en": "Then you wait till the next night. Nobody sails blind, understood?"
         }
       ],
       "question": "What must they do if there's mist?",
@@ -1403,14 +1398,12 @@
         {
           "voice": "man",
           "text": "Mówię ci, ten pisarz z kantoru wszystko spisuje. Kto przypłynął, co przywiózł, ile zapłacił, nawet kto z kim pił w tawernie.",
-          "en": "I'm telling you, that scribe from the counting house writes everything down. Who came in, what they brought, how much they paid, even who drank with whom in the tavern.",
-          "pace": "fast"
+          "en": "I'm telling you, that scribe from the counting house writes everything down. Who came in, what they brought, how much they paid, even who drank with whom in the tavern."
         },
         {
           "voice": "sroka",
           "text": "No to pięknie. Czyli wie też, kto mu płaci za to pisanie. Ciekawe, czy to też spisał.",
-          "en": "Well, lovely. So he also knows who pays him for all that writing. I wonder if he wrote that down too.",
-          "pace": "fast"
+          "en": "Well, lovely. So he also knows who pays him for all that writing. I wonder if he wrote that down too."
         }
       ],
       "options": [
@@ -1723,14 +1716,12 @@
         {
           "voice": "man",
           "text": "Panie celniku, ja tylko pytam, czy pan ma dziś służbę wieczorem, bo…",
-          "en": "Officer, sir, I'm only asking whether you're on duty this evening, because…",
-          "pace": "fast"
+          "en": "Officer, sir, I'm only asking whether you're on duty this evening, because…"
         },
         {
           "voice": "man-gruff",
           "text": "Ciszej, głupku! Tu ludzie słuchają. Chcesz, żeby cały port wiedział, że się znamy?",
-          "en": "Quiet, you idiot! People are listening here. Do you want the whole port to know we know each other?",
-          "pace": "fast"
+          "en": "Quiet, you idiot! People are listening here. Do you want the whole port to know we know each other?"
         }
       ],
       "question": "Kim jest drugi mężczyzna i dlaczego mówi tak niegrzecznie?",
@@ -1973,14 +1964,12 @@
         {
           "voice": "man-gruff",
           "text": "Jeszcze raz mi powiesz, że Rudy się spóźni, a dostaniesz w zęby. Rozumiesz?",
-          "en": "Tell me one more time that Rudy's going to be late, and you'll get it in the teeth. Understand?",
-          "pace": "fast"
+          "en": "Tell me one more time that Rudy's going to be late, and you'll get it in the teeth. Understand?"
         },
         {
           "voice": "man",
           "text": "Spokojnie, spokojnie, ja tylko mówię, co słyszałem…",
-          "en": "Easy, easy, I'm only saying what I heard…",
-          "pace": "fast"
+          "en": "Easy, easy, I'm only saying what I heard…"
         }
       ],
       "question": "Jak mówi drugi mężczyzna?",
@@ -2806,26 +2795,22 @@
         {
           "voice": "man",
           "text": "Za ten bursztyn? Dam piętnaście.",
-          "en": "For that amber? I'll give fifteen.",
-          "pace": "fast"
+          "en": "For that amber? I'll give fifteen."
         },
         {
           "voice": "woman",
           "text": "Piętnaście? Weź no, za taki kawał w Lubece biorą trzydzieści. Niech będzie dwadzieścia pięć.",
-          "en": "Fifteen? Come on, in Lübeck they take thirty for a piece like that. Let's say twenty-five.",
-          "pace": "fast"
+          "en": "Fifteen? Come on, in Lübeck they take thirty for a piece like that. Let's say twenty-five."
         },
         {
           "voice": "man",
           "text": "Dwadzieścia i ani grosza więcej.",
-          "en": "Twenty and not a grosz more.",
-          "pace": "fast"
+          "en": "Twenty and not a grosz more."
         },
         {
           "voice": "woman",
           "text": "No dobra, niech ci będzie, dwadzieścia dwa i bierzesz.",
-          "en": "Oh, all right, have it your way, twenty-two and it's yours.",
-          "pace": "fast"
+          "en": "Oh, all right, have it your way, twenty-two and it's yours."
         }
       ],
       "question": "What price does the woman name last?",

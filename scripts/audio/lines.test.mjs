@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { audioFileName, collectLines, FAST_PACE, lineSettings, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, collectLines, FAST_PACE, fastPaceFor, lineSettings, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const lines = collectLines(join(root, "content"));
@@ -29,8 +29,19 @@ describe("voiced lines", () => {
     const settings = { name: "x", speakingRate: 1.05 };
     const line = { voice: "man", text: "No to co, idziemy?" };
     expect(lineSettings(line, settings)).toBe(settings);
-    expect(lineSettings({ ...line, fast: true }, settings).speakingRate).toBeCloseTo(1.05 * FAST_PACE, 2);
-    expect(audioFileName({ ...line, fast: true }, settings)).not.toBe(audioFileName(line, settings));
+    expect(lineSettings({ ...line, fast: FAST_PACE[4] }, settings).speakingRate).toBeCloseTo(1.05 * FAST_PACE[4], 2);
+    expect(audioFileName({ ...line, fast: FAST_PACE[4] }, settings)).not.toBe(audioFileName(line, settings));
+  });
+
+  it("speeds fast lines up gently by area, never past 1.2 and never below the voice's own rate", () => {
+    expect(fastPaceFor("area4/listening/a.json")).toBe(1.1);
+    expect(fastPaceFor("area5/gate.json")).toBe(1.15);
+    expect(fastPaceFor("area6/quests.json")).toBe(1.2);
+    expect(fastPaceFor("battle.json")).toBe(1.1);
+    const line = { voice: "sroka", text: "Weź nie żartuj.", fast: 1.2 };
+    expect(lineSettings(line, { speakingRate: 1.12 }).speakingRate).toBe(1.2);
+    expect(lineSettings(line, { speakingRate: 1.25 }).speakingRate).toBe(1.25);
+    expect(lineSettings({ ...line, fast: 1.1 }, { speakingRate: 0.9 }).speakingRate).toBe(0.99);
   });
 
   it("names files by text and voice settings", () => {

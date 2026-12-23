@@ -1,4 +1,4 @@
-# Brief: Area 4 „Wybrzeże” (the coast), B2
+# Brief: Area 4 „Wybrzeże” (the coast), early B2
 
 For the Polish content session. Like Area 3, Area 4 comes in **rounds**. For each round: write the files it names
 straight into the repo, run `npm run check`, push a branch `content/area4-<round>` (e.g. `content/area4-r1`) and open a
@@ -62,25 +62,29 @@ Read first:
 
 ---
 
-## Language: B2 (WORLD_PLAN §7)
+## Language: early B2 (WORLD_PLAN §7)
+**A gentle step from Area 3 (Rob, 2026-12-23).** Area 3 is already a challenge, and the whole game now tops out at
+upper B2 in Area 6, so Area 4 is *early* B2: Area 3's difficulty with Area 4's new grammar and a little speed, not a
+jump. Keep sentences a touch shorter than you would for full B2, one new difficulty per item (fast **or** a hard
+grammar point **or** an inference, rarely all three), and glossaries generous.
 - **Grammar in focus:** **aspect in context** (which verb form the story needs: *przychodził / przyszedł*, *pisał /
   napisał*), the **Pan/Pani register** (formal address: *Czy pan zechce…*, *Proszę pani…*, *Państwo pozwolą…*),
-  **participles** (*płynący statek, zapieczętowany list, zapomniane imię, pisząc…*), **reported speech** (*Powiedział,
+  **participles**, for recognition only (*płynący statek, zapieczętowany list, zapomniane imię*; no question turns on an adverbial *pisząc…*), **reported speech** (*Powiedział,
   że…*, *Zapytała, czy…*, *Kazał, żeby…*).
-- **Listening style:** fast, with elisions in the port and in Sroka's lines (new `pace`, below); the scribe and the
+- **Listening style:** a little faster (1.1×), with light elisions, in the port and in Sroka's lines (new `pace`, below); the scribe and the
   officials are formal and slower.
 - **Answer language ramp:** Polish questions and options **by default** (`"lang": "pl"`), worded a level below the
   lines. English (`"lang": "en"`) only for the first items of a new format (`pace: "fast"`: the first ~10 fast items)
   and for the hardest difficulty-3 items if Polish options would give the answer away. Mark which in `_note`.
-- **Readings:** 250–400 words (notes and notices shorter): contracts, ship logs, letters, customs notices, the
+- **Readings:** 250–350 words (notes and notices shorter): contracts, ship logs, letters, customs notices, the
   lighthouse keeper's log. Formal and legal register welcome; glossary generous.
 
 ### Words Area 4 must teach (the letter)
 Each of these lemmas must appear in at least one Area 4 glossary with `base` **exactly** as written:
 **pisać / napisać, podróż, umowa.**
 
-### New: `"pace": "fast"` on a listening line (built 2026-12-23: scripts/audio/lines.mjs, 1.2×)
-Any listening line can carry `"pace": "fast"`: Claude Code renders it about 20% faster (the slow-replay button still
+### New: `"pace": "fast"` on a listening line (built 2026-12-23: scripts/audio/lines.mjs; 1.1× in Area 4, 1.15× in Area 5, 1.2× in Area 6, never above 1.2)
+Any listening line can carry `"pace": "fast"`: Claude Code renders it about 10% faster in Area 4 (the slow-replay button still
 works; it applies to any voiced line, so creature, gate and quest lines can use it too). Use it for the port, the smugglers, Sroka at speed, the crowd on the quay; **not** for the scribe or officials.
 Fast lines should be natural connected speech (*dzie idziesz? / gdzie idziesz?* is too far; but *no to co, idziemy?*,
 *weź no*, *a bo ja wiem*), always correct Polish in writing. Give each fast item a `keyPhrase` the explanation quotes.
@@ -104,8 +108,8 @@ every Sroka line from now on.
   lullaby: it makes you forget).
 
 ### Round 2–4: the listening bank (≈170 items in 3 files: `content/area4/listening/a.json`, `b.json`, `c.json`)
-- All existing formats (incl. `crier` for the port's crier and `number` for prices and tides) at B2; **about a third
-  of the items fast** (`pace`).
+- All existing formats (incl. `crier` for the port's crier and `number` for prices and tides) at early B2; **about a
+  quarter of the items fast** (`pace`).
 - Topics: the port, the counting house, customs, ships and weather, fishing, amber, smuggling, the lighthouse, the
   mist arriving by sea, the jars. Seeds for later rounds are welcome (as in Area 3's bank C notes).
 - **Register items:** some `who` / `tone` items hinge on Pan/Pani vs *ty* (who is speaking to whom, how formal, why).
@@ -147,11 +151,10 @@ Copy the shape of `content/area3/listening/a.json` (top-level `reviewed`, `_note
 Same shape and id pattern as bank A (`a4-l-<format>-NNN`), numbering **on from bank A** (e.g. `a4-l-gist-007`), so
 no id clashes. Read bank A's `_notes` first and keep every fact it fixed (listed under Round 6 below).
 - **Mix (55):** 5 gist, 6 detail, 5 heard, 4 response, 4 gap, 4 notSaid, 5 who, 5 tone, 4 sequence, 5 dictation,
-  4 crier, 4 number. Difficulty a step up from bank A: about 8 × 1, 27 × 2, 20 × 3. At least 18 overheard items.
-- **Fast lines: about 18 items**, all in Polish now (the English warm-up ended with bank A's first 10). Two of the
-  dictations may be fast, but only short ones (8 words or fewer, one voice): a warm-up for the gate's fast dictation.
-  Sroka's fast lines: keep them short and plain. Her voice is already quick, so at 1.2× long or run-together
-  phrases blur (in bank A, the speech engine slurred „Weź nie żartuj”).
+  4 crier, 4 number. Difficulty no harder than bank A: about 12 × 1, 30 × 2, 13 × 3. At least 18 overheard items.
+- **Fast lines: about 14 items**, all in Polish now (the English warm-up ended with bank A's first 10). No fast
+  dictation. A fast item's question is one of the easier ones (difficulty 1–2): the speed is the challenge. Keep
+  Sroka's fast lines short and plain: run-together phrases blur even at 1.1×.
 - **Answer language:** Polish for everything except `number` items (English, as before).
 - **Register (5+), reported speech (5+), aspect (4+):** as in bank A, with new situations: a foreign merchant who
   gets Pan/Pani wrong, a servant retelling her master's orders (*kazał, żeby…*), a fisherwoman telling what the
@@ -206,7 +209,7 @@ For quests (Round 6–7): steps that play at a spot give `at: {map, x, y}`; NPCs
 Round 5 adds the chests (dunes, wreck, warehouse): suggest spots from these lists; Claude Code places them.
 
 ### Round 5: gate, relic, chests, haggles
-- `content/area4/gate.json` „Próba fal”: 30–40 items, mostly **fast** listening and dictation of fast lines; a few
+- `content/area4/gate.json` „Próba fal”: 30–40 items, about half **fast** listening (1.1×) and a few short fast dictations (8 words or fewer); a few
   register and reported-speech items. Shape of Area 3's gate.
 - `content/area4/relic.json` „Bursztynowe serce” (the verse of memory): 3 stages like Area 3's Sygnaturka
   (whoever keeps the amber heart: e.g. an amber gatherer on the shore, a widow in the fishing village, the

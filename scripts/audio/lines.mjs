@@ -7,8 +7,20 @@ import { join, relative } from "node:path";
 /** Bump to regenerate every file (e.g. after changing how audio is requested). */
 export const AUDIO_FORMAT = 1;
 
-/** How much faster a line marked `"pace": "fast"` is spoken (Area 4: the port, the smugglers, Sroka at speed). */
-export const FAST_PACE = 1.2;
+/**
+ * How much faster a line marked `"pace": "fast"` is spoken, by the area folder it sits in: the climb to
+ * the game's top speed is gentle (Rob, 2026-12-23: the final level is upper B2 at 1.2×). Lines outside an
+ * area folder use Area 4's pace.
+ */
+export const FAST_PACE = { 4: 1.1, 5: 1.15, 6: 1.2 };
+/** No fast line is spoken quicker than this, whatever its voice's own rate (Sroka's is already 1.12). */
+export const MAX_FAST_RATE = 1.2;
+
+/** The fast multiplier for a content path (content/area<N>/…); areas before 4 use Area 4's. */
+export function fastPaceFor(source) {
+  const area = Number(/^area(\d+)\//.exec(source.replaceAll("\\", "/"))?.[1]);
+  return FAST_PACE[Math.min(6, Math.max(4, area || 4))];
+}
 
 /** Folders under /content that hold no voiced lines. */
 const SKIP_DIRS = new Set(["maps"]);
@@ -28,7 +40,7 @@ function walk(value, found, source) {
   } else if (value && typeof value === "object") {
     // Placeholders ("TODO_PL") in content skeletons are not voiced.
     if (typeof value.voice === "string" && typeof value.text === "string" && value.text.trim() && !value.text.includes("TODO_PL")) {
-      found.push({ voice: value.voice, text: value.text, source, fast: value.pace === "fast" });
+      found.push({ voice: value.voice, text: value.text, source, fast: value.pace === "fast" ? fastPaceFor(source) : 0 });
     }
     for (const [key, child] of Object.entries(value)) if (!key.startsWith("_")) walk(child, found, source);
   }
@@ -48,10 +60,10 @@ export function collectLines(contentDir) {
   const byKey = new Map();
   for (const line of found) {
     const key = lineKey(line.voice, line.text);
-    const entry = byKey.get(key) ?? { key, voice: line.voice, text: line.text, sources: [], fast: false };
+    const entry = byKey.get(key) ?? { key, voice: line.voice, text: line.text, sources: [], fast: 0 };
     if (!entry.sources.includes(line.source)) entry.sources.push(line.source);
-    // The game finds a recording by voice and text, so one line has one pace: fast if any copy says so.
-    entry.fast ||= line.fast;
+    // The game finds a recording by voice and text, so one line has one pace: the fastest any copy asks for.
+    entry.fast = Math.max(entry.fast, line.fast);
     byKey.set(key, entry);
   }
   return [...byKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
@@ -88,8 +100,13 @@ export function speechInput(spoken, voiceName) {
   return { ssml: `<speak>${escaped.replace(/\[pause( short| long)?\]/g, (_, size = "") => `<break time="${ms[size]}ms"/>`)}</speak>` };
 }
 
-/** The voice settings a line is rendered with: a fast line speaks FAST_PACE times quicker. */
+/**
+ * The voice settings a line is rendered with: a fast line (`fast` = its area's multiplier) speaks that much
+ * quicker, capped at MAX_FAST_RATE but never slower than the voice's own rate.
+ */
 export function lineSettings(line, voiceSettings) {
   if (!line.fast) return voiceSettings;
-  return { ...voiceSettings, speakingRate: Math.round((voiceSettings.speakingRate ?? 1) * FAST_PACE * 100) / 100 };
+  const base = voiceSettings.speakingRate ?? 1;
+  const rate = Math.max(base, Math.min(base * (line.fast === true ? FAST_PACE[4] : line.fast), MAX_FAST_RATE));
+  return { ...voiceSettings, speakingRate: Math.round(rate * 100) / 100 };
 }

@@ -2,7 +2,7 @@
 
 **Status: v2, agreed with Rob (2026-12-16).** Decisions: the child-sacrifice premise stays; the player's true name is **Mieszko**, so the player is male.
 
-This revises v1. v1 already has the right foundation, and v2 keeps all of it: the mist that steals words, language as the hero's power, the monster roster, „Bogurodzica” as the leitmotif, and B1 → lower C1. v2 adds what keeps a player hooked over 30+ hours:
+This revises v1. v1 already has the right foundation, and v2 keeps all of it: the mist that steals words, language as the hero's power, the monster roster, „Bogurodzica” as the leitmotif, and B1 → upper B2 (was lower C1 until 2026-12-23). v2 adds what keeps a player hooked over 30+ hours:
 
 1. **A personal mystery.** "Who am I?" now sits alongside "Who is behind the mist?"
 2. **Companions** with secrets, trust and their own arcs.
@@ -129,7 +129,7 @@ The epilogue then shows one short scene per choice made (flags only, cost **S**)
  Prolog ─► [1] Wieś i Puszcza ─► [2] Bagna ─► (Pamięć I) ─► [3] Gościniec i Miasteczko ─► (Loch)
              B1 ✔ built          B1+                          B2−
  ─► [4] Wybrzeże ─► (Powrót + Pamięć II) ─► [5] Góry ─► [6] Zamek ─► Epilog
-      B2                                     B2+         lower C1
+      early B2                               B2          upper B2
 ```
 
 ### 3.2 The areas
@@ -138,9 +138,9 @@ The epilogue then shows one short scene per choice made (flags only, cost **S**)
 | 1 | Wieś i Puszcza | village, pine forest | **B1** | Leszy | Kwiat paproci (life) | Próba mgły | – | The mist closes the road behind you |
 | 2 | Bagna | marsh, stilt hamlet, drowned chapel | **B1+** | Wodnik | Gliniany garnek (water) | Próba trzcin (dictation) | **Jan** | „Szukają ciebie.” |
 | 3 | Gościniec i Miasteczko | fields, crossroads, market town | **B2−** | Wilkołak z rozstajów | Sygnaturka (voice) | Próba targu (numbers) | **Sroka** | The ledger's first entry; the arrest |
-| 4 | Wybrzeże | dunes, Baltic shore, Hanseatic port | **B2** | Smętek | Bursztynowe serce (memory) | Próba fal (fast speech) | – | The letter turns; Sroka confesses |
-| 5 | Góry | Tatra valleys, mine, high pass | **B2+** | Żmij | Ostroga rycerza (oath) | Próba echa (dialect) | **Mścisław** | Racibor's name |
-| 6 | Zamek | castle, crypt, tower | **lower C1** | Racibor, then Czarnobóg | the six verses (+ the hidden seventh) | the Song | – | – |
+| 4 | Wybrzeże | dunes, Baltic shore, Hanseatic port | **early B2** | Smętek | Bursztynowe serce (memory) | Próba fal (fast speech) | – | The letter turns; Sroka confesses |
+| 5 | Góry | Tatra valleys, mine, high pass | **B2** | Żmij | Ostroga rycerza (oath) | Próba echa (dialect) | **Mścisław** | Racibor's name |
+| 6 | Zamek | castle, crypt, tower | **upper B2** | Racibor, then Czarnobóg | the six verses (+ the hidden seventh) | the Song | – | – |
 
 **Area 3 includes the witch trial.** The town has arrested Babka Hanka, the midwife, for "bringing the mist". She is innocent, and it's the mist following *you*. Overheard listening tasks let you prove it, or you fail and she hangs at dawn (off-screen). This echoes the bestiary line from Area 1: „Ludzie łatwo oskarżają, a niełatwo przebaczają.”
 
@@ -190,7 +190,7 @@ The epilogue then shows one short scene per choice made (flags only, cost **S**)
 | # | System | What it does | Why it hooks | Cost |
 |---|---|---|---|---|
 | 5.1 | Levels and perks | XP from quests, as now. Every 2 levels, **choose 1 of 2 perks** (e.g. +1 candle per trial, or +10% damage against shields). | Small decisions feel personal | S |
-| 5.2 | **The letter** | ~120 words. A word unblurs once its lemma is mastered. The inventory shows "List: 43%". The lemmas are spread across all six areas' banks, ending with C1 words and your name. | Pure curiosity, plus the Area 4 twist | **S** (mastery already exists) |
+| 5.2 | **The letter** | ~120 words. A word unblurs once its lemma is mastered. The inventory shows "List: 43%". The lemmas are spread across all six areas' banks, ending with upper-B2 words and your name. | Pure curiosity, plus the Area 4 twist | **S** (mastery already exists) |
 | 5.3 | **Księga Słów** (The Book of Words) | Mastered words fill **themed sets** of 5–8 words. Completing a set unlocks a **Zaklęcie** (spell): a battle skill or a passive. E.g. *Ogień* (ogień, płomień, żar, iskra, pochodnia, popiół) → „Słowo ognia”, a fire attack that ignores half the shield. | Set completion is the most reliable hook in games, and here it *is* vocabulary review | M |
 | 5.4 | **Imiona umarłych** (Names of the dead) | ~8 nameless graves or restless dead per area. Learn each name through listening (an overheard memory, a creature duel, a reading), then **say it at the grave**. The soul rests. Each name gives a small **blessing from Weles** (permanent +1% stats, or a Nawia trial perk) and a bestiary-style memory card. | Emotional collection; required in part for the true ending | S–M |
 | 5.5 | Companion trust | See section 4.3 | People | M |
@@ -235,7 +235,13 @@ The v1 roster stays, with a few changes: monsters debut in one area and many ret
 
 ---
 
-## 7. Language progression (B1 → lower C1)
+## 7. Language progression (B1 → upper B2)
+
+**Gentler after Area 3 (Rob, 2026-12-23).** Area 3 is already a challenge, so the climb flattens: Area 4 is early
+B2 (a small step from 3), Area 5 B2, Area 6 upper B2, the top. Fast speech (`"pace": "fast"`) is 1.1× in Area 4,
+1.15× in Area 5 and 1.2× in Area 6, and no line ever plays faster than 1.2 (scripts/audio/lines.mjs). Area 6
+grammar (adverbial participles, passive, impersonal *-no/-to*) is for recognition, not production, and irony
+stays readable from context.
 
 Listening is at least half of every area. Each area **adds** formats; older ones stay at the new level.
 
@@ -244,13 +250,13 @@ Listening is at least half of every area. Each area **adds** formats; older ones
 | 1 | B1 | past vs future, aspect pairs, imperatives, locations | dialogue, spoken directions, notices (built) | clear, 0.9× |
 | 2 | B1+ | prepositions of motion + case, perfective future, conditional | **dictation**, **overheard talk** (2–3 voices), Jan's **bark notes** | natural pace |
 | 3 | B2− | numerals with nouns, dates, prices, prefixed motion verbs | **crier**, **haggling**, **jail eavesdropping**, **testimony** at the trial | crowd noise |
-| 4 | B2 | aspect in context, Pan/Pani register, participles, reported speech | **letters and contracts**, **fast connected speech** (Sroka) | fast, elisions |
-| 5 | B2+ | diminutives, colloquialisms, góral dialect, archaic forms (Mścisław) | **dialect lines**, **forge inscriptions** | accents, echo |
-| 6 | lower C1 | adverbial participles, passive, impersonal *-no/-to*, irony | **interrogation** (LLM, Phase 4), **irony**, **the Song** | long passages; slow option kept |
+| 4 | early B2 | aspect in context, Pan/Pani register, participles, reported speech | **letters and contracts**, **fast connected speech** (Sroka) | fast lines at 1.1×, light elisions |
+| 5 | B2 | diminutives, colloquialisms, góral dialect, archaic forms (Mścisław) | **dialect lines**, **forge inscriptions** | accents, echo; fast lines at 1.15× |
+| 6 | upper B2 | adverbial participles, passive, impersonal *-no/-to*, irony | **interrogation** (LLM, Phase 4), **irony**, **the Song** | longer passages, fast lines at 1.2× (the top); slow option kept |
 
 **Gate rule:** boss defeated + a review challenge on that area's material, passed at 80%. In Area 6 the gate is the Song.
 
-**Readings** grow from 120–250 words (B1) to 350–500 (lower C1): notices and letters → town records and sermons → contracts and ship logs → chronicles and oaths → court letters and Racibor's diary.
+**Readings** grow from 120–250 words (B1) to 300–450 (upper B2): notices and letters → town records and sermons → contracts and ship logs → chronicles and oaths → court letters and Racibor's diary.
 
 ---
 
