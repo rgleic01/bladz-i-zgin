@@ -47,6 +47,8 @@ Code to build, in order (each before the round that needs it):
       20–45 (targets 58 for all three). Rob (2026-12-23): the heist gives back half the purse (HEIST_PURSE_SHARE,
       confiscation.ts; notice `quests.returnedGold`, unreviewed Polish). R6 still adds a town treasurer with `bank`
       lines at the ratusz strongbox (23,5) (in the brief); riot guards (8–14 each) and zbój (12–22) cover the rest.
+- [x] Polish review merged (2026-12-23, content/polish-review): haggle priceNow/deal/walked/target reworded, enemy
+      „Strażnik miejski”, charm „Srebrny wisior”. Everything else in the list kept as written.
 - [x] Miasteczko dressed (2026-12-23): ~90 props (furnished guild hall, town hall, church pews + altar, inn, baker's,
       houses; churchyard, garden, more market goods, woodpiles). Brief's places unchanged; (25,10) and the strongbox spot kept clear.
 - [x] Playtest start routes (2026-12-23): `?start=area3` (L6, A1 gear + relics, Jan trust 2, A1–A2 flags, 150 gr),
