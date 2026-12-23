@@ -47,6 +47,15 @@ Code to build, in order (each before the round that needs it):
       20–45 (targets 58 for all three). Rob (2026-12-23): the heist gives back half the purse (HEIST_PURSE_SHARE,
       confiscation.ts; notice `quests.returnedGold`, unreviewed Polish). R6 still adds a town treasurer with `bank`
       lines at the ratusz strongbox (23,5) (in the brief); riot guards (8–14 each) and zbój (12–22) cover the rest.
+- [x] R6 merged (2026-12-23, PR #8): a3-q1–q5 story, a3-q6/q7 side, 10 NPCs placed (layouts.py; all reachable).
+      Code: NPC `visibleWhen` (Kasia from a3-cure-bought), NPC talk uses the sprite's current spot (fixes `positions`
+      NPCs answering at their old tile), quest `onComplete.leaveParty` (a3-q5: Jan waits at the inn; R7 rejoins him).
+      storyPath test: `awaited` = {a3-escape-riot} until R7 sets it (a guard test fails once it's set: remove it then).
+      Content fix: a3-q6 variant wrong target (4,4) was a wall → (3,4). Economy: quest money 15–25 (like Area 2),
+      xp ≈ 400 → about level 7 by the arrest. 82 lines voiced (1685).
+      **R7 TODO:** the shopkeeper's after-the-riot line (`when: { flag: a3-escape-riot }`) comes in R7; add
+      `a3-escaped` to gate.json requires; drop `a3-escape-riot` from storyPath's `awaited`; let talk/listen steps take
+      `at` (through-wall eavesdropping, brief); Sroka companion numbers + sprite; retune guard/boss with Sroka.
 - [x] Polish review merged (2026-12-23, content/polish-review): haggle priceNow/deal/walked/target reworded, enemy
       „Strażnik miejski”, charm „Srebrny wisior”. Everything else in the list kept as written.
 - [x] Miasteczko dressed (2026-12-23): ~90 props (furnished guild hall, town hall, church pews + altar, inn, baker's,

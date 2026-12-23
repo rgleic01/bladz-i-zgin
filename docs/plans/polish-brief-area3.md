@@ -282,6 +282,33 @@ line, skill names: knives, steals, debuffs; Claude Code sets the numbers) and **
 `content/campfire.json` (fast, slangy, guarded; trust 4–6 crack the surface but never confess the forged letter).
 Jan gets 2–3 new campfire talks about Kasia.
 
+**Round 7 details settled by Round 6 (Claude Code, 2026-12-23):**
+- **Order and flags.** a3-q5 (the arrest) → jail quests → meeting Sroka → **choice 3** (`a3-escape-quiet` /
+  `a3-escape-riot`) → the heist (`onComplete: { "returnGear": true, "setFlags": ["a3-escaped"] }`; set `a3-escaped`
+  on **both** paths: it unlocks the stairs and is added to the town gate's requires) → out through the stairs (they
+  come out at the town hall door, trigger `z-lochu`) → after a quiet escape, the trial in the town hall; after a riot,
+  Hanka is freed (set `a3-hanka-saved` there too, so later content can read one flag).
+- **Jan isn't in the jail.** a3-q5 now has `leaveParty: ["jan"]`: he waits at the inn with Kasia. Bring him back with
+  `"joinParty": ["jan"]` on the first quest outside (e.g. a talk step with `a3-kasia` at the inn, (6, 23)). Kasia and
+  Jan can have a short reunion line; Jan stays wordless except in campfire talks.
+- **Sroka joins before the riot.** The riot guards appear the moment `a3-escape-riot` is set and are fought with the
+  party, so put `"joinParty": ["sroka"]` on the quest that ends with meeting her (before the choice). Her companion
+  entry goes in `content/companions.json` (id `sroka`, name, skill names; Claude Code sets the sprite and numbers).
+- **NPC visibility (new):** an NPC can carry `"visibleWhen": { …same fields as when… }` and is only on the map while
+  it holds. Use it for Sroka's NPC in cell 1 (`{ "flagNot": "<her joined flag>" }`), Hanka in cell 3 and in the
+  courtroom, the jailer, and the trial's witnesses (`positions` still moves an NPC).
+- **Talking through the wall.** Talk range is about 1.5 tiles and the wall between cells 1 and 2 is two tiles thick,
+  so put Sroka's NPC object at (6, 12) and the eavesdropping steps on a spot: Claude Code will let `talk` and
+  `listen` steps take `"at": { "map": "loch", "x": 9, "y": 12 }` in place of `npc` (say which steps use it).
+- **NPC ids and tiles:** give each new NPC its tile in its `_note` as in Round 6 (jailer in the guard room or the
+  corridor; Hanka in cell 3, e.g. (18, 12); the trial in the town hall, y 4–7, x 19–24: the judge by the table (20, 5)).
+- **After the riot:** the shopkeeper's line with `"when": { "flag": "a3-escape-riot" }` (prices are already 1.5×),
+  and 1–2 more ambient lines around town with that flag. After a quiet escape, lines with `a3-hanka-saved` /
+  `a3-hanka-hanged` as fits.
+- **Boruta's hint** about the castle's oldest contract: a line on his creature entry (content/area3/creatures.json);
+  his buyback haggles already exist.
+- The jail guards' enemy is now named „Strażnik miejski”.
+
 ### Round 8 (small): review and fill-ins
 Polish attack names for the Area 3 enemies and the boss, the **Wilkołak's dying line** (one voiced line, voice
 `creature`, a hint), Area 3 shop items (placeholder names in `content/items.json`: Topór bojowy, Rohatyna, Długi miecz, Kolczuga, Srebrna
