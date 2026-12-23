@@ -1,0 +1,1500 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 4 readings (shape of Area 3's), level B2. 13 readings. In chests (8): the sealed contract copy (beat 5), the ship log „dla pana na wieży” (beat 3), the scribe Bertold's letter (Pan register, beat 2), the salt merchant Mikołaj's letter home, a smuggler's note, the lighthouse keeper's log (Smętek's weaknesses: fire/light, iron, amber), a bestiary page on the stolemy, the port chronicle of the plague year. On the board (5): the customs house rates, the harbour master's notice, the counting house's rules, a smokehouse tally, a wanted notice for the smuggler Szczupak.",
+    "Port town name: Mewin (from mewa, gull; invented; a tiny village could share it). People named: Bertold (the scribe), Hinrich (the elder who signed), Klaus Wendt (skipper of the cog „Święta Gertruda”), Jakub (a deckhand), Mikołaj and Elżbieta, Gertruda (the smokehouse), Szczupak and Rudy (smugglers).",
+    "Questions in Polish throughout (the brief's default), worded a level below the texts.",
+    "The letter's lemmas: pisać / napisać (a4-r-letter-01), podróż (a4-r-log-01, a4-r-letter-02), umowa (a4-r-contract-01).",
+    "Grammar in focus shows up: participles (zapieczętowane, opatrzone, przywożone, przemycony, obrobionego, wędzone), reported speech (Odpowiedział, że…; Powiedział, że mi je odda…; Kazał, żeby…), aspect pairs (gaśnie / zgasi, zapalam, wypłynęło / wypłyną), and the Pan register (Bertold's letter).",
+    "Facts kept for later rounds: the jars cross the sea north „do wieży na skałach” and the kantor is paid in safe seas; the contract's 25-year duty exemption ends now; the archive survived the old elder's wish to burn it; the lighthouse light goes out just after midnight; the keeper died a month ago; the port closes to foreign ships from St Martin's to Candlemas; smugglers meet at Gertruda's smokehouse; the evening customs officer is bought; Sroka can read and is known on the coast."
+  ],
+  "board": {
+    "perRun": 4
+  },
+  "readings": [
+    {
+      "id": "a4-r-contract-01",
+      "kind": "contract",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 18,
+        "xp": 45
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Odpis umowy z pieczęcią zamkową",
+        "level": "B2",
+        "text": "ODPIS UMOWY. Sporządzony w kantorze kupców zamorskich w Mewinie z oryginału opatrzonego pieczęcią zamkową.\n\nMy, Pan na Zamku, i my, starszy kantoru kupców zamorskich w Mewinie, zawieramy następującą umowę, ważną tak długo, jak długo stać będzie zamek.\n\nPo pierwsze. Kantor będzie przyjmował słoje zapieczętowane pieczęcią zamkową, przywożone z doliny, i przewoził je swoimi statkami tam, gdzie wskaże zarządca zamku. Słojów nie wolno otwierać, ważyć ani spisywać ich zawartości.\n\nPo drugie. W zamian zamek zapewnia kantorowi spokojne morze, wolny przejazd przez cieśninę oraz zwolnienie z cła na bursztyn na dwadzieścia pięć lat od dnia podpisania umowy.\n\nPo trzecie. Gdyby który ze słojów rozbił się w drodze, kantor odda zamkowi dwa słoje w miejsce jednego.\n\nPo czwarte. O umowie nie wolno nikomu mówić ani pisać. Kto ją zdradzi, straci język, którym ją zdradził.\n\nPo piąte. Kantor będzie co roku, w dniu świętego Michała, posyłał na zamek list z liczbą słojów przewiezionych w danym roku. List ma być pisany ręką pisarza kantoru i nie może zawierać żadnych imion.\n\nPo szóste. Jeśli kantor nie dotrzyma umowy, spokojne morze się skończy, a statki kantoru będą tonąć jeden po drugim, dopóki zamek nie uzna, że dług został spłacony.\n\nPodpisał Pan na Zamku. [W tym miejscu imię zostało wyskrobane nożem.] Podpisał starszy kantoru, Hinrich (…).\n\nOpis pieczęci: wosk czerwony, wielkości dłoni. Na pieczęci wieża o trzech oknach, nad wieżą półksiężyc. Wokół biegnie napis, którego nie da się odczytać, bo wosk w tym miejscu jest starty, jakby ktoś długo pocierał go palcem.\n\nOdpis sporządził pisarz kantoru w roku dwudziestym piątym od zawarcia umowy, wiernie, słowo w słowo.\n\nUwaga pisarza na marginesie: oryginał leży w archiwum, w skrzyni bez zamka, bo, jak mawiał stary starszy kantoru, nikt nie odważy się go ukraść.",
+        "glossary": [
+          {
+            "form": "Odpis",
+            "base": "odpis",
+            "english": "copy (of a document)"
+          },
+          {
+            "form": "Sporządzony",
+            "base": "sporządzać / sporządzić",
+            "english": "to draw up, make"
+          },
+          {
+            "form": "opatrzonego",
+            "base": "opatrywać / opatrzyć",
+            "english": "to furnish (with a seal)"
+          },
+          {
+            "form": "zawieramy",
+            "base": "zawierać / zawrzeć",
+            "english": "to conclude (an agreement)"
+          },
+          {
+            "form": "umowę",
+            "base": "umowa",
+            "english": "agreement, contract"
+          },
+          {
+            "form": "zapieczętowane",
+            "base": "zapieczętowany",
+            "english": "sealed"
+          },
+          {
+            "form": "zawartości",
+            "base": "zawartość",
+            "english": "contents"
+          },
+          {
+            "form": "zwolnienie z cła",
+            "base": "zwolnienie z cła",
+            "english": "exemption from customs duty"
+          },
+          {
+            "form": "wyskrobane",
+            "base": "wyskrobywać / wyskrobać",
+            "english": "to scrape out"
+          },
+          {
+            "form": "wiernie",
+            "base": "wiernie",
+            "english": "faithfully, exactly"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-contract-01-q1",
+            "lang": "pl",
+            "prompt": "Co kantor musi robić ze słojami?",
+            "answers": [
+              "Przewozić je, nie otwierając ich.",
+              "Otwierać je i spisywać, co w nich jest.",
+              "Ważyć je przed każdą podróżą.",
+              "Sprzedawać je w porcie."
+            ],
+            "explanation": "„Słojów nie wolno otwierać, ważyć ani spisywać ich zawartości”: the kantor only carries them where the steward says.",
+            "keyPhrase": "Słojów nie wolno otwierać"
+          },
+          {
+            "id": "a4-r-contract-01-q2",
+            "lang": "pl",
+            "prompt": "Co kantor dostaje w zamian?",
+            "answers": [
+              "Spokojne morze, wolny przejazd i brak cła na bursztyn.",
+              "Srebro z zamku za każdy słój.",
+              "Prawo do otwierania słojów.",
+              "Ziemię w dolinie."
+            ],
+            "explanation": "„Zamek zapewnia kantorowi spokojne morze, wolny przejazd przez cieśninę oraz zwolnienie z cła na bursztyn.”",
+            "keyPhrase": "zapewnia kantorowi spokojne morze"
+          },
+          {
+            "id": "a4-r-contract-01-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego umowa może się wkrótce skończyć?",
+            "answers": [
+              "Bo zwolnienie z cła było tylko na dwadzieścia pięć lat.",
+              "Bo zamek przestał stać.",
+              "Bo kantor rozbił za dużo słojów.",
+              "Bo pisarz zrobił odpis."
+            ],
+            "explanation": "The duty exemption runs „na dwadzieścia pięć lat od dnia podpisania”, and the copy was made „w roku dwudziestym piątym”: that part ends now.",
+            "keyPhrase": "na dwadzieścia pięć lat"
+          },
+          {
+            "id": "a4-r-contract-01-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego nie da się odczytać napisu na pieczęci?",
+            "answers": [
+              "Bo wosk w tym miejscu jest starty.",
+              "Bo napis jest w obcym języku.",
+              "Bo pieczęć jest złamana na pół.",
+              "Bo odpis nie ma pieczęci."
+            ],
+            "explanation": "„Wosk w tym miejscu jest starty, jakby ktoś długo pocierał go palcem.”",
+            "keyPhrase": "wosk w tym miejscu jest starty"
+          }
+        ]
+      },
+      "_note": "Racibor's sealed contract (beat 5), as a copy. The lord's name is not written („Podpisał Pan na Zamku”, the name scraped out). The seal (a tower with three windows, a crescent) ties in with „pan na wieży”. Kept in the chest loot for now; if Round 6's archive quest reads it, move it there and take it out of the loot."
+    },
+    {
+      "id": "a4-r-log-01",
+      "kind": "log",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 42
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Dziennik okrętowy „Świętej Gertrudy”",
+        "level": "B2",
+        "text": "DZIENNIK OKRĘTOWY KOGI „ŚWIĘTA GERTRUDA”. Szyper: Klaus Wendt.\n\nDzień trzeci po świętym Michale. Wypłynęliśmy z Mewina o świcie, z wiatrem z zachodu. Na pokładzie: sól, sukno, dwadzieścia beczek śledzi i czterdzieści słojów zapieczętowanych pieczęcią z wieżą. Słoje dla pana na wieży. Pisarz kantoru kazał, żeby stały w ładowni osobno, z dala od beczek.\n\nDzień czwarty. Mgła na morzu, choć wieje wiatr. Majtek Jakub mówił, że w nocy słyszał z ładowni szept, jakby ktoś powtarzał imiona. Kazałem mu milczeć i dałem mu podwójną porcję piwa.\n\nDzień piąty. Wiatr ucichł zupełnie, a mimo to płynęliśmy, jakby ktoś ciągnął statek na linie. Sternik twierdzi, że nie musiał nawet trzymać steru. Nie zapisuję tego, w co nie wierzę, ale zapisuję to, co widziałem: przez cały dzień nad masztem krążyły mewy i żadna nie krzyknęła.\n\nDzień szósty. Przybiliśmy pod wieżę na skałach. Ludzie w szarych płaszczach zabrali słoje bez słowa. Jeden z nich zapytał, czy żaden się nie rozbił. Odpowiedziałem, że nie. Nie zapłacili, bo nie płacą nigdy: zapłata idzie przez kantor.\n\nDzień siódmy. W podróży powrotnej majtek Jakub nie mógł sobie przypomnieć, jak ma na imię jego żona. Najpierw się z tego śmiał, potem płakał.\n\nDzień ósmy. Spotkaliśmy kogę z Lubeki. Jej szyper zawołał do nas, że w Mewinie zgasła latarnia i że mamy uważać na cypel. Zapytał też, czy wieziemy słoje. Kiedy odpowiedziałem, że już nie, przeżegnał się i odpłynął.\n\nDzień dziesiąty. Wróciliśmy do Mewina. Ze statku zeszło czternastu ludzi, choć wypłynęło piętnastu. Nikt nie umie powiedzieć, kogo brakuje. Liczę jeszcze raz i znowu wychodzi czternastu.\n\nDopisek: w ładowni, tam gdzie stały słoje, deski są białe od soli, choć nigdy nie zalała ich woda.",
+        "glossary": [
+          {
+            "form": "Dziennik okrętowy",
+            "base": "dziennik okrętowy",
+            "english": "ship's log"
+          },
+          {
+            "form": "kogi",
+            "base": "koga",
+            "english": "cog (a Hanseatic ship)"
+          },
+          {
+            "form": "Szyper",
+            "base": "szyper",
+            "english": "skipper"
+          },
+          {
+            "form": "ładowni",
+            "base": "ładownia",
+            "english": "hold (of a ship)"
+          },
+          {
+            "form": "Majtek",
+            "base": "majtek",
+            "english": "deckhand"
+          },
+          {
+            "form": "Przybiliśmy",
+            "base": "przybijać / przybić (do brzegu)",
+            "english": "to put in, moor"
+          },
+          {
+            "form": "podróży",
+            "base": "podróż",
+            "english": "journey, voyage"
+          },
+          {
+            "form": "zalała",
+            "base": "zalewać / zalać",
+            "english": "to flood"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-log-01-q1",
+            "lang": "pl",
+            "prompt": "Dla kogo były słoje?",
+            "answers": [
+              "Dla pana na wieży.",
+              "Dla kantoru w Mewinie.",
+              "Dla szypra.",
+              "Dla ludzi w szarych płaszczach."
+            ],
+            "explanation": "„Słoje dla pana na wieży.” The men in grey only carried them off.",
+            "keyPhrase": "Słoje dla pana na wieży"
+          },
+          {
+            "id": "a4-r-log-01-q2",
+            "lang": "pl",
+            "prompt": "Co zrobił szyper, kiedy majtek mówił o szepcie?",
+            "answers": [
+              "Kazał mu milczeć i dał mu więcej piwa.",
+              "Kazał otworzyć słoje.",
+              "Zawrócił statek do portu.",
+              "Zapisał imiona, które słyszał majtek."
+            ],
+            "explanation": "„Kazałem mu milczeć i dałem mu podwójną porcję piwa.”",
+            "keyPhrase": "Kazałem mu milczeć"
+          },
+          {
+            "id": "a4-r-log-01-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego ludzie z wieży nie zapłacili?",
+            "answers": [
+              "Bo zapłata idzie przez kantor.",
+              "Bo jeden słój się rozbił.",
+              "Bo szyper nic nie chciał.",
+              "Bo nie mieli pieniędzy."
+            ],
+            "explanation": "„Nie płacą nigdy: zapłata idzie przez kantor.”",
+            "keyPhrase": "zapłata idzie przez kantor"
+          },
+          {
+            "id": "a4-r-log-01-q4",
+            "lang": "pl",
+            "prompt": "Co jest dziwnego po powrocie?",
+            "answers": [
+              "Brakuje jednego człowieka, ale nikt nie wie którego.",
+              "Majtek Jakub zniknął ze statku.",
+              "Statek wrócił z pełną ładownią.",
+              "Szyper nie pamięta drogi do portu."
+            ],
+            "explanation": "Fifteen sailed, fourteen came back, „Nikt nie umie powiedzieć, kogo brakuje.”",
+            "keyPhrase": "Nikt nie umie powiedzieć, kogo brakuje"
+          }
+        ]
+      },
+      "_note": "Beat 3: „dla pana na wieży”. A cog (koga) is the right Hanseatic ship. St Michael's Day is 29 September."
+    },
+    {
+      "id": "a4-r-letter-01",
+      "kind": "letter",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 42
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "List pisarza kantoru",
+        "level": "B2",
+        "text": "Wielmożny Panie Burmistrzu,\n\notrzymałem Pana list z dnia wczorajszego i spieszę z odpowiedzią. Pan pisze, że rada miasta chciałaby zobaczyć umowę, którą kantor zawarł przed laty z zamkiem. Z przykrością muszę Pana poinformować, że nie mogę jej ani pokazać, ani przepisać. Starszy kantoru wyraźnie mi tego zabronił i dodał, że kto by to uczynił, straci miejsce, a może i coś więcej.\n\nPozwoli Pan jednak, że powiem tyle, ile mi wolno. Umowa istnieje. Jest zapieczętowana pieczęcią, którą znam dobrze, bo czytanie pieczęci to moje rzemiosło od trzydziestu lat. Nie jest to pieczęć żadnego z książąt, których Pan zna.\n\nZwykłem robić odpis każdego listu, który piszę, i każdego, który do mnie przychodzi. Tak nauczył mnie mój mistrz w Lubece i tak robię do dziś. Gdyby więc Pan kiedyś potrzebował, żeby ktoś przeczytał stary dokument, proszę mnie odwiedzić w kantorze, zawsze po nieszporach, kiedy starszy idzie do tawerny.\n\nWiem, że Pan zapyta, dlaczego w ogóle o tym piszę, skoro nie wolno mi. Odpowiem szczerze: od kiedy przyszła mgła, w kantorze ginie coraz więcej słów. Kupcy zapominają nazw towarów, a wczoraj starszy kantoru nie mógł sobie przypomnieć imienia własnego syna. Ja piszę, żeby pamiętać. Odpisy, które trzymam w skrzyni pod łóżkiem, są dziś jedyną rzeczą, której jestem pewien.\n\nProszę też, żeby Pan nie wysyłał więcej listów przez chłopca z portu. Chłopiec umie czytać, a w porcie każde słowo ma swoją cenę. Proszę wybaczyć, że piszę tak długo: starzy pisarze nie umieją pisać krótko.\n\nZ wyrazami szacunku\nBertold, pisarz kantoru kupców zamorskich w Mewinie",
+        "glossary": [
+          {
+            "form": "Wielmożny",
+            "base": "wielmożny",
+            "english": "Honourable (form of address)"
+          },
+          {
+            "form": "spieszę z odpowiedzią",
+            "base": "spieszyć się z czymś",
+            "english": "to hasten to reply"
+          },
+          {
+            "form": "Z przykrością",
+            "base": "z przykrością",
+            "english": "with regret"
+          },
+          {
+            "form": "przepisać",
+            "base": "przepisywać / przepisać",
+            "english": "to copy out"
+          },
+          {
+            "form": "uczynił",
+            "base": "czynić / uczynić",
+            "english": "to do (formal)"
+          },
+          {
+            "form": "rzemiosło",
+            "base": "rzemiosło",
+            "english": "craft, trade"
+          },
+          {
+            "form": "Zwykłem",
+            "base": "zwykłem (+ inf.)",
+            "english": "I am in the habit of"
+          },
+          {
+            "form": "piszę",
+            "base": "pisać / napisać",
+            "english": "to write"
+          },
+          {
+            "form": "nieszporach",
+            "base": "nieszpory",
+            "english": "vespers"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-letter-01-q1",
+            "lang": "pl",
+            "prompt": "Czego chciała rada miasta?",
+            "answers": [
+              "Zobaczyć umowę kantoru z zamkiem.",
+              "Dostać odpis listu pisarza.",
+              "Zamknąć kantor na zimę.",
+              "Zatrudnić nowego pisarza."
+            ],
+            "explanation": "„Rada miasta chciałaby zobaczyć umowę, którą kantor zawarł przed laty z zamkiem.”",
+            "keyPhrase": "chciałaby zobaczyć umowę"
+          },
+          {
+            "id": "a4-r-letter-01-q2",
+            "lang": "pl",
+            "prompt": "Co pisarz mówi o pieczęci?",
+            "answers": [
+              "Że dobrze ją zna i że nie należy do żadnego znanego księcia.",
+              "Że jest złamana i nie da się jej odczytać.",
+              "Że to pieczęć burmistrza.",
+              "Że nigdy jej nie widział."
+            ],
+            "explanation": "„Pieczęcią, którą znam dobrze… Nie jest to pieczęć żadnego z książąt, których Pan zna.”",
+            "keyPhrase": "Nie jest to pieczęć żadnego z książąt"
+          },
+          {
+            "id": "a4-r-letter-01-q3",
+            "lang": "pl",
+            "prompt": "Co pisarz robi z każdym listem?",
+            "answers": [
+              "Robi jego odpis.",
+              "Pali go po przeczytaniu.",
+              "Oddaje go starszemu kantoru.",
+              "Wysyła go do Lubeki."
+            ],
+            "explanation": "„Zwykłem robić odpis każdego listu, który piszę, i każdego, który do mnie przychodzi.”",
+            "keyPhrase": "Zwykłem robić odpis każdego listu"
+          },
+          {
+            "id": "a4-r-letter-01-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego burmistrz nie powinien wysyłać listów przez chłopca?",
+            "answers": [
+              "Bo chłopiec umie czytać, a słowa można sprzedać.",
+              "Bo chłopiec gubi listy.",
+              "Bo starszy kantoru go nie lubi.",
+              "Bo chłopiec nie zna drogi do kantoru."
+            ],
+            "explanation": "„Chłopiec umie czytać, a w porcie każde słowo ma swoją cenę.”",
+            "keyPhrase": "każde słowo ma swoją cenę"
+          }
+        ]
+      },
+      "_note": "Beat 2's scribe, Bertold: the formal Pan register in writing (Wielmożny Panie, Pana list, Pozwoli Pan). „Lubeka” is Lübeck, the Hanse's capital."
+    },
+    {
+      "id": "a4-r-letter-02",
+      "kind": "letter",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 40
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "List kupca do żony",
+        "level": "B2",
+        "text": "Kochana Elżbieto,\n\npiszę z Mewina, gdzie od tygodnia czekam na statek. Port jest pełen ludzi, ale statki stoją, bo nad morzem wisi mgła, a szyprowie mówią, że nie wypłyną, dopóki latarnia nie zacznie znowu świecić. Latarnik umarł miesiąc temu i od tamtej pory światło gaśnie co noc, choć ktoś je zapala.\n\nBursztyn jest w tym roku drogi. Za funt dobrego, jasnego bursztynu kupcy zamorscy płacą sześćdziesiąt groszy, za ciemny tylko czterdzieści. Kupiłem trzy funty jasnego i dwa funty ciemnego, więc kufer mam ciężki, a sakiewkę lekką.\n\nDziwna rzecz: w porcie stoi więcej słojów niż beczek. Gliniane, z pieczęciami, ustawione w spichrzu kantoru pod strażą. Zapytałem tragarza, co w nich jest. Odpowiedział, że nie wie i że lepiej nie wiedzieć, bo tragarz, który kiedyś jeden otworzył, od roku nie odezwał się ani słowem.\n\nW gospodzie przy nabrzeżu poznałem pisarza z kantoru, Niemca, który mówi po polsku lepiej niż niejeden z nas, tylko tak grzecznie, że człowiek czuje się jak na dworze. Zapytał mnie, skąd jestem, a kiedy powiedziałem, że z Kruczyna, długo milczał. Potem powiedział, że słyszał o naszym cechu i że lepiej, żebym nie pytał, dokąd płyną słoje. Pewnie ma rację. Tutaj wszyscy mają jakąś rację i nikt nic nie mówi wprost. Jedzenie jest drogie: za miskę zupy rybnej płaci się dwa grosze, a za kwaterę z łóżkiem cztery.\n\nWrócę, kiedy tylko latarnia zaświeci i statek wypłynie. Jeśli podróż pójdzie dobrze, będę w domu przed świętym Marcinem. Ucałuj dzieci i nie wierz plotkom, które przywożą wozacy z gościńca.\n\nTwój Mikołaj",
+        "glossary": [
+          {
+            "form": "wypłyną",
+            "base": "wypływać / wypłynąć",
+            "english": "to sail out"
+          },
+          {
+            "form": "Latarnik",
+            "base": "latarnik",
+            "english": "lighthouse keeper"
+          },
+          {
+            "form": "kufer",
+            "base": "kufer",
+            "english": "trunk, chest"
+          },
+          {
+            "form": "spichrzu",
+            "base": "spichrz",
+            "english": "warehouse, granary"
+          },
+          {
+            "form": "tragarza",
+            "base": "tragarz",
+            "english": "porter"
+          },
+          {
+            "form": "nie odezwał się",
+            "base": "odzywać się / odezwać się",
+            "english": "to say a word, speak up"
+          },
+          {
+            "form": "podróż",
+            "base": "podróż",
+            "english": "journey, voyage"
+          },
+          {
+            "form": "Ucałuj",
+            "base": "całować / ucałować",
+            "english": "to kiss"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-letter-02-q1",
+            "lang": "pl",
+            "prompt": "Ile Mikołaj zapłacił za cały bursztyn?",
+            "answers": [
+              "260 groszy",
+              "200 groszy",
+              "300 groszy",
+              "180 groszy"
+            ],
+            "explanation": "Three pounds of light at 60 (180) and two of dark at 40 (80): 260.",
+            "keyPhrase": "Kupiłem trzy funty jasnego i dwa funty ciemnego"
+          },
+          {
+            "id": "a4-r-letter-02-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego statki nie wypływają?",
+            "answers": [
+              "Bo nad morzem jest mgła, a latarnia nie świeci.",
+              "Bo jest sztorm.",
+              "Bo kantor zabronił.",
+              "Bo nie ma towaru."
+            ],
+            "explanation": "„Nad morzem wisi mgła, a szyprowie mówią, że nie wypłyną, dopóki latarnia nie zacznie znowu świecić.”",
+            "keyPhrase": "dopóki latarnia nie zacznie znowu świecić"
+          },
+          {
+            "id": "a4-r-letter-02-q3",
+            "lang": "pl",
+            "prompt": "Co tragarz odpowiedział o słojach?",
+            "answers": [
+              "Że nie wie, co w nich jest, i że lepiej nie wiedzieć.",
+              "Że są pełne bursztynu.",
+              "Że należą do burmistrza.",
+              "Że są puste."
+            ],
+            "explanation": "Reported speech: „Odpowiedział, że nie wie i że lepiej nie wiedzieć.”",
+            "keyPhrase": "Odpowiedział, że nie wie"
+          },
+          {
+            "id": "a4-r-letter-02-q4",
+            "lang": "pl",
+            "prompt": "Co stało się z tragarzem, który otworzył słój?",
+            "answers": [
+              "Od roku nic nie mówi.",
+              "Wyjechał z Mewina.",
+              "Stracił pracę w kantorze.",
+              "Zgubił się we mgle."
+            ],
+            "explanation": "„Od roku nie odezwał się ani słowem.”",
+            "keyPhrase": "od roku nie odezwał się ani słowem"
+          }
+        ]
+      },
+      "_note": "Mikołaj the salt merchant from Kruczyn (a3-r-tally-01), now on the coast; Rob okayed the name. St Martin's Day is 11 November."
+    },
+    {
+      "id": "a4-r-note-01",
+      "kind": "note",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 34
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Kartka dla Rudego",
+        "level": "B2",
+        "text": "Dla Rudego.\n\nJutro w nocy, jak tylko zgaśnie latarnia. Łódź przy trzeciej wydmie za wrakiem, tam gdzie rośnie krzywa sosna. Weź dwóch chłopa, nie więcej.\n\nCelnik z wieczornej zmiany jest nasz, dostał swoje. Słojów z kantoru nie tykaj, choćby ci płacili złotem. Bierzemy tylko bursztyn i sukno.\n\nJak przyjdzie straż, rozbiegamy się po wydmach, każdy w swoją stronę, i spotykamy się w wędzarni u starej Gertrudy.\n\nKartkę spal. A jak nie umiesz czytać, to niech ci przeczyta Sroka. Ona umie.\n\nSzczupak",
+        "glossary": [
+          {
+            "form": "wydmie",
+            "base": "wydma",
+            "english": "dune"
+          },
+          {
+            "form": "wrakiem",
+            "base": "wrak",
+            "english": "wreck"
+          },
+          {
+            "form": "chłopa",
+            "base": "chłop",
+            "english": "men, lads (colloquial)"
+          },
+          {
+            "form": "Celnik",
+            "base": "celnik",
+            "english": "customs officer"
+          },
+          {
+            "form": "dostał swoje",
+            "base": "dostać swoje",
+            "english": "to get one's cut"
+          },
+          {
+            "form": "nie tykaj",
+            "base": "tykać",
+            "english": "to touch (colloquial)"
+          },
+          {
+            "form": "rozbiegamy się",
+            "base": "rozbiegać się / rozbiec się",
+            "english": "to scatter"
+          },
+          {
+            "form": "wędzarni",
+            "base": "wędzarnia",
+            "english": "smokehouse"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-note-01-q1",
+            "lang": "pl",
+            "prompt": "Kiedy przemytnicy chcą płynąć?",
+            "answers": [
+              "Jutro w nocy, kiedy zgaśnie latarnia.",
+              "Dziś o świcie.",
+              "Kiedy przyjdzie straż.",
+              "Po nieszporach."
+            ],
+            "explanation": "„Jutro w nocy, jak tylko zgaśnie latarnia.”",
+            "keyPhrase": "jak tylko zgaśnie latarnia"
+          },
+          {
+            "id": "a4-r-note-01-q2",
+            "lang": "pl",
+            "prompt": "Czego nie wolno brać?",
+            "answers": [
+              "Słojów z kantoru.",
+              "Bursztynu.",
+              "Sukna.",
+              "Niczego z wraku."
+            ],
+            "explanation": "„Słojów z kantoru nie tykaj, choćby ci płacili złotem.”",
+            "keyPhrase": "Słojów z kantoru nie tykaj"
+          },
+          {
+            "id": "a4-r-note-01-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego celnik z wieczornej zmiany nie będzie przeszkadzał?",
+            "answers": [
+              "Bo dostał od przemytników pieniądze.",
+              "Bo śpi w wędzarni.",
+              "Bo jest chory.",
+              "Bo nie umie czytać."
+            ],
+            "explanation": "„Celnik z wieczornej zmiany jest nasz, dostał swoje.”",
+            "keyPhrase": "dostał swoje"
+          },
+          {
+            "id": "a4-r-note-01-q4",
+            "lang": "pl",
+            "prompt": "Gdzie się spotkają, jeśli przyjdzie straż?",
+            "answers": [
+              "W wędzarni u starej Gertrudy.",
+              "Przy krzywej sośnie.",
+              "Na wraku.",
+              "W kantorze."
+            ],
+            "explanation": "„Spotykamy się w wędzarni u starej Gertrudy.”",
+            "keyPhrase": "w wędzarni u starej Gertrudy"
+          }
+        ]
+      },
+      "_note": "Beat 4's smugglers. „Niech ci przeczyta Sroka. Ona umie.”: Sroka is known on the coast and can read (she was a scribe). „chłopa” (two men) and „dostał swoje” are colloquial but old; nothing modern."
+    },
+    {
+      "id": "a4-r-notice-01",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 13,
+        "xp": 35
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Komora celna w Mewinie",
+        "level": "B2",
+        "text": "KOMORA CELNA W MEWINIE. Cło od towarów przywożonych morzem.\n\nOd łasztu śledzi: osiem groszy. Od beczki wina: dwanaście groszy. Od postawu sukna: pięć groszy. Od funta bursztynu surowego: trzy grosze, od obrobionego: pięć.\n\nTowar przywieziony nocą albo wyładowany poza portem uważa się za przemycony. Przemycony towar przepada, a właściciel płaci karę równą dwukrotnej wartości towaru.\n\nStatki obce płacą ponadto opłatę portową: grosz od każdego łasztu ładowności.\n\nSłoje opatrzone pieczęcią zamkową są wolne od cła i nie podlegają przeglądowi.\n\nCelnicy pełnią służbę od świtu do zmierzchu. Kto chce wyładować towar po zmroku, musi mieć pisemną zgodę burmistrza.\n\nKto doniesie o przemycie, dostanie czwartą część kary.",
+        "glossary": [
+          {
+            "form": "Komora celna",
+            "base": "komora celna",
+            "english": "customs house"
+          },
+          {
+            "form": "Cło",
+            "base": "cło",
+            "english": "customs duty"
+          },
+          {
+            "form": "łasztu",
+            "base": "łaszt",
+            "english": "last (an old measure of cargo)"
+          },
+          {
+            "form": "postawu",
+            "base": "postaw (sukna)",
+            "english": "bolt (of cloth)"
+          },
+          {
+            "form": "obrobionego",
+            "base": "obrobiony",
+            "english": "worked, cut (of amber)"
+          },
+          {
+            "form": "przepada",
+            "base": "przepadać / przepaść",
+            "english": "to be forfeited"
+          },
+          {
+            "form": "ładowności",
+            "base": "ładowność",
+            "english": "cargo capacity"
+          },
+          {
+            "form": "nie podlegają przeglądowi",
+            "base": "podlegać przeglądowi",
+            "english": "to be subject to inspection"
+          },
+          {
+            "form": "doniesie",
+            "base": "donosić / donieść",
+            "english": "to inform (on)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-notice-01-q1",
+            "lang": "pl",
+            "prompt": "Ile cła zapłaci kupiec za dwa funty obrobionego bursztynu?",
+            "answers": [
+              "10 groszy",
+              "6 groszy",
+              "5 groszy",
+              "16 groszy"
+            ],
+            "explanation": "Worked amber is five grosze a pound: two pounds, ten. Six would be raw.",
+            "keyPhrase": "od obrobionego: pięć"
+          },
+          {
+            "id": "a4-r-notice-01-q2",
+            "lang": "pl",
+            "prompt": "Co się dzieje z towarem wyładowanym nocą?",
+            "answers": [
+              "Przepada, a właściciel płaci karę.",
+              "Płaci się za niego podwójne cło.",
+              "Celnik zabiera połowę.",
+              "Nic, jeśli to bursztyn."
+            ],
+            "explanation": "Night cargo counts as smuggled: „Przemycony towar przepada, a właściciel płaci karę.”",
+            "keyPhrase": "Przemycony towar przepada"
+          },
+          {
+            "id": "a4-r-notice-01-q3",
+            "lang": "pl",
+            "prompt": "Czego celnicy nie sprawdzają?",
+            "answers": [
+              "Słojów z pieczęcią zamkową.",
+              "Beczek wina.",
+              "Statków obcych.",
+              "Bursztynu surowego."
+            ],
+            "explanation": "„Słoje opatrzone pieczęcią zamkową są wolne od cła i nie podlegają przeglądowi.”",
+            "keyPhrase": "nie podlegają przeglądowi"
+          },
+          {
+            "id": "a4-r-notice-01-q4",
+            "lang": "pl",
+            "prompt": "Co dostanie ten, kto doniesie o przemycie?",
+            "answers": [
+              "Czwartą część kary.",
+              "Cały przemycony towar.",
+              "Zwolnienie z cła.",
+              "Dwukrotną wartość towaru."
+            ],
+            "explanation": "„Kto doniesie o przemycie, dostanie czwartą część kary.”",
+            "keyPhrase": "czwartą część kary"
+          }
+        ]
+      },
+      "_note": "The jars' exemption matches the contract. Łaszt (last) and postaw (bolt) are real period measures."
+    },
+    {
+      "id": "a4-r-notice-02",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 13,
+        "xp": 35
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Ogłoszenie kapitana portu",
+        "level": "B2",
+        "text": "KAPITAN PORTU W MEWINIE OGŁASZA.\n\nOd dziś, dopóki latarnia na cyplu nie zacznie znowu świecić, żaden statek nie wypłynie z portu po zachodzie słońca ani nie wpłynie do niego przed świtem. Statki, które zobaczą port nocą, mają rzucić kotwicę za cyplem i czekać do rana.\n\nOd świętego Marcina do Gromnic port jest zamknięty dla statków obcych z powodu sztormów.\n\nZa postój przy nabrzeżu płaci się dwa grosze dziennie od statku, za postój na kotwicy w zatoce jeden grosz.\n\nKażdy, kto widział w nocy światło na wydmach, ma o tym powiedzieć kapitanowi portu albo celnikom. Za wiadomość, która pomoże złapać przemytników, kantor płaci dziesięć groszy.\n\nRybacy z osady pod latarnią proszą, żeby nikt nie chodził nocą na cypel. Mówią, że ktoś tam śpiewa, a kto raz posłucha, ten wraca do domu bez imienia.",
+        "glossary": [
+          {
+            "form": "cyplu",
+            "base": "cypel",
+            "english": "spit, point (of land)"
+          },
+          {
+            "form": "rzucić kotwicę",
+            "base": "rzucać / rzucić kotwicę",
+            "english": "to drop anchor"
+          },
+          {
+            "form": "Gromnic",
+            "base": "Gromniczna (Matki Boskiej Gromnicznej)",
+            "english": "Candlemas, 2 February"
+          },
+          {
+            "form": "sztormów",
+            "base": "sztorm",
+            "english": "storm (at sea)"
+          },
+          {
+            "form": "postój",
+            "base": "postój",
+            "english": "mooring, stay"
+          },
+          {
+            "form": "nabrzeżu",
+            "base": "nabrzeże",
+            "english": "quay"
+          },
+          {
+            "form": "zatoce",
+            "base": "zatoka",
+            "english": "bay"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-notice-02-q1",
+            "lang": "pl",
+            "prompt": "Co ma zrobić statek, który zobaczy port nocą?",
+            "answers": [
+              "Rzucić kotwicę za cyplem i czekać do rana.",
+              "Wpłynąć do portu bez światła.",
+              "Wrócić tam, skąd przypłynął.",
+              "Zapłacić podwójnie za postój."
+            ],
+            "explanation": "„Mają rzucić kotwicę za cyplem i czekać do rana.”",
+            "keyPhrase": "rzucić kotwicę za cyplem"
+          },
+          {
+            "id": "a4-r-notice-02-q2",
+            "lang": "pl",
+            "prompt": "Ile zapłaci statek za trzy dni przy nabrzeżu?",
+            "answers": [
+              "Sześć groszy.",
+              "Trzy grosze.",
+              "Dwa grosze.",
+              "Dziewięć groszy."
+            ],
+            "explanation": "Two grosze a day at the quay: three days, six. At anchor it would be three.",
+            "keyPhrase": "dwa grosze dziennie od statku"
+          },
+          {
+            "id": "a4-r-notice-02-q3",
+            "lang": "pl",
+            "prompt": "Kiedy port jest zamknięty dla statków obcych?",
+            "answers": [
+              "Od świętego Marcina do Gromnic.",
+              "Od zachodu słońca do świtu.",
+              "Dopóki latarnia nie świeci.",
+              "W każdą niedzielę."
+            ],
+            "explanation": "„Od świętego Marcina do Gromnic port jest zamknięty dla statków obcych z powodu sztormów.”",
+            "keyPhrase": "Od świętego Marcina do Gromnic"
+          },
+          {
+            "id": "a4-r-notice-02-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego rybacy proszą, żeby nie chodzić nocą na cypel?",
+            "answers": [
+              "Bo ktoś tam śpiewa, a kto posłucha, traci imię.",
+              "Bo na cyplu są przemytnicy.",
+              "Bo cypel zalewa woda.",
+              "Bo latarnik nie wpuszcza obcych."
+            ],
+            "explanation": "„Ktoś tam śpiewa, a kto raz posłucha, ten wraca do domu bez imienia.” A hint at the Syrena.",
+            "keyPhrase": "wraca do domu bez imienia"
+          }
+        ]
+      },
+      "_note": "St Martin's (11 Nov) to Candlemas (2 Feb): winter closure of the sea, as in Hanseatic practice. Baltic tides are negligible, so none are mentioned. The singing on the spit hints at the Syrena."
+    },
+    {
+      "id": "a4-r-lighthouse-01",
+      "kind": "log",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 17,
+        "xp": 44
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Dziennik latarnika",
+        "level": "B2",
+        "text": "DZIENNIK LATARNIKA NA CYPLU.\n\nDzień świętego Bartłomieja. Ogień pali się jasno, wiatr z północy. Żona przyniosła mi chleb i ryby. Wieczorem na wodzie, tam gdzie kończy się cypel, widziałem coś szarego. Pomyślałem, że to mgła.\n\nTrzy dni później. Ogień gaśnie co noc o tej samej porze, tuż po północy, choć drewna jest pod dostatkiem. Zapalam go znowu, a on gaśnie, jakby ktoś dmuchał na niego od morza.\n\nTydzień później. Widziałem go. Stoi na skałach pod latarnią, mały, siwy, z brodą do pasa i oczami jak woda w studni. Rybacy mówią na niego Smętek. Mówią, że przyszedł z jezior w głębi lądu, ale woli morze, bo w morzu łatwiej o zgubionych ludzi.\n\nDziesięć dni później. Zauważyłem, że kiedy ogień płonie najmocniej, Smętek cofa się do wody. Nie podchodzi też do żelaznej kraty przy schodach; obchodzi ją, jakby go parzyła. Żona dała mi bursztyn na rzemyku, jeszcze po babce. Kiedy go noszę, Smętek nie patrzy mi w oczy.\n\nDwa tygodnie później. Rybacy przestali przychodzić pod latarnię. Żona mówi, że w osadzie gadają, że to ja ściągnąłem Smętka, bo za długo patrzyłem w morze. Wieczorem przyniosła mi więcej oliwy i żelazny pręt od kowala, żebym miał czym go odpędzić. Powiedziałem jej, żeby nie przychodziła po zmroku. Nie posłuchała, ale przynajmniej przychodzi z pochodnią.\n\nOstatni wpis. Bursztyn zgubiłem wczoraj na schodach. Dziś Smętek stał w drzwiach i mówił do mnie moim imieniem, choć nigdy mu go nie podałem. Powiedział, że mi je odda, jeśli zgaszę ogień na zawsze. Nie zgaszę. Dopóki tu jestem, ogień będzie się palił.\n\n[Dalej nic już nie zapisano.]",
+        "glossary": [
+          {
+            "form": "latarnika",
+            "base": "latarnik",
+            "english": "lighthouse keeper"
+          },
+          {
+            "form": "pod dostatkiem",
+            "base": "pod dostatkiem",
+            "english": "plenty of"
+          },
+          {
+            "form": "dmuchał",
+            "base": "dmuchać",
+            "english": "to blow"
+          },
+          {
+            "form": "brodą do pasa",
+            "base": "broda",
+            "english": "a beard down to his belt"
+          },
+          {
+            "form": "cofa się",
+            "base": "cofać się / cofnąć się",
+            "english": "to draw back"
+          },
+          {
+            "form": "kraty",
+            "base": "krata",
+            "english": "grille, bars"
+          },
+          {
+            "form": "parzyła",
+            "base": "parzyć",
+            "english": "to burn, scald"
+          },
+          {
+            "form": "rzemyku",
+            "base": "rzemyk",
+            "english": "leather cord"
+          },
+          {
+            "form": "wpis",
+            "base": "wpis",
+            "english": "entry"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-lighthouse-01-q1",
+            "lang": "pl",
+            "prompt": "Kiedy gaśnie ogień w latarni?",
+            "answers": [
+              "Co noc tuż po północy.",
+              "O świcie.",
+              "Kiedy wieje wiatr z północy.",
+              "Kiedy żona przynosi jedzenie."
+            ],
+            "explanation": "„Ogień gaśnie co noc o tej samej porze, tuż po północy.”",
+            "keyPhrase": "tuż po północy"
+          },
+          {
+            "id": "a4-r-lighthouse-01-q2",
+            "lang": "pl",
+            "prompt": "Czego unika Smętek?",
+            "answers": [
+              "Mocnego ognia, żelaza i bursztynu.",
+              "Wody i soli.",
+              "Rybaków z osady.",
+              "Wiatru z północy."
+            ],
+            "explanation": "He draws back when the fire burns strongest, goes round the iron grille „jakby go parzyła”, and won't meet the eyes of the one wearing amber.",
+            "keyPhrase": "Smętek cofa się do wody"
+          },
+          {
+            "id": "a4-r-lighthouse-01-q3",
+            "lang": "pl",
+            "prompt": "Co Smętek obiecał latarnikowi?",
+            "answers": [
+              "Że odda mu imię, jeśli zgasi ogień na zawsze.",
+              "Że da mu bursztyn.",
+              "Że odejdzie do jezior.",
+              "Że ochroni jego żonę."
+            ],
+            "explanation": "Reported speech: „Powiedział, że mi je odda, jeśli zgaszę ogień na zawsze.” (je = his name).",
+            "keyPhrase": "Powiedział, że mi je odda"
+          },
+          {
+            "id": "a4-r-lighthouse-01-q4",
+            "lang": "pl",
+            "prompt": "Co prawdopodobnie stało się z latarnikiem?",
+            "answers": [
+              "Zginął albo zniknął po ostatnim wpisie.",
+              "Zgasił ogień i odzyskał imię.",
+              "Wrócił do żony do osady.",
+              "Uciekł nad jeziora."
+            ],
+            "explanation": "Nothing more was written; the merchant's letter (a4-r-letter-02) says the keeper died a month ago.",
+            "keyPhrase": "Dalej nic już nie zapisano"
+          }
+        ]
+      },
+      "_note": "Beat 6: Smętek's weaknesses hinted (light/fire, iron, amber), as the brief asks. In Kashubian lore Smętek is an evil spirit of lakes; taking to the sea is the game's own. St Bartholomew's Day is 24 August."
+    },
+    {
+      "id": "a4-r-bestiary-01",
+      "kind": "bestiary",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 38
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "O stolemach",
+        "level": "B2",
+        "text": "O STOLEMACH. Spisane z opowieści starych Kaszubów.\n\nStarzy ludzie opowiadają, że zanim nad morze przyszli ludzie, mieszkali tu stolemowie: olbrzymy tak wielkie, że brodząc przez zatokę, ledwo moczyli kolana. To oni usypali wydmy i porozrzucali po polach ogromne kamienie, kiedy kłócili się między sobą.\n\nStolem jest silny, ale powolny i niezbyt mądry. Kto zna jego słabość, ten go pokona. Mówią, że stolem nie znosi, kiedy ktoś się z niego śmieje: wpada wtedy w taki gniew, że zapomina o obronie. Mówią też, że kamień rzucony przez stolema zawsze trafia tam, gdzie stolem patrzy, więc nie warto chować się za głazami, tylko trzeba zejść mu z oczu.\n\nOstatni stolemowie odeszli, kiedy ludzie zaczęli budować kościoły i bić w dzwony. Jeden podobno został i śpi pod największą wydmą na zachód od Mewina. Budzi się tylko wtedy, gdy ktoś zakłóci mu sen, na przykład przemytnicy, którzy kopią w wydmach schowki na towar.\n\nKaszubi mówią też, że stolemowie mieli własne imiona, długie jak pieśni, i że kiedy ostatni z nich zasnął, zapomniał swojego. Dlatego śpi tak mocno: nikt nie umie go zawołać. Rybacy, przechodząc obok wielkiej wydmy, idą cicho i nie gwiżdżą, żeby go przypadkiem nie zbudzić. Niektórzy twierdzą, że widzieli nocą na wydmie ślady stóp długie na trzy łokcie, ale rano wiatr zawsze je zasypuje.\n\nKto go obudzi, niech nie ucieka po piasku, bo stolem robi jeden krok tam, gdzie człowiek robi dwadzieścia.",
+        "glossary": [
+          {
+            "form": "olbrzymy",
+            "base": "olbrzym",
+            "english": "giant"
+          },
+          {
+            "form": "brodząc",
+            "base": "brodzić",
+            "english": "wading"
+          },
+          {
+            "form": "moczyli",
+            "base": "moczyć",
+            "english": "to wet"
+          },
+          {
+            "form": "usypali",
+            "base": "usypywać / usypać",
+            "english": "to heap up"
+          },
+          {
+            "form": "porozrzucali",
+            "base": "porozrzucać",
+            "english": "to scatter about"
+          },
+          {
+            "form": "nie znosi",
+            "base": "nie znosić",
+            "english": "can't stand"
+          },
+          {
+            "form": "głazami",
+            "base": "głaz",
+            "english": "boulder"
+          },
+          {
+            "form": "zejść mu z oczu",
+            "base": "zejść komuś z oczu",
+            "english": "to get out of someone's sight"
+          },
+          {
+            "form": "zakłóci",
+            "base": "zakłócać / zakłócić",
+            "english": "to disturb"
+          },
+          {
+            "form": "schowki",
+            "base": "schowek",
+            "english": "hiding place, stash"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-bestiary-01-q1",
+            "lang": "pl",
+            "prompt": "Co według opowieści zrobili stolemowie?",
+            "answers": [
+              "Usypali wydmy i porozrzucali kamienie.",
+              "Zbudowali pierwszy kościół.",
+              "Wykopali zatokę.",
+              "Postawili latarnię."
+            ],
+            "explanation": "„To oni usypali wydmy i porozrzucali po polach ogromne kamienie.”",
+            "keyPhrase": "usypali wydmy"
+          },
+          {
+            "id": "a4-r-bestiary-01-q2",
+            "lang": "pl",
+            "prompt": "Jak można pokonać stolema?",
+            "answers": [
+              "Śmiać się z niego, bo wtedy zapomina o obronie.",
+              "Schować się za głazem.",
+              "Uciec po piasku.",
+              "Bić w dzwon."
+            ],
+            "explanation": "„Stolem nie znosi, kiedy ktoś się z niego śmieje… zapomina o obronie.”",
+            "keyPhrase": "zapomina o obronie"
+          },
+          {
+            "id": "a4-r-bestiary-01-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego nie warto chować się za głazami?",
+            "answers": [
+              "Bo kamień stolema trafia tam, gdzie on patrzy.",
+              "Bo stolem podnosi głazy.",
+              "Bo za głazami śpią przemytnicy.",
+              "Bo głazy są za małe."
+            ],
+            "explanation": "„Kamień… zawsze trafia tam, gdzie stolem patrzy… trzeba zejść mu z oczu.”",
+            "keyPhrase": "trafia tam, gdzie stolem patrzy"
+          },
+          {
+            "id": "a4-r-bestiary-01-q4",
+            "lang": "pl",
+            "prompt": "Co może obudzić ostatniego stolema?",
+            "answers": [
+              "Przemytnicy kopiący w wydmach.",
+              "Dzwony kościoła.",
+              "Sztorm od morza.",
+              "Śpiew na cyplu."
+            ],
+            "explanation": "„Budzi się tylko wtedy, gdy ktoś zakłóci mu sen, na przykład przemytnicy, którzy kopią w wydmach schowki.”",
+            "keyPhrase": "przemytnicy, którzy kopią w wydmach"
+          }
+        ]
+      },
+      "_note": "Stolemy (giants who heaped up the land and threw stones, gone when people and churches came) are genuine Kashubian lore. The weakness to mockery and the aimed stones are the game's own, for the elite fight (Claude Code may use or ignore them)."
+    },
+    {
+      "id": "a4-r-notice-03",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 13,
+        "xp": 35
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Regulamin kantoru",
+        "level": "B2",
+        "text": "REGULAMIN KANTORU KUPCÓW ZAMORSKICH W MEWINIE.\n\nGoście kantoru proszeni są o przestrzeganie następujących zasad.\n\nDo kantoru wchodzi się wyłącznie w dni powszednie, od porannego dzwonu do nieszporów. W niedziele i święta kantor jest zamknięty.\n\nRozmowy z kupcami prowadzi się po niemiecku albo przez pisarza kantoru. Pisarz pobiera za tłumaczenie jeden grosz od każdej rozmowy.\n\nGość, który chce obejrzeć towar w spichrzu, musi być w towarzystwie członka kantoru. Wstęp do archiwum jest zabroniony wszystkim, którzy nie należą do kantoru.\n\nKupcom kantoru nie wolno żenić się z miejscowymi kobietami ani nocować poza murami kantoru.\n\nKto zostanie przyłapany na kradzieży albo na podsłuchiwaniu, zostanie oddany w ręce sądu miejskiego, a jego imię zostanie wpisane do księgi kantoru, żeby żaden kupiec zamorski nigdy więcej z nim nie handlował.\n\nZa starszego kantoru: Bertold, pisarz.",
+        "glossary": [
+          {
+            "form": "przestrzeganie",
+            "base": "przestrzeganie",
+            "english": "observance, keeping (rules)"
+          },
+          {
+            "form": "dni powszednie",
+            "base": "dzień powszedni",
+            "english": "weekday"
+          },
+          {
+            "form": "pobiera",
+            "base": "pobierać / pobrać",
+            "english": "to charge, collect"
+          },
+          {
+            "form": "w towarzystwie",
+            "base": "w towarzystwie",
+            "english": "accompanied by"
+          },
+          {
+            "form": "Wstęp",
+            "base": "wstęp",
+            "english": "entry, admission"
+          },
+          {
+            "form": "żenić się",
+            "base": "żenić się / ożenić się",
+            "english": "to marry (of a man)"
+          },
+          {
+            "form": "przyłapany",
+            "base": "przyłapywać / przyłapać",
+            "english": "to catch (in the act)"
+          },
+          {
+            "form": "podsłuchiwaniu",
+            "base": "podsłuchiwanie",
+            "english": "eavesdropping"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-notice-03-q1",
+            "lang": "pl",
+            "prompt": "Kiedy można wejść do kantoru?",
+            "answers": [
+              "W dni powszednie, od porannego dzwonu do nieszporów.",
+              "Codziennie po nieszporach.",
+              "Tylko w niedziele.",
+              "O każdej porze z pisarzem."
+            ],
+            "explanation": "„Wyłącznie w dni powszednie, od porannego dzwonu do nieszporów.”",
+            "keyPhrase": "w dni powszednie"
+          },
+          {
+            "id": "a4-r-notice-03-q2",
+            "lang": "pl",
+            "prompt": "Ile zapłaci gość za trzy rozmowy przez pisarza?",
+            "answers": [
+              "Trzy grosze.",
+              "Jeden grosz.",
+              "Sześć groszy.",
+              "Nic."
+            ],
+            "explanation": "„Jeden grosz od każdej rozmowy”: three conversations, three grosze.",
+            "keyPhrase": "jeden grosz od każdej rozmowy"
+          },
+          {
+            "id": "a4-r-notice-03-q3",
+            "lang": "pl",
+            "prompt": "Kto może wejść do archiwum?",
+            "answers": [
+              "Tylko członkowie kantoru.",
+              "Każdy z pisarzem.",
+              "Goście po nieszporach.",
+              "Burmistrz i rada."
+            ],
+            "explanation": "„Wstęp do archiwum jest zabroniony wszystkim, którzy nie należą do kantoru.”",
+            "keyPhrase": "Wstęp do archiwum jest zabroniony"
+          },
+          {
+            "id": "a4-r-notice-03-q4",
+            "lang": "pl",
+            "prompt": "Czego nie wolno kupcom kantoru?",
+            "answers": [
+              "Żenić się z miejscowymi i nocować poza kantorem.",
+              "Handlować bursztynem.",
+              "Rozmawiać po polsku.",
+              "Chodzić do tawerny."
+            ],
+            "explanation": "„Nie wolno żenić się z miejscowymi kobietami ani nocować poza murami kantoru.”",
+            "keyPhrase": "nie wolno żenić się"
+          }
+        ]
+      },
+      "_note": "Formal register. Hanseatic kontors did forbid their merchants to marry locals or sleep outside the compound (as in Bergen). The archive ban matters for Round 6 (the contract)."
+    },
+    {
+      "id": "a4-r-tally-01",
+      "kind": "tally",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 12,
+        "xp": 33
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Rachunek z wędzarni",
+        "level": "B2",
+        "text": "Rachunek Gertrudy, wędzarnia pod latarnią. Tydzień po świętym Michale.\n\nWędzone śledzie: sprzedałam trzy kopy po dziesięć groszy. Węgorze: dwanaście sztuk po dwa grosze. Bursztyn znaleziony na brzegu po sztormie: pół funta. Kupiec z kantoru dał za niego dwadzieścia groszy, choć wart był więcej.\n\nDla rybaków za połów: osiemnaście groszy. Drewno do wędzarni: pięć groszy.\n\nW nocy ktoś zostawił pod drzwiami dwie beczki bez znaku. Nie pytam. Oddam, kiedy po nie przyjdą.\n\nZostało w skrzynce: pięćdziesiąt jeden groszy.",
+        "glossary": [
+          {
+            "form": "wędzarnia",
+            "base": "wędzarnia",
+            "english": "smokehouse"
+          },
+          {
+            "form": "Wędzone",
+            "base": "wędzony",
+            "english": "smoked"
+          },
+          {
+            "form": "kopy",
+            "base": "kopa",
+            "english": "threescore, sixty"
+          },
+          {
+            "form": "Węgorze",
+            "base": "węgorz",
+            "english": "eel"
+          },
+          {
+            "form": "połów",
+            "base": "połów",
+            "english": "catch (of fish)"
+          },
+          {
+            "form": "skrzynce",
+            "base": "skrzynka",
+            "english": "box"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-tally-01-q1",
+            "lang": "pl",
+            "prompt": "Ile Gertruda dostała za węgorze?",
+            "answers": [
+              "24 grosze.",
+              "12 groszy.",
+              "2 grosze.",
+              "20 groszy."
+            ],
+            "explanation": "Twelve eels at two grosze: twenty-four.",
+            "keyPhrase": "dwanaście sztuk po dwa grosze"
+          },
+          {
+            "id": "a4-r-tally-01-q2",
+            "lang": "pl",
+            "prompt": "Co Gertruda myśli o cenie za bursztyn?",
+            "answers": [
+              "Że kupiec zapłacił za mało.",
+              "Że kupiec przepłacił.",
+              "Że to była uczciwa cena.",
+              "Że bursztyn był fałszywy."
+            ],
+            "explanation": "„Dał za niego dwadzieścia groszy, choć wart był więcej.”",
+            "keyPhrase": "choć wart był więcej"
+          },
+          {
+            "id": "a4-r-tally-01-q3",
+            "lang": "pl",
+            "prompt": "Czyje mogą być beczki pod drzwiami?",
+            "answers": [
+              "Przemytników.",
+              "Kupca z kantoru.",
+              "Rybaków.",
+              "Celników."
+            ],
+            "explanation": "Barrels with no mark, left at night, „Nie pytam”: smugglers' goods (their note names her smokehouse as their meeting place).",
+            "keyPhrase": "dwie beczki bez znaku"
+          },
+          {
+            "id": "a4-r-tally-01-q4",
+            "lang": "pl",
+            "prompt": "Ile zostało Gertrudzie w skrzynce?",
+            "answers": [
+              "51 groszy.",
+              "74 grosze.",
+              "23 grosze.",
+              "56 groszy."
+            ],
+            "explanation": "30 + 24 + 20 = 74 in, 18 + 5 = 23 out: 51.",
+            "keyPhrase": "pięćdziesiąt jeden groszy"
+          }
+        ]
+      },
+      "_note": "The smokehouse is the smugglers' meeting place (a4-r-note-01). The sums add up."
+    },
+    {
+      "id": "a4-r-chronicle-01",
+      "kind": "chronicle",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 16,
+        "xp": 42
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Z kroniki miasta Mewina",
+        "level": "B2",
+        "text": "Z KRONIKI MIASTA MEWINA.\n\nTego roku, kiedy w dolinie na południu szalał mór, do Mewina przez całą wiosnę nie przypłynął ani jeden statek. Kupcy zamorscy bali się zarazy i omijali nasz port. Ludzie jedli ryby i korę, bo zboża nie było.\n\nLatem przyjechał do kantoru posłaniec z zamku w dolinie, w szarym płaszczu, z listem zapieczętowanym czerwonym woskiem. Starszy kantoru zamknął się z nim w archiwum na trzy dni. Kiedy wyszli, starszy był blady i z nikim nie chciał rozmawiać.\n\nOd tamtej jesieni co miesiąc przyjeżdżają z doliny wozy pełne glinianych słojów. Kantor przyjmuje je bez cła i wysyła na północ, do wieży na skałach, gdzie nie ma żadnego miasta ani portu. Statki wracają puste, a jednak kantor bogaci się z roku na rok, bo od tamtej pory jego statki nigdy nie toną w drodze na północ.\n\nMgła przyszła od morza dopiero w tym roku. Ludzie mówią, że coś się zepsuło w tym, co wtedy uzgodniono. Kronikarz zapisuje to, co słyszy, a nie to, w co wierzy.\n\nKronikarz pamięta jeszcze, że tamtej jesieni po raz pierwszy zgasła latarnia na cyplu, tylko na jedną noc, i że rano na brzegu leżało pełno martwych mew. Nikt nie umiał tego wytłumaczyć. Potem latarnia paliła się przez dwadzieścia pięć lat bez przerwy, aż do tego lata, kiedy umarł stary latarnik. W porcie mówi się dziś, że kantor płaci zamkowi nie groszem, tylko czymś, czego nie widać.\n\nDopisek innym atramentem: starszy kantoru umarł przed rokiem. Na łożu śmierci prosił, żeby spalić archiwum. Nikt go nie posłuchał.",
+        "glossary": [
+          {
+            "form": "szalał",
+            "base": "szaleć",
+            "english": "to rage"
+          },
+          {
+            "form": "omijali",
+            "base": "omijać / ominąć",
+            "english": "to avoid, pass by"
+          },
+          {
+            "form": "posłaniec",
+            "base": "posłaniec",
+            "english": "messenger"
+          },
+          {
+            "form": "bogaci się",
+            "base": "bogacić się / wzbogacić się",
+            "english": "to grow rich"
+          },
+          {
+            "form": "toną",
+            "base": "tonąć / zatonąć",
+            "english": "to sink"
+          },
+          {
+            "form": "uzgodniono",
+            "base": "uzgadniać / uzgodnić",
+            "english": "to agree (impersonal)"
+          },
+          {
+            "form": "Kronikarz",
+            "base": "kronikarz",
+            "english": "chronicler"
+          },
+          {
+            "form": "łożu śmierci",
+            "base": "łoże śmierci",
+            "english": "deathbed"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-chronicle-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego wiosną statki nie przypływały do Mewina?",
+            "answers": [
+              "Bo kupcy bali się zarazy.",
+              "Bo była mgła.",
+              "Bo latarnia nie świeciła.",
+              "Bo port był zamknięty na zimę."
+            ],
+            "explanation": "„Kupcy zamorscy bali się zarazy i omijali nasz port.”",
+            "keyPhrase": "bali się zarazy"
+          },
+          {
+            "id": "a4-r-chronicle-01-q2",
+            "lang": "pl",
+            "prompt": "Co się zmieniło po wizycie posłańca z zamku?",
+            "answers": [
+              "Co miesiąc przyjeżdżają słoje, a statki kantoru nie toną.",
+              "Kantor przestał handlować.",
+              "Starszy kantoru wyjechał na zamek.",
+              "Mewin dostał nowe prawa miejskie."
+            ],
+            "explanation": "Jars every month since that autumn, and „od tamtej pory jego statki nigdy nie toną w drodze na północ.”",
+            "keyPhrase": "nigdy nie toną w drodze na północ"
+          },
+          {
+            "id": "a4-r-chronicle-01-q3",
+            "lang": "pl",
+            "prompt": "Dokąd kantor wysyła słoje?",
+            "answers": [
+              "Na północ, do wieży na skałach.",
+              "Do Lubeki.",
+              "Z powrotem do doliny.",
+              "Do spichrza w porcie."
+            ],
+            "explanation": "„Wysyła na północ, do wieży na skałach, gdzie nie ma żadnego miasta ani portu.”",
+            "keyPhrase": "do wieży na skałach"
+          },
+          {
+            "id": "a4-r-chronicle-01-q4",
+            "lang": "pl",
+            "prompt": "Czego chciał starszy kantoru przed śmiercią?",
+            "answers": [
+              "Żeby spalić archiwum.",
+              "Żeby otworzyć słoje.",
+              "Żeby zamknąć kantor.",
+              "Żeby zapisać umowę w kronice."
+            ],
+            "explanation": "„Na łożu śmierci prosił, żeby spalić archiwum. Nikt go nie posłuchał.”",
+            "keyPhrase": "prosił, żeby spalić archiwum"
+          }
+        ]
+      },
+      "_note": "The port's side of the plague year: the castle's messenger, the jars north to the tower, ships that never sink. The archive survives (Round 6)."
+    },
+    {
+      "id": "a4-r-notice-04",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 13,
+        "xp": 35
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Poszukiwany Szczupak",
+        "level": "B2",
+        "text": "KAPITAN PORTU I RADA MIASTA MEWINA OGŁASZAJĄ.\n\nPoszukiwany jest przemytnik zwany Szczupakiem: wysoki, chudy, z blizną przez lewą brew. Mówi szybko i połyka końcówki słów. Widziany na wydmach na zachód od portu i w wędzarniach pod latarnią.\n\nKto wskaże, gdzie się ukrywa, dostanie od kantoru trzydzieści groszy. Kto go przyprowadzi żywego, dostanie sto. Za martwego kantor nie zapłaci nic, bo martwy nie powie, komu sprzedawał towar.\n\nOstrzega się mieszkańców, żeby nie kupowali bursztynu ani sukna od ludzi, którzy przychodzą nocą. Kto kupi towar przemycony, zapłaci karę jak przemytnik.\n\nOstrzega się także rybaków, żeby nie chowali w swoich wędzarniach cudzych beczek. Straż przeszuka każdą wędzarnię pod latarnią przed świętem.",
+        "glossary": [
+          {
+            "form": "przemytnik",
+            "base": "przemytnik",
+            "english": "smuggler"
+          },
+          {
+            "form": "blizną",
+            "base": "blizna",
+            "english": "scar"
+          },
+          {
+            "form": "brew",
+            "base": "brew",
+            "english": "eyebrow"
+          },
+          {
+            "form": "połyka końcówki słów",
+            "base": "połykać końcówki",
+            "english": "to swallow the ends of words"
+          },
+          {
+            "form": "wskaże",
+            "base": "wskazywać / wskazać",
+            "english": "to point out"
+          },
+          {
+            "form": "przyprowadzi",
+            "base": "przyprowadzać / przyprowadzić",
+            "english": "to bring in"
+          },
+          {
+            "form": "przeszuka",
+            "base": "przeszukiwać / przeszukać",
+            "english": "to search"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a4-r-notice-04-q1",
+            "lang": "pl",
+            "prompt": "Jak mówi Szczupak?",
+            "answers": [
+              "Szybko i połyka końcówki słów.",
+              "Powoli i bardzo grzecznie.",
+              "Po niemiecku.",
+              "Szeptem."
+            ],
+            "explanation": "„Mówi szybko i połyka końcówki słów.” (So will his lines.)",
+            "keyPhrase": "połyka końcówki słów"
+          },
+          {
+            "id": "a4-r-notice-04-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego kantor nie zapłaci za martwego Szczupaka?",
+            "answers": [
+              "Bo martwy nie powie, komu sprzedawał towar.",
+              "Bo kantor nie płaci za zabijanie.",
+              "Bo straż chce go sama zabić.",
+              "Bo martwy nie ma przy sobie towaru."
+            ],
+            "explanation": "„Martwy nie powie, komu sprzedawał towar.”",
+            "keyPhrase": "martwy nie powie"
+          },
+          {
+            "id": "a4-r-notice-04-q3",
+            "lang": "pl",
+            "prompt": "Ile więcej dostanie ten, kto przyprowadzi Szczupaka, niż ten, kto tylko wskaże kryjówkę?",
+            "answers": [
+              "70 groszy więcej.",
+              "100 groszy więcej.",
+              "30 groszy więcej.",
+              "Tyle samo."
+            ],
+            "explanation": "Thirty for pointing out, a hundred for bringing him in alive: seventy more.",
+            "keyPhrase": "Kto go przyprowadzi żywego, dostanie sto"
+          },
+          {
+            "id": "a4-r-notice-04-q4",
+            "lang": "pl",
+            "prompt": "Co straż zrobi przed świętem?",
+            "answers": [
+              "Przeszuka wędzarnie pod latarnią.",
+              "Zamknie port.",
+              "Postawi nową latarnię.",
+              "Przeszuka kantor."
+            ],
+            "explanation": "„Straż przeszuka każdą wędzarnię pod latarnią przed świętem.”",
+            "keyPhrase": "przeszuka każdą wędzarnię"
+          }
+        ]
+      },
+      "_note": "Szczupak signs the smuggler's note (a4-r-note-01). His description (fast, swallows word endings) suits `pace: fast` lines later."
+    }
+  ]
+}
