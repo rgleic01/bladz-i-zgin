@@ -560,7 +560,7 @@
       "reading": {
         "title": "Akt oskarżenia",
         "level": "B2−",
-        "text": "AKT OSKARŻENIA. Sąd miejski w Kruczynie, w sprawie Hanny, zwanej Babką Hanką, akuszerki ze wsi pod puszczą.\n\nOskarża się ją, że:\nPo pierwsze, w nocy z czwartku na piątek przed trzema tygodniami była widziana na rozstajach, gdzie zbierała zioła pod szubienicą, choć uczciwa kobieta o tej porze śpi.\nPo drugie, że od tamtej nocy mgła podchodzi pod mury miasta i co rano jest bliżej.\nPo trzecie, że mówiła do siebie po nocach i wymawiała imiona, których nikt w mieście nie zna.\nPo czwarte, że krowa piekarza Bartosza dała krwawe mleko po tym, jak oskarżona przeszła obok jego obory.\n\nOskarżona twierdzi, że tamtej nocy spała w swojej chacie pod puszczą, trzy dni drogi stąd, a do miasta przyszła dopiero w sobotę. Zioła zbiera od czterdziestu lat dla chorych. Mówi, że imiona, które wymawia, to imiona dzieci, które przyjęła na świat, i że modli się za nie, bo nikt inny już ich nie pamięta.\n\nŚwiadków przesłucha sąd w ratuszu w przyszły czwartek, za kwadrans dziewiąta. Do tego czasu oskarżona zostaje w lochu.\n\nPodpisał pisarz sądowy.",
+        "text": "AKT OSKARŻENIA. Sąd miejski w Kruczynie, w sprawie Hanny, zwanej Babką Hanką, akuszerki ze wsi pod puszczą.\n\nOskarża się ją, że:\nPo pierwsze, w nocy z czwartku na piątek przed trzema tygodniami była widziana na rozstajach, gdzie zbierała zioła pod szubienicą, choć uczciwa kobieta o tej porze śpi.\nPo drugie, że od tamtej nocy mgła podchodzi pod mury miasta i co rano jest bliżej.\nPo trzecie, że mówiła do siebie po nocach i wymawiała imiona, których nikt w mieście nie zna.\nPo czwarte, że krowa piekarza Bartosza dała krwawe mleko po tym, jak oskarżona przeszła obok jego obory.\n\nOskarżona twierdzi, że tamtej nocy spała w swojej chacie pod puszczą, dwa dni drogi stąd, a do miasta przyszła dopiero w sobotę. Zioła zbiera od czterdziestu lat dla chorych. Mówi, że imiona, które wymawia, to imiona dzieci, które przyjęła na świat, i że modli się za nie, bo nikt inny już ich nie pamięta.\n\nŚwiadków przesłucha sąd w ratuszu w przyszły czwartek, za kwadrans dziewiąta. Do tego czasu oskarżona zostaje w lochu.\n\nPodpisał pisarz sądowy.",
         "glossary": [
           {
             "form": "akuszerki",
@@ -617,12 +617,12 @@
             "lang": "en",
             "prompt": "Which part of her own account, if true, would undo the first charge?",
             "answers": [
-              "She slept in her hut three days' walk away and came only on Saturday",
+              "She slept in her hut two days' walk away and came only on Saturday",
               "She has gathered herbs for the sick for forty years",
               "She prays for the children she delivered",
               "She only walked past the baker's cowshed"
             ],
-            "explanation": "The first charge puts her at the crossroads on Thursday night. If she was asleep three days away and arrived on Saturday, she couldn't have been there.",
+            "explanation": "The first charge puts her at the crossroads on Thursday night. If she was asleep two days away and arrived on Saturday, she couldn't have been there.",
             "keyPhrase": "tamtej nocy spała w swojej chacie pod puszczą"
           },
           {

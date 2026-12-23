@@ -31,10 +31,15 @@ describe("party membership", () => {
     expect(joinParty(save, "jan")).toBe(false);
     expect(joinParty(save, "nobody")).toBe(false);
     expect(save.party.members).toEqual(["jan"]);
-    save.party.members.push("sroka", "x");
+    // Unknown ids in the save are ignored.
+    save.party.members.push("nobody-else");
     expect(partyMembers(save)).toEqual(["jan"]);
+    expect(joinParty(save, "sroka")).toBe(false); // full: two in the list
+    leaveParty(save, "nobody-else");
+    expect(joinParty(save, "sroka")).toBe(true);
+    expect(partyMembers(save)).toEqual(["jan", "sroka"]);
     leaveParty(save, "jan");
-    expect(save.party.members).toEqual(["sroka", "x"]);
+    expect(save.party.members).toEqual(["sroka"]);
   });
 });
 

@@ -430,6 +430,42 @@
     {
      "height": 16,
      "id": 14,
+     "name": "a3-sedzia",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 64,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a3-sedzia"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 15,
+     "name": "a3-hanka-sad",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 336,
+     "y": 96,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a3-hanka-sad"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 16,
      "name": "kapliczka",
      "rotation": 0,
      "type": "shrine",
@@ -440,7 +476,7 @@
     },
     {
      "height": 16,
-     "id": 15,
+     "id": 17,
      "name": "zaulek",
      "rotation": 0,
      "type": "creature",
@@ -451,7 +487,7 @@
     },
     {
      "height": 16,
-     "id": 16,
+     "id": 18,
      "name": "boruta",
      "rotation": 0,
      "type": "creature",
@@ -469,7 +505,7 @@
     },
     {
      "height": 16,
-     "id": 17,
+     "id": 19,
      "name": "z-lochu",
      "rotation": 0,
      "type": "trigger",
@@ -480,7 +516,7 @@
     },
     {
      "height": 16,
-     "id": 18,
+     "id": 20,
      "name": "sygnaturka-1",
      "rotation": 0,
      "type": "relic",
@@ -498,7 +534,7 @@
     },
     {
      "height": 16,
-     "id": 19,
+     "id": 21,
      "name": "sygnaturka-2",
      "rotation": 0,
      "type": "relic",
@@ -516,7 +552,7 @@
     },
     {
      "height": 16,
-     "id": 20,
+     "id": 22,
      "name": "sygnaturka-3",
      "rotation": 0,
      "type": "relic",
@@ -534,7 +570,7 @@
     },
     {
      "height": 16,
-     "id": 21,
+     "id": 23,
      "name": "skrzynia-mur",
      "rotation": 0,
      "type": "chest",
@@ -545,7 +581,7 @@
     },
     {
      "height": 16,
-     "id": 22,
+     "id": 24,
      "name": "skrzynia-podworze",
      "rotation": 0,
      "type": "chest",
@@ -556,7 +592,7 @@
     },
     {
      "height": 16,
-     "id": 23,
+     "id": 25,
      "name": "skrzynia-piekarz",
      "rotation": 0,
      "type": "chest",
@@ -574,7 +610,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 24,
+ "nextobjectid": 26,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

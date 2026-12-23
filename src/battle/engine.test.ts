@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Battle, type BattleEvent, type BattleSetup, type CompanionSetup, type EnemyDef, type PlayerSetup } from "./engine";
+import { Battle, HERO, type BattleEvent, type BattleSetup, type CompanionSetup, type EnemyDef, type PlayerSetup } from "./engine";
 
 /** rng 0.5 → damage variance ×1.0, so damage = (power + attack) × multipliers − defence. */
 const mid = (): number => 0.5;
@@ -431,5 +431,40 @@ describe("Song powers", () => {
     expect(battle.active).toBe("jan");
     expect(battle.songs).toEqual([]);
     expect(() => battle.act({ kind: "song", songId: bell.id })).toThrow();
+  });
+});
+
+describe("thief skills (Sroka)", () => {
+  const steal = { id: "lepkie-palce", name: "Lepkie palce", type: "miecz" as const, power: 1, cost: 0, steals: true };
+  const sand = { id: "piasek-w-oczy", name: "Piasek w oczy", type: "miecz" as const, power: 1, cost: 0, weakens: { attack: 5, rounds: 2 } };
+
+  it("steals the enemy's grosze once, and keeps them on a win on top of the reward", () => {
+    const battle = new Battle(setup({ player: player({ skills: [steal] }), enemies: [enemy({ hp: 40, gold: [7, 7], attack: 0, attacks: [{ name: "Nic", type: "kly", power: 0 }] })] }), mid);
+    battle.start();
+    const first = battle.act({ kind: "skill", skillId: steal.id, target: 0 });
+    expect(first).toContainEqual({ type: "steal", enemy: 0, gold: 7 });
+    const second = battle.act({ kind: "skill", skillId: steal.id, target: 0 });
+    expect(second.some((event) => event.type === "steal")).toBe(false);
+    for (let i = 0; i < 300 && !battle.outcome; i += 1) battle.act({ kind: "attack", weaponId: "miecz", target: 0 });
+    expect(battle.outcome).toBe("won");
+    expect(battle.result.gold).toBe(14); // 7 stolen + 7 dropped
+  });
+
+  it("lowers the enemy's attack for the given rounds", () => {
+    const hits = (withSand: boolean): number[] => {
+      const battle = new Battle(setup({ player: player({ skills: [sand], hp: 300, maxHp: 300, defence: 0 }), enemies: [enemy({ hp: 500, attack: 6, speed: 1 })] }), mid);
+      battle.start();
+      const damage: number[] = [];
+      for (let round = 0; round < 3; round += 1) {
+        const events = battle.act(withSand && round === 0 ? { kind: "skill", skillId: sand.id, target: 0 } : { kind: "attack", weaponId: "miecz", target: 0 });
+        for (const event of events) if (event.type === "damage" && event.target === HERO) damage.push(event.amount);
+      }
+      return damage;
+    };
+    const plain = hits(false);
+    const sanded = hits(true);
+    expect(sanded[0]).toBeLessThan(plain[0]);
+    expect(sanded[1]).toBeLessThan(plain[1]);
+    expect(sanded[2]).toBe(plain[2]);
   });
 });

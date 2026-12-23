@@ -640,6 +640,8 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ("npc", "a3-proboszcz", 32, 9, 1, 1, {"npc": "a3-proboszcz"}),        # church, inside the door
         ("npc", "a3-kasia", 20, 12, 1, 1, {"npc": "a3-kasia"}),               # by the well (visibleWhen a3-q3); later the inn (positions)
         ("npc", "a3-straznik", 22, 20, 1, 1, {"npc": "a3-straznik"}),         # south edge of the square
+        ("npc", "a3-sedzia", 20, 4, 1, 1, {"npc": "a3-sedzia"}),              # the judge, town hall (during a3-q12)
+        ("npc", "a3-hanka-sad", 21, 6, 1, 1, {"npc": "a3-hanka-sad"}),        # the accused, opposite (during a3-q12)
         ("shrine", "kapliczka", 29, 13, 1, 1, {}),        # in front of the cross (29,12)
         # Speaking creatures: 1 slot for the town's 2 (skrzat, uboze). Boruta (a haggle) has his own fixed spot.
         ("creature", "zaulek", 39, 22, 1, 1, {}),           # the alley behind the houses
@@ -705,7 +707,11 @@ SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
     # cell 3 (18,9), cell 4 (25,9).
     "opensLater": [(4, 9), (11, 9), (18, 9), (25, 9)],
     "objects": [
-        ("spawn", "cela", 11, 12, 1, 1, {}),               # the player's cell (cell 2); the arrest puts him here
+        ("spawn", "cela", 11, 12, 1, 1, {}),
+        # Round 7 people (content/area3/npcs.json): shown until she joins / until the escape (visibleWhen).
+        ("npc", "a3-sroka", 6, 12, 1, 1, {"npc": "a3-sroka"}),         # cell 1, by the wall (her steps play at 9,12)
+        ("npc", "a3-klucznik", 24, 4, 1, 1, {"npc": "a3-klucznik"}),   # the jailer, guard room
+        ("npc", "a3-hanka", 18, 12, 1, 1, {"npc": "a3-hanka"}),        # cell 3 (her step plays at 13,12)               # the player's cell (cell 2); the arrest puts him here
         # The guard wakes in the riot (choice 3, a3-escape-riot): two in the corridor between the cells and the stairs.
         ("enemy", "straz-korytarz", 13, 8, 1, 1, {"enemy": "straz-miejska", "afterFlag": "a3-escape-riot"}),
         ("enemy", "straz-schody", 15, 4, 1, 1, {"enemy": "straz-miejska", "afterFlag": "a3-escape-riot"}),

@@ -30,10 +30,14 @@
     { "id": "pochodnia", "name": "Pochodnia", "type": "ogien", "power": 6, "cost": 2 },
     { "id": "podkowa", "name": "Żelazna podkowa", "type": "zelazo", "power": 5, "cost": 2 },
     { "id": "srebrny-noz", "name": "Srebrny nóż", "type": "srebro", "power": 5, "cost": 2 },
-    { "id": "gromnica", "name": "Gromnica", "type": "swiatlo", "power": 8, "cost": 3 }
+    { "id": "gromnica", "name": "Gromnica", "type": "swiatlo", "power": 8, "cost": 3 },
+    { "id": "rzut-nozem", "name": "Rzut nożem", "type": "miecz", "power": 3, "hits": 2, "cost": 2, "_note": "Sroka: a thrown knife, two quick hits (each can chip a shield). Name from the content session (Round 7)." },
+    { "id": "lepkie-palce", "name": "Lepkie palce", "type": "miecz", "power": 1, "cost": 1, "steals": true, "_note": "Sroka: a light cut and a quick hand; takes the enemy's grosze once (kept on a win or a flight)." },
+    { "id": "piasek-w-oczy", "name": "Piasek w oczy", "type": "miecz", "power": 1, "cost": 2, "weakens": { "attack": 5, "rounds": 2 }, "_note": "Sroka: sand in the eyes; the enemy's attack is 5 lower this round and the next." }
   ],
   "combos": [
-    { "id": "zelazo-i-ogien", "name": "Ogień i żelazo", "description": "Twoja pochodnia i topór Jana. Razem łamią każdą tarczę.", "descriptionEn": "Your torch and Jan's axe. Together they break any shield.", "with": "jan", "needsFlag": "trust:jan:combo", "type": "zelazo", "power": 8, "cost": 3, "breaks": true }
+    { "id": "zelazo-i-ogien", "name": "Ogień i żelazo", "description": "Twoja pochodnia i topór Jana. Razem łamią każdą tarczę.", "descriptionEn": "Your torch and Jan's axe. Together they break any shield.", "with": "jan", "needsFlag": "trust:jan:combo", "type": "zelazo", "power": 8, "cost": 3, "breaks": true },
+    { "id": "szybka-reka", "name": "Szybka ręka", "description": "Ty z przodu, Sroka z boku. Dwa ciosy, zanim wróg się obejrzy.", "descriptionEn": "You from the front, Sroka from the side. Two blows before the enemy can turn.", "with": "sroka", "needsFlag": "trust:sroka:combo", "type": "miecz", "power": 5, "hits": 2, "cost": 2, "_note": "Name from the content session; the description is Claude Code's Polish, unreviewed." }
   ],
   "songs": [
     {
@@ -60,6 +64,8 @@
     "break": "Przełamanie!",
     "stunned": "Ogłuszenie",
     "recover": "Tarcza wraca",
+    "stolen": "Kradzież",
+    "weakened": "Osłabienie",
     "noEnergy": "Brak energii",
     "noItems": "Brak przedmiotów",
     "fleeFailed": "Nie udało się uciec",

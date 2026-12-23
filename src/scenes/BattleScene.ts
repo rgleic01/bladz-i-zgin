@@ -400,6 +400,14 @@ export class BattleScene extends Phaser.Scene {
         this.floatNumber(event.enemy, this.labels.stunned, "#f4e7b0");
         await this.wait(STEP_MS * 0.5);
         return;
+      case "steal":
+        this.floatNumber(event.enemy, `${this.labels.stolen} +${formatMoney(event.gold)}`, "#e8a417");
+        await this.wait(STEP_MS * 0.6);
+        return;
+      case "weakened":
+        this.floatNumber(event.enemy, this.labels.weakened, "#9bb9c3");
+        await this.wait(STEP_MS * 0.5);
+        return;
       case "stunned":
         this.floatNumber(event.enemy, this.labels.stunned, "#9bb9c3");
         await this.wait(STEP_MS);

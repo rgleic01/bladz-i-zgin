@@ -5,22 +5,86 @@
     "weapon: an item id from items.json (name, damage type and power come from there). skills: ids from battle.json skills.",
     "threat: how likely enemies are to pick this member (the hero is 1). A tank has more.",
     "trust: what Zaufanie unlocks. Each entry sets its flag once the companion's trust reaches `at` (one point per understood campfire talk, content/campfire.json). Combo skills in battle.json name the flag they need; quest steps and ending lines read the others.",
-    "Jan (Rob, 2026-12-17: „steady”): a dependable tank, not a damage dealer. +10 HP, +1 defence, −1 speed, the axe, threat 2 (enemies go for him twice as often). Area 2's balance bands are tuned for these numbers (balance.test.ts, \"Area 2\"). His sprite is still a first pick."
+    "Jan (Rob, 2026-12-17: „steady”): a dependable tank, not a damage dealer. +10 HP, +1 defence, −1 speed, the axe, threat 2 (enemies go for him twice as often). Area 2's balance bands are tuned for these numbers (balance.test.ts, \"Area 2\"). His sprite is still a first pick.",
+    "Sroka (Area 3, joins in the jail, a3-q8): fast, knives, steals and debuffs (WORLD_PLAN §4.2). Numbers are placeholders for Claude Code: a little less HP and defence than the hero, more speed; threat 1. Her weapon is the plain miecz for now (a knife is a short blade, damage type miecz); skills: srebrny-noz (exists) plus three new ones for Claude Code to add to battle.json: „Rzut nożem” (rzut-nozem: a thrown knife, two quick hits, miecz), „Lepkie palce” (lepkie-palce: steals an item or grosze from an enemy; lit. 'sticky fingers', the idiom for a thief), „Piasek w oczy” (piasek-w-oczy: blinds one enemy, lowers its attack for two rounds). Trust as Jan's: 2 a combo, 4 her personal quest (her brother in the castle mines), 6 her better ending line."
   ],
   "companions": [
     {
       "id": "jan",
       "name": "Jan",
-      "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 0 },
-      "stats": { "maxHp": 10, "attack": 0, "defence": 1, "speed": -1 },
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 0
+      },
+      "stats": {
+        "maxHp": 10,
+        "attack": 0,
+        "defence": 1,
+        "speed": -1
+      },
       "weapon": "topor",
-      "skills": ["podkowa", "pochodnia"],
+      "skills": [
+        "podkowa",
+        "pochodnia"
+      ],
       "threat": 2,
       "trust": [
-        { "at": 2, "flag": "trust:jan:combo", "what": "combo skill „Ogień i żelazo” (battle.json combos)" },
-        { "at": 4, "flag": "trust:jan:quest", "what": "the next step of Jan's personal quest (Area 2+ content)" },
-        { "at": 6, "flag": "trust:jan:ending", "what": "Jan's better ending line (Area 6 content)" }
+        {
+          "at": 2,
+          "flag": "trust:jan:combo",
+          "what": "combo skill „Ogień i żelazo” (battle.json combos)"
+        },
+        {
+          "at": 4,
+          "flag": "trust:jan:quest",
+          "what": "the next step of Jan's personal quest (Area 2+ content)"
+        },
+        {
+          "at": 6,
+          "flag": "trust:jan:ending",
+          "what": "Jan's better ending line (Area 6 content)"
+        }
       ]
+    },
+    {
+      "id": "sroka",
+      "name": "Sroka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 102
+      },
+      "stats": {
+        "maxHp": -4,
+        "attack": 1,
+        "defence": -1,
+        "speed": 2
+      },
+      "weapon": "miecz",
+      "skills": [
+        "rzut-nozem",
+        "lepkie-palce",
+        "piasek-w-oczy",
+        "srebrny-noz"
+      ],
+      "threat": 1,
+      "trust": [
+        {
+          "at": 2,
+          "flag": "trust:sroka:combo",
+          "what": "a combo skill with the hero (battle.json combos; name suggestion „Szybka ręka”)"
+        },
+        {
+          "at": 4,
+          "flag": "trust:sroka:quest",
+          "what": "the next step of Sroka's personal quest: her brother in the castle mines (Area 4+ content)"
+        },
+        {
+          "at": 6,
+          "flag": "trust:sroka:ending",
+          "what": "Sroka's better ending line (Area 6 content)"
+        }
+      ],
+      "_note": "Numbers and skills are placeholders (see _notes); the name line is in a3-q8 („Mów mi Sroka. Bo biorę wszystko, co się błyszczy.”)."
     }
   ]
 }

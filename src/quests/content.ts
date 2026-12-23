@@ -45,12 +45,16 @@ export type Figure = Spot & {
 };
 type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[]; figure?: Figure };
 /** narration: a short unvoiced text shown with the lines (e.g. Dobrawa humming as the basket comes back). */
-export type TalkStep = StepBase & { kind: "talk"; npc: string; lines: VoicedLine[]; takesItem?: string; narration?: string; narrationEn?: string };
+/**
+ * `at` (talk and listen): the step plays at that spot instead of at the NPC, who then only names the speaker
+ * (Sroka through the cell wall; the jailer heard from inside the bars).
+ */
+export type TalkStep = StepBase & { kind: "talk"; npc: string; at?: Spot; lines: VoicedLine[]; takesItem?: string; narration?: string; narrationEn?: string };
 /**
  * failFlags (Area 3's trial testimony): one try only; failing sets these flags and the quest goes on anyway
  * (e.g. `a3-hanka-hanged`). Without it, a failed listen step is retried until passed.
  */
-export type ListenStep = StepBase & { kind: "listen"; npc: string; lines: VoicedLine[]; questions: Question[]; pass: number; failFlags?: string[] };
+export type ListenStep = StepBase & { kind: "listen"; npc: string; at?: Spot; lines: VoicedLine[]; questions: Question[]; pass: number; failFlags?: string[] };
 export type DirectionsStep = StepBase & { kind: "directions"; npc: string; lines: VoicedLine[]; target: Target; wrongTargets: WrongTarget[] };
 /** readingId: the reading in readings.json this step copies (Jan's bark notes); for reference only. */
 export type ReadStep = StepBase & { kind: "read"; at: Spot | { item: string }; reading: Reading; pass: number; readingId?: string };
@@ -93,7 +97,16 @@ export type Quest = {
    * arrest: the town guard takes everything carried (src/progression/confiscation.ts) and the player wakes
    * at `entry` (an object name) on `map` (the Area 3 jail). returnGear: the evidence-room heist gives it back.
    */
-  onComplete?: { setFlags?: string[]; startQuests?: string[]; joinParty?: string[]; leaveParty?: string[]; arrest?: { map: string; entry: string }; returnGear?: boolean };
+  onComplete?: {
+    setFlags?: string[];
+    /** Flags set only if `when` holds at completion (a3-q12: Hanka saved unless a testimony failed). */
+    setFlagsWhen?: Array<{ when: NpcWhen; flags: string[] }>;
+    startQuests?: string[];
+    joinParty?: string[];
+    leaveParty?: string[];
+    arrest?: { map: string; entry: string };
+    returnGear?: boolean;
+  };
   /** Walking into this area starts the quest, if it is available. */
   startsOn?: Spot;
   /** Prop tiles that are gone once the named step is finished (the Wodnik's pots). */
@@ -262,6 +275,7 @@ export function validateQuestContent(
         else checkSpot(step.at, at);
       }
       if (step.kind === "talk") checkItem(step.takesItem, at);
+      if ((step.kind === "talk" || step.kind === "listen") && step.at) checkSpot(step.at, at);
       if (step.kind === "dictation" || step.kind === "choice") {
         if (!step.npc && !step.at) problems.push(`${at}: needs npc or at`);
         if (step.at) checkSpot(step.at, at);
