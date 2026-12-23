@@ -1,0 +1,2911 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 4 listening bank A (B2), 60 items: 6 gist, 6 detail, 5 heard, 5 response, 4 gap, 4 notSaid, 6 who, 5 tone, 4 sequence, 4 dictation, 5 crier, 6 number. Difficulty 12 × 1, 30 × 2, 18 × 3. 18 overheard items (2–3 voices).",
+    "Fast (`pace: \"fast\"`, 20 items): gist-002, gist-004, detail-003, detail-006, heard-003, heard-005, response-003, response-005, gap-003, notSaid-002, notSaid-004, who-002, who-005, who-006, tone-003, tone-005, sequence-002, number-001, number-002, number-005. The first 10 fast items keep English questions and options (marked in `_note`): gist-002, detail-003, detail-006, notSaid-002, who-002, who-005, tone-003, sequence-002, number-002, number-005. The other fast items are in Polish. No fast dictation.",
+    "Answer language: Polish by default, a level below the lines (`lang: pl`), crier included. English: the first 10 fast items and all number items.",
+    "Register (Pan/Pani vs ty): who-002 (a fisherman asks to drop the „pan”), who-003 (servant: she says „pan”, he says ty), who-004 (the skipper switches to ty), who-006 (the bought officer drops the courtesy so nobody knows they're acquainted), tone-002 (polite on purpose, losing patience), tone-003 (Sroka mocks „szanowna pani”); also response-002, response-004 and dictation-004.",
+    "Reported speech: gist-004, detail-001, detail-004 (what the harbour master did and did not say), detail-005, sequence-003 (kazał + infinitive), number-006; detail-003 retells a sale.",
+    "Aspect in context: detail-002 (zamykali / zamknęli), gap-001 (wypłynął), gap-002 (przychodziłem), gap-003 (zanim się obudzi), gap-004 (płynął / dopłynął). Participles: heard-002 (zatopiony), heard-004 (przemycone, suszącymi się), notSaid-003 (rozbitych), crier-004 (wyładowany).",
+    "Kept from Round 1: Mewin, the cog „Święta Gertruda” and Klaus Wendt, Gertruda's smokehouse and its prices (a kopa for ten, half a pound of amber for twenty), Szczupak and Rudy, the bought evening officer, the light going out just after midnight, the customs rates (eight a last of herring, twelve a barrel of wine, sealed jars free and uninspected), the port closed St Martin's to Candlemas, ten grosze for information on smugglers, two grosze a day at the quay, Sroka known on the coast.",
+    "New small facts (usable later): the old keeper used to say the light had gone out before, but only for a moment (detail-005); the evening officer is sometimes off and a young, honest one replaces him (gist-004); smugglers' signal: a torch waved three times on the dune, a pause, once more, and in mist they wait a night (detail-006); the scribe's servant Agnieszka (who-003); Klaus Wendt hires two men „who can keep quiet” for a voyage north (crier-005); the kantor's ledger is eight jars short this year (number-006); St Martin's is about two weeks away (crier-003). Names used once: Marta (an old amber gatherer), Józef (a widow's drowned husband).",
+    "Story hints only: the jars (crier-004, crier-005, number-006), the light going out (detail-005, sequence-004), the mist taking ships' names (gist-006, dictation-002), the mother who lost her drowned son's name (gist-003) and the widow who'd give her husband's away (tone-004). Nothing about the letter, Sroka's forgery, the elders or Racibor.",
+    "No tides: the Baltic has almost none, so the water-level item (number-004) uses the wind, which is accurate.",
+    "Modern-sounding colloquialisms kept because they are timeless street Polish: weź (no), dawaj, a bo ja wiem, czy co, weź nie żartuj. None of the thieves' cant from the brief's list is used."
+  ],
+  "items": [
+    {
+      "id": "a4-l-gist-001",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Mgła przyszła dziś od morza tak gęsta, że rybacy nie wypłynęli. Siedzą w osadzie i naprawiają sieci.",
+          "en": "The mist came in from the sea so thick today that the fishermen didn't go out. They're sitting in the village mending nets."
+        }
+      ],
+      "question": "Dlaczego rybacy są dziś w osadzie?",
+      "options": [
+        "Bo przez mgłę nie mogli wypłynąć.",
+        "Bo ich sieci się podarły.",
+        "Bo sztorm zniszczył łodzie.",
+        "Bo sprzedali już wszystkie ryby."
+      ],
+      "answer": "Bo przez mgłę nie mogli wypłynąć.",
+      "explanation": "„Tak gęsta, że rybacy nie wypłynęli”: the mist kept them in. They mend nets because they stayed, not the other way round.",
+      "keyPhrase": "rybacy nie wypłynęli",
+      "glossary": [
+        {
+          "form": "Mgła",
+          "base": "mgła",
+          "english": "mist"
+        },
+        {
+          "form": "wypłynęli",
+          "base": "wypływać / wypłynąć",
+          "english": "to sail out"
+        },
+        {
+          "form": "naprawiają",
+          "base": "naprawiać / naprawić",
+          "english": "to mend"
+        }
+      ],
+      "tags": [
+        "sea",
+        "weather",
+        "fishing",
+        "mist"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-gist-002",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Ej, ostrożnie z tymi skrzyniami! To nie śledzie, to wino z południa. Jak coś stłuczesz, płacisz z własnej kieszeni.",
+          "en": "Hey, careful with those crates! That's not herring, that's wine from the south. If you break anything, you pay out of your own pocket.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "Dobra, dobra, nie krzycz. Ile tego jeszcze? Bo plecy mi już wysiadają.",
+          "en": "All right, all right, don't shout. How much more is there? Because my back's giving out.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Jeszcze dwadzieścia. No to co, ruszamy?",
+          "en": "Twenty more. Right then, shall we get going?",
+          "pace": "fast"
+        }
+      ],
+      "question": "What is going on?",
+      "options": [
+        "Two men are unloading wine, and one of them is tired",
+        "Two men are loading herring onto a ship",
+        "A merchant is selling wine on the quay",
+        "Two men are arguing about a broken crate"
+      ],
+      "answer": "Two men are unloading wine, and one of them is tired",
+      "explanation": "Crates of wine („ostrożnie z tymi skrzyniami… to wino”), twenty still to go, and „plecy mi już wysiadają”: unloading, and one of them is tired. Nothing is broken yet.",
+      "keyPhrase": "ostrożnie z tymi skrzyniami",
+      "glossary": [
+        {
+          "form": "skrzyniami",
+          "base": "skrzynia",
+          "english": "crate"
+        },
+        {
+          "form": "stłuczesz",
+          "base": "tłuc / stłuc",
+          "english": "to break (glass)"
+        },
+        {
+          "form": "z własnej kieszeni",
+          "base": "z własnej kieszeni",
+          "english": "out of one's own pocket"
+        },
+        {
+          "form": "wysiadają",
+          "base": "wysiadać",
+          "english": "to give out (colloq.)"
+        }
+      ],
+      "tags": [
+        "port",
+        "trade"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (1/10)"
+    },
+    {
+      "id": "a4-l-gist-003",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mój syn utonął trzy lata temu, tam, za cyplem. Codziennie przychodzę na brzeg i wołam go. Tylko że od zeszłej jesieni… nie wiem już, jak go wołać. Imię mi uciekło jak woda przez palce.",
+          "en": "My son drowned three years ago, out there past the spit. Every day I come to the shore and call him. Only since last autumn… I don't know any more what to call him. The name slipped away from me like water through my fingers."
+        }
+      ],
+      "question": "Co jest najgorsze dla tej kobiety?",
+      "options": [
+        "Że zapomniała imienia syna.",
+        "Że syn nie wrócił jeszcze z morza.",
+        "Że nie może już chodzić na brzeg.",
+        "Że syn utonął zeszłej jesieni."
+      ],
+      "answer": "Że zapomniała imienia syna.",
+      "explanation": "He drowned three years ago; since last autumn „imię mi uciekło”: she has lost his name.",
+      "keyPhrase": "Imię mi uciekło",
+      "glossary": [
+        {
+          "form": "utonął",
+          "base": "tonąć / utonąć",
+          "english": "to drown"
+        },
+        {
+          "form": "cyplem",
+          "base": "cypel",
+          "english": "spit (of land)"
+        },
+        {
+          "form": "wołam",
+          "base": "wołać",
+          "english": "to call"
+        },
+        {
+          "form": "uciekło",
+          "base": "uciekać / uciec",
+          "english": "to escape, slip away"
+        }
+      ],
+      "tags": [
+        "sea",
+        "family",
+        "mist"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint from the brief: the fisherwoman who can't remember her drowned son's name."
+    },
+    {
+      "id": "a4-l-gist-004",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Słuchaj, jutro nie da rady. Wieczorny celnik ma wolne, przyjdzie ten nowy, młody, a ten jeszcze nic nie wziął.",
+          "en": "Listen, tomorrow's no good. The evening customs officer has the day off, the new young one's coming, and he hasn't taken anything yet.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "To co, czekamy do piątku?",
+          "en": "So what, we wait till Friday?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "No a co mamy robić? W piątek stary wraca. Szczupak mówi, że do piątku słoje poleżą w wędzarni u Gertrudy.",
+          "en": "Well, what else can we do? On Friday the old one's back. Szczupak says the jars can stay at Gertruda's smokehouse till Friday.",
+          "pace": "fast"
+        }
+      ],
+      "question": "O czym rozmawiają mężczyźni?",
+      "options": [
+        "Czekają z przemytem, bo jutro przyjdzie uczciwy celnik.",
+        "Chcą jutro dać pieniądze nowemu celnikowi.",
+        "Boją się, że Gertruda znajdzie słoje.",
+        "Chcą w piątek uciec z portu."
+      ],
+      "answer": "Czekają z przemytem, bo jutro przyjdzie uczciwy celnik.",
+      "explanation": "The usual evening officer (the bought one) is off, and the new one „jeszcze nic nie wziął”: he hasn't taken a bribe yet. So they hold the jars until Friday.",
+      "keyPhrase": "ten jeszcze nic nie wziął",
+      "glossary": [
+        {
+          "form": "nie da rady",
+          "base": "nie da rady",
+          "english": "it can't be done"
+        },
+        {
+          "form": "ma wolne",
+          "base": "mieć wolne",
+          "english": "to have time off"
+        },
+        {
+          "form": "wziął",
+          "base": "brać / wziąć",
+          "english": "to take (here: a bribe)"
+        },
+        {
+          "form": "poleżą",
+          "base": "poleżeć",
+          "english": "to lie (for a while)"
+        }
+      ],
+      "tags": [
+        "port",
+        "smuggling",
+        "customs"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech („Szczupak mówi, że…”). Round 1 facts: the evening officer is bought; smugglers use Gertruda's smokehouse."
+    },
+    {
+      "id": "a4-l-gist-005",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Wiatr się zmienia, wieje teraz od lądu. Jeśli tak zostanie do rana, „Święta Gertruda” wypłynie o świcie.",
+          "en": "The wind is changing, it's blowing off the land now. If it stays like that till morning, the „Święta Gertruda” will sail at dawn."
+        }
+      ],
+      "question": "Od czego zależy, czy statek wypłynie rano?",
+      "options": [
+        "Od wiatru.",
+        "Od kapitana portu.",
+        "Od mgły.",
+        "Od ceny śledzi."
+      ],
+      "answer": "Od wiatru.",
+      "explanation": "„Jeśli tak zostanie do rana”: if the wind holds, the cog sails at dawn.",
+      "keyPhrase": "Jeśli tak zostanie do rana",
+      "glossary": [
+        {
+          "form": "wieje",
+          "base": "wiać",
+          "english": "to blow"
+        },
+        {
+          "form": "lądu",
+          "base": "ląd",
+          "english": "land"
+        },
+        {
+          "form": "świcie",
+          "base": "świt",
+          "english": "dawn"
+        }
+      ],
+      "tags": [
+        "sea",
+        "ships",
+        "weather"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-gist-006",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Wczoraj wpłynął statek, którego nikt nie znał. Pytam szypra: jak się nazywa wasza koga? A on patrzy na burtę, na tę deskę z nazwą, i nic. Deska czysta, jakby ktoś ją zmył.",
+          "en": "Yesterday a ship came in that nobody knew. I ask the skipper: what's your cog called? And he looks at the side, at the board with the name, and nothing. The board's blank, as if someone had washed it off."
+        },
+        {
+          "voice": "guard",
+          "text": "Mgła, dziadku. Od kiedy przychodzi od morza, statki tracą nazwy. Ludzie gadają, że niedługo zaczną tracić i ludzi.",
+          "en": "It's the mist, grandad. Ever since it started coming in from the sea, ships lose their names. People say soon they'll start losing people too."
+        }
+      ],
+      "question": "Co dziwnego stało się ze statkiem?",
+      "options": [
+        "Zniknęła jego nazwa i szyper nie umiał jej podać.",
+        "Szyper nie chciał podać nazwy statku.",
+        "Ktoś zmył burtę statku po sztormie.",
+        "Statek wpłynął do portu bez szypra."
+      ],
+      "answer": "Zniknęła jego nazwa i szyper nie umiał jej podać.",
+      "explanation": "The skipper looks at the name board and finds „deska czysta”: the name is gone and he can't say it. He isn't refusing.",
+      "keyPhrase": "Deska czysta",
+      "glossary": [
+        {
+          "form": "wpłynął",
+          "base": "wpływać / wpłynąć",
+          "english": "to sail in"
+        },
+        {
+          "form": "szypra",
+          "base": "szyper",
+          "english": "skipper"
+        },
+        {
+          "form": "burtę",
+          "base": "burta",
+          "english": "ship's side"
+        },
+        {
+          "form": "zmył",
+          "base": "zmywać / zmyć",
+          "english": "to wash off"
+        },
+        {
+          "form": "tracą",
+          "base": "tracić / stracić",
+          "english": "to lose"
+        }
+      ],
+      "tags": [
+        "sea",
+        "ships",
+        "mist"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: the mist takes the names of ships."
+    },
+    {
+      "id": "a4-l-detail-001",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Stara Marta mówiła, żeby bursztyn zbierać rano po sztormie, zanim przyjdą dzieci z osady.",
+          "en": "Old Marta used to say you should gather amber in the morning after a storm, before the children from the village come."
+        }
+      ],
+      "question": "Kiedy według Marty najlepiej zbierać bursztyn?",
+      "options": [
+        "Rano po sztormie.",
+        "Wieczorem po sztormie.",
+        "Rano przed sztormem.",
+        "Kiedy dzieci są na plaży."
+      ],
+      "answer": "Rano po sztormie.",
+      "explanation": "„Rano po sztormie, zanim przyjdą dzieci”: in the morning, after the storm.",
+      "keyPhrase": "rano po sztormie",
+      "glossary": [
+        {
+          "form": "mówiła",
+          "base": "mówić",
+          "english": "to say"
+        },
+        {
+          "form": "zbierać",
+          "base": "zbierać",
+          "english": "to gather"
+        },
+        {
+          "form": "sztormie",
+          "base": "sztorm",
+          "english": "storm"
+        },
+        {
+          "form": "zanim",
+          "base": "zanim",
+          "english": "before"
+        }
+      ],
+      "tags": [
+        "amber",
+        "sea"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech („mówiła, żeby…”). Marta is a new name, just a reference."
+    },
+    {
+      "id": "a4-l-detail-002",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Celnicy przez cały tydzień zamykali bramę o zmroku. Ale wczoraj zamknęli ją dopiero o północy, bo czekali na kogę z Lubeki.",
+          "en": "All week the customs men closed the gate at dusk. But yesterday they didn't close it until midnight, because they were waiting for a cog from Lübeck."
+        }
+      ],
+      "question": "Co było wczoraj inaczej niż zwykle?",
+      "options": [
+        "Bramę zamknięto później.",
+        "Bramę zamknięto wcześniej.",
+        "Brama była otwarta całą noc.",
+        "Celnicy w ogóle nie przyszli."
+      ],
+      "answer": "Bramę zamknięto później.",
+      "explanation": "„Zamykali” (imperfective) is the repeated, every-evening habit; „zamknęli ją dopiero o północy” (perfective) is the single time yesterday, much later.",
+      "keyPhrase": "zamknęli ją dopiero o północy",
+      "glossary": [
+        {
+          "form": "zamykali",
+          "base": "zamykać / zamknąć",
+          "english": "to close"
+        },
+        {
+          "form": "zmroku",
+          "base": "zmrok",
+          "english": "dusk"
+        },
+        {
+          "form": "dopiero",
+          "base": "dopiero",
+          "english": "only, not until"
+        },
+        {
+          "form": "Lubeki",
+          "base": "Lubeka",
+          "english": "Lübeck"
+        }
+      ],
+      "tags": [
+        "port",
+        "customs",
+        "time"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Aspect in context: zamykali / zamknęli."
+    },
+    {
+      "id": "a4-l-detail-003",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Słyszałaś? Kupiec z kantoru dał Gertrudzie dwadzieścia groszy za pół funta bursztynu.",
+          "en": "Have you heard? The merchant from the counting house gave Gertruda twenty grosze for half a pound of amber.",
+          "pace": "fast"
+        },
+        {
+          "voice": "old-woman",
+          "text": "Dwadzieścia? A bo ja wiem… za taki kawał w Lubece dostałaby czterdzieści. Okradł ją, i tyle.",
+          "en": "Twenty? Well, I don't know… for a piece like that she'd get forty in Lübeck. He robbed her, and that's that.",
+          "pace": "fast"
+        }
+      ],
+      "question": "What does the old woman think?",
+      "options": [
+        "The merchant paid Gertruda far too little",
+        "Gertruda asked too much for the amber",
+        "The amber was only worth twenty grosze",
+        "Gertruda should take her amber to Lübeck"
+      ],
+      "answer": "The merchant paid Gertruda far too little",
+      "explanation": "„Okradł ją, i tyle”: the old woman thinks Gertruda got far too little. Lübeck is only her comparison.",
+      "keyPhrase": "Okradł ją, i tyle",
+      "glossary": [
+        {
+          "form": "A bo ja wiem",
+          "base": "a bo ja wiem",
+          "english": "well, I don't know (colloq.)"
+        },
+        {
+          "form": "kawał",
+          "base": "kawał",
+          "english": "(big) piece"
+        },
+        {
+          "form": "Okradł",
+          "base": "okradać / okraść",
+          "english": "to rob"
+        },
+        {
+          "form": "i tyle",
+          "base": "i tyle",
+          "english": "and that's that"
+        }
+      ],
+      "tags": [
+        "amber",
+        "trade"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (2/10) Matches Gertruda's tally (a4-r-tally-01): twenty grosze for half a pound."
+    },
+    {
+      "id": "a4-l-detail-004",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Kapitan portu mówił, że statki nie mogą wypływać nocą. Nie mówił, że nie mogą stać przy nabrzeżu. Więc stoimy, a ładunek wyładujemy, jak się rozwidni.",
+          "en": "The harbour master said ships can't sail at night. He didn't say they can't stay at the quay. So we're staying, and we'll unload the cargo when it gets light."
+        }
+      ],
+      "question": "Czego, według marynarza, kapitan portu nie zabronił?",
+      "options": [
+        "Stania przy nabrzeżu w nocy.",
+        "Wypływania z portu nocą.",
+        "Wpływania do portu przed świtem.",
+        "Wyładowania towaru po zmroku."
+      ],
+      "answer": "Stania przy nabrzeżu w nocy.",
+      "explanation": "The harbour master forbade sailing out at night; „nie mówił, że nie mogą stać przy nabrzeżu”. The sailor only reports one rule.",
+      "keyPhrase": "Nie mówił, że nie mogą stać przy nabrzeżu",
+      "glossary": [
+        {
+          "form": "nabrzeżu",
+          "base": "nabrzeże",
+          "english": "quay"
+        },
+        {
+          "form": "ładunek",
+          "base": "ładunek",
+          "english": "cargo"
+        },
+        {
+          "form": "wyładujemy",
+          "base": "wyładowywać / wyładować",
+          "english": "to unload"
+        },
+        {
+          "form": "rozwidni",
+          "base": "rozwidniać się / rozwidnić się",
+          "english": "to get light"
+        }
+      ],
+      "tags": [
+        "port",
+        "ships"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech: what the harbour master actually said vs what he didn't."
+    },
+    {
+      "id": "a4-l-detail-005",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Stary latarnik mówił, że latarnia gasła już przedtem, ale zawsze tylko na chwilę. A teraz gaśnie każdej nocy zaraz po północy i nikt jej nie zapala aż do świtu.",
+          "en": "The old lighthouse keeper used to say the light had gone out before, but always just for a moment. And now it goes out every night just after midnight, and nobody lights it until dawn."
+        }
+      ],
+      "question": "Co się zmieniło z latarnią?",
+      "options": [
+        "Kiedyś gasła na chwilę, a teraz jest ciemna do rana.",
+        "Kiedyś gasła co noc, a teraz tylko czasem.",
+        "Teraz gaśnie przed północą.",
+        "Teraz ktoś zapala ją zaraz po północy."
+      ],
+      "answer": "Kiedyś gasła na chwilę, a teraz jest ciemna do rana.",
+      "explanation": "Before: „gasła… tylko na chwilę”. Now: out every night after midnight and „nikt jej nie zapala aż do świtu”.",
+      "keyPhrase": "nikt jej nie zapala aż do świtu",
+      "glossary": [
+        {
+          "form": "latarnik",
+          "base": "latarnik",
+          "english": "lighthouse keeper"
+        },
+        {
+          "form": "gasła",
+          "base": "gasnąć / zgasnąć",
+          "english": "to go out"
+        },
+        {
+          "form": "przedtem",
+          "base": "przedtem",
+          "english": "before"
+        },
+        {
+          "form": "zapala",
+          "base": "zapalać / zapalić",
+          "english": "to light"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "night"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech. Round 1 fact: the light goes out just after midnight."
+    },
+    {
+      "id": "a4-l-detail-006",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Znak taki: na wydmie trzy razy machną pochodnią, potem chwila przerwy, i jeszcze raz. Dopiero wtedy wypływacie.",
+          "en": "The signal's this: on the dune they'll wave a torch three times, then a short pause, and once more. Only then do you sail.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "A jak będzie mgła i nic nie zobaczymy?",
+          "en": "And what if there's mist and we can't see anything?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "To czekacie do następnej nocy. Nikt nie płynie na ślepo, zrozumiano?",
+          "en": "Then you wait till the next night. Nobody sails blind, understood?",
+          "pace": "fast"
+        }
+      ],
+      "question": "What must they do if there's mist?",
+      "options": [
+        "Wait another night",
+        "Sail out anyway",
+        "Wave the torch four times",
+        "Go back up to the dune"
+      ],
+      "answer": "Wait another night",
+      "explanation": "„To czekacie do następnej nocy”: in mist they wait. „Nikt nie płynie na ślepo.”",
+      "keyPhrase": "To czekacie do następnej nocy",
+      "glossary": [
+        {
+          "form": "machną",
+          "base": "machać / machnąć",
+          "english": "to wave"
+        },
+        {
+          "form": "pochodnią",
+          "base": "pochodnia",
+          "english": "torch"
+        },
+        {
+          "form": "na ślepo",
+          "base": "na ślepo",
+          "english": "blindly"
+        },
+        {
+          "form": "zrozumiano",
+          "base": "zrozumiano",
+          "english": "understood"
+        }
+      ],
+      "tags": [
+        "smuggling",
+        "night",
+        "mist"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (3/10)"
+    },
+    {
+      "id": "a4-l-heard-001",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Za dwa łaszty śledzi płaci się szesnaście groszy cła.",
+          "en": "For two lasts of herring you pay sixteen grosze in duty."
+        }
+      ],
+      "options": [
+        "łaszty",
+        "łasztów",
+        "łasztu",
+        "łaszt"
+      ],
+      "answer": "łaszty",
+      "explanation": "„Dwa łaszty”: after dwa–cztery, the nominative plural. Łasztów follows five and up; łasztu and łaszt are singular.",
+      "keyPhrase": "dwa łaszty śledzi",
+      "glossary": [
+        {
+          "form": "łaszty",
+          "base": "łaszt",
+          "english": "last (a measure of cargo)"
+        },
+        {
+          "form": "cła",
+          "base": "cło",
+          "english": "customs duty"
+        }
+      ],
+      "tags": [
+        "customs",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "reviewed": false,
+      "_note": "Matches the customs rates (a4-r-notice-01): eight grosze a last."
+    },
+    {
+      "id": "a4-l-heard-002",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Zatopiony statek leży za cyplem od dwudziestu lat.",
+          "en": "The sunken ship has been lying past the spit for twenty years."
+        }
+      ],
+      "options": [
+        "Zatopiony",
+        "Zatopione",
+        "Zatapiany",
+        "Zatopionym"
+      ],
+      "answer": "Zatopiony",
+      "explanation": "„Zatopiony statek”: the passive participle (sunk), masculine to agree with statek. Zatapiany would be being sunk; zatopione and zatopionym are other endings.",
+      "keyPhrase": "Zatopiony statek",
+      "glossary": [
+        {
+          "form": "Zatopiony",
+          "base": "zatopiony (zatopić)",
+          "english": "sunken"
+        },
+        {
+          "form": "cyplem",
+          "base": "cypel",
+          "english": "spit (of land)"
+        }
+      ],
+      "tags": [
+        "ships",
+        "sea"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Participle item."
+    },
+    {
+      "id": "a4-l-heard-003",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "No weź, nie przesadzaj, przecież to tylko parę słojów.",
+          "en": "Oh, come on, don't exaggerate, it's only a couple of jars.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "słojów",
+        "słoi",
+        "słoje",
+        "słojami"
+      ],
+      "answer": "słojów",
+      "explanation": "He says „słojów”. Słoi is the other correct genitive plural of słój, but not what you heard.",
+      "keyPhrase": "parę słojów",
+      "glossary": [
+        {
+          "form": "weź",
+          "base": "weź (colloq.)",
+          "english": "come on"
+        },
+        {
+          "form": "przesadzaj",
+          "base": "przesadzać",
+          "english": "to exaggerate"
+        },
+        {
+          "form": "słojów",
+          "base": "słój",
+          "english": "jar"
+        }
+      ],
+      "tags": [
+        "port",
+        "jars"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-heard-004",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Przemycone słoje celnicy znaleźli pod sieciami suszącymi się na płocie.",
+          "en": "The customs men found the smuggled jars under nets drying on the fence."
+        }
+      ],
+      "options": [
+        "suszącymi",
+        "suszonymi",
+        "suszącym",
+        "suszonych"
+      ],
+      "answer": "suszącymi",
+      "explanation": "„Sieciami suszącymi się”: the present active participle (nets that are drying). Suszonymi would be nets that have been dried.",
+      "keyPhrase": "suszącymi się na płocie",
+      "glossary": [
+        {
+          "form": "Przemycone",
+          "base": "przemycony (przemycić)",
+          "english": "smuggled"
+        },
+        {
+          "form": "suszącymi",
+          "base": "suszyć się",
+          "english": "drying"
+        },
+        {
+          "form": "płocie",
+          "base": "płot",
+          "english": "fence"
+        }
+      ],
+      "tags": [
+        "smuggling",
+        "customs",
+        "fishing"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "Participle item (two participles in one line)."
+    },
+    {
+      "id": "a4-l-heard-005",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Chodź no tu, pomóż mi z tą siecią, bo sama nie dam rady.",
+          "en": "Come here, will you, help me with this net, because I can't manage on my own.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "dam",
+        "dasz",
+        "da",
+        "damy"
+      ],
+      "answer": "dam",
+      "explanation": "„Sama nie dam rady”: a woman about herself, so first person dam. Dasz is you, da is he or she, damy is we.",
+      "keyPhrase": "nie dam rady",
+      "glossary": [
+        {
+          "form": "siecią",
+          "base": "sieć",
+          "english": "net"
+        },
+        {
+          "form": "nie dam rady",
+          "base": "nie dać rady",
+          "english": "I can't manage"
+        }
+      ],
+      "tags": [
+        "fishing"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-response-001",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Co podać? Piwo czy coś na ciepło?",
+          "en": "What can I get you? Beer, or something hot?"
+        }
+      ],
+      "options": [
+        "Poproszę zupę rybną.",
+        "Podałem mu piwo.",
+        "Ciepło tu u was.",
+        "Piwo jest w beczce."
+      ],
+      "answer": "Poproszę zupę rybną.",
+      "explanation": "„Co podać?” asks what you'd like, so you order. The others are in the past, comment on the room, or say where the beer is.",
+      "keyPhrase": "Co podać",
+      "glossary": [
+        {
+          "form": "podać",
+          "base": "podawać / podać",
+          "english": "to serve"
+        },
+        {
+          "form": "na ciepło",
+          "base": "na ciepło",
+          "english": "hot (food)"
+        }
+      ],
+      "tags": [
+        "tavern",
+        "food"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-response-002",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Czy pan zechce usiąść? Starszy kantoru przyjmie pana za chwilę.",
+          "en": "Would you care to sit down, sir? The elder of the counting house will see you in a moment."
+        }
+      ],
+      "options": [
+        "Dziękuję, postoję.",
+        "Usiadłem wczoraj w tawernie.",
+        "A ty czemu nie siadasz?",
+        "Starszy kantoru jest w porcie."
+      ],
+      "answer": "Dziękuję, postoję.",
+      "explanation": "A formal offer of a seat: accept it or decline politely. „A ty…” drops into ty with someone who has just used „pan”, which is rude.",
+      "keyPhrase": "Czy pan zechce usiąść",
+      "glossary": [
+        {
+          "form": "zechce",
+          "base": "zechcieć",
+          "english": "to be willing (formal)"
+        },
+        {
+          "form": "przyjmie",
+          "base": "przyjmować / przyjąć",
+          "english": "to receive (a visitor)"
+        }
+      ],
+      "tags": [
+        "kantor",
+        "register"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Register item: a formal offer, and the one reply that breaks the register."
+    },
+    {
+      "id": "a4-l-response-003",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "sroka",
+          "text": "No i co się tak gapisz? Pierwszy raz widzisz port, czy co?",
+          "en": "Well, what are you staring at? First time you've seen a port, or what?",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Szczerze? Tak, pierwszy raz.",
+        "Gapiłem się na port wczoraj.",
+        "Port jest bardzo duży.",
+        "A ty pierwszy raz widzisz mnie?"
+      ],
+      "answer": "Szczerze? Tak, pierwszy raz.",
+      "explanation": "She asks if it's your first time seeing a port: yes or no. The others answer something else or turn it back.",
+      "keyPhrase": "Pierwszy raz widzisz port",
+      "glossary": [
+        {
+          "form": "gapisz",
+          "base": "gapić się",
+          "english": "to stare"
+        },
+        {
+          "form": "czy co",
+          "base": "czy co",
+          "english": "or what (colloq.)"
+        }
+      ],
+      "tags": [
+        "port",
+        "sroka"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-response-004",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Co pan wiezie w tych beczkach? I proszę mi nie mówić, że śledzie, bo bym czuł.",
+          "en": "What are you carrying in those barrels, sir? And please don't tell me herring, because I'd smell it."
+        }
+      ],
+      "options": [
+        "Wino, proszę pana. Mam list od kupca.",
+        "Śledzie, proszę pana, świeże.",
+        "Wiozłem je wczoraj do kantoru.",
+        "A co pana to obchodzi?"
+      ],
+      "answer": "Wino, proszę pana. Mam list od kupca.",
+      "explanation": "He wants the real cargo and has ruled out herring (he'd smell it). „Śledzie” is exactly what he forbade; the rude one and the past-tense one don't answer.",
+      "keyPhrase": "proszę mi nie mówić, że śledzie",
+      "glossary": [
+        {
+          "form": "wiezie",
+          "base": "wieźć",
+          "english": "to carry (by cart or ship)"
+        },
+        {
+          "form": "beczkach",
+          "base": "beczka",
+          "english": "barrel"
+        },
+        {
+          "form": "czuł",
+          "base": "czuć",
+          "english": "to smell, feel"
+        }
+      ],
+      "tags": [
+        "customs",
+        "register"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-response-005",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Ej, masz może krzesiwo? Ogień w kaganku mi zgasł, a tu ciemno, choć oko wykol.",
+          "en": "Hey, have you got a flint and steel? The flame in my lamp went out, and it's pitch dark here.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Mam, proszę, tylko mi oddaj.",
+        "Zgasł mi wczoraj.",
+        "Tak, jest bardzo ciemno.",
+        "A gdzie masz kaganek?"
+      ],
+      "answer": "Mam, proszę, tylko mi oddaj.",
+      "explanation": "„Masz może krzesiwo?” asks to borrow something: give it (or say you don't have one).",
+      "keyPhrase": "masz może krzesiwo",
+      "glossary": [
+        {
+          "form": "krzesiwo",
+          "base": "krzesiwo",
+          "english": "flint and steel"
+        },
+        {
+          "form": "kaganku",
+          "base": "kaganek",
+          "english": "small oil lamp"
+        },
+        {
+          "form": "choć oko wykol",
+          "base": "ciemno, choć oko wykol",
+          "english": "pitch dark"
+        }
+      ],
+      "tags": [
+        "night",
+        "port"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-gap-001",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Mój mąż wypłynął rano i jeszcze nie wrócił.",
+          "en": "My husband sailed out this morning and hasn't come back yet."
+        }
+      ],
+      "options": [
+        "wypłynął",
+        "wypływał",
+        "wypłynie",
+        "wypłynęła"
+      ],
+      "answer": "wypłynął",
+      "gapText": "Mój mąż ___ rano i jeszcze nie wrócił.",
+      "explanation": "„Wypłynął”: perfective, one finished act this morning. Wypływał would be a habit or a process; wypłynie is future; wypłynęła is feminine.",
+      "keyPhrase": "wypłynął rano",
+      "glossary": [
+        {
+          "form": "mąż",
+          "base": "mąż",
+          "english": "husband"
+        },
+        {
+          "form": "wypłynął",
+          "base": "wypływać / wypłynąć",
+          "english": "to sail out"
+        }
+      ],
+      "tags": [
+        "fishing",
+        "family"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Aspect in context."
+    },
+    {
+      "id": "a4-l-gap-002",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Kiedyś codziennie przychodziłem na cypel i patrzyłem na latarnię.",
+          "en": "I used to come out to the spit every day and look at the lighthouse."
+        }
+      ],
+      "options": [
+        "przychodziłem",
+        "przyszedłem",
+        "przyjdę",
+        "przychodzę"
+      ],
+      "answer": "przychodziłem",
+      "gapText": "Kiedyś codziennie ___ na cypel i patrzyłem na latarnię.",
+      "explanation": "„Kiedyś codziennie” is a habit, so the imperfective: przychodziłem (like patrzyłem). Przyszedłem is one visit.",
+      "keyPhrase": "codziennie przychodziłem",
+      "glossary": [
+        {
+          "form": "przychodziłem",
+          "base": "przychodzić / przyjść",
+          "english": "to come"
+        },
+        {
+          "form": "cypel",
+          "base": "cypel",
+          "english": "spit (of land)"
+        },
+        {
+          "form": "latarnię",
+          "base": "latarnia",
+          "english": "lighthouse"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Aspect in context."
+    },
+    {
+      "id": "a4-l-gap-003",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "No to dawaj, zanim celnik się obudzi, bo potem będzie za późno.",
+          "en": "Come on then, before the customs man wakes up, because after that it'll be too late.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "obudzi",
+        "budzi",
+        "obudził",
+        "budził"
+      ],
+      "answer": "obudzi",
+      "gapText": "No to dawaj, zanim celnik się ___, bo potem będzie za późno.",
+      "explanation": "„Zanim się obudzi”: zanim about the future takes the perfective future. Budzi is the present, obudził and budził are past.",
+      "keyPhrase": "zanim celnik się obudzi",
+      "glossary": [
+        {
+          "form": "dawaj",
+          "base": "dawaj (colloq.)",
+          "english": "come on, get going"
+        },
+        {
+          "form": "obudzi",
+          "base": "budzić się / obudzić się",
+          "english": "to wake up"
+        }
+      ],
+      "tags": [
+        "smuggling",
+        "customs"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Aspect in context."
+    },
+    {
+      "id": "a4-l-gap-004",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Statek płynął całą noc, ale do portu dopłynął dopiero o świcie.",
+          "en": "The ship sailed all night, but it only reached the port at dawn."
+        }
+      ],
+      "options": [
+        "płynął",
+        "dopłynął",
+        "popłynął",
+        "płynie"
+      ],
+      "answer": "płynął",
+      "gapText": "Statek ___ całą noc, ale do portu dopłynął dopiero o świcie.",
+      "explanation": "„Całą noc” is a duration, so the imperfective płynął. Dopłynął (reached) is the second half; popłynął is set off.",
+      "keyPhrase": "Statek płynął całą noc",
+      "glossary": [
+        {
+          "form": "płynął",
+          "base": "płynąć",
+          "english": "to sail"
+        },
+        {
+          "form": "dopłynął",
+          "base": "dopływać / dopłynąć",
+          "english": "to reach (by water)"
+        },
+        {
+          "form": "świcie",
+          "base": "świt",
+          "english": "dawn"
+        }
+      ],
+      "tags": [
+        "ships",
+        "time"
+      ],
+      "difficulty": 3,
+      "reviewed": false,
+      "_note": "Aspect in context: płynął / dopłynął."
+    },
+    {
+      "id": "a4-l-notSaid-001",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Do kantoru przypłynęło dziś sukno, wino i sól. Śledzi nie było.",
+          "en": "Cloth, wine and salt came in by sea for the counting house today. There was no herring."
+        }
+      ],
+      "options": [
+        "Przypłynęło sukno.",
+        "Przypłynęło wino.",
+        "Przypłynęła sól.",
+        "Przypłynęły śledzie."
+      ],
+      "answer": "Przypłynęły śledzie.",
+      "explanation": "Cloth, wine and salt came. „Śledzi nie było”.",
+      "keyPhrase": "sukno, wino i sól",
+      "glossary": [
+        {
+          "form": "przypłynęło",
+          "base": "przypływać / przypłynąć",
+          "english": "to arrive by sea"
+        },
+        {
+          "form": "sukno",
+          "base": "sukno",
+          "english": "cloth"
+        }
+      ],
+      "tags": [
+        "kantor",
+        "trade"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-notSaid-002",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Coś ty taki ponury? Znowu przegrałeś w kości?",
+          "en": "Why so gloomy? Lost at dice again?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Gorzej. Celnik zabrał mi dwie beczki i sieć, a na koniec jeszcze kazał zapłacić karę.",
+          "en": "Worse. The customs man took two barrels and a net off me, and on top of that made me pay a fine.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "The officer took two barrels",
+        "He took a net",
+        "He had to pay a fine",
+        "He lost at dice again"
+      ],
+      "answer": "He lost at dice again",
+      "explanation": "He answers „Gorzej” (worse): not dice. The barrels, the net and the fine are all said.",
+      "keyPhrase": "Gorzej",
+      "glossary": [
+        {
+          "form": "ponury",
+          "base": "ponury",
+          "english": "gloomy"
+        },
+        {
+          "form": "przegrałeś",
+          "base": "przegrywać / przegrać",
+          "english": "to lose (a game)"
+        },
+        {
+          "form": "kości",
+          "base": "kości",
+          "english": "dice"
+        },
+        {
+          "form": "karę",
+          "base": "kara",
+          "english": "fine, punishment"
+        }
+      ],
+      "tags": [
+        "tavern",
+        "customs"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (4/10)"
+    },
+    {
+      "id": "a4-l-notSaid-003",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Na brzegu po sztormie znajdziesz wszystko: bursztyn, deski z rozbitych łodzi, czasem nawet monetę. Tylko ciał nie zbieraj. Ciała morze samo zabiera z powrotem.",
+          "en": "On the shore after a storm you'll find everything: amber, planks from wrecked boats, sometimes even a coin. Just don't gather bodies. The sea takes the bodies back itself."
+        }
+      ],
+      "options": [
+        "Można znaleźć bursztyn.",
+        "Można znaleźć deski.",
+        "Można znaleźć monety.",
+        "Można znaleźć sieci."
+      ],
+      "answer": "Można znaleźć sieci.",
+      "explanation": "Amber, planks, sometimes a coin. She never mentions nets.",
+      "keyPhrase": "bursztyn, deski z rozbitych łodzi",
+      "glossary": [
+        {
+          "form": "rozbitych",
+          "base": "rozbity (rozbić)",
+          "english": "wrecked"
+        },
+        {
+          "form": "ciał",
+          "base": "ciało",
+          "english": "body"
+        },
+        {
+          "form": "z powrotem",
+          "base": "z powrotem",
+          "english": "back"
+        }
+      ],
+      "tags": [
+        "amber",
+        "sea"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-notSaid-004",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Mówię ci, ten pisarz z kantoru wszystko spisuje. Kto przypłynął, co przywiózł, ile zapłacił, nawet kto z kim pił w tawernie.",
+          "en": "I'm telling you, that scribe from the counting house writes everything down. Who came in, what they brought, how much they paid, even who drank with whom in the tavern.",
+          "pace": "fast"
+        },
+        {
+          "voice": "sroka",
+          "text": "No to pięknie. Czyli wie też, kto mu płaci za to pisanie. Ciekawe, czy to też spisał.",
+          "en": "Well, lovely. So he also knows who pays him for all that writing. I wonder if he wrote that down too.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Pisarz zapisuje, kto przypłynął.",
+        "Zapisuje, ile kto zapłacił.",
+        "Zapisuje, kto z kim pił.",
+        "Zapisuje, kto mu płaci."
+      ],
+      "answer": "Zapisuje, kto mu płaci.",
+      "explanation": "The man lists arrivals, cargo, payments, drinking companions. Who pays the scribe is only Sroka wondering, not something he records.",
+      "keyPhrase": "nawet kto z kim pił",
+      "glossary": [
+        {
+          "form": "spisuje",
+          "base": "spisywać / spisać",
+          "english": "to write down, record"
+        },
+        {
+          "form": "przywiózł",
+          "base": "przywozić / przywieźć",
+          "english": "to bring (by transport)"
+        },
+        {
+          "form": "Ciekawe",
+          "base": "ciekawe",
+          "english": "I wonder"
+        }
+      ],
+      "tags": [
+        "kantor",
+        "sroka"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Bertold keeps copies of everything (beat 2). Sroka comments on overheard talk."
+    },
+    {
+      "id": "a4-l-who-001",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Mamo, mamo! Znalazłem bursztyn, taki duży jak jajko! Mogę go sprzedać w porcie?",
+          "en": "Mum, Mum! I found some amber, as big as an egg! Can I sell it at the port?"
+        }
+      ],
+      "question": "Kto mówi?",
+      "options": [
+        "Chłopiec, który znalazł bursztyn.",
+        "Dziewczynka, która znalazła bursztyn.",
+        "Kupiec, który kupuje bursztyn.",
+        "Matka, która sprzedaje bursztyn."
+      ],
+      "answer": "Chłopiec, który znalazł bursztyn.",
+      "explanation": "„Mamo… Znalazłem”: a boy (masculine past) talking to his mother.",
+      "keyPhrase": "Znalazłem bursztyn",
+      "glossary": [
+        {
+          "form": "Znalazłem",
+          "base": "znajdować / znaleźć",
+          "english": "to find"
+        },
+        {
+          "form": "jajko",
+          "base": "jajko",
+          "english": "egg"
+        }
+      ],
+      "tags": [
+        "amber",
+        "family"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-who-002",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Proszę pana, przepraszam, czy wie pan, gdzie jest kantor?",
+          "en": "Excuse me, sir, do you know where the counting house is?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "A ty skąd się urwałeś? Prosto i w lewo, za komorą celną. I daruj sobie tego pana, ja z łodzi, nie z ratusza.",
+          "en": "And where did you spring from? Straight on and left, past the customs house. And skip the „sir”, I'm off a boat, not from the town hall.",
+          "pace": "fast"
+        }
+      ],
+      "question": "Who are they?",
+      "options": [
+        "A polite stranger, and a fisherman who wants him to drop the formal „pan”",
+        "Two officials from the town hall",
+        "A merchant and his servant",
+        "A fisherman, and a stranger who is rude to him"
+      ],
+      "answer": "A polite stranger, and a fisherman who wants him to drop the formal „pan”",
+      "explanation": "The first man is very formal („Proszę pana… czy wie pan”); the fisherman answers with ty and „daruj sobie tego pana”: he wants plain talk.",
+      "keyPhrase": "daruj sobie tego pana",
+      "glossary": [
+        {
+          "form": "skąd się urwałeś",
+          "base": "urwać się (skąd)",
+          "english": "where did you spring from (colloq.)"
+        },
+        {
+          "form": "komorą celną",
+          "base": "komora celna",
+          "english": "customs house"
+        },
+        {
+          "form": "daruj sobie",
+          "base": "darować sobie",
+          "english": "skip it, spare me"
+        },
+        {
+          "form": "ratusza",
+          "base": "ratusz",
+          "english": "town hall"
+        }
+      ],
+      "tags": [
+        "port",
+        "register"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (5/10) Register item."
+    },
+    {
+      "id": "a4-l-who-003",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Panie pisarzu, przyniosłam atrament i świece, jak pan kazał.",
+          "en": "Master scribe, I've brought the ink and the candles, as you told me."
+        },
+        {
+          "voice": "man",
+          "text": "Dziękuję, Agnieszko. Połóż je na stole. I powiedz kucharce, że dziś zjem później.",
+          "en": "Thank you, Agnieszka. Put them on the table. And tell the cook I'll eat later today."
+        }
+      ],
+      "question": "Kim jest kobieta dla pisarza?",
+      "options": [
+        "Jego służącą.",
+        "Jego żoną.",
+        "Kucharką z kantoru.",
+        "Kupcową, która sprzedaje mu świece."
+      ],
+      "answer": "Jego służącą.",
+      "explanation": "She calls him „pan” and did what „pan kazał”; he uses her first name and ty („Połóż”): his servant. The cook is someone else.",
+      "keyPhrase": "jak pan kazał",
+      "glossary": [
+        {
+          "form": "atrament",
+          "base": "atrament",
+          "english": "ink"
+        },
+        {
+          "form": "kazał",
+          "base": "kazać",
+          "english": "to tell, order"
+        },
+        {
+          "form": "Połóż",
+          "base": "kłaść / położyć",
+          "english": "to put"
+        },
+        {
+          "form": "kucharce",
+          "base": "kucharka",
+          "english": "cook"
+        }
+      ],
+      "tags": [
+        "kantor",
+        "register"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Register item. The scribe is Bertold (not named here; voice man, slow). Agnieszka is a new name: his servant."
+    },
+    {
+      "id": "a4-l-who-004",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Szanowny panie, z całym szacunkiem, ale tej skrzyni nie mogę przepuścić bez pieczęci.",
+          "en": "Esteemed sir, with all respect, but I can't let this crate through without a seal."
+        },
+        {
+          "voice": "man",
+          "text": "Bez pieczęci? Człowieku, ja tu pływam od dwudziestu lat. Spytaj Klausa Wendta, każdy mnie zna.",
+          "en": "Without a seal? Man, I've been sailing here for twenty years. Ask Klaus Wendt, everyone knows me."
+        }
+      ],
+      "question": "Kim są ci dwaj?",
+      "options": [
+        "Grzeczny celnik i zły szyper, który przechodzi na „ty”.",
+        "Zły celnik i grzeczny kupiec.",
+        "Dwaj szyprzy, którzy dobrze się znają.",
+        "Celnik i sam Klaus Wendt."
+      ],
+      "answer": "Grzeczny celnik i zły szyper, który przechodzi na „ty”.",
+      "explanation": "The officer is formal („Szanowny panie, z całym szacunkiem”). The skipper loses patience and switches to ty: „Człowieku… Spytaj”. Klaus Wendt is only named as a witness.",
+      "keyPhrase": "Człowieku",
+      "glossary": [
+        {
+          "form": "Szanowny",
+          "base": "szanowny",
+          "english": "esteemed"
+        },
+        {
+          "form": "przepuścić",
+          "base": "przepuszczać / przepuścić",
+          "english": "to let through"
+        },
+        {
+          "form": "pieczęci",
+          "base": "pieczęć",
+          "english": "seal"
+        },
+        {
+          "form": "Spytaj",
+          "base": "pytać / spytać",
+          "english": "to ask"
+        }
+      ],
+      "tags": [
+        "customs",
+        "register"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Register item."
+    },
+    {
+      "id": "a4-l-who-005",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Ty, a widziałaś tę nową? Chodzi po porcie, gada szybciej niż przekupka, a wszyscy przemytnicy mówią jej po imieniu.",
+          "en": "Hey, have you seen that new one? She walks round the port, talks faster than a market woman, and all the smugglers call her by name.",
+          "pace": "fast"
+        },
+        {
+          "voice": "woman",
+          "text": "Sroka? Pewnie, że widziałam. Ona tu bywała, zanim ty wyszłaś za mąż.",
+          "en": "Sroka? Of course I've seen her. She was around here before you got married.",
+          "pace": "fast"
+        }
+      ],
+      "question": "Who are they talking about?",
+      "options": [
+        "Sroka, whom the smugglers all know",
+        "A new fishwife at the market",
+        "A smuggler's wife",
+        "A woman who has just got married"
+      ],
+      "answer": "Sroka, whom the smugglers all know",
+      "explanation": "They're talking about Sroka. The old woman thinks she's new; the other knows she has been coming here for years.",
+      "keyPhrase": "wszyscy przemytnicy mówią jej po imieniu",
+      "glossary": [
+        {
+          "form": "przekupka",
+          "base": "przekupka",
+          "english": "market woman"
+        },
+        {
+          "form": "przemytnicy",
+          "base": "przemytnik",
+          "english": "smuggler"
+        },
+        {
+          "form": "bywała",
+          "base": "bywać",
+          "english": "to be (somewhere) often"
+        },
+        {
+          "form": "wyszłaś za mąż",
+          "base": "wyjść za mąż",
+          "english": "to get married"
+        }
+      ],
+      "tags": [
+        "port",
+        "sroka"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (6/10) Round 1 fact: Sroka is known on the coast. The speakers are not named."
+    },
+    {
+      "id": "a4-l-who-006",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Panie celniku, ja tylko pytam, czy pan ma dziś służbę wieczorem, bo…",
+          "en": "Officer, sir, I'm only asking whether you're on duty this evening, because…",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Ciszej, głupku! Tu ludzie słuchają. Chcesz, żeby cały port wiedział, że się znamy?",
+          "en": "Quiet, you idiot! People are listening here. Do you want the whole port to know we know each other?",
+          "pace": "fast"
+        }
+      ],
+      "question": "Kim jest drugi mężczyzna i dlaczego mówi tak niegrzecznie?",
+      "options": [
+        "To przekupiony celnik; nikt nie może wiedzieć, że zna przemytnika.",
+        "To celnik, który nie lubi pytań o pracę.",
+        "To przemytnik, który boi się celnika.",
+        "To kapitan portu, który jest zmęczony."
+      ],
+      "answer": "To przekupiony celnik; nikt nie może wiedzieć, że zna przemytnika.",
+      "explanation": "The officer drops all politeness because nobody may know „że się znamy”: he's the bought officer, and the first man is a smuggler.",
+      "keyPhrase": "że się znamy",
+      "glossary": [
+        {
+          "form": "służbę",
+          "base": "służba",
+          "english": "duty, shift"
+        },
+        {
+          "form": "głupku",
+          "base": "głupek",
+          "english": "idiot"
+        },
+        {
+          "form": "się znamy",
+          "base": "znać się",
+          "english": "to know each other"
+        }
+      ],
+      "tags": [
+        "customs",
+        "smuggling",
+        "register"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Register item: who drops the formal address and why. Round 1 fact: the evening officer is bought."
+    },
+    {
+      "id": "a4-l-tone-001",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Ech, kiedyś to były sztormy. Fale wyższe niż kościół. A dzisiaj? Pomarszczy się trochę woda i już wszyscy uciekają do domu.",
+          "en": "Eh, those were storms in the old days. Waves higher than the church. And today? The water ripples a bit and everybody runs home."
+        }
+      ],
+      "question": "Jak mówi stary człowiek o dzisiejszych sztormach?",
+      "options": [
+        "Jakby były niczym.",
+        "Jakby bardzo się ich bał.",
+        "Jakby był smutny, że kościół upadł.",
+        "Jakby cieszył się, że ludzie siedzą w domu."
+      ],
+      "answer": "Jakby były niczym.",
+      "explanation": "„Kiedyś to były sztormy… A dzisiaj?”: he finds today's storms nothing much, and the people soft.",
+      "keyPhrase": "już wszyscy uciekają do domu",
+      "glossary": [
+        {
+          "form": "fale",
+          "base": "fala",
+          "english": "wave"
+        },
+        {
+          "form": "Pomarszczy się",
+          "base": "marszczyć się / pomarszczyć się",
+          "english": "to ripple, wrinkle"
+        },
+        {
+          "form": "uciekają",
+          "base": "uciekać / uciec",
+          "english": "to run away"
+        }
+      ],
+      "tags": [
+        "sea",
+        "weather"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-tone-002",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Oczywiście, szanowny panie. Bardzo chętnie przeczytam pański list. Po raz trzeci dzisiaj. Może tym razem pan go podpisze.",
+          "en": "Of course, esteemed sir. I'll gladly read your letter. For the third time today. Perhaps this time you'll sign it."
+        }
+      ],
+      "question": "Jak brzmi pisarz?",
+      "options": [
+        "Jest grzeczny, ale traci cierpliwość.",
+        "Jest szczerze zadowolony.",
+        "Jest przestraszony.",
+        "Jest niegrzeczny i krzyczy."
+      ],
+      "answer": "Jest grzeczny, ale traci cierpliwość.",
+      "explanation": "The words stay formal and polite, but „Po raz trzeci dzisiaj. Może tym razem pan go podpisze” shows he's losing patience.",
+      "keyPhrase": "Po raz trzeci dzisiaj",
+      "glossary": [
+        {
+          "form": "chętnie",
+          "base": "chętnie",
+          "english": "gladly"
+        },
+        {
+          "form": "pański",
+          "base": "pański",
+          "english": "your (formal)"
+        },
+        {
+          "form": "podpisze",
+          "base": "podpisywać / podpisać",
+          "english": "to sign"
+        }
+      ],
+      "tags": [
+        "kantor",
+        "register"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Register item: polite on purpose (the scribe, slow)."
+    },
+    {
+      "id": "a4-l-tone-003",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Szanowna pani pozwoli, że pomogę nieść ten worek?",
+          "en": "Would the esteemed lady allow me to help carry that sack?",
+          "pace": "fast"
+        },
+        {
+          "voice": "sroka",
+          "text": "Szanowna pani? Ja? Weź nie żartuj. Łapy przy sobie, sama poniosę.",
+          "en": "Esteemed lady? Me? Come off it. Hands to yourself, I'll carry it myself.",
+          "pace": "fast"
+        }
+      ],
+      "question": "How does Sroka react to the man's formal address?",
+      "options": [
+        "She mocks it and turns him down",
+        "She is flattered and accepts his help",
+        "She answers just as formally",
+        "She is frightened and walks away"
+      ],
+      "answer": "She mocks it and turns him down",
+      "explanation": "She repeats „Szanowna pani? Ja?” to laugh at it and tells him „łapy przy sobie”: she mocks the formal address and turns him down.",
+      "keyPhrase": "Łapy przy sobie",
+      "glossary": [
+        {
+          "form": "pozwoli",
+          "base": "pozwalać / pozwolić",
+          "english": "to allow"
+        },
+        {
+          "form": "Weź nie żartuj",
+          "base": "weź nie żartuj (colloq.)",
+          "english": "come off it"
+        },
+        {
+          "form": "Łapy",
+          "base": "łapa",
+          "english": "paw (colloq. hand)"
+        },
+        {
+          "form": "poniosę",
+          "base": "nieść / ponieść",
+          "english": "to carry"
+        }
+      ],
+      "tags": [
+        "port",
+        "sroka",
+        "register"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (7/10) Register item."
+    },
+    {
+      "id": "a4-l-tone-004",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mgła? Niech przychodzi. Mój Józef utonął, a imię mi zostało. Niech je zabierze. Może wtedy przestanie boleć.",
+          "en": "The mist? Let it come. My Józef drowned, and the name stayed with me. Let it take it. Maybe then it'll stop hurting."
+        }
+      ],
+      "question": "Co czuje kobieta?",
+      "options": [
+        "Jest tak zmęczona żalem, że chce zapomnieć.",
+        "Boi się, że mgła zabierze jej imię.",
+        "Cieszy się, że mąż wróci.",
+        "Jest zła na mgłę."
+      ],
+      "answer": "Jest tak zmęczona żalem, że chce zapomnieć.",
+      "explanation": "„Niech je zabierze. Może wtedy przestanie boleć”: she is so worn out by grief that she'd rather forget. She isn't afraid of the mist.",
+      "keyPhrase": "Może wtedy przestanie boleć",
+      "glossary": [
+        {
+          "form": "utonął",
+          "base": "tonąć / utonąć",
+          "english": "to drown"
+        },
+        {
+          "form": "Niech je zabierze",
+          "base": "niech (+ 3rd person)",
+          "english": "let it take it"
+        },
+        {
+          "form": "boleć",
+          "base": "boleć",
+          "english": "to hurt"
+        }
+      ],
+      "tags": [
+        "mist",
+        "family"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "A mirror of gist-003 (the mother who lost her son's name): this widow would give the name away. Józef is new, just her husband's name."
+    },
+    {
+      "id": "a4-l-tone-005",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Jeszcze raz mi powiesz, że Rudy się spóźni, a dostaniesz w zęby. Rozumiesz?",
+          "en": "Tell me one more time that Rudy's going to be late, and you'll get it in the teeth. Understand?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "Spokojnie, spokojnie, ja tylko mówię, co słyszałem…",
+          "en": "Easy, easy, I'm only saying what I heard…",
+          "pace": "fast"
+        }
+      ],
+      "question": "Jak mówi drugi mężczyzna?",
+      "options": [
+        "Próbuje uspokoić kolegę, bo się go boi.",
+        "Śmieje się z kolegi.",
+        "Jest zły na Rudego.",
+        "Jest pewny siebie i groźny."
+      ],
+      "answer": "Próbuje uspokoić kolegę, bo się go boi.",
+      "explanation": "„Spokojnie, spokojnie, ja tylko mówię, co słyszałem”: he backs off and tries to calm the other man down, because he's afraid.",
+      "keyPhrase": "ja tylko mówię, co słyszałem",
+      "glossary": [
+        {
+          "form": "spóźni",
+          "base": "spóźniać się / spóźnić się",
+          "english": "to be late"
+        },
+        {
+          "form": "dostaniesz w zęby",
+          "base": "dostać w zęby",
+          "english": "to get punched in the teeth"
+        },
+        {
+          "form": "Spokojnie",
+          "base": "spokojnie",
+          "english": "easy, calm down"
+        }
+      ],
+      "tags": [
+        "smuggling",
+        "tavern"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-sequence-001",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Najpierw płuczę śledzie, potem solę je na noc, a rano wieszam je w wędzarni.",
+          "en": "First I rinse the herring, then I salt them overnight, and in the morning I hang them in the smokehouse."
+        }
+      ],
+      "options": [
+        "Płucze śledzie.",
+        "Soli je na noc.",
+        "Wiesza je w wędzarni."
+      ],
+      "explanation": "„Najpierw płuczę… potem solę… a rano wieszam.”",
+      "keyPhrase": "Najpierw płuczę śledzie",
+      "glossary": [
+        {
+          "form": "płuczę",
+          "base": "płukać",
+          "english": "to rinse"
+        },
+        {
+          "form": "solę",
+          "base": "solić",
+          "english": "to salt"
+        },
+        {
+          "form": "wieszam",
+          "base": "wieszać",
+          "english": "to hang"
+        },
+        {
+          "form": "wędzarni",
+          "base": "wędzarnia",
+          "english": "smokehouse"
+        }
+      ],
+      "tags": [
+        "fishing",
+        "food"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-sequence-002",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Dobra, słuchaj. Najpierw sukno do spichrza, bo pada. Wino potem, ono się nie zmoczy.",
+          "en": "Right, listen. Cloth into the warehouse first, because it's raining. Wine afterwards, it won't get wet.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "A sól?",
+          "en": "And the salt?",
+          "pace": "fast"
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Sól na samym końcu, do kantoru, i ma być policzona co do worka.",
+          "en": "Salt at the very end, to the counting house, and it's to be counted down to the last sack.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "The cloth goes into the warehouse",
+        "The wine is unloaded",
+        "The salt is taken to the counting house"
+      ],
+      "explanation": "„Najpierw sukno… Wino potem… Sól na samym końcu.”",
+      "keyPhrase": "Najpierw sukno do spichrza",
+      "glossary": [
+        {
+          "form": "sukno",
+          "base": "sukno",
+          "english": "cloth"
+        },
+        {
+          "form": "spichrza",
+          "base": "spichrz",
+          "english": "warehouse"
+        },
+        {
+          "form": "zmoczy",
+          "base": "moczyć się / zmoczyć się",
+          "english": "to get wet"
+        },
+        {
+          "form": "co do worka",
+          "base": "co do (+ gen.)",
+          "english": "down to the last (sack)"
+        }
+      ],
+      "tags": [
+        "port",
+        "trade"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (8/10)"
+    },
+    {
+      "id": "a4-l-sequence-003",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Szyper kazał nam najpierw zwinąć żagle, potem rzucić kotwicę za cyplem, a dopiero rano wpłynąć do portu.",
+          "en": "The skipper told us first to furl the sails, then drop anchor past the spit, and only in the morning sail into port."
+        }
+      ],
+      "options": [
+        "Zwinęli żagle.",
+        "Rzucili kotwicę za cyplem.",
+        "Wpłynęli do portu."
+      ],
+      "explanation": "„Kazał… najpierw zwinąć żagle, potem rzucić kotwicę… a dopiero rano wpłynąć.”",
+      "keyPhrase": "najpierw zwinąć żagle",
+      "glossary": [
+        {
+          "form": "kazał",
+          "base": "kazać",
+          "english": "to tell, order"
+        },
+        {
+          "form": "zwinąć",
+          "base": "zwijać / zwinąć",
+          "english": "to furl, roll up"
+        },
+        {
+          "form": "żagle",
+          "base": "żagiel",
+          "english": "sail"
+        },
+        {
+          "form": "kotwicę",
+          "base": "kotwica",
+          "english": "anchor"
+        }
+      ],
+      "tags": [
+        "ships",
+        "sea"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Reported speech (kazał + infinitive). Matches the harbour master's notice: anchor past the spit, wait till morning."
+    },
+    {
+      "id": "a4-l-sequence-004",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Tamtej nocy najpierw zamilkły mewy. Potem latarnia zamigotała, jakby ktoś na nią dmuchnął.",
+          "en": "That night first the gulls fell silent. Then the light flickered, as if someone had blown on it."
+        },
+        {
+          "voice": "guard",
+          "text": "A potem?",
+          "en": "And then?"
+        },
+        {
+          "voice": "old-man",
+          "text": "A potem zgasła. I dopiero wtedy usłyszałem śpiew od strony cypla.",
+          "en": "And then it went out. And only then did I hear singing from the direction of the spit."
+        }
+      ],
+      "options": [
+        "Zamilkły mewy.",
+        "Latarnia zamigotała.",
+        "Latarnia zgasła.",
+        "Ktoś zaczął śpiewać."
+      ],
+      "explanation": "Gulls silent → the light flickers → it goes out → „dopiero wtedy” the singing.",
+      "keyPhrase": "najpierw zamilkły mewy",
+      "glossary": [
+        {
+          "form": "zamilkły",
+          "base": "milknąć / zamilknąć",
+          "english": "to fall silent"
+        },
+        {
+          "form": "zamigotała",
+          "base": "migotać / zamigotać",
+          "english": "to flicker"
+        },
+        {
+          "form": "dmuchnął",
+          "base": "dmuchać / dmuchnąć",
+          "english": "to blow"
+        },
+        {
+          "form": "śpiew",
+          "base": "śpiew",
+          "english": "singing"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "night"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: the light going out; fits the Syrena (she sings when the light is out)."
+    },
+    {
+      "id": "a4-l-dictation-001",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Statek wpłynął do portu o świcie.",
+          "en": "The ship sailed into port at dawn."
+        }
+      ],
+      "answer": "Statek wpłynął do portu o świcie.",
+      "accept": [],
+      "explanation": "„Wpłynął” with ł; „o świcie” with ś.",
+      "keyPhrase": "o świcie",
+      "glossary": [
+        {
+          "form": "Statek",
+          "base": "statek",
+          "english": "ship"
+        },
+        {
+          "form": "wpłynął",
+          "base": "wpływać / wpłynąć",
+          "english": "to sail in"
+        },
+        {
+          "form": "świcie",
+          "base": "świt",
+          "english": "dawn"
+        }
+      ],
+      "tags": [
+        "ships",
+        "time"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-dictation-002",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mgła przyszła od morza i zabrała nazwy statków.",
+          "en": "The mist came in from the sea and took the names of the ships."
+        }
+      ],
+      "answer": "Mgła przyszła od morza i zabrała nazwy statków.",
+      "accept": [],
+      "explanation": "„Przyszła” (rz, ł), „zabrała”, „statków” with ó.",
+      "keyPhrase": "zabrała nazwy statków",
+      "glossary": [
+        {
+          "form": "Mgła",
+          "base": "mgła",
+          "english": "mist"
+        },
+        {
+          "form": "nazwy",
+          "base": "nazwa",
+          "english": "name"
+        },
+        {
+          "form": "statków",
+          "base": "statek",
+          "english": "ship"
+        }
+      ],
+      "tags": [
+        "mist",
+        "ships"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Story hint: the mist takes the names of ships."
+    },
+    {
+      "id": "a4-l-dictation-003",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Słoje z pieczęcią zamkową są wolne od cła.",
+          "en": "Jars with the castle seal are free of duty."
+        }
+      ],
+      "answer": "Słoje z pieczęcią zamkową są wolne od cła.",
+      "accept": [],
+      "explanation": "„Pieczęcią” (two ę, one ą), „zamkową”, „cła”.",
+      "keyPhrase": "wolne od cła",
+      "glossary": [
+        {
+          "form": "Słoje",
+          "base": "słój",
+          "english": "jar"
+        },
+        {
+          "form": "pieczęcią",
+          "base": "pieczęć",
+          "english": "seal"
+        },
+        {
+          "form": "cła",
+          "base": "cło",
+          "english": "customs duty"
+        }
+      ],
+      "tags": [
+        "customs",
+        "jars"
+      ],
+      "difficulty": 2,
+      "reviewed": false,
+      "_note": "Matches the customs rates (a4-r-notice-01)."
+    },
+    {
+      "id": "a4-l-dictation-004",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Czy pan zechce podpisać tę umowę?",
+          "en": "Would you be willing to sign this contract, sir?"
+        }
+      ],
+      "answer": "Czy pan zechce podpisać tę umowę?",
+      "accept": [],
+      "explanation": "„Zechce” (ch), „tę umowę” (two ę: accusative feminine).",
+      "keyPhrase": "tę umowę",
+      "glossary": [
+        {
+          "form": "zechce",
+          "base": "zechcieć",
+          "english": "to be willing (formal)"
+        },
+        {
+          "form": "umowę",
+          "base": "umowa",
+          "english": "contract, agreement"
+        }
+      ],
+      "tags": [
+        "kantor",
+        "register"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-crier-001",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie, słuchajcie! Kapitan portu ogłasza: dopóki latarnia na cyplu nie świeci, żaden statek nie wypływa po zachodzie słońca.",
+          "en": "Hear ye, hear ye! The harbour master announces: as long as the lighthouse on the spit is dark, no ship sails out after sunset."
+        }
+      ],
+      "question": "Czego nie wolno teraz robić?",
+      "options": [
+        "Wypływać z portu wieczorem i w nocy.",
+        "Wpływać do portu w dzień.",
+        "Zapalać latarni na cyplu.",
+        "Chodzić do portu po zachodzie słońca."
+      ],
+      "answer": "Wypływać z portu wieczorem i w nocy.",
+      "explanation": "„Żaden statek nie wypływa po zachodzie słońca”: no sailing out in the evening or at night.",
+      "keyPhrase": "żaden statek nie wypływa po zachodzie słońca",
+      "glossary": [
+        {
+          "form": "ogłasza",
+          "base": "ogłaszać / ogłosić",
+          "english": "to announce"
+        },
+        {
+          "form": "dopóki",
+          "base": "dopóki",
+          "english": "as long as"
+        },
+        {
+          "form": "zachodzie słońca",
+          "base": "zachód słońca",
+          "english": "sunset"
+        }
+      ],
+      "tags": [
+        "port",
+        "lighthouse"
+      ],
+      "difficulty": 1,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-crier-002",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Kantor płaci dziesięć groszy każdemu, kto powie, gdzie przemytnicy chowają towar. Kto wie, a milczy, sam zostanie uznany za przemytnika.",
+          "en": "Hear ye! The counting house pays ten grosze to anyone who says where the smugglers hide their goods. Whoever knows and keeps silent will be counted a smuggler himself."
+        }
+      ],
+      "question": "Co grozi temu, kto coś wie i nic nie mówi?",
+      "options": [
+        "Będą go traktować jak przemytnika.",
+        "Zapłaci dziesięć groszy kary.",
+        "Straci pracę w kantorze.",
+        "Będzie musiał oddać towar."
+      ],
+      "answer": "Będą go traktować jak przemytnika.",
+      "explanation": "„Kto wie, a milczy, sam zostanie uznany za przemytnika”: he'll be treated as a smuggler.",
+      "keyPhrase": "sam zostanie uznany za przemytnika",
+      "glossary": [
+        {
+          "form": "chowają",
+          "base": "chować / schować",
+          "english": "to hide"
+        },
+        {
+          "form": "milczy",
+          "base": "milczeć",
+          "english": "to keep silent"
+        },
+        {
+          "form": "uznany",
+          "base": "uznawać / uznać (za)",
+          "english": "considered, counted as"
+        }
+      ],
+      "tags": [
+        "smuggling",
+        "port"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Matches the harbour master's notice: ten grosze for information."
+    },
+    {
+      "id": "a4-l-crier-003",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Od świętego Marcina do Gromnic port będzie zamknięty dla statków obcych. Kupcy z Lubeki, którzy chcą jeszcze wrócić do domu, mają na to tylko dwa tygodnie.",
+          "en": "Hear ye! From St Martin's to Candlemas the port will be closed to foreign ships. Merchants from Lübeck who still want to get home have only two weeks to do it."
+        }
+      ],
+      "question": "Kiedy kupcy z Lubeki muszą najpóźniej wypłynąć?",
+      "options": [
+        "Przed świętym Marcinem.",
+        "Przed Gromnicami.",
+        "Zaraz po świętym Marcinie.",
+        "Za miesiąc."
+      ],
+      "answer": "Przed świętym Marcinem.",
+      "explanation": "Closed from St Martin's; „mają na to tylko dwa tygodnie”: so they must sail before St Martin's.",
+      "keyPhrase": "mają na to tylko dwa tygodnie",
+      "glossary": [
+        {
+          "form": "Gromnic",
+          "base": "Gromnice (Matki Boskiej Gromnicznej)",
+          "english": "Candlemas"
+        },
+        {
+          "form": "obcych",
+          "base": "obcy",
+          "english": "foreign"
+        },
+        {
+          "form": "wrócić",
+          "base": "wracać / wrócić",
+          "english": "to return"
+        }
+      ],
+      "tags": [
+        "port",
+        "ships",
+        "time"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Round 1 fact (port closed St Martin's to Candlemas). Sets the date: St Martin's is about two weeks away, so the area plays in late October."
+    },
+    {
+      "id": "a4-l-crier-004",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Burmistrz przypomina: towar wyładowany nocą albo poza portem uważa się za przemycony. Właściciel traci towar i płaci karę dwa razy większą niż jego wartość. Wyjątek stanowią słoje z pieczęcią zamkową, których nikt nie ogląda.",
+          "en": "Hear ye! The mayor reminds you: goods unloaded at night or outside the port are considered smuggled. The owner loses the goods and pays a fine twice their value. The exception is jars with the castle seal, which nobody inspects."
+        }
+      ],
+      "question": "Czyjego towaru nikt nie sprawdza?",
+      "options": [
+        "Tego, kto wiezie słoje z pieczęcią zamkową.",
+        "Tego, kto wyładowuje towar w dzień.",
+        "Tego, kto zapłacił podwójną karę.",
+        "Tego, kto wyładowuje towar poza portem."
+      ],
+      "answer": "Tego, kto wiezie słoje z pieczęcią zamkową.",
+      "explanation": "„Wyjątek stanowią słoje z pieczęcią zamkową, których nikt nie ogląda”: only those jars escape any inspection. Goods unloaded by day are still inspected.",
+      "keyPhrase": "których nikt nie ogląda",
+      "glossary": [
+        {
+          "form": "przypomina",
+          "base": "przypominać / przypomnieć",
+          "english": "to remind"
+        },
+        {
+          "form": "wyładowany",
+          "base": "wyładowany (wyładować)",
+          "english": "unloaded"
+        },
+        {
+          "form": "wartość",
+          "base": "wartość",
+          "english": "value"
+        },
+        {
+          "form": "Wyjątek",
+          "base": "wyjątek",
+          "english": "exception"
+        },
+        {
+          "form": "ogląda",
+          "base": "oglądać / obejrzeć",
+          "english": "to look at, inspect"
+        }
+      ],
+      "tags": [
+        "customs",
+        "jars"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Matches the customs rates (a4-r-notice-01). Story hint: the jars."
+    },
+    {
+      "id": "a4-l-crier-005",
+      "format": "crier",
+      "lines": [
+        {
+          "voice": "crier",
+          "text": "Słuchajcie! Szyper Klaus Wendt z kogi „Święta Gertruda” szuka dwóch ludzi na podróż na północ. Płaci dobrze, ale pyta tylko o jedno: czy kandydat umie milczeć. Gadatliwych prosi, żeby nawet nie przychodzili.",
+          "en": "Hear ye! Skipper Klaus Wendt of the cog „Święta Gertruda” is looking for two men for a voyage north. He pays well, but asks only one thing: whether the man can keep quiet. The talkative needn't even come."
+        }
+      ],
+      "question": "Jakich ludzi szuka szyper?",
+      "options": [
+        "Takich, którzy nie będą mówić, co widzieli.",
+        "Takich, którzy znają drogę na północ.",
+        "Takich, którzy dobrze mówią po niemiecku.",
+        "Takich, którzy sami zapłacą za podróż."
+      ],
+      "answer": "Takich, którzy nie będą mówić, co widzieli.",
+      "explanation": "He asks only „czy kandydat umie milczeć”: he wants men who won't talk about what they see. The voyage north is the job, not the requirement.",
+      "keyPhrase": "czy kandydat umie milczeć",
+      "glossary": [
+        {
+          "form": "podróż",
+          "base": "podróż",
+          "english": "journey, voyage"
+        },
+        {
+          "form": "milczeć",
+          "base": "milczeć",
+          "english": "to keep silent"
+        },
+        {
+          "form": "Gadatliwych",
+          "base": "gadatliwy",
+          "english": "talkative"
+        }
+      ],
+      "tags": [
+        "ships",
+        "port",
+        "jars"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Story hint: the cog sails north (the jars „do wieży”). Seed for a later quest, if wanted."
+    },
+    {
+      "id": "a4-l-number-001",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Za dwa dni postoju przy nabrzeżu zapłacisz cztery grosze.",
+          "en": "For two days moored at the quay you'll pay four grosze.",
+          "pace": "fast"
+        }
+      ],
+      "question": "How much do two days at the quay cost?",
+      "answer": 4,
+      "unit": "grosze",
+      "explanation": "„Cztery grosze” for two days (two a day).",
+      "keyPhrase": "zapłacisz cztery grosze",
+      "glossary": [
+        {
+          "form": "postoju",
+          "base": "postój",
+          "english": "stay, mooring"
+        },
+        {
+          "form": "nabrzeżu",
+          "base": "nabrzeże",
+          "english": "quay"
+        }
+      ],
+      "tags": [
+        "port",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast (number items are in English anyway). Matches the harbour master's notice: two grosze a day."
+    },
+    {
+      "id": "a4-l-number-002",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Śledzie wędzone? Kopa za dziesięć groszy, ale jak weźmiesz dwie, dam ci za osiemnaście.",
+          "en": "Smoked herring? A kopa for ten grosze, but if you take two, I'll let you have them for eighteen.",
+          "pace": "fast"
+        }
+      ],
+      "question": "How much for two kopy of herring?",
+      "answer": 18,
+      "unit": "groszy",
+      "explanation": "Two kopy for „osiemnaście” (18), not twice ten.",
+      "keyPhrase": "dam ci za osiemnaście",
+      "glossary": [
+        {
+          "form": "wędzone",
+          "base": "wędzony",
+          "english": "smoked"
+        },
+        {
+          "form": "Kopa",
+          "base": "kopa",
+          "english": "a kopa (sixty pieces)"
+        },
+        {
+          "form": "weźmiesz",
+          "base": "brać / wziąć",
+          "english": "to take"
+        }
+      ],
+      "tags": [
+        "fishing",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (9/10) Matches Gertruda's tally: a kopa for ten."
+    },
+    {
+      "id": "a4-l-number-003",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Cło od beczki wina wynosi dwanaście groszy. Masz trzy beczki, więc liczymy.",
+          "en": "The duty on a barrel of wine is twelve grosze. You've got three barrels, so let's count."
+        }
+      ],
+      "question": "How much duty is due on the three barrels?",
+      "answer": 36,
+      "unit": "groszy",
+      "explanation": "Twelve a barrel × three barrels = 36.",
+      "keyPhrase": "dwanaście groszy",
+      "glossary": [
+        {
+          "form": "wynosi",
+          "base": "wynosić",
+          "english": "to amount to"
+        },
+        {
+          "form": "beczki",
+          "base": "beczka",
+          "english": "barrel"
+        },
+        {
+          "form": "liczymy",
+          "base": "liczyć",
+          "english": "to count"
+        }
+      ],
+      "tags": [
+        "customs",
+        "prices",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Matches the customs rates (twelve a barrel of wine)."
+    },
+    {
+      "id": "a4-l-number-004",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Ile wody pod stępką?",
+          "en": "How much water under the keel?"
+        },
+        {
+          "voice": "old-man",
+          "text": "Dzisiaj tylko siedem stóp. Wczoraj było dziewięć, ale wiatr od lądu wypchnął wodę z zatoki.",
+          "en": "Only seven feet today. Yesterday it was nine, but the wind off the land pushed the water out of the bay."
+        }
+      ],
+      "question": "How much water is under the keel today?",
+      "answer": 7,
+      "unit": "stóp",
+      "explanation": "„Dzisiaj tylko siedem stóp”: 7. Nine was yesterday.",
+      "keyPhrase": "Dzisiaj tylko siedem stóp",
+      "glossary": [
+        {
+          "form": "stępką",
+          "base": "stępka",
+          "english": "keel"
+        },
+        {
+          "form": "stóp",
+          "base": "stopa",
+          "english": "foot (measure)"
+        },
+        {
+          "form": "wypchnął",
+          "base": "wypychać / wypchnąć",
+          "english": "to push out"
+        },
+        {
+          "form": "zatoki",
+          "base": "zatoka",
+          "english": "bay"
+        }
+      ],
+      "tags": [
+        "ships",
+        "sea",
+        "weather",
+        "numbers"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "No tides: the Baltic has almost none, so water level here changes with the wind (that's real). The brief's „tides” become this."
+    },
+    {
+      "id": "a4-l-number-005",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Za ten bursztyn? Dam piętnaście.",
+          "en": "For that amber? I'll give fifteen.",
+          "pace": "fast"
+        },
+        {
+          "voice": "woman",
+          "text": "Piętnaście? Weź no, za taki kawał w Lubece biorą trzydzieści. Niech będzie dwadzieścia pięć.",
+          "en": "Fifteen? Come on, in Lübeck they take thirty for a piece like that. Let's say twenty-five.",
+          "pace": "fast"
+        },
+        {
+          "voice": "man",
+          "text": "Dwadzieścia i ani grosza więcej.",
+          "en": "Twenty and not a grosz more.",
+          "pace": "fast"
+        },
+        {
+          "voice": "woman",
+          "text": "No dobra, niech ci będzie, dwadzieścia dwa i bierzesz.",
+          "en": "Oh, all right, have it your way, twenty-two and it's yours.",
+          "pace": "fast"
+        }
+      ],
+      "question": "What price does the woman name last?",
+      "answer": 22,
+      "unit": "groszy",
+      "explanation": "Her last word: „dwadzieścia dwa” (22). Fifteen and twenty are his; thirty is Lübeck; twenty-five was her first offer.",
+      "keyPhrase": "dwadzieścia dwa i bierzesz",
+      "glossary": [
+        {
+          "form": "Weź no",
+          "base": "weź no (colloq.)",
+          "english": "come on"
+        },
+        {
+          "form": "Niech będzie",
+          "base": "niech będzie",
+          "english": "let's say, fine"
+        },
+        {
+          "form": "ani grosza więcej",
+          "base": "ani grosza więcej",
+          "english": "not a grosz more"
+        },
+        {
+          "form": "niech ci będzie",
+          "base": "niech ci będzie",
+          "english": "have it your way"
+        }
+      ],
+      "tags": [
+        "amber",
+        "trade",
+        "numbers"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Fast, one of the first 10 fast items: English question and options. (10/10)"
+    },
+    {
+      "id": "a4-l-number-006",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Starszy kantoru powiedział, że w tym roku przypłynęło czterdzieści słojów, ale w księdze zapisano tylko trzydzieści dwa. Brakuje mi kilku.",
+          "en": "The elder of the counting house said forty jars came in this year, but only thirty-two were written in the ledger. I'm missing a few."
+        }
+      ],
+      "question": "How many jars are missing from the ledger?",
+      "answer": 8,
+      "unit": "słojów",
+      "explanation": "Forty said, „zapisano tylko trzydzieści dwa”: 8 are missing.",
+      "keyPhrase": "zapisano tylko trzydzieści dwa",
+      "glossary": [
+        {
+          "form": "księdze",
+          "base": "księga",
+          "english": "ledger, book"
+        },
+        {
+          "form": "zapisano",
+          "base": "zapisywać / zapisać",
+          "english": "(it) was written down"
+        },
+        {
+          "form": "Brakuje",
+          "base": "brakować",
+          "english": "to be missing"
+        }
+      ],
+      "tags": [
+        "kantor",
+        "jars",
+        "numbers"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Reported speech. The scribe (voice man, slow). Seed: eight jars unaccounted for."
+    }
+  ]
+}
