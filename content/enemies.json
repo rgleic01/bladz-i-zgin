@@ -8,7 +8,7 @@
     "upior: rises from the player's corpse after a failed Nawia trial and carries their grosze (content/death.json); not placed on maps. It grows with the player (\"mirror\"): HP with the player's attack + weapon power, attack with the player's defence and max HP, so the fight feels the same at every level (balance.test.ts: about half the fights lost by just attacking, nearly all won by using its weaknesses). Unsure: \"Wysysanie sił\" as an attack name.",
     "Stats are tuned by src/battle/balance.test.ts (win-rate bands for a fresh level-1 character); retune after playtesting. The leszy's weaknesses are reachable with the starting skills (Pochodnia, Żelazna podkowa); the axe comes from the shop.",
     "Area 2 (Bagna, B1+): Topielica, Żmija bagienna, Błotnik, Stary utopiec, a swarm of ogniki, and the boss Wodnik (WORLD_PLAN §6). Tuned for the hero AND Jan at about level 4–5 (balance.test.ts, \"Area 2\"). Attack names are Claude's Polish, unreviewed: „Zimny uścisk”, „Pieśń z toni”, „Ukąszenie”, „Jadowite ukąszenie”, „Błotna łapa”, „Grzęzawisko”, „Duszenie”, „Na dno”, „Fala”, „Topiel”, „Zew głębiny” (round 9 review: Jad, Wciągnięcie w błoto and the stary utopiec's Wciągnięcie w toń renamed).",
-    "Area 3 (Gościniec i Miasteczko, B2−): Zbój, Czarny pies (pairs), Kruki (a flock of three), Wilk z rozstajów (the Wilkołak's pack, pairs), Strażnik miejski (only during the escape, placed with the jail), boss Wilkołak z rozstajów (weak to silver and fire, as the readings hint). Tuned for the hero and Jan at about level 6–7 (balance.test.ts, \"Area 3\"); the Strażnik miejski for fists + Sroka in the riot (100 HP), the Wilkołak for the party of three after the jail (260 HP, attack 11; Jan alone is a wall). Attack names are Claude's Polish, unreviewed (round 8): „Cios pałką”, „Nóż spod płaszcza”, „Skok do gardła”, „Dziobnięcie”, „W oczy”, „Cios halabardą”, „Do lochu!”, „Kły”, „Rozszarpanie”, „Pazury”, „Wycie”, „Pełnia”."
+    "Area 3 (Gościniec i Miasteczko, B2−): Zbój, Czarny pies (pairs), Kruki (a flock of three), Wilk z rozstajów (the Wilkołak's pack, pairs), Strażnik miejski (only during the escape, placed with the jail), boss Wilkołak z rozstajów (weak to silver and fire, as the readings hint). Tuned for the hero and Jan at about level 6–7 (balance.test.ts, \"Area 3\"); the Strażnik miejski for fists + Sroka in the riot (100 HP), the Wilkołak for the party of three after the jail (260 HP, attack 11; Jan alone is a wall). Attack names are Claude's Polish, unreviewed (round 8): „Cios pałką”, „Nóż spod płaszcza”, „Skok do gardła”, „Dziobnięcie”, „W oczy”, „Cios halabardą”, „Do lochu!”, „Kły”, „Rozszarpanie”, „Pazury”, „Wycie”, „Szał pełni”. Reviewed in round 8: all kept, except „Pełnia” (a moon phase, not an attack), now „Szał pełni”."
   ],
   "enemies": [
     {
@@ -190,13 +190,14 @@
       "sprite": {"sheet": "Characters/Dog0.png", "frame": 13},
       "boss": true,
       "defeatFlag": "a3-wilkolak-defeated",
+      "defeatLine": { "voice": "creature", "text": "Miałem kiedyś imię… Nikt go już nie pamięta, nawet ja. Uważaj, przybyszu. Bez imienia łatwo zostać wilkiem.", "en": "I had a name once… Nobody remembers it any more, not even me. Careful, stranger. Without a name it's easy to become a wolf.", "_note": "Round 8, reviewed: false. Ties to the bestiary page (a3-r-bestiary-01: a werewolf is freed by its true, human name, „ale kto dziś pamięta imiona?”) and, quietly, to the player who has none. „Miałem”: masculine, about himself." },
       "hp": 260, "attack": 11, "defence": 5, "speed": 12, "shield": 5,
       "actionsPerRound": 3,
       "weaknesses": ["srebro", "ogien"],
       "attacks": [
         {"name": "Pazury", "type": "kly", "power": 8, "weight": 3},
         {"name": "Wycie", "type": "strach", "power": 10, "weight": 2},
-        {"name": "Pełnia", "type": "kly", "power": 13, "weight": 1}
+        {"name": "Szał pełni", "type": "kly", "power": 13, "weight": 1}
       ],
       "xp": 240, "gold": [90, 130],
       "loot": [{"item": "wilcza-skora", "chance": 1}, {"item": "srebrny-denar", "chance": 0.5}]

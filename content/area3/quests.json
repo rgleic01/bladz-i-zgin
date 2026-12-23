@@ -5,7 +5,8 @@
     "Quest questions: Polish for the easier ones, English for the harder (the Area 3 answer-language ramp).",
     "Story hints only: words slip most when the stranger stands near (a3-q1); the mist gives back only part of what it took (a3-q2); the ledger's first entry, word for word, with nobody commenting (a3-q4); the town blames the stranger (a3-q1, a3-q5).",
     "New flags: a3-cure-bought, a3-kasia-arrived, a3-ledger-read, a3-arrested. New quest item a3-pakunek (items.json).",
-    "Round 7 (the jail and the trial): a3-q8 the cell (Sroka through the wall, the guard rotation overheard, thieves' cant, the jailer's letter for his blind eye, Hanka through the other wall; Sroka joins, flag a3-sroka-joined) → a3-q9 choice 3 → a3-q10 quiet escape (cells 1–2 open; evidence room; returnGear; a3-escaped), then a3-q12 the trial (3 testimony steps, failFlags a3-hanka-hanged); or a3-q11 the riot (all four cells open; Hanka freed; returnGear; a3-escaped + a3-hanka-saved). Both escapes start a3-q13: Jan rejoins at the inn. Steps that play at a spot carry `at` (and keep `npc` until talk/listen take `at`): a3-q8 wall, rotation, cant, bargain, hanka; a3-q9 choice; a3-q10 out, stairs; a3-q11 riot, stairs. Boruta's buyback needs no quest step."
+    "Round 7 (the jail and the trial): a3-q8 the cell (Sroka through the wall, the guard rotation overheard, thieves' cant, the jailer's letter for his blind eye, Hanka through the other wall; Sroka joins, flag a3-sroka-joined) → a3-q9 choice 3 → a3-q10 quiet escape (cells 1–2 open; evidence room; returnGear; a3-escaped), then a3-q12 the trial (3 testimony steps, failFlags a3-hanka-hanged); or a3-q11 the riot (all four cells open; Hanka freed; returnGear; a3-escaped + a3-hanka-saved). Both escapes start a3-q13: Jan rejoins at the inn. Steps that play at a spot carry `at` (and keep `npc` until talk/listen take `at`): a3-q8 wall, rotation, cant, bargain, hanka; a3-q9 choice; a3-q10 out, stairs; a3-q11 riot, stairs. Boruta's buyback needs no quest step.",
+    "Round 8: a3-q14 „Wschodnia brama”, the act ending (beat 9), after a3-gate-passed: Kasia at the inn, the one child born the night the bells fell silent, whose name nobody remembers; „Ile ty właściwie masz lat?”; the narration: no name where his name should be. Sets a3-act-done (like a2-act-done). Nobody says he was the first payment."
   ],
   "quests": [
     {
@@ -2953,6 +2954,112 @@
       },
       "reviewed": false,
       "_note": "Jan rejoins (a3-q5 set leaveParty jan). Kasia stands at the inn (6, 23). Jan stays wordless here: his voice belongs to the campfire talks. Started by both escape quests."
+    },
+    {
+      "id": "a3-q14",
+      "title": "Wschodnia brama",
+      "titleEn": "The east gate",
+      "giver": "a3-kasia",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "The act ending. With the east gate open, Kasia says goodbye at the inn. The whole town is talking about the ledger. Her mother used to say that in the spring of the plague year only one child was born in their village, on the night the bells fell silent; nobody remembers whose it was, what became of it, or its name. Then she asks the stranger how old he is, and doesn't wait for the answer. He tries to remember his own name and finds only silence.",
+      "requires": {
+        "quests": [],
+        "flags": [
+          "a3-gate-passed"
+        ]
+      },
+      "_note": "Main story: no variants. Nobody says he was the first payment: the child, the night, the missing name and his age sit next to each other, and the narration lets him try to recall his name. Works after either escape and whatever happened to Hanka. Title kept neutral so the quest log gives nothing away.",
+      "steps": [
+        {
+          "id": "farewell",
+          "kind": "talk",
+          "npc": "a3-kasia",
+          "lines": [
+            {
+              "id": "a3-q14-01",
+              "voice": "woman",
+              "text": "Całe miasto gada o tej księdze. Że cech zapłacił zamkowi imieniem dziecka. Jakby imię można było komuś zabrać jak sakiewkę.",
+              "en": "The whole town is talking about that ledger. That the guild paid the castle with a child's name. As if you could take someone's name like a purse.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q14-02",
+              "voice": "woman",
+              "text": "Moja matka opowiadała, że tamtej wiosny, w roku zarazy, w naszej wiosce urodziło się tylko jedno dziecko. W tę noc, kiedy ucichły dzwony.",
+              "en": "My mother used to say that that spring, in the plague year, only one child was born in our village. On the night the bells fell silent.",
+              "_note": "„W tę noc, kiedy ucichły dzwony” echoes the midwife in Pamięć I („w tamtą noc, kiedy ucichły dzwony”).",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q14-03",
+              "voice": "woman",
+              "text": "Nikt nie pamięta, czyje to było dziecko ani co się z nim stało. Ani jak miało na imię. Dziwne, prawda? W wiosce, gdzie każdy wie wszystko o każdym.",
+              "en": "Nobody remembers whose child it was or what became of it. Or what its name was. Strange, isn't it? In a village where everyone knows everything about everyone.",
+              "reviewed": false
+            },
+            {
+              "id": "a3-q14-04",
+              "voice": "woman",
+              "text": "Ile ty właściwie masz lat, przybyszu? … Nieważne. Idźcie już. Wschodnia brama jest otwarta, a Jan obiecał mi, że wróci.",
+              "en": "How old are you, actually, stranger? … Never mind. Go now. The east gate is open, and Jan promised me he'd come back.",
+              "_note": "Kasia doesn't wait for an answer; the player never gives one.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Próbujesz sobie przypomnieć, jak masz na imię. Wiesz, że je masz. Musisz je mieć. Ale tam, gdzie powinno być, jest tylko cisza, jak w sygnaturce, zanim wziąłeś ją do ręki.",
+          "narrationEn": "You try to remember your name. You know you have one. You must have one. But where it should be, there is only silence, like the little bell before you took it in your hand.",
+          "glossary": [
+            {
+              "form": "gada",
+              "base": "gadać",
+              "english": "to talk, gossip"
+            },
+            {
+              "form": "zapłacił",
+              "base": "płacić / zapłacić",
+              "english": "to pay"
+            },
+            {
+              "form": "zabrać",
+              "base": "zabierać / zabrać",
+              "english": "to take away"
+            },
+            {
+              "form": "opowiadała",
+              "base": "opowiadać",
+              "english": "to tell (stories)"
+            },
+            {
+              "form": "ucichły",
+              "base": "cichnąć / ucichnąć",
+              "english": "to fall silent"
+            },
+            {
+              "form": "czyje",
+              "base": "czyj",
+              "english": "whose"
+            },
+            {
+              "form": "właściwie",
+              "base": "właściwie",
+              "english": "actually"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 25,
+        "xp": 80
+      },
+      "onComplete": {
+        "setFlags": [
+          "a3-act-done"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false
     }
   ]
 }
