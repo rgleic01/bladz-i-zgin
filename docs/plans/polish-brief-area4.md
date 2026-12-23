@@ -175,7 +175,7 @@ no id clashes. Read bank A's `_notes` first and keep every fact it fixed (listed
   signal seen on a night the light was out; someone in the fishing village who has started forgetting words, not
   only names. Still nothing about the letter turning, Sroka's forgery, the elders or Racibor.
 - **Voices:** as bank A. The scribe Bertold keeps voice `man` (Claude Code may give him his own voice later).
-- `_notes`: the counts, the fast items, the two fast dictations, and any new facts you fix.
+- `_notes`: the counts, the fast items and any new facts you fix.
 
 ### Places (Area 4 maps, built 2026-12-23; x, y in tiles, the map's top-left is 0, 0)
 For quests (Round 6–7): steps that play at a spot give `at: {map, x, y}`; NPCs need a map and a tile.
