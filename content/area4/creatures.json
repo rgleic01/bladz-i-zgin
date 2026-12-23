@@ -1,0 +1,372 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 4 speaking creatures (schema: content/area1/SIDE.md). New: klobuk (the fishing village), purtk (the port), syrena (the shore). Returning with their Area 1 ids, names, sprites and lore: zmora (the port), boginka (the shore); they open with „Znowu ty? Tutaj pytania są trudniejsze…”. Own items in listening/creatures.json (a4-l-cr-<id>-NN), 6 each.",
+    "Maps: wybrzeze (the shore and fishing village) and port, as placeholders; use the real map keys when the maps exist (creature slots are Claude Code's).",
+    "hp 4, hearts 3 for all; rewards 30–35 grosze, 45–50 XP (a little above Area 3).",
+    "Sprites for the new ones are placeholders: Kłobuk Avian0 2 (a bird), Purtk Demon0 7, Syrena Humanoid0 160. Check they exist and don't clash.",
+    "`pace: \"fast\"`: all of Purtk's lines, the Kłobuk's intro, and 6 items (klobuk-02, klobuk-05, purtk-01–03, zmora-02). Being the first fast items, their questions/options are in English; everything else is in Polish (the brief's default)."
+  ],
+  "creatures": [
+    {
+      "id": "klobuk",
+      "name": "Kłobuk",
+      "nameEn": "the kłobuk, a wet-feathered house spirit",
+      "sprite": {
+        "sheet": "Characters/Avian0.png",
+        "frame": 2
+      },
+      "voice": "creature",
+      "maps": [
+        "wybrzeze"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "response",
+        "number",
+        "detail",
+        "heard",
+        "sequence",
+        "gap"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "village",
+        "food",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Ćśś… Nie krzycz. Siedzę na belce nad piecem, mokry jak zawsze. Jestem kłobuk, nie kura.",
+          "en": "Shh… Don't shout. I'm sitting on the beam over the stove, wet as always. I'm a kłobuk, not a hen.",
+          "pace": "fast"
+        },
+        {
+          "voice": "creature",
+          "text": "Przynoszę gospodarzowi ryby z cudzych sieci, a on stawia mi jajecznicę. Chcesz coś ode mnie? To słuchaj, bo szybko mówię.",
+          "en": "I bring the master fish from other people's nets, and he puts out scrambled eggs for me. Want something from me? Then listen, because I talk fast.",
+          "pace": "fast"
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Dobrze słyszysz. Masz tu trochę bursztynu z cudzej skrzyni. Nikomu ani słowa.",
+          "en": "You hear well. Here's a bit of amber from somebody else's chest. Not a word to anyone."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Źle! Dziś w nocy nasypię ci soli do butów i poplączę sieci.",
+          "en": "Wrong! Tonight I'll pour salt into your boots and tangle the nets."
+        }
+      ],
+      "reward": {
+        "money": 30,
+        "xp": 45,
+        "items": [
+          {
+            "item": "bursztyn",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The kłobuk is a house spirit of Kashubian and Polish lore, often seen as a soaking-wet bird or chick. He brings grain, money or other goods to the household that feeds him, usually stolen from the neighbours, and must be given scrambled eggs; neglected, he can set the house on fire.",
+      "reviewed": false,
+      "_note": "Folklore kept to the common picture (wet bird, scrambled eggs, fire if neglected). Sprite placeholder: pick a bird frame."
+    },
+    {
+      "id": "purtk",
+      "name": "Purtk",
+      "nameEn": "Purtk, the Kashubian devil",
+      "sprite": {
+        "sheet": "Characters/Demon0.png",
+        "frame": 7
+      },
+      "voice": "creature",
+      "maps": [
+        "port"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "tone",
+        "notSaid",
+        "who",
+        "dictation",
+        "detail"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "port",
+        "trade",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "No proszę, kogo tu niesie? Purtk jestem. Na Kaszubach każde dziecko mnie zna.",
+          "en": "Well, well, who's this blowing in? I'm Purtk. On the Kashubian coast every child knows me.",
+          "pace": "fast"
+        },
+        {
+          "voice": "creature",
+          "text": "Gadam szybko, bo czas to grosz, a grosz to dusza. Nadążysz? Zobaczymy.",
+          "en": "I talk fast, because time is a grosz, and a grosz is a soul. Can you keep up? We'll see.",
+          "pace": "fast"
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "No, no. Nadążyłeś. Rzadko mi się to zdarza. Masz, zasłużyłeś.",
+          "en": "Well, well. You kept up. That rarely happens to me. Here, you've earned it.",
+          "pace": "fast"
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Za wolno, przybyszu! Do diabła z takim słuchaniem. A diabeł to ja, więc biorę, co moje.",
+          "en": "Too slow, stranger! To the devil with listening like that. And the devil is me, so I'll take what's mine.",
+          "pace": "fast"
+        }
+      ],
+      "reward": {
+        "money": 35,
+        "xp": 50,
+        "items": [
+          {
+            "item": "srebrny-denar",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "Purtk is a name for the devil in Kashubian folklore: a trickster who strikes bargains, leads travellers astray, and is often outwitted by clever people.",
+      "reviewed": false,
+      "_note": "All his lines are fast (pace). Three of his items are fast with English questions (among the first fast items, as the brief asks)."
+    },
+    {
+      "id": "syrena",
+      "name": "Syrena",
+      "nameEn": "the syrena, a sea maiden",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 160
+      },
+      "voice": "woman",
+      "maps": [
+        "wybrzeze"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "detail",
+        "tone",
+        "notSaid",
+        "sequence",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "sea",
+        "night",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "woman",
+          "text": "Nie zatykaj uszu, przybyszu. Moja pieśń nie boli. Ona tylko zabiera.",
+          "en": "Don't stop your ears, stranger. My song doesn't hurt. It only takes."
+        },
+        {
+          "voice": "woman",
+          "text": "Rybacy płaczą, kiedy mnie słyszą, a potem już nie pamiętają, czemu płakali. Posłuchaj i ty.",
+          "en": "The fishermen cry when they hear me, and afterwards they can't remember why they were crying. Listen too."
+        }
+      ],
+      "win": [
+        {
+          "voice": "woman",
+          "text": "Słuchasz, a pamiętasz. Rzadko spotykam takich. Idź, zanim zaśpiewam jeszcze raz.",
+          "en": "You listen, and you remember. I rarely meet such people. Go, before I sing again."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "woman",
+          "text": "Zapomniałeś? To dobrze. Zapomnieć to też odpocząć.",
+          "en": "You've forgotten? Good. Forgetting is a kind of rest too."
+        }
+      ],
+      "reward": {
+        "money": 35,
+        "xp": 50,
+        "items": [
+          {
+            "item": "ziola",
+            "count": 2
+          }
+        ]
+      },
+      "lore": "The syrena of Polish and Baltic legend is a sea maiden, half woman and half fish, whose singing draws sailors onto the rocks. In this valley her song works the other way from a lullaby: it makes the listener forget.",
+      "reviewed": false,
+      "_note": "Voice woman (a sea maiden, not a creature voice); change if it clashes. The last sentence of the lore is the game's own. Item 1 carries the brief's clue."
+    },
+    {
+      "id": "zmora",
+      "name": "Zmora",
+      "nameEn": "the Nightmare",
+      "sprite": {
+        "sheet": "Characters/Undead0.png",
+        "frame": 65
+      },
+      "voice": "creature",
+      "maps": [
+        "port"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "tone",
+        "heard",
+        "response",
+        "detail",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "night",
+        "port",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty? Tutaj pytania są trudniejsze… W porcie śpią ludzie zmęczeni, a zmęczeni śnią najgłośniej.",
+          "en": "You again? The questions are harder here… In the port the people sleep tired, and the tired dream the loudest."
+        },
+        {
+          "voice": "creature",
+          "text": "Siadam im na piersi i słucham, co mówią przez sen. Posłuchaj ze mną.",
+          "en": "I sit on their chests and listen to what they say in their sleep. Listen with me."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Usłyszałeś to, co oni mówią tylko przez sen. Śpij dziś spokojnie. Nie przyjdę.",
+          "en": "You heard what they say only in their sleep. Sleep peacefully tonight. I won't come."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Nie zrozumiałeś. To dziś w nocy przyjdę do ciebie. Będziesz mówił przez sen, a ja posłucham.",
+          "en": "You didn't understand. Then tonight I'll come to you. You'll talk in your sleep, and I'll listen."
+        }
+      ],
+      "reward": {
+        "money": 32,
+        "xp": 48,
+        "items": [
+          {
+            "item": "nalewka",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The zmora is a night spirit of Polish folklore that sits on a sleeper's chest and smothers them, bringing nightmares. She was often thought to be the wandering soul of a living person, usually a young woman, who knew nothing of it by day.",
+      "reviewed": false
+    },
+    {
+      "id": "boginka",
+      "name": "Boginka",
+      "nameEn": "the river spirit",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 145
+      },
+      "voice": "creature",
+      "maps": [
+        "wybrzeze"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "response",
+        "detail",
+        "who",
+        "gap",
+        "notSaid",
+        "sequence"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "sea",
+        "family",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty? Tutaj pytania są trudniejsze… Poszłam za rzeką aż do morza. Tu woda jest słona i nikt nie pierze nocą.",
+          "en": "You again? The questions are harder here… I followed the river all the way to the sea. Here the water is salty and nobody washes at night."
+        },
+        {
+          "voice": "creature",
+          "text": "Dawniej zabierałam dzieci i zostawiałam w kołyskach podrzutki. Dziś zabiera ktoś inny. I nie dzieci.",
+          "en": "In the old days I took children and left changelings in the cradles. Today someone else does the taking. And not children."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Słuchasz jak matka przy kołysce. Idź. I pilnuj tego, co ci zostało.",
+          "en": "You listen like a mother by a cradle. Go. And guard what you have left."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Nie usłyszałeś. Zupełnie jak ci, którzy zabierają cudze imiona.",
+          "en": "You didn't hear. Just like those who take other people's names."
+        }
+      ],
+      "reward": {
+        "money": 32,
+        "xp": 48,
+        "items": [
+          {
+            "item": "bursztyn",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "Boginki are female water spirits of Polish folklore who live by rivers and lakes. At night they beat their washing with wooden bats, and they were feared for stealing newborns and leaving changelings in their place.",
+      "reviewed": false,
+      "_note": "Her Area 1 lore (stealing newborns, changelings) is turned into a hint: now someone else takes, and not children. Nothing names the player."
+    }
+  ]
+}

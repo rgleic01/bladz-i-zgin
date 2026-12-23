@@ -1,0 +1,1408 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Listening items for the Area 4 speaking creatures (content/area4/creatures.json), 6 each: klobuk, purtk, syrena (new), zmora, boginka (returning). 30 items.",
+    "Answer language: Polish by default, worded a level below the lines. The 6 fast items (pace) are in English, as the first items of the new fast format.",
+    "Story hints only: the Syrena's song is the opposite of the lullaby (syrena-01, the brief's clue); the skipper's missing man (zmora-01, from the ship log); the keeper's widow called by the wrong name (zmora-05); the boginka looking for a nameless child for twenty-five years (boginka-01); a deal with Purtk where the name comes back „prawie zawsze” (purtk-06).",
+    "Register items (Pan/Pani vs ty): purtk-02 (mocking the scribe's „Czy pan zechce…”), purtk-04, boginka-03."
+  ],
+  "items": [
+    {
+      "id": "a4-l-cr-klobuk-01",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Gospodarz znowu zapomniał o mojej jajecznicy. Drugi raz w tym tygodniu! Co mam zrobić?",
+          "en": "The master forgot my scrambled eggs again. The second time this week! What should I do?"
+        }
+      ],
+      "options": [
+        "Przypomnij mu, zanim zrobisz coś głupiego.",
+        "Zjadłem jajecznicę rano.",
+        "Gospodarz mieszka przy porcie.",
+        "A ty lubisz jajecznicę?"
+      ],
+      "answer": "Przypomnij mu, zanim zrobisz coś głupiego.",
+      "explanation": "„Co mam zrobić?” asks for advice, so the reply gives some. The others talk about yourself, the master's house, or ask something else.",
+      "keyPhrase": "Co mam zrobić",
+      "glossary": [
+        {
+          "form": "Gospodarz",
+          "base": "gospodarz",
+          "english": "master of the house"
+        },
+        {
+          "form": "jajecznicy",
+          "base": "jajecznica",
+          "english": "scrambled eggs"
+        },
+        {
+          "form": "tygodniu",
+          "base": "tydzień",
+          "english": "week"
+        }
+      ],
+      "tags": [
+        "village",
+        "food",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "klobuk",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-klobuk-02",
+      "format": "number",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Z sieci sąsiada wziąłem dwadzieścia trzy śledzie, ale cztery zjadła mi mewa.",
+          "en": "From the neighbour's net I took twenty-three herrings, but a gull ate four of them.",
+          "pace": "fast"
+        }
+      ],
+      "question": "How many herrings did the kłobuk bring home?",
+      "answer": 19,
+      "unit": "śledzi",
+      "explanation": "Dwadzieścia trzy (23) minus the four the gull ate: 19. Trap: dwadzieścia (20) vs dwanaście (12).",
+      "keyPhrase": "cztery zjadła mi mewa",
+      "glossary": [
+        {
+          "form": "sieci",
+          "base": "sieć",
+          "english": "net"
+        },
+        {
+          "form": "sąsiada",
+          "base": "sąsiad",
+          "english": "neighbour"
+        },
+        {
+          "form": "śledzie",
+          "base": "śledź",
+          "english": "herring"
+        },
+        {
+          "form": "mewa",
+          "base": "mewa",
+          "english": "gull"
+        }
+      ],
+      "tags": [
+        "village",
+        "food",
+        "numbers",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "creature": "klobuk",
+      "reviewed": false,
+      "_note": "Fast (pace): English question, among the first fast items."
+    },
+    {
+      "id": "a4-l-cr-klobuk-03",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Do Gertrudy chodzę tylko w poniedziałki, bo wtedy wędzi węgorze i nie liczy ich.",
+          "en": "I only go to Gertruda's on Mondays, because that's when she smokes eels and doesn't count them."
+        },
+        {
+          "voice": "creature",
+          "text": "We wtorek przychodzą przemytnicy, a w środę jej syn siedzi w wędzarni do nocy.",
+          "en": "On Tuesday the smugglers come, and on Wednesday her son sits in the smokehouse till night."
+        }
+      ],
+      "question": "Kiedy kłobuk może bezpiecznie brać węgorze?",
+      "options": [
+        "W poniedziałek.",
+        "We wtorek.",
+        "W środę.",
+        "Codziennie oprócz środy."
+      ],
+      "answer": "W poniedziałek.",
+      "explanation": "On Mondays Gertruda „nie liczy ich” (doesn't count the eels). Tuesday is the smugglers', Wednesday her son's.",
+      "keyPhrase": "nie liczy ich",
+      "glossary": [
+        {
+          "form": "wędzi",
+          "base": "wędzić",
+          "english": "to smoke (fish)"
+        },
+        {
+          "form": "węgorze",
+          "base": "węgorz",
+          "english": "eel"
+        },
+        {
+          "form": "przemytnicy",
+          "base": "przemytnik",
+          "english": "smuggler"
+        },
+        {
+          "form": "wędzarni",
+          "base": "wędzarnia",
+          "english": "smokehouse"
+        }
+      ],
+      "tags": [
+        "village",
+        "food",
+        "time",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "klobuk",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-klobuk-04",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Przyniosłem gospodarzowi pięć funtów bursztynu, a on nawet nie podziękował.",
+          "en": "I brought the master five pounds of amber, and he didn't even say thank you."
+        }
+      ],
+      "options": [
+        "funtów",
+        "funty",
+        "funtami",
+        "fantów"
+      ],
+      "answer": "funtów",
+      "explanation": "„Pięć funtów”: from five up, the genitive plural. Funty follows dwa–cztery; fantów (pledges) only sounds similar.",
+      "keyPhrase": "pięć funtów bursztynu",
+      "glossary": [
+        {
+          "form": "funtów",
+          "base": "funt",
+          "english": "pound"
+        },
+        {
+          "form": "bursztynu",
+          "base": "bursztyn",
+          "english": "amber"
+        },
+        {
+          "form": "podziękował",
+          "base": "dziękować / podziękować",
+          "english": "to thank"
+        }
+      ],
+      "tags": [
+        "village",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "klobuk",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-klobuk-05",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Wczoraj w nocy najpierw zajrzałem do spichrza kantoru. Same słoje, nic do jedzenia.",
+          "en": "Last night I first looked into the counting house's warehouse. Nothing but jars, nothing to eat.",
+          "pace": "fast"
+        },
+        {
+          "voice": "creature",
+          "text": "Potem przeleciałem nad wydmami do wraku, ale tam siedzieli przemytnicy. W końcu wróciłem do wędzarni i zjadłem pół węgorza.",
+          "en": "Then I flew over the dunes to the wreck, but the smugglers were sitting there. In the end I went back to the smokehouse and ate half an eel.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "He looked into the counting house's warehouse",
+        "He flew over the dunes to the wreck",
+        "He went back to the smokehouse",
+        "He ate half an eel"
+      ],
+      "explanation": "„Najpierw zajrzałem do spichrza… Potem przeleciałem nad wydmami do wraku… W końcu wróciłem do wędzarni.”",
+      "keyPhrase": "najpierw zajrzałem do spichrza",
+      "glossary": [
+        {
+          "form": "zajrzałem",
+          "base": "zaglądać / zajrzeć",
+          "english": "to look into"
+        },
+        {
+          "form": "spichrza",
+          "base": "spichrz",
+          "english": "warehouse"
+        },
+        {
+          "form": "przeleciałem",
+          "base": "przelatywać / przelecieć",
+          "english": "to fly over"
+        },
+        {
+          "form": "wydmami",
+          "base": "wydma",
+          "english": "dune"
+        },
+        {
+          "form": "wraku",
+          "base": "wrak",
+          "english": "wreck"
+        }
+      ],
+      "tags": [
+        "village",
+        "night",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "klobuk",
+      "reviewed": false,
+      "_note": "Fast: English options (first fast items)."
+    },
+    {
+      "id": "a4-l-cr-klobuk-06",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Kto mnie nakarmi, temu przyniosę ryby, a kto zapomni, temu spalę dom.",
+          "en": "Whoever feeds me, I'll bring fish to; whoever forgets, I'll burn his house down."
+        }
+      ],
+      "options": [
+        "spalę",
+        "palę",
+        "spali",
+        "spaliłem"
+      ],
+      "answer": "spalę",
+      "gapText": "Kto mnie nakarmi, temu przyniosę ryby, a kto zapomni, temu ___ dom.",
+      "explanation": "„Temu spalę dom”: perfective future, I will burn (a threat, like „przyniosę”). Palę is the present, spali is he will, spaliłem the past.",
+      "keyPhrase": "temu spalę dom",
+      "glossary": [
+        {
+          "form": "nakarmi",
+          "base": "karmić / nakarmić",
+          "english": "to feed"
+        },
+        {
+          "form": "przyniosę",
+          "base": "przynosić / przynieść",
+          "english": "to bring"
+        },
+        {
+          "form": "spalę",
+          "base": "palić / spalić",
+          "english": "to burn (down)"
+        }
+      ],
+      "tags": [
+        "village",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "klobuk",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-purtk-01",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Słuchaj, w porcie każdy coś sprzedaje. Jeden bursztyn, drugi śledzie, trzeci słowa. Ja kupuję tylko to ostatnie. Słowa są najtańsze, a najwięcej warte.",
+          "en": "Listen, in the port everybody sells something. One sells amber, another herring, a third words. I only buy the last. Words are the cheapest, and worth the most.",
+          "pace": "fast"
+        }
+      ],
+      "question": "What does Purtk deal in?",
+      "options": [
+        "Words: cheap, but worth the most",
+        "Amber from the shore",
+        "Herring from the boats",
+        "Jars from the counting house"
+      ],
+      "answer": "Words: cheap, but worth the most",
+      "explanation": "„Ja kupuję tylko to ostatnie”: the last thing on his list, words.",
+      "keyPhrase": "Ja kupuję tylko to ostatnie",
+      "glossary": [
+        {
+          "form": "sprzedaje",
+          "base": "sprzedawać / sprzedać",
+          "english": "to sell"
+        },
+        {
+          "form": "najtańsze",
+          "base": "tani",
+          "english": "cheapest"
+        },
+        {
+          "form": "warte",
+          "base": "wart",
+          "english": "worth"
+        }
+      ],
+      "tags": [
+        "port",
+        "trade",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "creature": "purtk",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-purtk-02",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Pisarz z kantoru? A, ten grzeczny. „Czy pan zechce, czy pan raczy…” Godzina gadania, zanim powie, że nie.",
+          "en": "The scribe from the counting house? Ah, the polite one. „Would you be so kind, would you deign…” An hour of talk before he says no.",
+          "pace": "fast"
+        }
+      ],
+      "question": "How does Purtk talk about the scribe?",
+      "options": [
+        "He mocks his politeness",
+        "He admires his learning",
+        "He's afraid of his power",
+        "He's angry about a debt"
+      ],
+      "answer": "He mocks his politeness",
+      "explanation": "He mimics the scribe's formal „Czy pan zechce…” and sums it up as an hour of talk before a no: mocking his politeness.",
+      "keyPhrase": "Godzina gadania, zanim powie, że nie",
+      "glossary": [
+        {
+          "form": "grzeczny",
+          "base": "grzeczny",
+          "english": "polite"
+        },
+        {
+          "form": "zechce",
+          "base": "zechcieć",
+          "english": "to be willing (formal)"
+        },
+        {
+          "form": "raczy",
+          "base": "raczyć",
+          "english": "to deign, be so kind (formal)"
+        },
+        {
+          "form": "gadania",
+          "base": "gadanie",
+          "english": "talk, chatter"
+        }
+      ],
+      "tags": [
+        "port",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "creature": "purtk",
+      "reviewed": false,
+      "_note": "Register item: the Pan forms are quoted, mocked."
+    },
+    {
+      "id": "a4-l-cr-purtk-03",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Wczoraj w tawernie celnik przegrał ze mną w kości dwa grosze, płaszcz i jedną noc służby. Dziś w nocy brama celna stoi otworem.",
+          "en": "Yesterday in the tavern the customs officer lost two grosze to me at dice, his cloak, and one night of duty. Tonight the customs gate stands wide open.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "The customs officer lost two grosze",
+        "He lost his cloak",
+        "He lost a night of duty",
+        "He lost his sword"
+      ],
+      "answer": "He lost his sword",
+      "explanation": "He lost two grosze, his cloak and a night of duty. His sword is never mentioned.",
+      "keyPhrase": "przegrał ze mną w kości",
+      "glossary": [
+        {
+          "form": "tawernie",
+          "base": "tawerna",
+          "english": "tavern"
+        },
+        {
+          "form": "celnik",
+          "base": "celnik",
+          "english": "customs officer"
+        },
+        {
+          "form": "przegrał",
+          "base": "przegrywać / przegrać",
+          "english": "to lose (a game)"
+        },
+        {
+          "form": "kości",
+          "base": "kości",
+          "english": "dice"
+        },
+        {
+          "form": "stoi otworem",
+          "base": "stać otworem",
+          "english": "to stand wide open"
+        }
+      ],
+      "tags": [
+        "port",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "en",
+      "creature": "purtk",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-purtk-04",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Proszę pana, czy zechce pan podpisać tutaj? I jeszcze tutaj. Pieczęć przyłożymy później, jak pan raczy.",
+          "en": "If you please, sir, would you be so kind as to sign here? And here too. We'll put the seal on later, as you wish."
+        }
+      ],
+      "question": "Kto mówi i do kogo?",
+      "options": [
+        "Ktoś bardzo grzecznie mówi do ważnego klienta.",
+        "Przemytnik mówi do kolegi.",
+        "Matka mówi do dziecka.",
+        "Celnik krzyczy na przemytnika."
+      ],
+      "answer": "Ktoś bardzo grzecznie mówi do ważnego klienta.",
+      "explanation": "„Proszę pana, czy zechce pan…, jak pan raczy”: very formal, someone serving an important client (Purtk mimicking the counting house).",
+      "keyPhrase": "czy zechce pan podpisać",
+      "glossary": [
+        {
+          "form": "zechce",
+          "base": "zechcieć",
+          "english": "to be willing (formal)"
+        },
+        {
+          "form": "podpisać",
+          "base": "podpisywać / podpisać",
+          "english": "to sign"
+        },
+        {
+          "form": "przyłożymy",
+          "base": "przykładać / przyłożyć",
+          "english": "to put on (a seal)"
+        },
+        {
+          "form": "raczy",
+          "base": "raczyć",
+          "english": "to deign (formal)"
+        }
+      ],
+      "tags": [
+        "port",
+        "trade",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "purtk",
+      "reviewed": false,
+      "_note": "Register item: Pan/Pani vs ty."
+    },
+    {
+      "id": "a4-l-cr-purtk-05",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Czas to grosz, a grosz to dusza.",
+          "en": "Time is a grosz, and a grosz is a soul."
+        }
+      ],
+      "answer": "Czas to grosz, a grosz to dusza.",
+      "accept": [],
+      "explanation": "Two short clauses with „to” (is); „dusza” with sz.",
+      "keyPhrase": "grosz to dusza",
+      "glossary": [
+        {
+          "form": "dusza",
+          "base": "dusza",
+          "english": "soul"
+        }
+      ],
+      "tags": [
+        "port",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "purtk",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-purtk-06",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Umowa ze mną jest prosta. Ty mi dajesz imię na jedną noc, a ja tobie wiatr na trzy dni. Rano imię wraca. Prawie zawsze.",
+          "en": "A deal with me is simple. You give me your name for one night, and I give you wind for three days. In the morning the name comes back. Almost always."
+        }
+      ],
+      "question": "Co jest niebezpieczne w umowie z Purtkiem?",
+      "options": [
+        "Imię nie zawsze wraca.",
+        "Wiatr wieje tylko jedną noc.",
+        "Trzeba zapłacić groszem.",
+        "Umowa trwa trzy lata."
+      ],
+      "answer": "Imię nie zawsze wraca.",
+      "explanation": "„Rano imię wraca. Prawie zawsze”: the catch is in the last two words.",
+      "keyPhrase": "Prawie zawsze",
+      "glossary": [
+        {
+          "form": "Umowa",
+          "base": "umowa",
+          "english": "agreement, deal"
+        },
+        {
+          "form": "wiatr",
+          "base": "wiatr",
+          "english": "wind"
+        },
+        {
+          "form": "wraca",
+          "base": "wracać / wrócić",
+          "english": "to come back"
+        }
+      ],
+      "tags": [
+        "port",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "purtk",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-syrena-01",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Kołysanka trzyma imię przy dziecku. Moja pieśń robi odwrotnie: odplątuje imię od człowieka, jak sieć od kamienia.",
+          "en": "A lullaby holds a name close to a child. My song does the opposite: it untangles the name from the person, like a net from a stone."
+        }
+      ],
+      "question": "Czym różni się pieśń syreny od kołysanki?",
+      "options": [
+        "Kołysanka pomaga pamiętać, a pieśń syreny każe zapomnieć.",
+        "Pieśń syreny usypia dzieci.",
+        "Kołysanka jest smutniejsza.",
+        "Obie pomagają zapamiętać imię."
+      ],
+      "answer": "Kołysanka pomaga pamiętać, a pieśń syreny każe zapomnieć.",
+      "explanation": "„Moja pieśń robi odwrotnie”: a lullaby keeps the name, her song takes it off.",
+      "keyPhrase": "Moja pieśń robi odwrotnie",
+      "glossary": [
+        {
+          "form": "Kołysanka",
+          "base": "kołysanka",
+          "english": "lullaby"
+        },
+        {
+          "form": "odwrotnie",
+          "base": "odwrotnie",
+          "english": "the other way round"
+        },
+        {
+          "form": "odplątuje",
+          "base": "odplątywać / odplątać",
+          "english": "to untangle"
+        }
+      ],
+      "tags": [
+        "sea",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "syrena",
+      "reviewed": false,
+      "_note": "The clue the brief asks for: her song is the opposite of the lullaby (Pamięć I)."
+    },
+    {
+      "id": "a4-l-cr-syrena-02",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Śpiewam tylko wtedy, kiedy gaśnie latarnia. Przy świetle nikt nie chce słuchać, bo widzi skały.",
+          "en": "I only sing when the lighthouse goes dark. In the light nobody wants to listen, because they can see the rocks."
+        }
+      ],
+      "question": "Kiedy śpiewa syrena?",
+      "options": [
+        "Kiedy gaśnie latarnia.",
+        "O świcie.",
+        "Kiedy świeci latarnia.",
+        "W czasie sztormu."
+      ],
+      "answer": "Kiedy gaśnie latarnia.",
+      "explanation": "„Śpiewam tylko wtedy, kiedy gaśnie latarnia.”",
+      "keyPhrase": "kiedy gaśnie latarnia",
+      "glossary": [
+        {
+          "form": "gaśnie",
+          "base": "gasnąć / zgasnąć",
+          "english": "to go out"
+        },
+        {
+          "form": "latarnia",
+          "base": "latarnia",
+          "english": "lighthouse"
+        },
+        {
+          "form": "skały",
+          "base": "skała",
+          "english": "rock"
+        }
+      ],
+      "tags": [
+        "sea",
+        "night",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "syrena",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-syrena-03",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Latarnik? Pamiętam go. Długo się bronił. Śpiewałam mu co noc, a on palił ogień jeszcze mocniej.",
+          "en": "The lighthouse keeper? I remember him. He held out a long time. I sang to him every night, and he burned the fire even brighter."
+        },
+        {
+          "voice": "woman",
+          "text": "Szkoda. Taki ładny miał głos.",
+          "en": "A pity. He had such a lovely voice."
+        }
+      ],
+      "question": "Co czuje syrena, kiedy mówi o latarniku?",
+      "options": [
+        "Coś jak żal i podziw.",
+        "Radość, że umarł.",
+        "Strach przed jego ogniem.",
+        "Złość, bo ją przegonił."
+      ],
+      "answer": "Coś jak żal i podziw.",
+      "explanation": "„Długo się bronił… Szkoda. Taki ładny miał głos”: regret and something like admiration, not joy or fear.",
+      "keyPhrase": "Szkoda",
+      "glossary": [
+        {
+          "form": "Latarnik",
+          "base": "latarnik",
+          "english": "lighthouse keeper"
+        },
+        {
+          "form": "bronił",
+          "base": "bronić się",
+          "english": "to defend oneself, hold out"
+        },
+        {
+          "form": "palił",
+          "base": "palić",
+          "english": "to burn"
+        }
+      ],
+      "tags": [
+        "sea",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "syrena",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-syrena-04",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Moja pieśń zabrała już imię kowala z osady, żony szypra i małego chłopca, który zbierał bursztyn.",
+          "en": "My song has already taken the name of the smith from the village, the skipper's wife, and a little boy who gathered amber."
+        },
+        {
+          "voice": "woman",
+          "text": "Kowal dalej kuje, żona szypra dalej czeka, a chłopiec dalej zbiera. Tylko nikt ich już nie woła.",
+          "en": "The smith still forges, the skipper's wife still waits, and the boy still gathers. Only nobody calls them any more."
+        }
+      ],
+      "options": [
+        "Zabrała imię kowalowi.",
+        "Zabrała imię żonie szypra.",
+        "Zabrała imię chłopcu.",
+        "Zabrała imię latarnikowi."
+      ],
+      "answer": "Zabrała imię latarnikowi.",
+      "explanation": "The smith, the skipper's wife, the amber boy. The lighthouse keeper held out (item 3), and she never says she took his name.",
+      "keyPhrase": "Moja pieśń zabrała już imię kowala",
+      "glossary": [
+        {
+          "form": "kowala",
+          "base": "kowal",
+          "english": "blacksmith"
+        },
+        {
+          "form": "szypra",
+          "base": "szyper",
+          "english": "skipper"
+        },
+        {
+          "form": "kuje",
+          "base": "kuć",
+          "english": "to forge"
+        },
+        {
+          "form": "woła",
+          "base": "wołać",
+          "english": "to call"
+        }
+      ],
+      "tags": [
+        "sea",
+        "village",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "syrena",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-syrena-05",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Najpierw słychać wiatr. Potem cichną mewy. A na końcu zaczyna się pieśń i ludzie wchodzą do wody.",
+          "en": "First you hear the wind. Then the gulls fall silent. And last the song begins and people walk into the water."
+        }
+      ],
+      "options": [
+        "Słychać wiatr.",
+        "Cichną mewy.",
+        "Zaczyna się pieśń."
+      ],
+      "explanation": "„Najpierw… wiatr. Potem cichną mewy. A na końcu zaczyna się pieśń.”",
+      "keyPhrase": "Najpierw słychać wiatr",
+      "glossary": [
+        {
+          "form": "słychać",
+          "base": "słychać",
+          "english": "one can hear"
+        },
+        {
+          "form": "cichną",
+          "base": "cichnąć",
+          "english": "to fall silent"
+        },
+        {
+          "form": "mewy",
+          "base": "mewa",
+          "english": "gull"
+        }
+      ],
+      "tags": [
+        "sea",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "syrena",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-syrena-06",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Kto raz posłucha, wraca bez imienia.",
+          "en": "Whoever listens once comes back without a name."
+        }
+      ],
+      "answer": "Kto raz posłucha, wraca bez imienia.",
+      "accept": [],
+      "explanation": "„Posłucha” (perfective: listens once) and „bez imienia” (genitive after bez). A comma before the main clause.",
+      "keyPhrase": "wraca bez imienia",
+      "glossary": [
+        {
+          "form": "posłucha",
+          "base": "słuchać / posłuchać",
+          "english": "to listen (once)"
+        },
+        {
+          "form": "imienia",
+          "base": "imię",
+          "english": "name"
+        }
+      ],
+      "tags": [
+        "sea",
+        "creature"
+      ],
+      "difficulty": 3,
+      "creature": "syrena",
+      "reviewed": false,
+      "_note": "Echoes the harbour master's notice (a4-r-notice-02)."
+    },
+    {
+      "id": "a4-l-cr-zmora-01",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Szyper śni co noc ten sam sen: liczy ludzi na pokładzie i zawsze brakuje jednego. Budzi się mokry od potu i znowu liczy.",
+          "en": "The skipper dreams the same dream every night: he counts the men on deck and one is always missing. He wakes up soaked in sweat and counts again."
+        }
+      ],
+      "question": "Co męczy szypra?",
+      "options": [
+        "Że brakuje jednego człowieka, a on nie wie którego.",
+        "Że statek zatonie.",
+        "Że kantor mu nie zapłaci.",
+        "Że zapomniał drogi do portu."
+      ],
+      "answer": "Że brakuje jednego człowieka, a on nie wie którego.",
+      "explanation": "„Zawsze brakuje jednego”: the missing man from the ship's log (a4-r-log-01).",
+      "keyPhrase": "zawsze brakuje jednego",
+      "glossary": [
+        {
+          "form": "Szyper",
+          "base": "szyper",
+          "english": "skipper"
+        },
+        {
+          "form": "pokładzie",
+          "base": "pokład",
+          "english": "deck"
+        },
+        {
+          "form": "brakuje",
+          "base": "brakować",
+          "english": "to be missing"
+        },
+        {
+          "form": "potu",
+          "base": "pot",
+          "english": "sweat"
+        }
+      ],
+      "tags": [
+        "sea",
+        "night",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-zmora-02",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Celnik? Ten śpi jak dziecko. Wziął pieniądze od przemytników i sumienie mu nie przeszkadza. Nudny sen.",
+          "en": "The customs officer? He sleeps like a baby. He took money from the smugglers and his conscience doesn't bother him. A boring dream.",
+          "pace": "fast"
+        }
+      ],
+      "question": "What does the zmora think of the customs officer's sleep?",
+      "options": [
+        "Boring: his bribe doesn't trouble him at all",
+        "Frightening: he dreams of the smugglers",
+        "Sad: he cries in his sleep",
+        "Restless: he never sleeps"
+      ],
+      "answer": "Boring: his bribe doesn't trouble him at all",
+      "explanation": "„Sumienie mu nie przeszkadza. Nudny sen”: to the nightmare, a calm conscience makes a dull sleeper.",
+      "keyPhrase": "sumienie mu nie przeszkadza",
+      "glossary": [
+        {
+          "form": "śpi jak dziecko",
+          "base": "spać jak dziecko",
+          "english": "to sleep like a baby"
+        },
+        {
+          "form": "sumienie",
+          "base": "sumienie",
+          "english": "conscience"
+        },
+        {
+          "form": "przeszkadza",
+          "base": "przeszkadzać",
+          "english": "to bother"
+        }
+      ],
+      "tags": [
+        "port",
+        "night",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "en",
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-zmora-03",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Pisarz z kantoru mówi przez sen po niemiecku, a płacze po polsku.",
+          "en": "The scribe from the counting house talks in his sleep in German, but cries in Polish."
+        }
+      ],
+      "options": [
+        "płacze",
+        "płaci",
+        "płaczę",
+        "płacił"
+      ],
+      "answer": "płacze",
+      "explanation": "„Płacze” (he cries). Płaci means he pays; płaczę is I cry; płacił he paid.",
+      "keyPhrase": "płacze po polsku",
+      "glossary": [
+        {
+          "form": "przez sen",
+          "base": "przez sen",
+          "english": "in one's sleep"
+        },
+        {
+          "form": "płacze",
+          "base": "płakać",
+          "english": "to cry"
+        }
+      ],
+      "tags": [
+        "port",
+        "night",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-zmora-04",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Nie możesz spać, przybyszu? Co ci leży na sercu?",
+          "en": "Can't you sleep, stranger? What's weighing on your heart?"
+        }
+      ],
+      "options": [
+        "Nie pamiętam czegoś, co powinienem pamiętać.",
+        "Spałem dobrze zeszłej nocy.",
+        "Serce mam po lewej stronie.",
+        "A tobie co leży na sercu?"
+      ],
+      "answer": "Nie pamiętam czegoś, co powinienem pamiętać.",
+      "explanation": "„Co ci leży na sercu?” (what's on your mind) asks what troubles you. The others take it literally or turn it back.",
+      "keyPhrase": "Co ci leży na sercu",
+      "glossary": [
+        {
+          "form": "leży na sercu",
+          "base": "leżeć na sercu",
+          "english": "to weigh on one's mind"
+        }
+      ],
+      "tags": [
+        "night",
+        "feelings",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-zmora-05",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Wdowa po latarniku śni, że mąż woła ją z latarni. Ale woła złym imieniem, nie jej. I to ją budzi.",
+          "en": "The lighthouse keeper's widow dreams that her husband calls her from the lighthouse. But he calls the wrong name, not hers. And that's what wakes her."
+        }
+      ],
+      "question": "Co budzi wdowę?",
+      "options": [
+        "Że mąż woła ją nie jej imieniem.",
+        "Że mąż wcale jej nie woła.",
+        "Że latarnia znowu świeci.",
+        "Że słyszy śpiew syreny."
+      ],
+      "answer": "Że mąż woła ją nie jej imieniem.",
+      "explanation": "„Woła złym imieniem, nie jej. I to ją budzi.”",
+      "keyPhrase": "woła złym imieniem",
+      "glossary": [
+        {
+          "form": "Wdowa",
+          "base": "wdowa",
+          "english": "widow"
+        },
+        {
+          "form": "latarniku",
+          "base": "latarnik",
+          "english": "lighthouse keeper"
+        },
+        {
+          "form": "budzi",
+          "base": "budzić",
+          "english": "to wake"
+        }
+      ],
+      "tags": [
+        "sea",
+        "night",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-zmora-06",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Przez sen ludzie mówią prawdę.",
+          "en": "In their sleep people tell the truth."
+        }
+      ],
+      "answer": "Przez sen ludzie mówią prawdę.",
+      "accept": [],
+      "explanation": "„Przez sen” (in one's sleep), „prawdę” with ę (accusative).",
+      "keyPhrase": "mówią prawdę",
+      "glossary": [
+        {
+          "form": "Przez sen",
+          "base": "przez sen",
+          "english": "in one's sleep"
+        },
+        {
+          "form": "prawdę",
+          "base": "prawda",
+          "english": "truth"
+        }
+      ],
+      "tags": [
+        "night",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "zmora",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-boginka-01",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Widziałeś gdzieś dziecko bez imienia? Szukam takiego od dwudziestu pięciu lat.",
+          "en": "Have you seen a child with no name anywhere? I've been looking for one for twenty-five years."
+        }
+      ],
+      "options": [
+        "Nie, nie widziałem żadnego dziecka.",
+        "Dzieci bawią się na plaży.",
+        "Szukałem go wczoraj.",
+        "A ty masz dzieci?"
+      ],
+      "answer": "Nie, nie widziałem żadnego dziecka.",
+      "explanation": "A yes/no question about seeing a child: „Nie, nie widziałem…”. The others don't answer it.",
+      "keyPhrase": "Widziałeś gdzieś dziecko bez imienia",
+      "glossary": [
+        {
+          "form": "gdzieś",
+          "base": "gdzieś",
+          "english": "anywhere, somewhere"
+        },
+        {
+          "form": "imienia",
+          "base": "imię",
+          "english": "name"
+        }
+      ],
+      "tags": [
+        "family",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "boginka",
+      "reviewed": false,
+      "_note": "A hint (twenty-five years, a nameless child). Nobody connects it to the player."
+    },
+    {
+      "id": "a4-l-cr-boginka-02",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "W osadzie rybackiej rodzi się mniej dzieci niż kiedyś. A te, które się rodzą, matki chrzczą szybko, jeszcze tej samej nocy, żeby imię się trzymało.",
+          "en": "Fewer children are born in the fishing village than before. And those that are born, the mothers have christened quickly, that same night, so the name holds."
+        }
+      ],
+      "question": "Dlaczego matki szybko chrzczą dzieci?",
+      "options": [
+        "Żeby imię dobrze się trzymało.",
+        "Bo ksiądz rzadko przychodzi.",
+        "Bo boją się sztormów.",
+        "Bo tak każe kantor."
+      ],
+      "answer": "Żeby imię dobrze się trzymało.",
+      "explanation": "„Matki chrzczą szybko… żeby imię się trzymało.”",
+      "keyPhrase": "żeby imię się trzymało",
+      "glossary": [
+        {
+          "form": "osadzie rybackiej",
+          "base": "osada rybacka",
+          "english": "fishing village"
+        },
+        {
+          "form": "rodzi się",
+          "base": "rodzić się",
+          "english": "to be born"
+        },
+        {
+          "form": "chrzczą",
+          "base": "chrzcić / ochrzcić",
+          "english": "to christen"
+        },
+        {
+          "form": "trzymało",
+          "base": "trzymać się",
+          "english": "to hold, stick"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "faith",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "boginka",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-boginka-03",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Proszę pani, niech pani nie płacze. Morze oddaje to, co zabrało. Czasem po latach, ale oddaje.",
+          "en": "Please, madam, don't cry. The sea gives back what it took. Sometimes after years, but it gives it back."
+        }
+      ],
+      "question": "Kto mógłby tak mówić i do kogo?",
+      "options": [
+        "Ktoś obcy, grzecznie, do kobiety, która straciła kogoś na morzu.",
+        "Matka do małego dziecka.",
+        "Rybak do kolegi z łodzi.",
+        "Kupiec do klienta w kantorze."
+      ],
+      "answer": "Ktoś obcy, grzecznie, do kobiety, która straciła kogoś na morzu.",
+      "explanation": "„Proszę pani, niech pani nie płacze”: polite and comforting, someone who isn't close, to a woman who has lost someone at sea.",
+      "keyPhrase": "Proszę pani, niech pani nie płacze",
+      "glossary": [
+        {
+          "form": "niech pani nie płacze",
+          "base": "niech (+ 3rd person)",
+          "english": "please don't cry (formal)"
+        },
+        {
+          "form": "oddaje",
+          "base": "oddawać / oddać",
+          "english": "to give back"
+        },
+        {
+          "form": "zabrało",
+          "base": "zabierać / zabrać",
+          "english": "to take away"
+        }
+      ],
+      "tags": [
+        "sea",
+        "family",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "boginka",
+      "reviewed": false,
+      "_note": "Register item: „proszę pani / niech pani”."
+    },
+    {
+      "id": "a4-l-cr-boginka-04",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Kiedy byłam młoda, prałam nocą w rzece i śpiewałam.",
+          "en": "When I was young, I washed clothes in the river at night and sang."
+        }
+      ],
+      "options": [
+        "prałam",
+        "piorę",
+        "prała",
+        "będę prać"
+      ],
+      "answer": "prałam",
+      "gapText": "Kiedy byłam młoda, ___ nocą w rzece i śpiewałam.",
+      "explanation": "„Prałam”: past, feminine, first person, matching „byłam” and „śpiewałam”. Piorę is now, prała is she, będę prać future.",
+      "keyPhrase": "prałam nocą",
+      "glossary": [
+        {
+          "form": "prałam",
+          "base": "prać",
+          "english": "to wash (clothes)"
+        },
+        {
+          "form": "nocą",
+          "base": "noc",
+          "english": "at night"
+        }
+      ],
+      "tags": [
+        "water",
+        "night",
+        "creature"
+      ],
+      "difficulty": 2,
+      "creature": "boginka",
+      "reviewed": false,
+      "_note": "Area 1 lore: boginki beat their washing at night."
+    },
+    {
+      "id": "a4-l-cr-boginka-05",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Nad morzem jest wszystko: piasek, bursztyn, mewy, wraki. Tylko kołysek tu mało.",
+          "en": "By the sea there's everything: sand, amber, gulls, wrecks. Only there are few cradles here."
+        }
+      ],
+      "options": [
+        "Nad morzem jest piasek.",
+        "Nad morzem jest bursztyn.",
+        "Nad morzem są wraki.",
+        "Nad morzem są lasy."
+      ],
+      "answer": "Nad morzem są lasy.",
+      "explanation": "Sand, amber, gulls, wrecks: all said. Forests are not.",
+      "keyPhrase": "piasek, bursztyn, mewy, wraki",
+      "glossary": [
+        {
+          "form": "piasek",
+          "base": "piasek",
+          "english": "sand"
+        },
+        {
+          "form": "wraki",
+          "base": "wrak",
+          "english": "wreck"
+        },
+        {
+          "form": "kołysek",
+          "base": "kołyska",
+          "english": "cradle"
+        }
+      ],
+      "tags": [
+        "sea",
+        "family",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "boginka",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-cr-boginka-06",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Najpierw dziecko dostaje imię. Potem matka śpiewa mu kołysankę. A dopiero kiedy imię się trzyma, boginka nie może go już zabrać.",
+          "en": "First the child gets a name. Then the mother sings it a lullaby. And only once the name holds can the boginka no longer take it."
+        }
+      ],
+      "options": [
+        "Dziecko dostaje imię.",
+        "Matka śpiewa kołysankę.",
+        "Boginka nie może zabrać dziecka."
+      ],
+      "explanation": "Name first, then the lullaby, and only then („dopiero kiedy”) the child is safe.",
+      "keyPhrase": "Najpierw dziecko dostaje imię",
+      "glossary": [
+        {
+          "form": "dostaje",
+          "base": "dostawać / dostać",
+          "english": "to get"
+        },
+        {
+          "form": "kołysankę",
+          "base": "kołysanka",
+          "english": "lullaby"
+        },
+        {
+          "form": "dopiero",
+          "base": "dopiero",
+          "english": "only (then)"
+        }
+      ],
+      "tags": [
+        "family",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "boginka",
+      "reviewed": false
+    }
+  ]
+}
