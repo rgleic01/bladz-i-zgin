@@ -177,6 +177,39 @@ no id clashes. Read bank A's `_notes` first and keep every fact it fixed (listed
 - **Voices:** as bank A. The scribe Bertold keeps voice `man` (Claude Code may give him his own voice later).
 - `_notes`: the counts, the fast items and any new facts you fix.
 
+### Round 4 in detail: listening bank C (`content/area4/listening/c.json`, 55 items)
+The last bank. Same shape, ids continuing from bank B (e.g. `a4-l-gist-012`). Read banks A and B and their `_notes`;
+keep every fact they fixed (listed under Round 6).
+- **Mix (55):** 5 gist, 5 detail, 5 heard, 5 response, 4 gap, 4 notSaid, 5 who, 5 tone, 4 sequence, 4 dictation,
+  4 crier, 5 number. Difficulty like bank B: about 12 × 1, 30 × 2, 13 × 3. At least 18 overheard items.
+- **Fast lines: about 14 items** (1.1×), in Polish, difficulty 1–2 only; no fast dictation (that comes in the gate).
+  Sroka's fast lines short and plain, as in bank B. That makes about 42 fast items across the three banks, a quarter.
+- **Answer language:** Polish, except `number` items (English).
+- **Register (5+), reported speech (5+), aspect (4+)**, as before, with situations not yet used: a child talking
+  to an official, the harbour master to a skipper, a widow to the priest; reported speech of an order passed down a
+  chain (*kapitan kazał bosmanowi, żeby…*); aspect pairs not yet used (*zapalać / zapalić*, *gasnąć / zgasnąć*,
+  *tonąć / utonąć*, *szukać / znaleźć*).
+- **Topics banks A and B left thin; give each about 6–8 items:**
+  - **The lighthouse and its dead keeper:** who keeps the oil now, how the keeper was found a month ago, the widow,
+    the stair, the gallery, children dared to touch the door. (Bank A and B gave it 7 items between them.)
+  - **The fishing village and its families:** mending boats, the catch, wives waiting on the shore, a wedding put off,
+    children (the `child` voice has only 3 lines so far), Bartek getting worse.
+  - **The tavern:** dice, songs, sailors from other ports, the keeper who hears everything, a fight broken up.
+  - **Sea beliefs:** iron nails in the boat, a lamp kept burning, amber in a pocket „for memory”, never whistling at
+    sea, the drowned who call from the water. These quietly hint at Smętek's weaknesses (light, iron, amber).
+  - **Night on the coast:** the watch, the dunes, sounds over the water.
+- **Story hints, a notch stronger than bank B:**
+  - Singing from the spit on nights the light is out, and people who went towards it and came back not knowing
+    their own names (or didn't come back).
+  - A figure seen on the lighthouse gallery after midnight, though the tower is locked.
+  - The jars carried aboard the „Święta Gertruda” by night; someone says they go „do wieży”, and someone else hushes
+    him.
+  - The forgetting spreads from names to words to faces: Bartek forgets his boat; a wife forgets her husband's face.
+  - Still nothing about the letter turning, Sroka's forgery, the elders or Racibor.
+- **Voices:** as before (the merchant `man-deep` if he returns; his broken Polish only in his own lines, flagged in
+  `_note`). More `child` and `old-man` than banks A and B had; `sroka` in 3–4 items.
+- `_notes`: the counts, the fast items and any new facts you fix.
+
 ### Places (Area 4 maps, built 2026-12-23; x, y in tiles, the map's top-left is 0, 0)
 For quests (Round 6–7): steps that play at a spot give `at: {map, x, y}`; NPCs need a map and a tile.
 **`wybrzeze`** (the shore: dunes, fishing village, beach, lighthouse; 48 × 30):
@@ -239,6 +272,24 @@ widow. A **shop** NPC for the port (Claude Code adds stock) and a **skarbiec** N
   for the old one to come back (gist-004); the old keeper said the light had gone out before, but only for a moment
   (detail-005); Marta, an old amber gatherer (could be Round 6's amber gatherer); Józef, a widow's drowned husband
   (tone-004).
+
+**Facts fixed by bank B (Round 3).** Build on these too:
+- **Bertold lets nobody into the archive while he's out, not even the counting house's elder** (*starszy kantoru*);
+  Agnieszka has her orders (detail-009). Getting into the archive needs Bertold, his absence plus a trick, or her.
+- **The counting house's elder told Bertold the jars are the castle's, must not be opened, and only Bertold may
+  count them** (notSaid-007). The Lübeck merchant's ledger says forty, Bertold's thirty-two (notSaid-008).
+- **Foreign merchants still in port after St Martin's stay until Candlemas and pay double mooring** (crier-007):
+  the merchant's hurry; a lever in a haggle or a side quest.
+- **Scales are checked on the first Monday of the month** (crier-009); weighing on an unchecked scale is fined.
+- **The harbour master knows about the torch signals** seen the night the light went out, and calls on whoever gave
+  them to come forward (crier-008). An old man saw the signal that night (detail-012).
+- **A fisherwoman saw a boat that night and didn't tell the customs officer**, who asked only about a light
+  (detail-010). A witness for Round 6.
+- **Bartek, a fisherman who is losing words**, not just names (gist-010): he couldn't say „sieć”. The village is
+  forgetting ordinary words now; a son no longer knows his mother (tone-009).
+- Also from bank B: Gertruda smokes with alder and a little juniper, never pine (gist-009), and smoked the counting
+  house's herring in three hours because a merchant was in a hurry (detail-011); the Lübeck merchant speaks broken
+  Polish (voice `man-deep`).
 
 ### Round 7: story quests, part 2
 Smętek's lighthouse (the boss fight is Claude Code's; write the approach and the aftermath), **the letter turns**

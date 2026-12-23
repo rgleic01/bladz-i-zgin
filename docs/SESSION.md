@@ -91,6 +91,15 @@ Code to build, in order (each before the round that needs it):
       rate 1.2 but never below the voice's own (Sroka 1.12 → 1.2 in A6, 1.12×1.1 → 1.2 cap in A4). Bank A: fast pace
       removed from the 6 difficulty-3 items (14 fast left); 52 lines re-rendered. Bank B brief: 14 fast, no fast
       dictation, difficulty ≤ bank A. Area 3 content untouched.
+- [x] Area 4 R3 merged (PR #14): bank B, 55 items (`content/area4/listening/b.json`), 75 lines voiced (fast at 1.1×);
+      manifest 1,991/1,991. In the pool automatically (same glob as bank A); areaBanks test now expects ≥ 115 Area 4
+      general items with distinct ids. Whisper check: the Lübeck merchant's five broken-Polish lines (man-deep) come
+      out word for word and fluent: no glitches, but they sound like a native speaker with bad grammar, not a foreign
+      accent. Fine for now; a distinct accented voice for him would be an option later. Fast lines at 1.1× clear
+      (only „A łodzie?”, two words, and „będzie szkwał” run together tripped Whisper).
+- [x] Brief: Round 3's fast-dictation contradiction fixed (none); bank B's facts under Round 6 (archive rule, the
+      castle's jars, double mooring, scale day, the harbour master and the torch, the silent fisherwoman, Bartek);
+      "Round 4 in detail" (bank C, 55 items, 14 fast; lighthouse, village families, tavern, sea beliefs, night).
 - [ ] Next for Area 4 (code): enemies (Morski upiór, Przemytnik, Stolem, Topielica morska) + Smętek numbers and
       map spots; chests (R5); the port shop and skarbiec NPC (R6); choice 4 `leaveParty`; the amber heart's Song power.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
