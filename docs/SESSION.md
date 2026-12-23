@@ -47,6 +47,8 @@ Code to build, in order (each before the round that needs it):
       20–45 (targets 58 for all three). Rob (2026-12-23): the heist gives back half the purse (HEIST_PURSE_SHARE,
       confiscation.ts; notice `quests.returnedGold`, unreviewed Polish). R6 still adds a town treasurer with `bank`
       lines at the ratusz strongbox (23,5) (in the brief); riot guards (8–14 each) and zbój (12–22) cover the rest.
+- [x] Miasteczko dressed (2026-12-23): ~90 props (furnished guild hall, town hall, church pews + altar, inn, baker's,
+      houses; churchyard, garden, more market goods, woodpiles). Brief's places unchanged; (25,10) and the strongbox spot kept clear.
 - [x] Playtest start routes (2026-12-23): `?start=area3` (L6, A1 gear + relics, Jan trust 2, A1–A2 flags, 150 gr),
       `?level=<n>`, `?gold=<n>` (src/dev/startParams.ts; prod too; they write the save). Link: `?world=gosciniec&start=area3`.
 - [x] Area 3 shop (2026-12-22): `a3-kupiec` in shop.json (hostile 1.5× after the riot), new tier topor-bojowy 9,
