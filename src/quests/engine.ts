@@ -60,6 +60,31 @@ export function currentStep(state: State, quest: Quest): QuestStep | undefined {
   return step && resolveStep(step, questVariant(state, quest));
 }
 
+/** One finished step's spoken lines, for the transcript in the quest log. */
+export type HeardStep = { stepId: string; npc?: string; lines: VoicedLine[] };
+
+/**
+ * What the player has heard in this quest so far, in this run's version: the spoken lines of every finished step
+ * (all steps once the quest is done). A choice step adds the option he picked. Shown free in the quest log (Rob,
+ * 2026-12-23: after an activity the text is no longer a test, so its words can be looked up and banked).
+ */
+export function heardLines(state: State, quest: Quest): HeardStep[] {
+  const progress = state.quests[quest.id];
+  if (!progress) return [];
+  const finished = progress.status === "done" ? quest.steps.length : (progress.step ?? 0);
+  const variant = questVariant(state, quest);
+  return quest.steps.slice(0, finished).flatMap((raw) => {
+    const step = resolveStep(raw, variant);
+    const lines: VoicedLine[] = "lines" in step && step.lines ? [...step.lines] : [];
+    if (step.kind === "choice") {
+      const picked = step.options.find((option) => state.flags[option.flag]);
+      if (picked) lines.push(...picked.after);
+    }
+    if (!lines.length) return [];
+    return [{ stepId: step.id, npc: "npc" in step ? step.npc : undefined, lines }];
+  });
+}
+
 export function activeQuests(state: State): Array<{ quest: Quest; step: QuestStep }> {
   return allQuests.flatMap((quest) => {
     const step = currentStep(state, quest);

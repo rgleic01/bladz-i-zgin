@@ -198,6 +198,14 @@
 .quest-log-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #31474d); }
 .quest-log-row strong { display: block; }
 .quest-log-row.done { opacity: 0.6; }
+.quest-log-row .button-row, .quest-log-row > button { flex-shrink: 0; }
+.quest-log-transcript { margin: 4px 0 12px; padding: 10px 12px; border-left: 2px solid var(--line, #31474d); background: rgba(0, 0, 0, 0.18); }
+.quest-log-speaker { margin: 10px 0 4px; font-weight: 700; color: #e8a417; }
+.quest-log-speaker:first-child { margin-top: 0; }
+.quest-log-line { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; }
+.quest-log-line > button { padding: 2px 8px; min-width: 0; }
+.quest-log-line .quest-line { margin: 0; }
+.quest-log-line .quest-log-en { margin: 2px 0 0; font-size: 0.85em; opacity: 0.7; }
 .quest-log-step { margin: 4px 0 0; }
 
 /* How to play (H) */

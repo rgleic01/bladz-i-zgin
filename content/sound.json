@@ -124,7 +124,7 @@
       "layers": [
         {
           "type": "wind",
-          "gain": 0.2,
+          "gain": 0.08,
           "low": 300,
           "high": 1000
         },
