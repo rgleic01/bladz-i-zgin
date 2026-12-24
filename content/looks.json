@@ -45,6 +45,33 @@
       "leaves": 0,
       "bloom": 0
     },
+    "port": {
+      "atmosphere": {
+        "darkness": 0.24, "darknessColor": "#0c141c", "fog": 0.06, "vignette": 0.36, "saturation": -0.04,
+        "lights": [
+          { "x": 4.56, "y": 7.5, "kind": "window" },
+          { "x": 10.06, "y": 7.5, "kind": "window" },
+          { "x": 19.94, "y": 6.5, "kind": "window" },
+          { "x": 24.56, "y": 6.5, "kind": "window" },
+          { "x": 30.44, "y": 6.5, "kind": "window" },
+          { "x": 34.56, "y": 7.5, "kind": "window" },
+          { "x": 36.19, "y": 7.5, "kind": "window" },
+          { "x": 39.94, "y": 7.5, "kind": "window" },
+          { "x": 43.06, "y": 7.5, "kind": "window" },
+          { "x": 36.44, "y": 18.5, "kind": "window" },
+          { "x": 40.19, "y": 18.5, "kind": "window" },
+          { "x": 43.69, "y": 18.5, "kind": "window" },
+          { "x": 28.62, "y": 2.44, "kind": "candle" },
+          { "x": 16.5, "y": 25.4, "kind": "candle" },
+          { "x": 28.6, "y": 25.25, "kind": "candle" }
+        ]
+      },
+      "shafts": [],
+      "mist": [{ "x": 12, "y": 27, "scale": 1.1 }, { "x": 36, "y": 27, "scale": 1.2 }],
+      "fireflies": [],
+      "leaves": 0,
+      "bloom": 0
+    },
     "miasteczko": {
       "atmosphere": {
         "darkness": 0.26, "darknessColor": "#0c141c", "fog": 0.05, "vignette": 0.38, "saturation": -0.04,
