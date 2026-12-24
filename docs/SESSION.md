@@ -43,8 +43,9 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
       bodies unchanged (origins moved instead). Painted battles only use battle figures; `?look=old` shows DawnLike.
       Still weak: map creatures plainer than the hero; utopiec on the map still a bit cute; wolf legs stiff; companions,
       NPCs, chests and other enemies are still DawnLike, so they now look smaller and cruder beside the hero.
-- [ ] Bagna (branch visual/bagna): built and pushed (build_bagna.py, looks.json maps.bagna). WAITING for Rob's yes before merge.
+- [x] Bagna (visual/bagna, merged 2026-12-24; Rob: "looks good"): build_bagna.py, looks.json maps.bagna.
   Weak still: peat pits are plain squares; ground is samey dark moss between landmarks; huts reuse village log/thatch.
+- [ ] Deep-forest battle backdrop (branch visual/forest-battle): wolves, Leszy. Stop and show Rob before/after.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

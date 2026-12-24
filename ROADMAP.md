@@ -168,7 +168,8 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
   - [x] village map + village-edge battle backdrop (visual/village, merged 2026-12-24). Roofs fade as the hero comes
         near; Rob chose that over open houses.
   - [x] Character test: the hero + 3 enemies (visual/characters, merged 2026-12-24; Rob: carry on drawing by code)
-  - [ ] bagna · deep-forest battle backdrop (wolves, Leszy) · prolog · gosciniec · miasteczko · loch · wybrzeze ·
+  - [x] bagna map (visual/bagna, merged 2026-12-24)
+  - [ ] deep-forest battle backdrop (wolves, Leszy) · prolog · gosciniec · miasteczko · loch · wybrzeze ·
         port · pamiec1 · the remaining characters
   - [ ] Areas 5 and 6 are built in this look from the start.
 
