@@ -17,8 +17,11 @@ import { lookUrl, type PaintedMapLook } from "./looks";
  * darkness 130), moonlight 132, glows 135.
  */
 
-/** `z`: the y it sorts at, when that isn't its foot (a roof sorts at its front wall). */
-type SceneItem = { s: string; x: number; y: number; z?: number; d?: number; roof?: [number, number, number, number] };
+/**
+ * `z`: the y it sorts at, when that isn't its foot (a roof sorts at its front wall).
+ * `prop`: the tile of a prop a quest can clear away (a cell door); the item shows only while that tile is there.
+ */
+type SceneItem = { s: string; x: number; y: number; z?: number; d?: number; roof?: [number, number, number, number]; prop?: [number, number] };
 type SceneJson = {
   width: number;
   height: number;
@@ -72,12 +75,13 @@ export class PaintedLook {
   private readonly data: SceneJson;
   private readonly glows: { image: Phaser.GameObjects.Image; phase: number; dark?: Phaser.GameObjects.Rectangle }[] = [];
   private lastSway = -Infinity;
+  private readonly clearable: Standing[] = [];
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly mapKey: string,
     look: PaintedMapLook,
-    tilemap: Phaser.Tilemaps.Tilemap,
+    private readonly tilemap: Phaser.Tilemaps.Tilemap,
     private readonly player: Phaser.GameObjects.Sprite,
   ) {
     const key = keys(mapKey);
@@ -100,7 +104,9 @@ export class PaintedLook {
       // A house's front wall belongs to the roof whose box it closes.
       const house = item.roof ?? roofs.find((roof) => item.s.startsWith("wall-") && roof.s === `roof-${item.s.slice(5)}`)?.roof;
       const anim = this.data.anim?.[item.s];
-      this.standing.push({ image, item, sways: swaying.has(item.s) && !anim, anim, phase: (item.x * 7 + item.y * 13) % 1000, house });
+      const standing = { image, item, sways: swaying.has(item.s) && !anim, anim, phase: (item.x * 7 + item.y * 13) % 1000, house };
+      this.standing.push(standing);
+      if (item.prop) this.clearable.push(standing);
     }
     this.addAir(look);
     this.addHearths();
@@ -218,6 +224,10 @@ export class PaintedLook {
 
   update(time: number): void {
     this.water?.setFrame(Math.floor(time / WATER_MS) % this.data.waterFrames);
+    for (const { image, item } of this.clearable) {
+      const [x, y] = item.prop!;
+      image.setVisible(Boolean(this.tilemap.getTileAt(x, y, false, "Props")));
+    }
     this.sortActors();
     this.fadeCover();
     const t = time / 1000;

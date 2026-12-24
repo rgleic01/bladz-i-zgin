@@ -13,6 +13,8 @@ python3 scripts/art/build_prolog.py          # public/assets/looks/prolog
 python3 scripts/art/build_gosciniec.py       # public/assets/looks/gosciniec
 python3 scripts/art/build_gosciniec_battle.py  # public/assets/looks/battle-gosciniec
 python3 scripts/art/build_miasteczko.py      # public/assets/looks/miasteczko
+python3 scripts/art/build_loch.py            # public/assets/looks/loch
+python3 scripts/art/build_loch_battle.py     # public/assets/looks/battle-loch
 python3 scripts/art/build_characters.py      # public/assets/looks/characters
 ```
 
