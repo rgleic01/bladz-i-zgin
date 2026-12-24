@@ -19,6 +19,8 @@ import { effectiveStats } from "../progression/stats";
 import { playNow } from "../state/playClock";
 import { gameStore } from "../state/store";
 import { Atmosphere } from "../world/atmosphere";
+import { paintedMap } from "../world/looks";
+import { PaintedLook, preloadPaintedLook } from "../world/PaintedLook";
 import { campfireLabels, dueTalk, markOffered, recordTalk, talkForm, type TalkOutcome } from "../party/campfire";
 import { mapArea, worldContent } from "../world/content";
 import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
@@ -29,7 +31,7 @@ import { npcById, npcs as npcContent, questById } from "../quests/content";
 import { currentStep } from "../quests/engine";
 import { HELP_SEEN_FLAG, helpContent } from "./HelpScene";
 import { battleContent, companionById, enemyById } from "../battle/content";
-import { createTiledMap, mapKeys, preloadTiledMap, type MapObject } from "../world/tiledMap";
+import { createTiledMap, mapKeys, mapPixelSize, preloadTiledMap, type MapObject } from "../world/tiledMap";
 import { WorldEnemies } from "../world/WorldEnemies";
 import { PROLOG_SPEED, PrologDirector } from "../world/PrologDirector";
 import { prologContent, startingMap } from "../prolog/content";
@@ -103,6 +105,8 @@ export class WorldScene extends Phaser.Scene {
   private memoryEnding = false;
   /** Darkness, lights, fog and camera effects (content/atmosphere.json). */
   private atmosphere?: Atmosphere;
+  /** Painted art in place of the tiles (content/looks.json). */
+  private painted?: PaintedLook;
 
   constructor() {
     super(SceneKey.World);
@@ -128,6 +132,7 @@ export class WorldScene extends Phaser.Scene {
 
   preload(): void {
     preloadTiledMap(this, this.mapKey);
+    if (paintedMap(this.mapKey)) preloadPaintedLook(this, this.mapKey, mapPixelSize(this.mapKey));
     loadCharacterSheets(this, [...npcSheets(), ...sideSheets(), ...companionSheets()]);
   }
 
@@ -141,7 +146,9 @@ export class WorldScene extends Phaser.Scene {
     const player = this.physics.add.sprite(start.x, start.y, ASSET.playerSheet, 0);
     player.setDepth(100);
     player.setCollideWorldBounds(true);
-    this.atmosphere = new Atmosphere(this, this.mapKey, mapSize, player);
+    this.atmosphere = new Atmosphere(this, this.mapKey, mapSize, player, paintedMap(this.mapKey)?.atmosphere);
+    const look = paintedMap(this.mapKey);
+    this.painted = look && new PaintedLook(this, this.mapKey, look, tilemap, player);
     // Smaller body at the feet so the player can slip past corners.
     player.body.setSize(10, 8).setOffset(3, 8);
     this.player = player;
@@ -365,6 +372,7 @@ export class WorldScene extends Phaser.Scene {
   update(time: number, delta: number): void {
     this.enemies?.update(time);
     this.atmosphere?.update(time, delta);
+    this.painted?.update(time);
     const player = this.player;
     const cursors = this.cursors;
     const wasd = this.wasd;
@@ -671,6 +679,10 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private addObjectMarker(object: MapObject): void {
+    if (this.painted) {
+      if (object.type === "exit") this.painted.addExit(object.x, object.y, object.width, object.height);
+      return;
+    }
     const width = Math.max(object.width, 16);
     const height = Math.max(object.height, 16);
     const colour = object.type === "exit" ? 0xe8a417 : object.type === "shrine" ? 0xf2d27a : 0x9bb9c3;

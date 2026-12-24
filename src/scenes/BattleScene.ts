@@ -12,6 +12,8 @@ import { emit } from "./events";
 import { SceneKey } from "./keys";
 import { bookLabels, unlockedSpells } from "../codex/book";
 import { bookReady } from "./BookScene";
+import { PaintedBackdrop, preloadBackdrop } from "../battle/PaintedBackdrop";
+import { battleBackdrop } from "../world/looks";
 
 export type BattleStartData = {
   enemyId: string;
@@ -89,6 +91,11 @@ export class BattleScene extends Phaser.Scene {
   private targeting?: { onPick: (target: number) => void; index: number };
   private targetMarker!: Phaser.GameObjects.Text;
   private busy = false;
+  /** The painted scene (content/looks.json), when this fight has one. */
+  private backdrop?: PaintedBackdrop;
+  private backdropId?: string;
+  /** The kind of the blow being played, for its colour. */
+  private blow?: string;
 
   constructor() {
     super(SceneKey.Battle);
@@ -102,10 +109,18 @@ export class BattleScene extends Phaser.Scene {
     this.menuStack = [];
     this.targeting = undefined;
     this.busy = false;
+    this.backdrop = undefined;
+    this.blow = undefined;
+    this.backdropId = battleBackdrop(data.enemyId, gameStore.state.location?.mapKey);
   }
 
   preload(): void {
     loadCharacterSheets(this, battleSpriteSheets());
+    if (this.backdropId) preloadBackdrop(this, this.backdropId);
+  }
+
+  update(time: number, delta: number): void {
+    this.backdrop?.update(time, delta);
   }
 
   create(): void {
@@ -119,7 +134,10 @@ export class BattleScene extends Phaser.Scene {
     this.battle = new Battle(buildBattleSetup(this.data_.enemyId, gameStore.state, this.data_.party));
     this.syncShown();
 
-    this.drawBackdrop();
+    if (this.backdropId) {
+      this.backdrop = new PaintedBackdrop(this, this.backdropId);
+      this.cameras.main.fadeIn(350);
+    } else this.drawBackdrop();
     this.createEnemies();
     this.createParty();
     this.turnStrip = this.add.container(0, 0);
@@ -163,9 +181,9 @@ export class BattleScene extends Phaser.Scene {
     enemies.forEach((enemy, index) => {
       const home = slots[index] ?? { x: 250, y: 250 };
       // DawnLike creatures face left; flip them to face the player on the right.
-      const sprite = this.makeSprite(enemy.sprite, home.x, home.y, enemy.boss ? 8 : 5).setFlipX(true);
+      const sprite = this.makeSprite(enemy.sprite, home.x, home.y, this.backdrop ? (enemy.boss ? 9 : 6) : enemy.boss ? 8 : 5).setFlipX(true);
       sprite.setInteractive({ useHandCursor: true }).on("pointerdown", () => this.pickTarget(index));
-      const ui = this.add.container(home.x, home.y + (enemy.boss ? 78 : 52));
+      const ui = this.add.container(home.x, home.y + (enemy.boss ? 78 : 52) + (this.backdrop ? 7 : 0)).setDepth(this.backdrop ? 16 : 0);
       const name = this.add.text(0, 0, enemy.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3", stroke: "#10191c", strokeThickness: 4 }).setOrigin(0.5, 0);
       const hpBack = this.add.rectangle(-60, 24, 120, 8, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);
       const hpBar = this.add.rectangle(-60, 24, 120, 8, 0xa43d37).setOrigin(0, 0.5);
@@ -187,12 +205,13 @@ export class BattleScene extends Phaser.Scene {
   private createParty(): void {
     const party = this.battle.party;
     const slots = PARTY_SLOTS[Math.min(party.length, PARTY_SLOTS.length) - 1];
+    if (this.backdrop) this.add.rectangle(588, ROW_Y - 15, 366, party.length * ROW_H + 4, 0x0a1215, 0.72).setOrigin(0).setStrokeStyle(1, 0x3a4a4c).setDepth(-1);
     party.forEach((member, index) => {
       const ref = member.id === HERO ? battleContent.player.sprite : companionById.get(member.id)?.sprite;
       const home = slots[index];
       if (!ref || !home) return;
       // Behind the hero, drawn under him.
-      const sprite = this.makeSprite(ref, home.x, home.y, 5).setDepth(10 - index);
+      const sprite = this.makeSprite(ref, home.x, home.y, this.backdrop ? 6 : 5).setDepth(10 - index);
       const y = ROW_Y + index * ROW_H;
       const name = this.add.text(600, y, member.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3" }).setOrigin(0, 0.5);
       this.add.rectangle(668, y, 130, 10, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);
@@ -209,6 +228,7 @@ export class BattleScene extends Phaser.Scene {
   private makeSprite(ref: SpriteRef, x: number, y: number, scale: number): Phaser.GameObjects.Sprite {
     const sprite = this.add.sprite(x, y, sheetKey(ref.sheet), ref.frame).setScale(scale);
     animateIdle(this, sprite, ref);
+    this.backdrop?.ground(sprite);
     return sprite;
   }
 
@@ -365,6 +385,8 @@ export class BattleScene extends Phaser.Scene {
         else if (typeof event.actor === "string") this.flash(this.nameOf(event.actor), "#e8a417");
         return;
       case "use":
+        this.blow = event.damageType;
+        this.backdrop?.lean(typeof event.actor === "string" ? 0.5 : -0.5);
         if (this.battle.songs.some(({ def }) => def.name === event.name)) {
           playSfx(this.battle.songs.find(({ def }) => def.name === event.name)?.def.light ? "relic" : "bell");
           this.cameras.main.flash(220, 244, 231, 176);
@@ -375,7 +397,7 @@ export class BattleScene extends Phaser.Scene {
       case "damage":
         playSfx(typeof event.target === "number" ? "hit" : "hurt");
         this.floatNumber(event.target, `−${event.amount}`, event.weakness ? "#e8a417" : "#ffffff");
-        this.hitFlash(event.target);
+        this.hitFlash(event.target, event.weakness);
         this.refreshEnemies();
         this.refreshParty();
         await this.wait(STEP_MS * 0.6);
@@ -394,6 +416,7 @@ export class BattleScene extends Phaser.Scene {
         this.cameras.main.shake(260, 0.012);
         this.flash(this.labels.break, "#ffb4ae", 38);
         this.enemyViews[event.enemy]?.sprite.setTint(0x8899aa);
+        if (this.enemyViews[event.enemy]) this.backdrop?.shatter(this.enemyViews[event.enemy].sprite.x, this.enemyViews[event.enemy].sprite.y);
         await this.wait(STEP_MS * 1.4);
         return;
       case "dazed":
@@ -426,12 +449,17 @@ export class BattleScene extends Phaser.Scene {
           this.refreshParty();
         } else {
           const view = this.enemyViews[event.target];
+          if (view) this.backdrop?.dissolve(view.sprite.x, view.sprite.y);
           if (view) this.tweens.add({ targets: [view.sprite, view.ui], alpha: 0, duration: 500 });
         }
         await this.wait(STEP_MS);
         return;
       case "heal":
         playSfx("heal");
+        {
+          const healed = this.spriteOf(event.target);
+          if (healed) this.backdrop?.heal(healed.x, healed.y);
+        }
         this.floatNumber(event.target, `+${event.amount}`, "#76d2a4");
         this.refreshParty();
         await this.wait(STEP_MS);
@@ -467,9 +495,23 @@ export class BattleScene extends Phaser.Scene {
     await this.wait(STEP_MS * 0.3);
   }
 
-  private hitFlash(target: ActorRef): void {
+  private hitFlash(target: ActorRef, weakness = false): void {
     const sprite = this.spriteOf(target);
     if (!sprite) return;
+    if (this.backdrop) {
+      // White for a moment, knocked back a step, and a slash in the colour of the blow.
+      const enemy = typeof target === "number";
+      const colour = Phaser.Display.Color.HexStringToColor(enemy ? typeColor(this.blow) : "#d9594c").color;
+      this.backdrop.strike(sprite.x, sprite.y, colour, enemy, weakness);
+      sprite.setTintFill(0xffffff);
+      this.time.delayedCall(85, () => {
+        if (!sprite.active) return;
+        sprite.clearTint();
+        if (enemy && this.shown.enemies[target]?.broken) sprite.setTint(0x8899aa);
+      });
+      this.tweens.add({ targets: sprite, x: sprite.x + (enemy ? -1 : 1) * (weakness ? 22 : 12), duration: 70, yoyo: true, ease: "Quad.easeOut" });
+      return;
+    }
     this.tweens.add({ targets: sprite, alpha: 0.25, duration: 70, yoyo: true, repeat: 1 });
   }
 

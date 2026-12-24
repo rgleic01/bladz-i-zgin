@@ -1,0 +1,35 @@
+{
+  "_notes": [
+    "Painted looks (visual test, 2026-12-24): a map or battle listed here is drawn from public/assets/looks/ instead of its DawnLike tiles. Art: scripts/art/. Code: src/world/PaintedLook.ts, src/battle/PaintedBackdrop.ts.",
+    "Play is untouched: collisions, objects and quest spots still come from content/maps/*.tmj. Add ?look=old to the address to see the old tiles.",
+    "maps.<key>.atmosphere replaces that map's entry in atmosphere.json (same fields). shafts: moonlight, in tiles (x, y = where it touches the ground), width and height in pixels. mist: soft patches lying between the trees. fireflies: patches in tiles.",
+    "battles.<id>: used for fights on the listed maps, and for the listed enemies anywhere."
+  ],
+  "maps": {
+    "forest": {
+      "atmosphere": {
+        "darkness": 0.24, "darknessColor": "#030a14", "fog": 0.045, "vignette": 0.36, "saturation": 0,
+        "lights": [
+          { "x": 9.8, "y": 3.2, "kind": "shrinefire" }, { "x": 12.2, "y": 3.2, "kind": "shrinefire" },
+          { "x": 31, "y": 25, "kind": "marshlight" }, { "x": 35, "y": 26, "kind": "marshlight" }, { "x": 33, "y": 24.4, "kind": "marshlight" }
+        ]
+      },
+      "shafts": [
+        { "x": 9, "y": 8, "width": 46, "height": 150, "alpha": 0.15 }, { "x": 13.5, "y": 7.4, "width": 26, "height": 130, "alpha": 0.11 },
+        { "x": 5, "y": 16.6, "width": 34, "height": 130, "alpha": 0.11 }, { "x": 12, "y": 16.8, "width": 50, "height": 150, "alpha": 0.11 },
+        { "x": 24, "y": 16.6, "width": 60, "height": 150, "alpha": 0.13 }, { "x": 31, "y": 16, "width": 34, "height": 140, "alpha": 0.11 },
+        { "x": 38, "y": 8, "width": 64, "height": 160, "alpha": 0.14 }, { "x": 30, "y": 22, "width": 40, "height": 120, "alpha": 0.10 }
+      ],
+      "mist": [
+        { "x": 6, "y": 14, "scale": 1.1 }, { "x": 12, "y": 9, "scale": 0.9 }, { "x": 20, "y": 14.6, "scale": 1.2 }, { "x": 29, "y": 12.6, "scale": 1.2 },
+        { "x": 38, "y": 6, "scale": 1.3 }, { "x": 32, "y": 24.4, "scale": 1.7 }, { "x": 31, "y": 28, "scale": 1.3 }, { "x": 20, "y": 4, "scale": 1 }, { "x": 19, "y": 24, "scale": 1.1 }
+      ],
+      "fireflies": [{ "x": 32, "y": 25, "radius": 80, "count": 16 }, { "x": 11, "y": 6, "radius": 50, "count": 7 }, { "x": 38, "y": 6, "radius": 60, "count": 7 }],
+      "leaves": 10,
+      "bloom": 0
+    }
+  },
+  "battles": {
+    "marsh": { "maps": ["bagna"], "enemies": ["utopiec", "stary-utopiec", "topielica", "blotnik", "zmija-bagienna", "roj-ognikow", "ognik", "boss-wodnik"] }
+  }
+}
