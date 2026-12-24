@@ -220,10 +220,10 @@ def hero(breath=0.0, strike=0.0, hurt=0.0):
         # the short cape over the shoulders
         Ell(31 + sx + lean * 0.8, 24 + b * 0.3, 8, 9.5, 6.5, 6, "cloak", tone=0.0, **cloth),
         Cap(33 + sx + lean * 0.6, 26, 9, 35 + sx + 1 * strike, 31 + b * 0.3, 9, 5.0, 4.2, "cloak", tone=-0.1, **cloth),
-        # the hood, the face in its shadow
+        # the hood: no face, only shadow inside it
         Ell(hx + 1.5, hy, 10, 6.5, 7, 6, "cloak", tone=0.04, grain=0.06, angle=1.0),
-        Cap(hx + 2, hy - 5, 10, hx + 6, hy - 9, 9, 3.2, 1.2, "cloak", tone=-0.02),  # the hood's point, falling back
-        Ell(hx - 2.5, hy + 2, 13, 2.8, 3.6, 3, "skin", tone=-0.34),
+        Cap(hx + 2, hy - 5, 10, hx + 5, hy - 7, 9, 3.0, 1.4, "cloak", tone=-0.02),  # the hood's point, falling back
+        Ell(hx - 2.5, hy + 2, 13, 2.8, 3.6, 3, "bark", tone=-0.7, grain=0.0),
         Cap(hx - 5.5, hy - 2.5, 15, hx + 1, hy - 4, 15, 1.6, 2.0, "cloak", tone=0.08),  # the hood's rim over the brow
         # near arm: from the shoulder under the cape, the upper arm hangs at his side to the elbow, the forearm
         # comes forward to the sword hand. The sleeve is a shade darker than the coat so the arm reads apart from it.
@@ -237,9 +237,6 @@ def hero(breath=0.0, strike=0.0, hurt=0.0):
         Cap(hand[0] - 0.5, hand[1] + 0.5, 18, sword_tip[0], sword_tip[1], 18, 0.95, 0.5, "birch", tone=0.0, sheen=0.6),
     ]
     glints = [
-        (hx - 4, hy + 1, "bark", 0), (hx - 2, hy + 1, "bark", 0),  # eyes in the hood's shadow
-        (hx - 4.5, hy + 2.5, "skin", 5), (hx - 4.5, hy + 3.5, "skin", 4),  # the nose catches the light
-        (hx - 3.5, hy + 4.5, "skin", 2), (hx - 2.5, hy + 4.5, "skin", 2), (hx - 1.5, hy + 4.5, "skin", 2),  # stubble
         (sword_tip[0], sword_tip[1], "birch", 7),
     ]
     return render(W, H, parts, seed=11, glints=glints, contour=2.2)
