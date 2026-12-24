@@ -809,6 +809,12 @@ PPPPPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
         ("relic", "serce-1", 14, 20, 1, 1, {"stage": "1"}),   # Marta on the beach
         ("relic", "serce-2", 13, 9, 1, 1, {"stage": "2"}),    # the keeper's widow, on the road by hut 1
         ("relic", "serce-3", 39, 22, 1, 1, {"stage": "3"}),   # the keeper's ghost, beside the path to the lighthouse door
+        # Area 4 NPCs (content/area4/npcs.json), at the tiles in their _notes.
+        ("npc", "a4-gertruda", 25, 5, 1, 1, {"npc": "a4-gertruda"}),
+        ("npc", "a4-rybak", 24, 21, 1, 1, {"npc": "a4-rybak"}),
+        ("npc", "a4-rybaczka", 11, 7, 1, 1, {"npc": "a4-rybaczka"}),
+        ("npc", "a4-bartek", 30, 18, 1, 1, {"npc": "a4-bartek"}),
+        ("npc", "a4-zona-bartka", 30, 9, 1, 1, {"npc": "a4-zona-bartka"}),
     ],
 }
 
@@ -897,5 +903,20 @@ B_______________________________________________
                                              "challenge": "gate:a4-gate", "challengeRequires": "a4-smetek-defeated"}),
         # Whisper-locked chest: warehouse 2, with the jars.
         ("chest", "skrzynia-spichrz", 19, 16, 1, 1, {}),
+        # Area 4 NPCs (content/area4/npcs.json), at the tiles in their _notes.
+        ("npc", "a4-herold", 26, 15, 1, 1, {"npc": "a4-herold"}),
+        ("npc", "a4-pisarz", 6, 5, 1, 1, {"npc": "a4-pisarz"}),
+        ("npc", "a4-sluzaca", 5, 6, 1, 1, {"npc": "a4-sluzaca"}),
+        ("npc", "a4-starszy-kantoru", 8, 4, 1, 1, {"npc": "a4-starszy-kantoru"}),
+        ("npc", "a4-kupiec-lubecki", 9, 6, 1, 1, {"npc": "a4-kupiec-lubecki"}),
+        ("npc", "a4-celnik", 18, 5, 1, 1, {"npc": "a4-celnik"}),
+        ("npc", "a4-kapitan-portu", 27, 5, 1, 1, {"npc": "a4-kapitan-portu"}),
+        ("npc", "a4-karczmarz", 37, 4, 1, 1, {"npc": "a4-karczmarz"}),
+        ("npc", "a4-szczupak", 41, 4, 1, 1, {"npc": "a4-szczupak"}),
+        ("npc", "a4-rudy", 42, 4, 1, 1, {"npc": "a4-rudy"}),
+        ("npc", "a4-wendt", 35, 23, 1, 1, {"npc": "a4-wendt"}),
+        ("npc", "a4-kupiec-portowy", 12, 23, 1, 1, {"npc": "a4-kupiec-portowy"}),
+        ("npc", "a4-bursztyniarz", 24, 21, 1, 1, {"npc": "a4-bursztyniarz"}),
+        ("npc", "a4-skarbnik", 37, 16, 1, 1, {"npc": "a4-skarbnik"}),
     ],
 }

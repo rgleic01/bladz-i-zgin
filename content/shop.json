@@ -4,7 +4,8 @@
     "Anything in stock can also be sold back at sellRate × its price (rounded down). Equipped items cannot be sold; take them off first.",
     "Area 1 economy: ordinary fights pay 1–8 gr, the leszy 25–40 gr, listening duels pay grosze too. The axe is the key buy for the leszy (weak to topór).",
     "a3-kupiec: the Area 3 shop (the market town). The town NPC with id a3-kupiec opens it (round 6 adds him, with shop lines); his name „Kupiec z Kruczyna” is a placeholder for round 8 (unreviewed). After the riot (a3-escape-riot) he charges 1.5×. Prices assume ~200–300 gr on arrival: one or two pieces before the arrest.",
-    "Unsure: 'Sakiewka' (purse) as the label for carried money; 'Najpierw zdejmij ten przedmiot' for 'unequip it first'."
+    "Unsure: 'Sakiewka' (purse) as the label for carried money; 'Najpierw zdejmij ten przedmiot' for 'unequip it first'.",
+    "a4-kupiec-portowy: the Area 4 port shop (Mewin's ship chandler, NPC at port 12,23 with shop lines). Prices assume ~100–150 gr on arrival plus ~150 earned on the coast, minus ~100 for the three quest haggles: one big piece, or two with care. New items harpun, kord, brygantyna: names are placeholders (unreviewed)."
   ],
   "sellRate": 0.5,
   "shops": [
@@ -68,6 +69,39 @@
         { "item": "wilcza-skora", "price": 6 },
         { "item": "wedzony-wegorz", "price": 4 },
         { "item": "gromnica", "price": 5 }
+      ]
+    },
+    {
+      "id": "a4-kupiec-portowy",
+      "name": "Kupiec portowy",
+      "stock": [
+        { "item": "ziola", "price": 12 },
+        { "item": "nalewka", "price": 25 },
+        { "item": "miod", "price": 18 },
+        { "item": "wedzony-wegorz", "price": 8 },
+        { "item": "swieca", "price": 5 },
+        { "item": "podkowa", "price": 40 },
+        { "item": "harpun", "price": 130 },
+        { "item": "kord", "price": 140 },
+        { "item": "brygantyna", "price": 170 }
+      ],
+      "buys": [
+        { "item": "topor-bojowy", "price": 40 },
+        { "item": "rohatyna", "price": 32 },
+        { "item": "dlugi-miecz", "price": 36 },
+        { "item": "kolczuga", "price": 55 },
+        { "item": "srebrna-zawieszka", "price": 32 },
+        { "item": "topor", "price": 18 },
+        { "item": "wlocznia", "price": 14 },
+        { "item": "miecz", "price": 14 },
+        { "item": "luk", "price": 14 },
+        { "item": "kozuch", "price": 9 },
+        { "item": "przeszywanica", "price": 22 },
+        { "item": "bursztyn", "price": 22 },
+        { "item": "srebrny-denar", "price": 15 },
+        { "item": "mosiezny-pierscien", "price": 9 },
+        { "item": "rybia-luska", "price": 8 },
+        { "item": "wilcza-skora", "price": 6 }
       ]
     }
   ],

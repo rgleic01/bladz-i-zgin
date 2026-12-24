@@ -50,8 +50,8 @@
       "id": "sroka",
       "name": "Sroka",
       "sprite": {
-        "sheet": "Characters/Humanoid0.png",
-        "frame": 102
+        "sheet": "Characters/Player0.png",
+        "frame": 10
       },
       "stats": {
         "maxHp": -4,

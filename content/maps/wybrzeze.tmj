@@ -327,6 +327,96 @@
        "value": "3"
       }
      ]
+    },
+    {
+     "height": 16,
+     "id": 12,
+     "name": "a4-gertruda",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 400,
+     "y": 80,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a4-gertruda"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 13,
+     "name": "a4-rybak",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 336,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a4-rybak"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 14,
+     "name": "a4-rybaczka",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 112,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a4-rybaczka"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 15,
+     "name": "a4-bartek",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 288,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a4-bartek"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 16,
+     "name": "a4-zona-bartka",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 144,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "a4-zona-bartka"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -337,7 +427,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 12,
+ "nextobjectid": 17,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

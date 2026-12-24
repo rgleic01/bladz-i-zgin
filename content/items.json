@@ -26,6 +26,9 @@
     { "id": "dlugi-miecz", "name": "Długi miecz", "kind": "weapon", "type": "miecz", "power": 7, "bonus": { "defence": 1 } },
     { "id": "kolczuga", "name": "Kolczuga", "kind": "armour", "bonus": { "defence": 3, "maxHp": 10, "speed": -1 } },
     { "id": "srebrna-zawieszka", "name": "Srebrny wisior", "kind": "charm", "bonus": { "attack": 1, "defence": 1, "maxHp": 6 } },
+    { "id": "harpun", "name": "Harpun", "kind": "weapon", "type": "wlocznia", "power": 9, "bonus": { "speed": 1 }, "_note": "Area 4 port shop. Name is a placeholder (unreviewed)." },
+    { "id": "kord", "name": "Kord", "kind": "weapon", "type": "miecz", "power": 9, "bonus": { "defence": 1 }, "_note": "Area 4 port shop: a short sailor's sword. Name is a placeholder (unreviewed)." },
+    { "id": "brygantyna", "name": "Brygantyna", "kind": "armour", "bonus": { "defence": 4, "maxHp": 12, "speed": -1 }, "_note": "Area 4 port shop: plates riveted inside cloth. Name is a placeholder (unreviewed)." },
     { "id": "podkowa", "name": "Podkowa na szczęście", "kind": "charm", "bonus": { "defence": 1, "maxHp": 4 } },
 
     { "id": "ziola", "name": "Zioła lecznicze", "kind": "consumable", "heal": 15 },
@@ -60,6 +63,6 @@
 
     { "id": "bursztynowy-amulet", "name": "Bursztynowy amulet", "kind": "charm", "bonus": { "defence": 1, "maxHp": 8 }, "_note": "Area 4 haggle a4-h-amber (good at 38). A charm a little below the Area 3 shop's srebrna-zawieszka (90 gr): amber „for memory”, defence and health for the coast." },
     { "id": "latarnia-sztormowa", "name": "Latarnia sztormowa", "kind": "quest", "_note": "Area 4 haggle a4-h-lantern (good at 34). Kept a quest item on purpose: the fire the keeper lacked („Zabrakło mi ognia”). Round 7 uses it to light the lamp in the tower before Smętek; its battle use comes with the boss fight." },
-    { "id": "bosak", "name": "Żelazny bosak", "kind": "weapon", "type": "zelazo", "power": 6, "_note": "Area 4 haggle a4-h-iron (good at 32). An iron weapon: a little weaker than the Area 3 shop's rohatyna (7), but every normal attack is Iron, one of Smętek's weaknesses." }
+    { "id": "bosak", "name": "Żelazny bosak", "kind": "weapon", "type": "zelazo", "power": 7, "_note": "Area 4 haggle a4-h-iron (good at 32); a4-q7 hands it to the player. An iron weapon as strong as the Area 3 shop's rohatyna (7), below the port shop's harpun and kord (9), but every normal attack is Iron, one of Smętek's weaknesses." }
   ]
 }

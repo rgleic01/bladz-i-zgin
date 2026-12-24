@@ -99,10 +99,7 @@
     {
       "id": "a3-kramarka",
       "name": "Kramarka",
-      "sprite": {
-        "sheet": "Characters/Humanoid0.png",
-        "frame": 101
-      },
+      "sprite": { "sheet": "Characters/Player0.png", "frame": 41 },
       "voice": "woman",
       "map": "miasteczko",
       "role": "The market woman at the south-west stall: herbs, syrups and remedies. Sells the cure for Jan (haggles a3-h-cure-1…3).",
@@ -646,10 +643,7 @@
       "visibleWhen": {
         "flag": "a3-cure-bought"
       },
-      "sprite": {
-        "sheet": "Characters/Humanoid0.png",
-        "frame": 100
-      },
+      "sprite": { "sheet": "Characters/Player0.png", "frame": 9 },
       "voice": "woman",
       "map": "miasteczko",
       "role": "Jan's wife, come after him across the marshes. Bitter, devoted, unsure. Gives a3-q3.",
@@ -811,10 +805,7 @@
     {
       "id": "a3-sroka",
       "name": "Sroka",
-      "sprite": {
-        "sheet": "Characters/Humanoid0.png",
-        "frame": 102
-      },
+      "sprite": { "sheet": "Characters/Player0.png", "frame": 10 },
       "voice": "sroka",
       "map": "loch",
       "role": "A sharp-tongued thief in cell 1, the next cell; a former castle scribe (never said). Meets the stranger through the wall, joins the party in a3-q8 (companion id sroka).",
