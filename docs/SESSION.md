@@ -15,7 +15,23 @@ Update it after every step (and commit it with the work). Keep it short: replace
   song tries to start on page load (`sound.tryAutoplay`): menu at once if the browser allows, else „Naciśnij…” as before.
 - Full screen: ⛶ in the header and F (`src/ui/fullscreen.ts`; the whole page, CSS body.is-fullscreen). Help row added.
 
-## Current task
+## Current task (from 2026-12-24): the painted look (ROADMAP Phase 3, docs/ART_DIRECTION.md)
+Rob: replace the whole look map by map; forest + marsh battle (merged 2026-12-24) are the quality floor. One branch and one
+approval each; **don't merge before Rob's yes**. Priorities: visual appeal (compose: path, one thing to look at, light and
+dark, depth), variety (no wallpaper, silhouettes differ, each map has its landmark), coherence (one hand, shared ramps,
+cold + firelight; borders shared; battles look like the place), Poland (log cottages, thatch/shingle, żuraw wells,
+wattle, kapliczki), alive but quiet, play first (no collision/layout/quest/save changes). Work: real screenshots side by
+side with the forest, name the 3 weakest things, fix, at least twice; say honestly what's still weak.
+Order: shared module → village (visual/village: map + village-edge backdrop; stop, show before/after + whole map) →
+hero + 3 enemies character test → bagna → deep-forest backdrop → prolog → gosciniec → miasteczko → loch → wybrzeze →
+port → pamiec1 → remaining characters. Areas 5–6 in this look from the start.
+Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, e.g. scratchpad `artvenv`);
+`python scripts/art/build_<map>.py [--preview]`; rebuilds are pixel-identical (checked 2026-12-24).
+- [x] Merged visual/forest-battle-test (526 tests pass).
+- [ ] Shared module.
+- [ ] Village.
+
+## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
 from `content/area3-r<n>`. Decisions made in the brief (tell Rob): three maps (gosciniec, miasteczko, loch); riot frees
 Hanka but raises prices, quiet escape → trial by testimony; new formats `crier` (detail + crowd bed, voice `crier`) and

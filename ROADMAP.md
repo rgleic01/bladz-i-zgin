@@ -159,6 +159,17 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
 - [ ] 2D lighting: torches, candles, will-o'-wisps; day/night tint
 - [ ] Weather per area: mist, rain, snow
 - [ ] Battle backgrounds per biome; hit flashes, screen shake, break effect
+- [ ] **The painted look** (Rob, 2026-12-24): replace the DawnLike tiles and sprites map by map with our own pixel art
+      drawn by script (`scripts/art/`, `docs/ART_DIRECTION.md`; `content/looks.json` says which maps and battles use it;
+      `?look=old` compares). One branch and one approval from Rob each; nothing merges before his yes.
+  - [x] Test: forest map + marsh battle (visual/forest-battle-test, merged 2026-12-24). The quality floor.
+  - [ ] Shared builder module (ground, water, banks, placement, shadows, atlas) out of build_forest.py; forest unchanged.
+  - [ ] village map + village-edge battle backdrop (visual/village)
+  - [ ] Character test: the hero + 3 enemies (map and battle sprites; if code can't reach the backgrounds' quality,
+        stop and ask Rob about an artist or an image generator)
+  - [ ] bagna · deep-forest battle backdrop (wolves, Leszy) · prolog · gosciniec · miasteczko · loch · wybrzeze ·
+        port · pamiec1 · the remaining characters
+  - [ ] Areas 5 and 6 are built in this look from the start.
 
 ## Phase 4: LLM layer
 - [ ] Small serverless proxy (Cloudflare Worker) holding the API key as a secret; the game never sees the key
