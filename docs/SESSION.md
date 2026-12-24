@@ -125,7 +125,9 @@ Code to build, in order (each before the round that needs it):
 - [x] Brief: "Round 6 in detail" (NPC ids and checked tiles, a4-q1…q5 story, a4-q6 „Nowy latarnik” with
       a4-h-lantern → a4-keeper-hired, a4-q7 „Na złe noce” with a4-h-iron + a4-h-amber, facts per quest).
 - [ ] Next for Area 4 (code): enemies (Morski upiór, Przemytnik, Stolem, Topielica morska) + Smętek numbers and
-      map spots; chests (R5); the port shop and skarbiec NPC (R6); choice 4 `leaveParty`; the amber heart's Song power.
+      map spots (then set a4-smetek-defeated, drop it from `awaited`, tune „Światło pamięci”); the port shop stock and
+      skarbiec NPC (with R6); choice 4 `leaveParty`; the gate's requires.flags once R7 sets a4-act-done.
+      Done: chests, relic stages, the Song power (2026-12-24).
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
