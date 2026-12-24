@@ -171,7 +171,8 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
   - [x] bagna map (visual/bagna, merged 2026-12-24)
   - [x] deep-forest battle backdrop for wolves and the Leszy (visual/forest-battle, merged 2026-12-24)
   - [x] painted Leszy, battle (96-texel boss frame) and map (visual/leszy, merged 2026-12-24)
-  - [ ] prolog · gosciniec · miasteczko · loch · wybrzeze ·
+  - [x] prolog road map; the hero redrawn as a faceless hooded stranger in a tunic (visual/prolog, merged 2026-12-24)
+  - [ ] gosciniec · miasteczko · loch · wybrzeze ·
         port · pamiec1 · the remaining characters
   - [ ] Areas 5 and 6 are built in this look from the start.
 
