@@ -84,7 +84,14 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   build_miasteczko.py into town.py (miasteczko rebuilds identically). No fights yet (Smętek comes with Round 7).
   Gallery: https://claude.ai/artifact/VP4o3vPfnEJf6BxiboFPnR. Weak: cogs flat from above, cobbles still busy,
   blind lancets on the gables are plain grey strips.
-- [x] Pamiec1 (visual/pamiec1, merged 2026-12-25): build_village.py --memory writes the pamiec1
+- [x] Pamiec1 (visual/pamiec1, merged 2026-12-25)
+- [ ] Characters (branch visual/characters, pushed, WAITING for Rob's yes): townsfolk. folk.py builds people from part
+  grids (body man/stout/woman/robe/child, face, hair, beard, hat, aprons/bodice/tabard/cloak/fur, props) per recipe;
+  build_characters.py writes characters/folk/<id>.png and rewrites the f-… lines of looks.json `characters`
+  (npcs/companions lists). Code: looks.ts paintedNpc/paintedCompanion, paintedCharacters.ts placePerson/markerY,
+  WorldScene NPCs, QuestDirector markers/moves/figures, BattleScene companions (2× battle sheets). 537 tests OK.
+  Gallery: https://claude.ai/artifact/WgzauWE8GS93pX46LYFAtj. NOT done yet: speaking side creatures (creatures.json:
+  boginka, syrena, kikimora…), 15 enemies still DawnLike, relic stage figures. Next stage after Rob's yes.: build_village.py --memory writes the pamiec1
   pack (same ground; summer: green crowns, linden in blossom, rye, meadow flowers in patches, no puddles, less moss,
   dead trees alive, 3 of 5 graves not dug yet; all pixels lifted and warmed). Plain build_village.py is byte-identical.
   looks.json maps.pamiec1: warm low darkness, sunbeams, motes, bloom. Shots must wait out the title card + fade.

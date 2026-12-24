@@ -18,7 +18,7 @@ python3 scripts/art/build_loch_battle.py     # public/assets/looks/battle-loch
 python3 scripts/art/build_wybrzeze.py        # public/assets/looks/wybrzeze
 python3 scripts/art/build_port.py            # public/assets/looks/port (brick pieces shared in town.py)
 python3 scripts/art/build_village.py --memory  # public/assets/looks/pamiec1 (the village in summer, 25 years ago)
-python3 scripts/art/build_characters.py      # public/assets/looks/characters
+python3 scripts/art/build_characters.py      # public/assets/looks/characters  # also the townsfolk (folk.py → characters/folk, f-… entries in content/looks.json)
 ```
 
 Needs numpy, scipy and Pillow. Add `--preview` for a picture in /tmp.
