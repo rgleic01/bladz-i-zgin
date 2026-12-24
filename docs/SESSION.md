@@ -84,7 +84,12 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   build_miasteczko.py into town.py (miasteczko rebuilds identically). No fights yet (Smętek comes with Round 7).
   Gallery: https://claude.ai/artifact/VP4o3vPfnEJf6BxiboFPnR. Weak: cogs flat from above, cobbles still busy,
   blind lancets on the gables are plain grey strips.
-- [ ] Pamiec1 (branch visual/pamiec1): started.
+- [ ] Pamiec1 (branch visual/pamiec1, pushed, WAITING for Rob's yes): build_village.py --memory writes the pamiec1
+  pack (same ground; summer: green crowns, linden in blossom, rye, meadow flowers in patches, no puddles, less moss,
+  dead trees alive, 3 of 5 graves not dug yet; all pixels lifted and warmed). Plain build_village.py is byte-identical.
+  looks.json maps.pamiec1: warm low darkness, sunbeams, motes, bloom. Shots must wait out the title card + fade.
+  Gallery: https://claude.ai/artifact/HuHUqvFCgDpG9AdGRgUvHc. Weak: still a little dusky for "summer afternoon",
+  the forest edge stays dark, thatch roofs keep their weathered silver.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
