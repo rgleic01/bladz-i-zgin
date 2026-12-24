@@ -37,12 +37,13 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
       Open for Rob: roofs fade (vs. open houses); still weak: interiors plain, east palisade reads as a beam, the
       backdrop has no strong light like the marsh's moon, characters are still DawnLike.
 - [x] Rob (2026-12-24): keep the fading roofs; merged visual/village to main.
-- [x] Character test on branch visual/characters (NOT merged; waiting for Rob): the hero (map walk 4×4, battle) and
+- [x] Character test (visual/characters, merged 2026-12-24; Rob: carry on by code): the hero (map walk 4×4, battle) and
       utopiec, wilk, upiór (map idle, battle idle/strike/hurt). Map: hand-drawn grids (characters.py); battle: sculpted
       (sculpt.py, battlers.py); build_characters.py; looks.json `characters`; src/world/paintedCharacters.ts. Collision
       bodies unchanged (origins moved instead). Painted battles only use battle figures; `?look=old` shows DawnLike.
       Still weak: map creatures plainer than the hero; utopiec on the map still a bit cute; wolf legs stiff; companions,
       NPCs, chests and other enemies are still DawnLike, so they now look smaller and cruder beside the hero.
+- [ ] Bagna (branch visual/bagna): the map. Stop and show Rob before/after + whole map.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
