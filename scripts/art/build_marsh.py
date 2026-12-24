@@ -14,40 +14,12 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pix import BAYER, NAMES, Canvas, boulder, broadleaf, dead_tree, fbm, fern, spruce, sway  # noqa: E402
+from backdrop import H, W, blank, blend, haze, over, polygon_field, save, xx, yy  # noqa: E402
+from pix import NAMES, Canvas, boulder, broadleaf, dead_tree, fbm, fern, spruce, sway  # noqa: E402
 
-OUT = Path(__file__).resolve().parents[2] / "public/assets/looks/battle-marsh"
-W, H, HORIZON, FRAMES = 344, 180, 54, 6
+HORIZON, FRAMES = 54, 6
 rng = np.random.default_rng(966)
-yy, xx = np.mgrid[0:H, 0:W]
-D = BAYER[yy % 4, xx % 4]
-FOG = np.array([88, 116, 112.0])
 MOON = (118, 21)
-
-
-def blend(stops, t):
-    """Colour stops sampled in hard steps with ordered dither, so gradients stay pixel art."""
-    n = 22
-    t = np.clip(np.round(np.clip(t, 0, 1) * n + D * 0.9) / n, 0, 1)
-    pos = np.linspace(0, 1, len(stops))
-    return np.stack([np.interp(t, pos, [s[c] for s in stops]) for c in range(3)], -1)
-
-
-def haze(img, amount, colour=FOG):
-    out = img.astype(float)
-    out[..., :3] = out[..., :3] * (1 - amount) + colour * amount
-    return np.clip(out, 0, 255).astype(np.uint8)
-
-
-def over(base, img, x, y):
-    im = Image.fromarray(base)
-    layer = Image.new("RGBA", im.size)
-    layer.paste(Image.fromarray(img), (int(x), int(y)))
-    return np.array(Image.alpha_composite(im, layer))
-
-
-def blank():
-    return np.zeros((H, W, 4), np.uint8)
 
 
 # ---- sky: moon behind torn cloud
@@ -112,11 +84,7 @@ for f in range(FRAMES):
 
 # ---- the banks
 def bank_mask(points, warp):
-    m = Image.new("L", (W, H))
-    from PIL import ImageDraw
-    ImageDraw.Draw(m).polygon(points, fill=255)
-    f = ndi.gaussian_filter(np.array(m) / 255.0, 4) + (fbm(H, W, 12, rng) - 0.5) * warp
-    return f
+    return polygon_field(points, warp, rng)
 
 
 left = bank_mask([(-20, 78), (40, 72), (92, 80), (136, 98), (150, 122), (132, 148), (150, 172), (150, 200), (-20, 200)], 0.34)
@@ -201,24 +169,4 @@ for f in range(4):
     im[..., :3] = (im[..., :3] * 0.5).astype(np.uint8)
     front.append(im)
 
-OUT.mkdir(parents=True, exist_ok=True)
-for name, im in (("sky", sky), ("far", far), ("mid", mid), ("ground", ground)):
-    Image.fromarray(im).save(OUT / f"{name}.png")
-
-
-def sheet(images, cols):
-    rows = math.ceil(len(images) / cols)
-    out = Image.new("RGBA", (W * cols, H * rows))
-    for i, im in enumerate(images):
-        out.paste(Image.fromarray(im), (i % cols * W, i // cols * H))
-    return out
-
-
-sheet(frames, 3).save(OUT / "water.png")
-sheet(front, 2).save(OUT / "front.png")
-print([(p.name, p.stat().st_size // 1024) for p in sorted(OUT.iterdir())])
-if "--preview" in sys.argv:
-    im = sky
-    for layer in (far, frames[0], mid, ground, front[0]):
-        im = over(im, layer, 0, 0)
-    Image.fromarray(im).convert("RGB").resize((W * 4, H * 4), 0).save("/tmp/marsh.png")
+save("marsh", {"sky": sky, "far": far, "mid": mid, "ground": ground}, frames, front, "/tmp/marsh.png" if "--preview" in sys.argv else None)
