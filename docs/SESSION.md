@@ -36,7 +36,8 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
       5 rounds of fixes on the map, 3 on the backdrop. Shots: scratchpad art/compare-*.png, final-whole*.png.
       Open for Rob: roofs fade (vs. open houses); still weak: interiors plain, east palisade reads as a beam, the
       backdrop has no strong light like the marsh's moon, characters are still DawnLike.
-- [ ] Next after Rob's yes: merge visual/village, then the character test (hero + 3 enemies).
+- [x] Rob (2026-12-24): keep the fading roofs; merged visual/village to main.
+- [ ] Character test (branch visual/characters): hero + 3 enemies, map and battle sprites. Stop and show Rob.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
