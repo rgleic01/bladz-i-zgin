@@ -14,6 +14,26 @@
     "leszy": { "enemies": ["boss-leszy"], "map": "characters/leszy-map.png", "width": 44, "height": 44, "battle": "characters/leszy-battle.png", "battleSize": 96 }
   },
   "maps": {
+    "loch": {
+      "atmosphere": {
+        "darkness": 0.5, "darknessColor": "#05090d", "fog": 0.04, "vignette": 0.5, "saturation": -0.08,
+        "lights": [
+          { "x": 1, "y": 6.4, "kind": "fire" },
+          { "x": 30, "y": 6.4, "kind": "fire" },
+          { "x": 22, "y": 0.4, "kind": "fire" },
+          { "x": 8, "y": 6.4, "kind": "fire" },
+          { "x": 23, "y": 6.4, "kind": "fire" },
+          { "x": 3, "y": 0.4, "kind": "fire" },
+          { "x": 28, "y": 0.4, "kind": "fire" },
+          { "x": 15.5, "y": 1, "kind": "sky" }
+        ]
+      },
+      "shafts": [],
+      "mist": [],
+      "fireflies": [],
+      "leaves": 0,
+      "bloom": 0
+    },
     "miasteczko": {
       "atmosphere": {
         "darkness": 0.26, "darknessColor": "#0c141c", "fog": 0.05, "vignette": 0.38, "saturation": -0.04,
@@ -128,6 +148,15 @@
     }
   },
   "battles": {
+    "loch": {
+      "maps": ["loch"],
+      "enemies": [],
+      "air": {
+        "halo": { "x": 516, "y": 170, "w": 300, "h": 160, "color": "#b4c4cc", "alpha": 0.12 },
+        "mist": [[516, 300, 700, 40, 0.06, -9, 80]],
+        "leaves": 0
+      }
+    },
     "gosciniec": {
       "maps": ["gosciniec"],
       "enemies": [],

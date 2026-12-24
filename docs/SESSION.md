@@ -65,7 +65,12 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   buildings.roof gained material "tile" (other maps rebuild identically). No town battles, so no backdrop.
   Screens: arrival opens a listening panel; scratchpad shots2.mjs/whole2.mjs press Escape.
   Gallery: https://claude.ai/artifact/KvztBViG8iNvbgYwDgLLUr. Weak: plain mud lanes, busy cobbles, plain church roof.
-- [ ] Loch (branch visual/loch): started.
+- [ ] Loch (branch visual/loch, pushed, WAITING for Rob's yes): build_loch.py (walls painted into the ground,
+  wet flags + drain, straw heaped round the beds, plank guard room, earth store room, daylit stair, torches);
+  cell doors are items with `prop` [x, y]: PaintedLook hides them once the quest clears that Props tile.
+  build_loch_battle.py: vaulted corridor in perspective, barred cells, torches on piers (battles.loch).
+  Gallery: https://claude.ai/artifact/1b5EKRavPhqiU48TSawoFP. Weak: bars read as a fence from above,
+  map lighting still evenly dim, the battle torches give little warm light.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
