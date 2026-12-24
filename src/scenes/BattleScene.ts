@@ -8,12 +8,13 @@ import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit
 import { progressionLabels } from "../progression/content";
 import { gameStore } from "../state/store";
 import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
+import { BATTLE_SCALE, battleCentre, battleKey, holdPose, HURT_FRAME, playIdle, STRIKE_FRAME } from "../world/paintedCharacters";
 import { emit } from "./events";
 import { SceneKey } from "./keys";
 import { bookLabels, unlockedSpells } from "../codex/book";
 import { bookReady } from "./BookScene";
 import { PaintedBackdrop, preloadBackdrop } from "../battle/PaintedBackdrop";
-import { battleBackdrop } from "../world/looks";
+import { battleBackdrop, paintedEnemy } from "../world/looks";
 
 export type BattleStartData = {
   enemyId: string;
@@ -181,7 +182,7 @@ export class BattleScene extends Phaser.Scene {
     enemies.forEach((enemy, index) => {
       const home = slots[index] ?? { x: 250, y: 250 };
       // DawnLike creatures face left; flip them to face the player on the right.
-      const sprite = this.makeSprite(enemy.sprite, home.x, home.y, this.backdrop ? (enemy.boss ? 9 : 6) : enemy.boss ? 8 : 5).setFlipX(true);
+      const sprite = this.makeSprite(enemy.sprite, home.x, home.y, this.backdrop ? (enemy.boss ? 9 : 6) : enemy.boss ? 8 : 5, paintedEnemy(enemy.id)).setFlipX(true);
       sprite.setInteractive({ useHandCursor: true }).on("pointerdown", () => this.pickTarget(index));
       const ui = this.add.container(home.x, home.y + (enemy.boss ? 78 : 52) + (this.backdrop ? 7 : 0)).setDepth(this.backdrop ? 16 : 0);
       const name = this.add.text(0, 0, enemy.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3", stroke: "#10191c", strokeThickness: 4 }).setOrigin(0.5, 0);
@@ -210,8 +211,8 @@ export class BattleScene extends Phaser.Scene {
       const ref = member.id === HERO ? battleContent.player.sprite : companionById.get(member.id)?.sprite;
       const home = slots[index];
       if (!ref || !home) return;
-      // Behind the hero, drawn under him.
-      const sprite = this.makeSprite(ref, home.x, home.y, this.backdrop ? 6 : 5).setDepth(10 - index);
+      // Behind the hero, drawn under him. A painted hero is taller: his feet stay above the party panel.
+      const sprite = this.makeSprite(ref, home.x, home.y, this.backdrop ? 6 : 5, member.id === HERO ? "hero" : undefined, ROW_Y - 21).setDepth(10 - index);
       const y = ROW_Y + index * ROW_H;
       const name = this.add.text(600, y, member.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3" }).setOrigin(0, 0.5);
       this.add.rectangle(668, y, 130, 10, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);
@@ -225,7 +226,18 @@ export class BattleScene extends Phaser.Scene {
     this.refreshParty();
   }
 
-  private makeSprite(ref: SpriteRef, x: number, y: number, scale: number): Phaser.GameObjects.Sprite {
+  /** A DawnLike sprite, or in a painted battle the painted figure `painted` (a looks.json character) if it has one. */
+  private makeSprite(ref: SpriteRef, x: number, y: number, scale: number, painted?: string, maxFeet?: number): Phaser.GameObjects.Sprite {
+    const key = painted && battleKey(painted);
+    if (this.backdrop && key && this.textures.exists(key)) {
+      const at = battleCentre(x, y, scale, maxFeet);
+      const sprite = this.add.sprite(at.x, at.y, key, 0).setScale(BATTLE_SCALE).setData("painted", true);
+      // The shadow fits the feet, not the whole 64-texel frame.
+      sprite.setData("footprint", 26 * BATTLE_SCALE);
+      playIdle(sprite);
+      this.backdrop.ground(sprite);
+      return sprite;
+    }
     const sprite = this.add.sprite(x, y, sheetKey(ref.sheet), ref.frame).setScale(scale);
     animateIdle(this, sprite, ref);
     this.backdrop?.ground(sprite);
@@ -489,6 +501,7 @@ export class BattleScene extends Phaser.Scene {
     const sprite = this.spriteOf(actor);
     if (!sprite) return;
     const dx = typeof actor === "string" ? -40 : 40;
+    holdPose(sprite, STRIKE_FRAME, 300);
     await new Promise<void>((resolve) =>
       this.tweens.add({ targets: sprite, x: sprite.x + dx, duration: 120, yoyo: true, ease: "Quad.easeOut", onComplete: () => resolve() }),
     );
@@ -504,6 +517,7 @@ export class BattleScene extends Phaser.Scene {
       const colour = Phaser.Display.Color.HexStringToColor(enemy ? typeColor(this.blow) : "#d9594c").color;
       this.backdrop.strike(sprite.x, sprite.y, colour, enemy, weakness);
       sprite.setTintFill(0xffffff);
+      holdPose(sprite, HURT_FRAME, 380);
       this.time.delayedCall(85, () => {
         if (!sprite.active) return;
         sprite.clearTint();

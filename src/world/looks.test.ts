@@ -21,6 +21,22 @@ describe("painted looks", () => {
     }
   });
 
+  it("has every painted character sheet, in the frame layout the game cuts it into", () => {
+    const size = (path: string): [number, number] => {
+      const bytes = readFileSync(`public/assets/looks/${path}`) as Uint8Array;
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      return [view.getUint32(16), view.getUint32(20)]; // the PNG header
+    };
+    const enemyIds = new Set(enemiesJson.enemies.map((enemy: { id: string }) => enemy.id));
+    for (const [name, look] of Object.entries(allLooks.characters)) {
+      if (look.walk) expect(size(look.walk), name).toEqual([look.width * 4, look.height * 4]);
+      if (look.map) expect(size(look.map), name).toEqual([look.width * 4, look.height]);
+      if (look.battle) expect(size(look.battle), name).toEqual([64 * 6, 64]);
+      for (const id of look.enemies ?? []) expect(enemyIds.has(id), `${name} replaces ${id}`).toBe(true);
+    }
+    expect(allLooks.characters.hero.walk).toBeDefined();
+  });
+
   it("draws nothing solid-looking on walkable ground: trees and trunks stand on blocked tiles", () => {
     for (const key of Object.keys(allLooks.maps)) {
       const map = JSON.parse(readFileSync(`content/maps/${key}.tmj`, "utf8"));

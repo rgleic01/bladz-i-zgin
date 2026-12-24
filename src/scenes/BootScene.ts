@@ -1,6 +1,8 @@
 import Phaser from "phaser";
 import { battleSpriteSheets } from "../battle/content";
 import { worldContent } from "../world/content";
+import { lookUrl, paintedHero } from "../world/looks";
+import { createPaintedCharacterAnims, preloadPaintedCharacters } from "../world/paintedCharacters";
 import { loadCharacterSheets, useNearestFilter } from "../world/sprites";
 import { SceneKey } from "./keys";
 
@@ -28,17 +30,25 @@ export class BootScene extends Phaser.Scene {
 
   preload(): void {
     const base = import.meta.env.BASE_URL;
-    this.load.spritesheet(ASSET.playerSheet, `${base}assets/dawnlike/${worldContent.player.walkSheet}`, {
-      frameWidth: 16,
-      frameHeight: 16,
-    });
+    const hero = paintedHero();
+    if (hero?.walk) {
+      const [pack, file] = hero.walk.split("/");
+      this.load.spritesheet(ASSET.playerSheet, lookUrl(pack, file), { frameWidth: hero.width, frameHeight: hero.height });
+    } else {
+      this.load.spritesheet(ASSET.playerSheet, `${base}assets/dawnlike/${worldContent.player.walkSheet}`, {
+        frameWidth: 16,
+        frameHeight: 16,
+      });
+    }
     // Player and enemy sheets, used on maps and in battles.
     loadCharacterSheets(this, battleSpriteSheets());
+    preloadPaintedCharacters(this);
   }
 
   create(): void {
     this.textures.get(ASSET.playerSheet).setFilter(Phaser.Textures.FilterMode.NEAREST);
     useNearestFilter(this, battleSpriteSheets());
+    createPaintedCharacterAnims(this);
     // Walk cycles: one row per facing, 4 frames each.
     PLAYER_FACINGS.forEach((facing, row) => {
       this.anims.create({

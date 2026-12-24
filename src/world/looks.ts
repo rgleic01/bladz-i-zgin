@@ -1,3 +1,4 @@
+import type Phaser from "phaser";
 import looksJson from "../../content/looks.json";
 import type { MapLook } from "./atmosphere";
 
@@ -29,7 +30,22 @@ export type BattleAir = {
   leaves?: number;
 };
 
+/**
+ * A painted character. The hero has a walk sheet (`feet`: the row where his collision body starts); creatures have a
+ * map sheet of idle frames and replace the listed enemies. `battle`: 6 frames of 64×64 (idle ×4, strike, hurt).
+ */
+export type PaintedCharacter = {
+  walk?: string;
+  map?: string;
+  battle?: string;
+  width: number;
+  height: number;
+  feet?: number;
+  enemies?: string[];
+};
+
 type Looks = {
+  characters: Record<string, PaintedCharacter>;
   maps: Record<string, PaintedMapLook>;
   battles: Record<string, { maps: string[]; enemies: string[]; air?: BattleAir }>;
 };
@@ -45,6 +61,21 @@ export function paintedMap(mapKey: string): PaintedMapLook | undefined {
   return oldLook() ? undefined : looks.maps[mapKey];
 }
 
+/** The hero's painted walk sheet, unless ?look=old. */
+export function paintedHero(): PaintedCharacter | undefined {
+  return oldLook() ? undefined : looks.characters.hero;
+}
+
+/** Painted characters in use (none with ?look=old), by name. */
+export function paintedCharacters(): [string, PaintedCharacter][] {
+  return oldLook() ? [] : Object.entries(looks.characters);
+}
+
+/** The painted character that stands in for this enemy, if any. */
+export function paintedEnemy(enemyId: string): string | undefined {
+  return paintedCharacters().find(([, look]) => look.enemies?.includes(enemyId))?.[0];
+}
+
 /** The painted backdrop for this fight: the enemy's own, else the map's. */
 export function battleBackdrop(enemyId: string, mapKey: string | undefined): string | undefined {
   if (oldLook()) return undefined;
@@ -57,3 +88,16 @@ export function battleBackdrop(enemyId: string, mapKey: string | undefined): str
 
 export const allLooks = looks;
 export const lookUrl = (pack: string, file: string): string => `${import.meta.env.BASE_URL}assets/looks/${pack}/${file}`;
+
+/** Keeps the player's collision body (10×8 at the feet) where it was on the 16×16 DawnLike frame. */
+export function placePlayerBody(sprite: Phaser.Physics.Arcade.Sprite): void {
+  const hero = paintedHero();
+  const body = sprite.body as Phaser.Physics.Arcade.Body;
+  if (!hero) {
+    body.setSize(10, 8).setOffset(3, 8);
+    return;
+  }
+  const feet = hero.feet ?? hero.height - 8;
+  sprite.setOrigin(0.5, feet / hero.height);
+  body.setSize(10, 8).setOffset((hero.width - 10) / 2, feet);
+}

@@ -19,7 +19,7 @@ import { effectiveStats } from "../progression/stats";
 import { playNow } from "../state/playClock";
 import { gameStore } from "../state/store";
 import { Atmosphere } from "../world/atmosphere";
-import { paintedMap } from "../world/looks";
+import { paintedMap, placePlayerBody } from "../world/looks";
 import { PaintedLook, preloadPaintedLook } from "../world/PaintedLook";
 import { campfireLabels, dueTalk, markOffered, recordTalk, talkForm, type TalkOutcome } from "../party/campfire";
 import { mapArea, worldContent } from "../world/content";
@@ -150,7 +150,7 @@ export class WorldScene extends Phaser.Scene {
     const look = paintedMap(this.mapKey);
     this.painted = look && new PaintedLook(this, this.mapKey, look, tilemap, player);
     // Smaller body at the feet so the player can slip past corners.
-    player.body.setSize(10, 8).setOffset(3, 8);
+    placePlayerBody(player);
     this.player = player;
     if (collision) this.physics.add.collider(player, collision);
 
