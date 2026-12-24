@@ -10,12 +10,30 @@ import { lookUrl, type PaintedMapLook } from "./looks";
  * enemies and chests, so you walk behind trunks and in front of bushes. A tree that would hide the
  * player turns see-through.
  *
- * Depths: ground 0–3, shadows 4, everything standing 80–115 by y, then atmosphere.ts (fog 120,
+ * Roofs (items with a `roof` box, in pixels) fade while the hero is near or inside, so nobody indoors stays
+ * hidden from him; the house's front wall thins out while he is inside. Water and a bridge are optional.
+ *
+ * Depths: ground 0–3, shadows 4, everything standing 80–115 by y, smoke 117, then atmosphere.ts (fog 120,
  * darkness 130), moonlight 132, glows 135.
  */
 
-type SceneItem = { s: string; x: number; y: number; d?: number };
-type SceneJson = { width: number; height: number; waterFrames: number; bridge: { x: number; y: number }; sway: string[]; items: SceneItem[] };
+/** `z`: the y it sorts at, when that isn't its foot (a roof sorts at its front wall). */
+type SceneItem = { s: string; x: number; y: number; z?: number; d?: number; roof?: [number, number, number, number] };
+type SceneJson = {
+  width: number;
+  height: number;
+  waterFrames: number;
+  bridge?: { x: number; y: number };
+  sway: string[];
+  items: SceneItem[];
+  /** Chimney tops, in pixels. */
+  smoke?: [number, number][];
+  /** Lit windows, in pixels; `blink.window` (an index) goes dark for `off` seconds every `on + off`. */
+  windows?: [number, number][];
+  blink?: { window: number; on: number; off: number };
+  /** Sprites that play their own frames (hens, a cat): ms per frame. */
+  anim?: Record<string, number>;
+};
 
 const TILE = 16;
 const STAND_MIN = 80;
@@ -32,13 +50,17 @@ export function preloadPaintedLook(scene: Phaser.Scene, mapKey: string, size: { 
   const key = keys(mapKey);
   if (scene.textures.exists(key.ground)) return;
   scene.load.image(key.ground, lookUrl(mapKey, "ground.png"));
-  scene.load.image(key.bridge, lookUrl(mapKey, "bridge.png"));
-  scene.load.spritesheet(key.water, lookUrl(mapKey, "water.png"), { frameWidth: size.width, frameHeight: size.height });
   scene.load.atlas(key.atlas, lookUrl(mapKey, "atlas.png"), lookUrl(mapKey, "atlas.json"));
+  // Water and the bridge only where the map has them: the scene file says so, and files added while the
+  // loader runs join the same load.
+  scene.load.once(`filecomplete-json-${key.scene}`, (_key: string, _type: string, data: SceneJson) => {
+    if (data.waterFrames > 0) scene.load.spritesheet(key.water, lookUrl(mapKey, "water.png"), { frameWidth: size.width, frameHeight: size.height });
+    if (data.bridge) scene.load.image(key.bridge, lookUrl(mapKey, "bridge.png"));
+  });
   scene.load.json(key.scene, lookUrl(mapKey, "scene.json"));
 }
 
-type Standing = { image: Phaser.GameObjects.Image; item: SceneItem; sways: boolean };
+type Standing = { image: Phaser.GameObjects.Image; item: SceneItem; sways: boolean; anim?: number; phase: number; house?: [number, number, number, number] };
 type Actor = Phaser.GameObjects.Sprite | Phaser.GameObjects.Arc;
 
 export class PaintedLook {
@@ -46,8 +68,9 @@ export class PaintedLook {
   private readonly shadows = new Map<Phaser.GameObjects.Sprite, Phaser.GameObjects.Image>();
   private readonly shafts: { image: Phaser.GameObjects.Image; alpha: number; phase: number }[] = [];
   private readonly mists: { image: Phaser.GameObjects.Image; x: number; phase: number }[] = [];
-  private readonly water: Phaser.GameObjects.Image;
+  private readonly water?: Phaser.GameObjects.Image;
   private readonly data: SceneJson;
+  private readonly glows: { image: Phaser.GameObjects.Image; phase: number; dark?: Phaser.GameObjects.Rectangle }[] = [];
   private lastSway = -Infinity;
 
   constructor(
@@ -58,24 +81,59 @@ export class PaintedLook {
     private readonly player: Phaser.GameObjects.Sprite,
   ) {
     const key = keys(mapKey);
-    for (const name of [key.ground, key.water, key.bridge, key.atlas]) scene.textures.get(name).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    this.data = scene.cache.json.get(key.scene) as SceneJson;
+    for (const name of [key.ground, key.water, key.bridge, key.atlas]) if (scene.textures.exists(name)) scene.textures.get(name).setFilter(Phaser.Textures.FilterMode.NEAREST);
     makeTextures(scene);
     makeLookTextures(scene);
-    this.data = scene.cache.json.get(key.scene) as SceneJson;
     for (const layer of tilemap.layers) layer.tilemapLayer?.setVisible(false);
 
     scene.add.image(0, 0, key.ground).setOrigin(0).setDepth(0);
-    this.water = scene.add.image(0, 0, key.water, 0).setOrigin(0).setDepth(1);
-    scene.add.image(this.data.bridge.x, this.data.bridge.y, key.bridge).setOrigin(0).setDepth(2);
+    if (this.data.waterFrames > 0) this.water = scene.add.image(0, 0, key.water, 0).setOrigin(0).setDepth(1);
+    if (this.data.bridge) scene.add.image(this.data.bridge.x, this.data.bridge.y, key.bridge).setOrigin(0).setDepth(2);
 
     const swaying = new Set(this.data.sway);
+    const roofs = this.data.items.filter((item) => item.roof);
     for (const item of this.data.items) {
-      const image = scene.add.image(item.x, item.y, key.atlas, `${item.s}/0`).setOrigin(0.5, 1).setDepth(this.depthAt(item.y));
+      const image = scene.add.image(item.x, item.y, key.atlas, `${item.s}/0`).setOrigin(0.5, 1).setDepth(this.depthAt(item.z ?? item.y));
       const dim = Math.round(255 * (1 - 0.52 * (item.d ?? 0)));
       if (item.d) image.setTint(Phaser.Display.Color.GetColor(dim * 0.94, dim, Math.min(255, dim * 1.06)));
-      this.standing.push({ image, item, sways: swaying.has(item.s) });
+      // A house's front wall belongs to the roof whose box it closes.
+      const house = item.roof ?? roofs.find((roof) => item.s.startsWith("wall-") && roof.s === `roof-${item.s.slice(5)}`)?.roof;
+      const anim = this.data.anim?.[item.s];
+      this.standing.push({ image, item, sways: swaying.has(item.s) && !anim, anim, phase: (item.x * 7 + item.y * 13) % 1000, house });
     }
     this.addAir(look);
+    this.addHearths();
+  }
+
+  /** Chimney smoke, and the warm glow of lit windows; one of them goes dark now and then. */
+  private addHearths(): void {
+    const { scene, data } = this;
+    for (const [x, y] of data.smoke ?? []) {
+      scene.add
+        .particles(x, y, ATMOSPHERE_LIGHT, {
+          lifespan: { min: 5200, max: 7600 },
+          frequency: 420,
+          speedY: { min: -9, max: -5 },
+          speedX: { min: -1, max: 2 },
+          accelerationX: { min: 1.5, max: 3.5 },
+          scale: { start: 0.035, end: 0.16 },
+          alpha: { onEmit: () => 0, onUpdate: (_p: unknown, _k: string, t: number) => Math.min(1, t * 6) * (1 - t) * 0.3 },
+          tint: [0x8c9a9c, 0x7b888c, 0x9aa5a3],
+        })
+        .setDepth(117);
+    }
+    (data.windows ?? []).forEach(([x, y], index) => {
+      const image = scene.add
+        .image(x, y, ATMOSPHERE_LIGHT)
+        .setDisplaySize(26, 20)
+        .setTint(0xf0a03a)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setAlpha(0.5)
+        .setDepth(135);
+      const dark = data.blink?.window === index ? scene.add.rectangle(x, y, 6, 5, 0x0f1c22).setDepth(this.depthAt(y + 9) + 0.01).setVisible(false) : undefined;
+      this.glows.push({ image, phase: index * 1.7, dark });
+    });
   }
 
   /** Same scale for trees and people: further down the map = nearer = on top. */
@@ -159,10 +217,17 @@ export class PaintedLook {
   }
 
   update(time: number): void {
-    this.water.setFrame(Math.floor(time / WATER_MS) % this.data.waterFrames);
+    this.water?.setFrame(Math.floor(time / WATER_MS) % this.data.waterFrames);
     this.sortActors();
     this.fadeCover();
     const t = time / 1000;
+    const blink = this.data.blink;
+    for (const { image, phase, dark } of this.glows) {
+      const off = dark !== undefined && blink !== undefined && (t + phase) % (blink.on + blink.off) > blink.on;
+      dark?.setVisible(off);
+      const flicker = 0.42 + 0.06 * Math.sin(t * 7.3 + phase) + 0.04 * Math.sin(t * 12.9 + phase * 2);
+      image.setAlpha(Phaser.Math.Linear(image.alpha, off ? 0 : flicker, 0.08));
+    }
     for (const { image, alpha, phase } of this.shafts) image.setAlpha(alpha * (0.72 + 0.28 * Math.sin(t * 0.5 + phase)));
     for (const { image, x, phase } of this.mists) image.setX(x + Math.sin(t * 0.13 + phase) * 26).setAlpha(0.1 + 0.04 * Math.sin(t * 0.31 + phase));
     if (time - this.lastSway < SWAY_MS) return;
@@ -173,10 +238,15 @@ export class PaintedLook {
   /** Gusts cross the wood from left to right; only what the camera sees is updated. */
   private blowWind(t: number): void {
     const view = this.scene.cameras.main.worldView;
-    for (const { image, item, sways } of this.standing) {
+    for (const { image, item, sways, anim, phase } of this.standing) {
       const seen = item.x > view.left - 40 && item.x < view.right + 40 && item.y > view.top - 8 && item.y < view.bottom + 110;
       image.setVisible(seen);
-      if (!seen || !sways) continue;
+      if (!seen) continue;
+      if (anim !== undefined) {
+        image.setFrame(`${item.s}/${Math.floor((t * 1000 + phase * 7) / anim) & 3}`, false, false);
+        continue;
+      }
+      if (!sways) continue;
       const gust = Math.sin(t * 0.45 - item.x * 0.012) + 0.5 * Math.sin(t * 0.21 + item.y * 0.01);
       const frame = gust > -0.35 ? Math.floor(t * 1.9 - item.x * 0.021 + item.y * 0.008) & 3 : 0;
       image.setFrame(`${item.s}/${frame}`, false, false);
@@ -212,11 +282,19 @@ export class PaintedLook {
     }
   }
 
-  /** Trees standing in front of the player thin out while he is behind them. */
+  /** Trees standing in front of the player thin out while he is behind them; a roof opens as he comes near. */
   private fadeCover(): void {
     const { x, y } = this.player;
-    for (const { image, item } of this.standing) {
+    for (const { image, item, house } of this.standing) {
       if (!image.visible) continue;
+      if (house) {
+        const [left, top, right, bottom] = house;
+        const away = Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom));
+        const inside = away === 0;
+        const target = item.roof ? Phaser.Math.Clamp((away - 6) / 26, 0.1, 1) : inside ? 0.4 : 1;
+        if (image.alpha !== target) image.setAlpha(Math.abs(image.alpha - target) < 0.03 ? target : Phaser.Math.Linear(image.alpha, target, 0.14));
+        continue;
+      }
       const covers = image.height > 24 && item.y > y + 7 && item.y - image.height < y + 2 && Math.abs(item.x - x) < image.width * 0.42 + 3;
       const target = covers ? 0.34 : 1;
       if (image.alpha !== target) image.setAlpha(Math.abs(image.alpha - target) < 0.05 ? target : Phaser.Math.Linear(image.alpha, target, 0.16));
@@ -274,6 +352,7 @@ function makeLookTextures(scene: Phaser.Scene): void {
   }
 }
 
-/** The battle backdrop shares the soft dot. */
+/** The battle backdrop shares the soft dot and the leaf. */
 export const LOOK_DOT = DOT_KEY;
+export const LOOK_LEAF = LEAF_KEY;
 export { makeLookTextures };

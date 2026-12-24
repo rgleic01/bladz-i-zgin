@@ -28,8 +28,15 @@ port → pamiec1 → remaining characters. Areas 5–6 in this look from the sta
 Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, e.g. scratchpad `artvenv`);
 `python scripts/art/build_<map>.py [--preview]`; rebuilds are pixel-identical (checked 2026-12-24).
 - [x] Merged visual/forest-battle-test (526 tests pass).
-- [ ] Shared module.
-- [ ] Village.
+- [x] Shared module: scripts/art/mapkit.py (map) + backdrop.py (battle); forest and marsh pixel-identical (pushed to main).
+- [x] Village on branch visual/village (NOT merged; waiting for Rob). buildings.py (architecture), build_village.py,
+      build_village_battle.py; PaintedLook: optional water/bridge, roofs that fade near the hero, front walls that thin
+      while he's inside, chimney smoke, window glows (one goes dark), hens/cat; PaintedBackdrop: per-backdrop "air" in
+      looks.json (marsh unchanged); `?battle=<enemy>&backdrop=village` dev route; atmosphere kinds `doorway`, `sky`.
+      5 rounds of fixes on the map, 3 on the backdrop. Shots: scratchpad art/compare-*.png, final-whole*.png.
+      Open for Rob: roofs fade (vs. open houses); still weak: interiors plain, east palisade reads as a beam, the
+      backdrop has no strong light like the marsh's moon, characters are still DawnLike.
+- [ ] Next after Rob's yes: merge visual/village, then the character test (hero + 3 enemies).
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

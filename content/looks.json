@@ -3,7 +3,7 @@
     "Painted looks (visual test, 2026-12-24): a map or battle listed here is drawn from public/assets/looks/ instead of its DawnLike tiles. Art: scripts/art/. Code: src/world/PaintedLook.ts, src/battle/PaintedBackdrop.ts.",
     "Play is untouched: collisions, objects and quest spots still come from content/maps/*.tmj. Add ?look=old to the address to see the old tiles.",
     "maps.<key>.atmosphere replaces that map's entry in atmosphere.json (same fields). shafts: moonlight, in tiles (x, y = where it touches the ground), width and height in pixels. mist: soft patches lying between the trees. fireflies: patches in tiles.",
-    "battles.<id>: used for fights on the listed maps, and for the listed enemies anywhere."
+    "battles.<id>: used for fights on the listed maps, and for the listed enemies anywhere. air (screen pixels, 960×540): halo {x, y, w, h, color, alpha}; mist [x, y, w, h, alpha, depth, range]; wisps [x, y, size]; fireflies: ms between them; smoke [x, y] (chimneys); glows [x, y, w, h, color, alpha] (lit windows); leaves: falling at a time."
   ],
   "maps": {
     "forest": {
@@ -27,9 +27,48 @@
       "fireflies": [{ "x": 32, "y": 25, "radius": 80, "count": 16 }, { "x": 11, "y": 6, "radius": 50, "count": 7 }, { "x": 38, "y": 6, "radius": 60, "count": 7 }],
       "leaves": 10,
       "bloom": 0
+    },
+    "village": {
+      "atmosphere": {
+        "darkness": 0.36, "darknessColor": "#08121c", "fog": 0.05, "vignette": 0.4, "saturation": 0,
+        "lights": [
+          { "x": 2, "y": 13.1, "kind": "candle" }, { "x": 4, "y": 13.1, "kind": "candle" },
+          { "x": 6, "y": 18, "kind": "fire" },
+          { "x": 6.75, "y": 10.3, "kind": "window" }, { "x": 23.75, "y": 11.3, "kind": "window" }, { "x": 29.38, "y": 11.3, "kind": "window" },
+          { "x": 16.12, "y": 23.3, "kind": "window" },
+          { "x": 9, "y": 10.8, "kind": "doorway" }, { "x": 18, "y": 10.8, "kind": "doorway" }, { "x": 27, "y": 11.8, "kind": "doorway" },
+          { "x": 19.4, "y": 12.9, "kind": "candle" }, { "x": 19.5, "y": 14.2, "kind": "sky" }, { "x": 30, "y": 15.6, "kind": "sky" }, { "x": 8, "y": 15.6, "kind": "sky" }
+        ]
+      },
+      "shafts": [],
+      "mist": [
+        { "x": 15.5, "y": 25.2, "scale": 1.1 }, { "x": 32, "y": 22.5, "scale": 1 }, { "x": 37.5, "y": 15.8, "scale": 1.2 },
+        { "x": 2.5, "y": 20, "scale": 1 }, { "x": 20, "y": 3.6, "scale": 1.3 }
+      ],
+      "fireflies": [],
+      "leaves": 3,
+      "bloom": 0
     }
   },
   "battles": {
-    "marsh": { "maps": ["bagna"], "enemies": ["utopiec", "stary-utopiec", "topielica", "blotnik", "zmija-bagienna", "roj-ognikow", "ognik", "boss-wodnik"] }
+    "marsh": {
+      "maps": ["bagna"], "enemies": ["utopiec", "stary-utopiec", "topielica", "blotnik", "zmija-bagienna", "roj-ognikow", "ognik", "boss-wodnik"],
+      "air": {
+        "halo": { "x": 318, "y": 64, "w": 420, "h": 300, "color": "#b9d6c6", "alpha": 0.24 },
+        "mist": [[230, 168, 760, 74, 0.2, -17, 60], [700, 176, 700, 60, 0.2, -17, 80], [500, 214, 640, 70, 0.17, -13, 90], [160, 250, 560, 80, 0.1, -13, 70], [420, 400, 700, 110, 0.12, -9, 110], [820, 470, 620, 100, 0.1, -9, 80]],
+        "wisps": [[470, 262, 62], [560, 206, 40], [640, 188, 30]],
+        "fireflies": 260
+      }
+    },
+    "village": {
+      "maps": ["village"], "enemies": [],
+      "air": {
+        "halo": { "x": 414, "y": 184, "w": 820, "h": 170, "color": "#a07a5c", "alpha": 0.16 },
+        "mist": [[520, 196, 900, 50, 0.13, -17, 50], [260, 236, 640, 60, 0.09, -13, 70], [760, 260, 560, 60, 0.08, -13, 60]],
+        "smoke": [[69, 66]],
+        "glows": [[10, 192, 90, 70, "#f0a03a", 0.42], [116, 206, 44, 96, "#f0a03a", 0.3]],
+        "leaves": 2
+      }
+    }
   }
 }
