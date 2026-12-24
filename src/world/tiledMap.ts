@@ -34,6 +34,8 @@ type TiledLayer =
 type TiledMapJson = {
   orientation: string;
   infinite: boolean;
+  width: number;
+  height: number;
   tilewidth: number;
   tileheight: number;
   layers: TiledLayer[];
@@ -121,6 +123,12 @@ export function preloadTiledMap(scene: Phaser.Scene, key: string): void {
     const url = tilesetUrl(key, tileset);
     if (!scene.textures.exists(textureKey(url))) scene.load.image(textureKey(url), url);
   }
+}
+
+/** A map's size in pixels, known before it is created. */
+export function mapPixelSize(key: string): { width: number; height: number } {
+  const map = getMap(key);
+  return { width: map.width * map.tilewidth, height: map.height * map.tileheight };
 }
 
 /** Call from a scene's create(), after preloadTiledMap() has run. */

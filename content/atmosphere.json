@@ -8,6 +8,8 @@
     "candle": { "radius": 30, "color": "#ffb04a", "glow": 0.55, "flicker": 0.18 },
     "fire": { "radius": 52, "color": "#ff8a3d", "glow": 0.6, "flicker": 0.25 },
     "window": { "radius": 22, "color": "#e8a417", "glow": 0.35, "flicker": 0.06 },
+    "marshlight": { "radius": 17, "color": "#8fe8c0", "glow": 0.55, "flicker": 0.3, "drift": 16, "core": 5 },
+    "shrinefire": { "radius": 46, "color": "#ff9a4a", "glow": 0.42, "flicker": 0.22 },
     "wisp": { "radius": 22, "color": "#b8f0d0", "glow": 0.5, "flicker": 0.3, "drift": 14 }
   },
   "player": { "radius": 56 },

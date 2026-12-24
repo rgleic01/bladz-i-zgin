@@ -11,8 +11,8 @@ import { tileableNoise } from "./noise";
  * Depths: sprites ≤ 100, fog 120, darkness 130, glow 135, quest markers 150 stay readable on top.
  */
 
-type LightKind = { radius: number; color: string; glow: number; flicker: number; drift?: number };
-type MapLook = {
+type LightKind = { radius: number; color: string; glow: number; flicker: number; drift?: number; /** Size (px) of a bright heart. */ core?: number };
+export type MapLook = {
   darkness: number;
   darknessColor: string;
   fog: number;
@@ -33,7 +33,7 @@ const LIGHT_KEY = "atmosphere-light";
 /** Darkness is redrawn at this rate (flicker, the moving player): cheaper than every frame. */
 const REDRAW_MS = 70;
 
-type Light = { x: number; y: number; kind: LightKind; glow: Phaser.GameObjects.Image; phase: number };
+type Light = { x: number; y: number; kind: LightKind; glow: Phaser.GameObjects.Image; core?: Phaser.GameObjects.Image; phase: number };
 
 export class Atmosphere {
   private readonly lights: Light[] = [];
@@ -47,8 +47,10 @@ export class Atmosphere {
     private readonly mapKey: string,
     private readonly size: { width: number; height: number },
     private readonly player: Phaser.GameObjects.Components.Transform,
+    /** A painted map brings its own light (content/looks.json). */
+    override?: MapLook,
   ) {
-    const look = content.maps[mapKey];
+    const look = override ?? content.maps[mapKey];
     if (!look) return;
     makeTextures(scene);
     this.createFog(look);
@@ -97,7 +99,10 @@ export class Atmosphere {
         .setTint(Phaser.Display.Color.HexStringToColor(kind.color).color)
         .setAlpha(kind.glow)
         .setScale((kind.radius * 2) / LIGHT_SIZE);
-      this.lights.push({ x, y, kind, glow, phase: Math.random() * 1000 });
+      const core = kind.core
+        ? this.scene.add.image(x, y, LIGHT_KEY).setDepth(136).setBlendMode(Phaser.BlendModes.ADD).setTint(0xe6fff0).setDisplaySize(kind.core * 2, kind.core * 2)
+        : undefined;
+      this.lights.push({ x, y, kind, glow, core, phase: Math.random() * 1000 });
     }
   }
 
@@ -120,6 +125,7 @@ export class Atmosphere {
     this.lights.forEach((light, index) => {
       const { x, y, strength } = positions[index];
       light.glow.setPosition(x, y).setAlpha(light.kind.glow * strength);
+      light.core?.setPosition(x, y).setAlpha(strength);
     });
     if (time - this.lastDraw < REDRAW_MS) return;
     this.lastDraw = time;
@@ -159,6 +165,8 @@ const LIGHT_SIZE = 128;
 
 /** The tileable fog texture's key (the title screen drifts it too). */
 export const ATMOSPHERE_FOG = FOG_KEY;
+/** The soft round light. */
+export const ATMOSPHERE_LIGHT = LIGHT_KEY;
 
 /** A soft round light (white, fading out) and a tileable fog texture, both drawn once per game. */
 export function makeTextures(scene: Phaser.Scene): void {

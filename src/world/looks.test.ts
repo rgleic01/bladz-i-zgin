@@ -1,0 +1,49 @@
+// @ts-expect-error The app has no Node types; vitest runs this in Node.
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import enemiesJson from "../../content/enemies.json";
+import { allLooks, battleBackdrop, paintedMap } from "./looks";
+
+const pack = (name: string, file: string) => `public/assets/looks/${name}/${file}`;
+
+describe("painted looks", () => {
+  it.each(Object.keys(allLooks.maps))("map %s has its art, the right size, and every sprite it places", (key) => {
+    const map = JSON.parse(readFileSync(`content/maps/${key}.tmj`, "utf8"));
+    const scene = JSON.parse(readFileSync(pack(key, "scene.json"), "utf8"));
+    const atlas = JSON.parse(readFileSync(pack(key, "atlas.json"), "utf8"));
+    for (const file of ["ground.png", "water.png", "bridge.png", "atlas.png"]) expect(existsSync(pack(key, file)), file).toBe(true);
+    expect([scene.width, scene.height]).toEqual([map.width * 16, map.height * 16]);
+    const swaying = new Set<string>(scene.sway);
+    for (const item of scene.items) {
+      expect(atlas.frames[`${item.s}/0`], item.s).toBeDefined();
+      if (swaying.has(item.s)) expect(atlas.frames[`${item.s}/3`], item.s).toBeDefined();
+    }
+  });
+
+  it("draws nothing solid-looking on walkable ground: trees and trunks stand on blocked tiles", () => {
+    for (const key of Object.keys(allLooks.maps)) {
+      const map = JSON.parse(readFileSync(`content/maps/${key}.tmj`, "utf8"));
+      const blocked = map.layers.find((layer: { name: string }) => layer.name === "Collision").data as number[];
+      const scene = JSON.parse(readFileSync(pack(key, "scene.json"), "utf8"));
+      const wrong = scene.items.filter(
+        (item: { s: string; x: number; y: number }) => /^(spruce|slim|pine|oak|birch|dead|willow|bush|totem|grave|shrine)/.test(item.s) && !blocked[Math.floor((item.y - 1) / 16) * map.width + Math.floor(item.x / 16)],
+      );
+      expect(wrong.filter((item: { s: string }) => item.s !== "shrine")).toEqual([]);
+    }
+  });
+
+  it("battle looks name real enemies and have every layer", () => {
+    const text = JSON.stringify(enemiesJson);
+    for (const [id, look] of Object.entries(allLooks.battles)) {
+      for (const enemy of look.enemies) expect(text).toContain(`"${enemy}"`);
+      for (const layer of ["sky", "far", "mid", "water", "ground", "front"]) expect(existsSync(pack(`battle-${id}`, `${layer}.png`)), layer).toBe(true);
+    }
+  });
+
+  it("picks a backdrop by enemy, then by map", () => {
+    expect(battleBackdrop("utopiec", "forest")).toBe("marsh");
+    expect(battleBackdrop("wilk", "bagna")).toBe("marsh");
+    expect(battleBackdrop("wilk", "forest")).toBeUndefined();
+    expect(paintedMap("village")).toBeUndefined();
+  });
+});

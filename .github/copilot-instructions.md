@@ -31,6 +31,7 @@ planning any feature. Work on one roadmap item at a time and tick it off when do
 - Use a reliable (non-pixel) font for numbers. The prototype's pixel font garbled the level display.
 
 ## Art and assets
+- **docs/ART_DIRECTION.md is the source of truth for the look.** Read it before making any art. Builders: `scripts/art/`.
 - Low-res pixel art scaled up with `pixelArt: true`; modern lighting/post-processing layered on later.
 - Palette: muted, cold, foggy (moss, slate, bone, rust); warm firelight is the only saturated colour.
 - Only CC0/credit-only asset packs or our own art. Credit every pack in CREDITS.md.
