@@ -53,7 +53,12 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   boundary post, wayside cross, open gate), looks.json maps.prolog, ramps sand + heather, prolog veil 0.7× when painted.
   Hero redrawn on Rob's notes: short red cape + hood, brown tunic with arms, belt, dark trousers, boots; FACELESS
   (only shadow in the hood) on map and in battle. Weak: trunks repeat, veil greys things, side-view hood is a dome.
-- [ ] Gościniec map (branch visual/gosciniec): started.
+- [ ] Gościniec (branch visual/gosciniec, pushed, WAITING for Rob's yes): build_gosciniec.py (autumn high road, five
+  fields: stubble/plough/cabbage/winter rye/buckwheat, rail + wattle fences, scarecrow, pillar shrine with candle light,
+  gallows, robbed cart, wolf clearing, canopy bands on top/bottom edges) and build_gosciniec_battle.py (grey sky, crows,
+  field strips, stooks, gallows, oak, the town down the road); looks.json maps + battles.gosciniec; test: zboj on
+  gosciniec → gosciniec. Gallery: https://claude.ai/artifact/3UsrGpstLrxsuHL4S9roFQ
+  Weak: fields are rectangles, verges blotchy up close, Area 3 enemies still DawnLike.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

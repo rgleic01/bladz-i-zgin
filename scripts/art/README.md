@@ -10,6 +10,8 @@ python3 scripts/art/build_village_battle.py  # public/assets/looks/battle-villag
 python3 scripts/art/build_forest_battle.py   # public/assets/looks/battle-forest
 python3 scripts/art/build_bagna.py           # public/assets/looks/bagna
 python3 scripts/art/build_prolog.py          # public/assets/looks/prolog
+python3 scripts/art/build_gosciniec.py       # public/assets/looks/gosciniec
+python3 scripts/art/build_gosciniec_battle.py  # public/assets/looks/battle-gosciniec
 python3 scripts/art/build_characters.py      # public/assets/looks/characters
 ```
 
