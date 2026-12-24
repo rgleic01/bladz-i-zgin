@@ -109,6 +109,21 @@ Code to build, in order (each before the round that needs it):
       relic „Bursztynowe serce” (Marta 14,20 · the widow 13,9 · the keeper's ghost 39,22, all wybrzeze), chests
       (wybrzeze 44,13 dunes · 8,21 wreck, add planks · port 19,16 warehouse 2), haggles a4-h-amber / lantern / iron
       (use quest; 55/50/45 start, good at 38/34/32). Spots checked against the layout: none blocks a door.
+- [x] Area 4 R5 merged (PR #16): gate „Próba fal”, relic „Bursztynowe serce” (+18 stage items), chests, 3 port
+      haggles; 94 lines voiced (gate fast lines at 1.1×: the audio script reads raw JSON, so the gate parser dropping
+      `pace` doesn't matter); manifest 2,166/2,166.
+      Code side: chests at wybrzeze 44,13 (dunes) and 8,21 (wreck: plank terrain, the dead tree as a broken mast, a
+      barrel) and port 19,16 (warehouse 2); relic stages at wybrzeze 14,20 / 13,9 / 39,22; the port's quay gate
+      `to-powrot` (47, 22–23, target powrot, not built: "exitUnbuilt") opens the trial after `a4-smetek-defeated`
+      (awaited in storyPath.test.ts). gate.json requires.flags stays [] until the fight and R7 exist (the story test
+      walks through the last built gate), then ["a4-smetek-defeated", "a4-act-done"].
+      Song „Światło pamięci” (battle.json): SongDef gained `light` (a Light burst, power 6 + attack, on every enemy;
+      weaknesses and shields count) beside `rounds` (the bell's daze); engine test added; tune vs Smętek later.
+      Items: bursztynowy-amulet = charm (+1 def, +8 hp), bosak = iron weapon (power 6, type zelazo),
+      latarnia-sztormowa stays a quest item (R7's fire in the tower). Prices fit: ~100–150 gr arriving + ~150 in A4.
+      Relic sprite Items/Amulet.png frame 4. Headless: chests, wreck, warehouse, quay gate and Marta's glow render.
+- [x] Brief: "Round 6 in detail" (NPC ids and checked tiles, a4-q1…q5 story, a4-q6 „Nowy latarnik” with
+      a4-h-lantern → a4-keeper-hired, a4-q7 „Na złe noce” with a4-h-iron + a4-h-amber, facts per quest).
 - [ ] Next for Area 4 (code): enemies (Morski upiór, Przemytnik, Stolem, Topielica morska) + Smętek numbers and
       map spots; chests (R5); the port shop and skarbiec NPC (R6); choice 4 `leaveParty`; the amber heart's Song power.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed

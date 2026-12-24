@@ -326,6 +326,87 @@ the sealed contract in the counting house archive. 2 side quests (3 variants eac
 master, a customs officer, a tavern keeper, a fisherwoman, an amber gatherer, a smuggler, the lighthouse keeper's
 widow. A **shop** NPC for the port (Claude Code adds stock) and a **skarbiec** NPC (bank lines, same skarbiec).
 
+### Round 6 in detail: story quests part 1 and the coast's people
+Files: `content/area4/npcs.json` and `content/area4/quests.json`, the shape of Area 3's (NPC `visibleWhen` /
+`positions`, steps with `at`, `listen` / `reading` / `haggle` / `choice` steps; see `docs/plans/polish-brief-area3.md`).
+Early B2, fast lines at 1.1× only for the quay, the tavern and Sroka. Quest ids `a4-q1`…`a4-q7`, line ids
+`a4-q<N>-NN`. Rewards a little above Area 3's: story quests 20–30 gr and 80–110 xp, side quests 15–20 gr and
+60–80 xp (the side quests' haggles cost money). Sroka is in the party for all of Round 6 (choice 4 is Round 7).
+
+**NPCs** (id, who, voice, map and tile; every tile checked against the map's walls). Write each one's lines
+for before, during and after the quests that touch them, as in Area 3:
+- `a4-herold`: the port's crier on the square, `crier`, port (26, 15).
+- `a4-pisarz`: Bertold the scribe, `man`, slow and formal, in the kantor at his table, port (6, 5).
+- `a4-sluzaca`: Agnieszka, his servant, `woman`, in the kantor, port (5, 6).
+- `a4-starszy-kantoru`: the counting house's elder (*starszy kantoru*), `man-deep`, in the kantor, port (8, 4).
+  Not „the elders” of the main story; just the kantor's head.
+- `a4-kupiec-lubecki`: the Lübeck merchant, `man-deep`, broken Polish (flag it), in the kantor, port (9, 6).
+- `a4-celnik`: the customs officer (the bought evening one), `man-gruff`, in the customs house, port (18, 5).
+- `a4-kapitan-portu`: the harbour master, `guard`, in his house, port (27, 5); keeps the tower key and the oil.
+- `a4-karczmarz`: the innkeeper who „never hears anything”, `man-gruff`, in the tavern, port (37, 4).
+- `a4-szczupak` and `a4-rudy`: the smugglers, `man-gruff` and `man`, in the tavern, port (41, 4) and (42, 4).
+- `a4-wendt`: skipper Klaus Wendt of the „Święta Gertruda”, `man-deep`, correct Polish, on the quay by the third
+  pier, port (35, 23).
+- `a4-kupiec-portowy`: the ship chandler on the quay, `man-gruff`: the port **shop** (Claude Code adds the stock)
+  and the seller in `a4-h-lantern`, port (12, 23).
+- `a4-bursztyniarz`: the amber seller in `a4-h-amber`, `man`, on the quay street, port (24, 21).
+- `a4-skarbnik`: the **skarbiec** branch in the houses, port (37, 16): the same bank lines as Area 3's skarbnik,
+  reworded for the port.
+- `a4-gertruda`: Gertruda in her smokehouse, `old-woman`, wybrzeze (25, 5).
+- `a4-rybak`: the old fisherman who sells the iron gaff in `a4-h-iron`, `old-man`, by the pier, wybrzeze (24, 21).
+- `a4-rybaczka`: the fisherwoman who saw a boat and told the officer nothing, `woman`, wybrzeze (11, 7).
+- `a4-bartek`: Bartek, losing words, `man`, on the beach, wybrzeze (30, 18).
+- `a4-zona-bartka`: Bartek's wife, `woman`, by hut 3, wybrzeze (30, 9).
+- Already placed by Round 5 (relic stages, no NPC entry needed): Marta (14, 20), the keeper's widow (13, 9), the
+  keeper's ghost (39, 22). Quests may send the player to them; their lines live in `relic.json`.
+
+**Story quests (part 1, in order).**
+1. **`a4-q1` „Mewin”**: starts on walking in through the west gate (`startsOn`: port 0–2, 11–12). The crier's news
+   (St Martin's closure two weeks off, double mooring after it; the harbour master wants a keeper; ten grosze for
+   word of smugglers). People stare at the stranger; Sroka greets half the quay by name and won't say why. Ends at
+   the kantor's door.
+2. **`a4-q2` „Pan pisarz”**: Bertold, all Pan/Pani, won't open the archive for a stranger. Agnieszka (*ty* from
+   him, „panie pisarzu” from her) lets slip his rule: nobody goes in while he's out, not even the elder. Bertold
+   sets a test of usefulness: take a message to the customs house and bring back exactly what the officer says
+   (reported speech; the officer's answer is evasive). Bank facts: the archive rule, the ledger.
+3. **`a4-q3` „Dziennik okrętowy”**: the harbour master and Wendt argue on the quay (night sailing: „Kantor rządzi
+   w kantorze. W porcie rządzę ja.”). The harbour master asks the stranger to read the „Święta Gertruda”'s log while
+   Wendt is at the tavern: a `reading` step (new text, the shape of Round 1's ship log: entries „dla pana na wieży”,
+   jars loaded at night, no customs entry). Ends with the harbour master suspicious of the kantor, not of you.
+4. **`a4-q4` „Znak na wydmie”**: in the tavern, Szczupak and Rudy plan the next run (overheard, **fast**: Sroka
+   translates the half-words, `at` the tavern). The torch signal (three times, a pause, once more), waiting a night
+   in mist, the bought officer's evenings. Then a night on the dunes (`at` wybrzeze, the dunes east of the village):
+   the watch changes at nine, midnight and three; the signal; the fisherwoman `a4-rybaczka` admits she saw a boat
+   and kept quiet. What the player learns: the jars come off a boat at night and go into the kantor's warehouse.
+5. **`a4-q5` „Zapieczętowana umowa”**: into the archive. Bertold is out; Agnieszka has her orders. Either a `choice`
+   step (persuade her honestly, or Sroka distracts her with a trick; both work, the lines differ and set
+   `a4-agnieszka-trusted` or `a4-agnieszka-tricked`), then a `reading` step: the **sealed contract** (a copy, 25
+   years old, „…podpisał Pan na Zamku…”, legal register; the Round 1 reading `a4-r-contract-01` may be reused or a
+   fuller copy written). The ledger is eight jars short; the jars are the castle's and only Bertold may count them.
+   Ends part 1: `onComplete.setFlags: ["a4-contract-read"]`. Round 7 picks up (the lighthouse, the letter, Sroka).
+
+**Side quests (3 variants each, like Area 3's a3-q6 / a3-q7: the listening content changes per run).**
+- **`a4-q6` „Nowy latarnik”** (harbour master, after a4-q1): the stranger takes the keeper's job, two grosze a night.
+  Step 1, a `listen` step: the harbour master's terms (variants: the oil, the stair, the hours; reported speech
+  of what the old keeper used to do). Step 2, a `haggle` step `a4-h-lantern` with the chandler: a storm lantern,
+  because the tower's lamp „gaśnie”. Step 3, back to the harbour master. `onComplete.setFlags:
+  ["a4-keeper-hired"]`: Round 7's night in the tower starts from it (the key, the oil, the lantern: the fire the
+  old keeper lacked).
+- **`a4-q7` „Na złe noce”** (the keeper's widow or Bartek's wife; after relic stage 2 if the widow, else after
+  a4-q1): what the keeper carried „on bad nights”: iron and amber. Step 1, a `listen` step (variants: the widow's
+  memory, Bartek's wife's fear, old Gertruda's advice). Step 2, a `haggle` step `a4-h-iron` with the old fisherman
+  (the iron gaff). Step 3, a `haggle` step `a4-h-amber` with the amber seller (the amber charm, „for memory”).
+  Step 4, Bartek on the beach: he knows the stranger's face but not the word for it (a short, sad `listen`). The
+  player keeps both items (the bosak is an iron weapon, the amulet a charm); the haggles' prices are in Round 5.
+
+**Use these facts** (the lists under "Facts fixed by bank A/B/C" below): Agnieszka and the archive rule (a4-q2,
+a4-q5); the eight missing jars and the elder's order about counting (a4-q5); the torch signal, the dune watch and
+the silent fisherwoman (a4-q4); Wendt vs the harbour master, his quiet men, the six sailors and the jars (a4-q3,
+a4-q4); the keeper job, the key and the oil (a4-q6); iron, amber and fire, the keeper's last night (a4-q7, with
+Round 5's relic thread: Marta braided the cord, the widow lost the heart, the ghost lacked fire); late October and
+St Martin's (a4-q1); Bartek, Zośka and Tomek, the forgetting of faces (a4-q7, NPC chatter). Keep Round 7's secrets:
+no letter turning, no forgery, no Racibor; Sroka may be uneasy around Bertold, nothing more.
+
 **Facts fixed by bank A (Round 2), for the story quests and NPCs.** Build on them; don't contradict them:
 - **The scribe Bertold's servant is Agnieszka** (who-003): she calls him „panie pisarzu”, he says *ty*.
 - **The smugglers' signal:** a torch waved three times on the dune, a pause, then once more; only then do the boats
