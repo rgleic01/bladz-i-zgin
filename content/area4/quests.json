@@ -1,0 +1,2284 @@
+{
+  "_notes": [
+    "Area 4 quests, part 1 (Round 6 of docs/plans/polish-brief-area4.md), maps port and wybrzeze. Story: a4-q1 Mewin (starts on walking in at the west gate) → a4-q2 Pan pisarz → a4-q3 Dziennik okrętowy (a read step aboard the cog) → a4-q4 Znak na wydmie (the tavern, the dunes at night, the silent fisherwoman) → a4-q5 Zapieczętowana umowa (a choice, the contract, the ledger; sets a4-contract-read). Side quests after a4-q1: a4-q6 Nowy latarnik (haggle a4-h-lantern; sets a4-keeper-hired) and a4-q7 Na złe noce (haggles a4-h-iron and a4-h-amber).",
+    "Sroka's lines: steps that are hers play at a spot (`at`) with npc a3-sroka (Area 3's Sroka NPC, hidden since she joined) as the named speaker, as Area 3's own Sroka steps did. No new Sroka NPC.",
+    "Spots (all checked as walkable against the maps): the west gate (0–2, 11–12); the quay by the amber seller (25, 21); the kantor door (7, 9); the quay by the third pier (34, 22); aboard the cog at the third pier (34, 26); the tavern's corner table (39, 4); the dunes east of the village (wybrzeze 42, 12); the archive table (10, 4) and the ledger (11, 4).",
+    "Fast lines (`pace: \"fast\"`): only the quay, the tavern and Sroka. The scribe, Agnieszka, the officer, the harbour master and Wendt speak at normal speed.",
+    "Questions are in Polish throughout (early B2), worded a level below the lines. Every reading has 4 questions.",
+    "Rewards: story 20–30 gr and 80–110 XP, side 18 gr and 70–75 XP (the side quests' haggles cost money).",
+    "Kept for Round 7: no letter turning, no forgery, no Racibor (the lord's signature is under wax); Sroka is only uneasy (she doesn't like scribes; the ledger worries her).",
+    "New flags: a4-signal-seen (a4-q4), a4-contract-read (a4-q5), a4-agnieszka-trusted / a4-agnieszka-tricked (a4-q5 choice), a4-keeper-hired (a4-q6), a4-bartek-helped (a4-q7)."
+  ],
+  "quests": [
+    {
+      "id": "a4-q1",
+      "title": "Mewin",
+      "titleEn": "Mewin",
+      "giver": "a4-herold",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "Through Mewin's west gate the crier on the square calls the port's news: St Martin's is two weeks off and the port closes to foreign ships until Candlemas, with double mooring for those who stay; the harbour master wants a new keeper; the counting house pays ten grosze for word of smugglers. On the quay people stare at the stranger who came with the mist, and Sroka is greeted by name and won't say why. The kantor's servant lets the stranger in to see the scribe.",
+      "requires": {
+        "quests": [],
+        "flags": []
+      },
+      "startsOn": {
+        "map": "port",
+        "x": 0,
+        "y": 11,
+        "w": 3,
+        "h": 2
+      },
+      "steps": [
+        {
+          "id": "crier",
+          "kind": "listen",
+          "npc": "a4-herold",
+          "lines": [
+            {
+              "id": "a4-q1-01",
+              "voice": "crier",
+              "text": "Słuchajcie, słuchajcie! Kapitan portu ogłasza: za dwa tygodnie święty Marcin. Od tego dnia aż do Gromnic port będzie zamknięty dla statków obcych.",
+              "en": "Hear ye, hear ye! The harbour master announces: in two weeks it's St Martin's. From that day until Candlemas the port will be closed to foreign ships.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q1-02",
+              "voice": "crier",
+              "text": "Obcy kupcy, którzy zostaną po świętym Marcinie, zapłacą za postój podwójnie. Kapitan portu szuka też nowego latarnika: dwa grosze za noc.",
+              "en": "Foreign merchants who stay after St Martin's will pay double for mooring. The harbour master is also looking for a new lighthouse keeper: two grosze a night.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q1-03",
+              "voice": "crier",
+              "text": "I jeszcze jedno! Kantor płaci dziesięć groszy każdemu, kto powie, gdzie przemytnicy chowają towar.",
+              "en": "And one more thing! The counting house pays ten grosze to anyone who says where the smugglers hide their goods.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "ogłasza",
+              "base": "ogłaszać / ogłosić",
+              "english": "to announce"
+            },
+            {
+              "form": "Gromnic",
+              "base": "Gromnice (Matki Boskiej Gromnicznej)",
+              "english": "Candlemas"
+            },
+            {
+              "form": "postój",
+              "base": "postój",
+              "english": "mooring, stay"
+            },
+            {
+              "form": "podwójnie",
+              "base": "podwójnie",
+              "english": "double"
+            },
+            {
+              "form": "latarnika",
+              "base": "latarnik",
+              "english": "lighthouse keeper"
+            },
+            {
+              "form": "chowają",
+              "base": "chować / schować",
+              "english": "to hide"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q1-qa",
+              "lang": "pl",
+              "prompt": "Co stanie się w porcie w dniu świętego Marcina?",
+              "answers": [
+                "Port zamknie się dla obcych statków.",
+                "Port zamknie się dla wszystkich statków.",
+                "W porcie zacznie się jarmark.",
+                "Kapitan portu wyjedzie."
+              ],
+              "explanation": "„Port będzie zamknięty dla statków obcych”: foreign ships only, until Candlemas.",
+              "keyPhrase": "zamknięty dla statków obcych"
+            },
+            {
+              "id": "a4-q1-qb",
+              "lang": "pl",
+              "prompt": "Za co kantor płaci dziesięć groszy?",
+              "answers": [
+                "Za wiadomość, gdzie przemytnicy chowają towar.",
+                "Za każdą noc w latarni.",
+                "Za każdy dzień postoju.",
+                "Za złapanie przemytnika."
+              ],
+              "explanation": "„Każdemu, kto powie, gdzie przemytnicy chowają towar.” The keeper's pay is two grosze a night.",
+              "keyPhrase": "gdzie przemytnicy chowają towar"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "quay",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "port",
+            "x": 25,
+            "y": 21
+          },
+          "lines": [
+            {
+              "id": "a4-q1-04",
+              "voice": "man",
+              "text": "O, Sroka! Kopę lat! A to kto z tobą? Nowy?",
+              "en": "Oh, Sroka! Long time no see! And who's that with you? Someone new?",
+              "pace": "fast",
+              "_note": "The amber seller (a4-bursztyniarz).",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q1-05",
+              "voice": "man-gruff",
+              "text": "Patrzcie go, obcy. Z mgłą przyszedł, z mgłą odejdzie.",
+              "en": "Look at him, a stranger. He came with the mist, he'll go with the mist.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q1-06",
+              "voice": "sroka",
+              "text": "Nie gap się na nich. Znają mnie, i tyle.",
+              "en": "Don't stare at them. They know me, that's all.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q1-07",
+              "voice": "sroka",
+              "text": "Skąd mnie znają? Z dawnych czasów. Nie pytaj.",
+              "en": "How do they know me? From the old days. Don't ask.",
+              "pace": "fast",
+              "_note": "Sroka is known on the coast (Round 1); she won't say why. Nothing more.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Kopę lat",
+              "base": "kopę lat",
+              "english": "long time no see"
+            },
+            {
+              "form": "gap się",
+              "base": "gapić się",
+              "english": "to stare"
+            },
+            {
+              "form": "i tyle",
+              "base": "i tyle",
+              "english": "that's all"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q1-qc",
+              "lang": "pl",
+              "prompt": "Jak ludzie w porcie patrzą na przybysza?",
+              "answers": [
+                "Nieufnie: mówią, że przyszedł z mgłą.",
+                "Serdecznie, jak na starego znajomego.",
+                "Wcale go nie zauważają.",
+                "Z nadzieją, że im pomoże."
+              ],
+              "explanation": "„Z mgłą przyszedł, z mgłą odejdzie”: they distrust him.",
+              "keyPhrase": "Z mgłą przyszedł"
+            },
+            {
+              "id": "a4-q1-qd",
+              "lang": "pl",
+              "prompt": "Co Sroka mówi o tym, skąd ją tu znają?",
+              "answers": [
+                "Że z dawnych czasów, ale nie chce o tym mówić.",
+                "Że jest w Mewinie pierwszy raz.",
+                "Że ma tu rodzinę.",
+                "Że pracowała kiedyś w kantorze."
+              ],
+              "explanation": "„Z dawnych czasów. Nie pytaj.”",
+              "keyPhrase": "Z dawnych czasów"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "door",
+          "kind": "talk",
+          "npc": "a4-sluzaca",
+          "at": {
+            "map": "port",
+            "x": 7,
+            "y": 9
+          },
+          "lines": [
+            {
+              "id": "a4-q1-08",
+              "voice": "woman",
+              "text": "Pan do pana pisarza? Pan pisarz przyjmuje tylko w ważnych sprawach. Proszę wejść, tylko proszę niczego nie dotykać.",
+              "en": "You're here to see the master scribe, sir? He only sees people on important business. Please come in, only please don't touch anything.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q1-09",
+              "voice": "sroka",
+              "text": "Ja tu poczekam. Nie lubię pisarzy.",
+              "en": "I'll wait here. I don't like scribes.",
+              "pace": "fast",
+              "_note": "Sroka uneasy around Bertold (the brief allows this much, nothing more).",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 20,
+        "xp": 80
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "a4-q2"
+        ]
+      },
+      "reviewed": false,
+      "_note": "The quay step uses Sroka's NPC from Area 3 (a3-sroka, hidden once she joined) as the named speaker of an `at` step, as Area 3's Sroka steps did. The door step plays at the kantor's door (7, 9)."
+    },
+    {
+      "id": "a4-q2",
+      "title": "Pan pisarz",
+      "titleEn": "The master scribe",
+      "giver": "a4-pisarz",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "Bertold, the counting house's scribe, all „pan” and courtesy, won't open the archive to a stranger he doesn't know yet. His servant Agnieszka („panie pisarzu”; he calls her ty) lets slip his rule: nobody goes in while he's out, not even the elder. To earn his trust the stranger carries a letter to the customs house and brings back exactly what the officer says: that he neither counts nor looks at jars with the castle seal, and, unasked, that in the evenings he isn't there because he sleeps. Bertold notices the answer nobody asked for.",
+      "requires": {
+        "quests": [
+          "a4-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "meet",
+          "kind": "listen",
+          "npc": "a4-pisarz",
+          "lines": [
+            {
+              "id": "a4-q2-01",
+              "voice": "man",
+              "text": "Dzień dobry panu. Bertold, pisarz kantoru. Czym mogę panu służyć?",
+              "en": "Good day to you, sir. Bertold, scribe of the counting house. How may I be of service?",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q2-02",
+              "voice": "man",
+              "text": "Archiwum? Przykro mi, ale archiwum nie jest dla obcych. Nawet dla tak uprzejmych obcych jak pan.",
+              "en": "The archive? I'm sorry, but the archive is not for strangers. Not even for strangers as courteous as you.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q2-03",
+              "voice": "man",
+              "text": "Proszę mnie źle nie zrozumieć. Nie mam nic przeciwko panu. Po prostu pana nie znam. Jeszcze nie.",
+              "en": "Please don't misunderstand me. I have nothing against you. I simply don't know you. Not yet.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "służyć",
+              "base": "służyć (komuś)",
+              "english": "to be of service"
+            },
+            {
+              "form": "Przykro mi",
+              "base": "przykro mi",
+              "english": "I'm sorry"
+            },
+            {
+              "form": "uprzejmych",
+              "base": "uprzejmy",
+              "english": "courteous"
+            },
+            {
+              "form": "Po prostu",
+              "base": "po prostu",
+              "english": "simply"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q2-qa",
+              "lang": "pl",
+              "prompt": "Dlaczego pisarz nie chce wpuścić przybysza do archiwum?",
+              "answers": [
+                "Bo jeszcze go nie zna.",
+                "Bo przybysz był niegrzeczny.",
+                "Bo archiwum jest zamknięte na klucz.",
+                "Bo starszy kantoru tak kazał."
+              ],
+              "explanation": "„Po prostu pana nie znam. Jeszcze nie.”",
+              "keyPhrase": "Po prostu pana nie znam"
+            },
+            {
+              "id": "a4-q2-qb",
+              "lang": "pl",
+              "prompt": "Jak pisarz mówi do przybysza?",
+              "answers": [
+                "Bardzo grzecznie, na „pan”.",
+                "Ostro i niegrzecznie.",
+                "Po imieniu, jak do przyjaciela.",
+                "Na „ty”, jak do sługi."
+              ],
+              "explanation": "„Czym mogę panu służyć?”: the full Pan register.",
+              "keyPhrase": "Czym mogę panu służyć"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "servant",
+          "kind": "listen",
+          "npc": "a4-sluzaca",
+          "lines": [
+            {
+              "id": "a4-q2-04",
+              "voice": "man",
+              "text": "Agnieszko, przynieś mi świeży atrament. I zamknij za sobą drzwi do archiwum.",
+              "en": "Agnieszka, bring me fresh ink. And shut the archive door behind you.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q2-05",
+              "voice": "woman",
+              "text": "Już, panie pisarzu.",
+              "en": "Right away, master scribe.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q2-06",
+              "voice": "woman",
+              "text": "Niech się pan nie dziwi. Pan pisarz nikogo tam nie wpuszcza, kiedy go nie ma. Nawet starszego kantoru. Tak mi kazał i tak robię.",
+              "en": "Don't be surprised, sir. The master scribe lets nobody in there while he's out. Not even the elder of the counting house. That's what he told me, and that's what I do.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "atrament",
+              "base": "atrament",
+              "english": "ink"
+            },
+            {
+              "form": "panie pisarzu",
+              "base": "pan pisarz",
+              "english": "master scribe (address)"
+            },
+            {
+              "form": "dziwi",
+              "base": "dziwić się",
+              "english": "to be surprised"
+            },
+            {
+              "form": "wpuszcza",
+              "base": "wpuszczać / wpuścić",
+              "english": "to let in"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q2-qc",
+              "lang": "pl",
+              "prompt": "Kogo Agnieszka może wpuścić do archiwum, kiedy pisarza nie ma?",
+              "answers": [
+                "Nikogo, nawet starszego kantoru.",
+                "Tylko starszego kantoru.",
+                "Tylko obcych kupców.",
+                "Każdego, kto zapłaci."
+              ],
+              "explanation": "„Nikogo tam nie wpuszcza, kiedy go nie ma. Nawet starszego kantoru.”",
+              "keyPhrase": "Nawet starszego kantoru"
+            },
+            {
+              "id": "a4-q2-qd",
+              "lang": "pl",
+              "prompt": "Jak pisarz mówi do Agnieszki?",
+              "answers": [
+                "Po imieniu, na „ty”.",
+                "„Proszę pani”.",
+                "„Szanowna pani”.",
+                "Wcale się do niej nie odzywa."
+              ],
+              "explanation": "„Agnieszko, przynieś…”: her first name and ty. She answers „panie pisarzu”.",
+              "keyPhrase": "Agnieszko, przynieś mi świeży atrament"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "errand",
+          "kind": "talk",
+          "npc": "a4-pisarz",
+          "lines": [
+            {
+              "id": "a4-q2-07",
+              "voice": "man",
+              "text": "Chce pan, żebym panu zaufał? Proszę bardzo. Proszę zanieść ten list do komory celnej i przynieść mi odpowiedź celnika.",
+              "en": "You want me to trust you? Very well. Please take this letter to the customs house and bring me the officer's answer.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q2-08",
+              "voice": "man",
+              "text": "Tylko dokładnie, słowo w słowo. Ludzie w porcie lubią coś dodać od siebie. Ja lubię wiedzieć, co ktoś naprawdę powiedział.",
+              "en": "Only exactly, word for word. People in the port like to add something of their own. I like to know what someone really said.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "officer",
+          "kind": "listen",
+          "npc": "a4-celnik",
+          "lines": [
+            {
+              "id": "a4-q2-09",
+              "voice": "man-gruff",
+              "text": "List od pana pisarza? No to powiedz panu pisarzowi, że celnik pilnuje cła, a nie cudzych słojów.",
+              "en": "A letter from the master scribe? Then tell the master scribe that a customs officer minds the duty, not other people's jars.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q2-10",
+              "voice": "man-gruff",
+              "text": "Słoje z pieczęcią zamkową? Ja ich nie liczę i nie oglądam. Taki jest przepis, sam go nie pisałem.",
+              "en": "Jars with the castle seal? I don't count them and I don't look at them. That's the rule, I didn't write it myself.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q2-11",
+              "voice": "man-gruff",
+              "text": "I powiedz mu jeszcze, że wieczorem mnie tu nie ma. Wieczorem to ja śpię. Jak każdy uczciwy człowiek.",
+              "en": "And tell him too that in the evening I'm not here. In the evening I sleep. Like every honest man.",
+              "_note": "He is the bought evening officer (bank A): this unasked-for alibi is a lie.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "pilnuje",
+              "base": "pilnować",
+              "english": "to mind, guard"
+            },
+            {
+              "form": "cudzych",
+              "base": "cudzy",
+              "english": "other people's"
+            },
+            {
+              "form": "przepis",
+              "base": "przepis",
+              "english": "rule, regulation"
+            },
+            {
+              "form": "uczciwy",
+              "base": "uczciwy",
+              "english": "honest"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q2-qe",
+              "lang": "pl",
+              "prompt": "Co celnik każe przekazać pisarzowi?",
+              "answers": [
+                "Że słoi z pieczęcią zamkową nie liczy ani nie ogląda.",
+                "Że policzył wszystkie słoje w porcie.",
+                "Że słoje z pieczęcią są puste.",
+                "Że sam napisał przepis o słojach."
+              ],
+              "explanation": "Reported speech, exactly: he neither counts nor looks at sealed jars; „sam go nie pisałem”.",
+              "keyPhrase": "Ja ich nie liczę i nie oglądam"
+            },
+            {
+              "id": "a4-q2-qf",
+              "lang": "pl",
+              "prompt": "Co celnik mówi o wieczorach?",
+              "answers": [
+                "Że wieczorem go nie ma, bo śpi.",
+                "Że wieczorem pilnuje bramy.",
+                "Że wieczorem liczy słoje.",
+                "Że wieczorem pracuje dłużej."
+              ],
+              "explanation": "„Wieczorem mnie tu nie ma. Wieczorem to ja śpię.”",
+              "keyPhrase": "Wieczorem to ja śpię"
+            },
+            {
+              "id": "a4-q2-qg",
+              "lang": "pl",
+              "prompt": "Jak brzmi celnik?",
+              "answers": [
+                "Jakby się tłumaczył, choć nikt go nie oskarża.",
+                "Jakby był bardzo zmęczony.",
+                "Jakby się bardzo ucieszył z listu.",
+                "Jakby bał się pisarza."
+              ],
+              "explanation": "Nobody asked about his evenings: an alibi nobody asked for.",
+              "keyPhrase": "Jak każdy uczciwy człowiek"
+            }
+          ],
+          "pass": 2
+        },
+        {
+          "id": "report",
+          "kind": "talk",
+          "npc": "a4-pisarz",
+          "lines": [
+            {
+              "id": "a4-q2-12",
+              "voice": "man",
+              "text": "Że nie liczy i nie ogląda… i że wieczorem śpi. A przecież nikt go o wieczory nie pytał.",
+              "en": "That he doesn't count and doesn't look… and that he sleeps in the evenings. And yet nobody asked him about his evenings.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q2-13",
+              "voice": "man",
+              "text": "Dziękuję panu. Słucha pan dokładnie. To w porcie rzadkość. Wrócimy jeszcze do rozmowy o archiwum.",
+              "en": "Thank you, sir. You listen carefully. That's a rarity in the port. We shall come back to the matter of the archive.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 25,
+        "xp": 90
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "a4-q3"
+        ]
+      },
+      "reviewed": false,
+      "_note": "Register: Bertold's Pan/Pani to the stranger, ty to Agnieszka; the officer's ty. Reported speech: bring back what he said word for word."
+    },
+    {
+      "id": "a4-q3",
+      "title": "Dziennik okrętowy",
+      "titleEn": "The ship's log",
+      "giver": "a4-kapitan-portu",
+      "taskType": "reading",
+      "skill": "reading",
+      "level": "B2",
+      "summary": "On the quay the harbour master and skipper Klaus Wendt argue about sailing at night (Wendt has the counting house's permission; „Kantor rządzi w kantorze. W porcie rządzę ja.”). With Wendt gone to the tavern, the harbour master asks the stranger to read the „Święta Gertruda”'s log aboard at the third pier: twelve jars left on a stone for the lord in the tower, jars carried aboard from the kantor's warehouse at night by six quiet men, nothing declared at customs, the scribe never counted them. The harbour master grows suspicious of the counting house, not of the stranger.",
+      "requires": {
+        "quests": [
+          "a4-q2"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "argue",
+          "kind": "listen",
+          "npc": "a4-kapitan-portu",
+          "at": {
+            "map": "port",
+            "x": 34,
+            "y": 22
+          },
+          "lines": [
+            {
+              "id": "a4-q3-01",
+              "voice": "guard",
+              "text": "Szyprze Wendt, ostatni raz mówię: nocą nikt nie wypływa. Latarnia nie świeci.",
+              "en": "Skipper Wendt, I'm telling you for the last time: nobody sails at night. The lighthouse is dark.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q3-02",
+              "voice": "man-deep",
+              "text": "Panie kapitanie, mam pozwolenie od kantoru. Przed świętym Marcinem muszę być na północy.",
+              "en": "Captain, I have permission from the counting house. I must be in the north before St Martin's.",
+              "_note": "Wendt, correct Polish.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q3-03",
+              "voice": "guard",
+              "text": "Kantor rządzi w kantorze. W porcie rządzę ja.",
+              "en": "The counting house rules in the counting house. In the port, I rule.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q3-04",
+              "voice": "man-deep",
+              "text": "Zobaczymy. Idę do tawerny. Jak pan zmieni zdanie, wie pan, gdzie mnie szukać.",
+              "en": "We'll see. I'm going to the tavern. If you change your mind, you know where to find me.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Szyprze",
+              "base": "szyper",
+              "english": "skipper"
+            },
+            {
+              "form": "pozwolenie",
+              "base": "pozwolenie",
+              "english": "permission"
+            },
+            {
+              "form": "rządzi",
+              "base": "rządzić",
+              "english": "to rule, be in charge"
+            },
+            {
+              "form": "zmieni zdanie",
+              "base": "zmienić zdanie",
+              "english": "to change one's mind"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q3-qa",
+              "lang": "pl",
+              "prompt": "O co kłócą się mężczyźni?",
+              "answers": [
+                "O to, czy szyper może wypłynąć nocą.",
+                "O cenę postoju przy nabrzeżu.",
+                "O to, kto zapali latarnię.",
+                "O słoje, które zginęły."
+              ],
+              "explanation": "„Nocą nikt nie wypływa” against „mam pozwolenie od kantoru”.",
+              "keyPhrase": "nocą nikt nie wypływa"
+            },
+            {
+              "id": "a4-q3-qb",
+              "lang": "pl",
+              "prompt": "Dokąd idzie szyper?",
+              "answers": [
+                "Do tawerny.",
+                "Na swój statek.",
+                "Do kantoru.",
+                "Do komory celnej."
+              ],
+              "explanation": "„Idę do tawerny.”",
+              "keyPhrase": "Idę do tawerny"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "ask",
+          "kind": "talk",
+          "npc": "a4-kapitan-portu",
+          "lines": [
+            {
+              "id": "a4-q3-05",
+              "voice": "guard",
+              "text": "Słyszał pan. Kantor myśli, że wszystko mu wolno. Ja chcę wiedzieć, co ten szyper wozi.",
+              "en": "You heard him. The counting house thinks it can do anything. I want to know what that skipper carries.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q3-06",
+              "voice": "guard",
+              "text": "Dziennik leży w jego kajucie, na „Gertrudzie”, przy trzecim pomoście. Wendt siedzi w tawernie. Niech pan przeczyta, co tam jest, i wróci do mnie.",
+              "en": "The log is in his cabin, on the „Gertruda”, by the third pier. Wendt is sitting in the tavern. Read what's in it and come back to me.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q3-07",
+              "voice": "sroka",
+              "text": "Czytanie cudzych dzienników. Lubię taką robotę.",
+              "en": "Reading other people's logs. I like this kind of work.",
+              "pace": "fast",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "log",
+          "kind": "read",
+          "at": {
+            "map": "port",
+            "x": 34,
+            "y": 26
+          },
+          "pass": 3,
+          "reading": {
+            "title": "Dziennik kogi „Święta Gertruda”",
+            "level": "B2",
+            "text": "DZIENNIK KOGI „ŚWIĘTA GERTRUDA”. Szyper Klaus Wendt. Druga podróż tej jesieni.\n\nDzień pierwszy. Wypłynęliśmy z Mewina o świcie, z solą i suknem dla Lubeki. Cło zapłacone w komorze celnej, kwit u pisarza kantoru.\n\nDzień trzeci. Przy skałach na północy oddaliśmy dwanaście słojów dla pana na wieży. Nikt nie zszedł na brzeg. Słoje postawiliśmy na płaskim kamieniu, jak zawsze, i odpłynęliśmy, zanim zapadł zmrok.\n\nDzień dziewiąty. Wróciliśmy do Mewina po zachodzie słońca. Latarnia nie świeciła. Rzuciliśmy kotwicę za cyplem i czekaliśmy do rana.\n\nDzień dwunasty. Noc. Z magazynu kantoru wnieśliśmy na pokład słoje z pieczęcią zamkową. Sześciu ludzi, sami tacy, co umieją milczeć. Do komory celnej nie zgłaszam: słoje zamkowe są wolne od cła.\n\nDzień trzynasty. Jakub zapytał, ile słojów wzięliśmy. Odpowiedziałem, że to nie jego sprawa. Sam nie wiem dokładnie. Pisarz ich nie policzył.\n\nDzień czternasty. Kapitan portu nie pozwala wypłynąć nocą. Kantor mówi, że wypłyniemy i tak, przed świętym Marcinem. Ludzie się boją. Dwóch nie pamięta już imion swoich żon.",
+            "en": "LOG OF THE COG „ŚWIĘTA GERTRUDA”. Skipper Klaus Wendt. Second voyage this autumn. Day one. We sailed from Mewin at dawn, with salt and cloth for Lübeck. Duty paid at the customs house, the receipt with the counting house's scribe. Day three. By the rocks in the north we handed over twelve jars for the lord in the tower. Nobody went ashore. We set the jars on the flat stone, as always, and sailed off before dark. Day nine. We came back to Mewin after sunset. The lighthouse was dark. We dropped anchor past the spit and waited till morning. Day twelve. Night. From the counting house's warehouse we carried jars with the castle seal on board. Six men, all of them the kind who can keep quiet. I don't declare them at the customs house: castle jars are free of duty. Day thirteen. Jakub asked how many jars we took. I told him it was none of his business. I don't know exactly myself. The scribe didn't count them. Day fourteen. The harbour master won't let us sail at night. The counting house says we'll sail anyway, before St Martin's. The men are afraid. Two of them no longer remember their wives' names.",
+            "glossary": [
+              {
+                "form": "kogi",
+                "base": "koga",
+                "english": "cog (a ship)"
+              },
+              {
+                "form": "kwit",
+                "base": "kwit",
+                "english": "receipt"
+              },
+              {
+                "form": "zszedł na brzeg",
+                "base": "schodzić / zejść na brzeg",
+                "english": "to go ashore"
+              },
+              {
+                "form": "zapadł zmrok",
+                "base": "zapada / zapadł zmrok",
+                "english": "dusk fell"
+              },
+              {
+                "form": "kotwicę",
+                "base": "kotwica",
+                "english": "anchor"
+              },
+              {
+                "form": "magazynu",
+                "base": "magazyn",
+                "english": "warehouse"
+              },
+              {
+                "form": "pokład",
+                "base": "pokład",
+                "english": "deck, (on) board"
+              },
+              {
+                "form": "nie zgłaszam",
+                "base": "zgłaszać / zgłosić",
+                "english": "to declare, report"
+              },
+              {
+                "form": "wolne od cła",
+                "base": "wolny od cła",
+                "english": "free of duty"
+              }
+            ],
+            "questions": [
+              {
+                "id": "a4-q3-qc",
+                "lang": "pl",
+                "prompt": "Komu koga oddała dwanaście słojów?",
+                "answers": [
+                  "Panu na wieży, przy skałach na północy.",
+                  "Kupcom z Lubeki.",
+                  "Kapitanowi portu w Mewinie.",
+                  "Pisarzowi kantoru."
+                ],
+                "explanation": "„Przy skałach na północy oddaliśmy dwanaście słojów dla pana na wieży.”",
+                "keyPhrase": "dla pana na wieży"
+              },
+              {
+                "id": "a4-q3-qd",
+                "lang": "pl",
+                "prompt": "Skąd wzięto słoje w nocy dwunastego dnia?",
+                "answers": [
+                  "Z magazynu kantoru.",
+                  "Z łodzi przy wydmach.",
+                  "Z wraku przy plaży.",
+                  "Z komory celnej."
+                ],
+                "explanation": "„Z magazynu kantoru wnieśliśmy na pokład słoje.”",
+                "keyPhrase": "Z magazynu kantoru"
+              },
+              {
+                "id": "a4-q3-qe",
+                "lang": "pl",
+                "prompt": "Dlaczego szyper nie zgłosił słojów w komorze celnej?",
+                "answers": [
+                  "Bo słoje zamkowe są wolne od cła.",
+                  "Bo w nocy nie było celnika.",
+                  "Bo słoje były puste.",
+                  "Bo kapitan portu mu zabronił."
+                ],
+                "explanation": "„Słoje zamkowe są wolne od cła.”",
+                "keyPhrase": "słoje zamkowe są wolne od cła"
+              },
+              {
+                "id": "a4-q3-qf",
+                "lang": "pl",
+                "prompt": "Czego dowiadujemy się o ludziach szypra?",
+                "answers": [
+                  "Że niektórzy zapominają imiona swoich żon.",
+                  "Że chcą zostać w Mewinie do Gromnic.",
+                  "Że wszyscy umieją czytać.",
+                  "Że pokłócili się z Jakubem."
+                ],
+                "explanation": "„Dwóch nie pamięta już imion swoich żon.”",
+                "keyPhrase": "Dwóch nie pamięta już imion swoich żon"
+              }
+            ]
+          },
+          "_note": "New text in the shape of the Round 1 log (a4-r-log-01, the first voyage after St Michael's with forty jars). This is the second voyage, now. Matches the banks: six quiet men carry jars aboard by night (bank C notSaid-011), sealed jars are free of duty (Round 1 rates), Wendt's quiet men (bank A crier-005), the forgetting. Read aboard the cog at the third pier (34, 26)."
+        },
+        {
+          "id": "back",
+          "kind": "talk",
+          "npc": "a4-kapitan-portu",
+          "lines": [
+            {
+              "id": "a4-q3-08",
+              "voice": "guard",
+              "text": "Słoje z magazynu kantoru, nocą, bez zgłoszenia… Wolne od cła, bo zamkowe. Bardzo wygodne.",
+              "en": "Jars from the counting house's warehouse, at night, undeclared… Free of duty, because they're the castle's. Very convenient.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q3-09",
+              "voice": "guard",
+              "text": "Panu nie mam nic do zarzucenia. Ale kantorowi zaczynam nie wierzyć. Niech pan uważa, komu pan ufa w tym porcie.",
+              "en": "I have nothing against you. But I'm beginning not to believe the counting house. Be careful whom you trust in this port.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 25,
+        "xp": 90
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "a4-q4"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a4-q4",
+      "title": "Znak na wydmie",
+      "titleEn": "The signal on the dune",
+      "giver": "a4-karczmarz",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "The innkeeper who never hears anything seats the stranger in the right corner. Szczupak and Rudy plan the next run in half-words and Sroka translates: not tomorrow, because the bought evening officer is off and the young honest one stands in; the signal is a torch waved three times, a pause, once more; in mist they wait a night. That night on the dunes a watchman stops them (the watch changes at midnight), and they see the signal. In the fishing village the fisherwoman who kept quiet admits what she saw the night the light went out: a boat under the dunes, jars carried up the road to the counting house's warehouse.",
+      "requires": {
+        "quests": [
+          "a4-q3"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "keeper",
+          "kind": "talk",
+          "npc": "a4-karczmarz",
+          "lines": [
+            {
+              "id": "a4-q4-01",
+              "voice": "man-gruff",
+              "text": "Ja nic nie słyszę, przybyszu. Ale jak usiądziesz w tamtym kącie, to może ty coś usłyszysz.",
+              "en": "I don't hear anything, stranger. But if you sit in that corner, maybe you'll hear something.",
+              "pace": "fast",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "overhear",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "port",
+            "x": 39,
+            "y": 4
+          },
+          "lines": [
+            {
+              "id": "a4-q4-02",
+              "voice": "man-gruff",
+              "text": "Jutro nie. Wieczorny ma wolne, przyjdzie ten młody.",
+              "en": "Not tomorrow. The evening one's off, the young one's coming.",
+              "pace": "fast",
+              "_note": "Szczupak.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-03",
+              "voice": "man",
+              "text": "To pojutrze?",
+              "en": "Day after, then?",
+              "pace": "fast",
+              "_note": "Rudy.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-04",
+              "voice": "man-gruff",
+              "text": "Pojutrze. Trzy razy pochodnią, przerwa, raz. Jak mgła, to czekacie noc.",
+              "en": "Day after. Three times with the torch, a pause, once. If there's mist, you wait a night.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-05",
+              "voice": "sroka",
+              "text": "Wieczorny to celnik. Ten kupiony. Młody jest uczciwy, dlatego czekają.",
+              "en": "The evening one is the customs officer. The bought one. The young one's honest, that's why they're waiting.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-06",
+              "voice": "sroka",
+              "text": "Pochodnia to znak dla łodzi. Trzy razy, przerwa, jeszcze raz.",
+              "en": "The torch is the signal for the boat. Three times, a pause, once more.",
+              "pace": "fast",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Wieczorny",
+              "base": "wieczorny",
+              "english": "the evening one"
+            },
+            {
+              "form": "ma wolne",
+              "base": "mieć wolne",
+              "english": "to have time off"
+            },
+            {
+              "form": "pojutrze",
+              "base": "pojutrze",
+              "english": "the day after tomorrow"
+            },
+            {
+              "form": "pochodnią",
+              "base": "pochodnia",
+              "english": "torch"
+            },
+            {
+              "form": "przerwa",
+              "base": "przerwa",
+              "english": "pause"
+            },
+            {
+              "form": "kupiony",
+              "base": "kupiony (kupić)",
+              "english": "bought"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q4-qa",
+              "lang": "pl",
+              "prompt": "Dlaczego przemytnicy nie chcą płynąć jutro?",
+              "answers": [
+                "Bo jutro przyjdzie uczciwy celnik.",
+                "Bo jutro będzie mgła.",
+                "Bo Rudy jest chory.",
+                "Bo kantor im zabronił."
+              ],
+              "explanation": "The bought evening officer is off and „młody jest uczciwy”.",
+              "keyPhrase": "Młody jest uczciwy"
+            },
+            {
+              "id": "a4-q4-qb",
+              "lang": "pl",
+              "prompt": "Jaki jest znak dla łodzi?",
+              "answers": [
+                "Trzy razy pochodnią, przerwa i jeszcze raz.",
+                "Dwa razy pochodnią i długa przerwa.",
+                "Jeden raz pochodnią po północy.",
+                "Gwizd z wydmy."
+              ],
+              "explanation": "„Trzy razy pochodnią, przerwa, raz.”",
+              "keyPhrase": "Trzy razy pochodnią, przerwa, raz"
+            },
+            {
+              "id": "a4-q4-qc",
+              "lang": "pl",
+              "prompt": "Co robią, jeśli jest mgła?",
+              "answers": [
+                "Czekają do następnej nocy.",
+                "Płyną mimo mgły.",
+                "Dają znak gwizdem.",
+                "Wracają do tawerny."
+              ],
+              "explanation": "„Jak mgła, to czekacie noc.”",
+              "keyPhrase": "Jak mgła, to czekacie noc"
+            }
+          ],
+          "pass": 2,
+          "_note": "Fast, clipped smugglers' talk; Sroka translates the half-words. Plays at the corner table (39, 4), next to Szczupak (41, 4) and Rudy (42, 4)."
+        },
+        {
+          "id": "dunes",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 42,
+            "y": 12
+          },
+          "lines": [
+            {
+              "id": "a4-q4-07",
+              "voice": "guard",
+              "text": "Stój! Kto idzie? Mów, kim jesteś.",
+              "en": "Halt! Who goes there? Say who you are.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-08",
+              "voice": "sroka",
+              "text": "Swoi. Idziemy do osady.",
+              "en": "Friends. We're going to the village.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-09",
+              "voice": "guard",
+              "text": "Do osady nocą, przez wydmy? No dobrze. Ale za godzinę zmiana straży, o północy. Następny nie będzie taki miły.",
+              "en": "To the village at night, across the dunes? All right. But in an hour the watch changes, at midnight. The next one won't be so nice.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-10",
+              "voice": "sroka",
+              "text": "Patrz. Tam, na wydmie. Trzy razy… i jeszcze raz.",
+              "en": "Look. There, on the dune. Three times… and once more.",
+              "pace": "fast",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Kto idzie",
+              "base": "kto idzie",
+              "english": "who goes there"
+            },
+            {
+              "form": "Swoi",
+              "base": "swój",
+              "english": "friend, one of us"
+            },
+            {
+              "form": "zmiana straży",
+              "base": "zmiana straży",
+              "english": "change of the watch"
+            },
+            {
+              "form": "wydmie",
+              "base": "wydma",
+              "english": "dune"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q4-qd",
+              "lang": "pl",
+              "prompt": "Kiedy jest następna zmiana straży?",
+              "answers": [
+                "O północy.",
+                "O dziewiątej.",
+                "O trzeciej.",
+                "O świcie."
+              ],
+              "explanation": "„Za godzinę zmiana straży, o północy.”",
+              "keyPhrase": "o północy"
+            },
+            {
+              "id": "a4-q4-qe",
+              "lang": "pl",
+              "prompt": "Co widzą na wydmie?",
+              "answers": [
+                "Znak pochodnią dla łodzi.",
+                "Ognisko rybaków.",
+                "Światło latarni na cyplu.",
+                "Strażnika z lampą."
+              ],
+              "explanation": "Three times and once more: the smugglers' signal.",
+              "keyPhrase": "Trzy razy… i jeszcze raz"
+            }
+          ],
+          "pass": 1,
+          "_note": "Night on the dunes east of the fishing village (42, 12). The watch changes at nine, midnight and three (bank C)."
+        },
+        {
+          "id": "witness",
+          "kind": "listen",
+          "npc": "a4-rybaczka",
+          "lines": [
+            {
+              "id": "a4-q4-11",
+              "voice": "woman",
+              "text": "Widziałeś znak? To i ja ci coś powiem. Ale nikomu ani słowa.",
+              "en": "You saw the signal? Then I'll tell you something too. But not a word to anyone.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-12",
+              "voice": "woman",
+              "text": "Tamtej nocy, kiedy zgasła latarnia, widziałam łódź. Przypłynęła pod wydmy, ludzie wynieśli słoje i ponieśli je drogą do Mewina, do magazynu kantoru.",
+              "en": "That night, when the light went out, I saw a boat. It came in under the dunes, people carried out jars and took them along the road to Mewin, to the counting house's warehouse.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q4-13",
+              "voice": "woman",
+              "text": "Celnik pytał mnie tylko o światło. O łódź nie pytał, to i nie mówiłam.",
+              "en": "The customs officer only asked me about a light. He didn't ask about a boat, so I didn't say.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "ani słowa",
+              "base": "ani słowa",
+              "english": "not a word"
+            },
+            {
+              "form": "wynieśli",
+              "base": "wynosić / wynieść",
+              "english": "to carry out"
+            },
+            {
+              "form": "ponieśli",
+              "base": "nieść / ponieść",
+              "english": "to carry (off)"
+            },
+            {
+              "form": "magazynu",
+              "base": "magazyn",
+              "english": "warehouse"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q4-qf",
+              "lang": "pl",
+              "prompt": "Dokąd ludzie z łodzi zanieśli słoje?",
+              "answers": [
+                "Do magazynu kantoru w Mewinie.",
+                "Do wędzarni Gertrudy.",
+                "Na statek „Święta Gertruda”.",
+                "Do komory celnej."
+              ],
+              "explanation": "„Ponieśli je drogą do Mewina, do magazynu kantoru.”",
+              "keyPhrase": "do magazynu kantoru"
+            },
+            {
+              "id": "a4-q4-qg",
+              "lang": "pl",
+              "prompt": "Dlaczego kobieta nie powiedziała celnikowi o łodzi?",
+              "answers": [
+                "Bo pytał ją tylko o światło.",
+                "Bo wcale nie widziała łodzi.",
+                "Bo celnika nie było w porcie.",
+                "Bo przemytnicy jej zapłacili."
+              ],
+              "explanation": "„Celnik pytał mnie tylko o światło. O łódź nie pytał.”",
+              "keyPhrase": "pytał mnie tylko o światło"
+            }
+          ],
+          "pass": 1,
+          "_note": "The silent fisherwoman (bank B detail-010). What the player learns: jars come off a boat at night and go into the counting house's warehouse (then aboard the cog, a4-q3)."
+        }
+      ],
+      "rewards": {
+        "money": 25,
+        "xp": 100
+      },
+      "onComplete": {
+        "setFlags": [
+          "a4-signal-seen"
+        ],
+        "startQuests": [
+          "a4-q5"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "a4-q5",
+      "title": "Zapieczętowana umowa",
+      "titleEn": "The sealed contract",
+      "giver": "a4-sluzaca",
+      "taskType": "reading",
+      "skill": "reading",
+      "level": "B2",
+      "summary": "Bertold is out and Agnieszka has her orders. Sroka offers a trick (she chats Agnieszka up while the stranger slips in) or the stranger tells Agnieszka the truth about the jars; she had been counting too, in secret. In the archive the original contract lies in a chest without a lock: twenty-five years old, the plague year, only the scribe may count the jars, and for every jar that goes missing the castle takes whatever it demands; the lord's signature is hidden under a drop of red wax. The ledger says thirty-two jars this year, the Lübeck merchant forty: eight are missing. Sroka doesn't like it at all. End of part 1.",
+      "requires": {
+        "quests": [
+          "a4-q4"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "out",
+          "kind": "talk",
+          "npc": "a4-sluzaca",
+          "lines": [
+            {
+              "id": "a4-q5-01",
+              "voice": "woman",
+              "text": "Pana pisarza nie ma. Poszedł do portu, wróci wieczorem.",
+              "en": "The master scribe isn't here. He's gone to the port, he'll be back in the evening.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q5-02",
+              "voice": "woman",
+              "text": "Do archiwum? Nie. Mówiłam już panu: nikogo, kiedy go nie ma. Nawet starszego kantoru.",
+              "en": "To the archive? No. I've told you already, sir: nobody while he's out. Not even the elder of the counting house.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "choice",
+          "kind": "choice",
+          "npc": "a4-sluzaca",
+          "lines": [
+            {
+              "id": "a4-q5-03",
+              "voice": "sroka",
+              "text": "Słuchaj. Mogę ją zagadać, a ty wejdziesz. Dwie minuty i po sprawie.",
+              "en": "Listen. I can keep her talking and you go in. Two minutes and it's done.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q5-04",
+              "voice": "sroka",
+              "text": "Albo powiedz jej prawdę. Może ci uwierzy. Ja tam w prawdę nie wierzę, ale ty spróbuj.",
+              "en": "Or tell her the truth. Maybe she'll believe you. I don't believe in the truth myself, but you give it a try.",
+              "pace": "fast",
+              "reviewed": false
+            }
+          ],
+          "options": [
+            {
+              "id": "honest",
+              "text": "Powiedz Agnieszce prawdę o słojach i poproś ją o pomoc.",
+              "en": "Tell Agnieszka the truth about the jars and ask for her help.",
+              "flag": "a4-agnieszka-trusted",
+              "after": [
+                {
+                  "id": "a4-q5-05",
+                  "voice": "woman",
+                  "text": "Słoje? Ja też je liczyłam, po cichu. Czterdzieści przyszło, a w księdze jest trzydzieści dwa. Myślałam, że to ja się mylę.",
+                  "en": "The jars? I counted them too, quietly. Forty came in, and the ledger says thirty-two. I thought I was the one getting it wrong.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q5-06",
+                  "voice": "woman",
+                  "text": "Dobrze. Wpuszczę pana. Ale pan pisarz nie może się o tym dowiedzieć. Proszę szybko.",
+                  "en": "All right. I'll let you in. But the master scribe mustn't find out. Please be quick.",
+                  "reviewed": false
+                }
+              ]
+            },
+            {
+              "id": "trick",
+              "text": "Niech Sroka ją zagada, a ty wejdziesz po cichu.",
+              "en": "Let Sroka keep her talking while you slip in.",
+              "flag": "a4-agnieszka-tricked",
+              "after": [
+                {
+                  "id": "a4-q5-07",
+                  "voice": "sroka",
+                  "text": "Pani Agnieszko, jaka piękna chusta! Z Lubeki? A ile kosztowała?",
+                  "en": "Miss Agnieszka, what a lovely shawl! From Lübeck? And how much did it cost?",
+                  "pace": "fast",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q5-08",
+                  "voice": "woman",
+                  "text": "Z Lubeki, tak! Pan pisarz mi przywiózł… Chwileczkę, a gdzie się podział ten pan, co był z panią?",
+                  "en": "From Lübeck, yes! The master scribe brought it for me… Just a moment, where has that gentleman who was with you got to?",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q5-09",
+                  "voice": "sroka",
+                  "text": "Wyszedł na powietrze. Ale niech pani mówi, niech pani mówi!",
+                  "en": "He's stepped out for some air. But do go on, do go on!",
+                  "pace": "fast",
+                  "reviewed": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "contract",
+          "kind": "read",
+          "at": {
+            "map": "port",
+            "x": 10,
+            "y": 4
+          },
+          "pass": 3,
+          "reading": {
+            "title": "Umowa z pieczęcią zamkową",
+            "level": "B2",
+            "text": "UMOWA. Spisana na zamku jesienią, w roku zarazy, w obecności świadków, i opatrzona pieczęcią zamkową.\n\nMy, Pan na Zamku, i my, Hinrich, starszy kantoru kupców zamorskich w Mewinie, zawieramy umowę ważną tak długo, jak długo stać będzie zamek.\n\nKantor przyjmuje słoje zapieczętowane pieczęcią zamkową, przywożone z doliny, i przewozi je swoimi statkami tam, gdzie wskaże zarządca zamku. Słojów nie wolno otwierać, ważyć ani spisywać ich zawartości. Liczyć je może tylko pisarz kantoru, a liczbę znają tylko on i zamek.\n\nW zamian zamek zapewnia kantorowi spokojne morze i zwalnia go z cła na bursztyn na dwadzieścia pięć lat.\n\nZa każdy słój rozbity w drodze kantor odda zamkowi dwa. Za każdy słój, którego zabraknie, kantor odda zamkowi to, czego zamek zażąda.\n\nO umowie nie wolno mówić ani pisać. Kto ją zdradzi, straci język, którym ją zdradził.\n\nPodpisał Pan na Zamku. [Na podpisie leży gruba kropla czerwonego wosku, jakby ktoś chciał go zakryć.]\nPodpisał Hinrich, starszy kantoru.\n\nPieczęć: wieża o trzech oknach, nad nią półksiężyc.",
+            "en": "CONTRACT. Drawn up at the castle in autumn, in the plague year, before witnesses, and sealed with the castle seal. We, the Lord of the Castle, and we, Hinrich, elder of the counting house of the overseas merchants in Mewin, make a contract valid for as long as the castle shall stand. The counting house receives the jars sealed with the castle seal, brought from the valley, and carries them in its ships wherever the castle's steward directs. The jars may not be opened, weighed, nor their contents recorded. Only the counting house's scribe may count them, and only he and the castle know the number. In return the castle grants the counting house a calm sea and frees it of duty on amber for twenty-five years. For every jar broken on the way the counting house shall give the castle two. For every jar that goes missing the counting house shall give the castle whatever the castle demands. No one may speak or write of this contract. Whoever betrays it shall lose the tongue that betrayed it. Signed by the Lord of the Castle. [A thick drop of red wax lies over the signature, as if someone wished to cover it.] Signed by Hinrich, elder of the counting house. The seal: a tower with three windows, a crescent moon above it.",
+            "glossary": [
+              {
+                "form": "Spisana",
+                "base": "spisywać / spisać",
+                "english": "drawn up, written down"
+              },
+              {
+                "form": "opatrzona",
+                "base": "opatrzony (opatrzyć)",
+                "english": "provided with, bearing"
+              },
+              {
+                "form": "zawieramy",
+                "base": "zawierać / zawrzeć (umowę)",
+                "english": "to make (an agreement)"
+              },
+              {
+                "form": "umowę",
+                "base": "umowa",
+                "english": "contract, agreement"
+              },
+              {
+                "form": "zarządca",
+                "base": "zarządca",
+                "english": "steward"
+              },
+              {
+                "form": "zawartości",
+                "base": "zawartość",
+                "english": "contents"
+              },
+              {
+                "form": "zapewnia",
+                "base": "zapewniać / zapewnić",
+                "english": "to guarantee"
+              },
+              {
+                "form": "zwalnia",
+                "base": "zwalniać / zwolnić (z)",
+                "english": "to exempt (from)"
+              },
+              {
+                "form": "zażąda",
+                "base": "żądać / zażądać",
+                "english": "to demand"
+              },
+              {
+                "form": "zdradzi",
+                "base": "zdradzać / zdradzić",
+                "english": "to betray"
+              }
+            ],
+            "questions": [
+              {
+                "id": "a4-q5-qa",
+                "lang": "pl",
+                "prompt": "Kto może liczyć słoje?",
+                "answers": [
+                  "Tylko pisarz kantoru.",
+                  "Tylko starszy kantoru.",
+                  "Każdy celnik w porcie.",
+                  "Zarządca zamku i szyper."
+                ],
+                "explanation": "„Liczyć je może tylko pisarz kantoru.”",
+                "keyPhrase": "Liczyć je może tylko pisarz kantoru"
+              },
+              {
+                "id": "a4-q5-qb",
+                "lang": "pl",
+                "prompt": "Co kantor dostał od zamku?",
+                "answers": [
+                  "Spokojne morze i zwolnienie z cła na bursztyn.",
+                  "Pieniądze za każdy słój.",
+                  "Prawo do otwierania słojów.",
+                  "Wieżę na skałach."
+                ],
+                "explanation": "„Zamek zapewnia kantorowi spokojne morze i zwalnia go z cła na bursztyn.”",
+                "keyPhrase": "spokojne morze"
+              },
+              {
+                "id": "a4-q5-qc",
+                "lang": "pl",
+                "prompt": "Co grozi kantorowi za słój, którego zabraknie?",
+                "answers": [
+                  "Zamek weźmie to, czego zażąda.",
+                  "Kantor odda zamkowi dwa słoje.",
+                  "Kantor zapłaci podwójne cło.",
+                  "Kantor straci jeden statek."
+                ],
+                "explanation": "Two jars are for a broken one; for a missing one, „to, czego zamek zażąda”.",
+                "keyPhrase": "to, czego zamek zażąda"
+              },
+              {
+                "id": "a4-q5-qd",
+                "lang": "pl",
+                "prompt": "Dlaczego nie widać podpisu Pana na Zamku?",
+                "answers": [
+                  "Bo na podpisie leży kropla wosku.",
+                  "Bo ktoś wyskrobał go nożem.",
+                  "Bo umowa nie ma podpisów.",
+                  "Bo atrament wyblakł."
+                ],
+                "explanation": "„Na podpisie leży gruba kropla czerwonego wosku.” (In the Round 1 copy the name was scraped out; this is the original.)",
+                "keyPhrase": "gruba kropla czerwonego wosku"
+              }
+            ]
+          },
+          "_note": "The original, in the archive's chest without a lock (the Round 1 copy's margin note). Consistent with a4-r-contract-01 (25 years, the seal, „Podpisał Pan na Zamku”, Hinrich) and the chronicle (the plague year). The lord's name never appears: it belongs to Area 5. Read at the archive table (10, 4)."
+        },
+        {
+          "id": "ledger",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "port",
+            "x": 11,
+            "y": 4
+          },
+          "lines": [
+            {
+              "id": "a4-q5-10",
+              "voice": "sroka",
+              "text": "Tu jest księga. Patrz: „Słojów przyjętych w tym roku: trzydzieści dwa”. A kupiec z Lubeki mówi, że czterdzieści.",
+              "en": "Here's the ledger. Look: „Jars received this year: thirty-two”. And the Lübeck merchant says forty.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q5-11",
+              "voice": "sroka",
+              "text": "Osiem słojów zniknęło. A według tej umowy za każdy brakujący słój zamek weźmie, co zechce.",
+              "en": "Eight jars have vanished. And by this contract, for every missing jar the castle takes whatever it likes.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q5-12",
+              "voice": "sroka",
+              "text": "Wiesz co? Nie podoba mi się to. Wcale mi się nie podoba.",
+              "en": "You know what? I don't like this. I don't like it at all.",
+              "_note": "Sroka uneasy; no hint of why (Round 7).",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "księga",
+              "base": "księga",
+              "english": "ledger, book"
+            },
+            {
+              "form": "przyjętych",
+              "base": "przyjęty (przyjąć)",
+              "english": "received"
+            },
+            {
+              "form": "brakujący",
+              "base": "brakujący",
+              "english": "missing"
+            },
+            {
+              "form": "zechce",
+              "base": "chcieć / zechcieć",
+              "english": "to want, wish"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q5-qe",
+              "lang": "pl",
+              "prompt": "Ilu słojów brakuje w księdze?",
+              "answers": [
+                "Ośmiu.",
+                "Czterdziestu.",
+                "Trzydziestu dwóch.",
+                "Dwunastu."
+              ],
+              "explanation": "Forty came, thirty-two are written down: eight.",
+              "keyPhrase": "Osiem słojów zniknęło"
+            },
+            {
+              "id": "a4-q5-qf",
+              "lang": "pl",
+              "prompt": "Co według umowy grozi kantorowi za brakujące słoje?",
+              "answers": [
+                "Zamek weźmie, co zechce.",
+                "Kantor odda dwa słoje za jeden.",
+                "Kantor zapłaci podwójne cło.",
+                "Pisarz straci pracę."
+              ],
+              "explanation": "„Za każdy brakujący słój zamek weźmie, co zechce.”",
+              "keyPhrase": "zamek weźmie, co zechce"
+            }
+          ],
+          "pass": 1
+        }
+      ],
+      "rewards": {
+        "money": 30,
+        "xp": 110
+      },
+      "onComplete": {
+        "setFlags": [
+          "a4-contract-read"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "Choice: a4-agnieszka-trusted (the truth) or a4-agnieszka-tricked (Sroka's trick); both lead into the archive. NPC ambient lines afterwards differ on these flags. End of part 1."
+    },
+    {
+      "id": "a4-q6",
+      "title": "Nowy latarnik",
+      "titleEn": "The new keeper",
+      "giver": "a4-kapitan-portu",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "The harbour master hires the stranger as the new lighthouse keeper at two grosze a night and tells him what the old keeper used to say (the oil, the stair, or the hours, per run). Because the tower's lamp keeps going out, the stranger haggles a storm lantern and oil from the ship chandler, and brings it back. The key and the night in the tower come in Round 7 (a4-keeper-hired).",
+      "requires": {
+        "quests": [
+          "a4-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "terms",
+          "kind": "listen",
+          "npc": "a4-kapitan-portu",
+          "lines": [
+            {
+              "id": "a4-q6-01",
+              "voice": "guard",
+              "text": "Chce pan być latarnikiem? Dwa grosze za noc. Klucz i oliwę dostanie pan ode mnie.",
+              "en": "You want to be the lighthouse keeper? Two grosze a night. You'll get the key and the oil from me.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q6-02",
+              "voice": "guard",
+              "text": "Stary latarnik mówił, że lampa pije dwa dzbany oliwy na noc. Mówił też, żeby nigdy nie dolewać oliwy do gorącej lampy.",
+              "en": "The old keeper used to say the lamp drinks two jugs of oil a night. He also said never to pour oil into a hot lamp.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q6-03",
+              "voice": "guard",
+              "text": "Oliwy mam na pięć nocy. Potem trzeba będzie kupić.",
+              "en": "I have oil for five nights. After that it'll have to be bought.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "dzbany",
+              "base": "dzban",
+              "english": "jug"
+            },
+            {
+              "form": "dolewać",
+              "base": "dolewać / dolać",
+              "english": "to top up, pour in"
+            },
+            {
+              "form": "gorącej",
+              "base": "gorący",
+              "english": "hot"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q6-qa",
+              "lang": "pl",
+              "prompt": "Ile oliwy pije lampa w ciągu nocy?",
+              "answers": [
+                "Dwa dzbany.",
+                "Pięć dzbanów.",
+                "Jeden dzban.",
+                "Dwa grosze."
+              ],
+              "explanation": "„Lampa pije dwa dzbany oliwy na noc.”",
+              "keyPhrase": "dwa dzbany oliwy na noc"
+            },
+            {
+              "id": "a4-q6-qb",
+              "lang": "pl",
+              "prompt": "Czego, według starego latarnika, nie wolno robić?",
+              "answers": [
+                "Dolewać oliwy do gorącej lampy.",
+                "Zapalać lampy przed zmrokiem.",
+                "Wchodzić na galerię.",
+                "Zamykać drzwi od środka."
+              ],
+              "explanation": "Reported speech: „żeby nigdy nie dolewać oliwy do gorącej lampy”.",
+              "keyPhrase": "nigdy nie dolewać oliwy do gorącej lampy"
+            },
+            {
+              "id": "a4-q6-qc",
+              "lang": "pl",
+              "prompt": "Na ile nocy wystarczy oliwy?",
+              "answers": [
+                "Na pięć.",
+                "Na dwie.",
+                "Na dziesięć.",
+                "Na tydzień."
+              ],
+              "explanation": "„Oliwy mam na pięć nocy.”",
+              "keyPhrase": "na pięć nocy"
+            }
+          ],
+          "pass": 2,
+          "variants": [
+            {
+              "lines": [
+                {
+                  "id": "a4-q6-01-v1",
+                  "voice": "guard",
+                  "text": "Chce pan być latarnikiem? Dwa grosze za noc. Klucz dostanie pan ode mnie.",
+                  "en": "You want to be the keeper? Two grosze a night. You'll get the key from me.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q6-02-v1",
+                  "voice": "guard",
+                  "text": "Stary latarnik mówił, że na schodach są sto dwadzieścia trzy stopnie i że trzynasty skrzypi. Kazał, żeby każdy go omijał.",
+                  "en": "The old keeper used to say there are a hundred and twenty-three steps on the stairs and that the thirteenth creaks. He told everyone to step over it.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q6-03-v1",
+                  "voice": "guard",
+                  "text": "Mówił też, że drzwi na dole trzeba zamykać od środka. Zawsze.",
+                  "en": "He also said the door at the bottom must be locked from the inside. Always.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "stopnie",
+                  "base": "stopień",
+                  "english": "step, stair"
+                },
+                {
+                  "form": "skrzypi",
+                  "base": "skrzypieć",
+                  "english": "to creak"
+                },
+                {
+                  "form": "omijał",
+                  "base": "omijać / ominąć",
+                  "english": "to avoid, step over"
+                },
+                {
+                  "form": "od środka",
+                  "base": "od środka",
+                  "english": "from the inside"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a4-q6-qa-v1",
+                  "lang": "pl",
+                  "prompt": "Który stopień skrzypi?",
+                  "answers": [
+                    "Trzynasty.",
+                    "Trzydziesty.",
+                    "Sto dwudziesty trzeci.",
+                    "Trzeci."
+                  ],
+                  "explanation": "„Trzynasty skrzypi.”",
+                  "keyPhrase": "trzynasty skrzypi"
+                },
+                {
+                  "id": "a4-q6-qb-v1",
+                  "lang": "pl",
+                  "prompt": "Co trzeba zawsze robić z drzwiami na dole?",
+                  "answers": [
+                    "Zamykać je od środka.",
+                    "Zostawiać je otwarte.",
+                    "Zamykać je od zewnątrz.",
+                    "Smarować je oliwą."
+                  ],
+                  "explanation": "„Drzwi na dole trzeba zamykać od środka. Zawsze.” (He was found with the door locked from the inside.)",
+                  "keyPhrase": "zamykać od środka"
+                },
+                {
+                  "id": "a4-q6-qc-v1",
+                  "lang": "pl",
+                  "prompt": "Ile stopni jest na schodach?",
+                  "answers": [
+                    "Sto dwadzieścia trzy.",
+                    "Sto trzydzieści dwa.",
+                    "Dwadzieścia trzy.",
+                    "Trzynaście."
+                  ],
+                  "explanation": "„Sto dwadzieścia trzy stopnie.”",
+                  "keyPhrase": "sto dwadzieścia trzy stopnie"
+                }
+              ],
+              "_note": "The stair count is the game's own detail."
+            },
+            {
+              "lines": [
+                {
+                  "id": "a4-q6-01-v2",
+                  "voice": "guard",
+                  "text": "Chce pan być latarnikiem? Dwa grosze za noc. Klucz dostanie pan ode mnie.",
+                  "en": "You want to be the keeper? Two grosze a night. You'll get the key from me.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q6-02-v2",
+                  "voice": "guard",
+                  "text": "Stary latarnik zapalał lampę o zmroku, a gasił ją o świcie. Mówił, że najgorsze są godziny po północy.",
+                  "en": "The old keeper lit the lamp at dusk and put it out at dawn. He used to say the worst hours are after midnight.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q6-03-v2",
+                  "voice": "guard",
+                  "text": "Kazał, żeby latarnik nie spał przed trzecią. Po trzeciej, mówił, morze się uspokaja.",
+                  "en": "He said the keeper mustn't sleep before three. After three, he said, the sea calms down.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "zapalał",
+                  "base": "zapalać / zapalić",
+                  "english": "to light"
+                },
+                {
+                  "form": "gasił",
+                  "base": "gasić / zgasić",
+                  "english": "to put out"
+                },
+                {
+                  "form": "uspokaja się",
+                  "base": "uspokajać się / uspokoić się",
+                  "english": "to calm down"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a4-q6-qa-v2",
+                  "lang": "pl",
+                  "prompt": "Kiedy stary latarnik gasił lampę?",
+                  "answers": [
+                    "O świcie.",
+                    "O północy.",
+                    "O trzeciej.",
+                    "O zmroku."
+                  ],
+                  "explanation": "„Zapalał lampę o zmroku, a gasił ją o świcie.”",
+                  "keyPhrase": "gasił ją o świcie"
+                },
+                {
+                  "id": "a4-q6-qb-v2",
+                  "lang": "pl",
+                  "prompt": "Które godziny są według niego najgorsze?",
+                  "answers": [
+                    "Te po północy.",
+                    "Te przed zmrokiem.",
+                    "Te rano.",
+                    "Te w południe."
+                  ],
+                  "explanation": "„Najgorsze są godziny po północy.” (The light goes out just after midnight.)",
+                  "keyPhrase": "najgorsze są godziny po północy"
+                },
+                {
+                  "id": "a4-q6-qc-v2",
+                  "lang": "pl",
+                  "prompt": "Do której latarnik nie może spać?",
+                  "answers": [
+                    "Do trzeciej.",
+                    "Do północy.",
+                    "Do świtu.",
+                    "Do dziewiątej."
+                  ],
+                  "explanation": "„Kazał, żeby latarnik nie spał przed trzecią.”",
+                  "keyPhrase": "nie spał przed trzecią"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lantern",
+          "kind": "haggle",
+          "npc": "a4-kupiec-portowy",
+          "lines": [
+            {
+              "id": "a4-q6-04",
+              "voice": "man-gruff",
+              "text": "Do latarni? Tamta stara lampa gaśnie przy byle wietrze. Weź pan moją latarnię sztormową. Ale za darmo nie dam.",
+              "en": "For the lighthouse? That old lamp goes out at the slightest breeze. Take my storm lantern, mister. But I won't give it away.",
+              "reviewed": false
+            }
+          ],
+          "haggles": [
+            "a4-h-lantern"
+          ]
+        },
+        {
+          "id": "back",
+          "kind": "talk",
+          "npc": "a4-kapitan-portu",
+          "lines": [
+            {
+              "id": "a4-q6-05",
+              "voice": "guard",
+              "text": "Latarnia sztormowa? Mądrze. Stary miał tylko lampę na górze.",
+              "en": "A storm lantern? Wise. The old man only had the lamp at the top.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q6-06",
+              "voice": "guard",
+              "text": "Klucz dostanie pan, kiedy pan pójdzie na pierwszą noc. Tylko proszę nie iść tam samemu. I pamiętać: dwa dzbany na noc.",
+              "en": "You'll get the key when you go for your first night. Only please don't go there alone. And remember: two jugs a night.",
+              "reviewed": false
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "money": 18,
+        "xp": 70
+      },
+      "onComplete": {
+        "setFlags": [
+          "a4-keeper-hired"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "3 variants (the terms step: the oil, the stair, the hours), each with reported speech of what the old keeper used to say. Variant 1 echoes how he was found (door locked from the inside); variant 2 the light going out after midnight. The key itself is Round 7's."
+    },
+    {
+      "id": "a4-q7",
+      "title": "Na złe noce",
+      "titleEn": "For bad nights",
+      "giver": "a4-zona-bartka",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "Bartek's wife asks the stranger to buy what the old keeper carried on bad nights: iron and amber (in her own words, or retelling the widow's memory, or Gertruda's advice, per run). The stranger haggles an iron gaff from the old fisherman and an amber charm „for memory” from the amber seller, and brings them to Bartek on the beach: he knows the stranger's face but no longer the word for it.",
+      "requires": {
+        "quests": [
+          "a4-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "fear",
+          "kind": "listen",
+          "npc": "a4-zona-bartka",
+          "lines": [
+            {
+              "id": "a4-q7-01",
+              "voice": "woman",
+              "text": "Mój Bartek zapomina słowa. Wczoraj nie umiał powiedzieć „sieć”. Dziś rano długo na mnie patrzył, zanim powiedział „dzień dobry”.",
+              "en": "My Bartek is forgetting words. Yesterday he couldn't say „net”. This morning he looked at me a long time before he said „good morning”.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q7-02",
+              "voice": "woman",
+              "text": "Latarnik, świeć Panie nad jego duszą, nosił na złe noce żelazo i bursztyn. Mówił, że żelazo odpędza to, co przychodzi z wody, a bursztyn pomaga pamiętać.",
+              "en": "The keeper, God rest his soul, carried iron and amber on bad nights. He said iron drives off what comes from the water, and amber helps you remember.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q7-03",
+              "voice": "woman",
+              "text": "Kup dla Bartka jedno i drugie. Ja nie umiem się targować, a on już nie umie liczyć.",
+              "en": "Buy both for Bartek. I can't haggle, and he can't count any more.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "zapomina",
+              "base": "zapominać / zapomnieć",
+              "english": "to forget"
+            },
+            {
+              "form": "świeć Panie nad jego duszą",
+              "base": "świeć Panie nad jego duszą",
+              "english": "God rest his soul"
+            },
+            {
+              "form": "odpędza",
+              "base": "odpędzać / odpędzić",
+              "english": "to drive away"
+            },
+            {
+              "form": "targować się",
+              "base": "targować się",
+              "english": "to haggle"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q7-qa",
+              "lang": "pl",
+              "prompt": "Co dzieje się z Bartkiem?",
+              "answers": [
+                "Zapomina zwykłe słowa.",
+                "Zapomniał imienia żony.",
+                "Nie chce już wypływać.",
+                "Stracił łódź w sztormie."
+              ],
+              "explanation": "„Mój Bartek zapomina słowa.”",
+              "keyPhrase": "Mój Bartek zapomina słowa"
+            },
+            {
+              "id": "a4-q7-qb",
+              "lang": "pl",
+              "prompt": "Do czego, według latarnika, służy bursztyn?",
+              "answers": [
+                "Pomaga pamiętać.",
+                "Odpędza to, co przychodzi z wody.",
+                "Daje światło w nocy.",
+                "Przynosi szczęście w połowie."
+              ],
+              "explanation": "Iron drives off what comes from the water; „bursztyn pomaga pamiętać”.",
+              "keyPhrase": "bursztyn pomaga pamiętać"
+            },
+            {
+              "id": "a4-q7-qc",
+              "lang": "pl",
+              "prompt": "O co prosi żona Bartka?",
+              "answers": [
+                "Żeby kupić dla Bartka żelazo i bursztyn.",
+                "Żeby nauczyć Bartka liczyć.",
+                "Żeby porozmawiać z wdową.",
+                "Żeby zabrać Bartka do Mewina."
+              ],
+              "explanation": "„Kup dla Bartka jedno i drugie.”",
+              "keyPhrase": "Kup dla Bartka jedno i drugie"
+            }
+          ],
+          "pass": 2,
+          "variants": [
+            {
+              "lines": [
+                {
+                  "id": "a4-q7-01-v1",
+                  "voice": "woman",
+                  "text": "Byłam wczoraj u wdowy po latarniku. Opowiadała, że jej mąż na złe noce brał ze sobą żelazny pręt i bursztyn.",
+                  "en": "Yesterday I went to see the keeper's widow. She told me her husband took an iron bar and amber with him on bad nights.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q7-02-v1",
+                  "voice": "woman",
+                  "text": "Mówiła, że żelazo trzymał w ręku, a bursztyn przy sercu. I że tamtej nocy miał jedno i drugie, a i tak nie wrócił.",
+                  "en": "She said he held the iron in his hand and the amber by his heart. And that on that night he had both, and still didn't come back.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q7-03-v1",
+                  "voice": "woman",
+                  "text": "Kup dla mojego Bartka żelazo i bursztyn. Może jemu pomogą bardziej.",
+                  "en": "Buy my Bartek iron and amber. Maybe they'll help him more.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "wdowy",
+                  "base": "wdowa",
+                  "english": "widow"
+                },
+                {
+                  "form": "pręt",
+                  "base": "pręt",
+                  "english": "bar, rod"
+                },
+                {
+                  "form": "przy sercu",
+                  "base": "przy sercu",
+                  "english": "by the heart"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a4-q7-qa-v1",
+                  "lang": "pl",
+                  "prompt": "Od kogo żona Bartka słyszała o żelazie i bursztynie?",
+                  "answers": [
+                    "Od wdowy po latarniku.",
+                    "Od starej Gertrudy.",
+                    "Od samego latarnika.",
+                    "Od kapitana portu."
+                  ],
+                  "explanation": "Reported speech: „Byłam u wdowy… Opowiadała, że…”.",
+                  "keyPhrase": "Byłam wczoraj u wdowy po latarniku"
+                },
+                {
+                  "id": "a4-q7-qb-v1",
+                  "lang": "pl",
+                  "prompt": "Gdzie latarnik trzymał bursztyn?",
+                  "answers": [
+                    "Przy sercu.",
+                    "W ręku.",
+                    "W kieszeni.",
+                    "Na galerii."
+                  ],
+                  "explanation": "„Żelazo trzymał w ręku, a bursztyn przy sercu.”",
+                  "keyPhrase": "bursztyn przy sercu"
+                },
+                {
+                  "id": "a4-q7-qc-v1",
+                  "lang": "pl",
+                  "prompt": "O co prosi kobieta?",
+                  "answers": [
+                    "Żeby kupić Bartkowi żelazo i bursztyn.",
+                    "Żeby odwiedzić wdowę.",
+                    "Żeby zapalić latarnię.",
+                    "Żeby zostawić Bartka w spokoju."
+                  ],
+                  "explanation": "„Kup dla mojego Bartka żelazo i bursztyn.”",
+                  "keyPhrase": "Kup dla mojego Bartka żelazo i bursztyn"
+                }
+              ],
+              "_note": "The widow's memory, retold. Matches Round 5 (the heart was on his neck) and bank C (the iron bar in his hand)."
+            },
+            {
+              "lines": [
+                {
+                  "id": "a4-q7-01-v2",
+                  "voice": "woman",
+                  "text": "Stara Gertruda mówi, że na zapominanie są dwa lekarstwa: żelazo i bursztyn.",
+                  "en": "Old Gertruda says there are two remedies for forgetting: iron and amber.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q7-02-v2",
+                  "voice": "woman",
+                  "text": "Kazała, żeby Bartek nosił żelazo przy pasie, a bursztyn na szyi, i żeby nikt w domu nie gwizdał po zmroku.",
+                  "en": "She told me Bartek should carry iron at his belt and amber round his neck, and that nobody in the house should whistle after dark.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q7-03-v2",
+                  "voice": "woman",
+                  "text": "Kup mu jedno i drugie. Sama bym poszła, ale nie mogę go zostawić samego.",
+                  "en": "Buy him both. I'd go myself, but I can't leave him alone.",
+                  "reviewed": false
+                }
+              ],
+              "glossary": [
+                {
+                  "form": "zapominanie",
+                  "base": "zapominanie",
+                  "english": "forgetting"
+                },
+                {
+                  "form": "lekarstwa",
+                  "base": "lekarstwo",
+                  "english": "remedy, medicine"
+                },
+                {
+                  "form": "pasie",
+                  "base": "pas",
+                  "english": "belt"
+                },
+                {
+                  "form": "gwizdał",
+                  "base": "gwizdać",
+                  "english": "to whistle"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "a4-q7-qa-v2",
+                  "lang": "pl",
+                  "prompt": "Co według Gertrudy pomaga na zapominanie?",
+                  "answers": [
+                    "Żelazo i bursztyn.",
+                    "Ogień i sól.",
+                    "Wędzony węgorz.",
+                    "Modlitwa w kościele."
+                  ],
+                  "explanation": "„Na zapominanie są dwa lekarstwa: żelazo i bursztyn.”",
+                  "keyPhrase": "żelazo i bursztyn"
+                },
+                {
+                  "id": "a4-q7-qb-v2",
+                  "lang": "pl",
+                  "prompt": "Gdzie Bartek ma nosić bursztyn?",
+                  "answers": [
+                    "Na szyi.",
+                    "Przy pasie.",
+                    "W kieszeni.",
+                    "W łodzi."
+                  ],
+                  "explanation": "„Żelazo przy pasie, a bursztyn na szyi.”",
+                  "keyPhrase": "bursztyn na szyi"
+                },
+                {
+                  "id": "a4-q7-qc-v2",
+                  "lang": "pl",
+                  "prompt": "Dlaczego żona sama nie pójdzie po te rzeczy?",
+                  "answers": [
+                    "Bo nie może zostawić Bartka samego.",
+                    "Bo nie umie się targować.",
+                    "Bo boi się Gertrudy.",
+                    "Bo nie ma pieniędzy."
+                  ],
+                  "explanation": "„Nie mogę go zostawić samego.”",
+                  "keyPhrase": "nie mogę go zostawić samego"
+                }
+              ],
+              "_note": "Gertruda's advice, retold (kazała, żeby…). The whistling rule is a real sea superstition (bank C)."
+            }
+          ]
+        },
+        {
+          "id": "iron",
+          "kind": "haggle",
+          "npc": "a4-rybak",
+          "lines": [
+            {
+              "id": "a4-q7-04",
+              "voice": "old-man",
+              "text": "Żelazo dla Bartka? Dobry chłopak. Szkoda go. Ale za darmo i tak nie dam.",
+              "en": "Iron for Bartek? A good lad. It's a shame about him. But I still won't give it away.",
+              "reviewed": false
+            }
+          ],
+          "haggles": [
+            "a4-h-iron"
+          ]
+        },
+        {
+          "id": "amber",
+          "kind": "haggle",
+          "npc": "a4-bursztyniarz",
+          "lines": [
+            {
+              "id": "a4-q7-05",
+              "voice": "man",
+              "text": "Bursztyn na pamięć? Wszyscy teraz chcą bursztynu na pamięć. Cena poszła w górę.",
+              "en": "Amber for memory? Everybody wants amber for memory these days. The price has gone up.",
+              "reviewed": false
+            }
+          ],
+          "haggles": [
+            "a4-h-amber"
+          ]
+        },
+        {
+          "id": "bartek",
+          "kind": "listen",
+          "npc": "a4-bartek",
+          "lines": [
+            {
+              "id": "a4-q7-06",
+              "voice": "man",
+              "text": "To ty… Znam cię. Znam twoją… no… to, co masz z przodu głowy. Jak to się nazywa?",
+              "en": "It's you… I know you. I know your… you know… the thing at the front of your head. What's it called?",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q7-07",
+              "voice": "man",
+              "text": "Nieważne. Dziękuję ci. Za… za to, co przyniosłeś. Żelazo? Tak. Żelazo. To słowo jeszcze pamiętam.",
+              "en": "Never mind. Thank you. For… for what you brought. Iron? Yes. Iron. I still remember that word.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "z przodu",
+              "base": "z przodu",
+              "english": "at the front"
+            },
+            {
+              "form": "Nieważne",
+              "base": "nieważne",
+              "english": "never mind"
+            },
+            {
+              "form": "Żelazo",
+              "base": "żelazo",
+              "english": "iron"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q7-qd",
+              "lang": "pl",
+              "prompt": "Czego Bartek nie umie nazwać?",
+              "answers": [
+                "Twarzy.",
+                "Żelaza.",
+                "Morza.",
+                "Swojego imienia."
+              ],
+              "explanation": "„To, co masz z przodu głowy”: he has lost the word for a face.",
+              "keyPhrase": "to, co masz z przodu głowy"
+            },
+            {
+              "id": "a4-q7-qe",
+              "lang": "pl",
+              "prompt": "Jakie słowo Bartek jeszcze pamięta?",
+              "answers": [
+                "Żelazo.",
+                "Bursztyn.",
+                "Twarz.",
+                "Sieć."
+              ],
+              "explanation": "„Żelazo. To słowo jeszcze pamiętam.”",
+              "keyPhrase": "To słowo jeszcze pamiętam"
+            }
+          ],
+          "pass": 1
+        }
+      ],
+      "rewards": {
+        "money": 18,
+        "xp": 75
+      },
+      "onComplete": {
+        "setFlags": [
+          "a4-bartek-helped"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "3 variants (the fear step: her own fear, the widow's memory, Gertruda's advice). The haggles buy bosak (a4-h-iron) and bursztynowy-amulet (a4-h-amber); the player keeps both. The brief's giver was the widow or Bartek's wife; I chose the wife (a4-q1 is enough to start it), and the widow appears through variant 1. The final step: the forgetting has reached faces."
+    }
+  ]
+}

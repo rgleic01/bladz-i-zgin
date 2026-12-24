@@ -1,0 +1,1082 @@
+{
+  "_notes": [
+    "Area 4 NPCs (Round 6), on maps port and wybrzeze. Tiles from the brief's places table are in each _note (all checked walkable); Claude Code adds the map objects. Sprites are placeholders from Humanoid0 (some reuse Area 3 frames).",
+    "a4-kupiec-portowy is the port shop (shop lines; Claude Code adds the stock) and the seller in a4-h-lantern. a4-skarbnik is the skarbiec branch (bank.open). a4-bursztyniarz and a4-rybak sell in a4-h-amber and a4-h-iron.",
+    "Klaus Wendt has positions: in the tavern at (38, 6) while the player reads his log (a4-q3). Everyone else stands at one tile.",
+    "The Lübeck merchant's broken Polish is in his own lines only, each flagged. Sroka has no Area 4 NPC: her quest lines use a3-sroka as the named speaker of `at` steps.",
+    "Ambient lines with when join the rotation after a quest or on a flag (a4-q2/q3/q4/q7 done; a4-agnieszka-trusted / -tricked; a4-keeper-hired). The relic's Marta, widow and ghost live in relic.json.",
+    "Quay and tavern ambient lines carry pace fast where they're quick talk; officials don't."
+  ],
+  "voices": {
+    "old-man": "elderly male, slow, tired (Benedykt, the hamlet's elder)",
+    "old-woman": "elderly female, dry, knowing (a drowned voice in the pots)",
+    "man": "adult male, brisk (Leon the watchman; Jan, if his voice is freed)",
+    "man-deep": "adult male, deep, warm (Ignacy, keeper of the boardwalk)",
+    "man-gruff": "adult male, rough, short sentences",
+    "guard": "young male, nervous but firm (Teodor, the night watchman)",
+    "woman": "adult female (Łucja; the drowned girl Zuzanna)",
+    "child": "child (Tadek; the drowned children in the last pot)",
+    "creature": "whispering, unnatural (mist voice)",
+    "crier": "town crier, loud and declaiming (Area 3 herold)",
+    "sroka": "young female, quick, sharp street speech (Sroka, Area 3 on)"
+  },
+  "npcs": [
+    {
+      "id": "a4-herold",
+      "name": "Herold",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 104
+      },
+      "voice": "crier",
+      "map": "port",
+      "role": "The port's crier on the square. Gives a4-q1 (the port's news).",
+      "_note": "Stands at port (26, 15) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-herold-amb-01",
+          "voice": "crier",
+          "text": "Słuchajcie, słuchajcie! Za dwa tygodnie święty Marcin! Kto obcy, niech się spieszy!",
+          "en": "Hear ye, hear ye! In two weeks it's St Martin's! Strangers, make haste!",
+          "reviewed": false
+        },
+        {
+          "id": "a4-herold-amb-02",
+          "voice": "crier",
+          "text": "Słuchajcie! Po zmroku na nabrzeżu nie wolno gwizdać. Tak prosili rybacy i tak będzie.",
+          "en": "Hear ye! After dark there's no whistling on the quay. The fishermen asked for it, and so it shall be.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-herold-amb-03",
+          "voice": "crier",
+          "text": "Słuchajcie! Na wydmach co noc chodzi straż. Kto spotka strażnika, ma powiedzieć, kim jest!",
+          "en": "Hear ye! A watch walks the dunes every night. Whoever meets a watchman must say who he is!",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q1",
+            "status": "active",
+            "step": "crier"
+          },
+          "continueQuest": "a4-q1"
+        }
+      ],
+      "glossary": [
+        {
+          "form": "gwizdać",
+          "base": "gwizdać",
+          "english": "to whistle"
+        },
+        {
+          "form": "wydmach",
+          "base": "wydma",
+          "english": "dune"
+        }
+      ]
+    },
+    {
+      "id": "a4-pisarz",
+      "name": "Bertold, pisarz kantoru",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 72
+      },
+      "voice": "man",
+      "map": "port",
+      "role": "Bertold, the counting house's scribe: slow, formal, all Pan/Pani. Gives a4-q2. Keeps copies of everything; the only one allowed to count the jars.",
+      "_note": "Stands at port (6, 5) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-pisarz-amb-01",
+          "voice": "man",
+          "text": "Proszę wybaczyć, mam dużo pracy. Kupcy z Lubeki chcą mieć wszystko na wczoraj.",
+          "en": "Please forgive me, I have a great deal of work. The Lübeck merchants want everything done yesterday.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-pisarz-amb-02",
+          "voice": "man",
+          "text": "W porcie każdy coś opowiada. Ja wolę to, co zapisane.",
+          "en": "In the port everyone tells some story. I prefer what is written down.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-pisarz-amb-03",
+          "voice": "man",
+          "text": "Dzień dobry panu. Pamiętam, pan słucha dokładnie. To się ceni.",
+          "en": "Good day to you, sir. I remember: you listen carefully. That is valued.",
+          "reviewed": false,
+          "when": {
+            "quest": "a4-q2",
+            "status": "done"
+          }
+        },
+        {
+          "id": "a4-pisarz-amb-04",
+          "voice": "man",
+          "text": "Agnieszka mówi, że wczoraj ktoś był w archiwum. Pan może coś wie? Nie? Tak właśnie myślałem.",
+          "en": "Agnieszka says someone was in the archive yesterday. Do you perhaps know something? No? Just as I thought.",
+          "_note": "After the trick in a4-q5: he suspects, says nothing more.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-agnieszka-tricked"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q2",
+            "status": "active",
+            "step": "meet"
+          },
+          "continueQuest": "a4-q2"
+        },
+        {
+          "when": {
+            "quest": "a4-q2",
+            "status": "active",
+            "step": "errand"
+          },
+          "continueQuest": "a4-q2"
+        },
+        {
+          "when": {
+            "quest": "a4-q2",
+            "status": "active",
+            "step": "report"
+          },
+          "continueQuest": "a4-q2"
+        }
+      ],
+      "glossary": [
+        {
+          "form": "Proszę wybaczyć",
+          "base": "wybaczać / wybaczyć",
+          "english": "please forgive me"
+        },
+        {
+          "form": "zapisane",
+          "base": "zapisany (zapisać)",
+          "english": "written down"
+        }
+      ]
+    },
+    {
+      "id": "a4-sluzaca",
+      "name": "Agnieszka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 100
+      },
+      "voice": "woman",
+      "map": "port",
+      "role": "Agnieszka, Bertold's servant („panie pisarzu”; he calls her ty). Keeps his archive rule. Gives a4-q5.",
+      "_note": "Stands at port (5, 6) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-sluzaca-amb-01",
+          "voice": "woman",
+          "text": "Pan pisarz pisze od rana do nocy. Ja tylko przynoszę atrament.",
+          "en": "The master scribe writes from morning till night. I just bring the ink.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-sluzaca-amb-02",
+          "voice": "woman",
+          "text": "Proszę niczego nie dotykać. Pan pisarz wie, gdzie co leży.",
+          "en": "Please don't touch anything. The master scribe knows where everything is.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-sluzaca-amb-03",
+          "voice": "woman",
+          "text": "Nikomu nie powiedziałam. I nie powiem.",
+          "en": "I haven't told anyone. And I won't.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-agnieszka-trusted"
+          }
+        },
+        {
+          "id": "a4-sluzaca-amb-04",
+          "voice": "woman",
+          "text": "Ta pani, co była z panem… Gadała i gadała. Dopiero potem zobaczyłam, że drzwi do archiwum są uchylone.",
+          "en": "That lady who was with you… She talked and talked. Only afterwards did I see the archive door was ajar.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-agnieszka-tricked"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q2",
+            "status": "active",
+            "step": "servant"
+          },
+          "continueQuest": "a4-q2"
+        },
+        {
+          "when": {
+            "quest": "a4-q5",
+            "status": "active",
+            "step": "out"
+          },
+          "continueQuest": "a4-q5"
+        },
+        {
+          "when": {
+            "quest": "a4-q5",
+            "status": "active",
+            "step": "choice"
+          },
+          "continueQuest": "a4-q5"
+        }
+      ],
+      "glossary": [
+        {
+          "form": "atrament",
+          "base": "atrament",
+          "english": "ink"
+        },
+        {
+          "form": "uchylone",
+          "base": "uchylony",
+          "english": "ajar"
+        }
+      ]
+    },
+    {
+      "id": "a4-starszy-kantoru",
+      "name": "Starszy kantoru",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 82
+      },
+      "voice": "man-deep",
+      "map": "port",
+      "role": "The head of the counting house (starszy kantoru). Not „the elders” of the main story. He signs; Bertold counts.",
+      "_note": "Stands at port (8, 4) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-starszy-kantoru-amb-01",
+          "voice": "man-deep",
+          "text": "Kantor płaci, kantor wymaga. Tak było zawsze.",
+          "en": "The counting house pays, the counting house demands. It was always so.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-starszy-kantoru-amb-02",
+          "voice": "man-deep",
+          "text": "Słoje? Nie pytaj o słoje, przybyszu. Słoje to nie twoja sprawa.",
+          "en": "Jars? Don't ask about the jars, stranger. Jars are none of your business.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-starszy-kantoru-amb-03",
+          "voice": "man-deep",
+          "text": "Pisarz liczy, ja podpisuję. Tak było za starego Hinricha i tak jest teraz.",
+          "en": "The scribe counts, I sign. So it was in old Hinrich's day, and so it is now.",
+          "reviewed": false
+        }
+      ],
+      "states": [],
+      "glossary": [
+        {
+          "form": "wymaga",
+          "base": "wymagać",
+          "english": "to demand, require"
+        },
+        {
+          "form": "podpisuję",
+          "base": "podpisywać / podpisać",
+          "english": "to sign"
+        }
+      ]
+    },
+    {
+      "id": "a4-kupiec-lubecki",
+      "name": "Kupiec z Lubeki",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 96
+      },
+      "voice": "man-deep",
+      "map": "port",
+      "role": "The Lübeck merchant in the kantor: broken Polish (deliberate; flagged in each line's _note). In a hurry: St Martin's and double mooring.",
+      "_note": "Stands at port (9, 6) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-kupiec-lubecki-amb-01",
+          "voice": "man-deep",
+          "text": "Ja czekam już dwa tygodnie. Pisarz nie liczy, statek nie płynie. To nie jest dobry interes.",
+          "en": "I wait already two weeks. The scribe does not count, the ship does not sail. This is not good business.",
+          "_note": "Broken Polish on purpose („Ja czekam już…”, word order).",
+          "reviewed": false
+        },
+        {
+          "id": "a4-kupiec-lubecki-amb-02",
+          "voice": "man-deep",
+          "text": "Ja mam w moja księga czterdzieści słojów. On ma trzydzieści dwa. Gdzie jest reszta, ja pytam?",
+          "en": "I have in my ledger forty jars. He has thirty-two. Where is the rest, I ask?",
+          "_note": "Broken Polish on purpose („w moja księga”).",
+          "reviewed": false
+        },
+        {
+          "id": "a4-kupiec-lubecki-amb-03",
+          "voice": "man-deep",
+          "text": "Po święty Marcin ja płacę podwójnie. Ja nie chcę płacić podwójnie!",
+          "en": "After St Martin I pay double. I don't want to pay double!",
+          "_note": "Broken Polish on purpose („Po święty Marcin” for „Po świętym Marcinie”).",
+          "reviewed": false
+        }
+      ],
+      "states": []
+    },
+    {
+      "id": "a4-celnik",
+      "name": "Celnik",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 33
+      },
+      "voice": "man-gruff",
+      "map": "port",
+      "role": "The customs officer: the bought evening one. Answers Bertold's letter in a4-q2 with an alibi nobody asked for.",
+      "_note": "Stands at port (18, 5) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-celnik-amb-01",
+          "voice": "man-gruff",
+          "text": "Cło płaci się za dnia. W nocy… w nocy to ja śpię.",
+          "en": "Duty is paid by day. At night… at night I sleep.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-celnik-amb-02",
+          "voice": "man-gruff",
+          "text": "Czego się gapisz? Masz towar, to płać. Nie masz, to idź.",
+          "en": "What are you staring at? Got goods, pay. Haven't, go.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-celnik-amb-03",
+          "voice": "man-gruff",
+          "text": "Przekazałeś panu pisarzowi? Dobrze. I nic więcej od siebie nie dodawaj.",
+          "en": "Did you pass it on to the master scribe? Good. And don't add anything of your own.",
+          "reviewed": false,
+          "when": {
+            "quest": "a4-q2",
+            "status": "done"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q2",
+            "status": "active",
+            "step": "officer"
+          },
+          "continueQuest": "a4-q2"
+        }
+      ]
+    },
+    {
+      "id": "a4-kapitan-portu",
+      "name": "Kapitan portu",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 130
+      },
+      "voice": "guard",
+      "map": "port",
+      "role": "The harbour master: not the counting house's man. Keeps the tower key and five nights' oil. Gives a4-q3 and the side quest a4-q6 (the new keeper).",
+      "_note": "Stands at port (27, 5) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-kapitan-portu-amb-01",
+          "voice": "guard",
+          "text": "Port to nie kantor. Tu rządzę ja.",
+          "en": "The port is not the counting house. Here I'm in charge.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-kapitan-portu-amb-02",
+          "voice": "guard",
+          "text": "Klucz do latarni mam przy sobie. I tak zostanie, dopóki nie znajdę latarnika.",
+          "en": "I keep the lighthouse key on me. And so it stays, until I find a keeper.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-kapitan-portu-amb-03",
+          "voice": "guard",
+          "text": "Pamięta pan? Dwa dzbany na noc. I drzwi na dole zamykać od środka.",
+          "en": "Remember? Two jugs a night. And lock the door at the bottom from the inside.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-keeper-hired"
+          }
+        },
+        {
+          "id": "a4-kapitan-portu-amb-04",
+          "voice": "guard",
+          "text": "Kantorowi już nie wierzę. Panu jeszcze tak.",
+          "en": "I no longer believe the counting house. You, I still do.",
+          "reviewed": false,
+          "when": {
+            "quest": "a4-q3",
+            "status": "done"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q6",
+            "status": "available"
+          },
+          "startQuest": "a4-q6"
+        },
+        {
+          "when": {
+            "quest": "a4-q3",
+            "status": "active",
+            "step": "ask"
+          },
+          "continueQuest": "a4-q3"
+        },
+        {
+          "when": {
+            "quest": "a4-q3",
+            "status": "active",
+            "step": "back"
+          },
+          "continueQuest": "a4-q3"
+        },
+        {
+          "when": {
+            "quest": "a4-q6",
+            "status": "active",
+            "step": "terms"
+          },
+          "continueQuest": "a4-q6"
+        },
+        {
+          "when": {
+            "quest": "a4-q6",
+            "status": "active",
+            "step": "back"
+          },
+          "continueQuest": "a4-q6"
+        }
+      ],
+      "glossary": [
+        {
+          "form": "rządzę",
+          "base": "rządzić",
+          "english": "to rule, be in charge"
+        },
+        {
+          "form": "klucz",
+          "base": "klucz",
+          "english": "key"
+        }
+      ]
+    },
+    {
+      "id": "a4-karczmarz",
+      "name": "Karczmarz",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 4
+      },
+      "voice": "man-gruff",
+      "map": "port",
+      "role": "The innkeeper who „never hears anything”, which is why he's still alive. Gives a4-q4.",
+      "_note": "Stands at port (37, 4) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-karczmarz-amb-01",
+          "voice": "man-gruff",
+          "text": "Piwo po groszu, zupa rybna po dwa. Reszta mnie nie obchodzi.",
+          "en": "Beer a grosz, fish soup two. The rest doesn't concern me.",
+          "pace": "fast",
+          "reviewed": false
+        },
+        {
+          "id": "a4-karczmarz-amb-02",
+          "voice": "man-gruff",
+          "text": "Ja nic nie słyszę, przybyszu. Dlatego jeszcze żyję.",
+          "en": "I don't hear anything, stranger. That's why I'm still alive.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-karczmarz-amb-03",
+          "voice": "man-gruff",
+          "text": "Marynarze z Lubeki znowu się pobili. Wylałem na nich wiadro wody i spokój.",
+          "en": "The Lübeck sailors were fighting again. I poured a bucket of water over them, and that was that.",
+          "pace": "fast",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q4",
+            "status": "active",
+            "step": "keeper"
+          },
+          "continueQuest": "a4-q4"
+        }
+      ],
+      "glossary": [
+        {
+          "form": "obchodzi",
+          "base": "obchodzić",
+          "english": "to concern"
+        },
+        {
+          "form": "pobili",
+          "base": "bić się / pobić się",
+          "english": "to fight"
+        }
+      ]
+    },
+    {
+      "id": "a4-szczupak",
+      "name": "Szczupak",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 96
+      },
+      "voice": "man-gruff",
+      "map": "port",
+      "role": "Szczupak, the smuggler (wanted on the board, yet drinking in the tavern: the port looks away). Plans the run in a4-q4.",
+      "_note": "Stands at port (41, 4) by the tavern's long table (checked walkable). Wanted on the board (a4-r-notice-04), but nobody arrests him: the bought officer. Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-szczupak-amb-01",
+          "voice": "man-gruff",
+          "text": "Czego? Nie znamy się. I lepiej, żeby tak zostało.",
+          "en": "What? We don't know each other. And better it stays that way.",
+          "pace": "fast",
+          "reviewed": false
+        },
+        {
+          "id": "a4-szczupak-amb-02",
+          "voice": "man-gruff",
+          "text": "Ty byłeś na wydmach. Uważaj, przybyszu. Wydmy są długie, a noc ciemna.",
+          "en": "You were on the dunes. Careful, stranger. The dunes are long and the night is dark.",
+          "reviewed": false,
+          "when": {
+            "quest": "a4-q4",
+            "status": "done"
+          }
+        }
+      ],
+      "states": []
+    },
+    {
+      "id": "a4-rudy",
+      "name": "Rudy",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 99
+      },
+      "voice": "man",
+      "map": "port",
+      "role": "Rudy, Szczupak's man. Carries, doesn't think.",
+      "_note": "Stands at port (42, 4) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-rudy-amb-01",
+          "voice": "man",
+          "text": "Szczupak płaci. Ja tylko noszę.",
+          "en": "Szczupak pays. I just carry.",
+          "pace": "fast",
+          "reviewed": false
+        },
+        {
+          "id": "a4-rudy-amb-02",
+          "voice": "man",
+          "text": "Nie patrz tak. Rudy jestem, bo rudy, a nie dlatego, że coś ukradłem.",
+          "en": "Don't look at me like that. I'm Rudy because I'm red-haired, not because I stole something.",
+          "_note": "A pun: rudy means red-haired.",
+          "reviewed": false
+        }
+      ],
+      "states": []
+    },
+    {
+      "id": "a4-wendt",
+      "name": "Klaus Wendt",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 138
+      },
+      "voice": "man-deep",
+      "map": "port",
+      "role": "Klaus Wendt, skipper of the „Święta Gertruda”: correct Polish. Has the counting house's permission to sail at night; the harbour master refuses. Hires men who can keep quiet.",
+      "_note": "Stands on the quay by the third pier, port (35, 23). While the player reads his log (a4-q3 steps log and back) he sits in the tavern at (38, 6) (positions; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-wendt-amb-01",
+          "voice": "man-deep",
+          "text": "Szukam dwóch ludzi, którzy umieją milczeć. Ty chyba za dużo pytasz.",
+          "en": "I'm looking for two men who can keep quiet. You ask too much, I think.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-wendt-amb-02",
+          "voice": "man-deep",
+          "text": "Przed świętym Marcinem muszę być na północy. Z latarnią czy bez.",
+          "en": "I must be in the north before St Martin's. With the lighthouse or without.",
+          "reviewed": false
+        }
+      ],
+      "states": [],
+      "positions": [
+        {
+          "map": "port",
+          "x": 38,
+          "y": 6,
+          "when": {
+            "quest": "a4-q3",
+            "status": "active",
+            "step": "log"
+          }
+        },
+        {
+          "map": "port",
+          "x": 38,
+          "y": 6,
+          "when": {
+            "quest": "a4-q3",
+            "status": "active",
+            "step": "back"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4-kupiec-portowy",
+      "name": "Kupiec portowy",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 96
+      },
+      "voice": "man-gruff",
+      "map": "port",
+      "role": "The ship chandler on the quay: the port shop (Claude Code adds the stock) and the seller in a4-h-lantern (a4-q6).",
+      "_note": "Stands at port (12, 23) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-kupiec-portowy-amb-01",
+          "voice": "man-gruff",
+          "text": "Liny, smoła, latarnie. Wszystko, czego trzeba na morzu.",
+          "en": "Rope, tar, lanterns. Everything you need at sea.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-kupiec-portowy-amb-02",
+          "voice": "man-gruff",
+          "text": "Latarnia na cyplu nie świeci, a ludzie kupują lampy jak szaleni.",
+          "en": "The light on the spit is dark, and people are buying lamps like mad.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q6",
+            "status": "active",
+            "step": "lantern"
+          },
+          "continueQuest": "a4-q6"
+        }
+      ],
+      "shop": {
+        "_note": "Lines for the shop UI, played on the matching event.",
+        "open": {
+          "id": "a4-kupiec-portowy-shop-open",
+          "voice": "man-gruff",
+          "text": "Czego potrzebujesz? Liny, smoła, latarnie, coś na złe noce. W porcie wszystko jest droższe.",
+          "en": "What do you need? Rope, tar, lanterns, something for bad nights. In the port everything costs more.",
+          "reviewed": false
+        },
+        "buy": {
+          "id": "a4-kupiec-portowy-shop-buy",
+          "voice": "man-gruff",
+          "text": "Dobry wybór. Na morzu się przyda.",
+          "en": "Good choice. It'll come in handy at sea.",
+          "reviewed": false
+        },
+        "sell": {
+          "id": "a4-kupiec-portowy-shop-sell",
+          "voice": "man-gruff",
+          "text": "Hm. Dam ci tyle, ile jest warte. W porcie, nie w Lubece.",
+          "en": "Hm. I'll give you what it's worth. Here in the port, not in Lübeck.",
+          "reviewed": false
+        },
+        "cantAfford": {
+          "id": "a4-kupiec-portowy-shop-poor",
+          "voice": "man-gruff",
+          "text": "Na to cię nie stać. Wróć, jak sakiewka będzie cięższa.",
+          "en": "You can't afford that. Come back when your purse is heavier.",
+          "reviewed": false
+        },
+        "leave": {
+          "id": "a4-kupiec-portowy-shop-bye",
+          "voice": "man-gruff",
+          "text": "Wracaj, kiedy chcesz. Tylko nie gwiżdż na nabrzeżu.",
+          "en": "Come back whenever you like. Just don't whistle on the quay.",
+          "reviewed": false
+        }
+      }
+    },
+    {
+      "id": "a4-bursztyniarz",
+      "name": "Bursztyniarz",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 101
+      },
+      "voice": "man",
+      "map": "port",
+      "role": "The amber seller on the quay street: the seller in a4-h-amber (a4-q7). Greets Sroka by name in a4-q1.",
+      "_note": "Stands at port (24, 21) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-bursztyniarz-amb-01",
+          "voice": "man",
+          "text": "Bursztyn polerowany! Na szyję, na pamięć, na złe noce!",
+          "en": "Polished amber! For the neck, for memory, for bad nights!",
+          "pace": "fast",
+          "reviewed": false
+        },
+        {
+          "id": "a4-bursztyniarz-amb-02",
+          "voice": "man",
+          "text": "Sroka? Pewnie, że ją znam. Wszyscy ją tu znają. Tylko nikt nie pamięta skąd.",
+          "en": "Sroka? Of course I know her. Everyone here knows her. Only nobody remembers where from.",
+          "_note": "A small hint for Round 7; nothing more.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q7",
+            "status": "active",
+            "step": "amber"
+          },
+          "continueQuest": "a4-q7"
+        }
+      ]
+    },
+    {
+      "id": "a4-skarbnik",
+      "name": "Skarbnik",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 99
+      },
+      "voice": "old-man",
+      "map": "port",
+      "role": "The skarbiec branch in the houses: the same skarbiec as the village and Kruczyn, reworded for the port.",
+      "_note": "Stands at port (37, 16) in the houses (checked walkable). Same sprite as Area 3's skarbnik on purpose (a colleague).",
+      "ambient": [
+        {
+          "id": "a4-skarbnik-amb-01",
+          "voice": "old-man",
+          "text": "Ta sama skrzynia co w Kruczynie, tylko pachnie solą. Grosze są bezpieczne.",
+          "en": "The same strongbox as in Kruczyn, only it smells of salt. The grosze are safe.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-skarbnik-amb-02",
+          "voice": "old-man",
+          "text": "Morze bierze wszystko. Tej skrzyni nie weźmie.",
+          "en": "The sea takes everything. It won't take this strongbox.",
+          "reviewed": false
+        }
+      ],
+      "states": [],
+      "bank": {
+        "_note": "Spoken when the skarbiec panel opens.",
+        "open": {
+          "id": "a4-skarbnik-bank-open",
+          "voice": "old-man",
+          "text": "Przynosisz czy zabierasz? Co zostawisz w tej skrzyni, tego nie zabierze ani morze, ani przemytnik.",
+          "en": "Are you bringing or taking? What you leave in this strongbox, neither the sea nor a smuggler will take.",
+          "_note": "Echoes Area 3's skarbnik („ani złodziej, ani strażnik”).",
+          "reviewed": false
+        }
+      }
+    },
+    {
+      "id": "a4-gertruda",
+      "name": "Gertruda",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 98
+      },
+      "voice": "old-woman",
+      "map": "wybrzeze",
+      "role": "Gertruda in her smokehouse: alder and juniper, never pine; a kopa for ten; pretends not to see the barrels left at her door at night.",
+      "_note": "Stands at wybrzeze (25, 5) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-gertruda-amb-01",
+          "voice": "old-woman",
+          "text": "Olcha i trochę jałowca. Nigdy sosna, bo ryba gorzka jak smoła.",
+          "en": "Alder and a little juniper. Never pine, or the fish is as bitter as tar.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-gertruda-amb-02",
+          "voice": "old-woman",
+          "text": "W nocy pod moimi drzwiami stają różne beczki. Ja nie pytam.",
+          "en": "At night all sorts of barrels turn up at my door. I don't ask.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-gertruda-amb-03",
+          "voice": "old-woman",
+          "text": "Kopa śledzi dziesięć groszy. Dwie kopy osiemnaście. Taniej nie będzie.",
+          "en": "A kopa of herring, ten grosze. Two kopy, eighteen. It won't get cheaper.",
+          "reviewed": false
+        }
+      ],
+      "states": [],
+      "glossary": [
+        {
+          "form": "olcha",
+          "base": "olcha",
+          "english": "alder"
+        },
+        {
+          "form": "jałowca",
+          "base": "jałowiec",
+          "english": "juniper"
+        },
+        {
+          "form": "Kopa",
+          "base": "kopa",
+          "english": "a kopa (sixty)"
+        }
+      ]
+    },
+    {
+      "id": "a4-rybak",
+      "name": "Stary rybak",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 138
+      },
+      "voice": "old-man",
+      "map": "wybrzeze",
+      "role": "The old fisherman by the pier who sells the iron gaff in a4-h-iron (a4-q7).",
+      "_note": "Stands at wybrzeze (24, 21) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-rybak-amb-01",
+          "voice": "old-man",
+          "text": "Nigdy nie gwiżdż na morzu, synu. Wiatr nie zawsze przychodzi sam.",
+          "en": "Never whistle at sea, son. The wind doesn't always come alone.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-rybak-amb-02",
+          "voice": "old-man",
+          "text": "Mój bosak ma więcej lat niż ty. Żelazo nie zapomina.",
+          "en": "My gaff is older than you. Iron doesn't forget.",
+          "reviewed": false
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q7",
+            "status": "active",
+            "step": "iron"
+          },
+          "continueQuest": "a4-q7"
+        }
+      ]
+    },
+    {
+      "id": "a4-rybaczka",
+      "name": "Rybaczka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 101
+      },
+      "voice": "woman",
+      "map": "wybrzeze",
+      "role": "The fisherwoman who saw a boat the night the light went out and told the officer nothing (he only asked about a light). The witness in a4-q4.",
+      "_note": "Stands at wybrzeze (11, 7) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-rybaczka-amb-01",
+          "voice": "woman",
+          "text": "Mąż wypłynął rano. Czekam.",
+          "en": "My husband went out this morning. I'm waiting.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-rybaczka-amb-02",
+          "voice": "woman",
+          "text": "Ja nic nie widziałam. Nic a nic.",
+          "en": "I didn't see anything. Nothing at all.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-rybaczka-amb-03",
+          "voice": "woman",
+          "text": "Nikomu nie mów, że to ode mnie, dobrze?",
+          "en": "Don't tell anyone you had it from me, all right?",
+          "reviewed": false,
+          "when": {
+            "quest": "a4-q4",
+            "status": "done"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q4",
+            "status": "active",
+            "step": "witness"
+          },
+          "continueQuest": "a4-q4"
+        }
+      ]
+    },
+    {
+      "id": "a4-bartek",
+      "name": "Bartek",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 99
+      },
+      "voice": "man",
+      "map": "wybrzeze",
+      "role": "Bartek, a fisherman losing words: first „sieć”, then his boat, now the word for a face. The last step of a4-q7.",
+      "_note": "Stands at wybrzeze (30, 18) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-bartek-amb-01",
+          "voice": "man",
+          "text": "Łódź… Mam łódź? Chyba mam łódź.",
+          "en": "A boat… Have I got a boat? I think I've got a boat.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-bartek-amb-02",
+          "voice": "man",
+          "text": "Liczę fale. Fale się nie zmieniają. Fale pamiętam.",
+          "en": "I'm counting the waves. Waves don't change. Waves I remember.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-bartek-amb-03",
+          "voice": "man",
+          "text": "Żelazo. Bursztyn. Pamiętam. Jeszcze pamiętam.",
+          "en": "Iron. Amber. I remember. I still remember.",
+          "reviewed": false,
+          "when": {
+            "quest": "a4-q7",
+            "status": "done"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q7",
+            "status": "active",
+            "step": "bartek"
+          },
+          "continueQuest": "a4-q7"
+        }
+      ]
+    },
+    {
+      "id": "a4-zona-bartka",
+      "name": "Żona Bartka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 98
+      },
+      "voice": "woman",
+      "map": "wybrzeze",
+      "role": "Bartek's wife, by hut 3. Gives the side quest a4-q7 (iron and amber for bad nights).",
+      "_note": "Stands at wybrzeze (30, 9) (the brief's places table; checked walkable). Sprite is a placeholder.",
+      "ambient": [
+        {
+          "id": "a4-zona-bartka-amb-01",
+          "voice": "woman",
+          "text": "Bartek siedzi na plaży całymi dniami. Nie wiem, co robić.",
+          "en": "Bartek sits on the beach all day long. I don't know what to do.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-zona-bartka-amb-02",
+          "voice": "woman",
+          "text": "Zośka i Tomek mieli brać ślub, a teraz Tomek nie pamięta, kiedy się oświadczył. U nas wszyscy coś zapominają.",
+          "en": "Zośka and Tomek were going to get married, and now Tomek can't remember when he proposed. Here everyone is forgetting something.",
+          "reviewed": false
+        },
+        {
+          "id": "a4-zona-bartka-amb-03",
+          "voice": "woman",
+          "text": "Dziękuję. Bartek nosi bursztyn na szyi. Wczoraj powiedział „sieć”.",
+          "en": "Thank you. Bartek wears the amber round his neck. Yesterday he said „net”.",
+          "reviewed": false,
+          "when": {
+            "quest": "a4-q7",
+            "status": "done"
+          }
+        }
+      ],
+      "states": [
+        {
+          "when": {
+            "quest": "a4-q7",
+            "status": "available"
+          },
+          "startQuest": "a4-q7"
+        },
+        {
+          "when": {
+            "quest": "a4-q7",
+            "status": "active",
+            "step": "fear"
+          },
+          "continueQuest": "a4-q7"
+        }
+      ],
+      "glossary": [
+        {
+          "form": "całymi dniami",
+          "base": "całymi dniami",
+          "english": "all day long"
+        },
+        {
+          "form": "oświadczył się",
+          "base": "oświadczyć się",
+          "english": "to propose"
+        }
+      ]
+    }
+  ]
+}
