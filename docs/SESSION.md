@@ -47,7 +47,8 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   Weak still: peat pits are plain squares; ground is samey dark moss between landmarks; huts reuse village log/thatch.
 - [x] Deep-forest battle backdrop (visual/forest-battle, merged 2026-12-24): build_forest_battle.py, battles.forest
   (forest map + wilk + boss-leszy). Also fixed the hero's battle sword arm (Rob: it seemed to come from his chest).
-- [ ] Painted Leszy battle + map sprite (next; Rob agreed), then prolog.
+- [ ] Painted Leszy (branch visual/leszy): battle 96×96 (looks.json `battleSize`), map 44×44 rendered from the same
+  sculpture (battlers.leszy k=0.46). Boss map collision kept (placeCreature scale). Pushed, WAITING for Rob's yes. Then prolog.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

@@ -38,6 +38,8 @@ export type PaintedCharacter = {
   walk?: string;
   map?: string;
   battle?: string;
+  /** Battle frame size in texels when not 64 (bosses). */
+  battleSize?: number;
   width: number;
   height: number;
   feet?: number;

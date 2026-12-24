@@ -68,7 +68,7 @@ export class WorldEnemies {
       ? scene.physics.add.sprite(x, y, mapKey(painted!), 0).setDepth(95)
       : scene.physics.add.sprite(x, y, sheetKey(enemy.sprite.sheet), enemy.sprite.frame).setDepth(95);
     if (look?.map) {
-      placeCreature(sprite, look);
+      placeCreature(sprite, look, enemy.boss ? BOSS_SCALE : 1);
       playIdle(sprite);
     } else {
       sprite.body.setSize(12, 10).setOffset(2, 6);
@@ -79,7 +79,7 @@ export class WorldEnemies {
     if (enemy.boss) {
       // Bosses look like bosses: bigger, with a slow cold glow.
       sprite.body.setImmovable(true);
-      sprite.setScale(BOSS_SCALE);
+      if (!look?.map) sprite.setScale(BOSS_SCALE); // a painted boss is drawn big already
       const glow = sprite.preFX?.addGlow(0x9fd8ff, 2, 0, false, 0.1, 12);
       if (glow) scene.tweens.add({ targets: glow, outerStrength: 5, duration: 1400, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     }

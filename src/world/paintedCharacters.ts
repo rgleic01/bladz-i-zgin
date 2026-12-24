@@ -6,10 +6,10 @@ import { lookUrl, paintedCharacters, type PaintedCharacter } from "./looks";
  * loaded once in BootScene, with an idle animation for each map and battle sheet.
  */
 
-/** Battle frames: 64×64 texels, shown at 3× like the backdrops, feet on row 62. */
+/** Battle frames: 64×64 texels (bosses may set `battleSize`, e.g. 96), shown at 3× like the backdrops, feet 2 rows up. */
 export const BATTLE_FRAME = 64;
 export const BATTLE_SCALE = 3;
-const BATTLE_FEET = 63;
+const FEET_ABOVE_BOTTOM = 1;
 export const STRIKE_FRAME = 4;
 export const HURT_FRAME = 5;
 
@@ -25,7 +25,8 @@ function url(path: string): string {
 export function preloadPaintedCharacters(scene: Phaser.Scene): void {
   for (const [name, look] of paintedCharacters()) {
     if (look.map) scene.load.spritesheet(mapKey(name), url(look.map), { frameWidth: look.width, frameHeight: look.height });
-    if (look.battle) scene.load.spritesheet(battleKey(name), url(look.battle), { frameWidth: BATTLE_FRAME, frameHeight: BATTLE_FRAME });
+    const size = look.battleSize ?? BATTLE_FRAME;
+    if (look.battle) scene.load.spritesheet(battleKey(name), url(look.battle), { frameWidth: size, frameHeight: size });
   }
 }
 
@@ -52,20 +53,21 @@ export function playIdle(sprite: Phaser.GameObjects.Sprite): void {
 
 /**
  * A creature on the map: the 16×16 enemy's collision body (12×10 at the feet) stays where it was,
- * and the sprite's feet stay on the same row.
+ * and the sprite's feet stay on the same row. `scale` is the scale the old sprite was shown at (bosses: bigger);
+ * the painted sprite is already drawn at its size, so only the body and the feet follow it.
  */
-export function placeCreature(sprite: Phaser.Physics.Arcade.Sprite, look: PaintedCharacter): void {
-  sprite.setOrigin(0.5, (look.height - 8) / look.height);
-  (sprite.body as Phaser.Physics.Arcade.Body).setSize(12, 10).setOffset((look.width - 12) / 2, look.height - 10);
+export function placeCreature(sprite: Phaser.Physics.Arcade.Sprite, look: PaintedCharacter, scale = 1): void {
+  sprite.setOrigin(0.5, (look.height - 8 * scale) / look.height);
+  (sprite.body as Phaser.Physics.Arcade.Body).setSize(12 * scale, 10 * scale).setOffset((look.width - 12 * scale) / 2, look.height - 10 * scale);
 }
 
 /**
- * The centre of a 64×64 battle sprite whose feet stand where a 16×16 sprite at (x, y, scale) had its bottom edge,
- * or higher, at `maxFeet`.
+ * The centre of a battle sprite (`size` texels square) whose feet stand where a 16×16 sprite at (x, y, scale) had
+ * its bottom edge, or higher, at `maxFeet`.
  */
-export function battleCentre(x: number, y: number, oldScale: number, maxFeet = Infinity): { x: number; y: number } {
+export function battleCentre(x: number, y: number, oldScale: number, maxFeet = Infinity, size = BATTLE_FRAME): { x: number; y: number } {
   const ground = Math.min(y + 8 * oldScale, maxFeet);
-  return { x, y: ground - (BATTLE_FEET - BATTLE_FRAME / 2) * BATTLE_SCALE };
+  return { x, y: ground - (size / 2 - FEET_ABOVE_BOTTOM) * BATTLE_SCALE };
 }
 
 /** Holds one pose (strike or hurt) for a moment, then goes back to breathing. */

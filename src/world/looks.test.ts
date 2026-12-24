@@ -31,7 +31,8 @@ describe("painted looks", () => {
     for (const [name, look] of Object.entries(allLooks.characters)) {
       if (look.walk) expect(size(look.walk), name).toEqual([look.width * 4, look.height * 4]);
       if (look.map) expect(size(look.map), name).toEqual([look.width * 4, look.height]);
-      if (look.battle) expect(size(look.battle), name).toEqual([64 * 6, 64]);
+      const frame = look.battleSize ?? 64;
+      if (look.battle) expect(size(look.battle), name).toEqual([frame * 6, frame]);
       for (const id of look.enemies ?? []) expect(enemyIds.has(id), `${name} replaces ${id}`).toBe(true);
     }
     expect(allLooks.characters.hero.walk).toBeDefined();
