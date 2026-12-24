@@ -226,6 +226,16 @@ def roof(w, h, seed, form="hip", material="thatch", ridge=0.3, gable=None, notch
         ends = (dist <= 2) & (((across + (tiny * 3).astype(int)) % 3) == 0)
         light = light - 0.12 * ends
         name = "thatch"
+    elif material == "tile":  # ceramic tiles (dachówka): rows of round-ended tiles, each lit along its curve
+        row = dist // 4
+        k = dist % 4
+        across_s = across + (row % 2) * 2
+        u = (across_s % 4) / 3.0
+        curve = 0.1 * np.cos((u - 0.3) * math.pi)
+        weather = (np.abs(np.sin((across_s // 4) * 78.233 + row * 12.9898 + seed) * 43758.5453) % 1 - 0.5) * 0.12
+        lip = np.select([k == 3, k == 2, k == 1, k == 0], [-0.2, 0.02, 0.06, 0.04], 0)
+        light = light * 0.92 + curve + lip + weather + (tiny - 0.5) * 0.05 + (patch - 0.5) * 0.08 - 0.22 * (dist == 0)
+        name = "rust"
     else:  # shingle (gont): rows of narrow boards of uneven width, staggered
         row = dist // 3
         k = dist % 3
