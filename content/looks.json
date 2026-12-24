@@ -106,6 +106,15 @@
     }
   },
   "battles": {
+    "gosciniec": {
+      "maps": ["gosciniec"],
+      "enemies": [],
+      "air": {
+        "halo": { "x": 750, "y": 120, "w": 640, "h": 200, "color": "#c8c6b4", "alpha": 0.14 },
+        "mist": [[520, 196, 900, 50, 0.1, -17, 50], [260, 240, 640, 60, 0.07, -13, 70]],
+        "leaves": 2
+      }
+    },
     "forest": {
       "maps": ["forest"],
       "enemies": ["wilk", "boss-leszy"],
