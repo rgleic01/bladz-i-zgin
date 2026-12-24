@@ -7,6 +7,7 @@ python3 scripts/art/build_forest.py          # public/assets/looks/forest
 python3 scripts/art/build_marsh.py           # public/assets/looks/battle-marsh
 python3 scripts/art/build_village.py         # public/assets/looks/village
 python3 scripts/art/build_village_battle.py  # public/assets/looks/battle-village
+python3 scripts/art/build_bagna.py           # public/assets/looks/bagna
 python3 scripts/art/build_characters.py      # public/assets/looks/characters
 ```
 

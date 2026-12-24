@@ -13,6 +13,27 @@
     "upior": { "enemies": ["upior"], "map": "characters/upior-map.png", "width": 20, "height": 28, "battle": "characters/upior-battle.png" }
   },
   "maps": {
+    "bagna": {
+      "atmosphere": {
+        "darkness": 0.34, "darknessColor": "#06100f", "fog": 0.08, "vignette": 0.42, "saturation": 0,
+        "lights": [
+          { "x": 7, "y": 10.1, "kind": "candle" }, { "x": 9, "y": 10.1, "kind": "candle" },
+          { "x": 24.62, "y": 5.3, "kind": "window" }, { "x": 35.25, "y": 5.3, "kind": "window" },
+          { "x": 26, "y": 5.8, "kind": "doorway" }, { "x": 33, "y": 5.8, "kind": "doorway" },
+          { "x": 37, "y": 6.1, "kind": "fire" },
+          { "x": 20, "y": 22, "kind": "marshlight" }, { "x": 26, "y": 25, "kind": "marshlight" }, { "x": 35, "y": 27, "kind": "marshlight" },
+          { "x": 23, "y": 21.5, "kind": "sky" }, { "x": 40, "y": 19, "kind": "sky" }
+        ]
+      },
+      "shafts": [],
+      "mist": [
+        { "x": 22, "y": 23, "scale": 1.4 }, { "x": 27, "y": 27, "scale": 1.2 }, { "x": 40, "y": 28.5, "scale": 1.1 },
+        { "x": 6, "y": 17, "scale": 1.1 }, { "x": 16, "y": 9, "scale": 1 }, { "x": 36, "y": 10, "scale": 1 }, { "x": 44, "y": 12, "scale": 0.9 }
+      ],
+      "fireflies": [],
+      "leaves": 2,
+      "bloom": 0
+    },
     "forest": {
       "atmosphere": {
         "darkness": 0.24, "darknessColor": "#030a14", "fog": 0.045, "vignette": 0.36, "saturation": 0,
