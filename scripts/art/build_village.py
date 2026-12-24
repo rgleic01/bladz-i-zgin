@@ -5,6 +5,10 @@ with its sweep, the wayside cross and the great linden beside it (the landmark),
 Output (public/assets/looks/village/): ground.png, atlas.png/.json, scene.json. No water, no bridge.
 Roofs are items with a `roof` box: the game fades them while the hero is near or inside, so nobody indoors
 stays hidden from him. Run: python3 scripts/art/build_village.py [--preview]
+
+--memory paints the same village twenty-five years earlier, for Pamięć I (public/assets/looks/pamiec1/): high summer
+instead of autumn: green crowns, the linden in blossom, rye ripening in the fields, flowers where the leaves lie now,
+no puddles, younger roofs, the dead trees still alive, fewer graves. The normal build is unchanged by the flag.
 """
 import math
 import sys
@@ -20,6 +24,8 @@ import buildings as B  # noqa: E402
 from mapkit import (T, Layout, Placer, Sprites, bake_shadows, darken, dot as _dot, fallen_leaves, grass_blades, pad, pebbles, preview, write_pack)  # noqa: E402
 from pix import NAMES, Canvas, boulder, broadleaf, bush, dead_tree, fbm, fern, leaf_mass, pine, spruce  # noqa: E402
 
+MEMORY = "--memory" in sys.argv
+KEY = "pamiec1" if MEMORY else "village"
 rng = np.random.default_rng(1386)
 L = Layout(VILLAGE)
 GH, GW, H, W, grid, props, yy, xx = L.GH, L.GW, L.H, L.W, L.grid, L.props, L.yy, L.xx
@@ -74,6 +80,9 @@ light = 0.36 + 0.14 * np.clip(near_road * 2.2, 0, 1) + (big - 0.5) * 0.28 + (mid
 # Dry, flattened straw-coloured grass in patches: autumn, and a village's trampling.
 dry_f = mid + (big - 0.5) * 0.7
 dry = (dry_f + (small - 0.5) * 0.5 + DITHER * 0.2 > 0.66) & ~path
+if MEMORY:  # summer: the grass is green and long, hardly trampled
+    dry &= False
+    light += 0.04
 kind[dry] = NAMES.index("thatch")
 light[dry] = (0.4 + (mid - 0.5) * 0.2 + (small - 0.5) * 0.2)[dry]
 # Under the trees: needles and dark earth, as in the forest next door.
@@ -98,6 +107,9 @@ fpx = up(field).astype(bool)
 furrow = np.sin((yy + (fbm(H, W, 30, rng) - 0.5) * 3) * 2 * math.pi / 5)
 kind[fpx] = NAMES.index("earth")
 light[fpx] = (0.3 + 0.16 * furrow + (small - 0.5) * 0.14)[fpx]
+if MEMORY:  # rye ripening in rows, gold over green
+    kind[fpx] = NAMES.index("thatch")
+    light[fpx] = (0.52 + 0.12 * furrow + (small - 0.5) * 0.16 + (mid - 0.5) * 0.1)[fpx]
 # Floors inside (seen when a roof fades): boards; the church's flagstones.
 fl = up(floor).astype(bool)
 board = (yy // 4) % 2
@@ -176,15 +188,31 @@ grass_blades(art, rng, light, 5000, lambda y, x: not dry[y, x] or path_f[y, x] >
 pebbles(art, rng, 1800, lambda y, x: path_f[y, x] > 0.55 and not wl[y, x], H, W, 0.25)
 # Linden leaves, thickest round the tree; a few blown over the square.
 LINDEN = (5 * T + 8, 11 * T + 14)
-fallen_leaves(art, rng, 2600, lambda y, x: 0.05 + 0.95 * math.exp(-(((x - LINDEN[0]) / 70) ** 2 + ((y - LINDEN[1] + 20) / 52) ** 2)), light, H, W, wl | fl | cf, "thatch")
-fallen_leaves(art, rng, 900, lambda y, x: 0.12 + 0.5 * tree_f[y, x], light, H, W, wl | fl | cf, "rust")
+if not MEMORY:
+    fallen_leaves(art, rng, 2600, lambda y, x: 0.05 + 0.95 * math.exp(-(((x - LINDEN[0]) / 70) ** 2 + ((y - LINDEN[1] + 20) / 52) ** 2)), light, H, W, wl | fl | cf, "thatch")
+    fallen_leaves(art, rng, 900, lambda y, x: 0.12 + 0.5 * tree_f[y, x], light, H, W, wl | fl | cf, "rust")
+else:  # summer flowers in the grass: daisies, buttercups, poppies, cornflowers; linden blossom fallen under the tree
+    grassy = (art.ramp == NAMES.index("grass")) & ~needles
+    meadow = fbm(H, W, 40, rng)
+    patch_kind = fbm(H, W, 60, rng)  # each patch mostly one flower: daisies here, buttercups there
+    for _ in range(4200):
+        y, x = int(rng.integers(2, H - 2)), int(rng.integers(2, W - 2))
+        if grassy[y, x] and path_f[y, x] < 0.3 and meadow[y, x] > 0.6:
+            k_ = min(3, int(patch_kind[y, x] * 4)) if rng.random() < 0.85 else int(rng.integers(4))
+            name, v = [("bone", 0.9), ("thatch", 0.86), ("herb", 0.62), ("paint", 0.62)][k_]
+            dot(x, y, v, name), dot(x, y + 1, 0.3, "grass")
+    for _ in range(900):
+        a, r_ = rng.uniform(0, 2 * math.pi), abs(rng.normal(0, 34))
+        x, y = LINDEN[0] + math.cos(a) * r_ * 1.3, LINDEN[1] - 16 + math.sin(a) * r_
+        if 0 <= int(y) < H and 0 <= int(x) < W and not (wl | fl | cf)[int(y), int(x)]:
+            dot(x, y, 0.82, "thatch")
 # Straw spilt in the mud by the inn and on the road; hen-scratched ground by the forge.
 for _ in range(500):
     y, x = int(rng.integers(4, H - 4)), int(rng.integers(4, W - 8))
     if (mud[y, x] or path_f[y, x] > 0.6) and rng.random() < 0.5:
         art.line(x, y, x + rng.integers(2, 5), y + rng.integers(-1, 2), 1, 1, "thatch", rng.uniform(0.45, 0.7))
 # Puddles in the ruts: dark slate, one streak of evening sky along the far edge.
-for cx, cy, rx, ry in ((13.2, 15.6, 7, 2.2), (24.6, 16.5, 10, 2.4), (31.2, 15.5, 5, 1.8), (18.6, 17.7, 4, 1.6)):
+for cx, cy, rx, ry in (() if MEMORY else ((13.2, 15.6, 7, 2.2), (24.6, 16.5, 10, 2.4), (31.2, 15.5, 5, 1.8), (18.6, 17.7, 4, 1.6))):
     px, py = cx * T, cy * T
     for y in range(int(py - ry - 2), int(py + ry + 3)):
         for x in range(int(px - rx - 3), int(px + rx + 4)):
@@ -221,10 +249,10 @@ for i in range(3):
     add(f"spruce-l{i}", pad(spruce(34 + i * 2, 62 + i * 3, 20 + i)), 1.6)
     add(f"spruce-m{i}", pad(spruce(26 + i, 46 + i * 2, 30 + i)), 1.3)
     add(f"spruce-s{i}", pad(spruce(20 + i, 30 + i * 2, 40 + i)), 1.0)
-    add(f"bush{i}", pad(bush(24 + i * 2, 17 + i, 160 + i, ["spruce", "oak", "rust"][i])), 0.9)
-    add(f"birch{i}", pad(broadleaf(32 + i * 3, 56 + i * 5, 118 + i, ["oak", "rust", "thatch"][i], "birch")), 1.6, 0.3)
-    add(f"oak{i}", pad(broadleaf(46 + i * 3, 62 + i * 4, 190 + i)), 1.5, 0.3)
-    add(f"rowan{i}", pad(broadleaf(26 + i * 2, 40 + i * 3, 210 + i, "rust")), 1.2, 0.3)
+    add(f"bush{i}", pad(bush(24 + i * 2, 17 + i, 160 + i, (["spruce", "grass", "oak"] if MEMORY else ["spruce", "oak", "rust"])[i])), 0.9)
+    add(f"birch{i}", pad(broadleaf(32 + i * 3, 56 + i * 5, 118 + i, (["grass", "oak", "cabbage"] if MEMORY else ["oak", "rust", "thatch"])[i], "birch")), 1.6, 0.3)
+    add(f"oak{i}", pad(broadleaf(46 + i * 3, 62 + i * 4, 190 + i, "oak" if not MEMORY else ["oak", "grass", "oak"][i])), 1.5, 0.3)
+    add(f"rowan{i}", pad(broadleaf(26 + i * 2, 40 + i * 3, 210 + i, "grass" if MEMORY else "rust")), 1.2, 0.3)
 add("pine0", pad(pine(44, 92, 6)), 1.9, 0.25)
 add("dead-big", dead_tree(46, 58, 31, 0.6))
 add("dead-stump", dead_tree(26, 30, 44, 0.8))
@@ -254,8 +282,15 @@ def linden(w=104, h=112, seed=5):
     for y, x in sorted(lumps, reverse=True):
         lit = (h * 0.5 - y) / h + (cx - x) / w * 0.3
         name = "thatch" if r.random() < 0.62 + lit * 0.4 else ("oak" if r.random() < 0.6 else "rust")
+        if MEMORY:  # in full leaf, and in flower
+            name = {"thatch": "grass", "oak": "oak", "rust": "cabbage"}[name]
         leaf_mass(c, x, y, w * 0.12, h * 0.085, name, r, 0.32 + lit * 0.62, 2)
-    for _ in range(14):  # bare twigs at the thinning edge
+    if MEMORY:  # pale blossom over the crown
+        for _ in range(160):
+            x, y = r.uniform(w * 0.1, w * 0.9), r.uniform(h * 0.08, h * 0.5)
+            if c.mask[int(y), int(x)]:
+                c.put(x, y, 0.88, "thatch")
+    for _ in range(0 if MEMORY else 14):  # bare twigs at the thinning edge
         a = r.uniform(0.1, math.pi - 0.1)
         x0, y0 = cx + math.cos(a) * w * 0.3, h * 0.42 - math.sin(a) * h * 0.24
         c.line(x0, y0, x0 + math.cos(a) * 9, y0 - math.sin(a) * 7, 1, 1, "bark", 0.32)
@@ -335,7 +370,7 @@ for key, spec in HOUSES.items():
     chim = int(rw * spec["chimney"]) if spec.get("chimney") is not None else None
     nest = int(rw * spec["nest"]) if spec.get("nest") is not None else None
     roof, ri = B.roof(rw, rh, seed, spec["form"], spec["mat"], ridge=spec.get("ridge", 0.4), notch=notch, chimney=chim, nest=nest,
-                      moss=spec.get("moss", 0.3), soot=spec.get("soot", 0.0), lumpy=spec.get("lumpy", 0.0), top=top)
+                      moss=spec.get("moss", 0.3) * (0.3 if MEMORY else 1), soot=spec.get("soot", 0.0), lumpy=spec.get("lumpy", 0.0) * (0.4 if MEMORY else 1), top=top)
     if spec.get("turret"):
         B.bell_turret(roof, rw // 2 + 8, int(rh * spec["ridge"]) + top, seed)
     roof.outline()
@@ -434,9 +469,15 @@ for cy, row in enumerate(props[:GH]):
         elif ch == "W":
             put("well", x - 6, cy * T + 15)
         elif ch == "G":
-            put(f"grave-{GRAVES[(cx, cy)]}", x, cy * T + 15)
+            if MEMORY and GRAVES[(cx, cy)] in ("wreath", "leaning", "scraped"):  # not dug yet
+                put(f"bush{(cx + cy) % 3}", x, y)
+            else:
+                put(f"grave-{GRAVES[(cx, cy)]}", x, cy * T + 15)
         elif ch == "x":
-            put("dead-big" if cy > 15 else "dead-stump", x, y)
+            if MEMORY:  # still alive then
+                put("oak1" if cy > 15 else "rowan0", x, y)
+            else:
+                put("dead-big" if cy > 15 else "dead-stump", x, y)
         elif ch == "y":
             put("pine0", x, y)
         elif ch == "Y":
@@ -525,8 +566,19 @@ for key, spec in HOUSES.items():
     for wx, lit in spec["windows"]:
         if lit:
             windows.append([x0 * T + wx + 3 + 3, (y1 + 1) * T - fh + fh // 2 - 4 + 3])
-write_pack("village", L, ground, sprites, items, extra={"smoke": smoke, "windows": windows,
+if MEMORY:  # remembered light: everything lifted and warmed, as a child saw it on a summer afternoon
+    def warm(img):
+        rgb = img[..., :3].astype(float)
+        rgb = rgb * 1.3 + np.array([26.0, 16.0, 0.0])
+        grey = rgb.mean(-1, keepdims=True)
+        rgb = grey + (rgb - grey) * 0.9 + (np.array([255, 214, 150.0]) - grey) * 0.06
+        img[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    warm(ground)
+    for frames in sprites.values():
+        for img in frames:
+            warm(img)
+write_pack(KEY, L, ground, sprites, items, extra={"smoke": smoke, "windows": windows,
            "anim": {"hen0": 520, "hen1": 610, "hen2": 470, "cat": 1400}, "blink": {"window": 1, "on": 50, "off": 14}})
 print("lights (tiles):", [[round(x / T - 0.5, 2), round(y / T - 0.5, 2)] for x, y in windows])
 if "--preview" in sys.argv:
-    preview(L, ground, sprites, items, "/tmp/village.png")
+    preview(L, ground, sprites, items, f"/private/tmp/claude-501/s/496264975625/scratchpad/art/{KEY}-preview.png")
