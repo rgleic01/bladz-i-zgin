@@ -26,8 +26,8 @@ KEYS = {
     "L": ("bone", 6), "l": ("bone", 5), "n": ("bone", 3),
     # iron, eyes, deep shadow
     "m": ("birch", 6), "M": ("stone", 3), "e": ("bark", 0), "x": ("earth", 1),
-    # the wool coat below the cape, lit from the left (darker than the linen, so it doesn't read as a skirt)
-    "W": ("stone", 5), "w": ("stone", 4), "q": ("stone", 3), "Q": ("stone", 2),
+    # the brown wool tunic and its sleeves, lit from the left
+    "U": ("wood", 5), "V": ("wood", 4), "Y": ("wood", 3), "Z": ("wood", 2),
     # dark trousers and boots
     "P": ("earth", 3), "p": ("earth", 2), "N": ("earth", 1), "O": ("wood", 3), "o": ("wood", 1),
 }
@@ -99,18 +99,18 @@ HERO_DOWN = [
     "......BAuttuDE......",
     "......EBDuuDDE......",
     ".....EDDxxxxDDE.....",
-    "....EBAABBBCCDDE....",
-    "....BAABBCBBCDDE....",
-    "....BABBCBWBCCDE....",
-    "....EBBCBWwqCDDE....",
-    "....EECCEWwwqDEE....",
-    ".....WWWwwqwwqQ.....",
-    "....sKKKKKmKKKks....",
-    "....QWWwwwqwwqqQ....",
-    "....QWWwwwqwwqqQ....",
-    "....QWWwwwqwwqqQ....",
-    "....QWwwwwqwwqqQ....",
-    "....QQwwwqqqwqQQ....",
+    ".....BAABBBCCDE.....",
+    ".....EBABBCCDDE.....",
+    ".....VYEDDDDEYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYjjjmjjYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....stUVVVYZst.....",
+    "......UUVVVYYZ......",
+    "......UVVVVYYZ......",
+    "......UVVVYYZZ......",
 ]
 
 HERO_UP = [
@@ -124,18 +124,18 @@ HERO_UP = [
     "......BBBBDCDE......",
     "......EBBBDDDE......",
     ".....EDBBCDDDEE.....",
-    "....EBAABBCCCDDE....",
-    "....BAABBCBCDCDE....",
-    "....BABBCBBCDCDE....",
-    "....EBBCBBCCDDDE....",
-    "....EECCEEDDDEEE....",
-    ".....WWWwwwwwqQ.....",
-    "....sKKKKKKKKKks....",
-    "....QWWwwwwwwqqQ....",
-    "....QWWwwwqwwqqQ....",
-    "....QWWwwwqwwqqQ....",
-    "....QWwwwwqwwqqQ....",
-    "....QQwwwqqqwqQQ....",
+    ".....BABBBCCCDE.....",
+    ".....EBBBCCDDDE.....",
+    ".....VYEDDDDEYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYjjjjjjYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....stUVVVYZst.....",
+    "......UUVVVYYZ......",
+    "......UVVVVYYZ......",
+    "......UVVVYYZZ......",
 ]
 
 # facing left; right is the mirror
@@ -151,24 +151,24 @@ HERO_LEFT = [
     ".....tuxBBCDDE......",
     ".....EuxDBCDDEE.....",
     "......xDDBCDDE......",
-    ".....EBABBCCDDE.....",
-    ".....BABBCBCDDE.....",
-    ".....BABCBCCDDEE....",
-    ".....EBCBCCDDEEF....",
-    "......EECCDDEEEF....",
-    "......WWwwwqqQ......",
-    "......KKKKKKkk......",
-    "......WWwwwqqQ......",
-    "......WWwwwqqQ......",
-    "......Wwwwwqqq Q....".replace(" ", "q"),
-    ".....QWwwwqqqqQ.....",
+    "......BABBCCDE......",
+    "......EBBCCDDE......",
+    ".......EDDDEE.......",
+    ".......UVVVYZ.......",
+    ".......UVVVYZ.......",
+    ".......jjjjjj.......",
+    ".......UVVVYZ.......",
+    "......UUVVVYZ.......",
+    "......UVVVVYZZ......",
+    "......UVVVYYZZ......",
+    "......UVVVYYZZ......",
 ]
 
 # the near arm in side view: sleeve and hand, three swings (back, middle, forward), drawn over the coat
 ARM_LEFT = {
-    -1: ["Ww", ".wq", ".wq", "..s"],
-    0: ["Ww", "wq", "wq", "s."],
-    1: ["Ww", "wq", "w.", "s."],
+    -1: ["VY", "VY", ".VY", ".VY", "..s"],
+    0: ["VY", "VY", "VY", "VY", "s."],
+    1: ["VY", "VY", "VY", "V.", "s."],
 }
 
 
@@ -219,7 +219,7 @@ def hero_side_frame(f):
         body[19:] = np.roll(body[19:], 1, axis=1)
     paste(img, body, 0, -bob)
     swing = {0: 1, 1: 0, 2: -1, 3: 0}[f]
-    paste(img, grid(ARM_LEFT[swing]), 8 - (1 if swing > 0 else 0), 16 - bob)
+    paste(img, grid(ARM_LEFT[swing]), 8 - (1 if swing > 0 else 0), 14 - bob)
     return rim(img)
 
 

@@ -193,8 +193,8 @@ def upior(breath=0.0, strike=0.0, hurt=0.0):
 
 
 def hero(breath=0.0, strike=0.0, hurt=0.0):
-    """The stranger, as on the map: a faded red hood and short cape over a grey wool coat, linen-wrapped legs, a plain
-    sword held low. Faces left, towards the enemies. Strike: a step and a forward cut; hurt: he staggers back."""
+    """The stranger, as on the map: a faded red hood and short cape over a brown wool tunic, dark trousers and boots,
+    a plain sword held low. Faces left, towards the enemies. Strike: a step and a forward cut; hurt: he staggers back."""
     sx = -3 * strike + 3 * hurt
     b = breath
     lean = -3 * strike + 2 * hurt
@@ -206,17 +206,17 @@ def hero(breath=0.0, strike=0.0, hurt=0.0):
     elbow = (28.5 + sx - 4 * strike + lean * 0.4, 33 - 5 * strike - 1 * hurt)
     parts = [
         # the cape's back and the far side of the coat
-        Cap(34 + sx + lean * 0.5, 25, 1, 37 + sx + 3 * strike, 47 + b * 0.3, 1, 5.5, 7.5, "cloak", tone=-0.2, **cloth),
+        Cap(34 + sx + lean * 0.5, 25, 1, 36 + sx + 2 * strike, 36 + b * 0.3, 1, 5.5, 6.5, "cloak", tone=-0.2, **cloth),
         # far leg
-        Cap(35 + sx * 0.4, 46, 3, 38 + sx * 0.2 + 3 * strike, 60, 3, 2.6, 2.0, "bone", tone=-0.25),
-        Ell(38 + sx * 0.2 + 3 * strike, 61.4, 3, 3.6, 1.4, 2, "wood", tone=-0.15),
+        Cap(35 + sx * 0.4, 44, 3, 38 + sx * 0.2 + 3 * strike, 59, 3, 2.7, 2.2, "bark", tone=-0.12),
+        Ell(37.5 + sx * 0.2 + 3 * strike, 60.6, 3, 3.6, 2.0, 2, "wood", tone=-0.3),
         # near leg, stepping forward on the strike
-        Cap(29 + sx * 0.4, 46, 9, 27 + sx * 0.2 - 4 * strike, 60, 9, 2.8, 2.1, "bone", tone=-0.04, grain=0.1, angle=0.2),
-        Ell(25.5 + sx * 0.2 - 4 * strike, 61.4, 9, 4, 1.5, 2, "wood", tone=-0.05),
-        # the coat: knee-length, belted
-        Cap(31 + sx + lean * 0.6, 26, 6, 32 + sx, 47, 6, 6.5, 7.8, "stone", tone=0.02, **cloth),
-        Ell(32 + sx, 36, 12, 7.5, 1.2, 1.5, "wood", tone=-0.1),  # belt
-        Ell(36.5 + sx, 39, 12, 2.4, 2.8, 2.5, "wood", tone=0.0),  # pouch at the hip
+        Cap(29 + sx * 0.4, 44, 9, 27 + sx * 0.2 - 4 * strike, 59, 9, 2.9, 2.3, "bark", tone=0.0, grain=0.06, angle=math.pi / 2),
+        Ell(25.5 + sx * 0.2 - 4 * strike, 60.6, 9, 4, 2.0, 2, "wood", tone=-0.2),
+        # the tunic: brown wool, to mid-thigh, belted
+        Cap(31 + sx + lean * 0.6, 26, 6, 32 + sx, 43, 6, 6.2, 6.4, "wood", tone=-0.16, **cloth),
+        Ell(32 + sx, 36, 12, 7.2, 1.2, 1.5, "bark", tone=0.0),  # belt
+        Ell(36.5 + sx, 39, 12, 2.4, 2.8, 2.5, "bark", tone=0.1),  # pouch at the hip
         # the short cape over the shoulders
         Ell(31 + sx + lean * 0.8, 24 + b * 0.3, 8, 9.5, 6.5, 6, "cloak", tone=0.0, **cloth),
         Cap(33 + sx + lean * 0.6, 26, 9, 35 + sx + 1 * strike, 31 + b * 0.3, 9, 5.0, 4.2, "cloak", tone=-0.1, **cloth),
@@ -227,9 +227,9 @@ def hero(breath=0.0, strike=0.0, hurt=0.0):
         Cap(hx - 5.5, hy - 2.5, 15, hx + 1, hy - 4, 15, 1.6, 2.0, "cloak", tone=0.08),  # the hood's rim over the brow
         # near arm: from the shoulder under the cape, the upper arm hangs at his side to the elbow, the forearm
         # comes forward to the sword hand. The sleeve is a shade darker than the coat so the arm reads apart from it.
-        Cap(shoulder[0], shoulder[1], 14, elbow[0], elbow[1], 15, 2.7, 2.3, "stone", tone=-0.14, **cloth),
-        Cap(elbow[0], elbow[1], 15, hand[0] + 1.5, hand[1] - 0.5, 16, 2.3, 2.0, "stone", tone=-0.1, **cloth),
-        Cap(hand[0] + 2.6, hand[1] - 1.1, 16.5, hand[0] + 1.4, hand[1] - 0.4, 16.5, 2.1, 2.0, "wood", tone=-0.05),  # leather cuff
+        Cap(shoulder[0], shoulder[1], 14, elbow[0], elbow[1], 15, 2.7, 2.3, "wood", tone=-0.22, **cloth),
+        Cap(elbow[0], elbow[1], 15, hand[0] + 1.5, hand[1] - 0.5, 16, 2.3, 2.0, "wood", tone=-0.2, **cloth),
+        Cap(hand[0] + 2.6, hand[1] - 1.1, 16.5, hand[0] + 1.4, hand[1] - 0.4, 16.5, 2.1, 2.0, "bark", tone=0.05),  # leather cuff
         Ell(shoulder[0] + 0.5, shoulder[1] + 0.5, 16, 4.2, 3.2, 3, "cloak", tone=-0.04, **cloth),  # the cape falls over the shoulder
         Ell(hand[0], hand[1], 17, 1.8, 1.8, 1.8, "skin", tone=0.0),
         # the sword: crossguard and blade
