@@ -15,6 +15,7 @@ python3 scripts/art/build_gosciniec_battle.py  # public/assets/looks/battle-gosc
 python3 scripts/art/build_miasteczko.py      # public/assets/looks/miasteczko
 python3 scripts/art/build_loch.py            # public/assets/looks/loch
 python3 scripts/art/build_loch_battle.py     # public/assets/looks/battle-loch
+python3 scripts/art/build_wybrzeze.py        # public/assets/looks/wybrzeze
 python3 scripts/art/build_characters.py      # public/assets/looks/characters
 ```
 
