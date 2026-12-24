@@ -17,9 +17,9 @@ describe("area banks feed the duels", () => {
     });
   }
 
-  it("Area 4 has its general banks A and B loaded, with distinct ids", () => {
+  it("Area 4 has its general banks A, B and C loaded, with distinct ids", () => {
     const general = bank.filter((item) => item.area === 4 && item.id.startsWith("a4-l-") && !item.creature);
-    expect(general.length).toBeGreaterThanOrEqual(115);
+    expect(general.length).toBeGreaterThanOrEqual(170);
     expect(new Set(general.map((item) => item.id)).size).toBe(general.length);
   });
 });
