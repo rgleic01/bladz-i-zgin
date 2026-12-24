@@ -8,13 +8,13 @@ import { applyBattleResult, buildBattleSetup, encounterEnemies, ensureStarterKit
 import { progressionLabels } from "../progression/content";
 import { gameStore } from "../state/store";
 import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
-import { BATTLE_SCALE, battleCentre, battleKey, holdPose, HURT_FRAME, playIdle, STRIKE_FRAME } from "../world/paintedCharacters";
+import { BATTLE_FRAME, BATTLE_SCALE, battleCentre, battleKey, holdPose, HURT_FRAME, playIdle, STRIKE_FRAME } from "../world/paintedCharacters";
 import { emit } from "./events";
 import { SceneKey } from "./keys";
 import { bookLabels, unlockedSpells } from "../codex/book";
 import { bookReady } from "./BookScene";
 import { PaintedBackdrop, preloadBackdrop } from "../battle/PaintedBackdrop";
-import { battleBackdrop, paintedEnemy } from "../world/looks";
+import { allLooks, battleBackdrop, paintedEnemy } from "../world/looks";
 
 export type BattleStartData = {
   enemyId: string;
@@ -230,10 +230,11 @@ export class BattleScene extends Phaser.Scene {
   private makeSprite(ref: SpriteRef, x: number, y: number, scale: number, painted?: string, maxFeet?: number): Phaser.GameObjects.Sprite {
     const key = painted && battleKey(painted);
     if (this.backdrop && key && this.textures.exists(key)) {
-      const at = battleCentre(x, y, scale, maxFeet);
+      const size = allLooks.characters[painted].battleSize ?? BATTLE_FRAME;
+      const at = battleCentre(x, y, scale, maxFeet, size);
       const sprite = this.add.sprite(at.x, at.y, key, 0).setScale(BATTLE_SCALE).setData("painted", true);
-      // The shadow fits the feet, not the whole 64-texel frame.
-      sprite.setData("footprint", 26 * BATTLE_SCALE);
+      // The shadow fits the feet, not the whole frame.
+      sprite.setData("footprint", (26 * size / BATTLE_FRAME) * BATTLE_SCALE);
       playIdle(sprite);
       this.backdrop.ground(sprite);
       return sprite;

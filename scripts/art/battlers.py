@@ -5,6 +5,7 @@ Each figure is a function of a pose: idle breathing (0..1 over four frames), `st
 `hurt` (recoiling). The builder turns that into a sheet: idle ×4, strike, hurt.
 """
 import math
+from dataclasses import replace
 
 from sculpt import Cap, Ell, render
 
@@ -248,3 +249,106 @@ def sheet_frames(figure):
     """Idle ×4 (breathing in and out), strike, hurt."""
     idle = [figure(breath=b) for b in (0.0, 0.5, 1.0, 0.5)]
     return idle + [figure(strike=1.0), figure(hurt=1.0)]
+
+
+BOSS = 96  # bosses get a bigger frame: 96×96, feet on row 94
+
+
+def scaled(parts, glints, k):
+    """The same sculpture at another size (for the map sprite)."""
+    out = []
+    for p in parts:
+        if isinstance(p, Ell):
+            out.append(replace(p, cx=p.cx * k, cy=p.cy * k, cz=p.cz * k, rx=max(0.6, p.rx * k), ry=max(0.6, p.ry * k), rz=p.rz * k))
+        else:
+            out.append(replace(p, x0=p.x0 * k, y0=p.y0 * k, z0=p.z0 * k, x1=p.x1 * k, y1=p.y1 * k, z1=p.z1 * k, r0=max(0.6, p.r0 * k), r1=max(0.5, p.r1 * k)))
+    return out, [(x * k, y * k, r, s) for x, y, r, s in glints]
+
+
+def leszy(breath=0.0, strike=0.0, hurt=0.0, k=1.0):
+    """The lord of the forest: a tall, stooped old man of bark and moss, a long beard of grey lichen, deep sockets
+    with a pale green glint, branches growing from his head like a crown of antlers, long arms with twig fingers,
+    legs that split into roots. Strike: he lunges and rakes with his near hand; hurt: he reels back."""
+    sx = -7 * strike + 4 * hurt
+    b = breath
+    stoop = 5 * strike - 4 * hurt
+    hx, hy = 36 + sx - stoop, 30 + stoop * 0.5 - 0.8 * b
+    reach = strike
+    bark = dict(grain=0.22, angle=math.pi / 2, flat=0.15, blotch=0.15)
+    moss = dict(blotch=0.4, grain=0.08, angle=1.0, flat=0.2)
+    lichen = dict(grain=0.3, angle=math.pi / 2, flat=0.3, vgrad=0.25)
+    B_, M, L = "bark", "grass", "cabbage"
+    parts = [
+        # far arm, in shadow, hanging long
+        Cap(58 + sx, 38 + b * 0.5, 2, 62 + sx - 16 * reach, 56 - 10 * reach, 3, 3.6, 2.8, B_, tone=-0.3, **bark),
+        Cap(62 + sx - 16 * reach, 56 - 10 * reach, 3, 60 + sx - 24 * reach, 70 - 14 * reach, 3, 2.6, 1.8, B_, tone=-0.32, **bark),
+        *[Cap(60 + sx - 24 * reach, 70 - 14 * reach, 3, 58 + sx - 28 * reach + k * 2, 77 - 13 * reach + (k % 2), 3, 1.0, 0.4, B_, tone=-0.34)
+          for k in range(3)],
+        # far leg, rooted
+        Cap(56 + sx * 0.3, 64, 3, 59 + sx * 0.1, 92, 3, 4.2, 3.4, B_, tone=-0.3, **bark),
+        Cap(59 + sx * 0.1, 91, 3, 66, 94, 3, 1.8, 0.8, B_, tone=-0.34),
+        Cap(58 + sx * 0.1, 91, 3, 53, 94.5, 3, 1.6, 0.7, B_, tone=-0.34),
+        # the body: a twisted trunk, narrow at the waist, the back hunched
+        Cap(50 + sx - stoop * 0.5, 39, 7, 52 + sx, 66, 7, 11.5, 8.0, B_, tone=-0.08, **bark),
+        Ell(54 + sx - stoop * 0.6, 38 + b * 0.4, 5, 12, 9, 9, B_, tone=-0.14, **bark),  # the hump of the back
+        # near leg: long, knotted at the knee, splitting into roots at the foot
+        Cap(46 + sx * 0.3, 64, 10, 43 + sx * 0.15, 78, 11, 4.6, 3.8, B_, tone=0.0, **bark),
+        Ell(43 + sx * 0.15, 78, 12, 3.8, 3.2, 3.5, B_, tone=0.04, **bark),  # knee
+        Cap(43 + sx * 0.15, 78, 11, 44 + sx * 0.1, 91, 10, 3.6, 3.0, B_, tone=-0.04, **bark),
+        Cap(44 + sx * 0.1, 90, 10, 34, 94, 11, 2.2, 0.8, B_, tone=-0.02),
+        Cap(44 + sx * 0.1, 90, 10, 40, 95, 12, 1.8, 0.7, B_, tone=-0.06),
+        Cap(44 + sx * 0.1, 90, 10, 51, 94.5, 9, 1.8, 0.7, B_, tone=-0.12),
+        # moss growing up the legs and the hips
+        # a mantle of moss over the shoulders and the hump, hanging in ragged strands
+        Ell(50 + sx - stoop * 0.7, 35 + b * 0.4, 9, 14, 8, 10, M, tone=-0.16, **moss),
+        # lumps and tufts in the moss: some greener, some gone brown
+        *[Ell(42 + k * 3.1 + sx - stoop * 0.7, 30.5 + (0, -1.5, -2.5, -2, -1.5, -0.5, 1, 2.5)[k] + b * 0.4 + (k % 2), 14 + (k % 3), 2.6 + (k % 2), 2.0, 2.0,
+              ("oak", M, M, "thatch", M, "oak", M, M)[k], tone=(-0.02, 0.04, -0.06, -0.14, 0.0, -0.08, -0.1, -0.16)[k], **moss) for k in range(8)],
+        *[Cap(40 + i * 3.6 + sx - stoop * 0.6, 40, 10 + (i < 3) * 2, 39 + i * 3.7 + sx - stoop * 0.5 + (i % 2), 46 + (6, 10, 4, 9, 5, 8, 3)[i], 10, 1.6, 0.6, M,
+              tone=-0.12 - 0.02 * i, **moss) for i in range(7)],
+        # the neck, thrust forward
+        Cap(46 + sx - stoop * 0.7, 36, 11, hx + 4, hy + 5, 13, 4.0, 3.2, B_, tone=-0.12, **bark),
+        # a long face of bark: high crown, heavy brow, a knot of a nose, a long jaw
+        Ell(hx + 1, hy, 14, 6.0, 7.0, 6, "wood", tone=0.0, grain=0.25, angle=math.pi / 2, blotch=0.2),
+        Ell(hx - 2.5, hy - 1.5, 18, 4.0, 1.4, 1.5, "wood", tone=0.06),  # brow
+        Ell(hx - 5.5, hy + 2, 17, 2.2, 2.0, 2.0, "wood", tone=0.08),  # nose
+        Ell(hx - 1, hy + 6, 15, 4.4, 3.2, 4, "wood", tone=-0.08, grain=0.2, angle=math.pi / 2),  # jaw
+        # the beard: long grey-green lichen from the jaw to the belly, swinging a little as he breathes
+        *[Cap(hx - 4.5 + i * 1.3, hy + 7, 17 - abs(i - 3) * 0.6, hx - 6 + i * 1.5 + b * 0.5 - 2 * strike + (i % 3 - 1), hy + 17 + (6, 12, 9, 16, 11, 7, 13, 4)[i], 16.5 - abs(i - 3) * 0.6,
+              1.3, 0.4, "drowned", tone=0.06 - 0.06 * (i % 3), **lichen) for i in range(8)],
+        # the crown of branches: antler-like, growing up and back from the brow
+        Cap(hx + 2, hy - 5, 12, hx + 8, hy - 18, 11, 1.7, 1.0, B_, tone=0.04),
+        Cap(hx + 8, hy - 18, 11, hx + 6, hy - 26, 11, 1.0, 0.5, B_, tone=0.06),
+        Cap(hx + 8, hy - 18, 11, hx + 19, hy - 22, 11, 0.9, 0.5, B_, tone=0.0),
+        Cap(hx + 14, hy - 20, 11, hx + 17, hy - 28, 11, 0.7, 0.4, B_, tone=0.0),
+        Cap(hx + 5, hy - 12, 11, hx + 0, hy - 17, 11, 0.9, 0.5, B_, tone=0.06),
+        Cap(hx - 2, hy - 5, 16, hx - 6, hy - 17, 15, 1.7, 1.0, B_, tone=0.08),
+        Cap(hx - 6, hy - 17, 15, hx - 15, hy - 21, 15, 1.0, 0.5, B_, tone=0.1),
+        Cap(hx - 12, hy - 20, 15, hx - 14, hy - 28, 15, 0.7, 0.4, B_, tone=0.1),
+        Cap(hx - 6, hy - 17, 15, hx - 3, hy - 25, 15, 0.9, 0.5, B_, tone=0.08),
+        Cap(hx - 4, hy - 11, 15, hx - 10, hy - 13, 15, 0.9, 0.5, B_, tone=0.1),
+        # a few leaves still on the branches
+        Ell(hx - 15, hy - 21, 16, 1.8, 1.2, 1, "oak", tone=0.1),
+        Ell(hx + 19, hy - 22, 12, 1.8, 1.2, 1, "oak", tone=-0.05),
+        Ell(hx - 10, hy - 13, 16, 1.5, 1.0, 1, "rust", tone=0.05),
+        # near arm: long, knotted, raking forward with twig fingers
+        Cap(44 + sx - stoop * 0.8, 40 + b * 0.5, 19, 38 + sx - 14 * reach, 56 - 12 * reach, 20, 4.0, 3.0, B_, tone=0.02, **bark),
+        Ell(38 + sx - 14 * reach, 56 - 12 * reach, 21, 3.0, 2.8, 3, B_, tone=0.06, **bark),  # elbow knot
+        Cap(38 + sx - 14 * reach, 56 - 12 * reach, 20, 33 + sx - 22 * reach, 69 - 16 * reach, 21, 2.8, 2.0, B_, tone=0.0, **bark),
+        *[Cap(33 + sx - 22 * reach, 69 - 16 * reach, 22, 29 + sx - 27 * reach + k * 2.2, 77 - 15 * reach + (k % 2) * 2, 22 + k * 0.3, 1.1, 0.4, B_,
+              tone=0.04 + 0.02 * k) for k in range(4)],
+    ]
+    ex, ey = hx - 4, hy + 0.5
+    glints = [
+        # deep sockets under the brow, a pale green glint in each
+        (ex, ey, "bark", 0), (ex + 1, ey, "bark", 0), (ex - 1, ey, "bark", 0), (ex, ey + 1, "bark", 0),
+        (ex + 4, ey, "bark", 0), (ex + 5, ey, "bark", 0), (ex + 4, ey + 1, "bark", 0),
+        (ex, ey + 0.2, "cabbage", 7), (ex + 4.4, ey + 0.2, "cabbage", 6),
+        # a crack of a mouth inside the beard
+        *[(hx - 5 + i, hy + 5.5, "bark", 0) for i in range(4)],
+    ]
+    if k != 1.0:  # the map sprite: smaller, only the eyes kept as glints
+        parts, glints = scaled(parts, glints[7:9], k)
+        size = int(round(BOSS * k))
+        return render(size, size, parts, seed=13, glints=glints, contour=2.2)
+    return render(BOSS, BOSS, parts, seed=13, glints=glints, contour=2.2)

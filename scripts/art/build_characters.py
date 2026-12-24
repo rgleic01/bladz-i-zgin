@@ -3,7 +3,7 @@
     python scripts/art/build_characters.py [--preview]
 
 Map sprites are hand-drawn pixel grids (characters.py); battle sprites are sculpted and lit (battlers.py).
-Battle sheets: 6 frames of 64×64 in a row: idle ×4, strike, hurt. Map idle sheets: 4 frames in a row.
+Battle sheets: 6 frames of 64×64 (bosses 96×96, looks.json `battleSize`) in a row: idle ×4, strike, hurt. Map idle sheets: 4 frames in a row.
 content/looks.json `characters` says which enemies use them and their map frame sizes.
 """
 import os
@@ -31,9 +31,10 @@ def save(img, name):
 def main():
     os.makedirs(OUT, exist_ok=True)
     sheets = [save(C.sheet(C.hero_walk(), 4), "hero-walk.png")]
-    for name, frames in (("utopiec", C.utopiec_map()), ("wilk", C.wolf_map()), ("upior", C.upior_map())):
+    leszy_map = [C.rim(B.leszy(breath=b, k=0.46)) for b in (0.0, 0.5, 1.0, 0.5)]
+    for name, frames in (("utopiec", C.utopiec_map()), ("wilk", C.wolf_map()), ("upior", C.upior_map()), ("leszy", leszy_map)):
         sheets.append(save(row(frames), f"{name}-map.png"))
-    for name, figure in (("hero", B.hero), ("utopiec", B.utopiec), ("wilk", B.wolf), ("upior", B.upior)):
+    for name, figure in (("hero", B.hero), ("utopiec", B.utopiec), ("wilk", B.wolf), ("upior", B.upior), ("leszy", B.leszy)):
         sheets.append(save(row(B.sheet_frames(figure)), f"{name}-battle.png"))
     if "--preview" in sys.argv:
         w = max(s.width for s in sheets)
