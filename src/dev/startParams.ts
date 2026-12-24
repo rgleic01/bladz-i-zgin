@@ -6,6 +6,8 @@ import type { SaveData } from "../state/save";
 /*
  * Playtest start routes (like ?join): they change the saved game, so use them on a fresh or throwaway save.
  *   ?start=area3   level 6, Area 1 shop gear + both relics, Jan in the party (trust 2), Area 1–2 story flags, 150 gr.
+ *   ?start=area4   level 8, Area 3 shop gear + all three relics, Jan and Sroka in the party (trust 2), Area 1–3 story
+ *                  flags, 130 gr. Use with ?world=wybrzeze (arriving from Kruczyn) or ?world=port.
  *   ?level=<n>     sets the level (XP at that level's threshold), full HP. Overrides the preset's level.
  *   ?gold=<n>      sets the purse.
  * Combine with ?world=<map>, e.g. ?world=gosciniec&start=area3&level=7.
@@ -21,6 +23,17 @@ const PRESETS: Record<string, Preset> = {
     equip: ["topor", "przeszywanica", "wilczy-kiel"],
     flags: ["a1-leszy-defeated", "a1-gate-passed", "a2-jan-joined", "a2-wodnik-defeated", "a2-gate-passed"],
     party: { jan: 2 },
+  },
+  area4: {
+    level: 8,
+    gold: 130,
+    items: { "dlugi-miecz": 1, kolczuga: 1, "srebrna-zawieszka": 1, ziola: 3, nalewka: 2, swieca: 3, "kwiat-paproci": 1, "gliniany-garnek": 1, sygnaturka: 1 },
+    equip: ["dlugi-miecz", "kolczuga", "srebrna-zawieszka"],
+    flags: [
+      "a1-leszy-defeated", "a1-gate-passed", "a2-jan-joined", "a2-wodnik-defeated", "a2-gate-passed",
+      "a3-sroka-joined", "a3-wilkolak-defeated", "a3-escaped", "a3-trial-done", "a3-gate-passed", "a3-act-done",
+    ],
+    party: { jan: 2, sroka: 2 },
   },
 };
 

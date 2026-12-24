@@ -124,10 +124,28 @@ Code to build, in order (each before the round that needs it):
       Relic sprite Items/Amulet.png frame 4. Headless: chests, wreck, warehouse, quay gate and Marta's glow render.
 - [x] Brief: "Round 6 in detail" (NPC ids and checked tiles, a4-q1…q5 story, a4-q6 „Nowy latarnik” with
       a4-h-lantern → a4-keeper-hired, a4-q7 „Na złe noce” with a4-h-iron + a4-h-amber, facts per quest).
-- [ ] Next for Area 4 (code): enemies (Morski upiór, Przemytnik, Stolem, Topielica morska) + Smętek numbers and
-      map spots (then set a4-smetek-defeated, drop it from `awaited`, tune „Światło pamięci”); the port shop stock and
-      skarbiec NPC (with R6); choice 4 `leaveParty`; the gate's requires.flags once R7 sets a4-act-done.
-      Done: chests, relic stages, the Song power (2026-12-24).
+- [x] Area 4 R6 merged (PR #17, 2026-12-24; GitHub shows it "closed", not "merged": the branch was deleted a moment
+      before the push landed; the content is in main): 19 NPCs, a4-q1–q5 story, side quests a4-q6/q7. Code with it:
+      NPC objects on port/wybrzeze at the tiles in their _notes (layouts.py; all reachable); sprites from Humanoid0 +
+      Player0. **Humanoid0 frames 100–103 are empty**: Area 3's Kasia, the stall-keeper and Sroka (NPC and companion)
+      had been invisible; fixed (Sroka = Player0 10), and scripts/content/spriteFrames.test.mjs now checks every content
+      sprite frame has pixels. Port shop `a4-kupiec-portowy` (shop.json): consumables, podkowa, new harpun/kord (9) and
+      brygantyna (def 4), placeholder names for Round 8. bosak power 6 → 7. Wendt moves to the tavern from a4-q3's
+      `ask` step (he says he's going there in `argue`). 138 lines voiced (fast 1.1×; Whisper on 4 fast lines: clear);
+      manifest 2,304/2,304. New start route `?start=area4` (L8, A3 gear, 3 relics, Jan + Sroka, A1–A3 flags, 130 gr).
+      Headless playtest (playwright, teleport + E + right answers): a4-q1…q7 all complete, both a4-q5 branches, read
+      steps at (34, 26) and (10, 4), the dunes at wybrzeze (42, 12), Wendt in the tavern (38, 6) from `argue` to `back`
+      and back on the quay after; 3 haggles at 34/32/38; gold 130 → 255 (story) → 187 after the haggles; no errors.
+- [x] Brief: "Round 7 in detail" (a4-q8 „Latarnia” with the key/spit/door/lamp/aftermath spots in the lighthouse,
+      a4-q9 „Zamek czeka” with a new `letter` step, a4-q10 „Spowiedź Sroki” (choice 4), a4-q11 „Droga na południe”
+      (a4-act-done), NPC lines, Sroka 07–09 (only if forgiven) + Jan 10–11, Round 6 flags and PR #17's new details,
+      fix-ups: Bartek's after-lines vs the player keeping the gaff/amulet, the Rudy joke, the shop names).
+- [ ] Code for Round 7 (before or on its merge): step-line `when` (`flag` / `flagNot`); quest step kind `letter`
+      (opens the letter, sets a4-letter-turns as it opens); Smętek fight at the lamp (40, 28) when a4-q8's lamp step
+      closes (defeatFlag a4-smetek-defeated; then drop it from storyPath `awaited`; tune „Światło pamięci”; storm
+      lantern / gaff / amulet help); `leaveParty: ["sroka"]` on a4-sroka-sent-away; gate requires.flags
+      ["a4-smetek-defeated", "a4-act-done"]. Still open: Area 4 enemies (Morski upiór, Przemytnik, Stolem, Topielica
+      morska) and their spots; the Powrót map (`to-powrot`).
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows

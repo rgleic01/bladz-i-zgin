@@ -471,6 +471,128 @@ step: options set `a4-sroka-forgiven` / `a4-sroka-sent-away`; her lines differ a
 (the road south; next: Powrót). Campfire talks: **3 new for Sroka** (after the confession only if forgiven: use
 `when` flags as in campfire.json), **2 new for Jan** (the sea; Kasia).
 
+### Round 7 in detail: story quests part 2, Sroka's confession, the act ending, campfire talks
+Files: **add** to `content/area4/quests.json` (quests `a4-q8`…`a4-q11`, line ids `a4-q<N>-NN`), `content/area4/npcs.json`
+(new lines with `when` on the Round 7 flags; one new NPC at most) and `content/campfire.json` (3 Sroka talks, 2 Jan
+talks). Same shapes as Round 6. Early B2; fast lines at 1.1× (`"pace": "fast"`) for Sroka and the quay, never for
+Smętek (he is slow and heavy: let his lines breathe). Rewards like Round 6's story quests (20–30 gr, 80–110 xp);
+the boss pays its own loot, so a4-q8 can pay less. Everything `"reviewed": false`.
+
+**What Round 6 left set (flags the player may have now).** Use them in `when` lines; never require the optional ones:
+- `a4-contract-read` (a4-q5, story: always set before Round 7 starts).
+- `a4-signal-seen` (a4-q4, story: always set).
+- `a4-agnieszka-trusted` **or** `a4-agnieszka-tricked` (a4-q5's choice: exactly one of them).
+- `a4-keeper-hired` (side quest a4-q6: optional). With it the player holds the **storm lantern** (`latarnia-sztormowa`).
+- `a4-bartek-helped` (side quest a4-q7: optional). With it the player holds the **iron gaff** (`bosak`) and the
+  **amber amulet** (`bursztynowy-amulet`).
+- From the relic thread (Round 5): the player may or may not hold **Bursztynowe serce** (`bursztynowe-serce`).
+
+**New details fixed by Round 6** (PR #17; build on them, don't contradict them):
+- The customs officer volunteered an evening alibi nobody asked for („wieczorem to ja śpię”), and Bertold noticed.
+- **Twelve jars per drop**, left on a flat stone by the northern rocks „dla pana na wieży”; nobody goes ashore.
+- **The tower stair has 123 steps, and the 13th creaks** (the old keeper told everyone to step over it); the door
+  at the bottom is locked **from the inside**, always.
+- The old keeper's rules: two jugs of oil a night; **never top up a hot lamp**; light at dusk, put out at dawn;
+  the worst hours are after midnight; **no sleep before three** („po trzeciej morze się uspokaja”).
+- **Agnieszka's shawl** is from Lübeck; Bertold brought it to her (Sroka's trick praised it).
+- The dune watchman who let them pass: „Następny nie będzie taki miły.”
+- Also: the original contract adds two clauses to the Round 1 copy (only the scribe may count the jars; for every
+  missing jar the castle takes „to, czego zamek zażąda”), and the lord's signature lies under a drop of red wax.
+  Two of Wendt's men no longer remember their wives' names (the log, day 14). The amber seller knows Sroka „but
+  nobody remembers where from”.
+
+**Places for Round 7** (wybrzeze; checked walkable):
+- The beach below the spit: (40, 20). The spit itself: (39–41, 22–23); the keeper's ghost (relic stage 3) stands
+  at (39, 22).
+- The lighthouse door: (40, 24). Inside (the tower's foot, the stair and the lamp are one room on the map):
+  just inside the door (40, 25); the foot of the stair (38, 26); the lamp at the back (40, 28); Smętek comes up
+  from the sea side, (42, 26). A step's `at` can be any of these.
+- The beach at dawn for the confession: (30, 17) (Bartek's stretch of sand, near the water), or the kapliczka on
+  the road (24, 11).
+
+**Story quests (part 2, in order).**
+1. **`a4-q8` „Latarnia”** (the harbour master; `requires.flags: ["a4-contract-read"]`). The approach, the fight,
+   the aftermath.
+   - *The key* (`talk`, a4-kapitan-portu): after the contract he trusts the kantor even less; the light must burn
+     before St Martin's or ships will break on the spit. **If `a4-keeper-hired`**, he hands his new keeper the key
+     and repeats one rule; **otherwise** he hires the stranger on the spot, in two sentences, and hands it over.
+     New in code: a step **line** may carry `when` (same shape as NPC `when`: `{ "flag": … }` / `{ "flagNot": … }`);
+     it plays only if it holds. Write both versions this way.
+   - *The spit at dusk* (`listen`, `at` wybrzeze (40, 20)): singing from the spit (bank C: three followed it this
+     month, two came back without their names); Sroka, fast and nervous; the wind.
+   - *The door and the stair* (`listen`, `at` (40, 25)): lock the door from the inside (the old keeper's rule; and
+     the way he was found); count the stair (123, the 13th creaks: someone forgets to step over it).
+   - *The lamp* (`listen`, `at` (40, 28)): lighting it; the old lamp goes out at the first gust. **If
+     `a4-keeper-hired`** (line `when`): the storm lantern holds the flame: „the fire the keeper lacked”. Then
+     **Smętek speaks** (voice `creature`, slow, never fast; 3–4 lines): he wants names, he takes what the sea is
+     owed; a hint that the stranger is a strange catch (his name is missing, not taken: „Ty nie masz czego mi
+     oddać.” or similar; no explanation). He is weak to light, iron and amber: let one line show he flinches from
+     the flame or the amber. **Claude Code**: the boss fight starts when this step closes (defeatFlag
+     `a4-smetek-defeated`); the storm lantern, the gaff and the amulet help in the fight (code side).
+   - *Aftermath* (`listen`, `at` (40, 28)), after the fight: the light burns; far out a ship turns away from the
+     rocks; the cold goes out of the room. Sroka is quiet for once. A small sign that something is given back (Bartek,
+     or Wendt's men, or the two who came back from the singing: one word comes back, not everything).
+   - `onComplete`: nothing new (the fight sets `a4-smetek-defeated`); `startQuests: ["a4-q9"]`.
+2. **`a4-q9` „Zamek czeka”** (the letter turns; starts when a4-q8 completes). By the lit lamp, the player's letter
+   reads differently. Steps:
+   - A short `listen` (Sroka, then silence): she asks to see the letter, or notices him reading it, and stops talking
+     mid-sentence. No confession yet.
+   - **A `letter` step** (new in code: it opens the player's letter, sets `a4-letter-turns` as it opens, and the
+     locked lines l14–l15 clear once their words are known: „Zamek czeka na ciebie, a jego pan dotrzymuje umów.
+     Należysz do niego od dnia swoich narodzin.”). Write only the step's `id`, `title` and a one-line narration
+     before it (`intro`: what the player sees: the light through the paper, words he hadn't been able to read).
+   - A closing `listen`: Jan's reaction (a bark note in a `note`-style line if he is mute, or his halting voice
+     with `when` `a2-jan-voice`) and Sroka's one line: she knows the hand („Znam ten charakter pisma.”), nothing
+     more.
+   - `onComplete.setFlags: ["a4-letter-turns"]` too (belt and braces); `startQuests: ["a4-q10"]`.
+3. **`a4-q10` „Spowiedź Sroki”** (choice 4; starts when a4-q9 completes; plays at dawn on the beach (30, 17)).
+   - A `listen` (Sroka, 5–7 lines, some fast but the key sentences at normal pace): **she forged the letter**, for
+     money, paid by the castle's man (no name: „człowiek z zamku”, „zarządca”), to buy her brother out of the castle
+     mines (sroka-03); she wrote a mother's words to a stranger abroad and never thought he'd come; she saw the
+     **elders' names in the castle archive** when she was paid, and **one was Wojciech** (just the name: no „sołtys”,
+     no explanation; the player knows a Wojciech). Reported speech fits (*Kazali mi, żebym…*, *Powiedział, że…*).
+   - A `choice` step (as a4-q5's): **forgive her** (`a4-sroka-forgiven`) or **send her away**
+     (`a4-sroka-sent-away`). 2–3 lines per option, hers different after each: forgiven, she promises something
+     concrete (she'll open what she can in the castle); sent away, she goes without a scene („Wiedziałam, że tak
+     będzie.”), maybe a last practical warning. **Claude Code** adds `leaveParty: ["sroka"]` for the sent-away
+     option (code side; don't write it).
+   - No rewards beyond xp. `startQuests: ["a4-q11"]`.
+4. **`a4-q11` „Droga na południe”** (the act ending; starts when a4-q10 completes). The port after the light:
+   - The harbour master (lines `when` on `a4-agnieszka-trusted` / `-tricked`: what he heard from the kantor; Bertold
+     either knows a friend helped him or suspects a theft) and the way out: **the quay's land gate** to the road
+     south, the gate „Próba fal” (his trial, Round 5).
+   - One or two goodbyes on the coast (`talk`, short): Bartek's wife or Gertruda (a word come back), Agnieszka
+     (`when` on her flag). The smugglers: one line from the innkeeper is enough („Szczupak wyjechał. Nic nie
+     słyszałem.”).
+   - Sroka's last line in the area **only** `when` `a4-sroka-forgiven`; if sent away she is gone (no lines).
+   - `onComplete.setFlags: ["a4-act-done"]` (the gate needs it with `a4-smetek-defeated`). The road leads back
+     towards the first village (**Powrót**, next brief): one line can say the mist is thicker to the south.
+
+**NPC lines** (in `npcs.json`, `when` on the new flags): after `a4-smetek-defeated` the port and the village notice
+the light (2–4 people, one line each); after `a4-letter-turns` nothing changes for NPCs (it's private). After
+choice 4, the amber seller asks where Sroka went (`a4-sroka-sent-away`) or greets her again (`a4-sroka-forgiven`).
+
+**Campfire talks** (`content/campfire.json`, in the existing shapes; ids continue: `sroka-07`…`sroka-09`,
+`jan-10`, `jan-11`):
+- **Sroka 07–09**, kind `listen`, voice `sroka`, all `when: { "flag": "a4-sroka-forgiven" }` (they never play if
+  she was sent away). After the confession, so she can say what she couldn't before: her brother (a name, his age,
+  what she'll do when he's out); how you write a mother's voice („synku” was the hardest word); what the archive
+  room looked like (no more names than Wojciech). Answer language: Polish for 07, English for 08–09.
+- **Jan 10–11**, kind `note` with `spoken` (`when` `a2-jan-voice`), as jan-07…09: **the sea** (he has never seen
+  it; a new word for his list) and **Kasia** (she'd be afraid of the water; what he'll tell her). `when`:
+  `{ "flag": "a4-contract-read" }` for jan-10 and `{ "flag": "a4-smetek-defeated" }` for jan-11.
+
+**Fix-ups from Round 6** (small; return corrected entries in the same PR):
+- **The player keeps the gaff and the amulet** (they're his gear), but `a4-zona-bartka-amb-03` says „Bartek nosi
+  bursztyn na szyi” and `a4-bartek-amb-03` „Żelazo. Bursztyn. Pamiętam.” Reword both so Bartek only held them, or
+  was shown them (e.g. he held the amber all evening and gave it back).
+- `a4-rudy-amb-02` („Rudy jestem, bo rudy, a nie dlatego, że coś ukradłem”): the joke doesn't land, since *rudy*
+  has no thief sense. Reword or replace.
+- Placeholder names for the port shop's new items (`harpun` „Harpun”, `kord` „Kord”, `brygantyna` „Brygantyna”):
+  confirm or rename (Round 8 can do it instead).
+
+Keep for later: Racibor's name (Area 5); the player's name (Area 6); what the jars hold (never say it in Area 4).
+
 ### Round 8 (small): review and fill-ins
 Attack names for the Area 4 enemies and Smętek, **Smętek's dying line** (`defeatLine`, voice `creature`, a hint), the
 port shop's item names, labels for anything new. Return corrected entries only, with a note of what changed.
