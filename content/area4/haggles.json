@@ -1,0 +1,563 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 4 port haggles (the Area 3 shape), 3, all use quest: Round 6's side quests use them as haggle steps. Each buys something that helps against Smętek: an amber charm (a4-h-amber), a storm lantern with oil (a4-h-lantern), an iron gaff (a4-h-iron).",
+    "Every haggle: round 1 → a fair counter → round 3 (his last word, where the deal closes); an insult in round 2 leads to the angry round. The listening trap is in the „Zgoda, …” options: ten higher than he just said (czterdzieści sześć vs pięćdziesiąt sześć) or his earlier price.",
+    "Merchant ids from the brief: a4-bursztyniarz (amber seller on the quay, voice man; not the Lübeck merchant, so no broken Polish), a4-kupiec-portowy (ship chandler, man-gruff), a4-rybak (fisherman, old-man).",
+    "New items added to content/items.json as kind quest placeholders (their real kind and bonuses are game design, so Claude Code sets them): bursztynowy-amulet („Bursztynowy amulet”, a charm), latarnia-sztormowa („Latarnia sztormowa”), bosak („Żelazny bosak”). Prices: 55/50/45 to start, good deals at 38/34/32, a little above Area 3: check them against the player's purse."
+  ],
+  "haggles": [
+    {
+      "id": "a4-h-amber",
+      "merchant": "a4-bursztyniarz",
+      "use": "quest",
+      "item": "bursztynowy-amulet",
+      "target": 38,
+      "intro": [
+        {
+          "voice": "man",
+          "text": "Bursztyn polerowany, z dziurką na rzemyk. Taki nosili rybacy, kiedy jeszcze wierzyli w stare rzeczy. Ja tam wierzę.",
+          "en": "Polished amber, with a hole for a leather cord. Fishermen used to wear these when they still believed in the old things. I still do."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "man",
+              "text": "Pięćdziesiąt pięć groszy. Mniej nie wezmę, to robota na cały tydzień.",
+              "en": "Fifty-five grosze. I won't take less, that's a whole week's work."
+            }
+          ],
+          "price": 55,
+          "options": [
+            {
+              "text": "Dam czterdzieści.",
+              "en": "I'll give forty.",
+              "feedback": "A fair counter-offer: he comes down.",
+              "result": 46
+            },
+            {
+              "text": "Pięćdziesiąt pięć? Biorę.",
+              "en": "Fifty-five? I'll take it.",
+              "feedback": "You took his first price: no haggling at all.",
+              "result": 55,
+              "end": true
+            },
+            {
+              "text": "Dam sześćdziesiąt.",
+              "en": "I'll give sixty.",
+              "feedback": "He asked fifty-five and you offered more.",
+              "result": 60,
+              "end": true
+            },
+            {
+              "text": "Pewnie znalazłeś go na plaży za darmo.",
+              "en": "You probably found it on the beach for nothing.",
+              "feedback": "Too rude: he ends the talk.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "man",
+              "text": "Czterdzieści? Ech. Niech będzie czterdzieści sześć, ale tylko dla ciebie.",
+              "en": "Forty? Eh. Let's say forty-six, but only for you."
+            }
+          ],
+          "price": 46,
+          "options": [
+            {
+              "text": "Dam czterdzieści.",
+              "en": "I'll give forty.",
+              "feedback": "A sensible step: he comes down again.",
+              "result": 42
+            },
+            {
+              "text": "Zgoda, czterdzieści sześć.",
+              "en": "Agreed, forty-six.",
+              "feedback": "A deal at forty-six, above the target.",
+              "result": 46,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt sześć.",
+              "en": "Agreed, fifty-six.",
+              "feedback": "He had just said czterdzieści sześć (46), not pięćdziesiąt sześć (56).",
+              "result": 56,
+              "end": true
+            },
+            {
+              "text": "Dziesięć groszy i po sprawie.",
+              "en": "Ten grosze and that's that.",
+              "feedback": "An insult: he raises the price.",
+              "result": 65,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "man",
+              "text": "Czterdzieści dwa. Ostatnie słowo, bo dzieci w domu głodne.",
+              "en": "Forty-two. Final word, because the children at home are hungry."
+            }
+          ],
+          "price": 42,
+          "options": [
+            {
+              "text": "Dam trzydzieści osiem i ani grosza więcej.",
+              "en": "I'll give thirty-eight and not a grosz more.",
+              "feedback": "Firm and fair: he takes it.",
+              "result": 38,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści dwa.",
+              "en": "Agreed, forty-two.",
+              "feedback": "Close, but above the target.",
+              "result": 42,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt dwa.",
+              "en": "Agreed, fifty-two.",
+              "feedback": "He said czterdzieści dwa (42), not pięćdziesiąt dwa (52).",
+              "result": 52,
+              "end": true
+            },
+            {
+              "text": "Trzydzieści, ostatnie słowo.",
+              "en": "Thirty, final word.",
+              "feedback": "Too low after his last word: he walks away.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "man",
+              "text": "Dziesięć groszy? Za taką obrazę teraz sześćdziesiąt pięć!",
+              "en": "Ten grosze? For an insult like that, now it's sixty-five!"
+            }
+          ],
+          "price": 65,
+          "options": [
+            {
+              "text": "Przepraszam. Dam czterdzieści pięć.",
+              "en": "Sorry. I'll give forty-five.",
+              "feedback": "The apology helps a little, but not enough.",
+              "result": 45,
+              "end": true
+            },
+            {
+              "text": "Zgoda, sześćdziesiąt pięć.",
+              "en": "Agreed, sixty-five.",
+              "feedback": "You paid for your insult.",
+              "result": 65,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Czterdzieści?",
+              "en": "Forgive me. Forty?",
+              "feedback": "He accepts the apology, grudgingly: above the target.",
+              "result": 40,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "man",
+            "text": "Utargowałeś jak rybaczka na targu. Noś go na szyi, przyda się w ciemne noce.",
+            "en": "You haggled like a fishwife at the market. Wear it round your neck, it'll come in handy on dark nights."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "man",
+            "text": "Przepłaciłeś, ale bursztyn jest dobry. Noś zdrowo.",
+            "en": "You overpaid, but the amber's good. Wear it in good health."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 55 → 46 → 42 (good at 38); the insult → 65. A local amber seller (voice man), not the Lübeck merchant. Item id bursztynowy-amulet is new: Claude Code adds it (a charm)."
+    },
+    {
+      "id": "a4-h-lantern",
+      "merchant": "a4-kupiec-portowy",
+      "use": "quest",
+      "item": "latarnia-sztormowa",
+      "target": 34,
+      "intro": [
+        {
+          "voice": "man-gruff",
+          "text": "Latarnia sztormowa, szkło grube, knot nowy. Nie zgaśnie nawet na cyplu, kiedy wieje od morza.",
+          "en": "A storm lantern, thick glass, new wick. It won't go out even on the spit when the wind's off the sea."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "man-gruff",
+              "text": "Pięćdziesiąt groszy, razem z dzbanem oliwy.",
+              "en": "Fifty grosze, with a jug of oil."
+            }
+          ],
+          "price": 50,
+          "options": [
+            {
+              "text": "Dam trzydzieści.",
+              "en": "I'll give thirty.",
+              "feedback": "A fair counter-offer: he comes down.",
+              "result": 42
+            },
+            {
+              "text": "Pięćdziesiąt? Dobrze, biorę.",
+              "en": "Fifty? Fine, I'll take it.",
+              "feedback": "You took his first price: no haggling at all.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "Dam sześćdziesiąt.",
+              "en": "I'll give sixty.",
+              "feedback": "He asked fifty and you offered more.",
+              "result": 60,
+              "end": true
+            },
+            {
+              "text": "Za taki złom? Chyba żartujesz.",
+              "en": "For that junk? You must be joking.",
+              "feedback": "Too rude: he ends the talk.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "man-gruff",
+              "text": "Trzydzieści? Samo szkło tyle kosztuje. Czterdzieści dwa, i to z oliwą.",
+              "en": "Thirty? The glass alone costs that. Forty-two, and that's with the oil."
+            }
+          ],
+          "price": 42,
+          "options": [
+            {
+              "text": "Dam trzydzieści pięć.",
+              "en": "I'll give thirty-five.",
+              "feedback": "A sensible step: he comes down again.",
+              "result": 38
+            },
+            {
+              "text": "Zgoda, czterdzieści dwa.",
+              "en": "Agreed, forty-two.",
+              "feedback": "A deal at forty-two, above the target.",
+              "result": 42,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt dwa.",
+              "en": "Agreed, fifty-two.",
+              "feedback": "He had just said czterdzieści dwa (42), not pięćdziesiąt dwa (52).",
+              "result": 52,
+              "end": true
+            },
+            {
+              "text": "Pięć groszy i ani grosza więcej.",
+              "en": "Five grosze and not a grosz more.",
+              "feedback": "An insult: he raises the price.",
+              "result": 60,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "man-gruff",
+              "text": "Trzydzieści osiem. Taniej nie dam, bo stracę.",
+              "en": "Thirty-eight. I won't go cheaper, I'd lose on it."
+            }
+          ],
+          "price": 38,
+          "options": [
+            {
+              "text": "Dam trzydzieści cztery i podajemy sobie ręce.",
+              "en": "I'll give thirty-four and we shake hands.",
+              "feedback": "Firm and fair: he takes it.",
+              "result": 34,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści osiem.",
+              "en": "Agreed, thirty-eight.",
+              "feedback": "Close, but above the target.",
+              "result": 38,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści osiem.",
+              "en": "Agreed, forty-eight.",
+              "feedback": "He said trzydzieści osiem (38), not czterdzieści osiem (48).",
+              "result": 48,
+              "end": true
+            },
+            {
+              "text": "Dwadzieścia i koniec.",
+              "en": "Twenty and that's the end of it.",
+              "feedback": "Too low after his last word: he walks away.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "man-gruff",
+              "text": "Pięć groszy? Teraz sześćdziesiąt, i to bez oliwy!",
+              "en": "Five grosze? Now it's sixty, and without the oil!"
+            }
+          ],
+          "price": 60,
+          "options": [
+            {
+              "text": "Przepraszam. Dam czterdzieści.",
+              "en": "Sorry. I'll give forty.",
+              "feedback": "The apology helps a little, but not enough.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Zgoda, sześćdziesiąt.",
+              "en": "Agreed, sixty.",
+              "feedback": "You paid for your insult.",
+              "result": 60,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Trzydzieści osiem?",
+              "en": "Forgive me. Thirty-eight?",
+              "feedback": "He accepts the apology, grudgingly: above the target.",
+              "result": 38,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "man-gruff",
+            "text": "Dobrze się targujesz. Pamiętaj: knot podkręcaj powoli, bo będzie kopcić.",
+            "en": "You haggle well. Remember: turn the wick up slowly, or it'll smoke."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "man-gruff",
+            "text": "Drogo, ale światło to światło. W ciemności się przyda.",
+            "en": "Dear, but light is light. It'll come in handy in the dark."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 50 → 42 → 38 (good at 34); the insult → 60. The ship chandler (voice man-gruff). Item id latarnia-sztormowa is new: Claude Code adds it."
+    },
+    {
+      "id": "a4-h-iron",
+      "merchant": "a4-rybak",
+      "use": "quest",
+      "item": "bosak",
+      "target": 32,
+      "intro": [
+        {
+          "voice": "old-man",
+          "text": "Bosak, żelazny, kuty jeszcze przez starego kowala. Ryby nim wyciągam, ale niejeden mówi, że i na co innego jest dobry.",
+          "en": "A gaff, iron, forged by the old smith himself. I pull fish out with it, but many say it's good for other things too."
+        }
+      ],
+      "rounds": [
+        {
+          "lines": [
+            {
+              "voice": "old-man",
+              "text": "Czterdzieści pięć groszy. Żelazo jest dziś drogie.",
+              "en": "Forty-five grosze. Iron's dear these days."
+            }
+          ],
+          "price": 45,
+          "options": [
+            {
+              "text": "Dam trzydzieści.",
+              "en": "I'll give thirty.",
+              "feedback": "A fair counter-offer: he comes down.",
+              "result": 38
+            },
+            {
+              "text": "Czterdzieści pięć? Biorę.",
+              "en": "Forty-five? I'll take it.",
+              "feedback": "You took his first price: no haggling at all.",
+              "result": 45,
+              "end": true
+            },
+            {
+              "text": "Dam pięćdziesiąt.",
+              "en": "I'll give fifty.",
+              "feedback": "He asked forty-five and you offered more.",
+              "result": 50,
+              "end": true
+            },
+            {
+              "text": "Zardzewiały jakiś. Nic niewart.",
+              "en": "It's rusty. Worthless.",
+              "feedback": "Too rude: he ends the talk.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "old-man",
+              "text": "Trzydzieści? Za żelazo? No dobra, trzydzieści osiem.",
+              "en": "Thirty? For iron? Oh, all right, thirty-eight."
+            }
+          ],
+          "price": 38,
+          "options": [
+            {
+              "text": "Dam trzydzieści dwa.",
+              "en": "I'll give thirty-two.",
+              "feedback": "A sensible step: he comes down again.",
+              "result": 35
+            },
+            {
+              "text": "Zgoda, trzydzieści osiem.",
+              "en": "Agreed, thirty-eight.",
+              "feedback": "A deal at thirty-eight, above the target.",
+              "result": 38,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści osiem.",
+              "en": "Agreed, forty-eight.",
+              "feedback": "He had just said trzydzieści osiem (38), not czterdzieści osiem (48).",
+              "result": 48,
+              "end": true
+            },
+            {
+              "text": "Dam pięć groszy, więcej nie jest wart.",
+              "en": "I'll give five grosze, it's not worth more.",
+              "feedback": "An insult: he raises the price.",
+              "result": 55,
+              "next": "angry"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "voice": "old-man",
+              "text": "Trzydzieści pięć. Więcej nie zejdę, choćbyś płakał.",
+              "en": "Thirty-five. I won't come down any more, even if you cry."
+            }
+          ],
+          "price": 35,
+          "options": [
+            {
+              "text": "Trzydzieści dwa i bierzemy się za ręce.",
+              "en": "Thirty-two and we shake on it.",
+              "feedback": "Firm and fair: he takes it.",
+              "result": 32,
+              "end": true
+            },
+            {
+              "text": "Zgoda, trzydzieści pięć.",
+              "en": "Agreed, thirty-five.",
+              "feedback": "Close, but above the target.",
+              "result": 35,
+              "end": true
+            },
+            {
+              "text": "Zgoda, czterdzieści pięć.",
+              "en": "Agreed, forty-five.",
+              "feedback": "He said trzydzieści pięć (35); forty-five was his first price.",
+              "result": 45,
+              "end": true
+            },
+            {
+              "text": "Dwadzieścia i koniec.",
+              "en": "Twenty and that's the end of it.",
+              "feedback": "Too low after his last word: he walks away.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "lines": [
+            {
+              "voice": "old-man",
+              "text": "Pięć groszy? Za taką obrazę teraz pięćdziesiąt pięć!",
+              "en": "Five grosze? For an insult like that, now it's fifty-five!"
+            }
+          ],
+          "price": 55,
+          "options": [
+            {
+              "text": "Przepraszam. Dam czterdzieści.",
+              "en": "Sorry. I'll give forty.",
+              "feedback": "The apology helps a little, but not enough.",
+              "result": 40,
+              "end": true
+            },
+            {
+              "text": "Zgoda, pięćdziesiąt pięć.",
+              "en": "Agreed, fifty-five.",
+              "feedback": "You paid for your insult.",
+              "result": 55,
+              "end": true
+            },
+            {
+              "text": "Wybacz. Trzydzieści pięć?",
+              "en": "Forgive me. Thirty-five?",
+              "feedback": "He accepts the apology, grudgingly: above the target.",
+              "result": 35,
+              "end": true
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "won": [
+          {
+            "voice": "old-man",
+            "text": "Utargowałeś. Weź go i trzymaj blisko, jak pójdziesz nocą na cypel.",
+            "en": "You've beaten me down. Take it, and keep it close if you go to the spit at night."
+          }
+        ],
+        "lost": [
+          {
+            "voice": "old-man",
+            "text": "Zapłaciłeś dużo, ale żelazo jest dobre. Nie zawiedzie.",
+            "en": "You paid a lot, but the iron's good. It won't let you down."
+          }
+        ]
+      },
+      "reviewed": false,
+      "_note": "Spoken prices: 45 → 38 → 35 (good at 32); the insult → 55. An old fisherman (voice old-man). Item id bosak (an iron gaff) is new: Claude Code adds it (a weapon, or a charm against Smętek)."
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "The Area 4 relic gauntlet (schema: SIDE.md, as Area 3's). Stage bank items: listening/relic.json (ids a4-l-relic-N-NN).",
+    "New item: bursztynowe-serce (kind relic, Polish name „Bursztynowe serce”), added to content/items.json. English: \"A heart of polished amber on a horsehair cord, warm in the hand, a tiny flame caught inside it; the lighthouse keeper wore it until he died.\"",
+    "Places (map wybrzeze): stage 1, Marta on the beach at (14, 20); stage 2, the keeper's widow on the road by hut 1 at (13, 9); stage 3, the keeper's ghost beside the path to the lighthouse door at (39, 22).",
+    "Voices: Marta and the widow both old-woman (Marta gossips fast and bright; the widow speaks slowly, in grief); the ghost creature (alive or not left open, as the sexton in Area 3).",
+    "The thread: Marta braided the heart's horsehair cord; the widow took the heart off his neck on the stairs and hid it in her chest, and by morning it was gone though the chest was locked; the ghost has it and gives it with the hint: Smętek (unnamed, „on”) fears fire, iron and amber; the keeper had iron and amber, but his fire went out. Consistent with bank C (found halfway up the stairs, an iron bar in his hand, lit twice that night).",
+    "verse: the MEMORY verse of „Pieśń o Świetle”, scratched on the back of the heart. Four trochaic lines of eight syllables, rhymed AABB (toni/dłoni, fala/zapala), memory and light only, no story.",
+    "requires.flags is empty (the brief): the gauntlet opens on arrival, so its Song power can help against Smętek. The Song power itself is Claude Code's.",
+    "Sprite: placeholder Items/Amulet.png frame 10; Claude Code picks an amber-coloured amulet frame."
+  ],
+  "id": "a4-relic",
+  "item": "bursztynowe-serce",
+  "name": "Bursztynowe serce",
+  "nameEn": "The amber heart",
+  "sprite": {
+    "sheet": "Items/Amulet.png",
+    "frame": 10
+  },
+  "found": {
+    "_note": "Shown once, before stage 1.",
+    "narration": "Na plaży stara Marta przesiewa wodorosty. W osadzie mówią, że latarnik nosił na szyi serce z bursztynu i że od jego śmierci nikt go nie widział. Kto wie, gdzie jest, ten milczy.",
+    "narrationEn": "On the beach old Marta is sieving seaweed. In the village they say the lighthouse keeper wore a heart of amber round his neck, and that since his death nobody has seen it. Whoever knows where it is keeps quiet."
+  },
+  "requires": {
+    "flags": []
+  },
+  "stages": [
+    {
+      "id": "a4-relic-1",
+      "title": "Na plaży",
+      "titleEn": "On the beach",
+      "name": "Marta",
+      "voice": "old-woman",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "heard",
+        "gap",
+        "response"
+      ],
+      "difficulty": [
+        1,
+        2
+      ],
+      "intro": [
+        {
+          "voice": "old-woman",
+          "text": "Czego tu szukasz? Bursztyn jest dla tych, co wstają przed świtem.",
+          "en": "What are you looking for here? Amber is for those who get up before dawn."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Serce latarnika? Sznurek do niego ja uplotłam, dawno temu. Posłuchaj starej, to ci powiem, gdzie szukać.",
+          "en": "The keeper's heart? I braided its cord myself, long ago. Listen to an old woman, and I'll tell you where to look."
+        }
+      ],
+      "win": [
+        {
+          "voice": "old-woman",
+          "text": "Uszy masz dobre. Idź do wdowy po latarniku, przy pierwszej chacie. Ona wie więcej, niż mówi.",
+          "en": "You've got good ears. Go to the keeper's widow, by the first hut. She knows more than she says."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "old-woman",
+          "text": "Za szybko gadam? Wszyscy tak mówią. Przyjdź jutro, będę tu machać sitem jak zawsze.",
+          "en": "Do I talk too fast? Everybody says so. Come tomorrow, I'll be here shaking my sieve as always."
+        }
+      ]
+    },
+    {
+      "id": "a4-relic-2",
+      "title": "Przy chacie wdowy",
+      "titleEn": "By the widow's hut",
+      "name": "Wdowa po latarniku",
+      "voice": "old-woman",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "tone",
+        "who",
+        "detail",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        2
+      ],
+      "intro": [
+        {
+          "voice": "old-woman",
+          "text": "Miesiąc temu go pochowałam. A ty przychodzisz pytać o serce.",
+          "en": "A month ago I buried him. And you come asking about the heart."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Zdjęłam mu je z szyi, tam, na schodach. Posłuchaj najpierw, jaki był. Potem powiem ci resztę.",
+          "en": "I took it off his neck, there on the stairs. First listen to what he was like. Then I'll tell you the rest."
+        }
+      ],
+      "win": [
+        {
+          "voice": "old-woman",
+          "text": "Słuchasz jak on. On też zawsze słuchał. Serce zniknęło z mojej skrzyni, a skrzynia była zamknięta. Idź na cypel, kiedy się ściemni. Jeśli on tam jest, ma je przy sobie.",
+          "en": "You listen like him. He always listened too. The heart vanished from my chest, and the chest was locked. Go to the spit when it gets dark. If he's there, he has it with him."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "old-woman",
+          "text": "Nie rozumiesz. Nikt nie rozumie. Zostaw mnie dziś samą.",
+          "en": "You don't understand. Nobody understands. Leave me alone today."
+        }
+      ]
+    },
+    {
+      "id": "a4-relic-3",
+      "title": "Przy drzwiach latarni",
+      "titleEn": "By the lighthouse door",
+      "name": "Duch latarnika",
+      "voice": "creature",
+      "hp": 3,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "notSaid",
+        "sequence",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Nie bój się. Ja tylko pilnuję drzwi. Ktoś musi.",
+          "en": "Don't be afraid. I'm only guarding the door. Someone has to."
+        },
+        {
+          "voice": "creature",
+          "text": "Chcesz serce? Najpierw posłuchaj, co się stało tamtej nocy na schodach.",
+          "en": "You want the heart? First hear what happened that night on the stairs."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Weź je. I zapamiętaj: on boi się ognia, żelaza i bursztynu. Ja miałem żelazo i bursztyn. Zabrakło mi ognia.",
+          "en": "Take it. And remember: he fears fire, iron and amber. I had iron and amber. I ran out of fire."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Nie, jeszcze nie rozumiesz. Wróć, kiedy będzie ciemniej.",
+          "en": "No, you don't understand yet. Come back when it's darker."
+        }
+      ]
+    }
+  ],
+  "outro": [
+    {
+      "voice": "creature",
+      "text": "Serce jest ciepłe, choć noc jest zimna. W środku bursztynu zastygł maleńki płomyk, jak iskra w żywicy.",
+      "en": "The heart is warm, though the night is cold. Inside the amber a tiny flame has set, like a spark in resin."
+    },
+    {
+      "voice": "creature",
+      "text": "Na odwrocie ktoś wydrapał cztery krótkie wersy.",
+      "en": "On the back someone has scratched four short lines."
+    }
+  ],
+  "reward": {
+    "money": 60,
+    "xp": 140
+  },
+  "verse": [
+    {
+      "voice": "creature",
+      "text": "Pamięć świeci w ciemnej toni,",
+      "en": "Memory shines in the dark deep,"
+    },
+    {
+      "voice": "creature",
+      "text": "każde imię trzyma w dłoni.",
+      "en": "it holds every name in its hand."
+    },
+    {
+      "voice": "creature",
+      "text": "Choć zapomni brzeg i fala,",
+      "en": "Though the shore and the wave forget,"
+    },
+    {
+      "voice": "creature",
+      "text": "pamięć światło w nas zapala.",
+      "en": "memory lights a light in us."
+    }
+  ],
+  "lore": "Amber (bursztyn) is fossilised tree resin; Baltic storms wash it up with the seaweed, especially in autumn, and it has been gathered and traded from this coast since antiquity. In this valley each place kept one verse of the song sung on Kupala Night; the coast's verse, the verse of memory, was scratched on the back of an amber heart that the lighthouse keeper wore."
+}
