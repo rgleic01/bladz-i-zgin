@@ -14,6 +14,17 @@
     "leszy": { "enemies": ["boss-leszy"], "map": "characters/leszy-map.png", "width": 44, "height": 44, "battle": "characters/leszy-battle.png", "battleSize": 96 }
   },
   "maps": {
+    "gosciniec": {
+      "atmosphere": {
+        "darkness": 0.12, "darknessColor": "#141c22", "fog": 0.06, "vignette": 0.36, "saturation": -0.04,
+        "lights": [{ "x": 28.66, "y": 10.3, "kind": "candle" }]
+      },
+      "shafts": [],
+      "mist": [{ "x": 9, "y": 8, "scale": 1 }, { "x": 39, "y": 8, "scale": 1 }, { "x": 9, "y": 22, "scale": 1.1 }],
+      "fireflies": [],
+      "leaves": 3,
+      "bloom": 0
+    },
     "prolog": {
       "atmosphere": {
         "darkness": 0.22, "darknessColor": "#0e181b", "fog": 0.14, "vignette": 0.42, "saturation": -0.1,
