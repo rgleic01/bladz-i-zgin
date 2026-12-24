@@ -59,12 +59,13 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   field strips, stooks, gallows, oak, the town down the road); looks.json maps + battles.gosciniec; test: zboj on
   gosciniec → gosciniec. Gallery: https://claude.ai/artifact/3UsrGpstLrxsuHL4S9roFQ
   Weak: fields are rectangles, verges blotchy up close, Area 3 enemies still DawnLike.
-- [ ] Miasteczko (branch visual/miasteczko, pushed, WAITING for Rob's yes): build_miasteczko.py (brick town wall,
+- [x] Miasteczko (visual/miasteczko, merged 2026-12-24): build_miasteczko.py (brick town wall,
   gate + corner towers clear of the passages, Voronoi cobbles, stalls (no awning at 25,11 where the kupiec stands),
   roofed well, plastered ratusz + clock tower, brick church + sygnaturka, churchyard, 3-gable burgher row);
   buildings.roof gained material "tile" (other maps rebuild identically). No town battles, so no backdrop.
   Screens: arrival opens a listening panel; scratchpad shots2.mjs/whole2.mjs press Escape.
   Gallery: https://claude.ai/artifact/KvztBViG8iNvbgYwDgLLUr. Weak: plain mud lanes, busy cobbles, plain church roof.
+- [ ] Loch (branch visual/loch): started.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
