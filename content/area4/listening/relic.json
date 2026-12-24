@@ -1,0 +1,740 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Listening items for the Area 4 relic gauntlet in relic.json: a4-relic-1 on the beach (Marta), a4-relic-2 by the widow's hut (the keeper's widow), a4-relic-3 by the lighthouse door (the keeper's ghost). 6 per stage; each stage needs hp + hearts − 1 = 5.",
+    "Stage 1 difficulty 1–2 (heard, gap, response), 4 fast items (Marta gossips): relic-1-01, 1-03, 1-05, 1-06. Stage 2 difficulty 2 (tone, who, detail, dictation). Stage 3 difficulty 2–3 (gist, notSaid, sequence, dictation), no fast lines. Questions in Polish.",
+    "The thread: Marta braided the cord; the widow took the heart off his neck on the stairs and it vanished from her locked chest; the ghost tells the night (lamp out, footsteps, cold; he lit it twice, something wet on the gallery, he ran down for the bar) and gives the heart with the hint: fire, iron, amber."
+  ],
+  "items": [
+    {
+      "id": "a4-l-relic-1-01",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Wstaję przed świtem, bo po sztormie bursztyn leży na wierzchu.",
+          "en": "I get up before dawn, because after a storm the amber lies on top.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "wierzchu",
+        "wierzch",
+        "wierzchem",
+        "wietrze"
+      ],
+      "answer": "wierzchu",
+      "explanation": "„Na wierzchu” (on top): na + locative. Wierzch is the base form, wierzchem instrumental; wietrze (wind) only sounds close.",
+      "keyPhrase": "leży na wierzchu",
+      "glossary": [
+        {
+          "form": "świtem",
+          "base": "świt",
+          "english": "dawn"
+        },
+        {
+          "form": "wierzchu",
+          "base": "wierzch",
+          "english": "top (na wierzchu: on top)"
+        }
+      ],
+      "tags": [
+        "amber"
+      ],
+      "difficulty": 1,
+      "creature": "a4-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-1-02",
+      "format": "heard",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Sznurek do serca uplotłam z końskiego włosia.",
+          "en": "I braided the cord for the heart out of horsehair."
+        }
+      ],
+      "options": [
+        "uplotłam",
+        "uplotła",
+        "plotłam",
+        "uplotę"
+      ],
+      "answer": "uplotłam",
+      "explanation": "„Uplotłam”: she (feminine, first person) braided it, finished. Uplotła is she; plotłam was braiding; uplotę is future.",
+      "keyPhrase": "Sznurek do serca uplotłam",
+      "glossary": [
+        {
+          "form": "Sznurek",
+          "base": "sznurek",
+          "english": "cord, string"
+        },
+        {
+          "form": "uplotłam",
+          "base": "pleść / upleść",
+          "english": "to braid"
+        },
+        {
+          "form": "włosia",
+          "base": "włosie",
+          "english": "horsehair"
+        }
+      ],
+      "tags": [
+        "amber",
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "creature": "a4-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-1-03",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Latarnik zawsze nosił serce na szyi.",
+          "en": "The keeper always wore the heart round his neck.",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "nosił",
+        "niósł",
+        "nosi",
+        "nosiła"
+      ],
+      "answer": "nosił",
+      "gapText": "Latarnik zawsze ___ serce na szyi.",
+      "explanation": "„Zawsze” is a habit: nosił (wore, habitually). Niósł is carrying something somewhere once.",
+      "keyPhrase": "zawsze nosił serce",
+      "glossary": [
+        {
+          "form": "nosił",
+          "base": "nosić",
+          "english": "to wear, carry (habitually)"
+        },
+        {
+          "form": "szyi",
+          "base": "szyja",
+          "english": "neck"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "amber"
+      ],
+      "difficulty": 2,
+      "creature": "a4-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-1-04",
+      "format": "gap",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Bursztyn zbieram tylko rano.",
+          "en": "I only gather amber in the morning."
+        }
+      ],
+      "options": [
+        "zbieram",
+        "zbiorę",
+        "zebrałam",
+        "zbiera"
+      ],
+      "answer": "zbieram",
+      "gapText": "Bursztyn ___ tylko rano.",
+      "explanation": "Her habit, now: zbieram (I gather). Zbiorę is future, zebrałam past, zbiera is she.",
+      "keyPhrase": "Bursztyn zbieram",
+      "glossary": [
+        {
+          "form": "zbieram",
+          "base": "zbierać / zebrać",
+          "english": "to gather"
+        }
+      ],
+      "tags": [
+        "amber"
+      ],
+      "difficulty": 1,
+      "creature": "a4-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-1-05",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Masz sito? Nie? To jak chcesz zbierać bursztyn, rękami?",
+          "en": "Have you got a sieve? No? Then how do you want to gather amber, with your hands?",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Nie mam. Pożyczysz mi?",
+        "Zbierałem wczoraj.",
+        "Bursztyn jest drogi.",
+        "Sito jest na plaży."
+      ],
+      "answer": "Nie mam. Pożyczysz mi?",
+      "explanation": "She points out you have no sieve: ask to borrow one.",
+      "keyPhrase": "Masz sito",
+      "glossary": [
+        {
+          "form": "sito",
+          "base": "sito",
+          "english": "sieve"
+        },
+        {
+          "form": "rękami",
+          "base": "ręka",
+          "english": "hand"
+        }
+      ],
+      "tags": [
+        "amber"
+      ],
+      "difficulty": 1,
+      "creature": "a4-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-1-06",
+      "format": "response",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Pytasz o serce latarnika? A kto ci o nim powiedział?",
+          "en": "You're asking about the keeper's heart? And who told you about it?",
+          "pace": "fast"
+        }
+      ],
+      "options": [
+        "Ludzie w porcie o nim mówią.",
+        "Serce jest z bursztynu.",
+        "Mówiłem o nim wczoraj.",
+        "Latarnik je nosił."
+      ],
+      "answer": "Ludzie w porcie o nim mówią.",
+      "explanation": "„Kto ci powiedział?” asks who: name the source.",
+      "keyPhrase": "kto ci o nim powiedział",
+      "glossary": [
+        {
+          "form": "powiedział",
+          "base": "mówić / powiedzieć",
+          "english": "to tell, say"
+        }
+      ],
+      "tags": [
+        "amber",
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "creature": "a4-relic-1",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-2-01",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Ludzie mówią, że on sam zgasił latarnię. On, który przez trzydzieści lat ani razu jej nie zgasił.",
+          "en": "People say he put the light out himself. He, who in thirty years never once let it go out."
+        }
+      ],
+      "question": "Co czuje wdowa?",
+      "options": [
+        "Gniew, że ludzie obwiniają męża.",
+        "Wstyd za męża.",
+        "Radość, że ludzie o nim pamiętają.",
+        "Strach przed latarnią."
+      ],
+      "answer": "Gniew, że ludzie obwiniają męża.",
+      "explanation": "„On, który przez trzydzieści lat ani razu…”: she is angry that people blame him.",
+      "keyPhrase": "ani razu jej nie zgasił",
+      "glossary": [
+        {
+          "form": "zgasił",
+          "base": "gasić / zgasić",
+          "english": "to put out"
+        },
+        {
+          "form": "ani razu",
+          "base": "ani razu",
+          "english": "not once"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a4-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-2-02",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Śpię teraz przy zapalonej świecy. Głupie, prawda? Jakby świeca mogła mi go oddać.",
+          "en": "I sleep by a lit candle now. Silly, isn't it? As if a candle could give him back to me."
+        }
+      ],
+      "question": "Co słychać w głosie wdowy?",
+      "options": [
+        "Smutek i trochę wstydu.",
+        "Złość na świecę.",
+        "Spokój i radość.",
+        "Tylko strach przed ciemnością."
+      ],
+      "answer": "Smutek i trochę wstydu.",
+      "explanation": "„Głupie, prawda? Jakby świeca mogła mi go oddać”: grief, and a little embarrassment at herself.",
+      "keyPhrase": "Jakby świeca mogła mi go oddać",
+      "glossary": [
+        {
+          "form": "zapalonej",
+          "base": "zapalony (zapalić)",
+          "english": "lit"
+        },
+        {
+          "form": "oddać",
+          "base": "oddawać / oddać",
+          "english": "to give back"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "night"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a4-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-2-03",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Pani latarnikowa, niech pani coś zje, proszę.",
+          "en": "Mrs Keeper, please, do eat something."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Dziękuję, dziecko. Nie jestem głodna.",
+          "en": "Thank you, child. I'm not hungry."
+        }
+      ],
+      "question": "Kim są te kobiety?",
+      "options": [
+        "Młoda sąsiadka, która opiekuje się wdową.",
+        "Matka i jej córka.",
+        "Dwie przekupki z targu.",
+        "Wdowa i jej służąca."
+      ],
+      "answer": "Młoda sąsiadka, która opiekuje się wdową.",
+      "explanation": "A younger woman calls her „pani latarnikowa” (the keeper's wife) and fusses over her; the widow calls her „dziecko”: a kind neighbour.",
+      "keyPhrase": "niech pani coś zje",
+      "glossary": [
+        {
+          "form": "latarnikowa",
+          "base": "latarnikowa",
+          "english": "the keeper's wife"
+        },
+        {
+          "form": "zje",
+          "base": "jeść / zjeść",
+          "english": "to eat"
+        },
+        {
+          "form": "głodna",
+          "base": "głodny",
+          "english": "hungry"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "village",
+        "register"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a4-relic-2",
+      "reviewed": false,
+      "_note": "„Latarnikowa”: the old way of naming a wife after her husband's trade (like kowalowa). Check it sounds right to you."
+    },
+    {
+      "id": "a4-l-relic-2-04",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Zdjęłam mu serce z szyi na schodach i schowałam do skrzyni. Rano skrzynia była zamknięta, a serca nie było.",
+          "en": "I took the heart off his neck on the stairs and hid it in the chest. In the morning the chest was locked, and the heart was gone."
+        }
+      ],
+      "question": "Co dziwnego stało się z sercem?",
+      "options": [
+        "Zniknęło z zamkniętej skrzyni.",
+        "Ktoś ukradł całą skrzynię.",
+        "Wdowa zgubiła je na schodach.",
+        "Zostało na szyi latarnika."
+      ],
+      "answer": "Zniknęło z zamkniętej skrzyni.",
+      "explanation": "„Rano skrzynia była zamknięta, a serca nie było”: gone from a locked chest.",
+      "keyPhrase": "serca nie było",
+      "glossary": [
+        {
+          "form": "Zdjęłam",
+          "base": "zdejmować / zdjąć",
+          "english": "to take off"
+        },
+        {
+          "form": "schowałam",
+          "base": "chować / schować",
+          "english": "to hide, put away"
+        },
+        {
+          "form": "skrzyni",
+          "base": "skrzynia",
+          "english": "chest"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "amber"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a4-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-2-05",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mąż nosił przy sobie żelazny pręt i bursztyn. Mówił, że to na złe noce.",
+          "en": "My husband carried an iron bar and amber with him. He said it was for bad nights."
+        }
+      ],
+      "question": "Co latarnik nosił przy sobie?",
+      "options": [
+        "Żelazny pręt i bursztyn.",
+        "Nóż i świecę.",
+        "Klucz i oliwę.",
+        "Bursztyn i świecę."
+      ],
+      "answer": "Żelazny pręt i bursztyn.",
+      "explanation": "„Żelazny pręt i bursztyn… na złe noce.”",
+      "keyPhrase": "żelazny pręt i bursztyn",
+      "glossary": [
+        {
+          "form": "pręt",
+          "base": "pręt",
+          "english": "bar, rod"
+        },
+        {
+          "form": "złe",
+          "base": "zły",
+          "english": "bad, evil"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "beliefs"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a4-relic-2",
+      "reviewed": false,
+      "_note": "Hint: iron and amber (Smętek's weaknesses)."
+    },
+    {
+      "id": "a4-l-relic-2-06",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mąż zapalał latarnię co wieczór.",
+          "en": "My husband lit the lighthouse every evening."
+        }
+      ],
+      "answer": "Mąż zapalał latarnię co wieczór.",
+      "accept": [],
+      "explanation": "„Zapalał” (imperfective, every evening), „co wieczór”.",
+      "keyPhrase": "co wieczór",
+      "glossary": [
+        {
+          "form": "zapalał",
+          "base": "zapalać / zapalić",
+          "english": "to light"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "creature": "a4-relic-2",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-3-01",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Tamta noc była cicha. Za cicha. Mewy nie krzyczały. Wiedziałem, że on przyjdzie od wody.",
+          "en": "That night was quiet. Too quiet. The gulls weren't crying. I knew he would come from the water."
+        }
+      ],
+      "question": "O czym mówi duch?",
+      "options": [
+        "Że tamtej nocy czuł, że coś nadchodzi.",
+        "Że lubił ciche noce.",
+        "Że mewy były głodne.",
+        "Że czekał na żonę."
+      ],
+      "answer": "Że tamtej nocy czuł, że coś nadchodzi.",
+      "explanation": "„Za cicha… Wiedziałem, że on przyjdzie”: he sensed something coming.",
+      "keyPhrase": "Wiedziałem, że on przyjdzie od wody",
+      "glossary": [
+        {
+          "form": "cicha",
+          "base": "cichy",
+          "english": "quiet"
+        },
+        {
+          "form": "krzyczały",
+          "base": "krzyczeć",
+          "english": "to cry, scream"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "night"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a4-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-3-02",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Światło go pali, żelazo rani, a bursztyn przypomina mu, kim był. Dlatego tak go nienawidzi.",
+          "en": "Light burns him, iron wounds him, and amber reminds him of who he was. That's why he hates it so."
+        }
+      ],
+      "question": "O czym mówi duch?",
+      "options": [
+        "O tym, co może pokonać istotę z wody.",
+        "O tym, jak się zapala latarnię.",
+        "O tym, gdzie leży bursztyn.",
+        "O tym, kim był on sam za życia."
+      ],
+      "answer": "O tym, co może pokonać istotę z wody.",
+      "explanation": "Light, iron and amber, each hurting „him” in its own way: what can beat the thing from the water.",
+      "keyPhrase": "Światło go pali, żelazo rani",
+      "glossary": [
+        {
+          "form": "pali",
+          "base": "palić",
+          "english": "to burn"
+        },
+        {
+          "form": "rani",
+          "base": "ranić",
+          "english": "to wound"
+        },
+        {
+          "form": "przypomina",
+          "base": "przypominać",
+          "english": "to remind"
+        },
+        {
+          "form": "nienawidzi",
+          "base": "nienawidzić",
+          "english": "to hate"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "beliefs"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "a4-relic-3",
+      "reviewed": false,
+      "_note": "The clearest hint of Smętek's weaknesses (light, iron, amber); Smętek stays unnamed („on”)."
+    },
+    {
+      "id": "a4-l-relic-3-03",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Na schodach miałem pręt, bursztyn i lampę. Lampa zgasła pierwsza.",
+          "en": "On the stairs I had the bar, the amber and the lamp. The lamp went out first."
+        }
+      ],
+      "options": [
+        "Miał żelazny pręt.",
+        "Miał bursztyn.",
+        "Miał lampę.",
+        "Miał nóż."
+      ],
+      "answer": "Miał nóż.",
+      "explanation": "Bar, amber, lamp. No knife.",
+      "keyPhrase": "pręt, bursztyn i lampę",
+      "glossary": [
+        {
+          "form": "schodach",
+          "base": "schody",
+          "english": "stairs"
+        },
+        {
+          "form": "zgasła",
+          "base": "gasnąć / zgasnąć",
+          "english": "to go out"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a4-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-3-04",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Najpierw zgasła lampa. Potem usłyszałem kroki na schodach. A potem było już tylko zimno.",
+          "en": "First the lamp went out. Then I heard footsteps on the stairs. And after that there was only cold."
+        }
+      ],
+      "options": [
+        "Zgasła lampa.",
+        "Usłyszał kroki na schodach.",
+        "Zrobiło się zimno."
+      ],
+      "explanation": "Lamp out → footsteps → cold.",
+      "keyPhrase": "Najpierw zgasła lampa",
+      "glossary": [
+        {
+          "form": "kroki",
+          "base": "krok",
+          "english": "footstep"
+        },
+        {
+          "form": "zimno",
+          "base": "zimno",
+          "english": "cold"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "night"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "a4-relic-3",
+      "reviewed": false
+    },
+    {
+      "id": "a4-l-relic-3-05",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Zapaliłem lampę drugi raz. Wtedy coś mokrego weszło na galerię. Zbiegłem po pręt, ale nie zdążyłem wrócić na górę.",
+          "en": "I lit the lamp a second time. Then something wet came onto the gallery. I ran down for the bar, but I didn't make it back up."
+        }
+      ],
+      "options": [
+        "Zapalił lampę drugi raz.",
+        "Coś mokrego weszło na galerię.",
+        "Zbiegł na dół po pręt.",
+        "Nie zdążył wrócić na górę."
+      ],
+      "explanation": "Lit it again → something wet on the gallery → ran down for the bar → never got back up (he was found halfway).",
+      "keyPhrase": "Zapaliłem lampę drugi raz",
+      "glossary": [
+        {
+          "form": "Zbiegłem",
+          "base": "zbiegać / zbiec",
+          "english": "to run down"
+        },
+        {
+          "form": "galerię",
+          "base": "galeria",
+          "english": "gallery (of a tower)"
+        },
+        {
+          "form": "zdążyłem",
+          "base": "zdążać / zdążyć",
+          "english": "to make it in time"
+        }
+      ],
+      "tags": [
+        "lighthouse",
+        "night"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "a4-relic-3",
+      "reviewed": false,
+      "_note": "Fits bank C: he lit it twice and was found halfway up the stairs with the iron bar."
+    },
+    {
+      "id": "a4-l-relic-3-06",
+      "format": "dictation",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Zabrakło mi ognia, nie odwagi.",
+          "en": "I ran out of fire, not of courage."
+        }
+      ],
+      "answer": "Zabrakło mi ognia, nie odwagi.",
+      "accept": [],
+      "explanation": "„Zabrakło” (+ genitive: ognia, odwagi), a comma before „nie”.",
+      "keyPhrase": "nie odwagi",
+      "glossary": [
+        {
+          "form": "Zabrakło",
+          "base": "brakować / zabraknąć",
+          "english": "to run out, be lacking"
+        },
+        {
+          "form": "odwagi",
+          "base": "odwaga",
+          "english": "courage"
+        }
+      ],
+      "tags": [
+        "lighthouse"
+      ],
+      "difficulty": 3,
+      "creature": "a4-relic-3",
+      "reviewed": false
+    }
+  ]
+}

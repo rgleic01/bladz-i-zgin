@@ -1,0 +1,157 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 4 whisper-locked chests (schema: SIDE.md). Three, placed by Claude Code: the dunes east of the fishing village (wybrzeze 44, 13), the wreck at the west end of the beach by the driftwood (wybrzeze 8, 21; wreck planks around it), warehouse 2 with the jars (port 19, 16).",
+    "The lock: a salt-crusted ship's chest whose padlock whispers like the sea. Gentler than Area 3's: heard, gap, response and dictation at difficulty 1–2 (the Area 4 banks have plenty of each; none of the dictations is fast).",
+    "Loot a little richer than Area 3 (8, 12, 18, 24, a rare 35), amber, candles, smoked eel and the usual healing; 2 rolls.",
+    "Readings as loot: the eight Round 1 chest readings, one entry each; the bestiary (stolemy) and the lighthouse keeper's log weigh 3, so the light / iron / amber hint turns up before the boss.",
+    "Suggested new loot items (not in the table, ids don't exist yet): zelazny-gwozdz, kind loot, „Żelazny gwóźdź z wraku”, English \"A hand-forged iron nail from a wreck; fishermen say iron keeps the water's things away\", sells for 3; solony-sledz, kind consumable (heal 8), „Solony śledź”, English \"A salted herring from a barrel; it keeps for months\". The brief's „iron” and „salt fish” would come in with these."
+  ],
+  "lock": {
+    "name": "Szept skrzyni",
+    "voice": "creature",
+    "hp": 2,
+    "hearts": 2,
+    "formats": [
+      "heard",
+      "gap",
+      "response",
+      "dictation"
+    ],
+    "difficulty": [
+      1,
+      2
+    ],
+    "intro": [
+      {
+        "voice": "creature",
+        "text": "Skrzynia okrętowa, cała w soli. Kłódka szumi jak morze w muszli.",
+        "en": "A ship's chest, crusted with salt. The padlock murmurs like the sea in a shell."
+      },
+      {
+        "voice": "creature",
+        "text": "Posłuchaj, co szepcze. Zrozumiesz, to puści.",
+        "en": "Listen to what it whispers. Understand it, and it will let go."
+      }
+    ],
+    "win": [
+      {
+        "voice": "creature",
+        "text": "Szczęk. Puściła. Ze środka pachnie smołą i solą.",
+        "en": "Click. It's let go. Inside it smells of tar and salt."
+      }
+    ],
+    "lose": [
+      {
+        "voice": "creature",
+        "text": "Kłódka ani drgnie, a morze w niej szumi dalej. Spróbuj jeszcze raz.",
+        "en": "The padlock won't budge, and the sea in it goes on murmuring. Try once more."
+      }
+    ]
+  },
+  "rolls": 2,
+  "loot": [
+    {
+      "weight": 6,
+      "money": 8
+    },
+    {
+      "weight": 5,
+      "money": 12
+    },
+    {
+      "weight": 3,
+      "money": 18
+    },
+    {
+      "weight": 2,
+      "money": 24
+    },
+    {
+      "weight": 1,
+      "money": 35
+    },
+    {
+      "weight": 4,
+      "item": "ziola",
+      "count": 2
+    },
+    {
+      "weight": 3,
+      "item": "nalewka",
+      "count": 1
+    },
+    {
+      "weight": 3,
+      "item": "gromnica",
+      "count": 1
+    },
+    {
+      "weight": 3,
+      "item": "swieca",
+      "count": 2
+    },
+    {
+      "weight": 4,
+      "item": "bursztyn",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "bursztyn",
+      "count": 2
+    },
+    {
+      "weight": 3,
+      "item": "wedzony-wegorz",
+      "count": 2
+    },
+    {
+      "weight": 2,
+      "item": "srebrny-denar",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "item": "mosiezny-pierscien",
+      "count": 1
+    },
+    {
+      "weight": 1,
+      "item": "rybia-luska",
+      "count": 1
+    },
+    {
+      "weight": 2,
+      "reading": "a4-r-contract-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a4-r-log-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a4-r-letter-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a4-r-letter-02"
+    },
+    {
+      "weight": 2,
+      "reading": "a4-r-note-01"
+    },
+    {
+      "weight": 3,
+      "reading": "a4-r-lighthouse-01"
+    },
+    {
+      "weight": 3,
+      "reading": "a4-r-bestiary-01"
+    },
+    {
+      "weight": 2,
+      "reading": "a4-r-chronicle-01"
+    }
+  ]
+}

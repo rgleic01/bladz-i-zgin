@@ -41,6 +41,7 @@
     { "id": "kwiat-paproci", "name": "Ognisty kwiat paproci", "kind": "relic" },
     { "id": "gliniany-garnek", "name": "Gliniany garnek", "kind": "relic" },
     { "id": "sygnaturka", "name": "Sygnaturka", "kind": "relic" },
+    { "id": "bursztynowe-serce", "name": "Bursztynowe serce", "kind": "relic" },
     { "id": "wiecierz", "name": "Więcierz Łucji", "kind": "quest" },
     { "id": "kora-jana", "name": "Kora od Jana", "kind": "quest" },
     { "id": "a3-lek-na-glos", "name": "Lek na głos", "kind": "quest" },
@@ -55,6 +56,10 @@
     { "id": "srebrny-denar", "name": "Srebrny denar", "kind": "loot" },
     { "id": "woskowy-amulet", "name": "Woskowy amulet", "kind": "loot" },
     { "id": "bursztyn", "name": "Bryłka bursztynu", "kind": "loot" },
-    { "id": "mosiezny-pierscien", "name": "Mosiężny pierścień", "kind": "loot" }
+    { "id": "mosiezny-pierscien", "name": "Mosiężny pierścień", "kind": "loot" },
+
+    { "id": "bursztynowy-amulet", "name": "Bursztynowy amulet", "kind": "quest", "_note": "Placeholder (Area 4 haggle a4-h-amber): Claude Code sets kind and bonus (a charm)." },
+    { "id": "latarnia-sztormowa", "name": "Latarnia sztormowa", "kind": "quest", "_note": "Placeholder (Area 4 haggle a4-h-lantern): Claude Code sets kind and use (light against Smętek)." },
+    { "id": "bosak", "name": "Żelazny bosak", "kind": "quest", "_note": "Placeholder (Area 4 haggle a4-h-iron): Claude Code sets kind (a weapon or a charm against Smętek)." }
   ]
 }

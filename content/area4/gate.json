@@ -1,0 +1,797 @@
+{
+  "_notes": [
+    "Area 4 gate „Próba fal”, spoken by the harbour master (voice guard) on the quay: to leave Mewin for the road south he wants proof the stranger can follow the port at speed.",
+    "36 items: 16 listening (l01–l08 fast, l09–l16 normal), 8 dictation (d01–d04 short fast, 4–5 words, one voice; d05–d08 normal), 4 number, 4 vocab, 4 grammar. Draw 10: 5 listening, 2 dictation, 1 number, 1 vocab, 1 grammar; pass at 8.",
+    "Fast lines carry `\"pace\": \"fast\"` on the line (1.1×). The gate's line parser keeps only id/voice/text/en, so the pace matters for the audio script only; Claude Code: check the gate audio reads it.",
+    "Answer language: Polish prompts and answers (number prompts in English, as in the banks). Each item has a `difficulty` (mostly 2; fast items 1–2; three at 3) for reference; the gate draw ignores it.",
+    "Fast dictations: everyday words only, no names, no numbers. `accept` gives the comma-less variant where the line has a comma (in case the checker counts punctuation); never a misspelling. d03 is spoken run together („no to idziemy”) but written as standard Polish.",
+    "Register: l09 (the scribe, „czy pan pozwoli”), l14 (pani → ty, mały), g02 (proszę pana). Reported speech: l10 (kazał mi powiedzieć, że…), l11 (pytał, czy…; she lied), l16 (powiedział, że…), g03 (zapytał, czy…). Aspect: l12 (płynęliśmy / dopłynęliśmy), g01 (zapalił / zapalał). Participles: l15 (zatopiona), g04 (zapieczętowane).",
+    "Facts kept: two grosze a day at the quay; eight a last, five a pound of worked amber; a kopa ten, two for eighteen (bank A); eels two each; the watch changes at nine, midnight, three; the new keeper (bank C); Bartek forgetting; the jars onto the „Gertruda”; the light out after midnight.",
+    "location: Claude Code adds the exit on Mewin's south side and fills in x, y, w, h and the exit id (placeholders below). requires.flags should be [a4-smetek-defeated, a4-act-done] (the brief); it is empty for now, because nothing sets those flags yet and the story-path test fails on a gate waiting for an unset flag. Claude Code adds them with the boss fight and Round 7.",
+    "Rewards a little above Area 3: 60 grosze, 140 XP, two amber nuggets and a sloe liqueur (existing ids)."
+  ],
+  "id": "a4-gate",
+  "area": "port",
+  "title": "Próba fal",
+  "titleEn": "The trial of the waves",
+  "level": "B2",
+  "location": {
+    "_note": "Placeholder: Claude Code places the south exit and names it.",
+    "map": "port",
+    "x": 24,
+    "y": 29,
+    "w": 2,
+    "h": 1,
+    "exit": "to-powrot"
+  },
+  "requires": {
+    "_note": "To set once both exist: [\"a4-smetek-defeated\", \"a4-act-done\"] (the brief). Left empty for now because nothing sets them yet, and the story-path test fails on a gate that waits for an unset flag.",
+    "flags": [],
+    "quests": []
+  },
+  "draw": {
+    "listening": 5,
+    "dictation": 2,
+    "number": 1,
+    "vocab": 1,
+    "grammar": 1
+  },
+  "passCorrect": 8,
+  "onPass": {
+    "setFlags": [
+      "a4-gate-passed"
+    ],
+    "unlockExit": "to-powrot"
+  },
+  "onFail": {
+    "_design": "No penalty beyond time: retry at once with a new draw. Missed items' keyPhrase / word go into word mastery.",
+    "retry": "immediate"
+  },
+  "rewards": {
+    "money": 60,
+    "xp": 140,
+    "items": [
+      {
+        "item": "bursztyn",
+        "count": 2
+      },
+      {
+        "item": "nalewka",
+        "count": 1
+      }
+    ]
+  },
+  "intro": [
+    {
+      "id": "a4-gate-intro-01",
+      "voice": "guard",
+      "text": "Stój, przybyszu. Z Mewina odchodzi tylko ten, kto rozumie port, nawet kiedy port mówi szybko.",
+      "en": "Halt, stranger. Only someone who understands the port, even when the port talks fast, leaves Mewin.",
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-intro-02",
+      "voice": "guard",
+      "text": "Posłuchaj, zapisz, policz. Zrozumiesz, to cię przepuszczę. Nie zrozumiesz, wrócisz na nabrzeże.",
+      "en": "Listen, write it down, count. Understand, and I'll let you through. Don't, and you go back to the quay.",
+      "reviewed": false
+    }
+  ],
+  "outro": {
+    "pass": {
+      "id": "a4-gate-pass",
+      "voice": "guard",
+      "text": "Rozumiesz port lepiej niż niejeden szyper. Idź. Za bramą droga prowadzi na południe, z powrotem w głąb lądu.",
+      "en": "You understand the port better than many a skipper. Go. Beyond the gate the road leads south, back inland.",
+      "_note": "Points to the next act (Powrót) without naming the village.",
+      "reviewed": false
+    },
+    "fail": {
+      "id": "a4-gate-fail",
+      "voice": "guard",
+      "text": "Port mówi dla ciebie za szybko. Wracaj na nabrzeże i słuchaj, jak ludzie gadają.",
+      "en": "The port talks too fast for you. Go back to the quay and listen to how people talk.",
+      "reviewed": false
+    }
+  },
+  "labels": {
+    "_note": "UI labels for the gate panel, copied from Area 3 with passTitle, failTitle and leave reworded for the port. Unreviewed.",
+    "typeListening": "Słuchanie",
+    "typeVocab": "Słownictwo",
+    "typeGrammar": "Gramatyka",
+    "showText": "Pokaż tekst",
+    "hideText": "Ukryj tekst",
+    "replay": "Posłuchaj jeszcze raz",
+    "listening": "Słuchaj…",
+    "begin": "Zaczynam próbę",
+    "question": "Pytanie {n} z {total}",
+    "correct": "Dobrze!",
+    "wrong": "Niestety nie. Poprawna odpowiedź: {answer}",
+    "next": "Dalej",
+    "toResult": "Wynik",
+    "passMark": "Próg zaliczenia: {need} z {total}",
+    "passTitle": "Kapitan portu cię przepuszcza",
+    "failTitle": "Kapitan portu kręci głową",
+    "reward": "Nagroda:",
+    "alreadyPassed": "Tę próbę już zdano, więc tym razem bez nagrody.",
+    "continue": "Idź dalej",
+    "retry": "Spróbuj jeszcze raz",
+    "leave": "Wróć na nabrzeże",
+    "audioError": "Nie udało się odtworzyć nagrania. Spróbuj jeszcze raz albo pokaż tekst.",
+    "noVoice": "W tej przeglądarce nie ma polskiego głosu (pl-PL). Włącz go w ustawieniach systemu albo pokaż tekst.",
+    "reviewed": false,
+    "typeDictation": "Dyktando",
+    "check": "Sprawdź",
+    "typed": "Twój zapis: {answer}",
+    "typeNumber": "Liczby"
+  },
+  "items": [
+    {
+      "id": "a4-gate-l01",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l01",
+        "voice": "woman",
+        "text": "Weź no pomóż, bo zaraz przypłynie łódź, a sieci jeszcze mokre.",
+        "en": "Come on, give me a hand, because the boat's coming in any minute and the nets are still wet.",
+        "pace": "fast"
+      },
+      "prompt": "Czego chce kobieta?",
+      "answers": [
+        "Żeby jej pomóc, zanim przypłynie łódź.",
+        "Żeby wysuszyć jej łódź.",
+        "Żeby kupić od niej sieci.",
+        "Żeby popłynąć z nią łodzią."
+      ],
+      "explanation": "„Weź no pomóż, bo zaraz przypłynie łódź”: she wants help before the boat arrives.",
+      "keyPhrase": "Weź no pomóż",
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l02",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l02",
+        "voice": "man-gruff",
+        "text": "Dziś nie wypływamy, wiatr od morza. Jutro zobaczymy.",
+        "en": "We're not going out today, the wind's off the sea. We'll see tomorrow.",
+        "pace": "fast"
+      },
+      "prompt": "Dlaczego dziś nie wypływają?",
+      "answers": [
+        "Bo wieje wiatr od morza.",
+        "Bo jutro jest święto.",
+        "Bo w ogóle nie ma wiatru.",
+        "Bo łódź jest zepsuta."
+      ],
+      "explanation": "„Wiatr od morza”: an onshore wind keeps boats in.",
+      "keyPhrase": "wiatr od morza",
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l03",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l03",
+        "voice": "man",
+        "text": "Słyszałeś? Karczmarz znowu nic nie słyszał. Dziwne, co?",
+        "en": "Did you hear? The innkeeper didn't hear anything again. Funny, eh?",
+        "pace": "fast"
+      },
+      "prompt": "Co mężczyzna myśli o karczmarzu?",
+      "answers": [
+        "Że karczmarz udaje, że nic nie wie.",
+        "Że karczmarz naprawdę jest głuchy.",
+        "Że karczmarz poszedł wcześnie spać.",
+        "Że karczmarz za dużo mówi."
+      ],
+      "explanation": "„Znowu nic nie słyszał. Dziwne, co?”: he doesn't believe it; the innkeeper pretends.",
+      "keyPhrase": "znowu nic nie słyszał",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l04",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l04",
+        "voice": "sroka",
+        "text": "Nie tędy. Tam stoi straż.",
+        "en": "Not this way. The watch is standing there.",
+        "pace": "fast"
+      },
+      "prompt": "Dlaczego Sroka nie chce iść tą drogą?",
+      "answers": [
+        "Bo tam stoi straż.",
+        "Bo tam jest ciemno.",
+        "Bo tam jest błoto.",
+        "Bo tam mieszka celnik."
+      ],
+      "explanation": "„Tam stoi straż.”",
+      "keyPhrase": "Tam stoi straż",
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l05",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l05",
+        "voice": "woman",
+        "text": "Mąż wrócił, ale mówi, że nie pamięta, gdzie zostawił sieci.",
+        "en": "My husband's back, but he says he can't remember where he left the nets.",
+        "pace": "fast"
+      },
+      "prompt": "Czego nie pamięta mąż?",
+      "answers": [
+        "Gdzie zostawił sieci.",
+        "Kiedy wrócił do domu.",
+        "Gdzie stoi jego łódź.",
+        "Jak ma na imię jego żona."
+      ],
+      "explanation": "„Nie pamięta, gdzie zostawił sieci.”",
+      "keyPhrase": "gdzie zostawił sieci",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l06",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l06",
+        "voice": "old-woman",
+        "text": "Kopa śledzi po dziesięć, węgorze po dwa. Bierzesz czy nie?",
+        "en": "Herring ten a kopa, eels two each. Are you taking them or not?",
+        "pace": "fast"
+      },
+      "prompt": "Ile kosztuje jeden węgorz?",
+      "answers": [
+        "Dwa grosze.",
+        "Dziesięć groszy.",
+        "Jeden grosz.",
+        "Dwanaście groszy."
+      ],
+      "explanation": "„Węgorze po dwa”: two grosze each. Ten is the kopa of herring.",
+      "keyPhrase": "węgorze po dwa",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l07",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l07",
+        "voice": "man-gruff",
+        "text": "Słoje idą dziś na „Gertrudę”. Tylko cicho, nikomu ani słowa.",
+        "en": "The jars go onto the „Gertruda” today. Just keep it quiet, not a word to anyone.",
+        "pace": "fast"
+      },
+      "prompt": "Co trzeba zrobić z tą wiadomością?",
+      "answers": [
+        "Nikomu jej nie mówić.",
+        "Powiedzieć o niej kapitanowi portu.",
+        "Zapisać ją w księdze.",
+        "Ogłosić ją na nabrzeżu."
+      ],
+      "explanation": "„Tylko cicho, nikomu ani słowa.”",
+      "keyPhrase": "nikomu ani słowa",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l08",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l08",
+        "voice": "man",
+        "text": "Bartek znowu siedzi na plaży i liczy fale. Wczoraj zapomniał drogi do domu.",
+        "en": "Bartek's sitting on the beach counting the waves again. Yesterday he forgot the way home.",
+        "pace": "fast"
+      },
+      "prompt": "Co stało się wczoraj z Bartkiem?",
+      "answers": [
+        "Zapomniał, jak wrócić do domu.",
+        "Policzył wszystkie fale.",
+        "Zgubił łódź na plaży.",
+        "Został na plaży z rodziną."
+      ],
+      "explanation": "„Wczoraj zapomniał drogi do domu.”",
+      "keyPhrase": "zapomniał drogi do domu",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l09",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l09",
+        "voice": "man",
+        "text": "Czy pan pozwoli, że skończę list? Za chwilę będę do pańskiej dyspozycji.",
+        "en": "Will you allow me to finish this letter, sir? In a moment I'll be at your disposal."
+      },
+      "prompt": "Jak mówi pisarz?",
+      "answers": [
+        "Grzecznie prosi, żeby chwilę poczekać.",
+        "Każe przybyszowi wyjść.",
+        "Przeprasza, że nie skończy listu.",
+        "Mówi do przybysza na „ty”."
+      ],
+      "explanation": "„Czy pan pozwoli… Za chwilę będę do pańskiej dyspozycji”: formal and polite, asking you to wait.",
+      "keyPhrase": "Czy pan pozwoli",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l10",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l10",
+        "voice": "guard",
+        "text": "Kapitan kazał mi powiedzieć, że latarnię zapali dopiero nowy latarnik.",
+        "en": "The harbour master told me to say that only the new keeper will light the lighthouse."
+      },
+      "prompt": "Co kazał przekazać kapitan portu?",
+      "answers": [
+        "Że latarnię zapali dopiero nowy latarnik.",
+        "Że sam zapali dziś latarnię.",
+        "Że stary latarnik wrócił.",
+        "Że latarni nie trzeba już zapalać."
+      ],
+      "explanation": "Reported speech: „kazał mi powiedzieć, że… dopiero nowy latarnik”.",
+      "keyPhrase": "dopiero nowy latarnik",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l11",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l11",
+        "voice": "old-woman",
+        "text": "Ksiądz pytał, czy jeszcze chodzę na cypel. Powiedziałam, że nie. Skłamałam.",
+        "en": "The priest asked whether I still go to the spit. I said no. I lied."
+      },
+      "prompt": "Co naprawdę robi kobieta?",
+      "answers": [
+        "Dalej chodzi na cypel.",
+        "Przestała chodzić na cypel.",
+        "Chodzi codziennie do kościoła.",
+        "Nie rozmawia z księdzem."
+      ],
+      "explanation": "She told the priest „nie”, then „Skłamałam”: she still goes.",
+      "keyPhrase": "Skłamałam",
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l12",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l12",
+        "voice": "man-deep",
+        "text": "Płynęliśmy całą noc, a do Mewina dopłynęliśmy dopiero w południe.",
+        "en": "We sailed all night, and only reached Mewin at noon."
+      },
+      "prompt": "Kiedy statek dotarł do portu?",
+      "answers": [
+        "W południe.",
+        "W nocy.",
+        "O świcie.",
+        "Wieczorem."
+      ],
+      "explanation": "„Płynęliśmy” is the long night; „dopłynęliśmy dopiero w południe” is the arrival.",
+      "keyPhrase": "dopłynęliśmy dopiero w południe",
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l13",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l13",
+        "voice": "old-man",
+        "text": "Kiedy latarnia świeci, morze milczy. Kiedy gaśnie, ktoś zaczyna śpiewać.",
+        "en": "When the light shines, the sea is silent. When it goes out, someone starts singing."
+      },
+      "prompt": "Co się dzieje, kiedy latarnia gaśnie?",
+      "answers": [
+        "Słychać śpiew.",
+        "Morze milknie.",
+        "Do portu wpływają statki.",
+        "Wieje wiatr od lądu."
+      ],
+      "explanation": "„Kiedy gaśnie, ktoś zaczyna śpiewać.”",
+      "keyPhrase": "ktoś zaczyna śpiewać",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l14",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l14",
+        "voice": "guard",
+        "text": "Proszę pani, po zmroku nie wolno tu stać. Ty też, mały, do domu!",
+        "en": "Madam, you mustn't stand here after dark. You too, little one, off home!"
+      },
+      "prompt": "Do kogo mówi strażnik?",
+      "answers": [
+        "Do kobiety i do dziecka.",
+        "Do dwóch kobiet.",
+        "Do kapitana i jego syna.",
+        "Tylko do dziecka."
+      ],
+      "explanation": "„Proszę pani” to a woman, then „Ty też, mały” to a child.",
+      "keyPhrase": "Ty też, mały",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l15",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l15",
+        "voice": "woman",
+        "text": "Zatopiona łódź Bartka od tygodnia leży przy pomoście.",
+        "en": "Bartek's sunken boat has been lying by the jetty for a week."
+      },
+      "prompt": "Gdzie jest łódź Bartka?",
+      "answers": [
+        "Leży zatopiona przy pomoście.",
+        "Pływa przy pomoście.",
+        "Stoi na piasku.",
+        "Wypłynęła tydzień temu."
+      ],
+      "explanation": "„Zatopiona łódź… leży przy pomoście”: the participle zatopiona (sunken).",
+      "keyPhrase": "Zatopiona łódź",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-l16",
+      "type": "listening",
+      "line": {
+        "id": "a4-gate-l16",
+        "voice": "man-deep",
+        "text": "Szyper powiedział, że wypłynie przed świętym Marcinem, choćby miał płynąć bez latarni.",
+        "en": "The skipper said he'll sail before St Martin's, even if he has to sail without the lighthouse."
+      },
+      "prompt": "Co zamierza szyper?",
+      "answers": [
+        "Wypłynąć przed świętym Marcinem, nawet bez światła latarni.",
+        "Czekać, aż ktoś zapali latarnię.",
+        "Zostać w porcie do Gromnic.",
+        "Wypłynąć dopiero po świętym Marcinie."
+      ],
+      "explanation": "„Wypłynie przed świętym Marcinem, choćby miał płynąć bez latarni.”",
+      "keyPhrase": "choćby miał płynąć bez latarni",
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-d01",
+      "type": "dictation",
+      "line": {
+        "id": "a4-gate-d01",
+        "voice": "woman",
+        "text": "Nie gadaj tyle, tylko pomóż.",
+        "en": "Stop talking so much and help.",
+        "pace": "fast"
+      },
+      "answer": "Nie gadaj tyle, tylko pomóż.",
+      "accept": [
+        "Nie gadaj tyle tylko pomóż."
+      ],
+      "explanation": "„Gadaj” (imperative of gadać), „tylko pomóż” (ó).",
+      "keyPhrase": "tylko pomóż",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-d02",
+      "type": "dictation",
+      "line": {
+        "id": "a4-gate-d02",
+        "voice": "man-gruff",
+        "text": "Zaraz zamykają bramę, chodźmy szybciej.",
+        "en": "They're shutting the gate any minute, let's go faster.",
+        "pace": "fast"
+      },
+      "answer": "Zaraz zamykają bramę, chodźmy szybciej.",
+      "accept": [
+        "Zaraz zamykają bramę chodźmy szybciej."
+      ],
+      "explanation": "„Zamykają” (they shut), „chodźmy” (dź).",
+      "keyPhrase": "chodźmy szybciej",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-d03",
+      "type": "dictation",
+      "line": {
+        "id": "a4-gate-d03",
+        "voice": "man",
+        "text": "No to idziemy do tawerny.",
+        "en": "Right then, we're off to the tavern.",
+        "pace": "fast"
+      },
+      "answer": "No to idziemy do tawerny.",
+      "accept": [],
+      "explanation": "Spoken together as „no to idziemy”; written as four words.",
+      "keyPhrase": "do tawerny",
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-d04",
+      "type": "dictation",
+      "line": {
+        "id": "a4-gate-d04",
+        "voice": "sroka",
+        "text": "Cicho, ktoś stoi przy drzwiach.",
+        "en": "Quiet, someone's standing by the door.",
+        "pace": "fast"
+      },
+      "answer": "Cicho, ktoś stoi przy drzwiach.",
+      "accept": [
+        "Cicho ktoś stoi przy drzwiach."
+      ],
+      "explanation": "„Cicho” (ch), „przy drzwiach” (rz, ch).",
+      "keyPhrase": "przy drzwiach",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-d05",
+      "type": "dictation",
+      "line": {
+        "id": "a4-gate-d05",
+        "voice": "guard",
+        "text": "Port jest zamknięty po zachodzie słońca.",
+        "en": "The port is closed after sunset."
+      },
+      "answer": "Port jest zamknięty po zachodzie słońca.",
+      "accept": [],
+      "explanation": "„Zamknięty” (ę), „zachodzie” (ch), „słońca” (ń).",
+      "keyPhrase": "po zachodzie słońca",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-d06",
+      "type": "dictation",
+      "line": {
+        "id": "a4-gate-d06",
+        "voice": "man",
+        "text": "Proszę podpisać tę umowę tutaj.",
+        "en": "Please sign this contract here."
+      },
+      "answer": "Proszę podpisać tę umowę tutaj.",
+      "accept": [],
+      "explanation": "„Tę umowę” (two ę: accusative feminine).",
+      "keyPhrase": "tę umowę",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-d07",
+      "type": "dictation",
+      "line": {
+        "id": "a4-gate-d07",
+        "voice": "old-woman",
+        "text": "Latarnia zgasła zaraz po północy.",
+        "en": "The light went out just after midnight."
+      },
+      "answer": "Latarnia zgasła zaraz po północy.",
+      "accept": [],
+      "explanation": "„Zgasła” (ł), „północy” (ó).",
+      "keyPhrase": "zaraz po północy",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-d08",
+      "type": "dictation",
+      "line": {
+        "id": "a4-gate-d08",
+        "voice": "old-man",
+        "text": "Żelazo i światło odpędzają złe moce.",
+        "en": "Iron and light drive away evil powers."
+      },
+      "answer": "Żelazo i światło odpędzają złe moce.",
+      "accept": [],
+      "explanation": "„Żelazo” (ż), „światło” (ś, ł), „odpędzają” (ę).",
+      "keyPhrase": "odpędzają złe moce",
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-n01",
+      "type": "number",
+      "line": {
+        "id": "a4-gate-n01",
+        "voice": "old-woman",
+        "text": "Dwie kopy śledzi dam ci za osiemnaście groszy.",
+        "en": "I'll let you have two kopy of herring for eighteen grosze."
+      },
+      "prompt": "How much for two kopy of herring?",
+      "answer": 18,
+      "unit": "groszy",
+      "keyPhrase": "osiemnaście groszy",
+      "explanation": "„Osiemnaście” (18), not twice ten.",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-n02",
+      "type": "number",
+      "line": {
+        "id": "a4-gate-n02",
+        "voice": "guard",
+        "text": "Następna zmiana straży jest o północy, a po niej o trzeciej.",
+        "en": "The next change of the watch is at midnight, and after that at three."
+      },
+      "prompt": "At what hour is the change after midnight?",
+      "answer": 3,
+      "unit": "w nocy",
+      "keyPhrase": "o trzeciej",
+      "explanation": "„A po niej o trzeciej”: 3.",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-n03",
+      "type": "number",
+      "line": {
+        "id": "a4-gate-n03",
+        "voice": "man-gruff",
+        "text": "Za postój przy nabrzeżu płacisz dwa grosze dziennie. Stoisz pięć dni.",
+        "en": "For mooring at the quay you pay two grosze a day. You're staying five days."
+      },
+      "prompt": "How much for five days at the quay?",
+      "answer": 10,
+      "unit": "groszy",
+      "keyPhrase": "dwa grosze dziennie",
+      "explanation": "Two a day × five days = 10.",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-n04",
+      "type": "number",
+      "line": {
+        "id": "a4-gate-n04",
+        "voice": "guard",
+        "text": "Cło od funta obrobionego bursztynu wynosi pięć groszy. Masz trzy funty.",
+        "en": "The duty on a pound of worked amber is five grosze. You have three pounds."
+      },
+      "prompt": "How much duty on three pounds of worked amber?",
+      "answer": 15,
+      "unit": "groszy",
+      "keyPhrase": "pięć groszy",
+      "explanation": "Five a pound × three = 15. (Raw amber would be three a pound.)",
+      "difficulty": 3,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-v01",
+      "type": "vocab",
+      "prompt": "Co znaczy „umowa”?",
+      "answers": [
+        "dokument, w którym dwie strony coś sobie obiecują",
+        "list do rodziny w dalekim kraju",
+        "kara za przemycony towar",
+        "księga z rachunkami kantoru"
+      ],
+      "explanation": "„Umowa”: an agreement, a contract (the sealed contract in the counting house archive).",
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-v02",
+      "type": "vocab",
+      "prompt": "Co znaczy „podróż”?",
+      "answers": [
+        "droga do innego miejsca, na przykład statkiem",
+        "nocny postój statku w porcie",
+        "rozmowa kupców w tawernie",
+        "list przywieziony z daleka"
+      ],
+      "explanation": "„Podróż”: a journey (the ship's log and the merchant's letter).",
+      "difficulty": 1,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-v03",
+      "type": "vocab",
+      "prompt": "Co to jest „cło”?",
+      "answers": [
+        "opłata za towar przywieziony do portu",
+        "opłata za nocleg w tawernie",
+        "kara za spóźnienie statku",
+        "cena śledzi na targu"
+      ],
+      "explanation": "„Cło”: customs duty (the customs house rates).",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-v04",
+      "type": "vocab",
+      "prompt": "Kto to jest „latarnik”?",
+      "answers": [
+        "człowiek, który zapala światło w latarni",
+        "człowiek, który robi latarnie",
+        "strażnik, który pilnuje wydm",
+        "szyper, który pływa tylko nocą"
+      ],
+      "explanation": "„Latarnik”: the lighthouse keeper (his log in the chests).",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-g01",
+      "type": "grammar",
+      "prompt": "Tamtej nocy latarnik ___ lampę dwa razy.",
+      "promptEn": "That night the keeper lit the lamp twice.",
+      "answers": [
+        "zapalił",
+        "zapalał",
+        "zapali",
+        "zapala"
+      ],
+      "explanation": "Two single, finished acts on one night: perfective zapalił. Zapalał is the habit of thirty years.",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-g02",
+      "type": "grammar",
+      "prompt": "Proszę ___, czy mogę tu zostawić łódź?",
+      "promptEn": "Excuse me, sir, may I leave the boat here?",
+      "answers": [
+        "pana",
+        "pan",
+        "panu",
+        "panem"
+      ],
+      "explanation": "„Proszę pana”: proszę + genitive. Pan (nom.), panu (dat.), panem (instr.) don't fit.",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-g03",
+      "type": "grammar",
+      "prompt": "Celnik zapytał, ___ widziałem światło na wydmie.",
+      "promptEn": "The officer asked whether I'd seen a light on the dune.",
+      "answers": [
+        "czy",
+        "że",
+        "żeby",
+        "co"
+      ],
+      "explanation": "A reported yes/no question takes „czy”. „Że” reports a statement, „żeby” an order.",
+      "difficulty": 2,
+      "reviewed": false
+    },
+    {
+      "id": "a4-gate-g04",
+      "type": "grammar",
+      "prompt": "W spichrzu stoją ___ słoje.",
+      "promptEn": "Sealed jars stand in the warehouse.",
+      "answers": [
+        "zapieczętowane",
+        "zapieczętowany",
+        "zapieczętowanych",
+        "zapieczętowanym"
+      ],
+      "explanation": "A participle agrees like an adjective: słoje (plural, non-personal) → zapieczętowane.",
+      "difficulty": 2,
+      "reviewed": false
+    }
+  ],
+  "reviewed": false
+}
