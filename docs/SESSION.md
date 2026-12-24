@@ -77,7 +77,13 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   NOTE: PaintedLook anim sprites must have 4 frames (`& 3`): fewer and the missing frames show atlas frame 0.
   No fights on the coast yet, so no battle backdrop. Gallery: https://claude.ai/artifact/XBWBxZ6aQJecnSCFLX8hoF.
   Weak: boats still a bit grid-like, smokehouse fire glow shows on its roof, pine bands read as trunks + dark.
-- [ ] Port (branch visual/port): started.
+- [ ] Port (branch visual/port, pushed, WAITING for Rob's yes): build_port.py (stepped Hanseatic brick gables on the
+  kantor, granary and burghers' row; plastered customs house; brick harbour master's with a lit lookout; half-timbered
+  tavern and granary; cobbled streets with gutters, flagged ring round the well; timber quay with bollards and ropes,
+  three piers, harbour water, two cogs and skiffs moored, treadwheel crane). Brick pieces moved from
+  build_miasteczko.py into town.py (miasteczko rebuilds identically). No fights yet (Smętek comes with Round 7).
+  Gallery: https://claude.ai/artifact/VP4o3vPfnEJf6BxiboFPnR. Weak: cogs flat from above, cobbles still busy,
+  blind lancets on the gables are plain grey strips.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

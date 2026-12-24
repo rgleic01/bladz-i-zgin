@@ -16,6 +16,7 @@ python3 scripts/art/build_miasteczko.py      # public/assets/looks/miasteczko
 python3 scripts/art/build_loch.py            # public/assets/looks/loch
 python3 scripts/art/build_loch_battle.py     # public/assets/looks/battle-loch
 python3 scripts/art/build_wybrzeze.py        # public/assets/looks/wybrzeze
+python3 scripts/art/build_port.py            # public/assets/looks/port (brick pieces shared in town.py)
 python3 scripts/art/build_characters.py      # public/assets/looks/characters
 ```
 
