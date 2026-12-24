@@ -19,7 +19,8 @@ import { effectiveStats } from "../progression/stats";
 import { playNow } from "../state/playClock";
 import { gameStore } from "../state/store";
 import { Atmosphere } from "../world/atmosphere";
-import { paintedMap, placePlayerBody } from "../world/looks";
+import { allLooks, paintedMap, paintedNpc, placePlayerBody } from "../world/looks";
+import { mapKey, placePerson, playIdle } from "../world/paintedCharacters";
 import { PaintedLook, preloadPaintedLook } from "../world/PaintedLook";
 import { campfireLabels, dueTalk, markOffered, recordTalk, talkForm, type TalkOutcome } from "../party/campfire";
 import { mapArea, worldContent } from "../world/content";
@@ -166,8 +167,16 @@ export class WorldScene extends Phaser.Scene {
       const npc = npcById.get(String(object.properties.npc ?? object.name));
       if (!npc) continue;
       const centre = objectCentre(object);
-      const sprite = this.physics.add.staticSprite(centre.x, centre.y, sheetKey(npc.sprite.sheet), npc.sprite.frame).setDepth(95);
-      animateIdle(this, sprite, npc.sprite, 520 + Math.random() * 120);
+      const painted = paintedNpc(npc.id);
+      const look = painted ? allLooks.characters[painted] : undefined;
+      const sprite = look?.map
+        ? this.physics.add.staticSprite(centre.x, centre.y, mapKey(painted!), 0).setDepth(95)
+        : this.physics.add.staticSprite(centre.x, centre.y, sheetKey(npc.sprite.sheet), npc.sprite.frame).setDepth(95);
+      if (look?.map) {
+        sprite.setData("painted", painted);
+        placePerson(sprite, look);
+        playIdle(sprite);
+      } else animateIdle(this, sprite, npc.sprite, 520 + Math.random() * 120);
       this.physics.add.collider(player, sprite);
       npcSprites.set(npc.id, sprite);
     }

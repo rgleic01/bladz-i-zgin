@@ -44,6 +44,9 @@ export type PaintedCharacter = {
   height: number;
   feet?: number;
   enemies?: string[];
+  /** NPCs (npcs.json ids) and companions (companions.json ids) drawn with this map sheet. */
+  npcs?: string[];
+  companions?: string[];
 };
 
 type Looks = {
@@ -76,6 +79,16 @@ export function paintedCharacters(): [string, PaintedCharacter][] {
 /** The painted character that stands in for this enemy, if any. */
 export function paintedEnemy(enemyId: string): string | undefined {
   return paintedCharacters().find(([, look]) => look.enemies?.includes(enemyId))?.[0];
+}
+
+/** The painted character for this NPC, if any. */
+export function paintedNpc(npcId: string): string | undefined {
+  return paintedCharacters().find(([, look]) => look.npcs?.includes(npcId))?.[0];
+}
+
+/** The painted character for this companion, if any. */
+export function paintedCompanion(companionId: string): string | undefined {
+  return paintedCharacters().find(([, look]) => look.companions?.includes(companionId))?.[0];
 }
 
 /** The painted backdrop for this fight: the enemy's own, else the map's. */
