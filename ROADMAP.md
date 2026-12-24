@@ -176,8 +176,8 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
   - [x] miasteczko map (visual/miasteczko, merged 2026-12-24)
   - [x] loch map + battle backdrop (visual/loch, merged 2026-12-24)
   - [x] wybrzeze map (visual/wybrzeze, merged 2026-12-24)
-  - [ ] 
-        port · pamiec1 · the remaining characters
+  - [x] port map (visual/port, merged 2026-12-25)
+  - [ ] pamiec1 · the remaining characters
   - [ ] Areas 5 and 6 are built in this look from the start.
 
 ## Phase 4: LLM layer
