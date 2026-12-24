@@ -71,12 +71,13 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   build_loch_battle.py: vaulted corridor in perspective, barred cells, torches on piers (battles.loch).
   Gallery: https://claude.ai/artifact/1b5EKRavPhqiU48TSawoFP. Weak: bars read as a fence from above,
   map lighting still evenly dim, the battle torches give little warm light.
-- [ ] Wybrzeze (branch visual/wybrzeze, pushed, WAITING for Rob's yes): build_wybrzeze.py (animated sea: rollers
+- [x] Wybrzeze (visual/wybrzeze, merged 2026-12-24): build_wybrzeze.py (animated sea: rollers
   parallel to the beach, swash on wet sand, churning ring round the tower; dunes with marram, wrack line, wreck;
   thatched huts, tarred smokehouse, driftwood net/fish fence, pier, moored boats, gulls, squat beacon tower with fire).
   NOTE: PaintedLook anim sprites must have 4 frames (`& 3`): fewer and the missing frames show atlas frame 0.
   No fights on the coast yet, so no battle backdrop. Gallery: https://claude.ai/artifact/XBWBxZ6aQJecnSCFLX8hoF.
   Weak: boats still a bit grid-like, smokehouse fire glow shows on its roof, pine bands read as trunks + dark.
+- [ ] Port (branch visual/port): started.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

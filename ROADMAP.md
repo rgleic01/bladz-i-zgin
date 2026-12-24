@@ -175,7 +175,8 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
   - [x] gosciniec map + high-road battle backdrop (visual/gosciniec, merged 2026-12-24)
   - [x] miasteczko map (visual/miasteczko, merged 2026-12-24)
   - [x] loch map + battle backdrop (visual/loch, merged 2026-12-24)
-  - [ ] wybrzeze ·
+  - [x] wybrzeze map (visual/wybrzeze, merged 2026-12-24)
+  - [ ] 
         port · pamiec1 · the remaining characters
   - [ ] Areas 5 and 6 are built in this look from the start.
 
