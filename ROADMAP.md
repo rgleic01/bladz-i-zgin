@@ -174,7 +174,8 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
   - [x] prolog road map; the hero redrawn as a faceless hooded stranger in a tunic (visual/prolog, merged 2026-12-24)
   - [x] gosciniec map + high-road battle backdrop (visual/gosciniec, merged 2026-12-24)
   - [x] miasteczko map (visual/miasteczko, merged 2026-12-24)
-  - [ ] loch · wybrzeze ·
+  - [x] loch map + battle backdrop (visual/loch, merged 2026-12-24)
+  - [ ] wybrzeze ·
         port · pamiec1 · the remaining characters
   - [ ] Areas 5 and 6 are built in this look from the start.
 
