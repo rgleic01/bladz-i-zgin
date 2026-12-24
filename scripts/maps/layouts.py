@@ -752,7 +752,7 @@ PPPPPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,___,__,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~,,,~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~,,,~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~SSSDSSS~~~~
@@ -783,7 +783,7 @@ PPPPPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
         @                         x           o 
                  x         o                    
               o                              @  
-       x    o        O u       @                
+       x  O o        O u       @                
                                             o   
                                                 
                                                 
@@ -802,6 +802,13 @@ PPPPPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
         # Speaking creatures: 2 slots for the shore's 3 (klobuk, syrena, boginka), drawn per run.
         ("creature", "wies", 32, 11, 1, 1, {}),           # by hut 3, the kłobuk's house
         ("creature", "plaza", 16, 19, 1, 1, {}),          # on the beach, west of the pier
+        # Whisper-locked chests (content/area4/chests.json).
+        ("chest", "skrzynia-wydmy", 44, 13, 1, 1, {}),    # the dunes east of the fishing village
+        ("chest", "skrzynia-wrak", 8, 21, 1, 1, {}),      # the wreck at the beach's west end (planks, a broken mast)
+        # The relic gauntlet „Bursztynowe serce” (content/area4/relic.json).
+        ("relic", "serce-1", 14, 20, 1, 1, {"stage": "1"}),   # Marta on the beach
+        ("relic", "serce-2", 13, 9, 1, 1, {"stage": "2"}),    # the keeper's widow, on the road by hut 1
+        ("relic", "serce-3", 39, 22, 1, 1, {"stage": "3"}),   # the keeper's ghost, beside the path to the lighthouse door
     ],
 }
 
@@ -837,8 +844,8 @@ B==B_______B==B_____B=============B_________B==B
 B==BBBBBBBBB==BBBBBBB=============BBBBBBBBBBB==B
 B==============================================B
 B==============================================B
-B______________________________________________B
-B______________________________________________B
+B_______________________________________________
+B_______________________________________________
 ~~~~~~~~||~~~~~~~~~~||~~~~~~~~~~~||~~~~~~~~~~~~~
 ~~~~~~~~||~~~~~~~~~~||~~~~~~~~~~~||~~~~~~~~~~~~~
 ~~~~~~~~||~~~~~~~~~~||~~~~~~~~~~~||~~~~~~~~~~~~~
@@ -884,5 +891,11 @@ B______________________________________________B
         ("shrine", "kapliczka", 30, 12, 1, 1, {}),        # in front of the cross in the square (30,11)
         # Speaking creatures: 1 slot for the port's 2 (purtk, zmora), drawn per run.
         ("creature", "nabrzeze", 31, 21, 1, 1, {}),       # on the quay
+        # Area 4 gate „Próba fal” (content/area4/gate.json): the harbour master lets you out by the quay's land gate,
+        # onto the road south (Powrót). Once Smętek is beaten.
+        ("exit", "to-powrot", 47, 22, 1, 2, {"target": "powrot", "locked": "true", "unlockFlag": "a4-gate-passed",
+                                             "challenge": "gate:a4-gate", "challengeRequires": "a4-smetek-defeated"}),
+        # Whisper-locked chest: warehouse 2, with the jars.
+        ("chest", "skrzynia-spichrz", 19, 16, 1, 1, {}),
     ],
 }

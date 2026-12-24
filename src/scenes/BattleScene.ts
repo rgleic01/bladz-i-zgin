@@ -366,7 +366,7 @@ export class BattleScene extends Phaser.Scene {
         return;
       case "use":
         if (this.battle.songs.some(({ def }) => def.name === event.name)) {
-          playSfx("bell");
+          playSfx(this.battle.songs.find(({ def }) => def.name === event.name)?.def.light ? "relic" : "bell");
           this.cameras.main.flash(220, 244, 231, 176);
         }
         this.flash(event.name, typeColor(event.damageType));

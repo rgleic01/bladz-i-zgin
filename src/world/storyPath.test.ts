@@ -184,7 +184,8 @@ describe("the story path (prolog → last built area)", () => {
 
   // Flags a later content round will set (e.g. a3-escape-riot until Round 7 landed). Remove an entry once its
   // round lands (the next test fails as a reminder).
-  const awaited = new Set<string>();
+  // Flags set by things still to build (remove each once it is set): Smętek's fight (the port's gate exit waits on it).
+  const awaited = new Set<string>(["a4-smetek-defeated"]);
 
   it("only excuses awaited flags that are still unset", () => {
     expect([...awaited].filter((flag) => progress.flags.has(flag))).toEqual([]);

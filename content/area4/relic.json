@@ -8,7 +8,7 @@
     "The thread: Marta braided the heart's horsehair cord; the widow took the heart off his neck on the stairs and hid it in her chest, and by morning it was gone though the chest was locked; the ghost has it and gives it with the hint: Smętek (unnamed, „on”) fears fire, iron and amber; the keeper had iron and amber, but his fire went out. Consistent with bank C (found halfway up the stairs, an iron bar in his hand, lit twice that night).",
     "verse: the MEMORY verse of „Pieśń o Świetle”, scratched on the back of the heart. Four trochaic lines of eight syllables, rhymed AABB (toni/dłoni, fala/zapala), memory and light only, no story.",
     "requires.flags is empty (the brief): the gauntlet opens on arrival, so its Song power can help against Smętek. The Song power itself is Claude Code's.",
-    "Sprite: placeholder Items/Amulet.png frame 10; Claude Code picks an amber-coloured amulet frame."
+    "Sprite: Items/Amulet.png frame 4 (an amber teardrop with a glow inside: the „maleńki płomyk”; Claude Code, 2026-12-24)."
   ],
   "id": "a4-relic",
   "item": "bursztynowe-serce",
@@ -16,7 +16,7 @@
   "nameEn": "The amber heart",
   "sprite": {
     "sheet": "Items/Amulet.png",
-    "frame": 10
+    "frame": 4
   },
   "found": {
     "_note": "Shown once, before stage 1.",

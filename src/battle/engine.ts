@@ -63,7 +63,11 @@ export type EnemyDef = {
 export type ItemDef = { id: string; name: string; heal?: number; energy?: number };
 
 /** A Song power (a relic's verse): the hero's, once per battle; stuns every enemy for `rounds` rounds (this one counts). */
-export type SongDef = { id: string; name: string; rounds: number };
+/**
+ * A Song power. rounds: every enemy is dazed for that many rounds (the bell). light: a burst of Light of that power
+ * strikes every enemy (the amber heart: weaknesses count and chip shields). A song may do either or both.
+ */
+export type SongDef = { id: string; name: string; rounds?: number; light?: number };
 
 export type PlayerSetup = {
   name: string;
@@ -509,11 +513,19 @@ export class Battle {
         if (this.songsUsed.has(song.id)) throw new Error(`Song ${song.id} was already used in this battle.`);
         this.songsUsed.add(song.id);
         events.push({ type: "use", actor: member.id, name: song.name, damageType: "swiatlo" });
-        this.enemyStates.forEach((enemy, index) => {
-          if (enemy.hp <= 0) return;
-          enemy.dazedUntilRound = Math.max(enemy.dazedUntilRound, this.round + Math.max(1, song.rounds) - 1);
-          events.push({ type: "dazed", enemy: index });
-        });
+        if (song.light) {
+          const burst: AttackDef = { id: song.id, name: song.name, type: "swiatlo", power: song.light };
+          this.enemyStates.forEach((enemy, index) => {
+            if (enemy.hp > 0) this.strike(member, burst, index, events, { announce: false });
+          });
+        }
+        if (song.rounds) {
+          this.enemyStates.forEach((enemy, index) => {
+            if (enemy.hp <= 0) return;
+            enemy.dazedUntilRound = Math.max(enemy.dazedUntilRound, this.round + Math.max(1, song.rounds ?? 1) - 1);
+            events.push({ type: "dazed", enemy: index });
+          });
+        }
         return;
       }
       case "item": {
@@ -558,11 +570,11 @@ export class Battle {
     attack: AttackDef,
     target: number,
     events: BattleEvent[],
-    { extraAttack = 0, breaks = false }: { extraAttack?: number; breaks?: boolean } = {},
+    { extraAttack = 0, breaks = false, announce = true }: { extraAttack?: number; breaks?: boolean; announce?: boolean } = {},
   ): void {
     const enemy = this.enemyStates[target];
     if (!enemy || enemy.hp <= 0) throw new Error(`Invalid target: ${target}`);
-    events.push({ type: "use", actor: member.id, name: attack.name, damageType: attack.type });
+    if (announce) events.push({ type: "use", actor: member.id, name: attack.name, damageType: attack.type });
     const weak = enemy.def.weaknesses.includes(attack.type);
     if (weak && !enemy.revealed.has(attack.type)) {
       enemy.revealed.add(attack.type);

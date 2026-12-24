@@ -58,8 +58,8 @@
     { "id": "bursztyn", "name": "Bryłka bursztynu", "kind": "loot" },
     { "id": "mosiezny-pierscien", "name": "Mosiężny pierścień", "kind": "loot" },
 
-    { "id": "bursztynowy-amulet", "name": "Bursztynowy amulet", "kind": "quest", "_note": "Placeholder (Area 4 haggle a4-h-amber): Claude Code sets kind and bonus (a charm)." },
-    { "id": "latarnia-sztormowa", "name": "Latarnia sztormowa", "kind": "quest", "_note": "Placeholder (Area 4 haggle a4-h-lantern): Claude Code sets kind and use (light against Smętek)." },
-    { "id": "bosak", "name": "Żelazny bosak", "kind": "quest", "_note": "Placeholder (Area 4 haggle a4-h-iron): Claude Code sets kind (a weapon or a charm against Smętek)." }
+    { "id": "bursztynowy-amulet", "name": "Bursztynowy amulet", "kind": "charm", "bonus": { "defence": 1, "maxHp": 8 }, "_note": "Area 4 haggle a4-h-amber (good at 38). A charm a little below the Area 3 shop's srebrna-zawieszka (90 gr): amber „for memory”, defence and health for the coast." },
+    { "id": "latarnia-sztormowa", "name": "Latarnia sztormowa", "kind": "quest", "_note": "Area 4 haggle a4-h-lantern (good at 34). Kept a quest item on purpose: the fire the keeper lacked („Zabrakło mi ognia”). Round 7 uses it to light the lamp in the tower before Smętek; its battle use comes with the boss fight." },
+    { "id": "bosak", "name": "Żelazny bosak", "kind": "weapon", "type": "zelazo", "power": 6, "_note": "Area 4 haggle a4-h-iron (good at 32). An iron weapon: a little weaker than the Area 3 shop's rohatyna (7), but every normal attack is Iron, one of Smętek's weaknesses." }
   ]
 }

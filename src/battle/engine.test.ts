@@ -425,6 +425,24 @@ describe("Song powers", () => {
     expect(() => battle.act({ kind: "song", songId: bell.id })).toThrow();
   });
 
+  it("a light Song strikes every enemy with Light, counts weaknesses and chips shields, once per battle", () => {
+    const heart = { id: "swiatlo-pamieci", name: "Światło pamięci", light: 6 };
+    const battle = new Battle(
+      setup({ player: player({ speed: 20, songs: [heart] }), enemies: [enemy({ weaknesses: ["swiatlo"] }), enemy({ id: "wilk-2" })] }),
+      mid,
+    );
+    battle.start();
+    const events = battle.act({ kind: "song", songId: heart.id });
+    const hits = events.filter((event) => event.type === "damage" && typeof event.target === "number");
+    expect(hits.map((event) => event.type === "damage" && event.target)).toEqual([0, 1]);
+    expect(hits[0].type === "damage" && hits[0].weakness).toBe(true);
+    expect(events.filter((event) => event.type === "use" && event.name === heart.name)).toHaveLength(1);
+    expect(events.some((event) => event.type === "dazed")).toBe(false);
+    expect(battle.enemies[0].shield).toBe(1);
+    expect(battle.enemies[1].shield).toBe(2);
+    expect(battle.songs[0].usable).toBe(false);
+  });
+
   it("is the hero's alone", () => {
     const battle = new Battle(setup({ player: player({ speed: 1 }), companions: [{ ...player({ speed: 20 }), id: "jan", name: "Jan" }] }), mid);
     battle.start();

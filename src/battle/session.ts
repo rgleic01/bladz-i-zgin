@@ -145,7 +145,7 @@ export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>,
       // Combos with a companion who is here, once trust has unlocked them.
       combos: battleContent.combos.filter((combo) => party.includes(combo.with) && (!combo.needsFlag || state.flags[combo.needsFlag])),
       // Song powers: one per relic he holds (a relic taken at the arrest is silent until it comes back).
-      songs: battleContent.songs.filter((song) => (state.inventory[song.relic] ?? 0) > 0).map(({ id, name, rounds }) => ({ id, name, rounds })),
+      songs: battleContent.songs.filter((song) => (state.inventory[song.relic] ?? 0) > 0).map(({ id, name, rounds, light }) => ({ id, name, rounds, light })),
     },
     companions: party.map((id) => companionSetup(id, state)),
     enemies,

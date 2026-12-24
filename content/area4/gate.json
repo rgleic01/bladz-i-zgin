@@ -16,16 +16,16 @@
   "titleEn": "The trial of the waves",
   "level": "B2",
   "location": {
-    "_note": "Placeholder: Claude Code places the south exit and names it.",
+    "_note": "The quay's land gate on the port's east edge (47, 22–23), onto the road south (Powrót, not built yet). The exit opens the gate once Smętek is beaten (challengeRequires a4-smetek-defeated, scripts/maps/layouts.py).",
     "map": "port",
-    "x": 24,
-    "y": 29,
-    "w": 2,
-    "h": 1,
+    "x": 47,
+    "y": 22,
+    "w": 1,
+    "h": 2,
     "exit": "to-powrot"
   },
   "requires": {
-    "_note": "To set once both exist: [\"a4-smetek-defeated\", \"a4-act-done\"] (the brief). Left empty for now because nothing sets them yet, and the story-path test fails on a gate that waits for an unset flag.",
+    "_note": "To set once both exist: [\"a4-smetek-defeated\", \"a4-act-done\"] (Smętek's fight, Round 7's last quest). Empty until then: the story-path test walks through the last built gate. Meanwhile the port exit opens the trial only after a4-smetek-defeated (awaited in src/world/storyPath.test.ts).",
     "flags": [],
     "quests": []
   },

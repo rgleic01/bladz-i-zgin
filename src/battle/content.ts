@@ -96,7 +96,7 @@ export type CompanionContent = {
 };
 
 /** A Song power (battle.json songs): the hero has it while he holds the relic item. */
-export type SongContent = { id: string; relic: string; name: string; rounds: number };
+export type SongContent = { id: string; relic: string; name: string; rounds?: number; light?: number };
 
 /** A two-person skill (battle.json combos), used on the hero's turn with a standing companion. */
 /** description: one line shown under the battle menu while the combo is selected. */
@@ -149,7 +149,9 @@ function validate(): void {
   }
   for (const song of battleContent.songs) {
     if (itemById.get(song.relic)?.kind !== "relic") fail(`song ${song.id} needs a relic item, not ${song.relic}`);
-    if (!song.name || !Number.isInteger(song.rounds) || song.rounds < 1) fail(`song ${song.id} needs a name and rounds ≥ 1`);
+    const rounds = song.rounds === undefined || (Number.isInteger(song.rounds) && song.rounds >= 1);
+    const light = song.light === undefined || (Number.isInteger(song.light) && song.light >= 1);
+    if (!song.name || !rounds || !light || (!song.rounds && !song.light)) fail(`song ${song.id} needs a name and rounds ≥ 1 or light ≥ 1`);
   }
   for (const companion of companionById.values()) {
     if (companion.id === "player") fail(`companion id "player" is the hero's`);
