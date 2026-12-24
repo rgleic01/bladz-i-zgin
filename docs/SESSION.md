@@ -49,7 +49,9 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   (forest map + wilk + boss-leszy). Also fixed the hero's battle sword arm (Rob: it seemed to come from his chest).
 - [x] Painted Leszy (visual/leszy, merged 2026-12-24): battle 96×96 (`battleSize`), map 44×44 from the same sculpture.
   Weak: face a bit soft; dark on dark on the map (the boss glow carries it).
-- [ ] Prolog map (branch visual/prolog). Stop and show Rob before/after + whole map.
+- [ ] Prolog map (branch visual/prolog): build_prolog.py (pine heath on sand, ruts, roadside features, boundary post,
+  wayside cross, open gate), looks.json maps.prolog, new ramps sand + heather, prolog veil 0.7× when painted.
+  Pushed, WAITING for Rob's yes.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

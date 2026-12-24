@@ -5,6 +5,7 @@ import { npcById } from "../quests/content";
 import { ASSET } from "../scenes/BootScene";
 import { gameStore } from "../state/store";
 import { containsPoint, type Point } from "./exits";
+import { paintedMap } from "./looks";
 import { sheetKey } from "./sprites";
 import type { MapObject } from "./tiledMap";
 
@@ -45,8 +46,10 @@ export class PrologDirector {
 
     // Mist: a pale veil over everything, breathing slowly.
     const { width, height } = scene.scale;
-    this.mist = scene.add.rectangle(0, 0, width, height, 0xc8d2d4, 0.32).setOrigin(0).setScrollFactor(0).setDepth(400);
-    scene.tweens.add({ targets: this.mist, fillAlpha: 0.42, duration: 4200, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+    // The painted look has its own drifting mist, so its veil is thinner.
+    const veil = paintedMap("prolog") ? 0.7 : 1;
+    this.mist = scene.add.rectangle(0, 0, width, height, 0xc8d2d4, 0.32 * veil).setOrigin(0).setScrollFactor(0).setDepth(400);
+    scene.tweens.add({ targets: this.mist, fillAlpha: 0.42 * veil, duration: 4200, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     scene.cameras.main.setBackgroundColor(0x1a2326);
 
     // The follower: the player's own shape, dark, at the edge of sight.
