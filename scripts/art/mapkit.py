@@ -256,7 +256,7 @@ def write_pack(key, L, ground, sprites, items, water=None, water_count=0, bridge
         atlas.paste(Image.fromarray(im), (ax, ay))
     atlas.save(out / "atlas.png")
     (out / "atlas.json").write_text(json.dumps({"frames": frames_json, "meta": {"image": "atlas.png", "size": {"w": AW, "h": AH}, "scale": "1"}}, separators=(",", ":")))
-    items.sort(key=lambda i: i["y"])
+    items.sort(key=lambda i: i.get("z", i["y"]))
     scene = {"width": L.W, "height": L.H, "waterFrames": water_count}
     if bridge is not None:
         scene["bridge"] = {"x": bridge[1][0], "y": bridge[1][1]}
@@ -275,7 +275,7 @@ def preview(L, ground, sprites, items, path, water=None, overlays=()):
         layer = Image.new("RGBA", im.size)
         layer.paste(Image.fromarray(img), (ox, oy))
         im = Image.alpha_composite(im, layer)
-    for it in sorted(items, key=lambda i: i["y"]):
+    for it in sorted(items, key=lambda i: i.get("z", i["y"])):
         px = sprites[it["s"]][0].copy()
         px[..., :3] = px[..., :3] * (1 - 0.5 * it.get("d", 0))
         s = Image.fromarray(px)

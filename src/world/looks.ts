@@ -13,9 +13,25 @@ export type PaintedMapLook = {
   bloom: number;
 };
 
+/** What moves in a battle backdrop's air, in screen pixels (960×540). */
+export type BattleAir = {
+  halo?: { x: number; y: number; w: number; h: number; color: string; alpha: number };
+  /** x, y, width, height, alpha, depth, how far it drifts */
+  mist?: [number, number, number, number, number, number, number][];
+  /** x, y, size */
+  wisps?: [number, number, number][];
+  /** ms between fireflies; none if missing */
+  fireflies?: number;
+  /** chimney tops */
+  smoke?: [number, number][];
+  /** lit windows: x, y, width, height, colour, alpha */
+  glows?: [number, number, number, number, string, number][];
+  leaves?: number;
+};
+
 type Looks = {
   maps: Record<string, PaintedMapLook>;
-  battles: Record<string, { maps: string[]; enemies: string[] }>;
+  battles: Record<string, { maps: string[]; enemies: string[]; air?: BattleAir }>;
 };
 
 const looks = looksJson as unknown as Looks;
@@ -32,6 +48,9 @@ export function paintedMap(mapKey: string): PaintedMapLook | undefined {
 /** The painted backdrop for this fight: the enemy's own, else the map's. */
 export function battleBackdrop(enemyId: string, mapKey: string | undefined): string | undefined {
   if (oldLook()) return undefined;
+  // Dev: ?battle=<enemy>&backdrop=<id> tries a backdrop with any enemy.
+  const forced = typeof location !== "undefined" ? new URLSearchParams(location.search).get("backdrop") : null;
+  if (forced && looks.battles[forced]) return forced;
   const all = Object.entries(looks.battles);
   return (all.find(([, look]) => look.enemies.includes(enemyId)) ?? all.find(([, look]) => mapKey && look.maps.includes(mapKey)))?.[0];
 }

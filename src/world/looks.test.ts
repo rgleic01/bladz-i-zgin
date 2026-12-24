@@ -11,7 +11,8 @@ describe("painted looks", () => {
     const map = JSON.parse(readFileSync(`content/maps/${key}.tmj`, "utf8"));
     const scene = JSON.parse(readFileSync(pack(key, "scene.json"), "utf8"));
     const atlas = JSON.parse(readFileSync(pack(key, "atlas.json"), "utf8"));
-    for (const file of ["ground.png", "water.png", "bridge.png", "atlas.png"]) expect(existsSync(pack(key, file)), file).toBe(true);
+    const files = ["ground.png", "atlas.png", ...(scene.waterFrames > 0 ? ["water.png"] : []), ...(scene.bridge ? ["bridge.png"] : [])];
+    for (const file of files) expect(existsSync(pack(key, file)), file).toBe(true);
     expect([scene.width, scene.height]).toEqual([map.width * 16, map.height * 16]);
     const swaying = new Set<string>(scene.sway);
     for (const item of scene.items) {
@@ -26,7 +27,12 @@ describe("painted looks", () => {
       const blocked = map.layers.find((layer: { name: string }) => layer.name === "Collision").data as number[];
       const scene = JSON.parse(readFileSync(pack(key, "scene.json"), "utf8"));
       const wrong = scene.items.filter(
-        (item: { s: string; x: number; y: number }) => /^(spruce|slim|pine|oak|birch|dead|willow|bush|totem|grave|shrine)/.test(item.s) && !blocked[Math.floor((item.y - 1) / 16) * map.width + Math.floor(item.x / 16)],
+        (item: { s: string; x: number; y: number; z?: number }) =>
+          /^(spruce|slim|pine|oak|birch|rowan|linden|dead|willow|bush|totem|grave|shrine|wall-|roof-|palisade|wattle|gatepost|well|cross|wood\d|barrel|hive|anvil|rack|board|wiecha)/.test(item.s) &&
+          // a house's wall and roof are centred on it, which can be its door: a tile beside will do
+          !(item.s.startsWith("wall-") || item.s.startsWith("roof-") ? [-16, 0, 16] : [0]).some(
+            (dx) => blocked[Math.floor(((item.z ?? item.y) - 1) / 16) * map.width + Math.floor((item.x + dx) / 16)],
+          ),
       );
       expect(wrong.filter((item: { s: string }) => item.s !== "shrine")).toEqual([]);
     }
@@ -44,6 +50,21 @@ describe("painted looks", () => {
     expect(battleBackdrop("utopiec", "forest")).toBe("marsh");
     expect(battleBackdrop("wilk", "bagna")).toBe("marsh");
     expect(battleBackdrop("wilk", "forest")).toBeUndefined();
-    expect(paintedMap("village")).toBeUndefined();
+    expect(battleBackdrop("upior", "village")).toBe("village");
+    expect(paintedMap("village")).toBeDefined();
+  });
+
+  it("roofs open over the house they cover, and sort at its front wall", () => {
+    const scene = JSON.parse(readFileSync(pack("village", "scene.json"), "utf8"));
+    const roofs = scene.items.filter((item: { s: string }) => item.s.startsWith("roof-"));
+    expect(roofs.length).toBe(6);
+    for (const roof of roofs) {
+      const [left, top, right, bottom] = roof.roof;
+      expect(roof.z).toBe(bottom - 1);
+      expect(roof.x).toBeGreaterThan(left);
+      expect(roof.x).toBeLessThan(right);
+      expect(top).toBeLessThan(bottom);
+      expect(scene.items.some((item: { s: string }) => item.s === `wall-${roof.s.slice(5)}`)).toBe(true);
+    }
   });
 });

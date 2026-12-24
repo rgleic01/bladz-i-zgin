@@ -1,11 +1,12 @@
 import Phaser from "phaser";
 import { ATMOSPHERE_LIGHT, makeTextures } from "../world/atmosphere";
-import { lookUrl } from "../world/looks";
-import { LOOK_DOT, makeLookTextures } from "../world/PaintedLook";
+import { allLooks, lookUrl, type BattleAir } from "../world/looks";
+import { LOOK_DOT, LOOK_LEAF, makeLookTextures } from "../world/PaintedLook";
 
 /*
  * A painted battle scene (content/looks.json "battles", art from scripts/art/): layers that drift
- * against each other, moving water, mist, wisps and fireflies, and the effects of blows.
+ * against each other, moving water, and what moves in its air (its "air" entry: a halo, mist, wisps,
+ * fireflies, chimney smoke, lit windows, falling leaves), and the effects of blows.
  * It only draws; BattleScene keeps the rules, the fighters and the menus.
  *
  * Depths: everything behind the fighters is negative; the front reeds are 15 (fighters 0–10, menus 30+).
@@ -42,6 +43,8 @@ export class PaintedBackdrop {
   private readonly layers: { image: Phaser.GameObjects.Image; file: string; shift: number }[] = [];
   private readonly drifting: { image: Phaser.GameObjects.Image; x: number; y: number; phase: number; range: number; shift: number }[] = [];
   private readonly shadows: { sprite: Phaser.GameObjects.Sprite; image: Phaser.GameObjects.Image }[] = [];
+  private readonly emitters: { emitter: Phaser.GameObjects.Particles.ParticleEmitter; x: number; y: number; shift: number }[] = [];
+  private readonly flickers: { image: Phaser.GameObjects.Image; alpha: number; phase: number }[] = [];
   /** Where the view leans: −1 left … 1 right. It eases towards whoever acts. */
   private readonly view = { lean: -1, target: 0 };
 
@@ -57,40 +60,75 @@ export class PaintedBackdrop {
       const image = scene.add.image(W / 2, H / 2, key(id, file)).setScale(ART.scale).setDepth(depth);
       this.layers.push({ image, file, shift });
     }
-    // The moon's halo, and mist lying on the water between the layers.
-    this.drift(318, 64, 420, 300, 0xb9d6c6, 0.24, -19, 0, 3, true);
-    for (const [x, y, w, h, alpha, depth, range] of [
-      [230, 168, 760, 74, 0.2, -17, 60],
-      [700, 176, 700, 60, 0.2, -17, 80],
-      [500, 214, 640, 70, 0.17, -13, 90],
-      [160, 250, 560, 80, 0.1, -13, 70],
-      [420, 400, 700, 110, 0.12, -9, 110],
-      [820, 470, 620, 100, 0.1, -9, 80],
-    ]) {
-      this.drift(x, y, w, h, 0xa9c0ba, alpha, depth, range, 14, false);
-    }
-    // Will-o'-wisps over the water, each with its smear of light below.
-    for (const [x, y, size] of [[470, 262, 62], [560, 206, 40], [640, 188, 30]]) {
+    this.addAir(allLooks.battles[id]?.air ?? {});
+    const fx = (scene.cameras.main as Phaser.Cameras.Scene2D.Camera & { postFX?: Phaser.GameObjects.Components.FX }).postFX;
+    fx?.addVignette(0.5, 0.5, 0.9, 0.3);
+  }
+
+  private addAir(air: BattleAir): void {
+    const { scene } = this;
+    const colour = (hex: string) => Phaser.Display.Color.HexStringToColor(hex).color;
+    // A halo round the moon (or the last of the sunset), mist lying between the layers.
+    if (air.halo) this.drift(air.halo.x, air.halo.y, air.halo.w, air.halo.h, colour(air.halo.color), air.halo.alpha, -19, 0, 3, true);
+    for (const [x, y, w, h, alpha, depth, range] of air.mist ?? []) this.drift(x, y, w, h, 0xa9c0ba, alpha, depth, range, 14, false);
+    // Will-o'-wisps, each with its smear of light below.
+    for (const [x, y, size] of air.wisps ?? []) {
       this.drift(x, y, size * 2.6, size * 2.6, 0x8fe8c0, 0.3, -12, 26, 15, true);
       this.drift(x, y, size, size, 0xd9ffe6, 0.95, -12, 26, 15, true, LOOK_DOT);
       this.drift(x, y + size * 0.9, size * 0.9, size * 0.34, 0x8fe8c0, 0.4, -12, 26, 15, true);
     }
-    scene.add
-      .particles(0, 0, LOOK_DOT, {
-        x: { min: 0, max: W },
-        y: { min: 190, max: 500 },
-        lifespan: { min: 2600, max: 5200 },
-        frequency: 260,
-        speed: { min: 4, max: 18 },
-        accelerationY: { min: -9, max: 4 },
-        scale: { min: 0.2, max: 0.42 },
-        alpha: { onEmit: () => 0, onUpdate: (_p: unknown, _k: string, t: number) => Math.sin(t * Math.PI) * (0.5 + 0.5 * Math.sin(t * 25)) },
-        tint: [0xd8ee9a, 0xb8f0d0],
-        blendMode: Phaser.BlendModes.ADD,
-      })
-      .setDepth(-8);
-    const fx = (scene.cameras.main as Phaser.Cameras.Scene2D.Camera & { postFX?: Phaser.GameObjects.Components.FX }).postFX;
-    fx?.addVignette(0.5, 0.5, 0.9, 0.3);
+    if (air.fireflies) {
+      scene.add
+        .particles(0, 0, LOOK_DOT, {
+          x: { min: 0, max: W },
+          y: { min: 190, max: 500 },
+          lifespan: { min: 2600, max: 5200 },
+          frequency: air.fireflies,
+          speed: { min: 4, max: 18 },
+          accelerationY: { min: -9, max: 4 },
+          scale: { min: 0.2, max: 0.42 },
+          alpha: { onEmit: () => 0, onUpdate: (_p: unknown, _k: string, t: number) => Math.sin(t * Math.PI) * (0.5 + 0.5 * Math.sin(t * 25)) },
+          tint: [0xd8ee9a, 0xb8f0d0],
+          blendMode: Phaser.BlendModes.ADD,
+        })
+        .setDepth(-8);
+    }
+    for (const [x, y] of air.smoke ?? []) {
+      const emitter = scene.add
+        .particles(x, y, ATMOSPHERE_LIGHT, {
+          lifespan: { min: 5000, max: 7000 },
+          frequency: 360,
+          speedY: { min: -26, max: -16 },
+          speedX: { min: -2, max: 5 },
+          accelerationX: { min: 4, max: 9 },
+          scale: { start: 0.1, end: 0.55 },
+          alpha: { onEmit: () => 0, onUpdate: (_p: unknown, _k: string, t: number) => Math.min(1, t * 6) * (1 - t) * 0.26 },
+          tint: [0x7e8a90, 0x6c7880, 0x8c9496],
+        })
+        .setDepth(-11);
+      this.emitters.push({ emitter, x, y, shift: 22 });
+    }
+    (air.glows ?? []).forEach(([x, y, w, h, hex, alpha], index) => {
+      this.drift(x, y, w, h, colour(hex), alpha, -9, 0, 22, true);
+      this.flickers.push({ image: this.drifting[this.drifting.length - 1].image, alpha, phase: index * 1.3 });
+    });
+    if (air.leaves) {
+      scene.add
+        .particles(0, 0, LOOK_LEAF, {
+          x: { min: 0, max: W },
+          y: { min: -10, max: 0 },
+          lifespan: 9000,
+          frequency: 9000 / (air.leaves * 3),
+          speedX: { min: -30, max: -8 },
+          speedY: { min: 24, max: 46 },
+          accelerationX: { min: -4, max: 10 },
+          rotate: { start: 0, end: 720 },
+          scale: 3,
+          alpha: { onEmit: () => 0, onUpdate: (_p: unknown, _k: string, t: number) => Math.min(1, Math.sin(t * Math.PI) * 2.4) * 0.8 },
+          tint: [0xa58a52, 0x8f6a3c, 0x7c4526],
+        })
+        .setDepth(12);
+    }
   }
 
   private drift(x: number, y: number, w: number, h: number, tint: number, alpha: number, depth: number, range: number, shift: number, add: boolean, texture = ATMOSPHERE_LIGHT): void {
@@ -120,6 +158,8 @@ export class PaintedBackdrop {
     for (const { image, x, y, phase, range, shift } of this.drifting) {
       image.setPosition(x + Math.sin(t * 0.19 + phase) * range - lean * shift, y + Math.sin(t * 0.41 + phase * 2) * range * 0.12);
     }
+    for (const { emitter, x, y, shift } of this.emitters) emitter.setPosition(x - lean * shift, y);
+    for (const { image, alpha, phase } of this.flickers) image.setAlpha(alpha * (0.86 + 0.08 * Math.sin(t * 7.1 + phase) + 0.06 * Math.sin(t * 12.7 + phase)));
     for (const { sprite, image } of this.shadows) {
       const upright = Math.abs(sprite.angle) < 45;
       image

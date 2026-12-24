@@ -3,8 +3,10 @@
 Our own art, drawn by script: no packs, no image generator.
 
 ```sh
-python3 scripts/art/build_forest.py   # public/assets/looks/forest
-python3 scripts/art/build_marsh.py    # public/assets/looks/battle-marsh
+python3 scripts/art/build_forest.py          # public/assets/looks/forest
+python3 scripts/art/build_marsh.py           # public/assets/looks/battle-marsh
+python3 scripts/art/build_village.py         # public/assets/looks/village
+python3 scripts/art/build_village_battle.py  # public/assets/looks/battle-village
 ```
 
 Needs numpy, scipy and Pillow. Add `--preview` for a picture in /tmp.
@@ -13,6 +15,14 @@ Needs numpy, scipy and Pillow. Add `--preview` for a picture in /tmp.
 - `mapkit.py`: what every map needs: the layout as masks and organic shapes, grass, pebbles, leaves, banks,
   animated water, a plank bridge, placement with depth, baked contact shadows, the atlas and `scene.json`.
 - `backdrop.py`: what every battle backdrop needs: dithered gradients, haze, layer compositing, saving.
+- `buildings.py`: Polish village architecture: log walls (plain or whitewashed), thatch and shingle roofs in three
+  forms (hipped, two-slope, gable to the road with a carved sun and koniki), the church's fieldstone wall and bell
+  turret, palisades, wattle, the żuraw well, the wayside cross, graves and yard clutter, hens and a cat. For every map
+  with houses (village, gosciniec, miasteczko, pamiec1).
+- A house is two items: its front wall (1½ tiles tall, an open door is a hole) and its roof, which carries a `roof`
+  box and sorts at the front wall (`z`). The game fades a roof as the hero comes near or goes in, and thins the wall
+  while he is inside, so nobody indoors stays hidden. `scene.json` may also list `smoke` (chimneys), `windows`
+  (glows; `blink` makes one go dark now and then) and `anim` (sprites with their own frames).
 - Builders call these in a fixed order with one seeded generator, so a rebuild is pixel-identical; check with a
   pixel diff after touching shared code (the forest and the marsh must not change).
 - Needs a Python with numpy, scipy and Pillow (e.g. `python3 -m venv ~/artvenv && ~/artvenv/bin/pip install numpy scipy pillow`).

@@ -30,6 +30,12 @@ RAMPS = {
     "bone": ramp("1b1a1e", "38343a", "5b5550", "82796b", "a89d86", "c7bca1", "ddd4bb", "f1ead6"),
     "ember": ramp("2a1010", "5a2016", "8f3a1c", "c25f24", "e8902f", "f7b84d", "fddc83", "fff4c8"),
     "herb": ramp("1a0d14", "3a1420", "661c2b", "962a36", "c04646", "db7060", "eda184", "f8d2b4"),
+    # Added for the village (2026-12-24). Appended, so the forest's ramp numbers don't move.
+    "thatch": ramp("16140f", "28221b", "3e3427", "564836", "6f5e45", "8a7656", "a5916b", "c1ad86"),  # old straw, weathered grey-gold
+    "wood": ramp("110f10", "221c1b", "352a25", "4a3a30", "614c3c", "7b624d", "967c62", "b29a7c"),  # grey-brown logs and boards
+    "lime": ramp("1b1f25", "343b42", "566065", "7c8585", "a0a7a2", "bec3b9", "d6d8cb", "eae9dc"),  # whitewash, cold
+    "paint": ramp("0b1418", "122431", "1b3546", "26495b", "355f70", "4f7884", "7096a0", "9bb6bb"),  # faded blue shutters and trim
+    "cabbage": ramp("0f1716", "17262a", "213a3a", "2f4f4a", "446a5e", "62866f", "86a283", "b2c0a0"),  # blue-green kale and cabbage
 }
 NAMES = list(RAMPS)
 

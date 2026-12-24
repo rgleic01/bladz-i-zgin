@@ -163,8 +163,10 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
       drawn by script (`scripts/art/`, `docs/ART_DIRECTION.md`; `content/looks.json` says which maps and battles use it;
       `?look=old` compares). One branch and one approval from Rob each; nothing merges before his yes.
   - [x] Test: forest map + marsh battle (visual/forest-battle-test, merged 2026-12-24). The quality floor.
-  - [ ] Shared builder module (ground, water, banks, placement, shadows, atlas) out of build_forest.py; forest unchanged.
-  - [ ] village map + village-edge battle backdrop (visual/village)
+  - [x] Shared builder module (ground, water, banks, placement, shadows, atlas) out of build_forest.py; forest unchanged
+        (mapkit.py, backdrop.py; forest and marsh rebuild pixel for pixel).
+  - [ ] village map + village-edge battle backdrop (visual/village): built, waiting for Rob's yes. Roofs fade as the
+        hero comes near (decision to confirm with Rob: the alternative is roofless, open houses).
   - [ ] Character test: the hero + 3 enemies (map and battle sprites; if code can't reach the backgrounds' quality,
         stop and ask Rob about an artist or an image generator)
   - [ ] bagna · deep-forest battle backdrop (wolves, Leszy) · prolog · gosciniec · miasteczko · loch · wybrzeze ·
