@@ -26,6 +26,10 @@ KEYS = {
     "L": ("bone", 6), "l": ("bone", 5), "n": ("bone", 3),
     # iron, eyes, deep shadow
     "m": ("birch", 6), "M": ("stone", 3), "e": ("bark", 0), "x": ("earth", 1),
+    # the brown wool tunic and its sleeves, lit from the left
+    "U": ("wood", 5), "V": ("wood", 4), "Y": ("wood", 3), "Z": ("wood", 2),
+    # dark trousers and boots
+    "P": ("earth", 3), "p": ("earth", 2), "N": ("earth", 1), "O": ("wood", 3), "o": ("wood", 1),
 }
 
 
@@ -90,23 +94,23 @@ HERO_DOWN = [
     ".......EBBCCE.......",
     "......EBABBCCE......",
     "......BAxxxxDE......",
-    "......BAeSteDE......",
-    "......BAtSstDE......",
-    "......BAuttuDE......",
-    "......EBDuuDDE......",
+    "......BAeeeeDE......",
+    "......BAeeeeDE......",
+    "......BAxeexDE......",
+    "......EBDxxDDE......",
     ".....EDDxxxxDDE.....",
-    "....EBAABBBCCDDE....",
-    "....BAABBCBBCDDE....",
-    "....BABBCBGBCCDE....",
-    "....EBBCBGgjCDDE....",
-    "....EECCEGgkhDEE....",
-    ".....GGgGgkghhi.....",
-    "....GiGggkgghhih....",
-    "....GikmKkkjkjih....",
-    "....gGGgggiKKhhi....",
-    "....sGGgggihKhhs....",
-    ".....GGgggihhhhi....",
-    "....iGgggiihhhhii...",
+    ".....BAABBBCCDE.....",
+    ".....EBABBCCDDE.....",
+    ".....VYEDDDDEYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYjjjmjjYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....stUVVVYZst.....",
+    "......UUVVVYYZ......",
+    "......UVVVVYYZ......",
+    "......UVVVYYZZ......",
 ]
 
 HERO_UP = [
@@ -120,18 +124,18 @@ HERO_UP = [
     "......BBBBDCDE......",
     "......EBBBDDDE......",
     ".....EDBBCDDDEE.....",
-    "....EBAABBCCCDDE....",
-    "....BAABBCBCDCDE....",
-    "....BABBCBBCDCDE....",
-    "....EBBCBBCCDDDE....",
-    "....EECCEEDDDEEE....",
-    ".....GGgjgghhhi.....",
-    "....GiGggjghhhih....",
-    "....GikkKkkjjkih....",
-    "....gGGggigKKhhi....",
-    "....sGGggighKjhs....",
-    ".....GGgggihhhhi....",
-    "....iGgggiihhhhii...",
+    ".....BABBBCCCDE.....",
+    ".....EBBBCCDDDE.....",
+    ".....VYEDDDDEYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....VYjjjjjjYZ.....",
+    ".....VYeUVVYeYZ.....",
+    ".....stUVVVYZst.....",
+    "......UUVVVYYZ......",
+    "......UVVVVYYZ......",
+    "......UVVVYYZZ......",
 ]
 
 # facing left; right is the mirror
@@ -142,36 +146,36 @@ HERO_LEFT = [
     "......EBABBCCE......",
     ".....EBABBBCDE......",
     ".....BxxBBBCDE......",
-    ".....xetBABCDE......",
-    "....uSstBABCDE......",
-    ".....tuxBBCDDE......",
-    ".....EuxDBCDDEE.....",
+    ".....xeeBABCDE......",
+    ".....eeeBABCDE......",
+    ".....xexBBCDDE......",
+    ".....ExxDBCDDEE.....",
     "......xDDBCDDE......",
-    ".....EBABBCCDDE.....",
-    ".....BABBCBCDDE.....",
-    ".....BABCBCCDDEE....",
-    ".....EBCBCCDDEEF....",
-    "......EECCDDEEEF....",
-    "......GGggghhiKk....",
-    "......kmKkkkjjKj....",
-    "......GGggihhhi.....",
-    "......GGggihhhi.....",
-    "......Ggggihhhi.....",
-    ".....iGgggihhhii....",
+    "......BABBCCDE......",
+    "......EBBCCDDE......",
+    ".......EDDDEE.......",
+    ".......UVVVYZ.......",
+    ".......UVVVYZ.......",
+    ".......jjjjjj.......",
+    ".......UVVVYZ.......",
+    "......UUVVVYZ.......",
+    "......UVVVVYZZ......",
+    "......UVVVYYZZ......",
+    "......UVVVYYZZ......",
 ]
 
 # the near arm in side view: sleeve and hand, three swings (back, middle, forward), drawn over the coat
 ARM_LEFT = {
-    -1: ["Gg", ".gh", ".gh", "..s"],
-    0: ["Gg", "gh", "gh", "s."],
-    1: ["Gg", "gh", "g.", "s."],
+    -1: ["VY", "VY", ".VY", ".VY", "..s"],
+    0: ["VY", "VY", "VY", "VY", "s."],
+    1: ["VY", "VY", "VY", "V.", "s."],
 }
 
 
 def leg_front(rows, lift):
-    """One leg seen from the front: 2 px of linen to the shoe; `lift` raises the foot."""
+    """One leg seen from the front: dark trousers to a short boot, 3 px wide; `lift` raises the foot."""
     length = rows - lift
-    return ["Ll"] * (length - 2) + ["KK", "kj"]
+    return ["PpN"] * (length - 2) + ["OOo", "ooo"]
 
 
 def hero_down_frame(f, back=False):
@@ -181,9 +185,9 @@ def hero_down_frame(f, back=False):
     bob = 1 if f % 2 else 0
     hem = {0: 1, 2: -1}.get(f, 0) * (-1 if back else 1)
     lifts = {0: (0, 1), 1: (0, 0), 2: (1, 0), 3: (0, 0)}[f]
-    for side, (x0, lift) in enumerate(zip((7, 11), lifts)):
+    for side, (x0, lift) in enumerate(zip((6, 11), lifts)):
         leg = leg_front(6, lift)
-        legimg = grid(leg, {**KEYS, "L": ("bone", 6 - side), "l": ("bone", 5 - side)})
+        legimg = grid(leg, {**KEYS, "P": ("earth", 3 - side), "p": ("earth", 2 - side)})
         paste(img, legimg, x0, HERO_H - len(leg) - lift)
     body = top.copy()
     if hem:  # the bottom of the cloak swings opposite the stepping leg
@@ -198,25 +202,24 @@ def hero_side_frame(f):
     bob = 1 if f % 2 else 0
     spread = {0: 2, 1: 0, 2: -2, 3: 0}[f]
     for near, dx in ((False, -spread), (True, spread)):
-        tone = 6 if near else 4
+        tone = 3 if near else 1  # dark trousers; the far leg in shadow
         for y in range(22, 26):
             t = (y - 22) / 3
             x = 8 - round(dx * t)
-            for xx in (x, x + 1):
-                img[y, xx, :3] = RAMPS["bone"][tone - (1 if xx == x + 1 else 0)]
+            for xx in (x, x + 1, x + 2):
+                img[y, xx, :3] = RAMPS["earth"][max(0, tone - (xx - x))]
                 img[y, xx, 3] = 255
         x = 8 - dx
         lift = 1 if (f == 1 and near) or (f == 3 and not near) else 0
-        for xx in range(x - 2, x + 2):
-            for yy in (26 - lift, 27 - lift):
-                img[yy, xx, :3] = RAMPS["wood"][3 if yy == 26 - lift else 1]
-                img[yy, xx, 3] = 255
+        for xx, yy in [(x + k, 26 - lift) for k in range(3)] + [(x - 1 + k, 27 - lift) for k in range(4)]:  # a short boot, toe forward
+            img[yy, xx, :3] = RAMPS["wood"][(3 if near else 2) if yy == 26 - lift else 1]
+            img[yy, xx, 3] = 255
     body = grid(HERO_LEFT)
     if f in (0, 2):  # the cloak's tail lags behind the step
         body[19:] = np.roll(body[19:], 1, axis=1)
     paste(img, body, 0, -bob)
     swing = {0: 1, 1: 0, 2: -1, 3: 0}[f]
-    paste(img, grid(ARM_LEFT[swing]), 8 - (1 if swing > 0 else 0), 16 - bob)
+    paste(img, grid(ARM_LEFT[swing]), 8 - (1 if swing > 0 else 0), 14 - bob)
     return rim(img)
 
 

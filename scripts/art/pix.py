@@ -41,6 +41,8 @@ RAMPS = {
     "drowned": ramp("111816", "1c2724", "2c3a35", "425148", "5b6a5e", "7a8778", "9ea795", "c3c7b2"),  # grey-green drowned skin
     "wolf": ramp("111213", "1d1e20", "2c2c2d", "403f3d", "57544f", "716c64", "8f887d", "b0a899"),  # warm grey fur
     "livid": ramp("161013", "261a1f", "3b2a2f", "553e41", "715455", "8e6d6a", "ab8a83", "c6aba0"),  # a corpse that has fed: grey with a flush
+    "sand": ramp("1a1816", "2c2823", "433c33", "5d5445", "7a6f5a", "978a70", "b2a487", "cbbda0"),  # pale grey-ochre heath sand
+    "heather": ramp("150f14", "24181f", "36222b", "4a2d36", "5f3a41", "75494c", "8c5b58", "a47069"),  # dry heather, dusky mauve-brown
 }
 NAMES = list(RAMPS)
 
