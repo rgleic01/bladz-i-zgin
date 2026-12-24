@@ -64,8 +64,11 @@ describe("painted looks", () => {
 
   it("picks a backdrop by enemy, then by map", () => {
     expect(battleBackdrop("utopiec", "forest")).toBe("marsh");
-    expect(battleBackdrop("wilk", "bagna")).toBe("marsh");
-    expect(battleBackdrop("wilk", "forest")).toBeUndefined();
+    expect(battleBackdrop("wilk", "bagna")).toBe("forest");
+    expect(battleBackdrop("boss-leszy", undefined)).toBe("forest");
+    expect(battleBackdrop("ognik", "forest")).toBe("marsh");
+    expect(battleBackdrop("zboj", "forest")).toBe("forest");
+    expect(battleBackdrop("zboj", "gosciniec")).toBeUndefined();
     expect(battleBackdrop("upior", "village")).toBe("village");
     expect(paintedMap("village")).toBeDefined();
   });

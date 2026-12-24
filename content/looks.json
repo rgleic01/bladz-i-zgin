@@ -79,6 +79,16 @@
     }
   },
   "battles": {
+    "forest": {
+      "maps": ["forest"],
+      "enemies": ["wilk", "boss-leszy"],
+      "air": {
+        "halo": { "x": 470, "y": 40, "w": 360, "h": 260, "color": "#b9d6c6", "alpha": 0.16 },
+        "mist": [[300, 186, 820, 60, 0.18, -17, 60], [700, 190, 700, 50, 0.16, -17, 80], [520, 236, 760, 60, 0.1, -13, 90], [200, 420, 600, 90, 0.08, -9, 80]],
+        "fireflies": 900,
+        "leaves": 1
+      }
+    },
     "marsh": {
       "maps": ["bagna"], "enemies": ["utopiec", "stary-utopiec", "topielica", "blotnik", "zmija-bagienna", "roj-ognikow", "ognik", "boss-wodnik"],
       "air": {
