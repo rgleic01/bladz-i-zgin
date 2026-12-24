@@ -100,6 +100,15 @@ Code to build, in order (each before the round that needs it):
 - [x] Brief: Round 3's fast-dictation contradiction fixed (none); bank B's facts under Round 6 (archive rule, the
       castle's jars, double mooring, scale day, the harbour master and the torch, the silent fisherwoman, Bartek);
       "Round 4 in detail" (bank C, 55 items, 14 fast; lighthouse, village families, tavern, sea beliefs, night).
+- [x] Area 4 R4 merged (PR #15): bank C, 55 items, 81 lines voiced (fast 1.1×); manifest 2,072/2,072. Area 4 pool
+      = banks A–C (170 general items; areaBanks test ≥ 170). 42 fast items across the three banks.
+- [x] Brief: bank C's facts under Round 6 (the keeper's death, key and oil, the keeper job at 2 gr/night, the dune
+      watch 9/12/3, no whistling, Wendt vs the harbour master, six sailors and the jars, Zośka and Tomek);
+      "Round 5 in detail": gate „Próba fal” (36 items, draw 10, pass 8; 8 fast listening + 4 short fast dictations;
+      requires a4-smetek-defeated + a4-act-done; harbour master, voice guard; exit on Mewin's south side is ours),
+      relic „Bursztynowe serce” (Marta 14,20 · the widow 13,9 · the keeper's ghost 39,22, all wybrzeze), chests
+      (wybrzeze 44,13 dunes · 8,21 wreck, add planks · port 19,16 warehouse 2), haggles a4-h-amber / lantern / iron
+      (use quest; 55/50/45 start, good at 38/34/32). Spots checked against the layout: none blocks a door.
 - [ ] Next for Area 4 (code): enemies (Morski upiór, Przemytnik, Stolem, Topielica morska) + Smętek numbers and
       map spots; chests (R5); the port shop and skarbiec NPC (R6); choice 4 `leaveParty`; the amber heart's Song power.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed

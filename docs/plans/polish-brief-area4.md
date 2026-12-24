@@ -251,6 +251,75 @@ Round 5 adds the chests (dunes, wreck, warehouse): suggest spots from these list
 - `content/area4/haggles.json`: 2–3 **port haggles** (amber, a passage, a forged pass?) with the Area 3 format; prices
   a little higher than Area 3.
 
+### Round 5 in detail: the gate, the relic, the chests, the haggles
+Early B2 throughout, fast lines at 1.1× (`"pace": "fast"`; Claude Code renders them). Copy the shapes of Area 3's
+`gate.json`, `relic.json` + `listening/relic.json`, `chests.json` and `haggles.json`. Everything `"reviewed": false`.
+
+**1. The gate „Próba fal” (`content/area4/gate.json`, id `a4-gate`, level `B2`, 36 items).**
+- **Who and where:** the harbour master (voice `guard`) on the quay: to leave Mewin by sea for the road south he wants
+  proof that the stranger can follow the port at speed. `location`: Claude Code adds the exit (Mewin's south side)
+  and fills it in; leave `location.map: "port"` and the rest as Area 3's, with a `_note`.
+- **requires.flags:** `["a4-smetek-defeated", "a4-act-done"]` (Claude Code sets the first; Round 7's last quest sets
+  the second).
+- **Items (36):** 16 listening (ids l01–l16: **8 fast**, 8 normal: register, reported speech, aspect, the coast's
+  facts), 8 dictation (d01–d08: **4 short fast**, 4 normal), 4 number (n01–n04, prices and the watch's hours), 4 vocab
+  (v01–v04, words from the Area 4 readings, incl. *umowa, podróż*), 4 grammar (g01–g04: aspect, Pan/Pani, reported
+  speech, a participle to recognise). **Draw 10:** 5 listening, 2 dictation, 1 number, 1 vocab, 1 grammar; pass at 8.
+- **The short fast dictations:** 4–7 words, one voice, one sentence, everyday words the banks have already taught.
+  No names (Mewin and Gertruda at most), no numbers, nothing that can be spelled two ways. The speed may join words
+  in sound (*no to chodź*, *weź no*), but the written answer is standard Polish; give `accept` for a variant with or
+  without a comma-only difference, never for a misspelling. The shape, for example: „Zaraz zgaśnie latarnia, chodźmy.”
+  or „Nie gap się, tylko pomóż.” (write your own).
+- **Answer language:** Polish (number items English, as in the banks). Difficulty: mostly 2, a few 1 and 3; no
+  fast item at 3.
+- **Outro:** pass and fail lines for the harbour master (pass: he lets the stranger go, the road south; fail: back to
+  the quay to listen). Labels copied from Area 3's with `passTitle`, `failTitle` and `leave` reworded for the port.
+- Rewards a little above Area 3's: about 60 grosze, 140 xp and two items (Claude Code checks the ids).
+
+**2. The relic „Bursztynowe serce” (`content/area4/relic.json`, item `bursztynowe-serce`; stage items in
+`content/area4/listening/relic.json`, ids `a4-l-relic-N-NN`, 6 per stage, 18 in all).** The verse of **memory** in
+„Pieśń o Świetle”: four trochaic lines of eight syllables, AABB like Area 3's, memory and light only, no story.
+- **Opens** on arrival (`requires.flags: []`), so its Song power can help against Smętek, like the bell in Area 3.
+- **Stage 1, Marta, the old amber gatherer** (voice `old-woman`, a living person), on the beach at (14, 20) on
+  `wybrzeze`. She has the heart's cord, or knows where it went. Formats `heard`, `gap`, `response`; difficulty [1, 2].
+  hp 3, hearts 3.
+- **Stage 2, the keeper's widow** (voice `old-woman` like Marta, so set her apart by what she says: grief, not
+  gossip), in the fishing village on the road by hut 1 (13, 9) on `wybrzeze`. Formats `tone`, `who`, `detail`, `dictation`;
+  difficulty [2, 2]. hp 3, hearts 3. The keeper wore the heart; she took it off his neck on the stairs.
+- **Stage 3, the keeper's ghost** (voice `creature`; alive or not is left open), beside the path to the lighthouse door
+  on the spit (39, 22) on `wybrzeze`, only after dark in story terms (the code shows him always). Formats `gist`, `notSaid`,
+  `sequence`, `dictation`; difficulty [2, 3]. hp 3, hearts 3. He gives the heart with a hint of Smętek's weaknesses.
+- `found` narration (shown once, before stage 1), `outro`, `reward` (about 60 grosze, 140 xp), `lore`, the item's
+  Polish name and English description in `content/items.json` (as Area 3 did for the sygnaturka).
+- **Fast lines:** 3–4 stage items may be fast (Marta gossips fast); none for the ghost.
+
+**3. Three whisper-locked chests (`content/area4/chests.json`).** Claude Code places them at these spots:
+- **The dunes:** east of the fishing village, among the dune grass, at (44, 13) on `wybrzeze`.
+- **The wreck:** the west end of the beach by the driftwood, at (8, 21) on `wybrzeze` (Claude Code adds wreck planks
+  around it).
+- **The warehouse:** warehouse 2 with the jars, in Mewin, at (19, 16) on `port`.
+- **The lock:** a new name and voice lines (a ship's chest, salt-crusted, its padlock whispering like the sea), voice
+  `creature`, hp 2, hearts 2, formats `heard`, `gap`, `response`, `dictation`, difficulty [1, 2] (gentler than Area
+  3's).
+- **Loot:** 2 rolls. Money a little above Area 3's: 8, 12, 18, 24 and a rare 35. Items from `content/items.json`
+  (amber, candles, iron, salt fish; Claude Code checks the ids). The 8 chest readings from Round 1, one entry each
+  (`a4-r-contract-01`, `a4-r-log-01`, `a4-r-letter-01`, `a4-r-letter-02`, `a4-r-note-01`, `a4-r-lighthouse-01`,
+  `a4-r-bestiary-01`, `a4-r-chronicle-01`); the bestiary and the lighthouse log weigh a little more, so the
+  light / iron / amber hint turns up before the boss.
+
+**4. Port haggles (`content/area4/haggles.json`, 3, `use: "quest"`: Round 6's side quests use them as `haggle`
+steps).** The Area 3 shape (round 1 → a fair counter → round 3 closes; an insult leads to the angry round; the
+listening trap in the spoken prices). Each buys something that helps against Smętek:
+- **`a4-h-amber`:** a polished amber charm from an amber seller on the quay (merchant id `a4-bursztyniarz`).
+  Spoken prices 55 → 46 → 42, good at 38; the insult → 65.
+- **`a4-h-lantern`:** a storm lantern and oil from the ship chandler (`a4-kupiec-portowy`). 50 → 42 → 38, good at 34;
+  the insult → 60.
+- **`a4-h-iron`:** an iron gaff (*bosak*) or an iron-shod staff from a fisherman (`a4-rybak`). 45 → 38 → 35, good
+  at 32; the insult → 55.
+- Claude Code adds the three items and checks the prices against what the player has at that point.
+- The Lübeck merchant may sell the amber (his broken Polish in his own lines only, flagged); then use voice
+  `man-deep`.
+
 ### Round 6: story quests, part 1 + the coast's people (Claude Code builds the maps first; places table added here)
 Arrival (a4-q1) → the scribe (Pan/Pani) → the ship log → the smugglers' plan (overheard, fast; Sroka translates) →
 the sealed contract in the counting house archive. 2 side quests (3 variants each). NPCs (6–8): the scribe, a harbour
@@ -290,6 +359,29 @@ widow. A **shop** NPC for the port (Claude Code adds stock) and a **skarbiec** N
 - Also from bank B: Gertruda smokes with alder and a little juniper, never pine (gist-009), and smoked the counting
   house's herring in three hours because a merchant was in a hurry (detail-011); the Lübeck merchant speaks broken
   Polish (voice `man-deep`).
+
+**Facts fixed by bank C (Round 4).** The lighthouse and the coast at night:
+- **The keeper's death:** found in the morning on the tower stairs, halfway up, an iron bar in his hand, the lamp
+  above cold, the door locked from the inside (notSaid-012). On his last night he lit the light twice, because it went
+  out twice (detail-014). He kept the light thirty years and burned two jugs of oil a night (number-013). This fits the
+  Round 1 keeper's log (his wife brings him an iron bar). Round 7's approach and aftermath should match it.
+- **The harbour master keeps the tower key and five nights' oil** (gist-015, number-013): he locked the tower right
+  after the funeral. Getting in means his key, his trust or his new keeper.
+- **He is hiring a new keeper at two grosze a night;** cowards needn't apply (crier-011). **A quest seed:** the
+  stranger takes the job, which brings the key, the oil and the night in the tower before Smętek.
+- **A night watch walks the dunes,** changing at nine, at midnight and at three (number-015); whoever meets a watchman
+  must stop and say who he is (crier-010). Useful for a night scene on the dunes (the torch signal, bank A).
+- **Whistling on the quay after dark is banned,** at the fishermen's request (crier-012; whistling calls the wind).
+- **Wendt says he has the counting house's permission to sail at night; the harbour master refuses** („Kantor rządzi
+  w kantorze. W porcie rządzę ja.”, who-015). The harbour master is not the counting house's man.
+- **The innkeeper saw six sailors carry jars aboard the „Święta Gertruda” by night;** one said „do wieży” and another
+  told him to shut up (notSaid-011). The innkeeper „never hears anything”, which is why he's still alive (tone-012).
+- **Zośka and Tomek's wedding is put off till spring,** because Tomek can't remember when he proposed (gist-016).
+- Also from bank C: three people followed the singing from the spit this month and two came back, without their
+  names (crier-013, sequence-012); a tall wet figure was seen on the locked gallery after midnight (detail-017); the
+  forgetting has reached faces (gist-014) and Bartek forgets his own boat (who-014). Sea beliefs used: iron nails
+  and an iron knife, a lit lamp in the window against the utopce, amber in the pocket „for memory” (the game's own),
+  never whistling at sea. The priest is voice `old-man`, the harbour master `guard`, Wendt `man-deep`.
 
 ### Round 7: story quests, part 2
 Smętek's lighthouse (the boss fight is Claude Code's; write the approach and the aftermath), **the letter turns**
