@@ -50,7 +50,7 @@ export class PrologDirector {
     scene.cameras.main.setBackgroundColor(0x1a2326);
 
     // The follower: the player's own shape, dark, at the edge of sight.
-    this.follower = scene.add.sprite(player.x, player.y, ASSET.playerSheet, 0).setTint(0x0b0f10).setAlpha(0).setDepth(99);
+    this.follower = scene.add.sprite(player.x, player.y, ASSET.playerSheet, 0).setOrigin(player.originX, player.originY).setTint(0x0b0f10).setAlpha(0).setDepth(99);
 
     this.titleCard();
   }

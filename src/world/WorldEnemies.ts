@@ -1,6 +1,8 @@
 import Phaser from "phaser";
 import { enemyById, type EnemyContent } from "../battle/content";
 import type { MapObject } from "./tiledMap";
+import { allLooks, paintedEnemy } from "./looks";
+import { mapKey, placeCreature, playIdle } from "./paintedCharacters";
 import { animateIdle, sheetKey } from "./sprites";
 
 type Wanderer = {
@@ -60,11 +62,20 @@ export class WorldEnemies {
     const enemy = enemyById.get(String(object.properties.enemy))!;
     const x = object.x + Math.max(object.width, 16) / 2;
     const y = object.y + Math.max(object.height, 16) / 2;
-    const sprite = scene.physics.add.sprite(x, y, sheetKey(enemy.sprite.sheet), enemy.sprite.frame).setDepth(95);
-    sprite.body.setSize(12, 10).setOffset(2, 6);
+    const painted = paintedEnemy(enemy.id);
+    const look = painted ? allLooks.characters[painted] : undefined;
+    const sprite = look?.map
+      ? scene.physics.add.sprite(x, y, mapKey(painted!), 0).setDepth(95)
+      : scene.physics.add.sprite(x, y, sheetKey(enemy.sprite.sheet), enemy.sprite.frame).setDepth(95);
+    if (look?.map) {
+      placeCreature(sprite, look);
+      playIdle(sprite);
+    } else {
+      sprite.body.setSize(12, 10).setOffset(2, 6);
+      animateIdle(scene, sprite, enemy.sprite, 500 + Math.random() * 150);
+    }
     sprite.setCollideWorldBounds(true);
     if (collision) scene.physics.add.collider(sprite, collision);
-    animateIdle(scene, sprite, enemy.sprite, 500 + Math.random() * 150);
     if (enemy.boss) {
       // Bosses look like bosses: bigger, with a slow cold glow.
       sprite.body.setImmovable(true);

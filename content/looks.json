@@ -3,8 +3,15 @@
     "Painted looks (visual test, 2026-12-24): a map or battle listed here is drawn from public/assets/looks/ instead of its DawnLike tiles. Art: scripts/art/. Code: src/world/PaintedLook.ts, src/battle/PaintedBackdrop.ts.",
     "Play is untouched: collisions, objects and quest spots still come from content/maps/*.tmj. Add ?look=old to the address to see the old tiles.",
     "maps.<key>.atmosphere replaces that map's entry in atmosphere.json (same fields). shafts: moonlight, in tiles (x, y = where it touches the ground), width and height in pixels. mist: soft patches lying between the trees. fireflies: patches in tiles.",
+    "characters: painted sprites (test, 2026-12-24). hero: walk sheet (4 facings × 4 frames, width × height; feet = row where the collision body starts). Others replace the listed enemies: map = 4 idle frames of width × height facing left; battle = 6 frames of 64×64 (idle ×4, strike, hurt), used in painted battles only.",
     "battles.<id>: used for fights on the listed maps, and for the listed enemies anywhere. air (screen pixels, 960×540): halo {x, y, w, h, color, alpha}; mist [x, y, w, h, alpha, depth, range]; wisps [x, y, size]; fireflies: ms between them; smoke [x, y] (chimneys); glows [x, y, w, h, color, alpha] (lit windows); leaves: falling at a time."
   ],
+  "characters": {
+    "hero": { "walk": "characters/hero-walk.png", "width": 20, "height": 28, "feet": 20, "battle": "characters/hero-battle.png" },
+    "utopiec": { "enemies": ["utopiec"], "map": "characters/utopiec-map.png", "width": 19, "height": 23, "battle": "characters/utopiec-battle.png" },
+    "wilk": { "enemies": ["wilk"], "map": "characters/wilk-map.png", "width": 30, "height": 17, "battle": "characters/wilk-battle.png" },
+    "upior": { "enemies": ["upior"], "map": "characters/upior-map.png", "width": 20, "height": 28, "battle": "characters/upior-battle.png" }
+  },
   "maps": {
     "forest": {
       "atmosphere": {

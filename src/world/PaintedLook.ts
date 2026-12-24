@@ -269,7 +269,7 @@ export class PaintedLook {
       this.shadows.delete(sprite);
     }
     for (const actor of this.actors()) {
-      const feet = actor.y + actor.displayHeight / 2 - 1;
+      const feet = actor.y + actor.displayHeight * (1 - actor.originY) - 1;
       actor.setDepth(this.depthAt(feet));
       if (!(actor instanceof Phaser.GameObjects.Sprite)) continue;
       let shadow = this.shadows.get(actor);
@@ -277,7 +277,7 @@ export class PaintedLook {
         shadow = this.scene.add.image(0, 0, ATMOSPHERE_LIGHT).setTint(0x02070a).setDepth(4);
         this.shadows.set(actor, shadow);
       }
-      shadow.setPosition(actor.x + 1, feet - 0.5).setDisplaySize(actor.displayWidth * 1.15, actor.displayHeight * 0.5);
+      shadow.setPosition(actor.x + 1, feet - 0.5).setDisplaySize(actor.displayWidth * 1.15, actor.displayWidth * 0.5);
       shadow.setVisible(actor.visible).setAlpha(0.8 * actor.alpha);
     }
   }

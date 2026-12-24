@@ -164,7 +164,7 @@ export class PaintedBackdrop {
       const upright = Math.abs(sprite.angle) < 45;
       image
         .setPosition(sprite.x, sprite.y + sprite.displayHeight * (upright ? 0.47 : 0.3))
-        .setDisplaySize(sprite.displayWidth * 1.35, sprite.displayHeight * 0.36)
+        .setDisplaySize((sprite.getData("footprint") ?? sprite.displayWidth) * 1.35, (sprite.getData("footprint") ?? sprite.displayHeight) * 0.36)
         .setAlpha(0.85 * sprite.alpha);
     }
   }

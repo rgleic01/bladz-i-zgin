@@ -1,0 +1,245 @@
+"""Battle sprites for the painted look, sculpted with sculpt.py. All face left (the battle flips enemies to face
+the party); 64×64 texels, feet on row 62, shown at 3× like the backdrops.
+
+Each figure is a function of a pose: idle breathing (0..1 over four frames), `strike` (lunging at the party) and
+`hurt` (recoiling). The builder turns that into a sheet: idle ×4, strike, hurt.
+"""
+import math
+
+from sculpt import Cap, Ell, render
+
+W = H = 64
+
+
+def utopiec(breath=0.0, strike=0.0, hurt=0.0):
+    """A drowned boy gone wrong: a sagging belly on bony legs, hunched, head pushed forward under a sodden red cap,
+    weed for hair, skin mottled and wet."""
+    sx = -7 * strike + 3 * hurt  # lunge towards the party (left before flipping) or reel back
+    b = breath
+    hx, hy = 21 + sx - 3 * strike + 2 * hurt, 24 - 0.8 * b + 1 * strike - 3 * hurt
+    reach = strike
+    skin = dict(blotch=0.22, sheen=0.35, grain=0.04, angle=1.2)
+    parts = [
+        # far leg and arm, in shadow
+        Cap(39 + sx * 0.3, 49, 2, 41 + sx * 0.2, 55, 3, 2.4, 2.0, "drowned", tone=-0.2, **skin),
+        Cap(41 + sx * 0.2, 55, 3, 40 + sx * 0.2, 61, 2, 2.0, 1.6, "drowned", tone=-0.22, **skin),
+        Ell(39 + sx * 0.2, 61.6, 2, 3.4, 1.4, 2, "drowned", tone=-0.25),
+        Cap(43 + sx, 32 + b, 4, 46 + sx - 10 * reach, 44 - 4 * reach, 5, 2.0, 1.5, "drowned", tone=-0.18, **skin),
+        Cap(46 + sx - 10 * reach, 44 - 4 * reach, 5, 47 + sx - 12 * reach, 50 - 4 * reach, 5, 1.4, 0.7, "drowned", tone=-0.18),
+        # the coat's back: hunched shoulders, soaked dark
+        Ell(35 + sx, 36 + b * 0.5, 0, 10.5, 13, 7, "pine", tone=-0.3, grain=0.06, angle=math.pi / 2, flat=0.4, sheen=0.25),
+        Cap(37 + sx, 40, 1, 38 + sx, 51, 1, 7, 6, "pine", tone=-0.34, grain=0.08, angle=math.pi / 2, flat=0.45, sheen=0.2),
+        Ell(33 + sx, 50, 1, 11, 4, 6, "pine", tone=-0.36, grain=0.1, angle=math.pi / 2, flat=0.4),  # sodden hem
+        # near leg: thin, a knobbly knee
+        Cap(29 + sx * 0.3, 49, 8, 26 + sx * 0.2, 55, 9, 2.6, 2.3, "drowned", **skin),
+        Ell(26 + sx * 0.2, 55, 10, 2.6, 2.2, 2.4, "drowned", tone=0.04),
+        Cap(26 + sx * 0.2, 55, 9, 27 + sx * 0.2, 61, 8, 2.1, 1.7, "drowned", tone=-0.04, **skin),
+        Ell(25 + sx * 0.2, 61.6, 8, 4.2, 1.4, 3, "drowned", tone=-0.06),
+        # the belly: pear-shaped, sagging low, veined
+        Ell(31 + sx, 42 + b * 0.3, 6, 12 + 0.8 * b, 10 + 0.5 * b, 10, "drowned", tone=-0.02, blotch=0.3, sheen=0.45),
+        Ell(31 + sx, 36 + b * 0.3, 4, 9, 7, 8, "drowned", tone=-0.06, blotch=0.3, sheen=0.3),
+        # the coat's open front
+        Cap(23 + sx, 29 + b, 10, 20 + sx, 48, 9, 3.0, 3.8, "pine", tone=-0.26, grain=0.08, angle=math.pi / 2, flat=0.35, sheen=0.25),
+        # head pushed forward and down, a heavy jaw
+        Ell(hx, hy, 13, 8.5, 7.5, 8, "drowned", tone=0.0, blotch=0.25, sheen=0.4),
+        Ell(hx - 3, hy + 5, 15, 5.5, 3.2, 4, "drowned", tone=-0.08, blotch=0.2),
+        # weed hanging from under the cap, over the face
+        Cap(hx + 6, hy - 4, 14, hx + 9, hy + 9, 13, 1.6, 0.8, "grass", tone=-0.12, sheen=0.3),
+        Cap(hx + 2, hy - 5, 17, hx + 1, hy + 4, 18, 1.3, 0.6, "grass", tone=-0.02, sheen=0.3),
+        Cap(hx - 3, hy - 5, 17, hx - 6, hy + 1, 18, 1.2, 0.6, "grass", tone=-0.08, sheen=0.3),
+        Cap(hx - 7, hy - 3, 15, hx - 9, hy + 6, 15, 1.1, 0.5, "grass", tone=-0.1, sheen=0.3),
+        # the red cap, small, soaked and flopped over to the back
+        Ell(hx + 1, hy - 5, 16, 7.5, 3.2, 5, "cloak", tone=-0.12, sheen=0.25),
+        Cap(hx + 2, hy - 7, 15, hx + 8, hy - 9, 13, 4.5, 1.6, "cloak", tone=-0.1, sheen=0.25),
+        Cap(hx + 8, hy - 9, 13, hx + 10, hy - 4, 12, 1.6, 1.0, "cloak", tone=-0.2),
+        # near arm: thin, hanging forward, long fingers
+        Cap(28 + sx, 31 + b, 16, 23 + sx - 9 * reach, 41 - 8 * reach, 16, 3.0, 2.6, "pine", tone=-0.2, grain=0.06, angle=1.3, flat=0.3, sheen=0.3),
+        Cap(23 + sx - 9 * reach, 41 - 8 * reach, 16, 17 + sx - 13 * reach, 48 - 9 * reach, 16, 1.8, 1.4, "drowned", tone=-0.03, **skin),
+        Cap(17 + sx - 13 * reach, 48 - 9 * reach, 17, 14 + sx - 16 * reach, 53 - 8 * reach, 17, 1.1, 0.5, "drowned", tone=0.02),
+        Cap(18 + sx - 13 * reach, 48 - 9 * reach, 17, 17 + sx - 16 * reach, 54 - 8 * reach, 17, 1.0, 0.5, "drowned", tone=-0.04),
+    ]
+    ex, ey = hx - 5, hy - 0.5
+    glints = [
+        # wide, pale, unblinking eyes with pinprick pupils
+        (ex, ey, "bone", 6), (ex + 1, ey, "bone", 7), (ex, ey + 1, "bone", 5), (ex + 1, ey + 1, "bone", 6), (ex + 0.5, ey + 0.5, "bark", 0),
+        (ex + 5, ey, "bone", 5), (ex + 6, ey, "bone", 6), (ex + 5, ey + 1, "bone", 4), (ex + 6, ey + 1, "bone", 5), (ex + 5.5, ey + 0.5, "bark", 0),
+        # a lipless mouth hanging open, wider when it strikes
+        *[(hx - 8 + i, hy + 5, "earth", 0) for i in range(6)],
+        *[(hx - 7 + i, hy + 6, "earth", 0) for i in range(4 + 2 * int(strike))],
+        *[(hx - 6 + i, hy + 7, "earth", 0) for i in range(3 if strike else 0)],
+        # water running off it
+        (14 + sx - 16 * reach, 55 - 8 * reach + 2 * b, "water", 7),
+        (hx - 5, hy + 9 + 2 * b, "water", 7), (hx - 5, hy + 10 + 2 * b, "water", 5),
+        (31 + sx, 53 + 3 * b, "water", 6),
+        (45 + sx, 50 + 2 * b, "water", 6),
+        (hx + 9, hy + 11 + 2 * b, "water", 7),
+    ]
+    return render(W, H, parts, seed=3, glints=glints)
+
+
+def wolf(breath=0.0, strike=0.0, hurt=0.0):
+    """A lean grey wolf, head low, eyes catching the light. Strike: a lunge with bared teeth; hurt: it shies back."""
+    sx = -6 * strike + 3 * hurt
+    b = breath
+    head_dx, head_dy = -4 * strike + 2 * hurt, 3 * strike - 4 * hurt
+    hx, hy = 13 + sx + head_dx, 30 + head_dy
+    fur = dict(grain=0.06, angle=0.15, vgrad=0.22)
+    gape = strike
+    F = "wolf"
+    parts = [
+        # far legs, in shadow
+        Cap(28 + sx, 44, 1, 29 + sx - 4 * strike, 53, 1, 2.6, 1.8, F, tone=-0.24, **fur),
+        Cap(29 + sx - 4 * strike, 53, 1, 28 + sx - 6 * strike, 60, 1, 1.7, 1.5, F, tone=-0.26),
+        Ell(27 + sx - 6 * strike, 61.4, 1, 2.8, 1.3, 2, F, tone=-0.3),
+        Cap(50 + sx, 41, 1, 55 + sx + 2 * strike, 50, 1, 3.6, 2.4, F, tone=-0.26, **fur),
+        Cap(55 + sx + 2 * strike, 50, 1, 53 + sx + 3 * strike, 60, 1, 1.7, 1.4, F, tone=-0.3),
+        Ell(52 + sx + 3 * strike, 61.4, 1, 2.8, 1.3, 2, F, tone=-0.32),
+        # tail, low and bushy, dark tip
+        Cap(55 + sx, 35, 4, 60 + sx + 1 * hurt, 46 - 4 * strike, 5, 3.0, 3.2, F, tone=-0.08, grain=0.22, angle=1.2, vgrad=0.15),
+        Cap(60 + sx + 1 * hurt, 46 - 4 * strike, 5, 61 + sx + 1 * hurt, 51 - 4 * strike, 5, 3.0, 1.4, F, tone=-0.3, grain=0.2, angle=1.4),
+        # body: haunches, ribs, deep chest; darker along the spine, paler below
+        Ell(46 + sx, 37, 6, 10, 8.5, 8, F, tone=-0.02, **fur),
+        Ell(34 + sx, 37 + 0.3 * b, 8, 13, 8 + 0.6 * b, 9, F, tone=0.0, **fur),
+        Ell(23 + sx, 37 + head_dy * 0.3, 11, 7, 9, 8, F, tone=0.1, grain=0.08, angle=1.3, vgrad=0.25),  # chest
+        # the ruff: shaggy tufts down the neck and chest
+        *[Cap(19 + sx + i * 2.2, 31 + i * 1.5 + head_dy * 0.4, 14, 17 + sx + i * 2.2, 37 + i * 1.6 + head_dy * 0.4, 14, 1.6, 0.6, F,
+              tone=0.12 - 0.04 * i, grain=0.1, angle=1.3) for i in range(4)],
+        # near legs: long and thin, angled joints, big paws
+        Cap(48 + sx, 40, 12, 53 + sx + 2 * strike, 49, 12, 4.4, 2.4, F, tone=-0.02, **fur),
+        Cap(53 + sx + 2 * strike, 49, 12, 50 + sx + 3 * strike, 60, 12, 1.9, 1.6, F, tone=-0.08),
+        Ell(49 + sx + 3 * strike, 61.4, 12, 3.2, 1.4, 2, F, tone=-0.12),
+        Cap(23 + sx, 43, 14, 22 + sx - 6 * strike, 52 - 2 * strike, 14, 3.0, 1.9, F, tone=0.02, **fur),
+        Cap(22 + sx - 6 * strike, 52 - 2 * strike, 14, 20 + sx - 8 * strike, 60, 14, 1.8, 1.6, F, tone=-0.02),
+        Ell(19 + sx - 8 * strike, 61.4, 14, 3.2, 1.4, 2, F, tone=-0.06),
+        # neck and head, carried low
+        Cap(26 + sx, 32, 13, hx + 4, hy, 15, 6.5, 4.8, F, tone=0.03, grain=0.08, angle=0.6, vgrad=0.2),
+        Ell(hx + 1, hy, 16, 5.6, 4.8, 5.2, F, tone=0.06, grain=0.08, angle=0.3, vgrad=0.15),
+        # long muzzle (the jaw drops on the strike)
+        Cap(hx - 2, hy + 0.5 - gape, 18, hx - 12, hy + 2 - gape, 18, 2.8, 1.7, F, tone=0.12, vgrad=0.2),
+        Cap(hx - 2, hy + 3 + gape, 17, hx - 10, hy + 3.5 + 2 * gape, 17, 1.9, 1.2, F, tone=-0.04),
+        # small ears, laid back when it lunges
+        Cap(hx + 3, hy - 3.5, 15, hx + 4 + 3 * strike, hy - 8.5 + 3 * strike, 15, 1.8, 0.5, F, tone=0.0),
+        Cap(hx + 5.5, hy - 3, 13, hx + 7.5 + 3 * strike, hy - 7.5 + 3 * strike, 13, 1.8, 0.5, F, tone=-0.2),
+    ]
+    glints = [
+        (hx - 2, hy - 1.5, "ember", 6), (hx - 1, hy - 1.5, "ember", 4),  # eye-shine
+        (hx - 13, hy + 1 - gape, "bark", 0), (hx - 12.5, hy + 0 - gape, "bark", 1),  # nose
+        *[(hx - 11 + i, hy + 2.4, "earth", 0) for i in range(8 if not strike else 0)],  # mouth line
+    ]
+    if strike:
+        glints += [(hx - 11 + i, hy + 1.2, "bone", 7) for i in range(0, 8, 2)]  # teeth
+        glints += [(hx - 9 + i, hy + 3.2, "bone", 6) for i in range(0, 6, 2)]
+        glints += [(hx - 11 + i, hy + 2.2, "herb", 2) for i in range(8)]
+    return render(W, H, parts, seed=5, glints=glints, contour=2.0)
+
+
+def upior(breath=0.0, strike=0.0, hurt=0.0):
+    """A corpse risen from the grave: tall, stooped and gaunt, a grave-stained shroud clinging to the shoulder blades,
+    a long grey skull of a face with dark blood at the mouth, long arms and nails.
+    Strike: it lunges with its hands; hurt: it reels, head thrown back."""
+    sx = -5 * strike + 3 * hurt
+    b = breath
+    stoop = 5 * strike - 3 * hurt
+    hx, hy = 20 + sx - stoop * 0.8, 15 + stoop * 0.6 - 0.6 * b
+    reach = strike
+    cloth = dict(grain=0.12, angle=math.pi / 2 - 0.08, flat=0.25, vgrad=0.2, blotch=0.35)
+    S = "bone"
+    G = "livid"  # grey dead skin, flushed
+    parts = [
+        # far arm, in shadow, hanging long
+        Cap(36 + sx, 23 + b * 0.5, 2, 38 + sx - 14 * reach, 37 - 8 * reach, 3, 2.2, 1.8, S, tone=-0.36, **cloth),
+        Cap(38 + sx - 14 * reach, 37 - 8 * reach, 3, 36 + sx - 20 * reach, 47 - 12 * reach, 3, 1.4, 1.0, G, tone=-0.25),
+        Cap(36 + sx - 20 * reach, 47 - 12 * reach, 3, 35 + sx - 23 * reach, 52 - 12 * reach, 3, 0.8, 0.4, G, tone=-0.3),
+        # the shroud: sharp shoulder blades, a hollow back, narrowing to the knees
+        Ell(33 + sx - stoop * 0.4, 22 + b * 0.4, 6, 6, 5.5, 5, S, tone=-0.14, **cloth),
+        Ell(27 + sx - stoop * 0.5, 22 + b * 0.4, 9, 6, 5, 5, S, tone=-0.1, **cloth),
+        Cap(31 + sx - stoop * 0.3, 25, 6, 30 + sx, 48, 6, 7.5, 6.5, S, tone=-0.2, **cloth),
+        # torn strips hanging to the shins
+        *[Cap(25 + i * 2.6 + sx, 47, 8 - abs(i - 2), 24 + i * 2.8 + sx + (i % 2), 51 + (5, 2, 6, 1, 4, 3)[i], 8 - abs(i - 2), 1.5, 0.6, S,
+              tone=-0.24 - 0.03 * i, grain=0.1, angle=math.pi / 2, flat=0.3, blotch=0.3) for i in range(6)],
+        # bare shins and long feet, grey
+        Cap(27 + sx * 0.3, 51, 4, 26 + sx * 0.2, 61, 4, 1.6, 1.3, G, tone=-0.12),
+        Ell(24 + sx * 0.2, 61.5, 4, 3.8, 1.3, 2, G, tone=-0.16),
+        Cap(34 + sx * 0.3, 51, 2, 35 + sx * 0.2, 61, 2, 1.5, 1.2, G, tone=-0.26),
+        Ell(34 + sx * 0.2, 61.5, 2, 3.4, 1.2, 2, G, tone=-0.3),
+        # the fallen hood behind the neck, and a thin neck
+        Ell(hx + 7, hy + 6, 6, 6, 4.5, 4, S, tone=-0.26, **cloth),
+        Cap(29 + sx - stoop * 0.5, 21, 9, hx + 2, hy + 5, 11, 2.6, 2.0, G, tone=-0.14),
+        # a long skull of a face: high bald crown, heavy brow, hollow cheek, long jaw
+        Ell(hx + 1, hy - 1, 11, 5.4, 6.2, 5.5, G, tone=0.06, blotch=0.3),
+        Ell(hx - 2, hy - 1.2, 14.5, 3.2, 1.0, 1.2, G, tone=0.06),  # brow
+        Ell(hx - 1, hy + 5, 12, 3.8, 3.2, 3.5, G, tone=-0.06, blotch=0.2),  # jaw
+        # near arm: reaching, long fingers with long nails
+        Cap(26 + sx - stoop * 0.4, 23 + b * 0.5, 14, 20 + sx - 12 * reach, 36 - 10 * reach, 15, 2.6, 2.0, S, tone=-0.06, **cloth),
+        Cap(20 + sx - 12 * reach, 36 - 10 * reach, 15, 15 + sx - 18 * reach, 45 - 14 * reach, 16, 1.4, 1.1, G, tone=0.0, blotch=0.2),
+        *[Cap(15 + sx - 18 * reach, 45 - 14 * reach, 16 + k, 12.5 + sx - 21 * reach + k, 51 - 14 * reach + (k % 2), 16 + k, 0.8, 0.45, G,
+              tone=-0.02 + 0.04 * k) for k in range(3)],
+    ]
+    ex, ey = hx - 3, hy + 0.2
+    glints = [
+        # sunken sockets with a dull red spark
+        (ex, ey, "bark", 0), (ex + 1, ey, "bark", 0), (ex, ey + 1, "bark", 1), (ex + 0.5, ey + 0.5, "ember", 3),
+        (ex + 3.6, ey, "bark", 0), (ex + 4.6, ey, "bark", 1), (ex + 4.1, ey + 0.5, "ember", 2),
+        (hx - 3.5, hy + 2.5, G, 2), (hx - 3.5, hy + 3.5, G, 2),  # the hollow under the cheekbone
+        # mouth: open, dark, blood at the lip and the chin
+        *[(hx - 4 + i, hy + 5, "herb", 0) for i in range(4)],
+        *[(hx - 4 + i, hy + 6, "herb", 1) for i in range(3 if strike else 2)],
+        (hx - 4.5, hy + 6.5, "herb", 3), (hx - 4.2, hy + 7.5, "herb", 2), (hx - 2, hy + 8, "herb", 2),
+        # long nails
+        (12.5 + sx - 21 * reach, 52 - 14 * reach, "bone", 6), (13.5 + sx - 21 * reach, 52 - 14 * reach, "bone", 5),
+    ]
+    return render(W, H, parts, seed=7, glints=glints, contour=2.2)
+
+
+def hero(breath=0.0, strike=0.0, hurt=0.0):
+    """The stranger, as on the map: a faded red hood and short cape over a grey wool coat, linen-wrapped legs, a plain
+    sword held low. Faces left, towards the enemies. Strike: a step and a forward cut; hurt: he staggers back."""
+    sx = -3 * strike + 3 * hurt
+    b = breath
+    lean = -3 * strike + 2 * hurt
+    hx, hy = 27 + sx + lean, 15 - 0.5 * b + 1 * strike
+    cloth = dict(grain=0.08, angle=math.pi / 2, flat=0.2, vgrad=0.2)
+    sword_tip = (5 + sx - 1 * strike, 52 - 19 * strike - 4 * hurt)
+    hand = (19 + sx - 4 * strike, 39 - 6 * strike - 2 * hurt)
+    parts = [
+        # the cape's back and the far side of the coat
+        Cap(34 + sx + lean * 0.5, 25, 1, 37 + sx + 3 * strike, 47 + b * 0.3, 1, 5.5, 7.5, "cloak", tone=-0.2, **cloth),
+        # far leg
+        Cap(35 + sx * 0.4, 46, 3, 38 + sx * 0.2 + 3 * strike, 60, 3, 2.6, 2.0, "bone", tone=-0.25),
+        Ell(38 + sx * 0.2 + 3 * strike, 61.4, 3, 3.6, 1.4, 2, "wood", tone=-0.15),
+        # near leg, stepping forward on the strike
+        Cap(29 + sx * 0.4, 46, 9, 27 + sx * 0.2 - 4 * strike, 60, 9, 2.8, 2.1, "bone", tone=-0.04, grain=0.1, angle=0.2),
+        Ell(25.5 + sx * 0.2 - 4 * strike, 61.4, 9, 4, 1.5, 2, "wood", tone=-0.05),
+        # the coat: knee-length, belted
+        Cap(31 + sx + lean * 0.6, 26, 6, 32 + sx, 47, 6, 6.5, 7.8, "stone", tone=0.02, **cloth),
+        Ell(32 + sx, 36, 12, 7.5, 1.2, 1.5, "wood", tone=-0.1),  # belt
+        Ell(36.5 + sx, 39, 12, 2.4, 2.8, 2.5, "wood", tone=0.0),  # pouch at the hip
+        # the short cape over the shoulders
+        Ell(31 + sx + lean * 0.8, 24 + b * 0.3, 8, 9.5, 6.5, 6, "cloak", tone=0.0, **cloth),
+        Cap(33 + sx + lean * 0.6, 26, 9, 35 + sx + 1 * strike, 31 + b * 0.3, 9, 5.0, 4.2, "cloak", tone=-0.1, **cloth),
+        # the hood, the face in its shadow
+        Ell(hx + 1.5, hy, 10, 6.5, 7, 6, "cloak", tone=0.04, grain=0.06, angle=1.0),
+        Cap(hx + 2, hy - 5, 10, hx + 6, hy - 9, 9, 3.2, 1.2, "cloak", tone=-0.02),  # the hood's point, falling back
+        Ell(hx - 2.5, hy + 2, 13, 2.8, 3.6, 3, "skin", tone=-0.34),
+        Cap(hx - 5.5, hy - 2.5, 15, hx + 1, hy - 4, 15, 1.6, 2.0, "cloak", tone=0.08),  # the hood's rim over the brow
+        # near arm, sword hand
+        Cap(28 + sx + lean * 0.7, 25, 14, 23 + sx - 5 * strike, 34 - 8 * strike, 15, 2.8, 2.4, "stone", tone=0.0, **cloth),
+        Cap(23 + sx - 5 * strike, 34 - 8 * strike, 15, hand[0] + 1, hand[1] - 1, 16, 2.2, 1.9, "stone", tone=-0.02),
+        Ell(hand[0], hand[1], 17, 1.8, 1.8, 1.8, "skin", tone=0.0),
+        # the sword: crossguard and blade
+        Cap(hand[0] - 2, hand[1] - 1 + 2 * strike, 18, hand[0] + 2, hand[1] + 1 - 2 * strike, 18, 0.8, 0.8, "stone", tone=-0.1),
+        Cap(hand[0] - 0.5, hand[1] + 0.5, 18, sword_tip[0], sword_tip[1], 18, 0.95, 0.5, "birch", tone=0.0, sheen=0.6),
+    ]
+    glints = [
+        (hx - 4, hy + 1, "bark", 0), (hx - 2, hy + 1, "bark", 0),  # eyes in the hood's shadow
+        (hx - 4.5, hy + 2.5, "skin", 5), (hx - 4.5, hy + 3.5, "skin", 4),  # the nose catches the light
+        (hx - 3.5, hy + 4.5, "skin", 2), (hx - 2.5, hy + 4.5, "skin", 2), (hx - 1.5, hy + 4.5, "skin", 2),  # stubble
+        (sword_tip[0], sword_tip[1], "birch", 7),
+    ]
+    return render(W, H, parts, seed=11, glints=glints, contour=2.2)
+
+
+def sheet_frames(figure):
+    """Idle ×4 (breathing in and out), strike, hurt."""
+    idle = [figure(breath=b) for b in (0.0, 0.5, 1.0, 0.5)]
+    return idle + [figure(strike=1.0), figure(hurt=1.0)]

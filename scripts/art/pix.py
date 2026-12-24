@@ -36,6 +36,11 @@ RAMPS = {
     "lime": ramp("1b1f25", "343b42", "566065", "7c8585", "a0a7a2", "bec3b9", "d6d8cb", "eae9dc"),  # whitewash, cold
     "paint": ramp("0b1418", "122431", "1b3546", "26495b", "355f70", "4f7884", "7096a0", "9bb6bb"),  # faded blue shutters and trim
     "cabbage": ramp("0f1716", "17262a", "213a3a", "2f4f4a", "446a5e", "62866f", "86a283", "b2c0a0"),  # blue-green kale and cabbage
+    "skin": ramp("1a1213", "35221f", "573a31", "7d5544", "a1735a", "bf9474", "d6b394", "ead2b6"),  # weathered faces and hands
+    "cloak": ramp("170d0f", "2c1518", "461d21", "60292a", "783833", "8e4b3e", "a3644e", "b88466"),  # faded madder red
+    "drowned": ramp("111816", "1c2724", "2c3a35", "425148", "5b6a5e", "7a8778", "9ea795", "c3c7b2"),  # grey-green drowned skin
+    "wolf": ramp("111213", "1d1e20", "2c2c2d", "403f3d", "57544f", "716c64", "8f887d", "b0a899"),  # warm grey fur
+    "livid": ramp("161013", "261a1f", "3b2a2f", "553e41", "715455", "8e6d6a", "ab8a83", "c6aba0"),  # a corpse that has fed: grey with a flush
 }
 NAMES = list(RAMPS)
 

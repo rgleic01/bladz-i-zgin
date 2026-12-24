@@ -7,6 +7,7 @@ python3 scripts/art/build_forest.py          # public/assets/looks/forest
 python3 scripts/art/build_marsh.py           # public/assets/looks/battle-marsh
 python3 scripts/art/build_village.py         # public/assets/looks/village
 python3 scripts/art/build_village_battle.py  # public/assets/looks/battle-village
+python3 scripts/art/build_characters.py      # public/assets/looks/characters
 ```
 
 Needs numpy, scipy and Pillow. Add `--preview` for a picture in /tmp.
@@ -19,6 +20,10 @@ Needs numpy, scipy and Pillow. Add `--preview` for a picture in /tmp.
   forms (hipped, two-slope, gable to the road with a carved sun and koniki), the church's fieldstone wall and bell
   turret, palisades, wattle, the żuraw well, the wayside cross, graves and yard clutter, hens and a cat. For every map
   with houses (village, gosciniec, miasteczko, pamiec1).
+- Characters: map sprites are drawn by hand as pixel grids, one letter per pixel and shade (`characters.py`); code adds
+  the walk cycle, idle frames and the dark rim. Battle sprites (`battlers.py`) are sculpted from rounded parts in
+  `sculpt.py` (ellipsoids and tapered limbs, lit from the upper left onto the shared ramps, with dark contours where
+  parts overlap), so a pose is just numbers: idle ×4, strike, hurt.
 - A house is two items: its front wall (1½ tiles tall, an open door is a hole) and its roof, which carries a `roof`
   box and sorts at the front wall (`z`). The game fades a roof as the hero comes near or goes in, and thins the wall
   while he is inside, so nobody indoors stays hidden. `scene.json` may also list `smoke` (chimneys), `windows`
