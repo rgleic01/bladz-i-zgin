@@ -9,6 +9,11 @@ stays hidden from him. Run: python3 scripts/art/build_village.py [--preview]
 --memory paints the same village twenty-five years earlier, for Pamięć I (public/assets/looks/pamiec1/): high summer
 instead of autumn: green crowns, the linden in blossom, rye ripening in the fields, flowers where the leaves lie now,
 no puddles, younger roofs, the dead trees still alive, fewer graves. The normal build is unchanged by the flag.
+
+--mist paints it weeks after the player left, swallowed by the mist, for Powrót (public/assets/looks/powrot/): late
+November, nobody about: more dead grass, rime on it, deeper puddles, leaves nobody swept, the linden bare, cold
+hearths (no smoke, no lit windows, no hens or cat), a stool left out by the well, and every colour drained into the
+grey of the mist. The fog itself is the game's (content/looks.json maps.powrot). Unchanged builds for the others.
 """
 import math
 import sys
@@ -25,7 +30,8 @@ from mapkit import (T, Layout, Placer, Sprites, bake_shadows, darken, dot as _do
 from pix import NAMES, Canvas, boulder, broadleaf, bush, dead_tree, fbm, fern, leaf_mass, pine, spruce  # noqa: E402
 
 MEMORY = "--memory" in sys.argv
-KEY = "pamiec1" if MEMORY else "village"
+MIST = "--mist" in sys.argv
+KEY = "pamiec1" if MEMORY else "powrot" if MIST else "village"
 rng = np.random.default_rng(1386)
 L = Layout(VILLAGE)
 GH, GW, H, W, grid, props, yy, xx = L.GH, L.GW, L.H, L.W, L.grid, L.props, L.yy, L.xx
@@ -50,6 +56,10 @@ HOUSES = {
     "zielarka": dict(box=(13, 20, 17, 23), door=(15, 20), form="hip", mat="thatch", windows=[(52, True)], moss=0.7, lumpy=0.3, ridge=0.34, herbs=(10, 18, 26, 34, 66)),
     "church": dict(box=(24, 19, 29, 23), door=(26, 19), form="ew", mat="shingle", stone=True, windows=[18, 70], moss=0.4, ridge=0.38, turret=True),
 }
+if MIST:  # nobody lights a lamp any more
+    for spec in HOUSES.values():
+        if not spec.get("stone"):
+            spec["windows"] = [(wx, False) for wx, _ in spec["windows"]]
 building = np.zeros((GH, GW), bool)
 for spec in HOUSES.values():
     x0, y0, x1, y1 = spec["box"]
@@ -83,6 +93,8 @@ dry = (dry_f + (small - 0.5) * 0.5 + DITHER * 0.2 > 0.66) & ~path
 if MEMORY:  # summer: the grass is green and long, hardly trampled
     dry &= False
     light += 0.04
+if MIST:  # late November and nobody walking: most of the grass is dead
+    dry = (dry_f + (small - 0.5) * 0.5 + DITHER * 0.2 > 0.5) & ~path
 kind[dry] = NAMES.index("thatch")
 light[dry] = (0.4 + (mid - 0.5) * 0.2 + (small - 0.5) * 0.2)[dry]
 # Under the trees: needles and dark earth, as in the forest next door.
@@ -168,7 +180,7 @@ for key, spec in HOUSES.items():
         for y in range(dy * T, dy * T + T):
             for x in range(dx * T + 3, dx * T + 13):
                 v = 0.3 + 0.25 * (y - dy * T) / T
-                dot(x, y, v, "wood" if (x - dx * T) % 4 else "ember" if y < dy * T + 6 else "wood")
+                dot(x, y, v, "wood" if (x - dx * T) % 4 or MIST else "ember" if y < dy * T + 6 else "wood")
         for x in range(dx * T + 2, dx * T + 14):
             dot(x, dy * T + T - 2, 0.55, "stone"), dot(x, dy * T + T - 1, 0.3, "stone")
 
@@ -185,12 +197,18 @@ def no_grass(iy, ix):
 grass_blades(art, rng, light, 22000, no_grass)
 # Straw tufts in the dry patches.
 grass_blades(art, rng, light, 5000, lambda y, x: not dry[y, x] or path_f[y, x] > 0.45, "thatch", (2, 4))
+if MIST:  # rime: the mist settles on the grass and freezes
+    frost = fbm(H, W, 34, rng)  # in drifts, thickest away from the trodden ground
+    for _ in range(3500):
+        y, x = int(rng.integers(1, H - 1)), int(rng.integers(1, W - 1))
+        if path_f[y, x] < 0.3 and frost[y, x] > 0.58 and art.ramp[y, x] in (NAMES.index("grass"), NAMES.index("thatch")):
+            dot(x, y, rng.uniform(0.52, 0.64), "bone")
 pebbles(art, rng, 1800, lambda y, x: path_f[y, x] > 0.55 and not wl[y, x], H, W, 0.25)
 # Linden leaves, thickest round the tree; a few blown over the square.
 LINDEN = (5 * T + 8, 11 * T + 14)
 if not MEMORY:
-    fallen_leaves(art, rng, 2600, lambda y, x: 0.05 + 0.95 * math.exp(-(((x - LINDEN[0]) / 70) ** 2 + ((y - LINDEN[1] + 20) / 52) ** 2)), light, H, W, wl | fl | cf, "thatch")
-    fallen_leaves(art, rng, 900, lambda y, x: 0.12 + 0.5 * tree_f[y, x], light, H, W, wl | fl | cf, "rust")
+    fallen_leaves(art, rng, 4200 if MIST else 2600, lambda y, x: 0.05 + 0.95 * math.exp(-(((x - LINDEN[0]) / 70) ** 2 + ((y - LINDEN[1] + 20) / 52) ** 2)), light, H, W, wl | fl | cf, "thatch")
+    fallen_leaves(art, rng, 2200 if MIST else 900, lambda y, x: 0.12 + 0.5 * tree_f[y, x], light, H, W, wl | fl | cf, "rust")
 else:  # summer flowers in the grass: daisies, buttercups, poppies, cornflowers; linden blossom fallen under the tree
     grassy = (art.ramp == NAMES.index("grass")) & ~needles
     meadow = fbm(H, W, 40, rng)
@@ -212,7 +230,10 @@ for _ in range(500):
     if (mud[y, x] or path_f[y, x] > 0.6) and rng.random() < 0.5:
         art.line(x, y, x + rng.integers(2, 5), y + rng.integers(-1, 2), 1, 1, "thatch", rng.uniform(0.45, 0.7))
 # Puddles in the ruts: dark slate, one streak of evening sky along the far edge.
-for cx, cy, rx, ry in (() if MEMORY else ((13.2, 15.6, 7, 2.2), (24.6, 16.5, 10, 2.4), (31.2, 15.5, 5, 1.8), (18.6, 17.7, 4, 1.6))):
+PUDDLES = ((13.2, 15.6, 7, 2.2), (24.6, 16.5, 10, 2.4), (31.2, 15.5, 5, 1.8), (18.6, 17.7, 4, 1.6))
+if MIST:  # weeks of mist and rain on a road nobody mends
+    PUDDLES = ((13.2, 15.6, 9, 2.6), (24.6, 16.5, 13, 2.8), (31.2, 15.5, 7, 2.2), (18.6, 17.7, 6, 2.0), (6.5, 15.8, 6, 1.8), (36.0, 16.2, 5, 1.6), (21.5, 13.6, 4, 1.4))
+for cx, cy, rx, ry in (() if MEMORY else PUDDLES):
     px, py = cx * T, cy * T
     for y in range(int(py - ry - 2), int(py + ry + 3)):
         for x in range(int(px - rx - 3), int(px + rx + 4)):
@@ -284,16 +305,19 @@ def linden(w=104, h=112, seed=5):
         name = "thatch" if r.random() < 0.62 + lit * 0.4 else ("oak" if r.random() < 0.6 else "rust")
         if MEMORY:  # in full leaf, and in flower
             name = {"thatch": "grass", "oak": "oak", "rust": "cabbage"}[name]
+        if MIST and r.random() < 0.6:  # most leaves are down
+            continue
         leaf_mass(c, x, y, w * 0.12, h * 0.085, name, r, 0.32 + lit * 0.62, 2)
     if MEMORY:  # pale blossom over the crown
         for _ in range(160):
             x, y = r.uniform(w * 0.1, w * 0.9), r.uniform(h * 0.08, h * 0.5)
             if c.mask[int(y), int(x)]:
                 c.put(x, y, 0.88, "thatch")
-    for _ in range(0 if MEMORY else 14):  # bare twigs at the thinning edge
+    for _ in range(0 if MEMORY else 40 if MIST else 14):  # bare twigs at the thinning edge
         a = r.uniform(0.1, math.pi - 0.1)
         x0, y0 = cx + math.cos(a) * w * 0.3, h * 0.42 - math.sin(a) * h * 0.24
-        c.line(x0, y0, x0 + math.cos(a) * 9, y0 - math.sin(a) * 7, 1, 1, "bark", 0.32)
+        reach = r.uniform(1, 2.2) if MIST else 1
+        c.line(x0, y0, x0 + math.cos(a) * 9 * reach, y0 - math.sin(a) * 7 * reach, 1, 1, "bark", 0.32)
     # the holy picture: a little roofed box with a pale figure
     px, py = cx - 2, h * 0.7
     for y in range(int(py), int(py) + 8):
@@ -535,9 +559,13 @@ for cy in range(GH):
         if ns:
             put(f"wattle-ns{k}", cx * T + 8, (cy + 1) * T - (2 if ew else 0))
 # Life: hens about the forge yard and the inn, a cat on the inn's barrels.
-for name, x, y in (("hen0", 13.3, 18.2), ("hen1", 12.6, 17.4), ("hen2", 14.0, 17.1), ("hen1", 33.2, 12.6), ("hen0", 32.4, 13.4)):
-    put(name, x * T, y * T)
-put("cat", 22 * T + 8, 12 * T + 6)
+if not MIST:
+    for name, x, y in (("hen0", 13.3, 18.2), ("hen1", 12.6, 17.4), ("hen2", 14.0, 17.1), ("hen1", 33.2, 12.6), ("hen0", 32.4, 13.4)):
+        put(name, x * T, y * T)
+    put("cat", 22 * T + 8, 12 * T + 6)
+else:  # what people left where they stood when the words went
+    put("stool", 21 * T + 2, 15 * T + 12)
+    put("sack1", 16 * T + 4, 12 * T + 10)
 
 
 # ---- shadows: buildings cast theirs down and to the right; everything else gets a contact shadow
@@ -566,6 +594,8 @@ for key, spec in HOUSES.items():
     for wx, lit in spec["windows"]:
         if lit:
             windows.append([x0 * T + wx + 3 + 3, (y1 + 1) * T - fh + fh // 2 - 4 + 3])
+if MIST:  # cold hearths
+    smoke, windows = [], []
 if MEMORY:  # remembered light: everything lifted and warmed, as a child saw it on a summer afternoon
     def warm(img):
         rgb = img[..., :3].astype(float)
@@ -577,6 +607,17 @@ if MEMORY:  # remembered light: everything lifted and warmed, as a child saw it 
     for frames in sprites.values():
         for img in frames:
             warm(img)
+if MIST:  # drained into the grey of the mist: little colour, low contrast, a cold cast
+    def chill(img):
+        rgb = img[..., :3].astype(float)
+        grey = rgb @ np.array([0.3, 0.55, 0.15])
+        rgb = grey[..., None] + (rgb - grey[..., None]) * 0.42
+        rgb = rgb * 0.86 + np.array([124.0, 134, 140]) * 0.14
+        img[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    chill(ground)
+    for frames in sprites.values():
+        for img in frames:
+            chill(img)
 write_pack(KEY, L, ground, sprites, items, extra={"smoke": smoke, "windows": windows,
            "anim": {"hen0": 520, "hen1": 610, "hen2": 470, "cat": 1400}, "blink": {"window": 1, "on": 50, "off": 14}})
 print("lights (tiles):", [[round(x / T - 0.5, 2), round(y / T - 0.5, 2)] for x, y in windows])

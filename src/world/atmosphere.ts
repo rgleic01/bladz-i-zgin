@@ -19,6 +19,9 @@ export type MapLook = {
   vignette: number;
   saturation: number;
   lights: { x: number; y: number; kind: string }[];
+  /** How far the hero sees through the darkness (pixels); atmosphere.json `player.radius` if missing. Powrót's mist
+   * is a pale darkness with a wider clearing round the hero. */
+  playerRadius?: number;
 };
 
 const content = atmosphereJson as unknown as {
@@ -41,6 +44,7 @@ export class Atmosphere {
   private brush?: Phaser.GameObjects.Image;
   private fogs: { sprite: Phaser.GameObjects.TileSprite; vx: number; vy: number }[] = [];
   private lastDraw = -Infinity;
+  private playerRadius = content.player.radius;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -52,6 +56,7 @@ export class Atmosphere {
   ) {
     const look = override ?? content.maps[mapKey];
     if (!look) return;
+    this.playerRadius = look.playerRadius ?? content.player.radius;
     makeTextures(scene);
     this.createFog(look);
     this.createDarkness(look);
@@ -156,7 +161,7 @@ export class Atmosphere {
       brush.setScale((radius * 2) / LIGHT_SIZE).setAlpha(alpha);
       darkness.erase(brush, x, y);
     };
-    cut(this.player.x, this.player.y, content.player.radius, 0.85);
+    cut(this.player.x, this.player.y, this.playerRadius, 0.85);
     for (const light of lights) cut(light.x, light.y, light.radius, Math.min(1, 0.6 + 0.4 * light.strength));
   }
 }

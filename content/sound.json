@@ -151,6 +151,14 @@
         }
       ]
     },
+    "powrot-amb": {
+      "kind": "ambience",
+      "seconds": 60,
+      "layers": [
+        { "type": "wind", "gain": 0.07, "low": 90, "high": 420 },
+        { "type": "wind", "gain": 0.03, "low": 600, "high": 1400 }
+      ]
+    },
     "loch-amb": {
       "kind": "ambience",
       "seconds": 60,
@@ -205,6 +213,9 @@
     },
     "port": {
       "music": "harbour"
+    },
+    "powrot": {
+      "ambience": "powrot-amb"
     }
   },
   "battle": {
