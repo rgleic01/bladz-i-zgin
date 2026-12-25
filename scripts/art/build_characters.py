@@ -112,6 +112,11 @@ def build_folk():
     for cid, frames in folk.raw_creatures().items():
         sheets.append(save(row(frames), f"folk/c-{cid}.png"))
         looks[f"c-{cid}"] = {"map": f"characters/folk/c-{cid}.png", "width": 20, "height": 28, "creatures": [cid]}
+    for sid, recipe in folk.RELIC.items():  # relic-stage figures; ghosts are drawn see-through in the game
+        sheets.append(save(row(folk.frames(recipe)), f"folk/c-{sid}.png"))
+        looks[f"c-{sid}"] = {"map": f"characters/folk/c-{sid}.png", "width": 20, "height": 28, "creatures": [sid]}
+        if recipe.get("lower") == "float":
+            looks[f"c-{sid}"]["ghost"] = True
     sheets.append(save(row(folk.chest_frames()), "folk/c-chest.png"))
     looks["c-chest"] = {"map": "characters/folk/c-chest.png", "width": 16, "height": 14}
     looks.update(build_enemies(sheets))

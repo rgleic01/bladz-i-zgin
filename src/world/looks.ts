@@ -49,6 +49,8 @@ export type PaintedCharacter = {
   companions?: string[];
   /** Speaking side creatures (creatures.json ids in each area folder). */
   creatures?: string[];
+  /** Drawn see-through on the map (ghosts among the relic-stage figures). */
+  ghost?: boolean;
 };
 
 type Looks = {

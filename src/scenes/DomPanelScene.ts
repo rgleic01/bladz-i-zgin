@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { gameStore } from "../state/store";
+import { allLooks, lookUrl, paintedCharacters } from "../world/looks";
 import type { SceneKey } from "./keys";
 import "./panels.css";
 
@@ -142,6 +143,28 @@ export function actionButton(label: string, onClick: () => void, options: { disa
 }
 
 /** A 16×16 sprite frame drawn crisp into a canvas, to be scaled up by CSS (creature portraits, relics). */
+/** A painted character's first map frame, centred on a square canvas (sheets: content/looks.json `characters`). */
+export function lookCanvas(name: string, className: string): HTMLCanvasElement {
+  const look = allLooks.characters[name];
+  const side = Math.max(look.width, look.height) + 4;
+  const canvas = document.createElement("canvas");
+  canvas.width = side;
+  canvas.height = side;
+  canvas.className = className;
+  const image = new Image();
+  image.onload = () => {
+    canvas.getContext("2d")?.drawImage(image, 0, 0, look.width, look.height, Math.floor((side - look.width) / 2), side - look.height - 2, look.width, look.height);
+  };
+  const [pack, ...file] = (look.map ?? "").split("/");
+  image.src = lookUrl(pack, file.join("/"));
+  return canvas;
+}
+
+/** The painted figure for a creature or relic stage, unless ?look=old. */
+export function paintedFigure(id: string): string | undefined {
+  return paintedCharacters().find(([, look]) => look.map && look.creatures?.includes(id))?.[0];
+}
+
 export function spriteCanvas({ sheet, frame }: { sheet: string; frame: number }, className: string): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = 16;

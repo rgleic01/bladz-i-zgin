@@ -32,7 +32,7 @@ const CHEST_OPEN_SHEET = "Items/Chest1.png";
 
 type Placed = { kind: "creature"; creature: Creature; sprite: Phaser.GameObjects.Sprite }
   | { kind: "chest"; object: MapObject; sprite: Phaser.GameObjects.Sprite }
-  | { kind: "relic"; stage: number; object: MapObject; glow: Phaser.GameObjects.Arc };
+  | { kind: "relic"; stage: number; object: MapObject; glow: Phaser.GameObjects.Arc; figure?: Phaser.GameObjects.Sprite };
 
 /** Sprite sheets the side content needs (load in preload). */
 export function sideSheets(): string[] {
@@ -107,7 +107,18 @@ export class SideDirector {
       const { x, y } = objectCentre(object);
       const glow = scene.add.circle(x, y, 6, 0xb8f0a0, 0.55).setDepth(90).setBlendMode(Phaser.BlendModes.ADD);
       scene.tweens.add({ targets: glow, scale: { from: 0.8, to: 1.5 }, alpha: { from: 0.6, to: 0.2 }, duration: 1100, yoyo: true, repeat: -1 });
-      this.placed.push({ kind: "relic", stage, object, glow });
+      // The stage's painted figure stands in the glow while it's the next stage (ghosts see-through).
+      const id = this.relic.stages[stage - 1]?.id;
+      const painted = id ? paintedCreature(id) : undefined;
+      const look = painted ? allLooks.characters[painted] : undefined;
+      let figure: Phaser.GameObjects.Sprite | undefined;
+      if (look?.map) {
+        figure = scene.add.sprite(x, y, lookSheet(painted!), 0).setDepth(95).setData("painted", painted);
+        placePerson(figure, look);
+        playIdle(figure);
+        if (look.ghost) figure.setAlpha(0.8);
+      }
+      this.placed.push({ kind: "relic", stage, object, glow, figure });
     }
     this.refreshRelic();
   }
@@ -153,6 +164,7 @@ export class SideDirector {
     this.trial({
       name: creature.name,
       portrait: creature.sprite,
+      figure: creature.id,
       intro: creature.intro,
       win: creature.win,
       lose: creature.lose,
@@ -200,6 +212,7 @@ export class SideDirector {
       haggle,
       name: creature.name,
       portrait: creature.sprite,
+      figure: creature.id,
       mode: "buy",
       returnTo: SceneKey.World,
       buy: (price) => {
@@ -231,6 +244,7 @@ export class SideDirector {
       haggle,
       name: creature.name,
       portrait: creature.sprite,
+      figure: creature.id,
       intro: creature.intro,
       won: creature.win,
       lost: creature.lose,
@@ -311,7 +325,9 @@ export class SideDirector {
   private refreshRelic(): void {
     const next = this.relicCleared() + 1;
     for (const placed of this.placed) {
-      if (placed.kind === "relic") placed.glow.setVisible(this.relicOpen() && placed.stage === next && next <= this.relic.stages.length);
+      if (placed.kind !== "relic") continue;
+      placed.glow.setVisible(this.relicOpen() && placed.stage === next && next <= this.relic.stages.length);
+      placed.figure?.setVisible(placed.glow.visible);
     }
   }
 
@@ -348,6 +364,7 @@ export class SideDirector {
     let reward: string | undefined;
     this.trial({
       name: stage.name,
+      figure: stage.id,
       title: `${stage.title} · ${worldContent.side.relicStage.replace("{n}", String(placed.stage)).replace("{total}", String(this.relic.stages.length))}`,
       intro: stage.intro,
       // The last stage ends with the relic's outro, then its carved verse of the Song, spoken.
