@@ -1,0 +1,774 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Powrót Round 1 readings: the only ones on the notice board of the map powrot. Level B2− (Area 4's level, shorter sentences). All questions in Polish. Every text has lost a few words to the mist, written „…”; each reading has one question that asks for a missing word, always one the text gives away.",
+    "One timeline for the readings, the echoes and Rounds 2–4: St Luke (18 Oct) the miller leaves; three days later the widow Marta; Sts Simon and Jude (28 Oct) a voice at the gate; All Hallows' Eve (31 Oct) the mist crosses the palisade after midnight; All Souls (2 Nov) the names are gone from the priest's book; 3 Nov the priest leaves by the east gate at dawn; then neighbours whose names Zbyszko can't recall. The player arrives around St Martin's (11 Nov) or a little later.",
+    "Seeds for Rounds 2–4: Zbyszko is waiting for the player and has a message he no longer remembers; the church key is with Bogumił, bread and candles are in the sacristy; Maciej keeps a full mug under the window; two barrels of beer and one of mead stand in the cellar for the wedding; Agnieszka has a blue kerchief and waits for Tomasz; Wit and Zosia clap instead of saying names; the ninth child nobody taught.",
+    "People from Area 1 kept as they were: Agnieszka (the smith's daughter) and Tomasz of Zalesie, the miller Wawrzyniec, the widow Marta, Jagna (unnamed), Staszek the little shepherd. New names: only the pupils Marysia, Bartek, Hania, Kuba.",
+    "The priest is never named and never says where he went. Wojciech's, Maciej's and Wit's last lines each lean on the old secret without naming it."
+  ],
+  "board": {
+    "perRun": 3,
+    "map": "powrot"
+  },
+  "readings": [
+    {
+      "id": "pw-r-notice-01",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 38
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Ostatnie ogłoszenie sołtysa",
+        "level": "B2−",
+        "text": "Do wszystkich, którzy jeszcze są we wsi!\n\nOd wigilii Wszystkich Świętych mgła nie zatrzymuje się już na palisadzie. Nocą przechodzi górą, a rano stoi między domami, jakby mieszkała tu od zawsze. Dlatego ogłaszam, co następuje.\n\nPo pierwsze. Drzwi i okiennice zamykamy, kiedy strażnik uderzy w dzwon przy bramie. Na zachód słońca nie ma co czekać, bo od tygodnia nikt słońca nie widział.\n\nPo drugie. Kiedy mgła wchodzi między domy, nikt nie wychodzi: ani po wodę, ani po krowę, ani do sąsiada. Drugą krowę można kupić, drugiego sąsiada nie.\n\nPo trzecie. Kto zapomni czyjegoś imienia, niech się nie wstydzi i niech od razu zapyta. Im dłużej się zwleka, tym trudniej je odzyskać.\n\nPo czwarte. Co rano liczę domy, nad którymi widać dym. W poniedziałek było ich siedemnaście, w środę czternaście, dzisiaj jedenaście. Palcie w piecach nawet wtedy, gdy nie ma czego gotować. Dym to dla mnie znak, że ktoś tam jeszcze …\n\nPo piąte. Jeśli usłyszycie we mgle znajomy głos, nie odpowiadajcie. To nie człowiek, to tylko ostatnie słowa, które ktoś w niej zostawił.\n\nPo szóste. Kto chce odejść, niech idzie za dnia, wschodnią bramą, i niech powie strażnikowi dokąd. Nikogo nie będę zatrzymywał. Kiedyś myślałem, że najważniejsze jest, żeby przetrwała wieś. No i przetrwała: domy stoją, palisada stoi, tylko … w nich nie ma.\n\nTego ostatniego punktu długo nie umiałem napisać. Wybaczcie mi to pismo, ręka mi drży.\n\nSołtys Woj…",
+        "glossary": [
+          {
+            "form": "wigilii Wszystkich Świętych",
+            "base": "wigilia Wszystkich Świętych",
+            "english": "All Hallows' Eve (31 October)"
+          },
+          {
+            "form": "palisadzie",
+            "base": "palisada",
+            "english": "palisade"
+          },
+          {
+            "form": "okiennice",
+            "base": "okiennica",
+            "english": "shutter"
+          },
+          {
+            "form": "się zwleka",
+            "base": "zwlekać",
+            "english": "to put off, delay"
+          },
+          {
+            "form": "odzyskać",
+            "base": "odzyskiwać / odzyskać",
+            "english": "to get back, recover"
+          },
+          {
+            "form": "Palcie w piecach",
+            "base": "palić w piecu",
+            "english": "to keep a fire in the stove"
+          },
+          {
+            "form": "za dnia",
+            "base": "za dnia",
+            "english": "by daylight"
+          },
+          {
+            "form": "przetrwała",
+            "base": "przetrwać",
+            "english": "to survive, last"
+          },
+          {
+            "form": "Wybaczcie",
+            "base": "wybaczać / wybaczyć",
+            "english": "to forgive"
+          },
+          {
+            "form": "drży",
+            "base": "drżeć",
+            "english": "to tremble"
+          }
+        ],
+        "questions": [
+          {
+            "id": "pw-r-notice-01-q1",
+            "lang": "pl",
+            "prompt": "Kiedy ludzie mają zamykać drzwi?",
+            "answers": [
+              "Kiedy usłyszą dzwon przy bramie.",
+              "Kiedy zajdzie słońce.",
+              "Kiedy zobaczą dym nad domami.",
+              "Kiedy sołtys zapuka do okna."
+            ],
+            "explanation": "„Drzwi i okiennice zamykamy, kiedy strażnik uderzy w dzwon.” Sunset is no use any more: nobody has seen the sun for a week.",
+            "keyPhrase": "kiedy strażnik uderzy w dzwon"
+          },
+          {
+            "id": "pw-r-notice-01-q2",
+            "lang": "pl",
+            "prompt": "Po co sołtys prosi, żeby palić w piecach?",
+            "answers": [
+              "Żeby wiedzieć, w których domach ktoś jest.",
+              "Żeby mgła nie weszła przez komin.",
+              "Żeby nikt nie jadł zimnej zupy.",
+              "Żeby wieś było widać z daleka."
+            ],
+            "explanation": "He counts the houses „nad którymi widać dym” every morning. Smoke is his sign that somebody is still there, so the lost word is something like „jest” or „mieszka”.",
+            "keyPhrase": "Co rano liczę domy"
+          },
+          {
+            "id": "pw-r-notice-01-q3",
+            "lang": "pl",
+            "prompt": "Jakiego słowa brakuje w punkcie szóstym?",
+            "answers": [
+              "ludzi",
+              "mgły",
+              "ścian",
+              "palisady"
+            ],
+            "explanation": "The houses and the palisade are still standing, but something is missing from inside them: „tylko ludzi w nich nie ma”.",
+            "keyPhrase": "domy stoją, palisada stoi"
+          },
+          {
+            "id": "pw-r-notice-01-q4",
+            "lang": "pl",
+            "prompt": "Co sołtys zrozumiał za późno?",
+            "answers": [
+              "Że wieś to ludzie, a nie domy.",
+              "Że palisada była za niska.",
+              "Że nikt nie powinien był odejść.",
+              "Że mgła sama zniknie po zimie."
+            ],
+            "explanation": "He used to think the most important thing was „żeby przetrwała wieś”. It did survive, and it is empty.",
+            "keyPhrase": "Kiedyś myślałem, że najważniejsze jest"
+          }
+        ]
+      },
+      "_note": "Two words gone, both to be inferred („jest / mieszka”, „ludzi”), and the end of his own name. „żeby przetrwała wieś” is a hint for the attentive (what the elders told themselves), nothing more. The village guard's bell at the gate is not the church bell (pw-r-note-01)."
+    },
+    {
+      "id": "pw-r-note-01",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 38
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Kartka na drzwiach kościoła",
+        "level": "B2−",
+        "text": "Bracia i siostry!\n\nKościół jest zamknięty, a mnie w nim nie ma. Nie szukajcie mnie ani na plebanii, ani u chorych. Nikt mnie nie zabrał i nikt mnie nie wygnał. Odchodzę z własnej woli.\n\nW Zaduszki chciałem, jak co roku, przeczytać z ambony imiona naszych zmarłych. Otworzyłem księgę i zobaczyłem puste linijki. Atrament nie wyblakł, karty nie zamokły, imion po prostu nie było. Stałem przed wami i milczałem tak długo, aż dzieci zaczęły płakać. Wtedy zrozumiałem, że sama modlitwa już nie wystarczy.\n\nKlucz zostawiłem u skarbnika. Kto boi się nocować we własnym domu, niech weźmie go od niego i śpi przy ołtarzu. Chleb i świece są w zakrystii. Drzwi zamykajcie od środka, a w dzwon nie bijcie wcale. Kto go teraz usłyszy, ten nie będzie pewien, czy wzywa żywych, czy …\n\nMuszę wam jeszcze coś wyznać. Co niedzielę kazałem wam mówić prawdę, a sam milczałem o czymś, o czym nie wolno mi mówić. Mam dług, który powinienem był spłacić dawno temu, kiedy był jeszcze mały. Nie spłaciłem go, a on przez te wszystkie lata rósł. Idę zobaczyć, czy nie jest za późno.\n\nJeśli wrócę, sam zdejmę tę kartkę. Jeśli ktoś znajdzie ją pożółkłą, niech zapali za mnie świecę. Imienia nie musi wymawiać. Bóg i tak będzie wiedział, o kogo …\n\nWasz ksiądz",
+        "glossary": [
+          {
+            "form": "plebanii",
+            "base": "plebania",
+            "english": "presbytery, the priest's house"
+          },
+          {
+            "form": "wygnał",
+            "base": "wyganiać / wygnać",
+            "english": "to drive out"
+          },
+          {
+            "form": "z własnej woli",
+            "base": "z własnej woli",
+            "english": "of one's own free will"
+          },
+          {
+            "form": "Zaduszki",
+            "base": "Zaduszki",
+            "english": "All Souls' Day (2 November)"
+          },
+          {
+            "form": "z ambony",
+            "base": "ambona",
+            "english": "pulpit"
+          },
+          {
+            "form": "nie wyblakł",
+            "base": "blaknąć / wyblaknąć",
+            "english": "to fade"
+          },
+          {
+            "form": "nie zamokły",
+            "base": "zamakać / zamoknąć",
+            "english": "to get wet, soaked"
+          },
+          {
+            "form": "zakrystii",
+            "base": "zakrystia",
+            "english": "sacristy, vestry"
+          },
+          {
+            "form": "wyznać",
+            "base": "wyznawać / wyznać",
+            "english": "to confess"
+          },
+          {
+            "form": "spłacić",
+            "base": "spłacać / spłacić",
+            "english": "to pay off"
+          },
+          {
+            "form": "pożółkłą",
+            "base": "pożółkły",
+            "english": "yellowed"
+          }
+        ],
+        "questions": [
+          {
+            "id": "pw-r-note-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego ksiądz nie przeczytał imion zmarłych?",
+            "answers": [
+              "Bo zniknęły z księgi.",
+              "Bo księga zamokła.",
+              "Bo dzieci za głośno płakały.",
+              "Bo ktoś ukradł księgę."
+            ],
+            "explanation": "The ink had not faded and the pages were dry: „imion po prostu nie było”. The children cried because of his silence, not before it.",
+            "keyPhrase": "imion po prostu nie było"
+          },
+          {
+            "id": "pw-r-note-01-q2",
+            "lang": "pl",
+            "prompt": "Co ma zrobić ktoś, kto boi się spać w domu?",
+            "answers": [
+              "Wziąć klucz od skarbnika i nocować w kościele.",
+              "Poszukać księdza na plebanii.",
+              "Uderzyć w dzwon i poczekać na pomoc.",
+              "Zapalić świece we wszystkich oknach."
+            ],
+            "explanation": "The key is with the treasurer, and whoever is afraid may sleep „przy ołtarzu”. The bell must not be rung at all.",
+            "keyPhrase": "Klucz zostawiłem u skarbnika"
+          },
+          {
+            "id": "pw-r-note-01-q3",
+            "lang": "pl",
+            "prompt": "Jakiego słowa brakuje w zdaniu o dzwonie?",
+            "answers": [
+              "umarłych",
+              "chorych",
+              "głodnych",
+              "sąsiadów"
+            ],
+            "explanation": "The bell calls either the living or their opposite: „czy wzywa żywych, czy umarłych”.",
+            "keyPhrase": "czy wzywa żywych"
+          },
+          {
+            "id": "pw-r-note-01-q4",
+            "lang": "pl",
+            "prompt": "Co ksiądz pisze o swoim długu?",
+            "answers": [
+              "Że z każdym rokiem był większy.",
+              "Że już go spłacił.",
+              "Że jest winien pieniądze skarbnikowi.",
+              "Że zapłaci za niego cała wieś."
+            ],
+            "explanation": "„Przez te wszystkie lata rósł”: he should have paid it „kiedy był jeszcze mały”.",
+            "keyPhrase": "przez te wszystkie lata rósł"
+          }
+        ]
+      },
+      "_note": "His choice to go, never where or what he knows. „o czymś, o czym nie wolno mi mówić” is the seal of confession. „kiedy był jeszcze mały… rósł” is said of the debt, and is true of someone else too: a hint only. Two words gone: „umarłych” (asked) and „chodzi” (not asked). Reading out the names of the dead on All Souls' Day (wypominki) is an old custom."
+    },
+    {
+      "id": "pw-r-log-01",
+      "kind": "log",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 40
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Zapiski ze wschodniej bramy",
+        "level": "B2−",
+        "text": "Piszę ja, Zbyszko, strażnik, bo sołtys kazał zapisywać, kto wychodzi, kiedy i po co.\n\nŚwięty Łukasz. Rano wyjechał młynarz Wawrzyniec z żoną, na dwóch wozach. Mówił, że jedzie do brata i że wróci po świętym Marcinie. Na wozach miał pierzyny, kury i drzwi od własnego domu. Na trzy tygodnie nikt nie zabiera ze sobą drzwi.\n\nTrzy dni później. Wdowa Marta z dziećmi, pieszo. Pytam dokąd. Mówi: wszystko jedno, byle było tam widać gwiazdy.\n\nŚwięty Szymon i Juda. Nikt nie wyszedł. Za to po zmroku ktoś podszedł pod bramę od strony lasu i zawołał: „Stój, kto idzie?”. Moim głosem. Nie otworzyłem.\n\nWigilia Wszystkich Świętych. Mgła przeszła przez palisadę zaraz po północy. Nie bramą, bo brama była zamknięta, tylko górą, powoli, jak mleko, które kipi. Uderzyłem w …, żeby obudzić ludzi, ale dźwięk zgasł tuż przy bramie. Pies wszedł pod ławę i od tej pory nie szczeka.\n\nDzień po Zaduszkach. O świcie wyszedł ksiądz. Sam, pieszo, z jedną torbą i z latarnią. Nie powiedział dokąd. Zapisuję tylko, że na rozstajach skręcił tam, gdzie nikt nie skręca.\n\nDwa dni później. Wyszły trzy osoby albo cztery. Kobieta z koszykiem powiedziała: „Zostań z Bogiem, Zbyszku”, a ja nie wiedziałem, komu odpowiadam. A przecież mieszkała obok mnie.\n\nPotem. Bramy już nie zamykam, bo nie pamiętam, przed kim ją zamykałem. Ale odejść nie mogę. Na kogoś czekam. Wyszedł stąd latem, obcy, ze starym toporem sołtysa na ramieniu. Jeśli wróci, mam mu powiedzieć, że",
+        "glossary": [
+          {
+            "form": "pierzyny",
+            "base": "pierzyna",
+            "english": "feather quilt"
+          },
+          {
+            "form": "Wdowa",
+            "base": "wdowa",
+            "english": "widow"
+          },
+          {
+            "form": "byle",
+            "base": "byle",
+            "english": "as long as, just so that"
+          },
+          {
+            "form": "Za to",
+            "base": "za to",
+            "english": "on the other hand, instead"
+          },
+          {
+            "form": "kipi",
+            "base": "kipieć / wykipieć",
+            "english": "to boil over"
+          },
+          {
+            "form": "zgasł",
+            "base": "gasnąć / zgasnąć",
+            "english": "to die away, go out"
+          },
+          {
+            "form": "ławę",
+            "base": "ława",
+            "english": "bench"
+          },
+          {
+            "form": "rozstajach",
+            "base": "rozstaje",
+            "english": "crossroads"
+          },
+          {
+            "form": "Zostań z Bogiem",
+            "base": "Zostań z Bogiem",
+            "english": "God be with you (an old farewell to those who stay)"
+          },
+          {
+            "form": "na ramieniu",
+            "base": "ramię",
+            "english": "shoulder"
+          }
+        ],
+        "questions": [
+          {
+            "id": "pw-r-log-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego strażnik nie wierzy, że młynarz wróci?",
+            "answers": [
+              "Bo zabrał ze sobą nawet drzwi.",
+              "Bo nie pożegnał się ze strażnikiem.",
+              "Bo sprzedał młyn swojemu bratu.",
+              "Bo wyjechał w środku nocy."
+            ],
+            "explanation": "„Na trzy tygodnie nikt nie zabiera ze sobą drzwi”: whoever takes his own door is moving out for good.",
+            "keyPhrase": "nikt nie zabiera ze sobą drzwi"
+          },
+          {
+            "id": "pw-r-log-01-q2",
+            "lang": "pl",
+            "prompt": "Jakie słowo zniknęło w zapisie z wigilii Wszystkich Świętych?",
+            "answers": [
+              "dzwon",
+              "wodę",
+              "psa",
+              "mgłę"
+            ],
+            "explanation": "He struck something „żeby obudzić ludzi”, and its „dźwięk” died away at the gate: the bell.",
+            "keyPhrase": "żeby obudzić ludzi"
+          },
+          {
+            "id": "pw-r-log-01-q3",
+            "lang": "pl",
+            "prompt": "Co było dziwnego w dzień świętego Szymona i Judy?",
+            "answers": [
+              "Ktoś za bramą mówił głosem strażnika.",
+              "Brama otworzyła się sama.",
+              "Pies szczekał na kogoś w lesie.",
+              "Strażnik zasnął na warcie."
+            ],
+            "explanation": "Somebody outside called out the guard's own words, „Stój, kto idzie?”, „moim głosem”.",
+            "keyPhrase": "Moim głosem"
+          },
+          {
+            "id": "pw-r-log-01-q4",
+            "lang": "pl",
+            "prompt": "Na kogo czeka strażnik?",
+            "answers": [
+              "Na przybysza, który odszedł latem.",
+              "Na księdza, który zabrał latarnię.",
+              "Na młynarza, który obiecał wrócić.",
+              "Na sąsiadkę z koszykiem."
+            ],
+            "explanation": "„Wyszedł stąd latem, obcy, ze starym toporem sołtysa na ramieniu”: that is you, in Area 1.",
+            "keyPhrase": "Na kogoś czekam"
+          }
+        ]
+      },
+      "_note": "The last entry breaks off with no full stop, on purpose. The stranger with the headman's old axe is the player (the axe is a1-q5's reward). „skręcił tam, gdzie nikt nie skręca”: the priest's road, never named. The woman with the basket is any neighbour, not Dobrawa. Dates: St Luke 18 Oct, Sts Simon and Jude 28 Oct, St Martin 11 Nov."
+    },
+    {
+      "id": "pw-r-slate-01",
+      "kind": "log",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 14,
+        "xp": 38
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Tabliczka bakałarza",
+        "level": "B2−",
+        "text": "Lista uczniów na świętego Michała: Staszek, Zosia, Franek, Marysia, Bartek, Hania, Kuba i … Razem ośmioro.\n\nPoniedziałek. Przyszło ośmioro dzieci, a na liście mam siedem imion. Policzyłem ławki, potem dzieci, potem jeszcze raz imiona. Chłopiec w ostatniej ławce patrzył na mnie i czekał, aż go wyczytam. Nie wyczytałem.\n\nWtorek. Kazałem każdemu napisać swoje imię na tabliczce i nie ścierać go na noc.\n\nŚroda. Rano trzy tabliczki były puste. Dzieci przysięgają, że niczego nie ścierały. Wierzę im, bo z mojej listy też znowu ktoś …\n\nCzwartek. Zosia wymyśliła sposób. Każde dziecko klaszcze inaczej: ona raz wolno i dwa razy szybko, a chłopiec z ostatniej ławki trzy razy równo. Słowa mgła zabiera, a rytm zostawia.\n\nPiątek. Przyszło czworo. Reszta wyjechała z rodzicami albo zapomniała drogi do szkoły. Uczyłem ich pisać list, ale żadne nie wiedziało, do kogo.\n\nSobota. Przyszła jedna dziewczynka. Klasnęła raz wolno i dwa razy szybko. Odpowiedziałem jej tak samo. Siedzieliśmy tak do południa i była to dobra lekcja.\n\nNiedziela. Policzyłem dzieci z pamięci i wyszło mi dziewięcioro. Ośmioro z listy i jeszcze jedno, którego nigdy nie uczyłem. Małe, ktoś nosił je na rękach. Skąd ja je znam? Przecież wtedy sam byłem …",
+        "glossary": [
+          {
+            "form": "ośmioro",
+            "base": "ośmioro",
+            "english": "eight (children, or people of both sexes)"
+          },
+          {
+            "form": "ławki",
+            "base": "ławka",
+            "english": "school bench"
+          },
+          {
+            "form": "wyczytam",
+            "base": "wyczytywać / wyczytać",
+            "english": "to read out (a name)"
+          },
+          {
+            "form": "ścierać",
+            "base": "ścierać / zetrzeć",
+            "english": "to wipe off"
+          },
+          {
+            "form": "przysięgają",
+            "base": "przysięgać / przysiąc",
+            "english": "to swear"
+          },
+          {
+            "form": "wymyśliła",
+            "base": "wymyślać / wymyślić",
+            "english": "to think up"
+          },
+          {
+            "form": "klaszcze",
+            "base": "klaskać / klasnąć",
+            "english": "to clap"
+          },
+          {
+            "form": "równo",
+            "base": "równo",
+            "english": "evenly"
+          },
+          {
+            "form": "czworo",
+            "base": "czworo",
+            "english": "four (children, or people of both sexes)"
+          },
+          {
+            "form": "wyszło mi",
+            "base": "wychodzić / wyjść (o liczeniu)",
+            "english": "to come to (a total)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "pw-r-slate-01-q1",
+            "lang": "pl",
+            "prompt": "Co się nie zgadzało w poniedziałek?",
+            "answers": [
+              "Dzieci było więcej niż imion.",
+              "Jedno dziecko nie przyszło do szkoły.",
+              "Zabrakło ławek dla uczniów.",
+              "Bakałarz zgubił listę."
+            ],
+            "explanation": "Eight children came, but there were seven names on the list. The boy on the last bench has no name any more.",
+            "keyPhrase": "na liście mam siedem imion"
+          },
+          {
+            "id": "pw-r-slate-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego dzieci klaszczą?",
+            "answers": [
+              "Bo rytmu mgła im nie zabiera.",
+              "Bo chcą przestraszyć mgłę.",
+              "Bo w szkole jest im zimno.",
+              "Bo bakałarz ich nie słyszy."
+            ],
+            "explanation": "Zosia's idea: a rhythm for every child, because „Słowa mgła zabiera, a rytm zostawia”.",
+            "keyPhrase": "a rytm zostawia"
+          },
+          {
+            "id": "pw-r-slate-01-q3",
+            "lang": "pl",
+            "prompt": "Kto przyszedł w sobotę?",
+            "answers": [
+              "Zosia",
+              "Hania",
+              "Marysia",
+              "chłopiec z ostatniej ławki"
+            ],
+            "explanation": "He no longer writes her name, but she claps „raz wolno i dwa razy szybko”, and on Thursday that was Zosia's rhythm.",
+            "keyPhrase": "Klasnęła raz wolno i dwa razy szybko"
+          },
+          {
+            "id": "pw-r-slate-01-q4",
+            "lang": "pl",
+            "prompt": "Jakie słowo pasuje na końcu ostatniego zapisu?",
+            "answers": [
+              "dzieckiem",
+              "bakałarzem",
+              "starcem",
+              "księdzem"
+            ],
+            "explanation": "He never taught this child, and somebody was still carrying it in their arms: it was long ago, when he was a child himself.",
+            "keyPhrase": "Przecież wtedy sam byłem"
+          }
+        ]
+      },
+      "_note": "The ninth child, small and carried in somebody's arms, is the clue (mystery B): Wit was a child himself then. Said nowhere outright. „Słowa mgła zabiera, a rytm zostawia” prepares Dobrawa's humming in Round 4. Collective numerals (ośmioro, czworo, dziewięcioro). „Hania” is only a pupil; Babka Hanka is another person."
+    },
+    {
+      "id": "pw-r-tally-01",
+      "kind": "tally",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 13,
+        "xp": 36
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Kto ile winien",
+        "level": "B2−",
+        "text": "Długi w karczmie. Spisał Maciej.\n\nDawniej pisałem tak: imię, co wypił, ile winien. Teraz piszę, jak umiem.\n\nKowal: trzy piwa. Odpracuje, kiedy naprawi mi zawias w drzwiach.\n\nKupiec ze straganu: dwa kubki miodu. Najbogatszy we wsi, a płaci ostatni.\n\nTen, co siada pod oknem i zamawia kaszę bez skwarek: dwa grosze. Na pewno go znam.\n\nBrat tego spod okna: nic, bo nie pije. Też go znam.\n\nStara kobieta, która żegna się, zanim usiądzie: kubek mleka. Od niej nie wezmę, niech jej będzie na zdrowie.\n\nDwaj pastuchowie. Grali w kości o to, który zapłaci. Jeden przegrał i wyszedł. Drugi wygrał i wyszedł za nim. Półtora grosza.\n\nDrwal: siedem groszy. Raz go skreśliłem, bo mówili, że już nie wróci. Potem wpisałem go z powrotem. Kto ma dług, ten musi kiedyś wrócić.\n\nStrażnik ze wschodniej bramy: cztery piwa i bochenek chleba. Zapłaci, kiedy ktoś go zmieni. Tylko kto?\n\nWesele u kowala: dwie beczki piwa i jedna miodu. Zapłacone z góry, nieodebrane. Stoją w piwnicy i nikt o nie nie pyta.\n\nWczoraj nie przyszedł nikt. Nalałem jedno piwo i postawiłem pod oknem, na wszelki wypadek. Rano było pełne.\n\nRazem: za dużo …, za mało ludzi.\n\nI jeszcze jedno. Ja też jestem komuś coś winien, od dawna. Nie pamiętam już, komu ani co. Wiem tylko, że to nie były …",
+        "glossary": [
+          {
+            "form": "winien",
+            "base": "winien",
+            "english": "owing (he owes)"
+          },
+          {
+            "form": "Odpracuje",
+            "base": "odpracowywać / odpracować",
+            "english": "to work off (a debt)"
+          },
+          {
+            "form": "zawias",
+            "base": "zawias",
+            "english": "hinge"
+          },
+          {
+            "form": "skwarek",
+            "base": "skwarka",
+            "english": "crackling, bit of fried bacon fat"
+          },
+          {
+            "form": "żegna się",
+            "base": "żegnać się / przeżegnać się",
+            "english": "to cross oneself"
+          },
+          {
+            "form": "w kości",
+            "base": "kości (do gry)",
+            "english": "dice"
+          },
+          {
+            "form": "skreśliłem",
+            "base": "skreślać / skreślić",
+            "english": "to cross out"
+          },
+          {
+            "form": "bochenek",
+            "base": "bochenek",
+            "english": "loaf"
+          },
+          {
+            "form": "z góry",
+            "base": "z góry",
+            "english": "in advance"
+          },
+          {
+            "form": "nieodebrane",
+            "base": "nieodebrany",
+            "english": "not collected"
+          },
+          {
+            "form": "na wszelki wypadek",
+            "base": "na wszelki wypadek",
+            "english": "just in case"
+          }
+        ],
+        "questions": [
+          {
+            "id": "pw-r-tally-01-q1",
+            "lang": "pl",
+            "prompt": "Jak karczmarz zapisuje gości, których imion nie pamięta?",
+            "answers": [
+              "Opisuje, co robią albo gdzie siedzą.",
+              "Rysuje ich twarze.",
+              "Zapisuje tylko, ile są winni.",
+              "Pyta o imię ich sąsiadów."
+            ],
+            "explanation": "„Ten, co siada pod oknem”, „Stara kobieta, która żegna się, zanim usiądzie”: habits instead of names.",
+            "keyPhrase": "Teraz piszę, jak umiem"
+          },
+          {
+            "id": "pw-r-tally-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego drwal znowu jest na liście?",
+            "answers": [
+              "Bo karczmarz na niego czeka.",
+              "Bo drwal zamówił kolejne piwo.",
+              "Bo jego żona obiecała zapłacić.",
+              "Bo karczmarz źle policzył dług."
+            ],
+            "explanation": "„Kto ma dług, ten musi kiedyś wrócić”: a debt is a reason to come home. The woodcutter is Jan, who is standing next to you.",
+            "keyPhrase": "wpisałem go z powrotem"
+          },
+          {
+            "id": "pw-r-tally-01-q3",
+            "lang": "pl",
+            "prompt": "Co wiadomo o weselu u kowala?",
+            "answers": [
+              "Zapłacono za nie, ale się nie odbyło.",
+              "Goście wypili wtedy całe piwo.",
+              "Kowal nie miał za nie czym zapłacić.",
+              "Odbyło się w sąsiedniej wsi."
+            ],
+            "explanation": "The barrels are „zapłacone z góry, nieodebrane” and still stand in the cellar.",
+            "keyPhrase": "Zapłacone z góry, nieodebrane"
+          },
+          {
+            "id": "pw-r-tally-01-q4",
+            "lang": "pl",
+            "prompt": "Jakiego słowa brakuje w ostatnim zdaniu?",
+            "answers": [
+              "pieniądze",
+              "drzwi",
+              "beczki",
+              "skwarki"
+            ],
+            "explanation": "He owes somebody something, but not what everyone else on the slate owes: „to nie były pieniądze”.",
+            "keyPhrase": "Ja też jestem komuś coś winien"
+          }
+        ]
+      },
+      "_note": "Lighter in tone, until the end. Two words gone: „piwa” (not asked) and „pieniądze”. The old woman who crosses herself is Jagna, the woodcutter Jan. Maciej's debt to „komuś” is a hint (what the village owes the widow), never explained. The three barrels tie in with pw-l-echo-023."
+    },
+    {
+      "id": "pw-r-letter-01",
+      "kind": "letter",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 40
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "List, który nie wyszedł ze wsi",
+        "level": "B2−",
+        "text": "Kochany Tomaszu,\n\npiszę do Ciebie już trzeci raz. Dwa poprzednie listy leżą na stole, bo nie ma ich kto zanieść do Zalesia. Ten pewnie położę obok nich. Mimo to piszę, bo kiedy piszę, więcej pamiętam.\n\nWesele miało być w pierwszą niedzielę po żniwach. Potem ojciec przełożył je na świętego Łukasza, bo drogi zrobiły się niepewne, a potem na świętego Marcina. Teraz nie mówi już o żadnym terminie. Stoi w kuźni z młotem w ręku i patrzy na zimne kowadło, jakby czekał, aż żelazo samo mu powie, co z nim zrobić.\n\nWczoraj włożyłam ślubną suknię i poszłam mu się pokazać. Popatrzył i powiedział: „Ładna z ciebie panna. A czyja?”. Roześmiałam się, żeby się nie …\n\nWieczorem napisałam sobie na dłoni trzy słowa: swoje imię, Twoje imię i „niedziela”. Rano została tylko niedziela. Swojego imienia nauczyła mnie na nowo mała Zosia, a Twoje znalazłam w Twoim starym liście. Teraz czytam go co wieczór.\n\nJeśli ten list jednak do Ciebie dojdzie, nie wchodź do wsi. Poczekaj przy kapliczce na gościńcu. Będę miała niebieską chustę, tę, którą kupiłeś mi na jarmarku. Jeśli Cię nie poznam, nie gniewaj się, tylko zapytaj, dokąd idę. Odpowiem: „Na wesele”. Tego jednego na pewno nie …\n\nTwoja",
+        "glossary": [
+          {
+            "form": "poprzednie",
+            "base": "poprzedni",
+            "english": "previous"
+          },
+          {
+            "form": "Mimo to",
+            "base": "mimo to",
+            "english": "even so"
+          },
+          {
+            "form": "żniwach",
+            "base": "żniwa",
+            "english": "harvest"
+          },
+          {
+            "form": "przełożył",
+            "base": "przekładać / przełożyć",
+            "english": "to put off, reschedule"
+          },
+          {
+            "form": "terminie",
+            "base": "termin",
+            "english": "date, deadline"
+          },
+          {
+            "form": "kowadło",
+            "base": "kowadło",
+            "english": "anvil"
+          },
+          {
+            "form": "ślubną suknię",
+            "base": "ślubna suknia",
+            "english": "wedding dress"
+          },
+          {
+            "form": "panna",
+            "base": "panna",
+            "english": "unmarried girl"
+          },
+          {
+            "form": "na dłoni",
+            "base": "dłoń",
+            "english": "palm, hand"
+          },
+          {
+            "form": "kapliczce",
+            "base": "kapliczka",
+            "english": "wayside shrine"
+          },
+          {
+            "form": "chustę",
+            "base": "chusta",
+            "english": "kerchief, headscarf"
+          },
+          {
+            "form": "nie gniewaj się",
+            "base": "gniewać się",
+            "english": "to be angry"
+          }
+        ],
+        "questions": [
+          {
+            "id": "pw-r-letter-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego Tomasz nie dostał poprzednich listów?",
+            "answers": [
+              "Bo nikt nie mógł ich zanieść.",
+              "Bo wyjechał z Zalesia.",
+              "Bo ojciec dziewczyny je spalił.",
+              "Bo zginęły gdzieś po drodze."
+            ],
+            "explanation": "They never left the table: „nie ma ich kto zanieść”.",
+            "keyPhrase": "nie ma ich kto zanieść"
+          },
+          {
+            "id": "pw-r-letter-01-q2",
+            "lang": "pl",
+            "prompt": "Co jest nie tak z ojcem dziewczyny?",
+            "answers": [
+              "Nie poznaje własnej córki.",
+              "Nie zgadza się na ten ślub.",
+              "Nie ma pieniędzy na wesele.",
+              "Nie może wstać z łóżka."
+            ],
+            "explanation": "He looked at her in her wedding dress and asked whose girl she was: „A czyja?”.",
+            "keyPhrase": "Ładna z ciebie panna"
+          },
+          {
+            "id": "pw-r-letter-01-q3",
+            "lang": "pl",
+            "prompt": "Jakie słowo zniknęło po „żeby się nie”?",
+            "answers": [
+              "rozpłakać",
+              "roześmiać",
+              "przebrać",
+              "spóźnić"
+            ],
+            "explanation": "She laughed so as not to do the opposite: „Roześmiałam się, żeby się nie rozpłakać”.",
+            "keyPhrase": "Roześmiałam się"
+          },
+          {
+            "id": "pw-r-letter-01-q4",
+            "lang": "pl",
+            "prompt": "Po co Tomasz ma zapytać, dokąd ona idzie?",
+            "answers": [
+              "Odpowiedź będzie dla nich znakiem.",
+              "Dziewczyna nie zna drogi do Zalesia.",
+              "Na gościńcu jest niebezpiecznie.",
+              "Wesele będzie w innym miejscu."
+            ],
+            "explanation": "If she doesn't know him any more, the question and her answer, „Na wesele”, will tell them both who they are.",
+            "keyPhrase": "Jeśli Cię nie poznam"
+          }
+        ]
+      },
+      "_note": "From Agnieszka, the smith's daughter, whose wedding was announced in Area 1 (a1-r-notice-03). She signs only „Twoja”: her name is gone from the page. Two words gone: „rozpłakać” (asked) and „zapomnę” (not asked). Capitals in Ci / Ciebie / Twój as in Jan's letters."
+    }
+  ]
+}

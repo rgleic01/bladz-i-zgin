@@ -107,9 +107,9 @@ const readingFiles = import.meta.glob<ReadingsFile>("../../content/area*/reading
 const haggleFiles = import.meta.glob<HagglesFile>("../../content/area*/haggles.json", { eager: true, import: "default" });
 const creatureFiles = import.meta.glob<{ creatures: Omit<Creature, "area" | "key">[] }>("../../content/area*/creatures.json", { eager: true, import: "default" });
 
-/** The area number of a content path, from its content/area<N>/ folder. */
+/** The area number of a content path, from its content/area<N>/ or content/area<N>-<part>/ folder (area4-powrot is Area 4). */
 export function areaOfPath(path: string): number {
-  const area = Number(/content\/area(\d+)\//.exec(path)?.[1]);
+  const area = Number(/content\/area(\d+)(?:-[^/]+)?\//.exec(path)?.[1]);
   if (!Number.isInteger(area) || area < 1) throw new Error(`No area folder in ${path}`);
   return area;
 }
