@@ -511,7 +511,7 @@
           "english": "to rule, be in charge"
         },
         {
-          "form": "klucz",
+          "form": "Klucz",
           "base": "klucz",
           "english": "key"
         }
@@ -929,7 +929,7 @@
       "states": [],
       "glossary": [
         {
-          "form": "olcha",
+          "form": "Olcha",
           "base": "olcha",
           "english": "alder"
         },
@@ -1172,7 +1172,7 @@
           "english": "all day long"
         },
         {
-          "form": "oświadczył się",
+          "form": "oświadczył",
           "base": "oświadczyć się",
           "english": "to propose"
         }

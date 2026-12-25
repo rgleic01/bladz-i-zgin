@@ -9,7 +9,8 @@
     "Part 1 keeps back: no letter turning, no forgery, no Racibor (the lord's signature is under wax); Sroka is only uneasy (she doesn't like scribes; the ledger worries her).",
     "New flags: a4-signal-seen (a4-q4), a4-contract-read (a4-q5), a4-agnieszka-trusted / a4-agnieszka-tricked (a4-q5 choice), a4-keeper-hired (a4-q6), a4-bartek-helped (a4-q7).",
     "Part 2 (Round 7): a4-q8 Latarnia (the harbour master's key, the spit, the stair, the lamp with the fight, the aftermath) → a4-q9 Zamek czeka (the letter turns, by the lamp) → a4-q10 Spowiedź Sroki (choice 4, dawn on the beach) → a4-q11 Droga na południe (sets a4-act-done). Line `when` flags: a4-keeper-hired, a2-jan-voice, a4-agnieszka-trusted / -tricked, a4-sroka-forgiven. Questions never turn on a line that carries `when` (a4-q9-qc is answered by both versions of Jan's line).",
-    "New details fixed by Round 7: the thirteenth stair creaks when everyone is already at the top; Smętek calls the stranger a strange catch with nothing to give back; Jędrzej (one of the two who came back from the singing) has his name again; Bartek has the word łódź back, not the boat's name; one of Wendt's two men remembers his wife's name, the other doesn't; three ships came in that night; the list Sroka saw in the castle archive: witnesses, „starsi z wioski za lasem”, one of them Wojciech; Szczupak has left Mewin and Rudy stayed; nobody comes up from the south any more."
+    "New details fixed by Round 7: the thirteenth stair creaks when everyone is already at the top; Smętek calls the stranger a strange catch with nothing to give back; Jędrzej (one of the two who came back from the singing) has his name again; Bartek has the word łódź back, not the boat's name; one of Wendt's two men remembers his wife's name, the other doesn't; three ships came in that night; the list Sroka saw in the castle archive: witnesses, „starsi z wioski za lasem”, one of them Wojciech; Szczupak has left Mewin and Rudy stayed; nobody comes up from the south any more.",
+    "Round 8 (self-review of Rounds 6 and 7): a4-q2-qe says słojów like the rest of the area; the ship chandler says ty throughout (a4-q6-04); two glossary forms with się now match word order in the line (uspokaja, targować); a4-q7-qa-v1's explanation quotes the line exactly."
   ],
   "quests": [
     {
@@ -507,13 +508,14 @@
               "lang": "pl",
               "prompt": "Co celnik każe przekazać pisarzowi?",
               "answers": [
-                "Że słoi z pieczęcią zamkową nie liczy ani nie ogląda.",
+                "Że słojów z pieczęcią zamkową nie liczy ani nie ogląda.",
                 "Że policzył wszystkie słoje w porcie.",
                 "Że słoje z pieczęcią są puste.",
                 "Że sam napisał przepis o słojach."
               ],
               "explanation": "Reported speech, exactly: he neither counts nor looks at sealed jars; „sam go nie pisałem”.",
-              "keyPhrase": "Ja ich nie liczę i nie oglądam"
+              "keyPhrase": "Ja ich nie liczę i nie oglądam",
+              "_note": "Round 8: słojów, as everywhere else in Area 4 (słoi is also correct, but the learner meets one form)."
             },
             {
               "id": "a4-q2-qf",
@@ -1792,7 +1794,7 @@
                   "english": "to put out"
                 },
                 {
-                  "form": "uspokaja się",
+                  "form": "uspokaja",
                   "base": "uspokajać się / uspokoić się",
                   "english": "to calm down"
                 }
@@ -1849,9 +1851,10 @@
             {
               "id": "a4-q6-04",
               "voice": "man-gruff",
-              "text": "Do latarni? Tamta stara lampa gaśnie przy byle wietrze. Weź pan moją latarnię sztormową. Ale za darmo nie dam.",
-              "en": "For the lighthouse? That old lamp goes out at the slightest breeze. Take my storm lantern, mister. But I won't give it away.",
-              "reviewed": false
+              "text": "Do latarni? Tamta stara lampa gaśnie przy byle wietrze. Weź moją latarnię sztormową. Ale za darmo nie dam.",
+              "en": "For the lighthouse? That old lamp goes out at the slightest breeze. Take my storm lantern. But I won't give it away.",
+              "reviewed": false,
+              "_note": "Round 8: plain ty, as in his haggle and shop lines („Weź pan” mixed the two registers)."
             }
           ],
           "haggles": [
@@ -1954,7 +1957,7 @@
               "english": "to drive away"
             },
             {
-              "form": "targować się",
+              "form": "targować",
               "base": "targować się",
               "english": "to haggle"
             }
@@ -2054,7 +2057,7 @@
                     "Od samego latarnika.",
                     "Od kapitana portu."
                   ],
-                  "explanation": "Reported speech: „Byłam u wdowy… Opowiadała, że…”.",
+                  "explanation": "Reported speech: „Byłam wczoraj u wdowy… Opowiadała, że…”.",
                   "keyPhrase": "Byłam wczoraj u wdowy po latarniku"
                 },
                 {

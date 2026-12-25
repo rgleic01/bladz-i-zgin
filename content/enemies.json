@@ -276,7 +276,7 @@
     {
       "id": "morski-upior",
       "name": "Morski upiór",
-      "_note": "Area 4 (Claude Code, 2026-12-25): a drowned sailor on the night shore. Names are Claude's Polish, unreviewed (Round 8).",
+      "_note": "Area 4 (Claude Code, 2026-12-25): a drowned sailor on the night shore. Names reviewed in Round 8, kept as they were.",
       "sprite": {"sheet": "Characters/Undead0.png", "frame": 0},
       "hp": 260, "attack": 20, "defence": 5, "speed": 9, "shield": 4,
       "weaknesses": ["swiatlo", "srebro", "zelazo"],
@@ -290,14 +290,14 @@
     {
       "id": "przemytnik",
       "name": "Przemytnik",
-      "_note": "Area 4: Wendt's quiet men work in pairs on the dunes. Names unreviewed (Round 8).",
+      "_note": "Area 4: Wendt's quiet men work in pairs on the dunes. Round 8: „Hak” → „Cios bosakiem” (a boat hook is a bosak; the shape of „Cios pałką”), „Rzut sieci” → „Rzut siecią” (rzut + instrumental: you throw with it).",
       "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 56},
       "companions": ["przemytnik-2"],
       "hp": 135, "attack": 15, "defence": 4, "speed": 11, "shield": 3,
       "weaknesses": ["miecz", "luk", "ogien"],
       "attacks": [
-        {"name": "Hak", "type": "ostrze", "power": 9, "weight": 3},
-        {"name": "Rzut sieci", "type": "cios", "power": 11, "weight": 1}
+        {"name": "Cios bosakiem", "type": "ostrze", "power": 9, "weight": 3},
+        {"name": "Rzut siecią", "type": "cios", "power": 11, "weight": 1}
       ],
       "xp": 28, "gold": [14, 26],
       "loot": [{"item": "bursztyn", "chance": 0.3}, {"item": "wedzony-wegorz", "chance": 0.4}]
@@ -309,8 +309,8 @@
       "hp": 135, "attack": 15, "defence": 4, "speed": 11, "shield": 3,
       "weaknesses": ["miecz", "luk", "ogien"],
       "attacks": [
-        {"name": "Hak", "type": "ostrze", "power": 9, "weight": 3},
-        {"name": "Rzut sieci", "type": "cios", "power": 11, "weight": 1}
+        {"name": "Cios bosakiem", "type": "ostrze", "power": 9, "weight": 3},
+        {"name": "Rzut siecią", "type": "cios", "power": 11, "weight": 1}
       ],
       "xp": 28, "gold": [14, 26],
       "loot": [{"item": "wedzony-wegorz", "chance": 0.4}]
@@ -318,12 +318,12 @@
     {
       "id": "stolem",
       "name": "Stolem",
-      "_note": "Area 4 elite: a giant of Kashubian lore who throws stones from the dunes. Slow, hits hard, a long shield. Names unreviewed (Round 8).",
+      "_note": "Area 4 elite: a giant of Kashubian lore who throws stones from the dunes. Slow, hits hard, a long shield. Round 8: „Stolem” is right for one giant (plural stolemy or stolemowie, as in the reading „O stolemach”); „Głaz” → „Rzut głazem” (an action, like the others); „Tupnięcie” and „Ryk” kept.",
       "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 56},
       "hp": 360, "attack": 18, "defence": 6, "speed": 5, "shield": 6,
       "weaknesses": ["zelazo", "wlocznia", "ogien"],
       "attacks": [
-        {"name": "Głaz", "type": "cios", "power": 14, "weight": 2},
+        {"name": "Rzut głazem", "type": "cios", "power": 14, "weight": 2},
         {"name": "Tupnięcie", "type": "cios", "power": 10, "weight": 3},
         {"name": "Ryk", "type": "strach", "power": 8, "weight": 1}
       ],
@@ -333,13 +333,13 @@
     {
       "id": "topielica-morska",
       "name": "Topielica morska",
-      "_note": "Area 4: the marsh's topielica come back from the sea, stronger. Names unreviewed (Round 8).",
+      "_note": "Area 4: the marsh's topielica come back from the sea, stronger. Round 8: „Wciąga w toń” (a verb, and the utopiec already has „Wciągnięcie w toń”) → „W głębinę”, like the stary utopiec's „Na dno”; „Pieśń z wody” → „Śpiew topielicy”, echoing the śpiew people hear from the spit.",
       "sprite": {"sheet": "Characters/Undead0.png", "frame": 0},
       "hp": 270, "attack": 21, "defence": 4, "speed": 11, "shield": 4,
       "weaknesses": ["srebro", "swiatlo", "luk"],
       "attacks": [
-        {"name": "Wciąga w toń", "type": "woda", "power": 10, "weight": 3},
-        {"name": "Pieśń z wody", "type": "strach", "power": 12, "weight": 1}
+        {"name": "W głębinę", "type": "woda", "power": 10, "weight": 3},
+        {"name": "Śpiew topielicy", "type": "strach", "power": 12, "weight": 1}
       ],
       "xp": 32, "gold": [10, 16],
       "loot": [{"item": "rybia-luska", "chance": 0.5}, {"item": "bursztyn", "chance": 0.2}]
@@ -348,7 +348,7 @@
       "id": "boss-smetek",
       "name": "Smętek",
       "defeatLine": {"voice": "creature", "text": "Nie szukaj swojego imienia w morzu… Morze nigdy go nie miało.", "en": "Don't look for your name in the sea… The sea never had it.", "_note": "Round 7, reviewed: false. Answers his own „Nie masz mi czego oddać” (a4-q8): the name is gone, but the sea didn't take it. Who did stays open."},
-      "_note": "Area 4 boss at the lighthouse lamp (a4-q8). Weak to light and iron (the gaff, the amber heart's Song); the storm lantern takes 2 off his defence (he shrinks from the flame), the amber amulet 2 off his attack (weakenedBy). Attack names unreviewed (Round 8).",
+      "_note": "Area 4 boss at the lighthouse lamp (a4-q8). Weak to light and iron (the gaff, the amber heart's Song); the storm lantern takes 2 off his defence (he shrinks from the flame), the amber amulet 2 off his attack (weakenedBy). Attack names reviewed in Round 8, kept.",
       "sprite": {"sheet": "Characters/Undead0.png", "frame": 0},
       "boss": true,
       "defeatFlag": "a4-smetek-defeated",
