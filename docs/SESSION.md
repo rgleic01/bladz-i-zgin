@@ -277,9 +277,13 @@ Code to build, in order (each before the round that needs it):
       to lowpass 2600+3400, lighter echo (Whisper lost s/ś/sz at 1900). Whisper on all 74 muffled lines: words heard,
       gaps heard as breaks; two bad takes re-rendered. PR doubts for Rob: bell season (autumn vs spring), echo-017
       hint, echo-007 rozpaliłem/rozpalałem, Nocnica not in WORLD_PLAN.
-- [ ] Next: the powrot map on branch visual/powrot (painted village in thick mist, no music, wind only: track 21),
-      gallery, Rob's yes before merging. Then the to-powrot exit and pw- villagers. Before Round 3: generalised
-      memories, pamiec2, Dobrawa's walk sheet.
+- [ ] Powrót map on branch visual/powrot (pushed, NOT merged; waiting for Rob's yes). Gallery:
+      https://claude.ai/artifact/F2kyxp714PSsu5pWYoRAvG. layouts.py POWROT (village ground; spawn/exit at the east gate
+      → port, kapliczka, creature slots mgla-pole 33,18 and mgla-podworze 22,24), build_village.py --mist (pack
+      looks/powrot; village + pamiec1 byte-identical), looks.json maps.powrot (pale darkness #9ba6aa 0.62 = the mist
+      wall, playerRadius 136: new optional MapLook field), sound.json powrot: ambience powrot-amb only. Weak: flat
+      middle distance, creature placeholders, rime a bit like static. After the yes: the pw- villagers (Round 2), upiory.
+      Before Round 3: generalised memories, pamiec2, Dobrawa's walk sheet.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
