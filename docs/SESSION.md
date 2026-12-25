@@ -104,12 +104,17 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   viper, mud, topielica, bandit, guard, Wodnik, werewolf) + recoloured black dog / old utopiec, crossroads wolf reuses
   wilk. Builder writes c-/e- entries. 537 tests OK. Gallery: https://claude.ai/artifact/4CgntLbXNWgQbyHh364Dxm.
   Weak: Boruta mostly a nobleman, wisp cute, raven charcoal, mud thing froggy.
-- [ ] Relic figures (branch visual/relic-figures, pushed, WAITING for Rob's yes): folk.py RELIC (12 stage figures by
+- [x] Relic figures (merged 2026-12-25 on Rob's yes): folk.py RELIC (12 stage figures by
   stage id; "float" ones get `ghost: true` = alpha 0.8 in game), props spade/rope/broom/bowl. SideDirector shows the
   next stage's figure in its glow. Trial and haggle portraits now use painted figures (TrialData/HaggleData `figure`,
-  DomPanelScene lookCanvas/paintedFigure), DawnLike portrait only as fallback. 537 tests OK.
+  DomPanelScene lookCanvas/paintedFigure), DawnLike portrait only as fallback.
   Gallery: https://claude.ai/artifact/A9WEt9yzPyWWDAzdhH9JPX
   Test trick: set flags via `await import("/src/state/store.ts")` in page.evaluate (localStorage edits get overwritten).
+- [x] Area 4 enemies (merged 2026-12-25 on Rob's yes): coast.py sculpts (sea wraith,
+  smuggler = beasts.human kind "smuggler", sea topielica = drowned_woman recoloured, Stolem and Smętek at 96), built
+  by build_characters (e- entries); map spots in layouts.py WYBRZEZE (smugglers after a4-signal-seen; Smętek is
+  a4-q8's step fight); battle backdrop battle-coast (build_coast_battle.py; looks.json battles.coast, map wybrzeze).
+  Gallery: https://claude.ai/artifact/TrpzokvHAjDx5BCYAYhswR. Weak: smugglers plain, Smętek's water shadow, faint beam.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
@@ -249,7 +254,7 @@ Code to build, in order (each before the round that needs it):
       party, trial opens at the exit. No page errors (two unexplained 404s in run 1, gone in run 2).
 - [x] Round 8 brief written ("Round 8 in detail"): attack names, the letter label, self-review; Rob decides the PR #18
       doubts (sroka-08 „Jak się pisze matkę” and „synku”, the archive in sroka-09, the 13th stair).
-- [ ] Still open: the Powrót map (`to-powrot`); Area 4 enemies' painted art is on branch visual/a4-enemies.
+- [ ] Still open: the Powrót map (`to-powrot`).
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows

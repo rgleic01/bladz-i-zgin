@@ -180,7 +180,8 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
   - [x] pamiec1 map (visual/pamiec1, merged 2026-12-25)
   - [x] townsfolk and companions (visual/characters, merged 2026-12-25)
   - [x] creatures: speaking side creatures, the remaining enemies (visual/creatures, merged 2026-12-25)
-  - [ ] relic-stage figures
+  - [x] relic-stage figures (visual/relic-figures, merged 2026-12-25)
+  - [x] Area 4 enemies (sea wraith, smugglers, sea topielica, Stolem, Smętek) and a coast battle backdrop (visual/a4-enemies, merged 2026-12-25)
   - [ ] Areas 5 and 6 are built in this look from the start.
 
 ## Phase 4: LLM layer

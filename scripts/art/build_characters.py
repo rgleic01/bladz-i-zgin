@@ -15,6 +15,7 @@ from PIL import Image
 import battlers as B
 import characters as C
 import beasts
+import coast
 import folk
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "public", "assets", "looks", "characters")
@@ -64,9 +65,10 @@ def build_enemies(sheets):
             entry["battleSize"] = B.BOSS
         looks[f"e-{name}"] = entry
 
-    for name, (fn, k) in beasts.SCULPTED.items():
-        frames = beasts.battle(fn)
-        add(name, beasts.ENEMIES[name], beasts.small(fn, k), frames, boss=frames[0].shape[0] == B.BOSS)
+    for module in (beasts, coast):  # coast.py: Area 4
+        for name, (fn, k) in module.SCULPTED.items():
+            frames = beasts.battle(fn)
+            add(name, module.ENEMIES[name], beasts.small(fn, k), frames, boss=frames[0].shape[0] == B.BOSS)
     black = {"wolf": "black", "ember": "herb"}
     dog_keys = {ch: ("black", step) if ramp == "stone" else ("herb", 4) if ramp == "ember" else (ramp, step)
                 for ch, (ramp, step) in C.WOLF_KEYS.items()}
