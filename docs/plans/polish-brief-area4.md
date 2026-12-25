@@ -478,6 +478,16 @@ talks). Same shapes as Round 6. Early B2; fast lines at 1.1× (`"pace": "fast"`)
 Smętek (he is slow and heavy: let his lines breathe). Rewards like Round 6's story quests (20–30 gr, 80–110 xp);
 the boss pays its own loot, so a4-q8 can pay less. Everything `"reviewed": false`.
 
+**Code ready on main (2026-12-25), so write these straight into the JSON:**
+- Step lines may carry `"when": {"flag": …}` / `{"flagNot": …}` (same shape as NPC lines): only the holding lines play.
+- Step kind `"letter"` (`title`, optional `narration`/`narrationEn`, `flag`): opens the letter (L) and sets the flag.
+- Choice option `"leaveParty": ["sroka"]` on the send-away option (`a4-sroka-sent-away`).
+- Step field `"fight": "boss-smetek"` on a4-q8's lamp step: when that step's talk/listen panel closes, the fight
+  starts; winning finishes the step (losing replays it). Smętek is `boss-smetek` in `content/enemies.json`;
+  give him a `defeatLine` there (`{voice: "creature", text, en, _note}`, like the Wodnik's) for what he says as he falls.
+- Gate: `content/area4/gate.json` `requires.flags` becomes `["a4-smetek-defeated", "a4-act-done"]`, and drop
+  `a4-smetek-defeated` from the story path's `awaited` (Claude Code does this on merge if you don't).
+
 **What Round 6 left set (flags the player may have now).** Use them in `when` lines; never require the optional ones:
 - `a4-contract-read` (a4-q5, story: always set before Round 7 starts).
 - `a4-signal-seen` (a4-q4, story: always set).
