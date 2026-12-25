@@ -31,6 +31,18 @@ export function exitInfo(exit: MapObject, flags: Record<string, unknown> = {}): 
   return { target, entry, locked };
 }
 
+/**
+ * Whether a locked exit's challenge may open: its `challengeRequires` flag and, for an area gate ("gate:<id>"),
+ * every flag in that gate's requires.flags (Area 4: Smętek beaten and the act's last quest done).
+ */
+export function challengeOpen(exit: MapObject, flags: Record<string, unknown>, gateFlags: (gateId: string) => string[] = () => []): boolean {
+  const challenge = exit.properties.challenge === undefined ? "" : String(exit.properties.challenge);
+  if (!challenge) return false;
+  const required = exit.properties.challengeRequires ? [String(exit.properties.challengeRequires)] : [];
+  if (challenge.startsWith("gate:")) required.push(...gateFlags(challenge.slice("gate:".length)));
+  return required.every((flag) => Boolean(flags[flag]));
+}
+
 export function objectCentre(object: MapObject): Point {
   return { x: object.x + Math.max(object.width, 16) / 2, y: object.y + Math.max(object.height, 16) / 2 };
 }

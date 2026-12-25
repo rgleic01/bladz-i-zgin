@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { arrivalPoint, containsPoint, exitInfo } from "./exits";
+import { arrivalPoint, challengeOpen, containsPoint, exitInfo } from "./exits";
+import { gateById } from "../challenge/gateContent";
 import type { MapObject } from "./tiledMap";
 import { quests, resolveStep, variantCount, type Spot } from "../quests/content";
 
@@ -56,6 +57,18 @@ describe("exitInfo", () => {
     const gate = exit({ target: "bagna", locked: true, unlockFlag: "gate:area1" });
     expect(exitInfo(gate, {}).locked).toBe(true);
     expect(exitInfo(gate, { "gate:area1": true }).locked).toBe(false);
+  });
+});
+
+describe("challengeOpen", () => {
+  it("needs the exit's flag and every flag its gate requires", () => {
+    const port = exit({ target: "powrot", locked: true, challenge: "gate:a4-gate", challengeRequires: "a4-smetek-defeated" });
+    const gateFlags = (id: string) => gateById.get(id)?.requires.flags ?? [];
+    expect(challengeOpen(port, {}, gateFlags)).toBe(false);
+    expect(challengeOpen(port, { "a4-smetek-defeated": true }, gateFlags)).toBe(false);
+    expect(challengeOpen(port, { "a4-smetek-defeated": true, "a4-act-done": true }, gateFlags)).toBe(true);
+    expect(challengeOpen(exit({ target: "x", locked: true }), { any: true })).toBe(false);
+    expect(challengeOpen(exit({ target: "x", locked: true, challenge: "trial" }), {})).toBe(true);
   });
 });
 

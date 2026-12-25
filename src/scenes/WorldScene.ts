@@ -24,7 +24,8 @@ import { mapKey, placePerson, playIdle } from "../world/paintedCharacters";
 import { PaintedLook, preloadPaintedLook } from "../world/PaintedLook";
 import { campfireLabels, dueTalk, markOffered, recordTalk, talkForm, type TalkOutcome } from "../party/campfire";
 import { mapArea, worldContent } from "../world/content";
-import { arrivalPoint, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
+import { arrivalPoint, challengeOpen, containsPoint, exitInfo, objectCentre, type Point } from "../world/exits";
+import { gateById } from "../challenge/gateContent";
 import { exitBlockLine } from "../world/npcContent";
 import { QuestDirector, tileOf } from "../world/QuestDirector";
 import { animateIdle, loadCharacterSheets, sheetKey, useNearestFilter } from "../world/sprites";
@@ -596,12 +597,10 @@ export class WorldScene extends Phaser.Scene {
     this.exitsArmed = false;
     const info = exitInfo(exit, gameStore.state.flags);
     if (info.locked) {
-      // An exit may open a challenge (the area gate) once its requirement flag is set.
-      const challenge = exit.properties.challenge ? String(exit.properties.challenge) : undefined;
-      const required = exit.properties.challengeRequires ? String(exit.properties.challengeRequires) : undefined;
-      if (challenge && (!required || gameStore.state.flags[required])) {
+      // An exit may open a challenge (the area gate) once its requirements are met (exits.ts challengeOpen).
+      if (challengeOpen(exit, gameStore.state.flags, (id) => gateById.get(id)?.requires.flags ?? [])) {
         player.setVelocity(0, 0);
-        this.scene.launch(SceneKey.Challenge, { challengeId: challenge, returnTo: SceneKey.World });
+        this.scene.launch(SceneKey.Challenge, { challengeId: String(exit.properties.challenge), returnTo: SceneKey.World });
         return;
       }
       // An NPC may guard the exit (Tiled property lockedBy = npc id): it says its line aloud.
