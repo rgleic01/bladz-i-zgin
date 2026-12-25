@@ -219,6 +219,13 @@ export class WorldScene extends Phaser.Scene {
       this.mapKey,
       () => gameStore.state.flags,
     );
+    // A quest step's fight (a4-q8: Smętek at the lamp) starts where the player stands.
+    on(this, "world:battle", (enemyId) => {
+      fighting = undefined;
+      deathSpot = { x: player.x, y: player.y };
+      player.setVelocity(0, 0);
+      this.scene.launch(SceneKey.Battle, { enemyId, returnTo: SceneKey.World });
+    });
     on(this, "battle:ended", (enemyId, outcome) => {
       if (fighting) this.enemies?.settle(fighting, outcome);
       fighting = undefined;

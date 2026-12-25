@@ -7,7 +7,8 @@ import { haggleById } from "../side/content";
 import { pickHaggle, type Haggle } from "../side/haggle";
 import { runSeed } from "../side/run";
 import { activeQuests, ambientLines, choose, currentStep, figuresOn, finishStep, giveItem, goneScenery, npcPosition, npcVisible, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
-import { emit } from "../scenes/events";
+import { emit, on } from "../scenes/events";
+import { enemyById } from "../battle/content";
 import { SceneKey } from "../scenes/keys";
 import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
 import type { SaveData } from "../state/save";
@@ -31,6 +32,8 @@ export class QuestDirector {
   private readonly ambientIndex = new Map<string, number>();
   private readonly markers = new Map<string, Phaser.GameObjects.Text>();
   private lastTile = "";
+  /** A quest step waiting on its fight (`fight`). */
+  private pendingFight?: { quest: Quest; enemyId: string };
   private playerTile = { x: -99, y: -99 };
   /** Figures standing for current quest steps, by "questId:x,y". */
   private readonly figures = new Map<string, { figure: Figure; sprite: Phaser.GameObjects.Sprite }>();
@@ -44,6 +47,14 @@ export class QuestDirector {
     private readonly tilemap?: Phaser.Tilemaps.Tilemap,
   ) {
     for (const [npcId, sprite] of npcSprites) this.homes.set(npcId, { x: sprite.x, y: sprite.y });
+    // A step's fight (`fight`): the step finishes when that battle is won.
+    on(scene, "battle:ended", (enemyId, outcome) => {
+      const pending = this.pendingFight;
+      if (!pending || pending.enemyId !== enemyId) return;
+      this.pendingFight = undefined;
+      // Directly, not on the world's clock: another panel (help, a perk pick) may hold the world paused.
+      if (outcome === "won") this.completeStep(pending.quest);
+    });
     for (const [npcId, sprite] of npcSprites) {
       const marker = scene.add
         .text(sprite.x, markerY(sprite), "", { fontFamily: "Nunito, sans-serif", fontSize: "11px", fontStyle: "bold", color: "#e8a417", stroke: "#10191c", strokeThickness: 3 })
@@ -152,14 +163,27 @@ export class QuestDirector {
     }
   }
 
+  /** The step's fight, if it still has to be fought (not yet beaten). */
+  private fightFor(step: QuestStep): string | undefined {
+    const flag = step.fight ? enemyById.get(step.fight)?.defeatFlag : undefined;
+    return step.fight && !(flag && gameStore.state.flags[flag]) ? step.fight : undefined;
+  }
+
   runStep(quest: Quest, step: QuestStep): void {
+    // A step with a fight (`fight`): where its panel would finish it, the battle starts; winning finishes it.
+    const fight = this.fightFor(step);
+    const advance = (): void => {
+      if (!fight) return this.completeStep(quest);
+      this.pendingFight = { quest, enemyId: fight };
+      this.scene.time.delayedCall(60, () => emit(this.scene.game, "world:battle", fight));
+    };
     const speaker = "npc" in step && step.npc ? npcById.get(step.npc)?.name : undefined;
     const done = (handler: (result: QuestPanelResult) => void) => (result: QuestPanelResult) => {
       if (result.completed) handler(result);
     };
     switch (step.kind) {
       case "talk":
-        this.openPanel({ speaker, lines: step.lines, narration: step.narration, glossary: step.glossary, onDone: done(() => this.completeStep(quest)) });
+        this.openPanel({ speaker, lines: step.lines, narration: step.narration, glossary: step.glossary, onDone: done(advance) });
         break;
       case "listen":
         this.openPanel({
@@ -174,7 +198,7 @@ export class QuestDirector {
           onDone: (result) => {
             // Showing the text without a candle costs the perfect bonus, even if the panel is closed early.
             if (result.revealed) gameStore.update((draft) => recordMistake(draft, quest.id));
-            if (result.completed && result.passed) this.completeStep(quest);
+            if (result.completed && result.passed) advance();
             else if (result.completed && step.failFlags?.length) {
               const flags = step.failFlags;
               this.completeStep(quest, (draft) => {

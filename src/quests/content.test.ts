@@ -206,3 +206,11 @@ describe("story variants", () => {
     ]);
   });
 });
+
+describe("step fights", () => {
+  it("every step's fight is a known enemy", async () => {
+    const { enemyById } = await import("../battle/content");
+    const { quests } = await import("./content");
+    for (const quest of quests) for (const step of quest.steps) if (step.fight) expect(enemyById.has(step.fight), `${quest.id}/${step.id}: ${step.fight}`).toBe(true);
+  });
+});

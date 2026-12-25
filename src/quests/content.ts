@@ -44,7 +44,11 @@ export type Figure = Spot & {
   /** When the step's target is found here: a „!” over the figure, this narration, then it fades away (Jan joining). */
   found?: { narration: string; narrationEn: string };
 };
-type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[]; figure?: Figure };
+/**
+ * fight: an enemy (enemies.json) fought when the step's panel closes; the step is done only once it is won (a4-q8:
+ * Smętek at the lamp). Losing is an ordinary death; the step plays again. Skipped if the enemy's defeatFlag is set.
+ */
+type StepBase = { id: string; glossary?: GlossaryEntry[]; variants?: StepVariant[]; figure?: Figure; fight?: string };
 /** narration: a short unvoiced text shown with the lines (e.g. Dobrawa humming as the basket comes back). */
 /**
  * `at` (talk and listen): the step plays at that spot instead of at the NPC, who then only names the speaker
