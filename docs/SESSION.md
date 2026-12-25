@@ -85,6 +85,12 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   Gallery: https://claude.ai/artifact/VP4o3vPfnEJf6BxiboFPnR. Weak: cogs flat from above, cobbles still busy,
   blind lancets on the gables are plain grey strips.
 - [x] Pamiec1 (visual/pamiec1, merged 2026-12-25)
+  https://claude.ai/artifact/4CgntLbXNWgQbyHh364Dxm: build_village.py --memory writes the pamiec1
+  pack (same ground; summer: green crowns, linden in blossom, rye, meadow flowers in patches, no puddles, less moss,
+  dead trees alive, 3 of 5 graves not dug yet; all pixels lifted and warmed). Plain build_village.py is byte-identical.
+  looks.json maps.pamiec1: warm low darkness, sunbeams, motes, bloom. Shots must wait out the title card + fade.
+  Gallery: https://claude.ai/artifact/HuHUqvFCgDpG9AdGRgUvHc. Weak: still a little dusky for "summer afternoon",
+  the forest edge stays dark, thatch roofs keep their weathered silver.
 - [x] Characters (visual/characters, merged 2026-12-25): townsfolk. folk.py builds people from part
   grids (body man/stout/woman/robe/child, face, hair, beard, hat, aprons/bodice/tabard/cloak/fur, props) per recipe;
   build_characters.py writes characters/folk/<id>.png and rewrites the f-… lines of looks.json `characters`
@@ -92,16 +98,12 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   WorldScene NPCs, QuestDirector markers/moves/figures, BattleScene companions (2× battle sheets). 537 tests OK.
   Gallery: https://claude.ai/artifact/WgzauWE8GS93pX46LYFAtj. NOT done yet: speaking side creatures (creatures.json:
   boginka, syrena, kikimora…), 15 enemies still DawnLike, relic stage figures. Next: branch visual/creatures.
-- [ ] Creatures (branch visual/creatures, pushed, WAITING for Rob's yes): speaking creatures (folk.py CREATURES +
-  RAW grids), chest (c-chest), prolog guard; enemies in beasts.py (sculpts: wisp, raven, viper, mud, topielica,
-  bandit, guard, Wodnik, werewolf; map sprites = scaled sculpts) + recoloured black dog / old utopiec (battlers
-  wolf/utopiec take pal=), crossroads wolf reuses wilk. Builder writes c-/e- entries. 537 tests OK.
-  Gallery: https://claude.ai/artifact/4CgntLbXNWgQbyHh364Dxm: build_village.py --memory writes the pamiec1
-  pack (same ground; summer: green crowns, linden in blossom, rye, meadow flowers in patches, no puddles, less moss,
-  dead trees alive, 3 of 5 graves not dug yet; all pixels lifted and warmed). Plain build_village.py is byte-identical.
-  looks.json maps.pamiec1: warm low darkness, sunbeams, motes, bloom. Shots must wait out the title card + fade.
-  Gallery: https://claude.ai/artifact/HuHUqvFCgDpG9AdGRgUvHc. Weak: still a little dusky for "summer afternoon",
-  the forest edge stays dark, thatch roofs keep their weathered silver.
+- [x] Creatures (visual/creatures, merged 2026-12-25): speaking creatures (folk.py CREATURES +
+  RAW grids; round 2 after Rob: floating tattered ghosts, FACES skull/owl/void/crone/fangs, LOWERS float/hooves/
+  talons, flowing hair, no spirit buckles), chest (c-chest), prolog guard; enemies in beasts.py (sculpts: wisp, raven,
+  viper, mud, topielica, bandit, guard, Wodnik, werewolf) + recoloured black dog / old utopiec, crossroads wolf reuses
+  wilk. Builder writes c-/e- entries. 537 tests OK. Gallery: https://claude.ai/artifact/4CgntLbXNWgQbyHh364Dxm.
+  Weak: Boruta mostly a nobleman, wisp cute, raven charcoal, mud thing froggy. Painted look: relic-stage figures left.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

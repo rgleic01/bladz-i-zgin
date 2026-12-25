@@ -179,7 +179,8 @@ variants. **Fetch/task quests** may have variants drawn per run. **Weles's narra
   - [x] port map (visual/port, merged 2026-12-25)
   - [x] pamiec1 map (visual/pamiec1, merged 2026-12-25)
   - [x] townsfolk and companions (visual/characters, merged 2026-12-25)
-  - [ ] creatures: speaking side creatures, the remaining enemies, relic-stage figures
+  - [x] creatures: speaking side creatures, the remaining enemies (visual/creatures, merged 2026-12-25)
+  - [ ] relic-stage figures
   - [ ] Areas 5 and 6 are built in this look from the start.
 
 ## Phase 4: LLM layer
