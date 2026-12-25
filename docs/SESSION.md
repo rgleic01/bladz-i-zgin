@@ -277,7 +277,7 @@ Code to build, in order (each before the round that needs it):
       to lowpass 2600+3400, lighter echo (Whisper lost s/ś/sz at 1900). Whisper on all 74 muffled lines: words heard,
       gaps heard as breaks; two bad takes re-rendered. PR doubts for Rob: bell season (autumn vs spring), echo-017
       hint, echo-007 rozpaliłem/rozpalałem, Nocnica not in WORLD_PLAN.
-- [ ] Powrót map on branch visual/powrot (pushed, NOT merged; waiting for Rob's yes). Gallery:
+- [x] Powrót map (visual/powrot, merged 2026-12-25 on Rob's yes). Gallery:
       https://claude.ai/artifact/F2kyxp714PSsu5pWYoRAvG. layouts.py POWROT (village ground; spawn/exit at the east gate
       → port, kapliczka, creature slots mgla-pole 33,18 and mgla-podworze 22,24), build_village.py --mist (pack
       looks/powrot; village + pamiec1 byte-identical), looks.json maps.powrot (pale darkness #9ba6aa 0.62 = the mist

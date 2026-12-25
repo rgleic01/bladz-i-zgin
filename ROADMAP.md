@@ -233,8 +233,9 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
       lines (ffmpeg filter in `npm run audio`), readings files that fill one map's board (`board.map`).
 - [x] Round 1: readings (6, partly eaten by the mist), the echo bank (40 + 10 muffled), 3 speaking creatures
       (PR #20, merged 2026-12-25; voiced).
-- [ ] Round 2: Powrót part 1 (the swallowed village, mute villagers, Dobrawa's empty hut, the toy). Code first: map
-      `powrot` (the village in thick mist, no music, only wind), the port's `to-powrot` exit, the villagers moved over.
+- [x] Round 2 code, part: map `powrot` (the village in thick mist, no music, only wind; visual/powrot merged
+      2026-12-25); the port's `to-powrot` exit leads there. Still to do with Round 2: the pw- villagers on the map.
+- [ ] Round 2: Powrót part 1 (the swallowed village, mute villagers, Dobrawa's empty hut, the toy).
 - [ ] Round 3: Pamięć II (playing as Dobrawa, the night she gives the child to the salt merchant; the lullaby's second
       stanza). Code first: memories generalised, map `pamiec2` (night), Dobrawa's walk sheet.
 - [ ] Round 4: Powrót part 2 (Dobrawa humming at the grave, Wojciech points at himself, the road out), campfire talks,
