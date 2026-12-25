@@ -104,6 +104,11 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   viper, mud, topielica, bandit, guard, Wodnik, werewolf) + recoloured black dog / old utopiec, crossroads wolf reuses
   wilk. Builder writes c-/e- entries. 537 tests OK. Gallery: https://claude.ai/artifact/4CgntLbXNWgQbyHh364Dxm.
   Weak: Boruta mostly a nobleman, wisp cute, raven charcoal, mud thing froggy. Painted look: relic-stage figures left.
+- [ ] Area 4 enemies (branch visual/a4-enemies, pushed, WAITING for Rob's yes): coast.py sculpts (sea wraith,
+  smuggler = beasts.human kind "smuggler", sea topielica = drowned_woman recoloured, Stolem and Smętek at 96), built
+  by build_characters (e- entries); map spots in layouts.py WYBRZEZE (smugglers after a4-signal-seen; Smętek is
+  a4-q8's step fight); battle backdrop battle-coast (build_coast_battle.py; looks.json battles.coast, map wybrzeze).
+  Gallery: https://claude.ai/artifact/TrpzokvHAjDx5BCYAYhswR. Weak: smugglers plain, Smętek's water shadow, faint beam.
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR
@@ -230,12 +235,16 @@ Code to build, in order (each before the round that needs it):
       a4-q9 „Zamek czeka” with a new `letter` step, a4-q10 „Spowiedź Sroki” (choice 4), a4-q11 „Droga na południe”
       (a4-act-done), NPC lines, Sroka 07–09 (only if forgiven) + Jan 10–11, Round 6 flags and PR #17's new details,
       fix-ups: Bartek's after-lines vs the player keeping the gaff/amulet, the Rudy joke, the shop names).
-- [ ] Code for Round 7 (before or on its merge): step-line `when` (`flag` / `flagNot`); quest step kind `letter`
-      (opens the letter, sets a4-letter-turns as it opens); Smętek fight at the lamp (40, 28) when a4-q8's lamp step
-      closes (defeatFlag a4-smetek-defeated; then drop it from storyPath `awaited`; tune „Światło pamięci”; storm
-      lantern / gaff / amulet help); `leaveParty: ["sroka"]` on a4-sroka-sent-away; gate requires.flags
-      ["a4-smetek-defeated", "a4-act-done"]. Still open: Area 4 enemies (Morski upiór, Przemytnik, Stolem, Topielica
-      morska) and their spots; the Powrót map (`to-powrot`).
+- [x] Code for Round 7 (on main, 2026-12-25, 544 tests): step-line `when` (flag/flagNot; steps, choice after-lines,
+      quest log, school); step kind `letter` (opens the letter, sets its flag as it opens); choice option `leaveParty`;
+      step field `fight` (the step's panel closes into a battle; winning finishes the step; skipped if the enemy's
+      defeatFlag is set); Area 4 enemies in enemies.json (morski-upior, przemytnik pair, topielica-morska, Stolem elite,
+      boss-smetek with new enemy field `weakenedBy`: storm lantern −2 defence, amber amulet −2 attack); „Światło
+      pamięci” light 6 → 10; Area 4 balance test (Smętek: kit 0.32, + one helper 0.51–0.70, all 1, L8 0.02).
+      Enemy and attack names are Claude's Polish: Round 8 review. world.json questLog "letter": "List (L)" too.
+- [ ] On Round 7's merge (content): `"fight": "boss-smetek"` on a4-q8's lamp step; `leaveParty: ["sroka"]` on
+      a4-sroka-sent-away; gate requires.flags ["a4-smetek-defeated", "a4-act-done"]; drop a4-smetek-defeated from
+      storyPath `awaited`; Smętek defeatLine. Still open: the Powrót map (`to-powrot`).
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
