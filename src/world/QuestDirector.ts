@@ -16,6 +16,8 @@ import { formatMoney } from "../ui/money";
 import { worldContent } from "./content";
 import { MEMORY_MAP } from "./memory";
 import { placeNear, places } from "./places";
+import { allLooks, paintedCompanion } from "./looks";
+import { mapKey, markerY, placePerson, playIdle } from "./paintedCharacters";
 import { animateIdle, sheetKey } from "./sprites";
 
 const TILE = 16;
@@ -44,7 +46,7 @@ export class QuestDirector {
     for (const [npcId, sprite] of npcSprites) this.homes.set(npcId, { x: sprite.x, y: sprite.y });
     for (const [npcId, sprite] of npcSprites) {
       const marker = scene.add
-        .text(sprite.x, sprite.y - 13, "", { fontFamily: "Nunito, sans-serif", fontSize: "11px", fontStyle: "bold", color: "#e8a417", stroke: "#10191c", strokeThickness: 3 })
+        .text(sprite.x, markerY(sprite), "", { fontFamily: "Nunito, sans-serif", fontSize: "11px", fontStyle: "bold", color: "#e8a417", stroke: "#10191c", strokeThickness: 3 })
         .setOrigin(0.5, 1)
         .setResolution(3)
         .setDepth(150);
@@ -403,9 +405,11 @@ export class QuestDirector {
       }
       if (sprite.active && (sprite.x !== x || sprite.y !== y)) {
         sprite.setPosition(x, y);
-        (sprite.body as Phaser.Physics.Arcade.StaticBody | null)?.updateFromGameObject();
+        const painted = sprite.getData("painted") as string | undefined;
+        if (painted) placePerson(sprite, allLooks.characters[painted]);
+        else (sprite.body as Phaser.Physics.Arcade.StaticBody | null)?.updateFromGameObject();
         const marker = this.markers.get(npcId);
-        if (marker) marker.setPosition(x, y - 13);
+        if (marker) marker.setPosition(x, markerY(sprite));
       }
     }
     for (const [npcId, marker] of this.markers) {
@@ -428,6 +432,16 @@ export class QuestDirector {
     }
     for (const [key, figure] of wanted) {
       if (this.figures.has(key)) continue;
+      const painted = figure.companion ? paintedCompanion(figure.companion) : undefined;
+      const look = painted ? allLooks.characters[painted] : undefined;
+      if (look?.map) {
+        const sprite = this.scene.add.sprite(figure.x * TILE + TILE / 2, figure.y * TILE + TILE / 2, mapKey(painted!), 0).setDepth(95);
+        sprite.setData("painted", painted);
+        placePerson(sprite, look);
+        playIdle(sprite);
+        this.figures.set(key, { figure, sprite });
+        continue;
+      }
       const ref = figure.companion ? companionById.get(figure.companion)?.sprite : figure.sheet ? { sheet: figure.sheet, frame: figure.frame ?? 0 } : undefined;
       if (!ref || !this.scene.textures.exists(sheetKey(ref.sheet))) continue;
       const sprite = this.scene.add.sprite(figure.x * TILE + TILE / 2, figure.y * TILE + TILE / 2, sheetKey(ref.sheet), ref.frame).setDepth(95);

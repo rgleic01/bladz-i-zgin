@@ -14,7 +14,7 @@ import { SceneKey } from "./keys";
 import { bookLabels, unlockedSpells } from "../codex/book";
 import { bookReady } from "./BookScene";
 import { PaintedBackdrop, preloadBackdrop } from "../battle/PaintedBackdrop";
-import { allLooks, battleBackdrop, paintedEnemy } from "../world/looks";
+import { allLooks, battleBackdrop, paintedCompanion, paintedEnemy } from "../world/looks";
 
 export type BattleStartData = {
   enemyId: string;
@@ -212,7 +212,7 @@ export class BattleScene extends Phaser.Scene {
       const home = slots[index];
       if (!ref || !home) return;
       // Behind the hero, drawn under him. A painted hero is taller: his feet stay above the party panel.
-      const sprite = this.makeSprite(ref, home.x, home.y, this.backdrop ? 6 : 5, member.id === HERO ? "hero" : undefined, ROW_Y - 21).setDepth(10 - index);
+      const sprite = this.makeSprite(ref, home.x, home.y, this.backdrop ? 6 : 5, member.id === HERO ? "hero" : paintedCompanion(member.id), ROW_Y - 21).setDepth(10 - index);
       const y = ROW_Y + index * ROW_H;
       const name = this.add.text(600, y, member.name, { fontFamily: FONT, fontSize: "15px", fontStyle: "bold", color: "#eaf3f3" }).setOrigin(0, 0.5);
       this.add.rectangle(668, y, 130, 10, 0x18272a).setOrigin(0, 0.5).setStrokeStyle(1, 0x4b5d61);

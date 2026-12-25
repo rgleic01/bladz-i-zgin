@@ -61,6 +61,27 @@ export function placeCreature(sprite: Phaser.Physics.Arcade.Sprite, look: Painte
   (sprite.body as Phaser.Physics.Arcade.Body).setSize(12 * scale, 10 * scale).setOffset((look.width - 12 * scale) / 2, look.height - 10 * scale);
 }
 
+/** Collision footprint of a standing person, as the old 16×16 sprite's lower part. */
+const PERSON_BODY = { width: 14, height: 10 };
+
+/**
+ * A person standing on the map (NPC or quest figure): the feet stay on the bottom of the tile the 16×16 sprite
+ * was centred on, a little above the edge. Call again after moving a static sprite (its body is refitted).
+ */
+export function placePerson(sprite: Phaser.GameObjects.Sprite, look: PaintedCharacter): void {
+  sprite.setOrigin(0.5, (look.height - 6) / look.height);
+  const body = sprite.body as Phaser.Physics.Arcade.StaticBody | null;
+  if (!body) return;
+  body.updateFromGameObject();
+  body.setSize(PERSON_BODY.width, PERSON_BODY.height, false);
+  body.setOffset((look.width - PERSON_BODY.width) / 2, look.height - PERSON_BODY.height - 4);
+}
+
+/** The y where a marker floats over a sprite's head. */
+export function markerY(sprite: Phaser.GameObjects.Sprite): number {
+  return sprite.getData("painted") ? sprite.getTopCenter().y - 1 : sprite.y - 13;
+}
+
 /**
  * The centre of a battle sprite (`size` texels square) whose feet stand where a 16×16 sprite at (x, y, scale) had
  * its bottom edge, or higher, at `maxFeet`.
