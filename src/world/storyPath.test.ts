@@ -102,6 +102,9 @@ function playChain(pick: "first" | "last"): Progress {
       if (!places.every((map) => maps.has(map))) continue;
       add(done, quest.id, `quest ${quest.id}`);
       for (const step of quest.steps) {
+        // A step's fight (a4-q8: Smętek at the lamp) is won before the step is done.
+        const beaten = step.fight ? enemyById.get(step.fight)?.defeatFlag : undefined;
+        if (beaten) add(flags, beaten, `  beat ${step.fight} → ${beaten}`);
         if (step.kind !== "choice") continue;
         const option = pick === "first" ? step.options[0] : step.options[step.options.length - 1];
         add(flags, option.flag, `  choose ${option.id} → ${option.flag}`);
@@ -184,8 +187,8 @@ describe("the story path (prolog → last built area)", () => {
 
   // Flags a later content round will set (e.g. a3-escape-riot until Round 7 landed). Remove an entry once its
   // round lands (the next test fails as a reminder).
-  // Flags set by things still to build (remove each once it is set): Smętek's fight (the port's gate exit waits on it).
-  const awaited = new Set<string>(["a4-smetek-defeated"]);
+  // None now: Smętek's flag is set by the fight in a4-q8 (Round 7).
+  const awaited = new Set<string>([]);
 
   it("only excuses awaited flags that are still unset", () => {
     expect([...awaited].filter((flag) => progress.flags.has(flag))).toEqual([]);

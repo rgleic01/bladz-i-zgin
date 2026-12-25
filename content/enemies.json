@@ -347,7 +347,8 @@
     {
       "id": "boss-smetek",
       "name": "Smętek",
-      "_note": "Area 4 boss at the lighthouse lamp (a4-q8). Weak to light and iron (the gaff, the amber heart's Song); the storm lantern takes 2 off his defence (he shrinks from the flame), the amber amulet 2 off his attack (weakenedBy). Attack names unreviewed (Round 8); defeatLine to come.",
+      "defeatLine": {"voice": "creature", "text": "Nie szukaj swojego imienia w morzu… Morze nigdy go nie miało.", "en": "Don't look for your name in the sea… The sea never had it.", "_note": "Round 7, reviewed: false. Answers his own „Nie masz mi czego oddać” (a4-q8): the name is gone, but the sea didn't take it. Who did stays open."},
+      "_note": "Area 4 boss at the lighthouse lamp (a4-q8). Weak to light and iron (the gaff, the amber heart's Song); the storm lantern takes 2 off his defence (he shrinks from the flame), the amber amulet 2 off his attack (weakenedBy). Attack names unreviewed (Round 8).",
       "sprite": {"sheet": "Characters/Undead0.png", "frame": 0},
       "boss": true,
       "defeatFlag": "a4-smetek-defeated",

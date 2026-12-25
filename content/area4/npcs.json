@@ -5,7 +5,8 @@
     "Klaus Wendt has positions: in the tavern at (38, 6) while the player reads his log (a4-q3). Everyone else stands at one tile.",
     "The Lübeck merchant's broken Polish is in his own lines only, each flagged. Sroka has no Area 4 NPC: her quest lines use a3-sroka as the named speaker of `at` steps.",
     "Ambient lines with when join the rotation after a quest or on a flag (a4-q2/q3/q4/q7 done; a4-agnieszka-trusted / -tricked; a4-keeper-hired). The relic's Marta, widow and ghost live in relic.json.",
-    "Quay and tavern ambient lines carry pace fast where they're quick talk; officials don't."
+    "Quay and tavern ambient lines carry pace fast where they're quick talk; officials don't.",
+    "Round 7: once a4-smetek-defeated is set, the crier, the ship chandler, the old fisherman and Bartek notice the light, and lines that say it is dark drop out (when flagNot). Szczupak has left (visibleWhen); Rudy and the innkeeper each say so. The amber seller asks after Sroka (a4-sroka-sent-away) or remembers where he knows her from (a4-sroka-forgiven). Bartek stands beside his wife at wybrzeze (31, 9) while a4-q10 and a4-q11 are active (checked walkable), so the confession has the beach to itself."
   ],
   "voices": {
     "old-man": "elderly male, slow, tired (Benedykt, the hamlet's elder)",
@@ -50,6 +51,16 @@
           "text": "Słuchajcie! Na wydmach co noc chodzi straż. Kto spotka strażnika, ma powiedzieć, kim jest!",
           "en": "Hear ye! A watch walks the dunes every night. Whoever meets a watchman must say who he is!",
           "reviewed": false
+        },
+        {
+          "id": "a4-herold-amb-04",
+          "voice": "crier",
+          "text": "Słuchajcie, słuchajcie! Latarnia na cyplu znowu świeci! Kapitan portu dziękuje nowemu latarnikowi, a szyprom życzy spokojnego morza!",
+          "en": "Hear ye, hear ye! The lighthouse on the spit is shining again! The harbour master thanks the new keeper, and wishes all skippers a calm sea!",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-smetek-defeated"
+          }
         }
       ],
       "states": [
@@ -228,6 +239,14 @@
             "step": "choice"
           },
           "continueQuest": "a4-q5"
+        },
+        {
+          "when": {
+            "quest": "a4-q11",
+            "status": "active",
+            "step": "servant"
+          },
+          "continueQuest": "a4-q11"
         }
       ],
       "glossary": [
@@ -391,7 +410,13 @@
           "voice": "guard",
           "text": "Klucz do latarni mam przy sobie. I tak zostanie, dopóki nie znajdę latarnika.",
           "en": "I keep the lighthouse key on me. And so it stays, until I find a keeper.",
-          "reviewed": false
+          "reviewed": false,
+          "when": {
+            "quest": "a4-q6",
+            "status": "active",
+            "flagNot": "a4-smetek-defeated"
+          },
+          "_note": "Only until there is a keeper (Round 7)."
         },
         {
           "id": "a4-kapitan-portu-amb-03",
@@ -454,6 +479,29 @@
             "step": "back"
           },
           "continueQuest": "a4-q6"
+        },
+        {
+          "when": {
+            "quest": "a4-q8",
+            "status": "available"
+          },
+          "startQuest": "a4-q8"
+        },
+        {
+          "when": {
+            "quest": "a4-q8",
+            "status": "active",
+            "step": "key"
+          },
+          "continueQuest": "a4-q8"
+        },
+        {
+          "when": {
+            "quest": "a4-q11",
+            "status": "active",
+            "step": "captain"
+          },
+          "continueQuest": "a4-q11"
         }
       ],
       "glossary": [
@@ -500,6 +548,16 @@
           "en": "The Lübeck sailors were fighting again. I poured a bucket of water over them, and that was that.",
           "pace": "fast",
           "reviewed": false
+        },
+        {
+          "id": "a4-karczmarz-amb-04",
+          "voice": "man-gruff",
+          "text": "Szczupak wyjechał. Dokąd? Nic nie słyszałem.",
+          "en": "Szczupak's gone. Where to? I didn't hear anything.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-smetek-defeated"
+          }
         }
       ],
       "states": [
@@ -528,6 +586,7 @@
     {
       "id": "a4-szczupak",
       "name": "Szczupak",
+      "visibleWhen": { "flagNot": "a4-smetek-defeated" },
       "sprite": { "sheet": "Characters/Humanoid0.png", "frame": 21 },
       "voice": "man-gruff",
       "map": "port",
@@ -571,15 +630,29 @@
           "text": "Szczupak płaci. Ja tylko noszę.",
           "en": "Szczupak pays. I just carry.",
           "pace": "fast",
-          "reviewed": false
+          "reviewed": false,
+          "when": {
+            "flagNot": "a4-smetek-defeated"
+          }
         },
         {
           "id": "a4-rudy-amb-02",
           "voice": "man",
-          "text": "Nie patrz tak. Rudy jestem, bo rudy, a nie dlatego, że coś ukradłem.",
-          "en": "Don't look at me like that. I'm Rudy because I'm red-haired, not because I stole something.",
-          "_note": "A pun: rudy means red-haired.",
+          "text": "Nie patrz tak na mnie. Ja tu tylko piję piwo. Beczki noszą się same.",
+          "en": "Don't look at me like that. I'm just drinking my beer. The barrels carry themselves.",
+          "_note": "Round 7 fix: replaces the pun on rudy, which did not land.",
           "reviewed": false
+        },
+        {
+          "id": "a4-rudy-amb-03",
+          "voice": "man",
+          "text": "Szczupak wyjechał bez słowa. A za moje piwo miał zapłacić on.",
+          "en": "Szczupak's left without a word. And he was supposed to pay for my beer.",
+          "pace": "fast",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-smetek-defeated"
+          }
         }
       ],
       "states": []
@@ -605,7 +678,10 @@
           "voice": "man-deep",
           "text": "Przed świętym Marcinem muszę być na północy. Z latarnią czy bez.",
           "en": "I must be in the north before St Martin's. With the lighthouse or without.",
-          "reviewed": false
+          "reviewed": false,
+          "when": {
+            "flagNot": "a4-smetek-defeated"
+          }
         }
       ],
       "states": [],
@@ -654,7 +730,20 @@
           "voice": "man-gruff",
           "text": "Latarnia na cyplu nie świeci, a ludzie kupują lampy jak szaleni.",
           "en": "The light on the spit is dark, and people are buying lamps like mad.",
-          "reviewed": false
+          "reviewed": false,
+          "when": {
+            "flagNot": "a4-smetek-defeated"
+          }
+        },
+        {
+          "id": "a4-kupiec-portowy-amb-03",
+          "voice": "man-gruff",
+          "text": "Latarnia świeci i nikt już nie kupuje lamp. Chcesz dziesięć? Tanio oddam.",
+          "en": "The lighthouse is lit and nobody's buying lamps any more. Want ten? I'll let them go cheap.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-smetek-defeated"
+          }
         }
       ],
       "states": [
@@ -728,8 +817,34 @@
           "voice": "man",
           "text": "Sroka? Pewnie, że ją znam. Wszyscy ją tu znają. Tylko nikt nie pamięta skąd.",
           "en": "Sroka? Of course I know her. Everyone here knows her. Only nobody remembers where from.",
-          "_note": "A small hint for Round 7; nothing more.",
-          "reviewed": false
+          "_note": "A small hint for Round 7; nothing more. If she is forgiven, amb-04 answers it.",
+          "reviewed": false,
+          "when": {
+            "flagNot": "a4-sroka-forgiven"
+          }
+        },
+        {
+          "id": "a4-bursztyniarz-amb-03",
+          "voice": "man",
+          "text": "A gdzie Sroka? Wczoraj była z tobą. Bo była, prawda?",
+          "en": "And where's Sroka? She was with you yesterday. She was, wasn't she?",
+          "_note": "He already half forgets her.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-sroka-sent-away"
+          }
+        },
+        {
+          "id": "a4-bursztyniarz-amb-04",
+          "voice": "man",
+          "text": "O, Sroka! Już wiem, skąd cię znam! Pisałaś mi kiedyś list do matki. Piękny był.",
+          "en": "Oh, Sroka! Now I know where I know you from! You once wrote me a letter to my mother. It was beautiful.",
+          "pace": "fast",
+          "_note": "After the light he remembers. She used to write letters for money (sroka-04); after a4-q10 the player hears it differently.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-sroka-forgiven"
+          }
         }
       ],
       "states": [
@@ -852,6 +967,16 @@
           "text": "Mój bosak ma więcej lat niż ty. Żelazo nie zapomina.",
           "en": "My gaff is older than you. Iron doesn't forget.",
           "reviewed": false
+        },
+        {
+          "id": "a4-rybak-amb-03",
+          "voice": "old-man",
+          "text": "Trzydzieści lat patrzyłem na to światło. Dopiero jak zgasło, zauważyłem, że tam było.",
+          "en": "For thirty years I looked at that light. Only when it went out did I notice it was there.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-smetek-defeated"
+          }
         }
       ],
       "states": [
@@ -925,7 +1050,10 @@
           "voice": "man",
           "text": "Łódź… Mam łódź? Chyba mam łódź.",
           "en": "A boat… Have I got a boat? I think I've got a boat.",
-          "reviewed": false
+          "reviewed": false,
+          "when": {
+            "flagNot": "a4-smetek-defeated"
+          }
         },
         {
           "id": "a4-bartek-amb-02",
@@ -937,12 +1065,24 @@
         {
           "id": "a4-bartek-amb-03",
           "voice": "man",
-          "text": "Żelazo. Bursztyn. Pamiętam. Jeszcze pamiętam.",
-          "en": "Iron. Amber. I remember. I still remember.",
+          "text": "Trzymałem bursztyn w ręku. Był ciepły. Pamiętam. Jeszcze pamiętam.",
+          "en": "I held the amber in my hand. It was warm. I remember. I still remember.",
           "reviewed": false,
           "when": {
             "quest": "a4-q7",
             "status": "done"
+          },
+          "_note": "Round 7 fix: he only held it; the gaff and the amulet stay with the player."
+        },
+        {
+          "id": "a4-bartek-amb-04",
+          "voice": "man",
+          "text": "Łódź. Mam łódź. Jutro przypomnę sobie, jak się nazywa.",
+          "en": "A boat. I have a boat. Tomorrow I'll remember what it's called.",
+          "_note": "After the light: the word from a4-q11.",
+          "reviewed": false,
+          "when": {
+            "flag": "a4-smetek-defeated"
           }
         }
       ],
@@ -955,6 +1095,10 @@
           },
           "continueQuest": "a4-q7"
         }
+      ],
+      "positions": [
+        { "map": "wybrzeze", "x": 31, "y": 9, "when": { "quest": "a4-q10", "status": "active" } },
+        { "map": "wybrzeze", "x": 31, "y": 9, "when": { "quest": "a4-q11", "status": "active" } }
       ]
     },
     {
@@ -971,7 +1115,10 @@
           "voice": "woman",
           "text": "Bartek siedzi na plaży całymi dniami. Nie wiem, co robić.",
           "en": "Bartek sits on the beach all day long. I don't know what to do.",
-          "reviewed": false
+          "reviewed": false,
+          "when": {
+            "flagNot": "a4-smetek-defeated"
+          }
         },
         {
           "id": "a4-zona-bartka-amb-02",
@@ -983,13 +1130,14 @@
         {
           "id": "a4-zona-bartka-amb-03",
           "voice": "woman",
-          "text": "Dziękuję. Bartek nosi bursztyn na szyi. Wczoraj powiedział „sieć”.",
-          "en": "Thank you. Bartek wears the amber round his neck. Yesterday he said „net”.",
+          "text": "Dziękuję. Bartek cały wieczór trzymał ten bursztyn w ręku, a potem ci go oddał. I wiesz co? Rano powiedział „sieć”.",
+          "en": "Thank you. Bartek held that amber in his hand all evening, and then he gave it back to you. And do you know what? In the morning he said “net”.",
           "reviewed": false,
           "when": {
             "quest": "a4-q7",
             "status": "done"
-          }
+          },
+          "_note": "Round 7 fix: he only held it; the gaff and the amulet stay with the player."
         }
       ],
       "states": [
@@ -1007,6 +1155,14 @@
             "step": "fear"
           },
           "continueQuest": "a4-q7"
+        },
+        {
+          "when": {
+            "quest": "a4-q11",
+            "status": "active",
+            "step": "wife"
+          },
+          "continueQuest": "a4-q11"
         }
       ],
       "glossary": [

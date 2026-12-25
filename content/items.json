@@ -26,9 +26,9 @@
     { "id": "dlugi-miecz", "name": "Długi miecz", "kind": "weapon", "type": "miecz", "power": 7, "bonus": { "defence": 1 } },
     { "id": "kolczuga", "name": "Kolczuga", "kind": "armour", "bonus": { "defence": 3, "maxHp": 10, "speed": -1 } },
     { "id": "srebrna-zawieszka", "name": "Srebrny wisior", "kind": "charm", "bonus": { "attack": 1, "defence": 1, "maxHp": 6 } },
-    { "id": "harpun", "name": "Harpun", "kind": "weapon", "type": "wlocznia", "power": 9, "bonus": { "speed": 1 }, "_note": "Area 4 port shop. Name is a placeholder (unreviewed)." },
-    { "id": "kord", "name": "Kord", "kind": "weapon", "type": "miecz", "power": 9, "bonus": { "defence": 1 }, "_note": "Area 4 port shop: a short sailor's sword. Name is a placeholder (unreviewed)." },
-    { "id": "brygantyna", "name": "Brygantyna", "kind": "armour", "bonus": { "defence": 4, "maxHp": 12, "speed": -1 }, "_note": "Area 4 port shop: plates riveted inside cloth. Name is a placeholder (unreviewed)." },
+    { "id": "harpun", "name": "Harpun", "kind": "weapon", "type": "wlocznia", "power": 9, "bonus": { "speed": 1 }, "_note": "Area 4 port shop. Name confirmed (content session, Round 7)." },
+    { "id": "kord", "name": "Kord", "kind": "weapon", "type": "miecz", "power": 9, "bonus": { "defence": 1 }, "_note": "Area 4 port shop: a short sailor's sword. Name confirmed (content session, Round 7)." },
+    { "id": "brygantyna", "name": "Brygantyna", "kind": "armour", "bonus": { "defence": 4, "maxHp": 12, "speed": -1 }, "_note": "Area 4 port shop: plates riveted inside cloth. Name confirmed (content session, Round 7): brygantyna is the armour's Polish name; it is also a kind of ship, which suits a port." },
     { "id": "podkowa", "name": "Podkowa na szczęście", "kind": "charm", "bonus": { "defence": 1, "maxHp": 4 } },
 
     { "id": "ziola", "name": "Zioła lecznicze", "kind": "consumable", "heal": 15 },

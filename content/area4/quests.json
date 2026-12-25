@@ -1,13 +1,15 @@
 {
   "_notes": [
-    "Area 4 quests, part 1 (Round 6 of docs/plans/polish-brief-area4.md), maps port and wybrzeze. Story: a4-q1 Mewin (starts on walking in at the west gate) → a4-q2 Pan pisarz → a4-q3 Dziennik okrętowy (a read step aboard the cog) → a4-q4 Znak na wydmie (the tavern, the dunes at night, the silent fisherwoman) → a4-q5 Zapieczętowana umowa (a choice, the contract, the ledger; sets a4-contract-read). Side quests after a4-q1: a4-q6 Nowy latarnik (haggle a4-h-lantern; sets a4-keeper-hired) and a4-q7 Na złe noce (haggles a4-h-iron and a4-h-amber).",
+    "Area 4 quests (part 1: Round 6, part 2: Round 7 of docs/plans/polish-brief-area4.md), maps port and wybrzeze. Story: a4-q1 Mewin (starts on walking in at the west gate) → a4-q2 Pan pisarz → a4-q3 Dziennik okrętowy (a read step aboard the cog) → a4-q4 Znak na wydmie (the tavern, the dunes at night, the silent fisherwoman) → a4-q5 Zapieczętowana umowa (a choice, the contract, the ledger; sets a4-contract-read). Side quests after a4-q1: a4-q6 Nowy latarnik (haggle a4-h-lantern; sets a4-keeper-hired) and a4-q7 Na złe noce (haggles a4-h-iron and a4-h-amber).",
     "Sroka's lines: steps that are hers play at a spot (`at`) with npc a3-sroka (Area 3's Sroka NPC, hidden since she joined) as the named speaker, as Area 3's own Sroka steps did. No new Sroka NPC.",
     "Spots (all checked as walkable against the maps): the west gate (0–2, 11–12); the quay by the amber seller (25, 21); the kantor door (7, 9); the quay by the third pier (34, 22); aboard the cog at the third pier (34, 26); the tavern's corner table (39, 4); the dunes east of the village (wybrzeze 42, 12); the archive table (10, 4) and the ledger (11, 4).",
     "Fast lines (`pace: \"fast\"`): only the quay, the tavern and Sroka. The scribe, Agnieszka, the officer, the harbour master and Wendt speak at normal speed.",
     "Questions are in Polish throughout (early B2), worded a level below the lines. Every reading has 4 questions.",
     "Rewards: story 20–30 gr and 80–110 XP, side 18 gr and 70–75 XP (the side quests' haggles cost money).",
-    "Kept for Round 7: no letter turning, no forgery, no Racibor (the lord's signature is under wax); Sroka is only uneasy (she doesn't like scribes; the ledger worries her).",
-    "New flags: a4-signal-seen (a4-q4), a4-contract-read (a4-q5), a4-agnieszka-trusted / a4-agnieszka-tricked (a4-q5 choice), a4-keeper-hired (a4-q6), a4-bartek-helped (a4-q7)."
+    "Part 1 keeps back: no letter turning, no forgery, no Racibor (the lord's signature is under wax); Sroka is only uneasy (she doesn't like scribes; the ledger worries her).",
+    "New flags: a4-signal-seen (a4-q4), a4-contract-read (a4-q5), a4-agnieszka-trusted / a4-agnieszka-tricked (a4-q5 choice), a4-keeper-hired (a4-q6), a4-bartek-helped (a4-q7).",
+    "Part 2 (Round 7): a4-q8 Latarnia (the harbour master's key, the spit, the stair, the lamp with the fight, the aftermath) → a4-q9 Zamek czeka (the letter turns, by the lamp) → a4-q10 Spowiedź Sroki (choice 4, dawn on the beach) → a4-q11 Droga na południe (sets a4-act-done). Line `when` flags: a4-keeper-hired, a2-jan-voice, a4-agnieszka-trusted / -tricked, a4-sroka-forgiven. Questions never turn on a line that carries `when` (a4-q9-qc is answered by both versions of Jan's line).",
+    "New details fixed by Round 7: the thirteenth stair creaks when everyone is already at the top; Smętek calls the stranger a strange catch with nothing to give back; Jędrzej (one of the two who came back from the singing) has his name again; Bartek has the word łódź back, not the boat's name; one of Wendt's two men remembers his wife's name, the other doesn't; three ships came in that night; the list Sroka saw in the castle archive: witnesses, „starsi z wioski za lasem”, one of them Wojciech; Szczupak has left Mewin and Rudy stayed; nobody comes up from the south any more."
   ],
   "quests": [
     {
@@ -1485,6 +1487,15 @@
               "en": "You know what? I don't like this. I don't like it at all.",
               "_note": "Sroka uneasy; no hint of why (Round 7).",
               "reviewed": false
+            },
+            {
+              "id": "a4-q5-13",
+              "voice": "sroka",
+              "text": "Chodź do kapitana portu. On kantorowi nie wierzy, a my mamy mu co opowiedzieć.",
+              "en": "Come on, let's go to the harbour master. He doesn't trust the counting house, and we've got something to tell him.",
+              "pace": "fast",
+              "_note": "Round 7: points the player to a4-q8.",
+              "reviewed": false
             }
           ],
           "glossary": [
@@ -1862,9 +1873,10 @@
             {
               "id": "a4-q6-06",
               "voice": "guard",
-              "text": "Klucz dostanie pan, kiedy pan pójdzie na pierwszą noc. Tylko proszę nie iść tam samemu. I pamiętać: dwa dzbany na noc.",
-              "en": "You'll get the key when you go for your first night. Only please don't go there alone. And remember: two jugs a night.",
-              "reviewed": false
+              "text": "Klucz dostaje latarnik, kiedy idzie na noc. Proszę tylko nie chodzić tam samemu. I pamiętać: dwa dzbany na noc.",
+              "en": "The keeper gets the key when he goes for the night. Only please don't go there alone. And remember: two jugs a night.",
+              "reviewed": false,
+              "_note": "Reworded in Round 7 so it also holds if this quest is finished after the night in the tower (a4-q8)."
             }
           ]
         }
@@ -2279,6 +2291,1325 @@
       },
       "reviewed": false,
       "_note": "3 variants (the fear step: her own fear, the widow's memory, Gertruda's advice). The haggles buy bosak (a4-h-iron) and bursztynowy-amulet (a4-h-amber); the player keeps both. The brief's giver was the widow or Bartek's wife; I chose the wife (a4-q1 is enough to start it), and the widow appears through variant 1. The final step: the forgetting has reached faces."
+    },
+    {
+      "id": "a4-q8",
+      "title": "Latarnia",
+      "titleEn": "The lighthouse",
+      "giver": "a4-kapitan-portu",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "The harbour master hears about the contract, but the light comes first: before St Martin's it must burn, or ships will break on the spit. He gives his keeper the key (hiring the stranger on the spot if he hasn't taken the job). At dusk something sings from the spit. The door is locked from the inside, as the old keeper was found; they count the 123 stairs, and when everyone is at the top, the thirteenth stair creaks. The lamp goes out at the first gust; with the storm lantern, or a hand held round the flame, it catches. Smętek speaks: the sea takes what it is owed, but this stranger has nothing to give back. The fight. Afterwards a ship turns away from the rocks, and on the beach a man shouts his own name.",
+      "requires": {
+        "quests": [
+          "a4-q5"
+        ],
+        "flags": [
+          "a4-contract-read"
+        ]
+      },
+      "steps": [
+        {
+          "id": "key",
+          "kind": "talk",
+          "npc": "a4-kapitan-portu",
+          "lines": [
+            {
+              "id": "a4-q8-01",
+              "voice": "guard",
+              "text": "Umowa z zamkiem, od dwudziestu pięciu lat… To wiele tłumaczy. Kantorowi nie wierzę już wcale.",
+              "en": "A contract with the castle, for twenty-five years… That explains a lot. I don't believe the counting house at all any more.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-02",
+              "voice": "guard",
+              "text": "Ale umowy mogą poczekać, a statki nie. Jeśli latarnia nie zaświeci przed świętym Marcinem, rozbiją się na cyplu jeden po drugim.",
+              "en": "But contracts can wait, and ships can't. If the lighthouse isn't lit before St Martin's, they'll break up on the spit one after another.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-03",
+              "voice": "guard",
+              "text": "Proszę, panie latarniku, oto klucz. I proszę pamiętać: nigdy nie dolewać oliwy do gorącej lampy.",
+              "en": "Here you are, keeper: the key. And please remember: never top up a hot lamp.",
+              "when": {
+                "flag": "a4-keeper-hired"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-04",
+              "voice": "guard",
+              "text": "Nikt inny się nie zgłosił, więc od dziś to pan jest latarnikiem. Dwa grosze za noc, a oto klucz.",
+              "en": "Nobody else has come forward, so from today you're the keeper. Two grosze a night, and here's the key.",
+              "when": {
+                "flagNot": "a4-keeper-hired"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-05",
+              "voice": "guard",
+              "text": "Proszę iść o zmroku i zamknąć drzwi od środka. Stary latarnik mówił, że tak trzeba. Zawsze.",
+              "en": "Please go at dusk, and lock the door from the inside. The old keeper said it has to be done that way. Always.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "tłumaczy",
+              "base": "tłumaczyć / wytłumaczyć",
+              "english": "to explain"
+            },
+            {
+              "form": "zaświeci",
+              "base": "świecić / zaświecić",
+              "english": "to shine, light up"
+            },
+            {
+              "form": "rozbiją się",
+              "base": "rozbijać się / rozbić się",
+              "english": "to crash, be wrecked"
+            },
+            {
+              "form": "cyplu",
+              "base": "cypel",
+              "english": "spit, headland"
+            },
+            {
+              "form": "zgłosił",
+              "base": "zgłaszać się / zgłosić się",
+              "english": "to come forward"
+            },
+            {
+              "form": "dolewać",
+              "base": "dolewać / dolać",
+              "english": "to top up, pour in more"
+            },
+            {
+              "form": "od środka",
+              "base": "od środka",
+              "english": "from the inside"
+            }
+          ]
+        },
+        {
+          "id": "spit",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 40,
+            "y": 20
+          },
+          "lines": [
+            {
+              "id": "a4-q8-06",
+              "voice": "creature",
+              "text": "Chodź bliżej… Woda jest ciepła… Zostaw imię na piasku…",
+              "en": "Come closer… The water is warm… Leave your name on the sand…",
+              "_note": "The singing from the spit (bank C). Slow, half sung; not Smętek yet.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-07",
+              "voice": "sroka",
+              "text": "Słyszysz? Śpiewa. Nie słuchaj tego, słuchaj mnie. Gadaj coś, byle co!",
+              "en": "Hear that? It's singing. Don't listen to it, listen to me. Say something, anything!",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-08",
+              "voice": "sroka",
+              "text": "Rybaczka mówiła, że w tym miesiącu poszło za tym głosem trzech ludzi. Wróciło dwóch i żaden nie wiedział, jak się nazywa.",
+              "en": "The fisherwoman said three men followed that voice this month. Two came back, and neither knew what he was called.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-09",
+              "voice": "sroka",
+              "text": "Dobra, idziemy. Ty pierwszy. Ja ci pilnuję pleców.",
+              "en": "Right, let's go. You first. I'm watching your back.",
+              "pace": "fast",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "byle co",
+              "base": "byle co",
+              "english": "anything at all"
+            },
+            {
+              "form": "poszło za tym głosem",
+              "base": "iść / pójść za (+ instr.)",
+              "english": "to follow"
+            },
+            {
+              "form": "żaden",
+              "base": "żaden",
+              "english": "neither, not one"
+            },
+            {
+              "form": "pilnuję",
+              "base": "pilnować",
+              "english": "to watch over, guard"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q8-qa",
+              "lang": "pl",
+              "prompt": "Czego chce głos z cypla?",
+              "answers": [
+                "Żeby ktoś podszedł do wody i zostawił swoje imię.",
+                "Żeby ktoś wreszcie zapalił światło w latarni.",
+                "Żeby ludzie nie zbliżali się w nocy do wody.",
+                "Żeby ktoś powiedział, jak nazywa się latarnik."
+              ],
+              "explanation": "„Chodź bliżej… Zostaw imię na piasku…”",
+              "keyPhrase": "Zostaw imię na piasku"
+            },
+            {
+              "id": "a4-q8-qb",
+              "lang": "pl",
+              "prompt": "Co się stało z ludźmi, którzy poszli za głosem?",
+              "answers": [
+                "Wróciło dwóch, ale nie znali swoich imion.",
+                "Wrócili wszyscy, ale nie znaleźli swoich łodzi.",
+                "Wróciło dwóch i opowiedzieli, co widzieli.",
+                "Nie wrócił żaden z nich."
+              ],
+              "explanation": "„Wróciło dwóch i żaden nie wiedział, jak się nazywa.” Żaden here means neither of the two.",
+              "keyPhrase": "żaden nie wiedział, jak się nazywa"
+            },
+            {
+              "id": "a4-q8-qc",
+              "lang": "pl",
+              "prompt": "Dlaczego Sroka chce, żebyś coś mówił?",
+              "answers": [
+                "Żeby zagłuszyć śpiew.",
+                "Żeby ktoś w latarni was usłyszał.",
+                "Żeby się nie nudzić po drodze.",
+                "Żeby sprawdzić, czy pamiętasz swoje imię."
+              ],
+              "explanation": "She says „Nie słuchaj tego, słuchaj mnie. Gadaj coś, byle co!”: any words at all, as long as they cover the singing.",
+              "keyPhrase": "Gadaj coś, byle co"
+            }
+          ],
+          "pass": 2,
+          "_note": "The beach below the spit (40, 20), at dusk. Bank C: three followed the singing, two came back (crier-013, sequence-012)."
+        },
+        {
+          "id": "stair",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 40,
+            "y": 25
+          },
+          "lines": [
+            {
+              "id": "a4-q8-10",
+              "voice": "sroka",
+              "text": "Zamknięte. Od środka, jak kazał. Tylko że starego latarnika też znaleźli za zamkniętymi drzwiami.",
+              "en": "Locked. From the inside, like he told us. Only they found the old keeper behind a locked door too.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-11",
+              "voice": "sroka",
+              "text": "Dziesięć, jedenaście, dwanaście… Trzynasty skrzypi. Przeskocz go, stary wszystkim tak kazał.",
+              "en": "Ten, eleven, twelve… The thirteenth one creaks. Jump over it, the old man told everyone to.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-12",
+              "voice": "sroka",
+              "text": "Sto dwadzieścia dwa, sto dwadzieścia trzy. Koniec. Wszyscy na górze?",
+              "en": "A hundred and twenty-two, a hundred and twenty-three. That's it. Everyone up?",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-13",
+              "voice": "sroka",
+              "text": "Cicho. Słyszałeś? Trzynasty zaskrzypiał. A my wszyscy jesteśmy tutaj.",
+              "en": "Quiet. Did you hear that? The thirteenth one creaked. And all of us are up here.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "skrzypi",
+              "base": "skrzypieć / zaskrzypieć",
+              "english": "to creak"
+            },
+            {
+              "form": "Przeskocz",
+              "base": "przeskakiwać / przeskoczyć",
+              "english": "to jump over"
+            },
+            {
+              "form": "zaskrzypiał",
+              "base": "skrzypieć / zaskrzypieć",
+              "english": "to creak"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q8-qd",
+              "lang": "pl",
+              "prompt": "Co tak przestraszyło Srokę na górze?",
+              "answers": [
+                "Ktoś jeszcze jest na schodach.",
+                "Drzwi na dole same się otworzyły.",
+                "Lampa zgasła, zanim weszli.",
+                "Ktoś z was został na dole."
+              ],
+              "explanation": "„Trzynasty zaskrzypiał. A my wszyscy jesteśmy tutaj.” Nobody of yours is on the stairs, and the door is locked.",
+              "keyPhrase": "A my wszyscy jesteśmy tutaj"
+            },
+            {
+              "id": "a4-q8-qe",
+              "lang": "pl",
+              "prompt": "Co było dziwnego w śmierci starego latarnika?",
+              "answers": [
+                "Drzwi latarni były zamknięte od środka.",
+                "Znaleziono go daleko od latarni.",
+                "Nikt nie wiedział, gdzie jest klucz.",
+                "Drzwi latarni były szeroko otwarte."
+              ],
+              "explanation": "„Starego latarnika też znaleźli za zamkniętymi drzwiami.”",
+              "keyPhrase": "znaleźli za zamkniętymi drzwiami"
+            }
+          ],
+          "pass": 1,
+          "_note": "Just inside the door (40, 25). 123 steps, the 13th creaks (Round 6). Nobody steps on it by mistake: it creaks when they are all at the top."
+        },
+        {
+          "id": "lamp",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 40,
+            "y": 28
+          },
+          "fight": "boss-smetek",
+          "lines": [
+            {
+              "id": "a4-q8-14",
+              "voice": "sroka",
+              "text": "Pali się! No, nareszcie… Nie. Zgasła. Jeden podmuch i po lampie.",
+              "en": "It's burning! Well, finally… No. It's gone out. One gust, and that's it for the lamp.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-15",
+              "voice": "sroka",
+              "text": "Dawaj tę sztormową! O, ta się trzyma. Takiego ognia stary nie miał.",
+              "en": "Give me the storm one! There, that one's holding. The old man never had a fire like this.",
+              "pace": "fast",
+              "when": {
+                "flag": "a4-keeper-hired"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-16",
+              "voice": "sroka",
+              "text": "Jeszcze raz! Ja ją zasłonię, a ty zapalaj. No, świeć, głupia lampo!",
+              "en": "Once more! I'll shield it, you light it. Come on, shine, you stupid lamp!",
+              "pace": "fast",
+              "when": {
+                "flagNot": "a4-keeper-hired"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-17",
+              "voice": "creature",
+              "text": "Kto zapala ogień… nad moją wodą?",
+              "en": "Who lights a fire… above my water?",
+              "_note": "Smętek, slow and heavy (never fast). He is not named.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-18",
+              "voice": "creature",
+              "text": "Morze bierze, co mu się należy. Statki. Ludzi. Imiona.",
+              "en": "The sea takes what it is owed. Ships. People. Names.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-19",
+              "voice": "creature",
+              "text": "A ty? Dziwny połów. Nie masz mi czego oddać.",
+              "en": "And you? A strange catch. You have nothing to give me.",
+              "_note": "His name is missing, not taken by the sea; no explanation (the brief).",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-20",
+              "voice": "creature",
+              "text": "Zabierz to światło. Zabierz je sprzed moich oczu!",
+              "en": "Take away that light. Take it from before my eyes!",
+              "_note": "He flinches from the flame: the hint for the fight.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "podmuch",
+              "base": "podmuch",
+              "english": "gust of wind"
+            },
+            {
+              "form": "zasłonię",
+              "base": "zasłaniać / zasłonić",
+              "english": "to shield, cover"
+            },
+            {
+              "form": "co mu się należy",
+              "base": "należeć się",
+              "english": "to be owed, be due"
+            },
+            {
+              "form": "połów",
+              "base": "połów",
+              "english": "catch (of fish)"
+            },
+            {
+              "form": "sprzed moich oczu",
+              "base": "sprzed (+ gen.)",
+              "english": "from before, from in front of"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q8-qf",
+              "lang": "pl",
+              "prompt": "Co się stało z lampą za pierwszym razem?",
+              "answers": [
+                "Zapaliła się, ale zaraz zgasła.",
+                "Wcale nie chciała się zapalić.",
+                "Zapaliła się dopiero po północy.",
+                "Spadła i rozbiła się na schodach."
+              ],
+              "explanation": "„Pali się!… Nie. Zgasła. Jeden podmuch i po lampie.”",
+              "keyPhrase": "Jeden podmuch i po lampie"
+            },
+            {
+              "id": "a4-q8-qg",
+              "lang": "pl",
+              "prompt": "Dlaczego głos mówi, że jesteś dziwnym połowem?",
+              "answers": [
+                "Bo nie masz nic, co mógłby ci zabrać.",
+                "Bo przyszedłeś do latarni bez łodzi.",
+                "Bo jako jedyny nie boisz się morza.",
+                "Bo oddałeś mu imię, zanim zapytał."
+              ],
+              "explanation": "He takes ships, people and names, but „nie masz mi czego oddać”: you have nothing to give him.",
+              "keyPhrase": "Nie masz mi czego oddać"
+            },
+            {
+              "id": "a4-q8-qh",
+              "lang": "pl",
+              "prompt": "Czego ten, kto mówi, nie może znieść?",
+              "answers": [
+                "Światła lampy.",
+                "Głosu Sroki.",
+                "Śpiewu z cypla.",
+                "Zapachu oliwy."
+              ],
+              "explanation": "„Zabierz to światło. Zabierz je sprzed moich oczu!” Remember it in the fight.",
+              "keyPhrase": "Zabierz to światło"
+            }
+          ],
+          "pass": 2,
+          "_note": "The lamp at the back (40, 28). When this step closes, Claude Code starts the fight (boss-smetek, who comes up from the sea side, (42, 26)). Either way a flame is burning when he speaks: the storm lantern, or Sroka shielding the old lamp."
+        },
+        {
+          "id": "after",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 40,
+            "y": 28
+          },
+          "lines": [
+            {
+              "id": "a4-q8-21",
+              "voice": "man-deep",
+              "text": "Światło! Widzę światło na cyplu! Skręcać, szybko, tam są skały!",
+              "en": "A light! I see a light on the spit! Turn, quickly, there are rocks!",
+              "_note": "A sailor, far out on the water.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-22",
+              "voice": "man-gruff",
+              "text": "Jędrzej… Nazywam się Jędrzej! Słyszycie? Jędrzej!",
+              "en": "Jędrzej… My name is Jędrzej! Do you hear? Jędrzej!",
+              "_note": "One of the two who came back from the singing without their names, on the beach below. One name comes back, not everything.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-23",
+              "voice": "sroka",
+              "text": "Skręcił… A tu zrobiło się cieplej. Czujesz?",
+              "en": "It's turned… And it's got warmer in here. Can you feel it?",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q8-24",
+              "voice": "sroka",
+              "text": "Nie patrz tak na mnie. Raz w życiu nie mam nic do powiedzenia.",
+              "en": "Don't look at me like that. For once in my life I've got nothing to say.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "Skręcać",
+              "base": "skręcać / skręcić",
+              "english": "to turn"
+            },
+            {
+              "form": "skały",
+              "base": "skała",
+              "english": "rock"
+            },
+            {
+              "form": "Raz w życiu",
+              "base": "raz w życiu",
+              "english": "once in one's life, for once"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q8-qi",
+              "lang": "pl",
+              "prompt": "Dlaczego statek skręcił?",
+              "answers": [
+                "Bo dzięki światłu żeglarz zobaczył skały.",
+                "Bo usłyszał śpiew od strony cypla.",
+                "Bo wiatr nagle zmienił kierunek.",
+                "Bo szyper chciał wejść nocą do portu."
+              ],
+              "explanation": "„Widzę światło na cyplu! Skręcać, szybko, tam są skały!”",
+              "keyPhrase": "Widzę światło na cyplu"
+            },
+            {
+              "id": "a4-q8-qj",
+              "lang": "pl",
+              "prompt": "Dlaczego człowiek na plaży tak krzyczy?",
+              "answers": [
+                "Bo przypomniał sobie, jak się nazywa.",
+                "Bo szuka w ciemności swojego brata.",
+                "Bo ostrzega statek przed skałami.",
+                "Bo zobaczył kogoś wysokiego w wodzie."
+              ],
+              "explanation": "Two men came back from the singing without their names. „Nazywam się Jędrzej!”: he has his again.",
+              "keyPhrase": "Nazywam się Jędrzej"
+            }
+          ],
+          "pass": 1,
+          "_note": "After the fight, still at the lamp."
+        }
+      ],
+      "rewards": {
+        "money": 20,
+        "xp": 90
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "a4-q9"
+        ]
+      },
+      "reviewed": false,
+      "_note": "The approach, the fight (step lamp, fight boss-smetek) and the aftermath. a4-smetek-defeated comes from the fight. The harbour master offers it once a4-q5 is done; he offers the side quest a4-q6 first if the player hasn't started it."
+    },
+    {
+      "id": "a4-q9",
+      "title": "Zamek czeka",
+      "titleEn": "The castle is waiting",
+      "giver": "a3-sroka",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "By the lit lamp Sroka asks to read the letter the stranger keeps looking at, sees it and stops in the middle of a sentence. Held up to the light, the letter shows lines he couldn't read before: „Zamek czeka na ciebie.” Jan says (or writes on bark) that a mother doesn't write like that. Sroka says one thing: she knows the handwriting.",
+      "requires": {
+        "quests": [
+          "a4-q8"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "ask",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 40,
+            "y": 28
+          },
+          "lines": [
+            {
+              "id": "a4-q9-01",
+              "voice": "sroka",
+              "text": "Do rana i tak nigdzie nie pójdziemy. Siadaj przy lampie, ogrzej ręce.",
+              "en": "We're not going anywhere till morning anyway. Sit down by the lamp, warm your hands.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q9-02",
+              "voice": "sroka",
+              "text": "A co ty tam ciągle czytasz? List? Pokaż, ja czytam szybciej. Zobaczymy, co…",
+              "en": "And what's that you keep reading? A letter? Show me, I read faster. Let's see what…",
+              "pace": "fast",
+              "_note": "She breaks off in the middle of the sentence.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q9-03",
+              "voice": "sroka",
+              "text": "Nic. Nieważne. Czytaj sam. Ja popilnuję lampy.",
+              "en": "Nothing. Never mind. Read it yourself. I'll mind the lamp.",
+              "_note": "Normal pace, quiet.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "ogrzej",
+              "base": "ogrzewać / ogrzać",
+              "english": "to warm"
+            },
+            {
+              "form": "Nieważne",
+              "base": "nieważne",
+              "english": "never mind"
+            },
+            {
+              "form": "popilnuję",
+              "base": "pilnować / popilnować",
+              "english": "to mind, keep an eye on"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q9-qa",
+              "lang": "pl",
+              "prompt": "Co robi Sroka, kiedy widzi list z bliska?",
+              "answers": [
+                "Milknie i nagle nie chce go czytać.",
+                "Śmieje się i czyta go na głos.",
+                "Mówi, że nie umie go przeczytać.",
+                "Chowa go i nie chce oddać."
+              ],
+              "explanation": "She breaks off („Zobaczymy, co…”) and then: „Nic. Nieważne. Czytaj sam.”",
+              "keyPhrase": "Nieważne. Czytaj sam"
+            },
+            {
+              "id": "a4-q9-qb",
+              "lang": "pl",
+              "prompt": "Dlaczego na początku chciała wziąć od ciebie list?",
+              "answers": [
+                "Bo uważa, że czyta szybciej od ciebie.",
+                "Bo chciała ogrzać go przy lampie.",
+                "Bo myślała, że to list do niej.",
+                "Bo bała się, że go spalisz."
+              ],
+              "explanation": "„Pokaż, ja czytam szybciej.”",
+              "keyPhrase": "ja czytam szybciej"
+            }
+          ],
+          "pass": 1
+        },
+        {
+          "id": "letter",
+          "kind": "letter",
+          "title": "List przy świetle latarni",
+          "flag": "a4-letter-turns",
+          "narration": "Podnosisz list do lampy. Światło przechodzi przez papier i na dole pokazują się linijki, których dotąd nie umiałeś przeczytać. Ten sam atrament, to samo pismo, ale głos jest jakby inny. Może nie zrozumiesz wszystkiego. Zrozumiesz dosyć.",
+          "narrationEn": "You lift the letter to the lamp. The light goes through the paper, and at the bottom lines appear that you couldn't read until now. The same ink, the same hand, but the voice is somehow different. Perhaps you won't understand everything. You'll understand enough.",
+          "reviewed": false,
+          "_note": "The letter opens after this (l14–l15 unlock). „Może nie zrozumiesz wszystkiego”: in Area 4 l15 still waits for narodziny (Area 6), and l14 shows only once zamek and umowa are known, so step hand says the key words aloud for every player."
+        },
+        {
+          "id": "hand",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 40,
+            "y": 28
+          },
+          "lines": [
+            {
+              "id": "a4-q9-04",
+              "voice": "man",
+              "text": "„Zamek czeka… na ciebie”. To nie matka. Matka… tak nie pisze.",
+              "en": "“The castle is waiting… for you.” That's not a mother. A mother… doesn't write like that.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "_note": "Jan, freed voice, halting.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q9-05",
+              "voice": "sroka",
+              "text": "Jan napisał coś na korze. „Zamek czeka na ciebie. Matka tak nie pisze”.",
+              "en": "Jan's written something on the bark. “The castle is waiting for you. A mother doesn't write like that.”",
+              "when": {
+                "flagNot": "a2-jan-voice"
+              },
+              "_note": "Jan is mute, so Sroka has to read his bark note aloud. She wrote the letter; she reads it flatly, at normal pace.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q9-06",
+              "voice": "sroka",
+              "text": "Znam ten charakter pisma.",
+              "en": "I know that handwriting.",
+              "_note": "Quiet. Nothing more: the confession is a4-q10.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "charakter pisma",
+              "base": "charakter pisma",
+              "english": "handwriting"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q9-qc",
+              "lang": "pl",
+              "prompt": "Co Jan myśli o liście?",
+              "answers": [
+                "Że nie napisała go matka.",
+                "Że trzeba na niego odpisać.",
+                "Że matka pisała go w pośpiechu.",
+                "Że w zamku będzie bezpiecznie."
+              ],
+              "explanation": "A mother „tak nie pisze”: she doesn't write like that.",
+              "keyPhrase": "tak nie pisze"
+            },
+            {
+              "id": "a4-q9-qd",
+              "lang": "pl",
+              "prompt": "Co wynika z tego, co mówi Sroka?",
+              "answers": [
+                "Że wie, kto pisał ten list.",
+                "Że nie umie przeczytać tego pisma.",
+                "Że widziała kiedyś twoją matkę.",
+                "Że list jest bardzo stary."
+              ],
+              "explanation": "Charakter pisma is handwriting: „Znam ten charakter pisma.” She recognises the hand, and stops there.",
+              "keyPhrase": "Znam ten charakter pisma"
+            }
+          ],
+          "pass": 1
+        }
+      ],
+      "rewards": {
+        "xp": 60
+      },
+      "onComplete": {
+        "setFlags": [
+          "a4-letter-turns"
+        ],
+        "startQuests": [
+          "a4-q10"
+        ]
+      },
+      "reviewed": false,
+      "_note": "All three steps at the lamp (40, 28), the same night. No confession yet."
+    },
+    {
+      "id": "a4-q10",
+      "title": "Spowiedź Sroki",
+      "titleEn": "Sroka's confession",
+      "giver": "a3-sroka",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "Dawn on the beach. Sroka says it once: she wrote the letter. A man from the castle paid her to write like a mother looking for her son after many years; the money was for her brother in the castle mines. She never thought anyone would come. While she waited in the castle archive for her pay, she saw a list of witnesses, elders from the village beyond the forest, and remembered one name: Wojciech. The stranger forgives her, and she promises to open every door she can in the castle; or he sends her away, and she goes without a scene, with one warning.",
+      "requires": {
+        "quests": [
+          "a4-q9"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "confess",
+          "kind": "listen",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 30,
+            "y": 17
+          },
+          "lines": [
+            {
+              "id": "a4-q10-01",
+              "voice": "sroka",
+              "text": "Nie spałam. Ty też nie. Dobra, powiem to raz, więc nie przerywaj.",
+              "en": "I didn't sleep. Neither did you. Right, I'll say it once, so don't interrupt.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q10-02",
+              "voice": "sroka",
+              "text": "Ten list napisałam ja. Nie twoja matka. Ja.",
+              "en": "I wrote that letter. Not your mother. Me.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q10-03",
+              "voice": "sroka",
+              "text": "Zapłacił mi człowiek z zamku. Kazał, żebym pisała jak matka, która po latach szuka syna. Powiedział, że list pojedzie za granicę.",
+              "en": "A man from the castle paid me. He told me to write like a mother looking for her son after many years. He said the letter would go abroad.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q10-04",
+              "voice": "sroka",
+              "text": "Pieniądze były na brata, żeby go wykupić z kopalni. Wzięłam je i nawet nie zapytałam, po co im taki list.",
+              "en": "The money was for my brother, to buy him out of the mine. I took it and didn't even ask what they wanted a letter like that for.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q10-05",
+              "voice": "sroka",
+              "text": "Myślałam, że nikt nie przyjedzie. No bo kto jedzie na koniec świata przez jeden list? Ty, oczywiście.",
+              "en": "I thought nobody would come. I mean, who travels to the end of the world because of one letter? You, of course.",
+              "pace": "fast",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q10-06",
+              "voice": "sroka",
+              "text": "I jeszcze coś. Kiedy czekałam w archiwum na zapłatę, leżała tam lista świadków, starszych z wioski za lasem. Zapamiętałam jedno imię: Wojciech.",
+              "en": "And something else. While I was waiting in the archive for my pay, there was a list of witnesses lying there, elders from the village beyond the forest. I remembered one name: Wojciech.",
+              "_note": "Only the name, no „sołtys”, no explanation. „starsi z wioski za lasem” and „świadkowie” echo the guild ledger (Area 3), where the elders' names were scratched out.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "nie przerywaj",
+              "base": "przerywać / przerwać",
+              "english": "to interrupt"
+            },
+            {
+              "form": "za granicę",
+              "base": "za granicę",
+              "english": "abroad (direction)"
+            },
+            {
+              "form": "wykupić",
+              "base": "wykupywać / wykupić",
+              "english": "to buy out, ransom"
+            },
+            {
+              "form": "kopalni",
+              "base": "kopalnia",
+              "english": "mine"
+            },
+            {
+              "form": "przez jeden list",
+              "base": "przez (+ acc.)",
+              "english": "because of"
+            },
+            {
+              "form": "zapłatę",
+              "base": "zapłata",
+              "english": "payment"
+            },
+            {
+              "form": "świadków",
+              "base": "świadek",
+              "english": "witness"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q10-qa",
+              "lang": "pl",
+              "prompt": "Co Sroka miała udawać w liście?",
+              "answers": [
+                "Matkę, która szuka syna.",
+                "Siostrę, która zbiera pieniądze.",
+                "Pana, który zaprasza na zamek.",
+                "Świadka, który zna całą prawdę."
+              ],
+              "explanation": "„Kazał, żebym pisała jak matka, która po latach szuka syna.”",
+              "keyPhrase": "żebym pisała jak matka"
+            },
+            {
+              "id": "a4-q10-qb",
+              "lang": "pl",
+              "prompt": "Czego Sroka się nie spodziewała?",
+              "answers": [
+                "Że ktoś naprawdę przyjedzie.",
+                "Że zamek jej zapłaci.",
+                "Że list pojedzie za granicę.",
+                "Że brat trafi do kopalni."
+              ],
+              "explanation": "„Myślałam, że nikt nie przyjedzie.” She knew the letter was going abroad.",
+              "keyPhrase": "Myślałam, że nikt nie przyjedzie"
+            },
+            {
+              "id": "a4-q10-qc",
+              "lang": "pl",
+              "prompt": "Gdzie Sroka zobaczyła imię Wojciech?",
+              "answers": [
+                "Na liście świadków w archiwum.",
+                "W liście, który przepisywała.",
+                "W księdze kantoru w Mewinie.",
+                "Na drzwiach kopalni pod zamkiem."
+              ],
+              "explanation": "„Leżała tam lista świadków… Zapamiętałam jedno imię: Wojciech.” Na liście: on the list; list and lista are easy to mix up.",
+              "keyPhrase": "lista świadków"
+            }
+          ],
+          "pass": 2,
+          "_note": "Dawn, Bartek's stretch of sand (30, 17); Bartek himself stands by his wife (31, 9) while this quest is active (npcs.json positions). The key sentences are at normal pace."
+        },
+        {
+          "id": "choice",
+          "kind": "choice",
+          "npc": "a3-sroka",
+          "at": {
+            "map": "wybrzeze",
+            "x": 30,
+            "y": 17
+          },
+          "lines": [
+            {
+              "id": "a4-q10-07",
+              "voice": "sroka",
+              "text": "No i wiesz. Możesz krzyczeć, masz prawo. Tylko coś powiedz.",
+              "en": "So now you know. You can shout, you've got the right. Just say something.",
+              "reviewed": false
+            }
+          ],
+          "options": [
+            {
+              "id": "forgive",
+              "text": "Wybacz Sroce. Zrobiła to dla brata.",
+              "en": "Forgive Sroka. She did it for her brother.",
+              "flag": "a4-sroka-forgiven",
+              "after": [
+                {
+                  "id": "a4-q10-08",
+                  "voice": "sroka",
+                  "text": "Ja bym sobie nie wybaczyła. Wiesz o tym, prawda?",
+                  "en": "I wouldn't have forgiven myself. You know that, don't you?",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q10-09",
+                  "voice": "sroka",
+                  "text": "Posłuchaj. Znam ten zamek od kuchni aż po archiwum. Otworzę ci tam wszystkie drzwi, które da się otworzyć. Obiecuję.",
+                  "en": "Listen. I know that castle from the kitchen to the archive. I'll open every door there that can be opened. I promise.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q10-10",
+                  "voice": "sroka",
+                  "text": "A teraz chodź, zanim się rozpłaczę i wszystko popsuję.",
+                  "en": "And now come on, before I burst into tears and ruin everything.",
+                  "pace": "fast",
+                  "reviewed": false
+                }
+              ]
+            },
+            {
+              "id": "send-away",
+              "text": "Każ Sroce odejść. To przez nią tu jesteś.",
+              "en": "Tell Sroka to go. She's the reason you're here.",
+              "flag": "a4-sroka-sent-away",
+              "leaveParty": [
+                "sroka"
+              ],
+              "after": [
+                {
+                  "id": "a4-q10-11",
+                  "voice": "sroka",
+                  "text": "Wiedziałam, że tak będzie. Masz rację.",
+                  "en": "I knew it would be like this. You're right.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q10-12",
+                  "voice": "sroka",
+                  "text": "Tylko jedno: nie pokazuj tego listu nikomu z zamku. Oni od razu poznają, kto go pisał.",
+                  "en": "Just one thing: don't show that letter to anyone from the castle. They'll know at once who wrote it.",
+                  "reviewed": false
+                },
+                {
+                  "id": "a4-q10-13",
+                  "voice": "sroka",
+                  "text": "Trzymaj się, przybyszu.",
+                  "en": "Take care of yourself, stranger.",
+                  "reviewed": false
+                }
+              ]
+            }
+          ],
+          "glossary": [
+            {
+              "form": "masz prawo",
+              "base": "mieć prawo",
+              "english": "to have the right"
+            },
+            {
+              "form": "wybaczyła",
+              "base": "wybaczać / wybaczyć",
+              "english": "to forgive"
+            },
+            {
+              "form": "od kuchni",
+              "base": "od kuchni",
+              "english": "from the kitchen; also: from the inside, behind the scenes"
+            },
+            {
+              "form": "popsuję",
+              "base": "psuć / popsuć",
+              "english": "to spoil, ruin"
+            },
+            {
+              "form": "Trzymaj się",
+              "base": "trzymać się",
+              "english": "take care, hang in there"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "xp": 80
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "a4-q11"
+        ]
+      },
+      "reviewed": false,
+      "_note": "Choice 4 (WORLD_PLAN §2.6): a4-sroka-forgiven or a4-sroka-sent-away (leaveParty: sroka)."
+    },
+    {
+      "id": "a4-q11",
+      "title": "Droga na południe",
+      "titleEn": "The road south",
+      "giver": "a4-kapitan-portu",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "The morning after. In the village Bartek has one word back: „łódź”. The harbour master counts the night's ships (three in, none wrecked) and tells how one of Wendt's men ran in shouting his wife's name; the other still can't remember. Bertold sends regards, or reports a theft in which nothing is missing. Agnieszka says goodbye. By the quay's land gate the road goes south, where the mist is thicker than ever. End of the act; the gate „Próba fal” is next.",
+      "requires": {
+        "quests": [
+          "a4-q10"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "wife",
+          "kind": "talk",
+          "npc": "a4-zona-bartka",
+          "lines": [
+            {
+              "id": "a4-q11-01",
+              "voice": "woman",
+              "text": "Widziałam światło przez okno i myślałam, że mi się śni. A rano Bartek popatrzył na plażę i powiedział: „łódź”.",
+              "en": "I saw the light through the window and thought I was dreaming. And in the morning Bartek looked at the beach and said: “boat”.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-02",
+              "voice": "man",
+              "text": "Łódź. Moja łódź. Jak się nazywa, nie pamiętam. Ale to jest łódź.",
+              "en": "Boat. My boat. What it's called, I don't remember. But it's a boat.",
+              "_note": "Bartek, standing beside her while this quest is active (positions).",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-03",
+              "voice": "woman",
+              "text": "Jedno słowo w jedną noc. Na resztę poczekam. Dziękuję ci.",
+              "en": "One word in one night. I'll wait for the rest. Thank you.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "mi się śni",
+              "base": "śnić się / przyśnić się",
+              "english": "to dream (it comes to me in a dream)"
+            },
+            {
+              "form": "popatrzył",
+              "base": "patrzeć / popatrzeć",
+              "english": "to look"
+            }
+          ]
+        },
+        {
+          "id": "captain",
+          "kind": "listen",
+          "npc": "a4-kapitan-portu",
+          "lines": [
+            {
+              "id": "a4-q11-04",
+              "voice": "guard",
+              "text": "Tej nocy weszły do portu trzy statki i żaden się nie rozbił. Panie latarniku, jestem panu winien więcej niż dwa grosze.",
+              "en": "Three ships came into port last night, and not one was wrecked. Keeper, I owe you more than two grosze.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-05",
+              "voice": "guard",
+              "text": "Rano przybiegł do mnie jeden z ludzi Wendta i krzyczał imię swojej żony. Mówił, że powtarzał je całą drogę, żeby znowu go nie zgubić.",
+              "en": "This morning one of Wendt's men came running to me, shouting his wife's name. He said he'd repeated it the whole way, so as not to lose it again.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-06",
+              "voice": "guard",
+              "text": "Drugi nadal nie pamięta. Widocznie morze nie oddaje wszystkiego naraz.",
+              "en": "The other one still can't remember. It seems the sea doesn't give everything back at once.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-07",
+              "voice": "guard",
+              "text": "Aha, pisarz Bertold kazał pana pozdrowić. Mówi, że ktoś był w archiwum, ale nic nie zabrał, więc to musiał być przyjaciel.",
+              "en": "Oh, and Bertold the scribe sends you his regards. He says somebody was in the archive, but took nothing, so it must have been a friend.",
+              "when": {
+                "flag": "a4-agnieszka-trusted"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-08",
+              "voice": "guard",
+              "text": "Aha, pisarz Bertold zgłosił kradzież w archiwum. Tylko że nie umie powiedzieć, co właściwie zginęło. Dziwne, prawda?",
+              "en": "Oh, and Bertold the scribe has reported a theft in the archive. Only he can't say what's actually missing. Strange, isn't it?",
+              "when": {
+                "flag": "a4-agnieszka-tricked"
+              },
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "jestem panu winien",
+              "base": "być winien (+ dat.)",
+              "english": "to owe"
+            },
+            {
+              "form": "powtarzał",
+              "base": "powtarzać / powtórzyć",
+              "english": "to repeat"
+            },
+            {
+              "form": "zgubić",
+              "base": "gubić / zgubić",
+              "english": "to lose"
+            },
+            {
+              "form": "nadal",
+              "base": "nadal",
+              "english": "still"
+            },
+            {
+              "form": "naraz",
+              "base": "naraz",
+              "english": "all at once"
+            },
+            {
+              "form": "kazał pana pozdrowić",
+              "base": "pozdrawiać / pozdrowić",
+              "english": "to send regards, greet"
+            },
+            {
+              "form": "zgłosił",
+              "base": "zgłaszać / zgłosić",
+              "english": "to report"
+            }
+          ],
+          "questions": [
+            {
+              "id": "a4-q11-qa",
+              "lang": "pl",
+              "prompt": "Dlaczego marynarz powtarzał po drodze imię żony?",
+              "answers": [
+                "Bo bał się, że znowu je zapomni.",
+                "Bo szukał jej wśród ludzi w porcie.",
+                "Bo chciał, żeby kapitan je zapisał.",
+                "Bo tak nazywa się teraz ich statek."
+              ],
+              "explanation": "„Powtarzał je całą drogę, żeby znowu go nie zgubić.” Zgubić here: to lose a word again.",
+              "keyPhrase": "żeby znowu go nie zgubić"
+            },
+            {
+              "id": "a4-q11-qb",
+              "lang": "pl",
+              "prompt": "Co wiemy o drugim człowieku Wendta?",
+              "answers": [
+                "Że jeszcze nie odzyskał imienia żony.",
+                "Że w nocy wypłynął na północ.",
+                "Że to on zobaczył światło na cyplu.",
+                "Że nie chce wrócić do żony."
+              ],
+              "explanation": "„Drugi nadal nie pamięta.”",
+              "keyPhrase": "Drugi nadal nie pamięta"
+            },
+            {
+              "id": "a4-q11-qc",
+              "lang": "pl",
+              "prompt": "Dlaczego kapitan mówi, że jest ci winien więcej niż dwa grosze?",
+              "answers": [
+                "Bo dzięki tobie statki się nie rozbiły.",
+                "Bo zapomniał zapłacić ci za wczoraj.",
+                "Bo sam kupiłeś oliwę do lampy.",
+                "Bo znalazłeś w archiwum złodzieja."
+              ],
+              "explanation": "„Weszły do portu trzy statki i żaden się nie rozbił”: the two grosze were only the wage.",
+              "keyPhrase": "żaden się nie rozbił"
+            }
+          ],
+          "pass": 2
+        },
+        {
+          "id": "servant",
+          "kind": "talk",
+          "npc": "a4-sluzaca",
+          "lines": [
+            {
+              "id": "a4-q11-09",
+              "voice": "woman",
+              "text": "Pan już wyjeżdża? Ja dalej liczę słoje, po cichu. Tylko teraz wiem, że to nie ja się mylę.",
+              "en": "You're leaving already, sir? I'm still counting the jars, quietly. Only now I know it isn't me who's getting it wrong.",
+              "when": {
+                "flag": "a4-agnieszka-trusted"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-10",
+              "voice": "woman",
+              "text": "A, to pan. Następnym razem proszę po prostu zapytać. A chusta naprawdę jest z Lubeki.",
+              "en": "Oh, it's you, sir. Next time, please just ask. And the shawl really is from Lübeck.",
+              "when": {
+                "flag": "a4-agnieszka-tricked"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-11",
+              "voice": "woman",
+              "text": "Proszę na siebie uważać. Z południa nikt już do nas nie przychodzi.",
+              "en": "Please take care of yourself. Nobody comes to us from the south any more.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "się mylę",
+              "base": "mylić się / pomylić się",
+              "english": "to be wrong, make a mistake"
+            },
+            {
+              "form": "chusta",
+              "base": "chusta",
+              "english": "shawl"
+            }
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "talk",
+          "npc": "a4-kapitan-portu",
+          "at": {
+            "map": "port",
+            "x": 45,
+            "y": 22
+          },
+          "lines": [
+            {
+              "id": "a4-q11-12",
+              "voice": "guard",
+              "text": "Tędy idzie się na południe. Z wieży widziałem dziś tamtą stronę. Mgła jest tam gęstsza niż kiedykolwiek, jak ściana.",
+              "en": "This is the way south. I saw that side from the tower today. The mist is thicker there than it has ever been, like a wall.",
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-13",
+              "voice": "sroka",
+              "text": "Na południe, czyli z powrotem. No to chodź, zanim się rozmyślę.",
+              "en": "South. Back the way we came, then. Well, come on, before I change my mind.",
+              "pace": "fast",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "a4-q11-14",
+              "voice": "guard",
+              "text": "Ale najpierw sprawdzę, czy rozumie pan port, kiedy port się spieszy. Takie mamy prawo. Nawet dla latarnika.",
+              "en": "But first I'll check whether you understand the port when the port is in a hurry. That's our law. Even for the keeper.",
+              "_note": "Leads into the gate „Próba fal” (a4-gate).",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "gęstsza",
+              "base": "gęsty",
+              "english": "thicker, denser"
+            },
+            {
+              "form": "się rozmyślę",
+              "base": "rozmyślać się / rozmyślić się",
+              "english": "to change one's mind"
+            }
+          ],
+          "_note": "By the quay's land gate (45, 22); the harbour master is the named speaker, as he is for the gate trial."
+        }
+      ],
+      "rewards": {
+        "money": 30,
+        "xp": 100
+      },
+      "onComplete": {
+        "setFlags": [
+          "a4-act-done"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "The act ending. If Sroka was sent away she has no lines here. Szczupak's leaving is an ambient line of the innkeeper's (and Rudy's) in npcs.json."
     }
   ]
 }

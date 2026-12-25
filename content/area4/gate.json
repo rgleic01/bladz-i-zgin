@@ -7,7 +7,7 @@
     "Fast dictations: everyday words only, no names, no numbers. `accept` gives the comma-less variant where the line has a comma (in case the checker counts punctuation); never a misspelling. d03 is spoken run together („no to idziemy”) but written as standard Polish.",
     "Register: l09 (the scribe, „czy pan pozwoli”), l14 (pani → ty, mały), g02 (proszę pana). Reported speech: l10 (kazał mi powiedzieć, że…), l11 (pytał, czy…; she lied), l16 (powiedział, że…), g03 (zapytał, czy…). Aspect: l12 (płynęliśmy / dopłynęliśmy), g01 (zapalił / zapalał). Participles: l15 (zatopiona), g04 (zapieczętowane).",
     "Facts kept: two grosze a day at the quay; eight a last, five a pound of worked amber; a kopa ten, two for eighteen (bank A); eels two each; the watch changes at nine, midnight, three; the new keeper (bank C); Bartek forgetting; the jars onto the „Gertruda”; the light out after midnight.",
-    "location: Claude Code adds the exit on Mewin's south side and fills in x, y, w, h and the exit id (placeholders below). requires.flags should be [a4-smetek-defeated, a4-act-done] (the brief); it is empty for now, because nothing sets those flags yet and the story-path test fails on a gate waiting for an unset flag. Claude Code adds them with the boss fight and Round 7.",
+    "location: Claude Code adds the exit on Mewin's south side and fills in x, y, w, h and the exit id (placeholders below). requires.flags is [a4-smetek-defeated, a4-act-done] since Round 7 (the fight in a4-q8, the end of a4-q11).",
     "Rewards a little above Area 3: 60 grosze, 140 XP, two amber nuggets and a sloe liqueur (existing ids)."
   ],
   "id": "a4-gate",
@@ -25,8 +25,10 @@
     "exit": "to-powrot"
   },
   "requires": {
-    "_note": "To set once both exist: [\"a4-smetek-defeated\", \"a4-act-done\"] (Smętek's fight, Round 7's last quest). Empty until then: the story-path test walks through the last built gate. Meanwhile the port exit opens the trial only after a4-smetek-defeated (awaited in src/world/storyPath.test.ts).",
-    "flags": [],
+    "flags": [
+      "a4-smetek-defeated",
+      "a4-act-done"
+    ],
     "quests": []
   },
   "draw": {
