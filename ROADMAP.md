@@ -224,7 +224,9 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
       quests a4-q1–q7 and the coast's people; maps wybrzeze and port.
 - [x] Round 7 (PR #18, merged 2026-12-25): a4-q8–q11 (the lighthouse and Smętek's fight, the letter turns, Sroka's
       confession and choice 4, the act ending), 5 campfire talks; played through twice in the browser (both branches).
-- [ ] Round 8: review and fill-ins (attack names, the letter-step label). Then Rob's review.
+- [x] Round 8 (PR #19, merged 2026-12-25): attack names reviewed (five changed), „List (L)” confirmed, the harbour
+      master keeps to *pan* at the gate, glossary fixes; 5 lines re-voiced. Rob keeps sroka-08 and sroka-09 as written.
+- [ ] Rob's review of Area 4.
 - [ ] Powrót and Pamięć II (separate brief).
 
 Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +

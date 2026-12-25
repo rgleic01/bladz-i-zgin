@@ -257,7 +257,11 @@ Code to build, in order (each before the round that needs it):
       party, trial opens at the exit. No page errors (two unexplained 404s in run 1, gone in run 2).
 - [x] Round 8 brief written ("Round 8 in detail"): attack names, the letter label, self-review; Rob decides the PR #18
       doubts (sroka-08 „Jak się pisze matkę” and „synku”, the archive in sroka-09, the 13th stair).
-- [ ] Still open: the Powrót map (`to-powrot`).
+- [x] Round 8 merged (PR #19, 2026-12-25): attack names (Cios bosakiem, Rzut siecią, W głębinę, Śpiew topielicy,
+      Rzut głazem; the rest kept), the harbour master's gate lines in pan, a4-q6-04 in ty, glossary forms. 5 lines
+      re-voiced (2,386/2,386). Attack names checked on the battle screen (centred flash, fit easily). Rob keeps
+      sroka-08 and sroka-09 as written (the 13th stair too).
+- [ ] Next: the Powrót + Pamięć II brief (docs/plans/polish-brief-powrot.md) and its Round 1 code.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
