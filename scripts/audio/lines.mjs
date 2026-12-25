@@ -22,6 +22,14 @@ export function fastPaceFor(source) {
   return FAST_PACE[Math.min(6, Math.max(4, area || 4))];
 }
 
+/**
+ * Powrót: voices in the swallowed village come through the mist. A line marked `"muffled": true`, and every line
+ * holding an echo's gap ("___", the word the mist took), is rendered through this ffmpeg filter: the top end cut,
+ * a short cold echo. The gap itself is spoken as a pause.
+ */
+export const ECHO_GAP = "___";
+export const MUFFLE_FILTER = "lowpass=f=1900,lowpass=f=1900,aecho=0.8:0.5:70|140:0.3|0.15,volume=2.2";
+
 /** Folders under /content that hold no voiced lines. */
 const SKIP_DIRS = new Set(["maps"]);
 
@@ -40,7 +48,13 @@ function walk(value, found, source) {
   } else if (value && typeof value === "object") {
     // Placeholders ("TODO_PL") in content skeletons are not voiced.
     if (typeof value.voice === "string" && typeof value.text === "string" && value.text.trim() && !value.text.includes("TODO_PL")) {
-      found.push({ voice: value.voice, text: value.text, source, fast: value.pace === "fast" ? fastPaceFor(source) : 0 });
+      found.push({
+        voice: value.voice,
+        text: value.text,
+        source,
+        fast: value.pace === "fast" ? fastPaceFor(source) : 0,
+        muffled: value.muffled === true || value.text.includes(ECHO_GAP),
+      });
     }
     for (const [key, child] of Object.entries(value)) if (!key.startsWith("_")) walk(child, found, source);
   }
@@ -60,10 +74,12 @@ export function collectLines(contentDir) {
   const byKey = new Map();
   for (const line of found) {
     const key = lineKey(line.voice, line.text);
-    const entry = byKey.get(key) ?? { key, voice: line.voice, text: line.text, sources: [], fast: 0 };
+    const entry = byKey.get(key) ?? { key, voice: line.voice, text: line.text, sources: [], fast: 0, muffled: false };
     if (!entry.sources.includes(line.source)) entry.sources.push(line.source);
     // The game finds a recording by voice and text, so one line has one pace: the fastest any copy asks for.
     entry.fast = Math.max(entry.fast, line.fast);
+    // Likewise one sound: muffled if any copy is.
+    entry.muffled ||= line.muffled;
     byKey.set(key, entry);
   }
   return [...byKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
@@ -78,7 +94,9 @@ export function audioFileName(line, voiceSettings, spoken = line.text) {
   voiceSettings = lineSettings(line, voiceSettings);
   // What is said joins the hash only when it differs from the text, so other lines keep their files.
   const said = spoken === line.text ? [] : [spoken];
-  const hash = createHash("sha256").update(JSON.stringify([AUDIO_FORMAT, voiceSettings, line.text, ...said])).digest("hex");
+  // The muffle joins the hash only for muffled lines, so every other line keeps its file.
+  const effect = line.muffled ? [MUFFLE_FILTER] : [];
+  const hash = createHash("sha256").update(JSON.stringify([AUDIO_FORMAT, voiceSettings, line.text, ...said, ...effect])).digest("hex");
   return `${line.voice}-${hash.slice(0, 16)}.mp3`;
 }
 
@@ -88,7 +106,8 @@ export function audioFileName(line, voiceSettings, spoken = line.text) {
  * `say` may hold pause marks: [pause short], [pause], [pause long].
  */
 export function spokenText(text, rules = []) {
-  return rules.reduce((said, rule) => said.replace(new RegExp(rule.find, "gu"), rule.say), text);
+  const said = rules.reduce((line, rule) => line.replace(new RegExp(rule.find, "gu"), rule.say), text);
+  return said.replaceAll(ECHO_GAP, "[pause]");
 }
 
 /** The request input for a text: pause marks go as markup (Chirp 3 HD voices) or SSML breaks (others). */

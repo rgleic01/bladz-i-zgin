@@ -132,5 +132,6 @@ async function speakLine(text: string, { rate, voice }: SpeakOptions): Promise<v
       // A listed file can still fail to load or play; use browser speech instead.
     }
   }
-  await speakWithSynthesis(text, rate);
+  // An echo's missing word ("___", Powrót) is silence, not something to read out.
+  await speakWithSynthesis(text.replaceAll("___", "…"), rate);
 }

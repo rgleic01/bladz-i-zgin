@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bank } from "./content";
-import { drawItems, validateBank, type ListeningItem } from "./listening";
+import { drawItems, filledLine, validateBank, type ListeningItem } from "./listening";
 import { rngFor, seededRng } from "./run";
 
 const voices = new Set(["man", "woman"]);
@@ -92,6 +92,37 @@ describe("listening bank", () => {
       withCrier,
     );
     for (const [id, message] of [["a", "whole number"], ["b", "whole number"], ["c", "no options"], ["d", "needs a question"], ["e", "spoken by"], ["f", "needs a question"]]) {
+      expect(problems.some((p) => p.includes(` ${id}:`) && p.includes(message)), `${id}: ${message}`).toBe(true);
+    }
+  });
+});
+
+describe("echo items (Powrót)", () => {
+  const echoLine = { voice: "woman", text: "Zostawiłam ___ przy studni.", en: "I left ___ by the well." };
+  const echo = (over: Partial<ListeningItem>) =>
+    base({ format: "echo", lines: [echoLine], options: ["wiadro", "wiadra", "wiadrem", "wiader"], answer: "wiadro", keyPhrase: "Zostawiłam wiadro", glossary: [{ form: "wiadro", base: "wiadro", english: "bucket" }], ...over });
+
+  it("accepts one gap, and checks the glossary and key phrase against the filled line", () => {
+    expect(validateBank({ f: { items: [echo({})] } }, voices)).toEqual([]);
+    expect(filledLine(echoLine.text, echo({}))).toBe("Zostawiłam wiadro przy studni.");
+    expect(filledLine(echoLine.text, base({}))).toBe(echoLine.text);
+  });
+
+  it("flags no gap, two gaps, a gapText and a gap outside an echo", () => {
+    const problems = validateBank(
+      {
+        f: {
+          items: [
+            echo({ id: "a", lines: [{ ...echoLine, text: "Zostawiłam wiadro przy studni." }] }),
+            echo({ id: "b", lines: [echoLine, { ...echoLine, text: "A ___ zostało." }] }),
+            echo({ id: "c", gapText: "Zostawiłam ___ przy studni." }),
+            base({ id: "d", lines: [echoLine], keyPhrase: "Zostawiłam", glossary: [{ form: "studni", base: "studnia", english: "well" }] }),
+          ],
+        },
+      },
+      voices,
+    );
+    for (const [id, message] of [["a", "exactly one"], ["b", "exactly one"], ["c", "no gapText"], ["d", "only echo lines"]]) {
       expect(problems.some((p) => p.includes(` ${id}:`) && p.includes(message)), `${id}: ${message}`).toBe(true);
     }
   });
@@ -228,6 +259,19 @@ describe("notice boards", () => {
       const plan = boardPlan(7, file, area);
       expect(plan.length).toBe(Math.min(file.board.perRun, file.readings.filter((entry) => entry.where === "board").length));
       expect(plan.every((id) => file.readings.find((entry) => entry.id === id)?.area === area)).toBe(true);
+    }
+  });
+
+  it("a readings file that names a map fills only that map's board, and that board shows only it", async () => {
+    const { boardReadingsFor, readingsByArea } = await import("./content");
+    const { worldContent } = await import("../world/content");
+    for (const board of worldContent.side.noticeBoards) {
+      const file = boardReadingsFor(board.area, board.map);
+      if (!file) continue;
+      expect([undefined, board.map]).toContain(file.board.map);
+      // A board on a map no file names never shows a named file's readings.
+      const named = new Set((readingsByArea.get(board.area)?.readings ?? []).filter((entry) => !file.readings.includes(entry)).map((entry) => entry.id));
+      expect(file.readings.some((entry) => named.has(entry.id))).toBe(false);
     }
   });
 });

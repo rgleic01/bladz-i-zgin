@@ -6,14 +6,14 @@
     "labels.shrineRest is shown when the player rests at a kapliczka (heals, becomes the respawn point). Second person present, so it fits any player gender. Unsure whether 'Siły wracają.' sounds natural here.",
     "dialogue/quests: labels for the quest dialogue panel and quest notices. {placeholders} are filled in by the game. Unsure: 'Oddajesz: {item}' for handing an item over.",
     "side: speaking creatures, whisper-locked chests, the relic gauntlet and the notice board (content/area1/SIDE.md). noticeBoards: one per area, where that area's board readings are read, once its quest (if any) is done.",
-    "trial: the listening-trial panel (speaking creatures, chests, the relic). prompts are the fixed questions per format; 'padło' (impersonal) avoids a gendered 'usłyszałeś/-aś'.",
+    "trial: the listening-trial panel (speaking creatures, chests, the relic). prompts are the fixed questions per format; 'padło' (impersonal) avoids a gendered 'usłyszałeś/-aś'. prompts.echo (Powrót, Claude Code 2026-12-25, unreviewed): „Jakie słowo zabrała mgła?”.",
     "questLog: the quest log (Q). Step hints are nouns + a colon so NPC names stay in the nominative.",
     "mapAreas: which area (1–6) each Tiled map belongs to. Creatures, chests and the relic on a map draw listening items from that area's content only (content/area<N>/).",
     "player.walkSheet: 4×4 sheet of 16×16 frames under public/assets/dawnlike; rows face down, left, right, up; 4 walk frames each."
   ],
   "reviewed": true,
   "startMap": "prolog",
-  "mapAreas": { "prolog": 1, "village": 1, "forest": 1, "town-test": 1, "bagna": 2, "pamiec1": 2, "gosciniec": 3, "miasteczko": 3, "loch": 3, "wybrzeze": 4, "port": 4 },
+  "mapAreas": { "prolog": 1, "village": 1, "forest": 1, "town-test": 1, "bagna": 2, "pamiec1": 2, "gosciniec": 3, "miasteczko": 3, "loch": 3, "wybrzeze": 4, "port": 4, "powrot": 4 },
   "player": { "walkSheet": "Commissions/Rogue.png" },
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",
@@ -46,7 +46,8 @@
       { "area": 1, "map": "village", "x": 17, "y": 13, "afterQuest": "a1-q2" },
       { "area": 2, "map": "bagna", "x": 31, "y": 7, "afterQuest": "a2-q1" },
       { "area": 3, "map": "miasteczko", "x": 17, "y": 11 },
-      { "area": 4, "map": "port", "x": 25, "y": 11 }
+      { "area": 4, "map": "port", "x": 25, "y": 11 },
+      { "area": 4, "map": "powrot", "x": 17, "y": 13 }
     ],
     "boardTitle": "Tablica ogłoszeń",
     "boardEmpty": "Na tablicy nie ma nic nowego.",
@@ -73,7 +74,8 @@
       "gap": "Które słowo padło w miejscu luki?",
       "notSaid": "Czego NIE powiedziano?",
       "sequence": "Ułóż je w kolejności, w jakiej padły.",
-      "dictation": "Zapisz, co słyszysz."
+      "dictation": "Zapisz, co słyszysz.",
+      "echo": "Jakie słowo zabrała mgła?"
     },
     "promptsEn": {
       "heard": "Which of these words came up?",
@@ -81,7 +83,8 @@
       "gap": "Which word filled the gap?",
       "notSaid": "What was NOT said?",
       "sequence": "Tap them in the order they came up.",
-      "dictation": "Type what you hear. Capitals and punctuation don't count; Polish letters do."
+      "dictation": "Type what you hear. Capitals and punctuation don't count; Polish letters do.",
+      "echo": "Which word did the mist take? Listen to what is around the silence."
     },
     "undo": "Cofnij",
     "check": "Sprawdź",

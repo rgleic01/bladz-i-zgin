@@ -8,9 +8,11 @@
 //   npm run audio -- --voice creature  only lines in that voice (combine with --limit)
 //   npm run audio -- --list-voices     list Google's pl-PL voices
 //   npm run audio -- --sample "Tekst"  render one text in every game voice to audio-samples/
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { audioFileName, AUDIO_FORMAT, collectLines, lineSettings, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, AUDIO_FORMAT, collectLines, lineSettings, MUFFLE_FILTER, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const outDir = join(root, "public", "audio");
@@ -71,6 +73,20 @@ async function synthesize(text, settings, languageCode) {
   return Buffer.from(audioContent, "base64");
 }
 
+/** A muffled line (Powrót): the rendered MP3 through MUFFLE_FILTER (needs ffmpeg on PATH). */
+function muffle(mp3, name) {
+  const input = join(tmpdir(), `bladz-${process.pid}-${name}`);
+  const output = `${input}.out.mp3`;
+  writeFileSync(input, mp3);
+  try {
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", input, "-af", MUFFLE_FILTER, "-codec:a", "libmp3lame", "-q:a", "4", output]);
+    return readFileSync(output);
+  } finally {
+    rmSync(input, { force: true });
+    rmSync(output, { force: true });
+  }
+}
+
 /** Runs tasks with at most `limit` in flight. */
 async function pool(items, limit, task) {
   let next = 0;
@@ -123,7 +139,8 @@ async function main() {
 
   let done = 0;
   await pool(toMake, CONCURRENCY, async (line) => {
-    writeFileSync(join(outDir, line.file), await synthesize(line.spoken, lineSettings(line, config.voices[line.voice]), config.languageCode));
+    const mp3 = await synthesize(line.spoken, lineSettings(line, config.voices[line.voice]), config.languageCode);
+    writeFileSync(join(outDir, line.file), line.muffled ? muffle(mp3, line.file) : mp3);
     done += 1;
     if (done % 25 === 0 || done === toMake.length) console.log(`  ${done}/${toMake.length}`);
   });

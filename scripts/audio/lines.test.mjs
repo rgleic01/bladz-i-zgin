@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { audioFileName, collectLines, FAST_PACE, fastPaceFor, lineSettings, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, collectLines, FAST_PACE, fastPaceFor, lineSettings, MUFFLE_FILTER, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const lines = collectLines(join(root, "content"));
@@ -23,6 +23,17 @@ describe("voiced lines", () => {
   it("uses only voices that content/voices.json defines", () => {
     const unknown = [...new Set(lines.map((line) => line.voice))].filter((voice) => !voices[voice]);
     expect(unknown).toEqual([]);
+  });
+
+  it("speaks an echo's gap as a pause and muffles the line under its own file name (Powrót)", () => {
+    expect(spokenText("Zostawiłam ___ przy studni.")).toBe("Zostawiłam [pause] przy studni.");
+    const settings = { name: "pl-PL-Chirp3-HD-Aoede" };
+    const line = { voice: "woman", text: "Zostawiłam wiadro przy studni." };
+    expect(audioFileName({ ...line, muffled: true }, settings)).not.toBe(audioFileName(line, settings));
+    expect(audioFileName({ ...line, muffled: false }, settings)).toBe(audioFileName(line, settings));
+    expect(MUFFLE_FILTER).toMatch(/lowpass/);
+    // Any line with a gap in content is collected as muffled.
+    for (const found of lines.filter((entry) => entry.text.includes("___"))) expect(found.muffled, found.text).toBe(true);
   });
 
   it("renders a fast line quicker, under its own file name, and leaves other lines alone", () => {

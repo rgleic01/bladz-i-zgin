@@ -7,7 +7,7 @@ import { shuffleWith, type Rng } from "./run";
  * the relic gauntlet and Weles's trial in Nawia.
  */
 
-export const LISTENING_FORMATS = ["gist", "detail", "heard", "response", "gap", "notSaid", "who", "tone", "sequence", "dictation", "crier", "number"] as const;
+export const LISTENING_FORMATS = ["gist", "detail", "heard", "response", "gap", "notSaid", "who", "tone", "sequence", "dictation", "crier", "number", "echo"] as const;
 export type ListeningFormat = (typeof LISTENING_FORMATS)[number];
 
 /** Formats whose question is written per item (in English, so it tests listening, not reading). */
@@ -17,7 +17,14 @@ export const TYPED_FORMATS: ReadonlySet<ListeningFormat> = new Set(["dictation",
 /** The town crier's voice (Area 3): his items play over crowd noise. */
 export const CRIER_VOICE = "crier";
 /** Formats whose options are Polish words or sentences. */
-export const POLISH_OPTIONS: ReadonlySet<ListeningFormat> = new Set(["heard", "response", "gap"]);
+export const POLISH_OPTIONS: ReadonlySet<ListeningFormat> = new Set(["heard", "response", "gap", "echo"]);
+/** echo (Powrót): the word the mist took. One line holds it as this mark; the recording has a pause there. */
+export const ECHO_GAP = "___";
+
+/** A line as it reads once the word is back: the echo's gap filled with the answer. */
+export function filledLine(text: string, item: Pick<ListeningItem, "format" | "answer">): string {
+  return item.format === "echo" && typeof item.answer === "string" ? text.replace(ECHO_GAP, item.answer) : text;
+}
 
 export type BankLine = { voice: string; text: string; en: string };
 
@@ -90,7 +97,8 @@ export function validateBank(files: Record<string, BankFile>, voices: ReadonlySe
         if (!voices.has(line.voice)) fail(`unknown voice "${line.voice}"`);
         if (!line.text || !line.en) fail("a line needs text and en");
       }
-      const allText = (item.lines ?? []).map((line) => line.text).join(" ");
+      // An echo's glossary and key phrase may hold the missing word: check them against the filled line.
+      const allText = (item.lines ?? []).map((line) => filledLine(line.text, item)).join(" ");
       if (NEEDS_QUESTION.has(item.format) && !item.question) fail(`format ${item.format} needs a question`);
       if (!item.explanation) fail("missing explanation");
       if (![1, 2, 3].includes(item.difficulty)) fail("difficulty must be 1, 2 or 3");
@@ -132,6 +140,14 @@ export function validateBank(files: Record<string, BankFile>, voices: ReadonlySe
         for (const option of options) {
           if (option !== item.answer && includesPhrase(allText, option)) fail(`heard: wrong option "${option}" is also in the lines`);
         }
+      }
+      if (item.format === "echo") {
+        const gaps = (item.lines ?? []).reduce((sum, line) => sum + line.text.split(ECHO_GAP).length - 1, 0);
+        if (gaps !== 1) fail(`echo needs exactly one "${ECHO_GAP}" in its lines (found ${gaps})`);
+        if (item.gapText !== undefined) fail("echo has no gapText (the gap is in the line itself)");
+        if (typeof item.answer === "string" && /\s{2,}|^\s|\s$/.test(item.answer)) fail("echo: answer has stray spaces");
+      } else if ((item.lines ?? []).some((line) => line.text.includes(ECHO_GAP))) {
+        fail(`only echo lines may hold "${ECHO_GAP}"`);
       }
       if (item.format === "gap") {
         if (!item.gapText || item.gapText.split("___").length !== 2) fail('gap needs gapText with exactly one "___"');

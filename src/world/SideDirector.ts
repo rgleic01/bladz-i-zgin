@@ -9,7 +9,7 @@ import type { TrialData } from "../scenes/TrialScene";
 import type { HaggleData } from "../scenes/HaggleScene";
 import { buyBack, soldItems } from "../progression/confiscation";
 import { pickHaggle, type Haggle } from "../side/haggle";
-import { bank, buybackHaggles, chestsByArea, creatures, duelHaggles, readingById, readingsByArea, relicByArea, type BoardReading, type ChestsFile, type Creature, type LootEntry, type RelicFile } from "../side/content";
+import { bank, buybackHaggles, chestsByArea, creatures, duelHaggles, readingById, boardReadingsFor, relicByArea, type BoardReading, type ChestsFile, type Creature, type LootEntry, type RelicFile } from "../side/content";
 import { boardPlan, chestLoot, creatureSlots, sideFlags } from "../side/plan";
 import { grantRewards, rewardList, type Granted } from "../side/rewards";
 import { runSeed } from "../side/run";
@@ -400,7 +400,7 @@ export class SideDirector {
     const board = worldContent.side.noticeBoards.find(
       (candidate) => candidate.map === this.mapKey && Math.max(Math.abs(tileX - candidate.x), Math.abs(tileY - candidate.y)) <= 1,
     );
-    const readings = board && readingsByArea.get(board.area);
+    const readings = board && boardReadingsFor(board.area, this.mapKey);
     if (!board || !readings) return false;
     const after = board.afterQuest ? questById.get(board.afterQuest) : undefined;
     if (after && questStatus(gameStore.state, after) !== "done") return false;

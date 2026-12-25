@@ -19,8 +19,8 @@ export type WorldContent = {
     "begin" | "listening" | "replay" | "slow" | "showText" | "hideText" | "undo" | "check" | "numberInput" | "typed" | "foe" | "hearts" | "correct" | "wrong" | "rightOrder" | "rightAnswer" | "next" | "won" | "lost" | "reward" | "retry" | "leave",
     string
   > & {
-    prompts: Record<"heard" | "response" | "gap" | "notSaid" | "sequence" | "dictation", string>;
-    promptsEn: Record<"heard" | "response" | "gap" | "notSaid" | "sequence" | "dictation", string>;
+    prompts: Record<"heard" | "response" | "gap" | "notSaid" | "sequence" | "dictation" | "echo", string>;
+    promptsEn: Record<"heard" | "response" | "gap" | "notSaid" | "sequence" | "dictation" | "echo", string>;
     /** Buttons that type the Polish letters (dictation). */
     letters: string[];
   };

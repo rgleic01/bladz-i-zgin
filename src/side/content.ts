@@ -93,7 +93,12 @@ export type BoardReading = {
   /** The area whose content folder holds it (content/area<N>/readings.json); stamped on load. */
   area?: number;
 };
-export type ReadingsFile = { board: { perRun: number }; readings: BoardReading[] };
+/**
+ * One readings.json. `board.map` (Powrót): this file fills the notice board on that map only, and that board shows
+ * nothing else; a file without it fills its area's other boards. Several folders can share an area (area4,
+ * area4-powrot).
+ */
+export type ReadingsFile = { board: { perRun: number; map?: string }; readings: BoardReading[] };
 
 const bankFiles = import.meta.glob<BankFile>("../../content/area*/listening/*.json", { eager: true, import: "default" });
 const chestFiles = import.meta.glob<ChestsFile>("../../content/area*/chests.json", { eager: true, import: "default" });
@@ -253,16 +258,25 @@ export const relicByArea = new Map<number, RelicFile>(
 /** Area 1's chests and relic (tests and older callers). */
 export const chests = chestsByArea.get(1)!;
 export const relic = relicByArea.get(1)!;
-/** Each area's readings file (content/area<N>/readings.json); every reading carries its area. */
+/** Every readings file by area (content/area<N>…/readings.json); every reading carries its area. */
+const readingFilesByArea = new Map<number, ReadingsFile[]>();
+for (const [path, file] of Object.entries(readingFiles).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+  const area = areaOfPath(path);
+  for (const entry of file.readings ?? []) entry.area = area;
+  readingFilesByArea.set(area, [...(readingFilesByArea.get(area) ?? []), file]);
+}
+/** Each area's readings, its files merged (the board's perRun from the file without a `board.map`). */
 export const readingsByArea = new Map<number, ReadingsFile>(
-  Object.entries(readingFiles)
-    .map(([path, file]) => {
-      const area = areaOfPath(path);
-      for (const entry of file.readings ?? []) entry.area = area;
-      return [area, file] as const;
-    })
-    .sort(([a], [b]) => a - b),
+  [...readingFilesByArea.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([area, files]) => [area, { board: (files.find((file) => !file.board?.map) ?? files[0]).board, readings: files.flatMap((file) => file.readings ?? []) }]),
 );
+
+/** The readings a notice board on this map draws from: the file that names the map, else the area's unnamed one. */
+export function boardReadingsFor(area: number, mapKey: string): ReadingsFile | undefined {
+  const files = readingFilesByArea.get(area) ?? [];
+  return files.find((file) => file.board?.map === mapKey) ?? files.find((file) => !file.board?.map);
+}
 /** Every area's readings together (the school, chest loot, validation). */
 export const boardReadings: ReadingsFile = {
   board: readingsByArea.get(1)?.board ?? { perRun: 4 },

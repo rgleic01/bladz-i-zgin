@@ -4,7 +4,7 @@ import { burnCandle, playbackLabels, revealCost, showTextLabel, SLOW_RATE } from
 import { NoPolishVoiceError, speak, stopSpeaking } from "../audio/speech";
 import { bank } from "../side/content";
 import type { BankLine, DrawRule, ListeningItem } from "../side/listening";
-import { CRIER_VOICE, normalise, TYPED_FORMATS } from "../side/listening";
+import { CRIER_VOICE, filledLine, normalise, TYPED_FORMATS } from "../side/listening";
 import { startCrowd } from "../audio/sfx";
 import { shuffleWith } from "../side/run";
 import { answerTrial, currentItem, startTrial, trialOutcome, type Trial } from "../side/trial";
@@ -387,7 +387,7 @@ export class TrialScene extends DomPanelScene<TrialData> {
     const transcript = el("div", "trial-transcript");
     for (const line of item.lines) {
       const p = el("p", "quest-line");
-      p.append(highlight(line.text, item.keyPhrase));
+      p.append(highlight(filledLine(line.text, item), item.keyPhrase));
       if (line.en) p.append(el("span", "help-en", line.en));
       transcript.append(p);
     }
