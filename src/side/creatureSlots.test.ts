@@ -61,6 +61,7 @@ describe("areas", () => {
   it("reads the area from the content folder", () => {
     expect(areaOfPath("../../content/area1/listening/a.json")).toBe(1);
     expect(areaOfPath("/x/content/area12/creatures.json")).toBe(12);
+    expect(areaOfPath("../../content/area4-powrot/listening/echoes.json")).toBe(4);
     expect(() => areaOfPath("content/maps/village.tmj")).toThrow();
   });
 
