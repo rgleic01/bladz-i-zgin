@@ -272,6 +272,95 @@
       ],
       "xp": 5, "gold": [0, 0],
       "loot": []
+    },
+    {
+      "id": "morski-upior",
+      "name": "Morski upiór",
+      "_note": "Area 4 (Claude Code, 2026-12-25): a drowned sailor on the night shore. Names are Claude's Polish, unreviewed (Round 8).",
+      "sprite": {"sheet": "Characters/Undead0.png", "frame": 0},
+      "hp": 260, "attack": 20, "defence": 5, "speed": 9, "shield": 4,
+      "weaknesses": ["swiatlo", "srebro", "zelazo"],
+      "attacks": [
+        {"name": "Lodowaty uścisk", "type": "chlod", "power": 9, "weight": 3},
+        {"name": "Słona fala", "type": "woda", "power": 12, "weight": 1}
+      ],
+      "xp": 34, "gold": [10, 18],
+      "loot": [{"item": "rybia-luska", "chance": 0.5}, {"item": "ziola", "chance": 0.3}]
+    },
+    {
+      "id": "przemytnik",
+      "name": "Przemytnik",
+      "_note": "Area 4: Wendt's quiet men work in pairs on the dunes. Names unreviewed (Round 8).",
+      "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 56},
+      "companions": ["przemytnik-2"],
+      "hp": 135, "attack": 15, "defence": 4, "speed": 11, "shield": 3,
+      "weaknesses": ["miecz", "luk", "ogien"],
+      "attacks": [
+        {"name": "Hak", "type": "ostrze", "power": 9, "weight": 3},
+        {"name": "Rzut sieci", "type": "cios", "power": 11, "weight": 1}
+      ],
+      "xp": 28, "gold": [14, 26],
+      "loot": [{"item": "bursztyn", "chance": 0.3}, {"item": "wedzony-wegorz", "chance": 0.4}]
+    },
+    {
+      "id": "przemytnik-2",
+      "name": "Przemytnik",
+      "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 56},
+      "hp": 135, "attack": 15, "defence": 4, "speed": 11, "shield": 3,
+      "weaknesses": ["miecz", "luk", "ogien"],
+      "attacks": [
+        {"name": "Hak", "type": "ostrze", "power": 9, "weight": 3},
+        {"name": "Rzut sieci", "type": "cios", "power": 11, "weight": 1}
+      ],
+      "xp": 28, "gold": [14, 26],
+      "loot": [{"item": "wedzony-wegorz", "chance": 0.4}]
+    },
+    {
+      "id": "stolem",
+      "name": "Stolem",
+      "_note": "Area 4 elite: a giant of Kashubian lore who throws stones from the dunes. Slow, hits hard, a long shield. Names unreviewed (Round 8).",
+      "sprite": {"sheet": "Characters/Humanoid0.png", "frame": 56},
+      "hp": 360, "attack": 18, "defence": 6, "speed": 5, "shield": 6,
+      "weaknesses": ["zelazo", "wlocznia", "ogien"],
+      "attacks": [
+        {"name": "Głaz", "type": "cios", "power": 14, "weight": 2},
+        {"name": "Tupnięcie", "type": "cios", "power": 10, "weight": 3},
+        {"name": "Ryk", "type": "strach", "power": 8, "weight": 1}
+      ],
+      "xp": 90, "gold": [30, 50],
+      "loot": [{"item": "bursztyn", "chance": 1}, {"item": "nalewka", "chance": 0.3}]
+    },
+    {
+      "id": "topielica-morska",
+      "name": "Topielica morska",
+      "_note": "Area 4: the marsh's topielica come back from the sea, stronger. Names unreviewed (Round 8).",
+      "sprite": {"sheet": "Characters/Undead0.png", "frame": 0},
+      "hp": 270, "attack": 21, "defence": 4, "speed": 11, "shield": 4,
+      "weaknesses": ["srebro", "swiatlo", "luk"],
+      "attacks": [
+        {"name": "Wciąga w toń", "type": "woda", "power": 10, "weight": 3},
+        {"name": "Pieśń z wody", "type": "strach", "power": 12, "weight": 1}
+      ],
+      "xp": 32, "gold": [10, 16],
+      "loot": [{"item": "rybia-luska", "chance": 0.5}, {"item": "bursztyn", "chance": 0.2}]
+    },
+    {
+      "id": "boss-smetek",
+      "name": "Smętek",
+      "_note": "Area 4 boss at the lighthouse lamp (a4-q8). Weak to light and iron (the gaff, the amber heart's Song); the storm lantern takes 2 off his defence (he shrinks from the flame), the amber amulet 2 off his attack (weakenedBy). Attack names unreviewed (Round 8); defeatLine to come.",
+      "sprite": {"sheet": "Characters/Undead0.png", "frame": 0},
+      "boss": true,
+      "defeatFlag": "a4-smetek-defeated",
+      "hp": 240, "attack": 12, "defence": 6, "speed": 10, "shield": 6, "actionsPerRound": 3,
+      "weaknesses": ["swiatlo", "zelazo"],
+      "weakenedBy": [{"item": "latarnia-sztormowa", "defence": -2}, {"item": "bursztynowy-amulet", "attack": -2}],
+      "attacks": [
+        {"name": "Zimna toń", "type": "woda", "power": 9, "weight": 3},
+        {"name": "Szept imion", "type": "strach", "power": 11, "weight": 2},
+        {"name": "Fala sztormowa", "type": "woda", "power": 14, "weight": 1}
+      ],
+      "xp": 300, "gold": [110, 160],
+      "loot": [{"item": "bursztyn", "chance": 1}, {"item": "rybia-luska", "chance": 1}]
     }
   ]
 }

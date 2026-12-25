@@ -338,7 +338,8 @@ const partySmartSong: Strategy = (battle, tried, weapons) => {
   return partySmart(battle, tried, weapons);
 };
 
-const partySmart: Strategy = (battle, tried) => {
+/** Smart play: known weaknesses first, else try new types. `exploreWhenStuck`: also keep trying when no known weakness can be used. */
+const smartWith = (exploreWhenStuck: boolean): Strategy => (battle, tried) => {
   const low = battle.party.find((member) => !member.out && member.hp < member.maxHp * 0.35);
   if (low && battle.itemCount("ziola") > 0) return { kind: "item", itemId: "ziola", target: low.id };
   const target = battle.enemies.findIndex((enemy) => enemy.alive);
@@ -357,7 +358,7 @@ const partySmart: Strategy = (battle, tried) => {
     const action = use(type);
     if (action) return action;
   }
-  if (known.length === 0) {
+  if (known.length === 0 || (exploreWhenStuck && !known.some((type) => use(type)))) {
     for (const type of ["luk", "topor", "ogien", "zelazo", "srebro", "swiatlo"]) {
       if (triedTypes.has(type)) continue;
       const action = use(type);
@@ -368,6 +369,14 @@ const partySmart: Strategy = (battle, tried) => {
     }
   }
   return { kind: "attack", weaponId: battle.weapons[0].id, target };
+};
+const partySmart = smartWith(false);
+/** Area 4 on: a player who keeps looking after the amber heart's Light reveals a weakness he has no weapon for. */
+const partyThorough = smartWith(true);
+const partyThoroughSong: Strategy = (battle, tried, weapons) => {
+  const song = battle.songs.find(({ usable }) => usable);
+  if (song) return { kind: "song", songId: song.def.id };
+  return partyThorough(battle, tried, weapons);
 };
 
 describe("party battles (Jan)", () => {
@@ -542,5 +551,81 @@ describe("Area 3 balance (hero + Jan; Sroka from the jail on)", () => {
     expect(wilkolak["L7 shop + bell"]).toBeLessThanOrEqual(0.85);
     expect(wilkolak["L7 A3 shop"]).toBeGreaterThan(wilkolak["L7 shop"]);
     expect(wilkolak["L7 A3 shop"]).toBeLessThanOrEqual(0.85);
+  });
+});
+
+describe("Area 4 balance (hero + Jan + Sroka)", () => {
+  const trio = ["jan", "sroka"];
+  /** Arriving from Area 3 with its kit; the port shop adds the kord and the brygantyna. */
+  const a3kit = area3ShopGearAt;
+  const a4kit =
+    (levelIndex: number): Character =>
+    (store) => {
+      area3ShopGearAt(levelIndex)(store);
+      store.update((state) => {
+        state.player.gold = 1000;
+      });
+      for (const id of ["kord", "brygantyna"]) expect(buy(store, "a4-kupiec-portowy", id).ok).toBe(true);
+      equip(store, "kord");
+      equip(store, "brygantyna");
+      store.update((state) => {
+        state.player.hp = 1000;
+      });
+    };
+  /** Extra things held: the storm lantern (a4-q6), the gaff and amulet (a4-q7, equipped), the amber heart (relic). */
+  const holding =
+    (character: Character, items: string[], wear: string[] = []): Character =>
+    (store) => {
+      character(store);
+      store.update((state) => {
+        for (const id of [...items, ...wear]) state.inventory[id] = (state.inventory[id] ?? 0) + 1;
+      });
+      for (const id of wear) equip(store, id);
+      store.update((state) => {
+        state.player.hp = 1000;
+      });
+    };
+  const ordinary = ["morski-upior", "przemytnik", "topielica-morska"];
+  const rate = (enemyId: string, character: Character) => ({
+    naive: winRate(enemyId, partyNaive, character, undefined, trio),
+    smart: winRate(enemyId, partyThorough, character, undefined, trio),
+    smartAlone: winRate(enemyId, partyThorough, character),
+  });
+  const rates = Object.fromEntries([...ordinary, "stolem"].map((id) => [id, rate(id, a3kit(7))]));
+  const smetek = {
+    "L8 A3 kit": winRate("boss-smetek", partyThorough, a3kit(7), undefined, trio),
+    "L9 A4 kit": winRate("boss-smetek", partyThorough, a4kit(8), undefined, trio),
+    "L9 A4 kit + lantern": winRate("boss-smetek", partyThorough, holding(a4kit(8), ["latarnia-sztormowa"]), undefined, trio),
+    "L9 A4 kit + amulet": winRate("boss-smetek", partyThorough, holding(a4kit(8), [], ["bursztynowy-amulet"]), undefined, trio),
+    "L9 A4 kit + gaff": winRate("boss-smetek", partyThorough, holding(a4kit(8), [], ["bosak"]), undefined, trio),
+    "L9 A4 kit + heart": winRate("boss-smetek", partyThoroughSong, holding(a4kit(8), ["bursztynowe-serce"]), undefined, trio),
+    "L9 everything": winRate("boss-smetek", partyThoroughSong, holding(a4kit(8), ["latarnia-sztormowa", "bursztynowe-serce"], ["bursztynowy-amulet", "bosak"]), undefined, trio),
+    "L9 A4 kit, alone": winRate("boss-smetek", partyThorough, a4kit(8)),
+  };
+
+  it("prints the current win rates", () => {
+    console.table(rates);
+    console.table(Object.fromEntries(Object.entries(smetek).map(([k, v]) => [`smętek ${k}`, v])));
+  });
+
+  it("coast fights are won by a party that uses weaknesses, and punish just attacking", () => {
+    // Measured 2026-12-25 (L8, Area 3 kit, trio; naive / smart): morski upiór 0.66/1, przemytnicy 0.59/1,
+    // topielica morska 0.47/1, Stolem (elite) 0.03/1.
+    for (const [id, r] of Object.entries(rates)) expect(r.smart, id).toBeGreaterThanOrEqual(0.9);
+    for (const id of ordinary) expect(rates[id].naive, id).toBeLessThanOrEqual(0.75);
+    expect(rates.stolem.naive).toBeLessThanOrEqual(0.2);
+  });
+
+  it("Smętek is a real fight for the trio at level 9, and every optional coast item helps", () => {
+    // Measured 2026-12-25 (240 HP, attack 12, 3 actions, shield 6): A4 kit 0.32; + lantern 0.68, + amulet 0.70,
+    // + gaff 0.58, + amber heart 0.51; everything 1; L8 Area 3 kit 0.02; alone 0.
+    expect(smetek["L9 A4 kit"]).toBeGreaterThanOrEqual(0.2);
+    expect(smetek["L9 A4 kit"]).toBeLessThanOrEqual(0.45);
+    for (const key of ["L9 A4 kit + lantern", "L9 A4 kit + amulet", "L9 A4 kit + gaff", "L9 A4 kit + heart"] as const) {
+      expect(smetek[key], key).toBeGreaterThan(smetek["L9 A4 kit"]);
+      expect(smetek[key], key).toBeLessThanOrEqual(0.85);
+    }
+    expect(smetek["L8 A3 kit"]).toBeLessThanOrEqual(0.1);
+    expect(smetek["L9 A4 kit, alone"]).toBeLessThanOrEqual(0.05);
   });
 });

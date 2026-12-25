@@ -22,6 +22,8 @@ export type EnemyContent = EnemyDef & {
    * "attack" counts the main weapon's power. E.g. { "hp": { "attack": 4 } }. See mirrorPlayer().
    */
   mirror?: Partial<Record<MirrorStat, Partial<Record<MirrorStat, number>>>>;
+  /** Held items that weaken it (Smętek: the storm lantern takes from his shield, amber from his attack). Never below 0 (shield) or 1. */
+  weakenedBy?: Array<{ item: string; shield?: number; attack?: number; defence?: number }>;
 };
 
 /** Enemy stat on the left of a mirror rule, player stat on the right (maxHp ↔ hp). */
@@ -169,6 +171,7 @@ function validate(): void {
     for (const type of enemy.weaknesses) if (!damageTypeById.has(type)) fail(`enemy ${enemy.id} has unknown weakness ${type}`);
     for (const drop of enemy.loot) if (!itemById.has(drop.item)) fail(`enemy ${enemy.id} drops unknown item ${drop.item}`);
     for (const id of enemy.companions ?? []) if (!enemyById.has(id)) fail(`enemy ${enemy.id} has unknown companion ${id}`);
+    for (const rule of enemy.weakenedBy ?? []) if (!itemById.has(rule.item)) fail(`enemy ${enemy.id} is weakened by unknown item ${rule.item}`);
     for (const [stat, sources] of Object.entries(enemy.mirror ?? {})) {
       if (!MIRROR_STATS.includes(stat as MirrorStat)) fail(`enemy ${enemy.id} mirrors unknown stat ${stat}`);
       for (const [from, factor] of Object.entries(sources ?? {})) {

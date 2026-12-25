@@ -51,7 +51,7 @@
       "id": "swiatlo-pamieci",
       "relic": "bursztynowe-serce",
       "name": "Światło pamięci",
-      "light": 6,
+      "light": 10,
       "_note": "The Bursztynowe serce's Song power (WORLD_PLAN 5.6): once per battle a burst of Light (power 6 + the hero's attack) strikes every enemy, so a Light weakness (Smętek: light, iron, amber) counts on each and chips its shield. Name from the verse („pamięć światło w nas zapala”); Claude's Polish, unreviewed. Tune the power against Smętek once he exists."
     }
   ],

@@ -21,7 +21,7 @@ const newStore = () => new GameStore(new MemoryStorage(), () => 1);
 describe("battle content", () => {
   it("has enemies and a boss for each built area, all with sprites and weaknesses", () => {
     const enemies = [...enemyById.values()];
-    expect(enemies.filter((enemy) => enemy.boss).map((enemy) => enemy.id)).toEqual(["boss-wodnik", "boss-wilkolak", "boss-leszy"]);
+    expect(enemies.filter((enemy) => enemy.boss).map((enemy) => enemy.id)).toEqual(["boss-wodnik", "boss-wilkolak", "boss-leszy", "boss-smetek"]);
     expect(enemies.filter((enemy) => !enemy.boss).length).toBeGreaterThanOrEqual(3);
     for (const enemy of enemies) expect(enemy.weaknesses.length).toBeGreaterThan(0);
   });
@@ -130,5 +130,22 @@ describe("mirrorPlayer (the upiór grows with you)", () => {
     });
     equip(store, "topor");
     expect(mirrorPlayer(upior, store.state).speed).toBe(upior.speed);
+  });
+});
+
+describe("weakenedBy (Smętek and the coast's charms)", () => {
+  it("held items take from the listed stats, never below the floor", async () => {
+    const { weakenedByItems } = await import("./session");
+    const smetek = enemyById.get("boss-smetek")!;
+    const store = newStore();
+    expect(weakenedByItems(smetek, store.state)).toEqual(smetek);
+    store.update((state) => {
+      state.inventory["latarnia-sztormowa"] = 1;
+      state.inventory["bursztynowy-amulet"] = 1;
+    });
+    const weak = weakenedByItems(smetek, store.state);
+    expect(weak.defence).toBe(smetek.defence - 2);
+    expect(weak.attack).toBe(smetek.attack - 2);
+    expect(weak.shield).toBe(smetek.shield);
   });
 });

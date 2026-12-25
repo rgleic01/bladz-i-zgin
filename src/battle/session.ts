@@ -60,6 +60,20 @@ function freshMirrorStats(): MirrorStats {
   return mirrorStats(baseStats(1), weapon?.kind === "weapon" ? weapon.power : 0);
 }
 
+/** An enemy with `weakenedBy` loses stats for each listed item the player holds (inventory or equipped). */
+export function weakenedByItems(enemy: EnemyContent, state: DeepReadonly<SaveData>): EnemyContent {
+  if (!enemy.weakenedBy?.length) return enemy;
+  const equipped = new Set(Object.values(state.equipment ?? {}).filter(Boolean) as string[]);
+  const out = { ...enemy };
+  for (const rule of enemy.weakenedBy) {
+    if (!(state.inventory[rule.item] ?? 0) && !equipped.has(rule.item)) continue;
+    out.shield = Math.max(0, out.shield + (rule.shield ?? 0));
+    out.attack = Math.max(1, out.attack + (rule.attack ?? 0));
+    out.defence = Math.max(0, out.defence + (rule.defence ?? 0));
+  }
+  return out;
+}
+
 /**
  * An enemy with a `mirror` grows with the player: each stat rises by the sum of
  * factor × the player's gain over a fresh character in the stats it follows.
@@ -109,7 +123,7 @@ export function companionSetup(id: string, state: DeepReadonly<SaveData>): Compa
 
 /** party: companion ids (content/companions.json), at most 2; default: the party in the save. */
 export function buildBattleSetup(enemyId: string, state: DeepReadonly<SaveData>, party: readonly string[] = partyMembers(state)): BattleSetup {
-  const enemies = encounterEnemies(enemyId).map((enemy) => mirrorPlayer(enemy, state));
+  const enemies = encounterEnemies(enemyId).map((enemy) => weakenedByItems(mirrorPlayer(enemy, state), state));
   // The equipped weapon first, then the bow (a sidearm, always usable if owned).
   const weapons: AttackDef[] = battleWeapons(state).map(({ id, name, type, power, hits }) => ({ id, name, type, power, hits }));
   const items: { def: ItemDef; count: number }[] = [];
