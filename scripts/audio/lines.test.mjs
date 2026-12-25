@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { audioFileName, collectLines, FAST_PACE, fastPaceFor, lineSettings, MUFFLE_FILTER, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, collectLines, echoParts, FAST_PACE, fastPaceFor, lineSettings, MUFFLE_FILTER, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const lines = collectLines(join(root, "content"));
@@ -25,8 +25,12 @@ describe("voiced lines", () => {
     expect(unknown).toEqual([]);
   });
 
-  it("speaks an echo's gap as a pause and muffles the line under its own file name (Powrót)", () => {
-    expect(spokenText("Zostawiłam ___ przy studni.")).toBe("Zostawiłam [pause] przy studni.");
+  it("voices an echo around its gap and muffles the line under its own file name (Powrót)", () => {
+    expect(spokenText("Zostawiłam ___ przy studni.")).toBe("Zostawiłam ___ przy studni.");
+    expect(echoParts("Zostawiłam ___ przy studni.")).toEqual(["Zostawiłam…", "przy studni."]);
+    expect(echoParts("Wszyscy patrzą na ___, a on milczy.")).toEqual(["Wszyscy patrzą na…", "a on milczy."]);
+    expect(echoParts("Przecież ja nie mam ___.")).toEqual(["Przecież ja nie mam…", ""]);
+    expect(echoParts("___ stoi pod oknem.")).toEqual(["", "stoi pod oknem."]);
     const settings = { name: "pl-PL-Chirp3-HD-Aoede" };
     const line = { voice: "woman", text: "Zostawiłam wiadro przy studni." };
     expect(audioFileName({ ...line, muffled: true }, settings)).not.toBe(audioFileName(line, settings));

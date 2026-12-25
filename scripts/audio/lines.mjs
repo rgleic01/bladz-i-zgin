@@ -25,10 +25,24 @@ export function fastPaceFor(source) {
 /**
  * Powrót: voices in the swallowed village come through the mist. A line marked `"muffled": true`, and every line
  * holding an echo's gap ("___", the word the mist took), is rendered through this ffmpeg filter: the top end cut,
- * a short cold echo. The gap itself is spoken as a pause.
+ * a short cold echo. The gap is not left to the voice (some voices barely pause at a break): the parts before and
+ * after it are voiced separately and joined by ECHO_GAP_SOUND, 1.1 s of faint wind, the same in every voice.
  */
 export const ECHO_GAP = "___";
-export const MUFFLE_FILTER = "lowpass=f=1900,lowpass=f=1900,aecho=0.8:0.5:70|140:0.3|0.15,volume=2.2";
+export const MUFFLE_FILTER = "lowpass=f=2600,lowpass=f=3400,aecho=0.8:0.5:70|140:0.3|0.15,volume=2.0";
+export const ECHO_GAP_SECONDS = 1.1;
+export const ECHO_GAP_SOUND = `anoisesrc=color=brown:amplitude=0.05:r=24000:d=${ECHO_GAP_SECONDS},lowpass=f=600,afade=t=in:d=0.35,afade=t=out:st=${ECHO_GAP_SECONDS - 0.4}:d=0.4`;
+
+/**
+ * An echo line's spoken text split at the gap: what is said before it (ending in „…”, so the voice trails off
+ * instead of closing the sentence) and after it (leading punctuation dropped; empty when the gap ends the line).
+ */
+export function echoParts(spoken) {
+  const at = spoken.indexOf(ECHO_GAP);
+  const before = spoken.slice(0, at).trimEnd();
+  const after = spoken.slice(at + ECHO_GAP.length).replace(/^[\s,.;:!?…]+/u, "");
+  return [before ? `${before}…` : "", /[\p{L}\d]/u.test(after) ? after : ""];
+}
 
 /** Folders under /content that hold no voiced lines. */
 const SKIP_DIRS = new Set(["maps"]);
@@ -95,7 +109,7 @@ export function audioFileName(line, voiceSettings, spoken = line.text) {
   // What is said joins the hash only when it differs from the text, so other lines keep their files.
   const said = spoken === line.text ? [] : [spoken];
   // The muffle joins the hash only for muffled lines, so every other line keeps its file.
-  const effect = line.muffled ? [MUFFLE_FILTER] : [];
+  const effect = [...(line.muffled ? [MUFFLE_FILTER] : []), ...(line.text.includes(ECHO_GAP) ? [ECHO_GAP_SOUND] : [])];
   const hash = createHash("sha256").update(JSON.stringify([AUDIO_FORMAT, voiceSettings, line.text, ...said, ...effect])).digest("hex");
   return `${line.voice}-${hash.slice(0, 16)}.mp3`;
 }
@@ -103,11 +117,10 @@ export function audioFileName(line, voiceSettings, spoken = line.text) {
 /**
  * What the voice says for a line: content/voices.json `spoken` rules (regex `find` → `say`) applied to
  * its text. The shown text stays as written; only the recording changes (e.g. „Hm” read as „harcmistrz”).
- * `say` may hold pause marks: [pause short], [pause], [pause long].
+ * `say` may hold pause marks: [pause short], [pause], [pause long]. An echo's gap stays in (see echoParts).
  */
 export function spokenText(text, rules = []) {
-  const said = rules.reduce((line, rule) => line.replace(new RegExp(rule.find, "gu"), rule.say), text);
-  return said.replaceAll(ECHO_GAP, "[pause]");
+  return rules.reduce((line, rule) => line.replace(new RegExp(rule.find, "gu"), rule.say), text);
 }
 
 /** The request input for a text: pause marks go as markup (Chirp 3 HD voices) or SSML breaks (others). */

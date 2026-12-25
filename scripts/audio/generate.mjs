@@ -12,7 +12,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { audioFileName, AUDIO_FORMAT, collectLines, lineSettings, MUFFLE_FILTER, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, AUDIO_FORMAT, collectLines, ECHO_GAP, ECHO_GAP_SOUND, echoParts, lineSettings, MUFFLE_FILTER, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const outDir = join(root, "public", "audio");
@@ -73,18 +73,43 @@ async function synthesize(text, settings, languageCode) {
   return Buffer.from(audioContent, "base64");
 }
 
-/** A muffled line (Powrót): the rendered MP3 through MUFFLE_FILTER (needs ffmpeg on PATH). */
-function muffle(mp3, name) {
-  const input = join(tmpdir(), `bladz-${process.pid}-${name}`);
-  const output = `${input}.out.mp3`;
-  writeFileSync(input, mp3);
+/**
+ * A muffled line (Powrót) through MUFFLE_FILTER (needs ffmpeg on PATH). `parts` are MP3s joined in order;
+ * `null` marks the echo gap, filled with ECHO_GAP_SOUND.
+ */
+function muffle(parts, name) {
+  const base = join(tmpdir(), `bladz-${process.pid}-${name}`);
+  const output = `${base}.out.mp3`;
+  const inputs = [];
+  const labels = [];
+  parts.forEach((mp3, index) => {
+    if (mp3) {
+      const path = `${base}.${index}.mp3`;
+      writeFileSync(path, mp3);
+      inputs.push("-i", path);
+    } else inputs.push("-f", "lavfi", "-i", ECHO_GAP_SOUND);
+    labels.push(`[${index}:a]aresample=24000,aformat=channel_layouts=mono[p${index}]`);
+  });
+  const join_ = `${labels.join(";")};${parts.map((_, index) => `[p${index}]`).join("")}concat=n=${parts.length}:v=0:a=1,${MUFFLE_FILTER}[out]`;
   try {
-    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", input, "-af", MUFFLE_FILTER, "-codec:a", "libmp3lame", "-q:a", "4", output]);
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", ...inputs, "-filter_complex", join_, "-map", "[out]", "-codec:a", "libmp3lame", "-q:a", "4", output]);
     return readFileSync(output);
   } finally {
-    rmSync(input, { force: true });
+    parts.forEach((_, index) => rmSync(`${base}.${index}.mp3`, { force: true }));
     rmSync(output, { force: true });
   }
+}
+
+/** A line's recording: an echo line is voiced in two parts around its gap; a muffled line goes through the muffle. */
+async function render(line, settings, languageCode) {
+  if (line.spoken.includes(ECHO_GAP)) {
+    const [before, after] = echoParts(line.spoken);
+    const voiced = async (text) => (text ? synthesize(text, settings, languageCode) : undefined);
+    const parts = [await voiced(before), null, await voiced(after)].filter((part) => part !== undefined);
+    return muffle(parts, line.file);
+  }
+  const mp3 = await synthesize(line.spoken, settings, languageCode);
+  return line.muffled ? muffle([mp3], line.file) : mp3;
 }
 
 /** Runs tasks with at most `limit` in flight. */
@@ -139,8 +164,7 @@ async function main() {
 
   let done = 0;
   await pool(toMake, CONCURRENCY, async (line) => {
-    const mp3 = await synthesize(line.spoken, lineSettings(line, config.voices[line.voice]), config.languageCode);
-    writeFileSync(join(outDir, line.file), line.muffled ? muffle(mp3, line.file) : mp3);
+    writeFileSync(join(outDir, line.file), await render(line, lineSettings(line, config.voices[line.voice]), config.languageCode));
     done += 1;
     if (done % 25 === 0 || done === toMake.length) console.log(`  ${done}/${toMake.length}`);
   });
