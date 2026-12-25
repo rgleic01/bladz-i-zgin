@@ -110,6 +110,9 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   DomPanelScene lookCanvas/paintedFigure), DawnLike portrait only as fallback.
   Gallery: https://claude.ai/artifact/A9WEt9yzPyWWDAzdhH9JPX
   Test trick: set flags via `await import("/src/state/store.ts")` in page.evaluate (localStorage edits get overwritten).
+- [ ] Hero side view (branch visual/hero-side, pushed, WAITING for Rob's yes): characters.py HERO_LEFT redrawn (brimmed
+  hood over a recessed face shadow, narrower cape, no flared coat tail). Gallery: https://claude.ai/artifact/2dKfRxwhL8a1Ez7rNW8a73
+  (The hero looked oversized only because of an old cached sprite: Rob cleared site data.)
 - [x] Area 4 enemies (merged 2026-12-25 on Rob's yes): coast.py sculpts (sea wraith,
   smuggler = beasts.human kind "smuggler", sea topielica = drowned_woman recoloured, Stolem and Smętek at 96), built
   by build_characters (e- entries); map spots in layouts.py WYBRZEZE (smugglers after a4-signal-seen; Smętek is
