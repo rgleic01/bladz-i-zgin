@@ -85,7 +85,19 @@
     "c-klobuk": {"map": "characters/folk/c-klobuk.png", "width": 20, "height": 28, "creatures": ["klobuk"]},
     "c-latawiec": {"map": "characters/folk/c-latawiec.png", "width": 20, "height": 28, "creatures": ["latawiec"]},
     "c-purtk": {"map": "characters/folk/c-purtk.png", "width": 20, "height": 28, "creatures": ["purtk"]},
-    "c-chest": {"map": "characters/folk/c-chest.png", "width": 16, "height": 14}
+    "c-chest": {"map": "characters/folk/c-chest.png", "width": 16, "height": 14},
+    "e-ognik": {"enemies": ["ognik", "roj-ognikow", "roj-ognikow-2"], "map": "characters/folk/e-ognik-map.png", "width": 22, "height": 17, "battle": "characters/folk/e-ognik-battle.png"},
+    "e-kruk": {"enemies": ["kruki", "kruki-2"], "map": "characters/folk/e-kruk-map.png", "width": 23, "height": 16, "battle": "characters/folk/e-kruk-battle.png"},
+    "e-zmija": {"enemies": ["zmija-bagienna"], "map": "characters/folk/e-zmija-map.png", "width": 19, "height": 14, "battle": "characters/folk/e-zmija-battle.png"},
+    "e-blotnik": {"enemies": ["blotnik"], "map": "characters/folk/e-blotnik-map.png", "width": 23, "height": 21, "battle": "characters/folk/e-blotnik-battle.png"},
+    "e-topielica": {"enemies": ["topielica"], "map": "characters/folk/e-topielica-map.png", "width": 14, "height": 25, "battle": "characters/folk/e-topielica-battle.png"},
+    "e-zboj": {"enemies": ["zboj"], "map": "characters/folk/e-zboj-map.png", "width": 17, "height": 26, "battle": "characters/folk/e-zboj-battle.png"},
+    "e-straz": {"enemies": ["straz-miejska"], "map": "characters/folk/e-straz-map.png", "width": 14, "height": 28, "battle": "characters/folk/e-straz-battle.png"},
+    "e-wodnik": {"enemies": ["boss-wodnik"], "map": "characters/folk/e-wodnik-map.png", "width": 28, "height": 32, "battle": "characters/folk/e-wodnik-battle.png", "battleSize": 96},
+    "e-wilkolak": {"enemies": ["boss-wilkolak"], "map": "characters/folk/e-wilkolak-map.png", "width": 32, "height": 35, "battle": "characters/folk/e-wilkolak-battle.png", "battleSize": 96},
+    "e-czarny-pies": {"enemies": ["czarny-pies"], "map": "characters/folk/e-czarny-pies-map.png", "width": 30, "height": 17, "battle": "characters/folk/e-czarny-pies-battle.png"},
+    "e-stary-utopiec": {"enemies": ["stary-utopiec"], "map": "characters/folk/e-stary-utopiec-map.png", "width": 19, "height": 23, "battle": "characters/folk/e-stary-utopiec-battle.png"},
+    "e-wilk-wilkolaka": {"enemies": ["wilk-wilkolaka"], "map": "characters/wilk-map.png", "width": 30, "height": 17, "battle": "characters/wilk-battle.png"}
   },
   "maps": {
     "loch": {
