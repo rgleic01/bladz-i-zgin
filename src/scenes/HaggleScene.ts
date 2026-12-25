@@ -6,7 +6,7 @@ import type { BankLine } from "../side/listening";
 import { gameStore } from "../state/store";
 import { formatMoney } from "../ui/money";
 import { worldContent } from "../world/content";
-import { actionButton, DomPanelScene, el, spriteCanvas, type PanelStartData } from "./DomPanelScene";
+import { actionButton, DomPanelScene, el, lookCanvas, paintedFigure, spriteCanvas, type PanelStartData } from "./DomPanelScene";
 import { SceneKey } from "./keys";
 
 export type HaggleResult = {
@@ -23,6 +23,8 @@ export type HaggleData = PanelStartData & {
   /** The merchant's name, shown as the heading. */
   name: string;
   portrait?: { sheet: string; frame: number };
+  /** The speaker's painted figure (creature id), shown instead of the portrait when there is one. */
+  figure?: string;
   /** Spoken before the first round (a creature's intro); the haggle's own intro follows. */
   intro?: BankLine[];
   /** duel: win at or below the target, shown as the goal; buy: the deal ends with paying. */
@@ -182,9 +184,10 @@ export class HaggleScene extends DomPanelScene<HaggleData> {
     const head = el("div", "trial-head");
     const titles = el("div");
     titles.append(el("h2", undefined, data.name), el("p", "quest-hint", labels.title));
-    if (data.portrait) {
+    const painted = data.figure ? paintedFigure(data.figure) : undefined;
+    if (painted || data.portrait) {
       const who = el("div", "trial-who");
-      who.append(spriteCanvas(data.portrait, "trial-portrait"), titles);
+      who.append(painted ? lookCanvas(painted, "trial-portrait") : spriteCanvas(data.portrait!, "trial-portrait"), titles);
       head.append(who);
     } else head.append(titles);
     if (data.mode === "duel") head.append(el("div", "trial-meters", labels.target.replace("{price}", formatMoney(data.haggle.target))));

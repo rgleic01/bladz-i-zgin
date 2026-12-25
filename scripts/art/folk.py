@@ -383,6 +383,11 @@ PROPS = {
     "reeds": (2, 10, ["P.q.", "PpqP", ".pPq", ".pq.", ".pq.", "..q.", "..q.", ".pq.", ".pq."], {"P": ("thatch", 6), "p": ("oak", 4), "q": ("oak", 2)}),
     "karabela": (13, 17, ["P.", ".q", ".q", ".q", ".qq", "..q"], {"P": ("ochre", 6), "q": ("iron", 5)}),
     "claws": (3, 18, ["P..........P", "Pq........qP", ".q........q."], {"P": ("bone", 6), "q": ("bone", 3)}),
+    "spade": (14, 5, ["PPP", ".p.", ".p.", ".p.", ".p.", ".p.", ".p.", ".p.", ".p.", ".p.", ".p.", ".p.", ".p.", "QQq", "QQq", "QQq", ".q."],
+              {"P": ("wood", 6), "p": ("wood", 3), "Q": ("iron", 5), "q": ("iron", 3)}),
+    "rope": (15, 0, ["p", "P"] * 7 + ["p", "P", "pp", "Pp", ".p"], {"P": ("thatch", 5), "p": ("thatch", 3)}),
+    "broom": (14, 4, ["..p."] * 14 + [".PPq", "PPpq", "PpPq", "P.Pq"], {"P": ("thatch", 6), "p": ("wood", 3), "q": ("thatch", 3)}),
+    "bowl": (1, 17, ["PPPPq", ".pqq."], {"P": ("wood", 5), "p": ("wood", 3), "q": ("wood", 2)}),
     "pouch": (12, 17, ["PPq", "Ppq", ".q."], {"P": ("wood", 5), "q": ("wood", 2), "p": ("wood", 4)}),
 }
 
@@ -844,6 +849,48 @@ CREATURES = {
                hair="wild", haircol="grey", extras=("eye",), extrac=("bone", 7), eyes=RED, lower="float",
                props=("claws",)),
 }
+# the relic gauntlets' stage figures (content/area*/relic.json stages, by stage id); "float" ones are ghosts
+RELIC = {
+    "a1-relic-1": P(body="woman", coat=("drowned", 4), trousers=("drowned", 3), skin="fair", skinramp="drowned",
+                    hair="flowing", haircol="dark", eyes=("water", 7), extras=("wreath",), extrac=("herb", 4),
+                    lower="float", props=("claws",)),
+    "a1-relic-2": P(body="robe", coat=("woad", 1), trousers=("woad", 0), skin="fair", hair=None, hat="hood",
+                    hatc=("woad", 1), face="void", eyes=("water", 7), over=("cloak",), overc=("woad", 2), lower="float",
+                    props=("claws",)),
+    "a1-relic-3": P(body="man", coat=("pine", 4), trousers=("fur", 4), skin="ruddy", skinramp="madder", hair="wild",
+                    haircol="black", face="fangs", eyes=GLOW, extras=("horns", "devtail", "pelt"), extrac=("bone", 6),
+                    over=("furcollar",), boots=("black", 1), lower="hooves", props=("candle", "claws")),
+    "a2-relic-1": P(body="man", coat=("oak", 3), trousers=("oak", 2), skin="fair", skinramp="lime", hair="wild",
+                    haircol="dark", face="skull", extrac=("bone", 5), eyes=GLOW, over=("leather",), overc=("earth", 3),
+                    lower="float",
+                    props=("spade",)),
+    "a2-relic-2": P(body="woman", coat=("stone", 4), trousers=("stone", 3), skin="weathered", skinramp="drowned",
+                    hair="long", haircol="white", hat="kerchief", hatc=("bone", 4), face="crone", old=True,
+                    over=("shawl",), overc=("drowned", 4), eyes=("water", 7), lower="float", props=("net",)),
+    "a2-relic-3": P(body="robe", coat=("bark", 4), trousers=("bark", 3), skin="weathered", skinramp="lime", hair="bald",
+                    haircol="white", beard="long", old=True, eyes=GLOW, lower="float", props=("rope",)),
+    "a3-relic-1": P(body="man", coat=("stone", 3), trousers=("earth", 3), skin="weathered", hair="long", haircol="grey",
+                    beard="full", hat="hood", hatc=("earth", 3), old=True, eyes=("bone", 7), over=("cloak",),
+                    overc=("earth", 2), props=("staff", "bowl")),
+    "a3-relic-2": P(body="woman", coat=("earth", 4), trousers=("earth", 3), skin="ruddy", hair=None, hat="kerchief",
+                    hatc=("heather", 4), old=True, over=("long",), overc=("bone", 5), props=("broom",)),
+    "a3-relic-3": P(body="robe", coat=("stone", 4), trousers=("stone", 3), skin="fair", skinramp="lime", hair="bald",
+                    haircol="grey", old=True, eyes=GLOW, over=("tabard",), overc=("bone", 6), lower="float",
+                    props=("keys", "claws")),
+    "a4-relic-1": P(body="woman", coat=("woad", 3), trousers=("earth", 3), skin="weathered", hair=None,
+                    haircol="white", hat="kerchief", hatc=("bone", 5), old=True, over=("shawl",), overc=("madder", 4),
+                    props=("amber",)),
+    "a4-relic-2": P(body="woman", coat=("black", 3), trousers=("black", 2), skin="fair", hair=None, hat="kerchief",
+                    hatc=("black", 2), over=("long",), overc=("black", 4), props=("candle",)),
+    "a4-relic-3": P(body="man", coat=("woad", 4), trousers=("woad", 3), skin="fair", skinramp="lime", hair="short",
+                    haircol="white", beard="full", hat="brim", hatc=("woad", 2), eyes=("water", 7), lower="float",
+                    props=("lantern",)),
+}
+for _r in RELIC.values():
+    if _r.get("lower") in ("float", "hooves"):
+        _r["spirit"] = True
+        if _r["belt"][0] != "ochre":
+            _r["belt"] = _r["coat"]
 for _r in CREATURES.values():  # spirits wear no belts or buttons
     _r["spirit"] = True
     if _r["belt"][0] != "ochre":

@@ -103,7 +103,12 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   talons, flowing hair, no spirit buckles), chest (c-chest), prolog guard; enemies in beasts.py (sculpts: wisp, raven,
   viper, mud, topielica, bandit, guard, Wodnik, werewolf) + recoloured black dog / old utopiec, crossroads wolf reuses
   wilk. Builder writes c-/e- entries. 537 tests OK. Gallery: https://claude.ai/artifact/4CgntLbXNWgQbyHh364Dxm.
-  Weak: Boruta mostly a nobleman, wisp cute, raven charcoal, mud thing froggy. Painted look: relic-stage figures left.
+  Weak: Boruta mostly a nobleman, wisp cute, raven charcoal, mud thing froggy.
+- [ ] Relic figures (branch visual/relic-figures, pushed, WAITING for Rob's yes): folk.py RELIC (12 stage figures by
+  stage id; "float" ones get `ghost: true` = alpha 0.8 in game), props spade/rope/broom/bowl. SideDirector shows the
+  next stage's figure in its glow. Trial and haggle portraits now use painted figures (TrialData/HaggleData `figure`,
+  DomPanelScene lookCanvas/paintedFigure), DawnLike portrait only as fallback. 537 tests OK.
+  Test trick: set flags via `await import("/src/state/store.ts")` in page.evaluate (localStorage edits get overwritten).
 
 ## Earlier task: Area 4 content
 Area 3 „Gościniec i Miasteczko” (B2−). Brief: `docs/plans/polish-brief-area3.md` (2026-12-19), 8 rounds, each a PR

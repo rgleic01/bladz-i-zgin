@@ -12,7 +12,7 @@ import { gameStore } from "../state/store";
 import { worldContent } from "../world/content";
 import { glossaryLemmas } from "../words/mapping";
 import { recordResult, recordSeen } from "../words/record";
-import { actionButton, DomPanelScene, el, spriteCanvas, type PanelStartData } from "./DomPanelScene";
+import { actionButton, DomPanelScene, el, lookCanvas, paintedFigure, spriteCanvas, type PanelStartData } from "./DomPanelScene";
 import { SceneKey } from "./keys";
 
 export type TrialOutcome = "won" | "lost" | "left";
@@ -22,6 +22,8 @@ export type TrialData = PanelStartData & {
   name: string;
   /** The speaker's sprite, shown big next to the heading (speaking creatures; Rob, 2026-12-18). */
   portrait?: { sheet: string; frame: number };
+  /** The speaker's painted figure (creature or relic-stage id), shown instead of the portrait when there is one. */
+  figure?: string;
   /** Optional subtitle, e.g. a relic stage title. */
   title?: string;
   intro: BankLine[];
@@ -195,9 +197,10 @@ export class TrialScene extends DomPanelScene<TrialData> {
     const titles = el("div");
     titles.append(el("h2", undefined, data.name));
     if (data.title) titles.append(el("p", "quest-hint", data.title));
-    if (data.portrait) {
+    const painted = data.figure ? paintedFigure(data.figure) : undefined;
+    if (painted || data.portrait) {
       const who = el("div", "trial-who");
-      who.append(spriteCanvas(data.portrait, "trial-portrait"), titles);
+      who.append(painted ? lookCanvas(painted, "trial-portrait") : spriteCanvas(data.portrait!, "trial-portrait"), titles);
       head.append(who);
     } else head.append(titles);
     if (this.phase.kind !== "intro") head.append(this.meters());
