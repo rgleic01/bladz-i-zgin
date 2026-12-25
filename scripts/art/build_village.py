@@ -566,7 +566,6 @@ if not MIST:
 else:  # what people left where they stood when the words went
     put("stool", 21 * T + 2, 15 * T + 12)
     put("sack1", 16 * T + 4, 12 * T + 10)
-    put("wood1", 12 * T + 6, 17 * T + 12)
 
 
 # ---- shadows: buildings cast theirs down and to the right; everything else gets a contact shadow
