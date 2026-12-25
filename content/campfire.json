@@ -10,7 +10,8 @@
     "Unsure Polish (please check): „stawaj na kępach trawy” (habitual imperative; „stąpaj” would be more literary); „śpię twarzą do ciebie”; „To to zielone i miękkie” (the doubled „to” is intended: „that's the green soft thing”).",
     "Not used: „Szukają ciebie.”, the player's name, Racibor, the pact, anything from Area 3.",
     "Sroka's six campfire talks (Area 3 round 7), kind listen, voice woman, fast and slangy but correct Polish: how she was caught (1); her street name and why she keeps her real one (2); her brother in the castle mines (3, matches the jailer's letter); at trust 2+ she half-admits writing paid, untrue letters (4); any seal can be faked, she has harmed 'almost nobody' (5); a stone in the shoe, no confession (6, trust 4+). Never says she forged the player's letter. Answer language: 1–3 Polish, 4–6 English.",
-    "Jan's talks 7–9 (after a3-kasia-arrived): Kasia's cold hands and her name written on her palm (in the spoken version he says it aloud); she's right to be angry, and the one thing the mist didn't take; her 'go, but come back' and his first promise since the forest. Notes 40–90 words; spoken versions halting, voice man."
+    "Jan's talks 7–9 (after a3-kasia-arrived): Kasia's cold hands and her name written on her palm (in the spoken version he says it aloud); she's right to be angry, and the one thing the mist didn't take; her 'go, but come back' and his first promise since the forest. Notes 40–90 words; spoken versions halting, voice man.",
+    "Area 4 round 7: Sroka's talks 7–9 (only if a4-sroka-forgiven): her brother's name and age, how you write a mother's voice, the archive in the castle. Jan's talks 10–11: the sea and a word that is new rather than recovered (after a4-contract-read); what he'll tell Kasia (after a4-smetek-defeated). Answer language: sroka-07 and jan-10 Polish, sroka-08, sroka-09 and jan-11 English. Fast lines are marked pace fast (Area 4's pace applies outside area folders)."
   ],
   "_spec": {
     "what": "Campfire talks (WORLD_PLAN §4.3, docs/plans/party-battles.md). When the player rests at a kapliczka with a companion in the party, that companion may share something: a short voiced story (kind \"listen\": 2–4 lines) or, for Jan, who is mute, a short birch-bark note (kind \"note\": a mini reading). Then one comprehension question. Understanding it raises the companion's trust by 1 (companions.json `trust` says what that unlocks); missing it costs nothing, and the same talk comes back at a later rest.",
@@ -809,6 +810,135 @@
       "_note": "Closest to the confession; never says it (that's Area 4)."
     },
     {
+      "id": "sroka-07",
+      "companion": "sroka",
+      "kind": "listen",
+      "when": {
+        "flag": "a4-sroka-forgiven"
+      },
+      "lines": [
+        {
+          "id": "sroka-07-l1",
+          "voice": "sroka",
+          "text": "Ma na imię Szymek. Mój brat. Widzisz? Mówię ci imię, a nikomu go jeszcze nie mówiłam.",
+          "en": "His name's Szymek. My brother. See? I'm telling you a name, and I've never told it to anyone."
+        },
+        {
+          "id": "sroka-07-l2",
+          "voice": "sroka",
+          "text": "Miał dwanaście lat, kiedy go zabrali. Teraz ma czternaście i pewnie jest wyższy ode mnie.",
+          "en": "He was twelve when they took him. Now he's fourteen, and probably taller than me."
+        },
+        {
+          "id": "sroka-07-l3",
+          "voice": "sroka",
+          "text": "Jak go wyciągnę, kupię mu buty. Porządne, ze skóry. A potem niech robi, co chce, byle nie pod ziemią.",
+          "en": "When I get him out, I'll buy him boots. Proper ones, leather. And then he can do what he likes, as long as it's not underground.",
+          "pace": "fast"
+        }
+      ],
+      "question": {
+        "id": "sroka-07-q",
+        "lang": "pl",
+        "prompt": "Dlaczego to dużo znaczy, że Sroka mówi ci, jak nazywa się jej brat?",
+        "answers": [
+          "Bo imiona są dla niej cenne, a tobie zaufała.",
+          "Bo bez imienia nie znajdziesz go w kopalni.",
+          "Bo sama zaczyna już zapominać jego imię.",
+          "Bo brat prosił, żeby ci je powiedziała."
+        ],
+        "explanation": "„Nikomu go jeszcze nie mówiłam.” In talk 2 she said „Dziś imiona są drogie” and kept her own to herself."
+      },
+      "reviewed": false,
+      "_note": "New facts: the brother is Szymek, 14, two years in the mine (fits the jailer's letter in Area 3: a boy from Kruczyn, younger than the writer)."
+    },
+    {
+      "id": "sroka-08",
+      "companion": "sroka",
+      "kind": "listen",
+      "when": {
+        "flag": "a4-sroka-forgiven"
+      },
+      "lines": [
+        {
+          "id": "sroka-08-l1",
+          "voice": "sroka",
+          "text": "Chcesz wiedzieć, jak się pisze matkę? Bierzesz to, co każdy pamięta: zapach lipy, dym z pieca. Nikt tego nie sprawdza.",
+          "en": "You want to know how you write a mother? You take what everyone remembers: the scent of linden, smoke from the stove. Nobody checks that."
+        },
+        {
+          "id": "sroka-08-l2",
+          "voice": "sroka",
+          "text": "Potem dodajesz trochę żalu. Ale tylko trochę. Jak dasz za dużo, to śmierdzi kłamstwem.",
+          "en": "Then you add some regret. But only a little. Put in too much and it stinks of lies.",
+          "pace": "fast"
+        },
+        {
+          "id": "sroka-08-l3",
+          "voice": "sroka",
+          "text": "Najgorsze było jedno słowo: „synku”. Reszta to rzemiosło. Przy tym jednym wiedziałam, że naprawdę kłamię.",
+          "en": "The worst was one word: „synku”, my boy. The rest is craft. With that one I knew I was truly lying."
+        }
+      ],
+      "question": {
+        "id": "sroka-08-q",
+        "lang": "en",
+        "prompt": "Why was „synku” the hardest word for her?",
+        "answers": [
+          "It was where she felt she was really lying to someone",
+          "She couldn't decide how a mother would spell it",
+          "The man from the castle kept crossing it out",
+          "It was what her own mother used to call her brother"
+        ],
+        "explanation": "„Reszta to rzemiosło. Przy tym jednym wiedziałam, że naprawdę kłamię.” The rest was a skill; that word was a lie told to a real person."
+      },
+      "reviewed": false,
+      "_note": "„zapach lipy, dym z pieca” quotes the letter's l07. „jak się pisze matkę”: deliberate, how you write a mother (as a character), not a letter to one. „synku” is the letter's last word, still blurred in the letter itself until the finale; the brief asks for it here."
+    },
+    {
+      "id": "sroka-09",
+      "companion": "sroka",
+      "kind": "listen",
+      "when": {
+        "flag": "a4-sroka-forgiven"
+      },
+      "lines": [
+        {
+          "id": "sroka-09-l1",
+          "voice": "sroka",
+          "text": "Archiwum? Zimno jak w studni. Półki aż po sufit, a na każdej skrzynki. Na skrzynkach daty, ani jednego imienia.",
+          "en": "The archive? Cold as a well. Shelves right up to the ceiling, and boxes on every one. Dates on the boxes, not a single name."
+        },
+        {
+          "id": "sroka-09-l2",
+          "voice": "sroka",
+          "text": "Kazali mi czekać i niczego nie dotykać. No to dotykałam.",
+          "en": "They told me to wait and not to touch anything. So I touched.",
+          "pace": "fast"
+        },
+        {
+          "id": "sroka-09-l3",
+          "voice": "sroka",
+          "text": "Zarządca wszedł tak cicho, że go nie usłyszałam. Nie krzyczał. Zapytał tylko, czy umiem zapominać. Powiedziałam, że tak.",
+          "en": "The steward came in so quietly I didn't hear him. He didn't shout. He only asked whether I knew how to forget. I said I did."
+        }
+      ],
+      "question": {
+        "id": "sroka-09-q",
+        "lang": "en",
+        "prompt": "What was behind the steward's question?",
+        "answers": [
+          "He knew she had seen something and wanted her silent",
+          "He was worried that she had forgotten his orders",
+          "He wanted to know if the mist had taken her memory",
+          "He was offering her work in the archive"
+        ],
+        "explanation": "He finds her where she was told to touch nothing and asks „czy umiem zapominać”: a quiet threat. She said yes, but she remembered Wojciech (a4-q10)."
+      },
+      "reviewed": false,
+      "_note": "No names beyond Wojciech, and nothing about what the boxes hold."
+    },
+    {
       "id": "jan-07",
       "companion": "jan",
       "kind": "note",
@@ -1070,6 +1200,185 @@
           "explanation": "„Muszę zobaczyć, kto nam to zrobił.” And Kasia lets him go if he comes back."
         }
       }
+    },
+    {
+      "id": "jan-10",
+      "companion": "jan",
+      "kind": "note",
+      "when": {
+        "flag": "a4-contract-read"
+      },
+      "note": {
+        "title": "Morze",
+        "level": "B2",
+        "text": "Nigdy wcześniej nie widziałem morza. U nas każda woda ma dwa brzegi, a ta ma tylko jeden. Stałem dziś na piasku i szukałem drugiego, aż rozbolały mnie oczy. Dopisałem do listy nowe słowo: wydma. To taka góra z piasku, która chodzi, kiedy nikt nie patrzy. Tego słowa mgła mi nie zabrała, bo nigdy go nie miałem. Pierwsze od dawna, które nie wróciło, tylko przyszło.",
+        "en": "I had never seen the sea before. Where I come from every water has two shores, and this one has only one. Today I stood on the sand and looked for the other until my eyes hurt. I've added a new word to the list: dune. It's a sort of mountain of sand that walks when nobody is looking. The mist didn't take that word from me, because I never had it. The first in a long time that didn't come back, but simply came.",
+        "glossary": [
+          {
+            "form": "brzegi",
+            "base": "brzeg",
+            "english": "shore, bank"
+          },
+          {
+            "form": "rozbolały mnie oczy",
+            "base": "rozboleć (kogoś)",
+            "english": "to start hurting"
+          },
+          {
+            "form": "Dopisałem",
+            "base": "dopisywać / dopisać",
+            "english": "to add (in writing)"
+          },
+          {
+            "form": "wydma",
+            "base": "wydma",
+            "english": "dune"
+          }
+        ]
+      },
+      "question": {
+        "id": "jan-10-q",
+        "lang": "pl",
+        "prompt": "Czym słowo „wydma” różni się od innych słów na liście Jana?",
+        "answers": [
+          "Jest całkiem nowe, a nie odzyskane.",
+          "Mgła oddała mu je najszybciej ze wszystkich.",
+          "Nauczyła go tego słowa Kasia.",
+          "Jan nie wie, co to słowo znaczy."
+        ],
+        "explanation": "„Tego słowa mgła mi nie zabrała, bo nigdy go nie miałem.” His list is of words that came back; this one „nie wróciło, tylko przyszło”."
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-10-s1",
+            "voice": "man",
+            "text": "Morze… ma tylko jeden brzeg. Szukałem drugiego. Długo.",
+            "en": "The sea… has only one shore. I looked for the other. A long time."
+          },
+          {
+            "id": "jan-10-s2",
+            "voice": "man",
+            "text": "Mam nowe słowo: wydma. To jest… góra z piasku.",
+            "en": "I've got a new word: dune. It's… a mountain of sand."
+          },
+          {
+            "id": "jan-10-s3",
+            "voice": "man",
+            "text": "Mgła go nie zabrała. Bo go… nie miałem. A teraz mam.",
+            "en": "The mist didn't take it. Because I… didn't have it. And now I do."
+          }
+        ],
+        "question": {
+          "id": "jan-10-sq",
+          "lang": "pl",
+          "prompt": "Skąd Jan ma słowo „wydma”?",
+          "answers": [
+            "Poznał je dopiero tutaj, nad morzem.",
+            "Mgła oddała mu je tej nocy.",
+            "Pamiętał je jeszcze z domu.",
+            "Zapisała mu je Kasia."
+          ],
+          "explanation": "„Mgła go nie zabrała. Bo go… nie miałem. A teraz mam.” It never was his before the coast."
+        }
+      },
+      "_note": "His word list goes on (łódka, ognik, mech): the first new word, not a recovered one."
+    },
+    {
+      "id": "jan-11",
+      "companion": "jan",
+      "kind": "note",
+      "when": {
+        "flag": "a4-smetek-defeated"
+      },
+      "note": {
+        "title": "Co powiem Kasi",
+        "level": "B2",
+        "text": "Kasia bałaby się morza. Przez bagna szła za mną trzy dni, ale tam zawsze było widać drugi brzeg. Nie powiem jej więc wszystkiego. Powiem, że staliśmy w nocy na wieży i zapaliliśmy światło, a jeden mały statek skręcił przed skałami. Ktoś z tego statku wróci teraz do swojej żony. To jej się spodoba. Resztę opowiem, kiedy przestanie się o mnie bać. Czyli nigdy.",
+        "en": "Kasia would be afraid of the sea. She followed me through the marshes for three days, but there you could always see the other shore. So I won't tell her everything. I'll tell her that we stood on a tower at night and lit a light, and one small ship turned before the rocks. Someone from that ship will now go home to his wife. She'll like that. I'll tell her the rest when she stops being afraid for me. In other words, never.",
+        "glossary": [
+          {
+            "form": "bałaby się",
+            "base": "bać się (conditional)",
+            "english": "she would be afraid"
+          },
+          {
+            "form": "skręcił",
+            "base": "skręcać / skręcić",
+            "english": "to turn"
+          },
+          {
+            "form": "skałami",
+            "base": "skała",
+            "english": "rock"
+          },
+          {
+            "form": "przestanie",
+            "base": "przestawać / przestać",
+            "english": "to stop (doing)"
+          },
+          {
+            "form": "Czyli",
+            "base": "czyli",
+            "english": "in other words, that is"
+          }
+        ]
+      },
+      "question": {
+        "id": "jan-11-q",
+        "lang": "en",
+        "prompt": "Why does Jan plan to leave part of the story out?",
+        "answers": [
+          "So that Kasia won't worry about him",
+          "Because he can't remember that night clearly",
+          "Because you asked him to keep it secret",
+          "So that Kasia won't want to see the sea"
+        ],
+        "explanation": "„Resztę opowiem, kiedy przestanie się o mnie bać. Czyli nigdy.” Bać się o kogoś = to be afraid for someone, not of them."
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-11-s1",
+            "voice": "man",
+            "text": "Kasia… bałaby się morza. Nie powiem jej… wszystkiego.",
+            "en": "Kasia… would be afraid of the sea. I won't tell her… everything."
+          },
+          {
+            "id": "jan-11-s2",
+            "voice": "man",
+            "text": "Powiem tak: był statek. Zapaliliśmy światło… i skręcił.",
+            "en": "I'll put it like this: there was a ship. We lit the light… and it turned."
+          },
+          {
+            "id": "jan-11-s3",
+            "voice": "man",
+            "text": "Ktoś wróci do żony. To jej się… spodoba. A o reszcie… ani słowa.",
+            "en": "Someone will go home to his wife. She'll… like that. And about the rest… not a word."
+          }
+        ],
+        "question": {
+          "id": "jan-11-sq",
+          "lang": "en",
+          "prompt": "Which part of the story will Jan tell Kasia?",
+          "answers": [
+            "The part that ended well",
+            "The part that frightened him most",
+            "The whole night, from the beginning",
+            "Only that he has seen the sea"
+          ],
+          "explanation": "„Był statek. Zapaliliśmy światło… i skręcił.” The rescue, yes; „a o reszcie… ani słowa.”"
+        }
+      },
+      "_note": "She walked after him through the marshes for three days (jan-08)."
     }
   ]
 }
