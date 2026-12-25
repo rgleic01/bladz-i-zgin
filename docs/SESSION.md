@@ -108,6 +108,7 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   stage id; "float" ones get `ghost: true` = alpha 0.8 in game), props spade/rope/broom/bowl. SideDirector shows the
   next stage's figure in its glow. Trial and haggle portraits now use painted figures (TrialData/HaggleData `figure`,
   DomPanelScene lookCanvas/paintedFigure), DawnLike portrait only as fallback. 537 tests OK.
+  Gallery: https://claude.ai/artifact/A9WEt9yzPyWWDAzdhH9JPX
   Test trick: set flags via `await import("/src/state/store.ts")` in page.evaluate (localStorage edits get overwritten).
 
 ## Earlier task: Area 4 content
