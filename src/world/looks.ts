@@ -47,6 +47,8 @@ export type PaintedCharacter = {
   /** NPCs (npcs.json ids) and companions (companions.json ids) drawn with this map sheet. */
   npcs?: string[];
   companions?: string[];
+  /** Speaking side creatures (creatures.json ids in each area folder). */
+  creatures?: string[];
 };
 
 type Looks = {
@@ -89,6 +91,17 @@ export function paintedNpc(npcId: string): string | undefined {
 /** The painted character for this companion, if any. */
 export function paintedCompanion(companionId: string): string | undefined {
   return paintedCharacters().find(([, look]) => look.companions?.includes(companionId))?.[0];
+}
+
+/** The painted character for this speaking creature, if any. */
+export function paintedCreature(creatureId: string): string | undefined {
+  return paintedCharacters().find(([, look]) => look.creatures?.includes(creatureId))?.[0];
+}
+
+/** The painted chest sheet (frame 0 closed, 1 open), unless ?look=old. */
+export const PAINTED_CHEST = "c-chest";
+export function paintedChest(): boolean {
+  return paintedCharacters().some(([name]) => name === PAINTED_CHEST);
 }
 
 /** The painted backdrop for this fight: the enemy's own, else the map's. */

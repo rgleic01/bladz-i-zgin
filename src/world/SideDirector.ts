@@ -19,6 +19,9 @@ import { mapArea, worldContent } from "./content";
 import { claimPurse, type DeathMap } from "../death/corpse";
 import { deathContent, deathNote } from "../death/content";
 import { objectCentre } from "./exits";
+import type { SpriteRef } from "../battle/content";
+import { allLooks, PAINTED_CHEST, paintedChest, paintedCreature } from "./looks";
+import { mapKey as lookSheet, placePerson, playIdle } from "./paintedCharacters";
 import { animateIdle, sheetKey } from "./sprites";
 import type { MapObject } from "./tiledMap";
 
@@ -70,8 +73,7 @@ export class SideDirector {
       const creature = plan.get(object.name);
       if (!creature || flags[sideFlags.creature(creature.key)]) continue;
       const { x, y } = objectCentre(object);
-      const sprite = scene.add.sprite(x, y, sheetKey(creature.sprite.sheet), creature.sprite.frame).setDepth(95);
-      animateIdle(scene, sprite, creature.sprite, 600);
+      const sprite = creatureSprite(scene, x, y, creature);
       // A faint shimmer marks it as something to talk to, not something to fight.
       scene.tweens.add({ targets: sprite, alpha: { from: 1, to: 0.65 }, duration: 1400, yoyo: true, repeat: -1 });
       this.placed.push({ kind: "creature", creature, sprite });
@@ -85,8 +87,7 @@ export class SideDirector {
       const duelOpen = !flags[sideFlags.creature(creature.key)] && (creature.duel !== "haggle" || duelHaggles(creature).length > 0);
       if (!duelOpen && this.buyback(creature).length === 0) continue;
       const { x, y } = objectCentre(object);
-      const sprite = scene.add.sprite(x, y, sheetKey(creature.sprite.sheet), creature.sprite.frame).setDepth(95);
-      animateIdle(scene, sprite, creature.sprite, 600);
+      const sprite = creatureSprite(scene, x, y, creature);
       scene.tweens.add({ targets: sprite, alpha: { from: 1, to: 0.65 }, duration: 1400, yoyo: true, repeat: -1 });
       this.placed.push({ kind: "creature", creature, sprite });
     }
@@ -96,7 +97,9 @@ export class SideDirector {
     for (const object of chestsReady ? objects.filter((candidate) => candidate.type === "chest") : []) {
       const { x, y } = objectCentre(object);
       const opened = Boolean(flags[sideFlags.chest(mapKey, object.name)]);
-      const sprite = scene.add.sprite(x, y, sheetKey(opened ? CHEST_OPEN_SHEET : CHEST_SHEET), 0).setDepth(90);
+      const sprite = paintedChest()
+        ? scene.add.sprite(x, y + 1, lookSheet(PAINTED_CHEST), opened ? 1 : 0).setDepth(90)
+        : scene.add.sprite(x, y, sheetKey(opened ? CHEST_OPEN_SHEET : CHEST_SHEET), 0).setDepth(90);
       this.placed.push({ kind: "chest", object, sprite });
     }
     for (const object of objects.filter((candidate) => candidate.type === "relic")) {
@@ -284,7 +287,8 @@ export class SideDirector {
       },
       onDone: (outcome) => {
         if (outcome !== "won") return;
-        sprite.setTexture(sheetKey(CHEST_OPEN_SHEET), 0);
+        if (paintedChest()) sprite.setFrame(1);
+        else sprite.setTexture(sheetKey(CHEST_OPEN_SHEET), 0);
         if (reading) {
           const found = reading;
           this.scene.time.delayedCall(60, () => this.read(found));
@@ -446,4 +450,19 @@ function lootRewards(loot: readonly LootEntry[]): { money: number; xp: number; i
     xp: loot.reduce((sum, entry) => sum + (entry.xp ?? 0), 0),
     items: loot.filter((entry) => entry.item).map((entry) => ({ item: entry.item!, count: entry.count ?? 1 })),
   };
+}
+
+/** A speaking creature on the map: its painted figure, standing on the tile like a person, or the DawnLike one. */
+function creatureSprite(scene: Phaser.Scene, x: number, y: number, creature: { id: string; sprite: SpriteRef }): Phaser.GameObjects.Sprite {
+  const painted = paintedCreature(creature.id);
+  const look = painted ? allLooks.characters[painted] : undefined;
+  if (look?.map) {
+    const sprite = scene.add.sprite(x, y, lookSheet(painted!), 0).setDepth(95).setData("painted", painted);
+    placePerson(sprite, look);
+    playIdle(sprite);
+    return sprite;
+  }
+  const sprite = scene.add.sprite(x, y, sheetKey(creature.sprite.sheet), creature.sprite.frame).setDepth(95);
+  animateIdle(scene, sprite, creature.sprite, 600);
+  return sprite;
 }

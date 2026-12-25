@@ -72,9 +72,17 @@ def build_folk():
         entry["companions" if npc in companions else "npcs"].append(npc)
         looks[name] = entry
         done[key] = name
+    for cid, recipe in folk.CREATURES.items():
+        sheets.append(save(row(folk.frames(recipe)), f"folk/c-{cid}.png"))
+        looks[f"c-{cid}"] = {"map": f"characters/folk/c-{cid}.png", "width": 20, "height": 28, "creatures": [cid]}
+    for cid, frames in folk.raw_creatures().items():
+        sheets.append(save(row(frames), f"folk/c-{cid}.png"))
+        looks[f"c-{cid}"] = {"map": f"characters/folk/c-{cid}.png", "width": 20, "height": 28, "creatures": [cid]}
+    sheets.append(save(row(folk.chest_frames()), "folk/c-chest.png"))
+    looks["c-chest"] = {"map": "characters/folk/c-chest.png", "width": 16, "height": 14}
     for entry in looks.values():
         for k in ("npcs", "companions"):
-            if not entry[k]:
+            if k in entry and not entry[k]:
                 del entry[k]
     # content/looks.json: replace the f-… lines at the end of `characters` (text, so the rest of the file stays as written)
     import json
@@ -82,7 +90,7 @@ def build_folk():
     text = open(path).read()
     head, rest = text.split('  "characters": {\n', 1)
     block, tail = rest.split("\n  },\n", 1)
-    lines = [ln.rstrip(",") for ln in block.split("\n") if not ln.startswith('    "f-')]
+    lines = [ln.rstrip(",") for ln in block.split("\n") if not ln.startswith(('    "f-', '    "c-'))]
     lines += [f'    "{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in looks.items()]
     with open(path, "w") as f:
         f.write(head + '  "characters": {\n' + ",\n".join(lines) + "\n  },\n" + tail)
