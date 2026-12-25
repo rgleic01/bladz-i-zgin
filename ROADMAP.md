@@ -231,7 +231,8 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
 **Powrót + Pamięć II (interlude after Area 4; content rounds from `docs/plans/polish-brief-powrot.md`, 2026-12-25):**
 - [x] Round 1 code: listening format `echo` (the word the mist took: a pause in a muffled line), `"muffled": true`
       lines (ffmpeg filter in `npm run audio`), readings files that fill one map's board (`board.map`).
-- [ ] Round 1: readings (6, partly eaten by the mist), the echo bank (40 + 10 muffled), 3 speaking creatures.
+- [x] Round 1: readings (6, partly eaten by the mist), the echo bank (40 + 10 muffled), 3 speaking creatures
+      (PR #20, merged 2026-12-25; voiced).
 - [ ] Round 2: Powrót part 1 (the swallowed village, mute villagers, Dobrawa's empty hut, the toy). Code first: map
       `powrot` (the village in thick mist, no music, only wind), the port's `to-powrot` exit, the villagers moved over.
 - [ ] Round 3: Pamięć II (playing as Dobrawa, the night she gives the child to the salt merchant; the lullaby's second

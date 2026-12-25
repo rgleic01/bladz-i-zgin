@@ -269,9 +269,17 @@ Code to build, in order (each before the round that needs it):
       throwaway item. Content folder for the act: content/area4-powrot/ (and content/area4-pamiec2/ in Round 3).
       Decisions in the brief (tell Rob): Dobrawa at the grave humming, the priest gone by his own will, the old
       village calls her „Dobrawo”, Hanka arranges the salt merchant, no boss/gate/chests/relic in Powrót.
-- [ ] Next: Rob says "next: Powrót Round 1" to the content session. Before Round 2: the powrot map (painted look:
-      village in mist), the to-powrot exit, pw- villagers, no music. Before Round 3: generalised memories, pamiec2,
-      Dobrawa's walk sheet.
+- [x] Powrót Round 1 merged (PR #20, 2026-12-25): content/area4-powrot/ (6 readings, 40 echoes + 10 muffled, creatures
+      bezimienny / licho / nocnica with 6 items each). The PR fixed areaOfPath for `area<N>-<part>/`; I fixed the same
+      regex in src/words/catalog.ts (99 Powrót + 24 Pamięć I words now count). 107 lines voiced (2,493/2,493).
+      Echo audio reworked after measuring: two voices (child, woman) barely paused at the gap, so echo lines are now
+      voiced in two parts (the first ends „…”) joined by ECHO_GAP_SOUND (1.1 s faint brown-noise wind); muffle softened
+      to lowpass 2600+3400, lighter echo (Whisper lost s/ś/sz at 1900). Whisper on all 74 muffled lines: words heard,
+      gaps heard as breaks; two bad takes re-rendered. PR doubts for Rob: bell season (autumn vs spring), echo-017
+      hint, echo-007 rozpaliłem/rozpalałem, Nocnica not in WORLD_PLAN.
+- [ ] Next: the powrot map on branch visual/powrot (painted village in thick mist, no music, wind only: track 21),
+      gallery, Rob's yes before merging. Then the to-powrot exit and pw- villagers. Before Round 3: generalised
+      memories, pamiec2, Dobrawa's walk sheet.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
