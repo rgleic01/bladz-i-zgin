@@ -91,7 +91,12 @@ Tools: art builders need numpy/scipy/Pillow (no system Python has them: a venv, 
   (npcs/companions lists). Code: looks.ts paintedNpc/paintedCompanion, paintedCharacters.ts placePerson/markerY,
   WorldScene NPCs, QuestDirector markers/moves/figures, BattleScene companions (2× battle sheets). 537 tests OK.
   Gallery: https://claude.ai/artifact/WgzauWE8GS93pX46LYFAtj. NOT done yet: speaking side creatures (creatures.json:
-  boginka, syrena, kikimora…), 15 enemies still DawnLike, relic stage figures. Next: branch visual/creatures.: build_village.py --memory writes the pamiec1
+  boginka, syrena, kikimora…), 15 enemies still DawnLike, relic stage figures. Next: branch visual/creatures.
+- [ ] Creatures (branch visual/creatures, pushed, WAITING for Rob's yes): speaking creatures (folk.py CREATURES +
+  RAW grids), chest (c-chest), prolog guard; enemies in beasts.py (sculpts: wisp, raven, viper, mud, topielica,
+  bandit, guard, Wodnik, werewolf; map sprites = scaled sculpts) + recoloured black dog / old utopiec (battlers
+  wolf/utopiec take pal=), crossroads wolf reuses wilk. Builder writes c-/e- entries. 537 tests OK.
+  Gallery: https://claude.ai/artifact/4CgntLbXNWgQbyHh364Dxm: build_village.py --memory writes the pamiec1
   pack (same ground; summer: green crowns, linden in blossom, rye, meadow flowers in patches, no puddles, less moss,
   dead trees alive, 3 of 5 graves not dug yet; all pixels lifted and warmed). Plain build_village.py is byte-identical.
   looks.json maps.pamiec1: warm low darkness, sunbeams, motes, bloom. Shots must wait out the title card + fade.

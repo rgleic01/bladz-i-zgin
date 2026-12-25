@@ -14,6 +14,7 @@ from PIL import Image
 
 import battlers as B
 import characters as C
+import beasts
 import folk
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "public", "assets", "looks", "characters")
@@ -48,6 +49,39 @@ def main():
         out.resize((out.width * 3, out.height * 3), 0).save("/tmp/characters.png")
 
 
+def build_enemies(sheets):
+    """The rest of the enemies (beasts.py, and recolours of the wolf and the utopiec): map and battle sheets into
+    characters/folk/e-<name>-map.png and -battle.png, with their looks.json entries (e-<name>)."""
+    looks = {}
+
+    def add(name, enemies, map_frames, battle_frames, boss=False):
+        sheets.append(save(row(map_frames), f"folk/e-{name}-map.png"))
+        sheets.append(save(row(battle_frames), f"folk/e-{name}-battle.png"))
+        h, w = map_frames[0].shape[:2]
+        entry = {"enemies": enemies, "map": f"characters/folk/e-{name}-map.png", "width": w, "height": h,
+                 "battle": f"characters/folk/e-{name}-battle.png"}
+        if boss:
+            entry["battleSize"] = B.BOSS
+        looks[f"e-{name}"] = entry
+
+    for name, (fn, k) in beasts.SCULPTED.items():
+        frames = beasts.battle(fn)
+        add(name, beasts.ENEMIES[name], beasts.small(fn, k), frames, boss=frames[0].shape[0] == B.BOSS)
+    black = {"wolf": "black", "ember": "herb"}
+    dog_keys = {ch: ("black", step) if ramp == "stone" else ("herb", 4) if ramp == "ember" else (ramp, step)
+                for ch, (ramp, step) in C.WOLF_KEYS.items()}
+    add("czarny-pies", ["czarny-pies"], C.idle_frames(C.WOLF, {**dog_keys, "b": ("black", 3), "B": ("black", 2), "n": ("black", 1)}, "wolf"),
+        B.sheet_frames(lambda **kw: B.wolf(pal=black, **kw)))
+    old = {"drowned": "livid", "pine": "wolf", "cloak": "black", "grass": "drowned"}
+    old_keys = {ch: (old.get(ramp, ramp), step) for ch, (ramp, step) in C.UTOPIEC_KEYS.items()}
+    add("stary-utopiec", ["stary-utopiec"], C.idle_frames(C.UTOPIEC, old_keys, "utopiec"),
+        B.sheet_frames(lambda **kw: B.utopiec(pal=old, **kw)))
+    # the crossroads wolf is a wolf
+    looks["e-wilk-wilkolaka"] = {"enemies": ["wilk-wilkolaka"], "map": "characters/wilk-map.png", "width": 30, "height": 17,
+                                 "battle": "characters/wilk-battle.png"}
+    return looks
+
+
 def build_folk():
     """Townsfolk (folk.py): one 4-frame idle sheet per look into characters/folk, and their looks.json entries
     (content/looks.json `characters`, names f-<id>, rewritten in place)."""
@@ -72,9 +106,18 @@ def build_folk():
         entry["companions" if npc in companions else "npcs"].append(npc)
         looks[name] = entry
         done[key] = name
+    for cid, recipe in folk.CREATURES.items():
+        sheets.append(save(row(folk.frames(recipe)), f"folk/c-{cid}.png"))
+        looks[f"c-{cid}"] = {"map": f"characters/folk/c-{cid}.png", "width": 20, "height": 28, "creatures": [cid]}
+    for cid, frames in folk.raw_creatures().items():
+        sheets.append(save(row(frames), f"folk/c-{cid}.png"))
+        looks[f"c-{cid}"] = {"map": f"characters/folk/c-{cid}.png", "width": 20, "height": 28, "creatures": [cid]}
+    sheets.append(save(row(folk.chest_frames()), "folk/c-chest.png"))
+    looks["c-chest"] = {"map": "characters/folk/c-chest.png", "width": 16, "height": 14}
+    looks.update(build_enemies(sheets))
     for entry in looks.values():
         for k in ("npcs", "companions"):
-            if not entry[k]:
+            if k in entry and not entry[k]:
                 del entry[k]
     # content/looks.json: replace the f-… lines at the end of `characters` (text, so the rest of the file stays as written)
     import json
@@ -82,7 +125,7 @@ def build_folk():
     text = open(path).read()
     head, rest = text.split('  "characters": {\n', 1)
     block, tail = rest.split("\n  },\n", 1)
-    lines = [ln.rstrip(",") for ln in block.split("\n") if not ln.startswith('    "f-')]
+    lines = [ln.rstrip(",") for ln in block.split("\n") if not ln.startswith(('    "f-', '    "c-', '    "e-'))]
     lines += [f'    "{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in looks.items()]
     with open(path, "w") as f:
         f.write(head + '  "characters": {\n' + ",\n".join(lines) + "\n  },\n" + tail)

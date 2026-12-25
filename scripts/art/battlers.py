@@ -12,7 +12,14 @@ from sculpt import Cap, Ell, render
 W = H = 64
 
 
-def utopiec(breath=0.0, strike=0.0, hurt=0.0):
+def swap(parts, glints, pal):
+    """The same figure in other ramps (`pal`: ramp → ramp), e.g. a black dog from the wolf."""
+    if not pal:
+        return parts, glints
+    return [replace(p, ramp=pal.get(p.ramp, p.ramp)) for p in parts], [(x, y, pal.get(r, r), s) for x, y, r, s in glints]
+
+
+def utopiec(breath=0.0, strike=0.0, hurt=0.0, pal=None):
     """A drowned boy gone wrong: a sagging belly on bony legs, hunched, head pushed forward under a sodden red cap,
     weed for hair, skin mottled and wet."""
     sx = -7 * strike + 3 * hurt  # lunge towards the party (left before flipping) or reel back
@@ -75,10 +82,11 @@ def utopiec(breath=0.0, strike=0.0, hurt=0.0):
         (45 + sx, 50 + 2 * b, "water", 6),
         (hx + 9, hy + 11 + 2 * b, "water", 7),
     ]
+    parts, glints = swap(parts, glints, pal)
     return render(W, H, parts, seed=3, glints=glints)
 
 
-def wolf(breath=0.0, strike=0.0, hurt=0.0):
+def wolf(breath=0.0, strike=0.0, hurt=0.0, pal=None):
     """A lean grey wolf, head low, eyes catching the light. Strike: a lunge with bared teeth; hurt: it shies back."""
     sx = -6 * strike + 3 * hurt
     b = breath
@@ -131,6 +139,7 @@ def wolf(breath=0.0, strike=0.0, hurt=0.0):
         glints += [(hx - 11 + i, hy + 1.2, "bone", 7) for i in range(0, 8, 2)]  # teeth
         glints += [(hx - 9 + i, hy + 3.2, "bone", 6) for i in range(0, 6, 2)]
         glints += [(hx - 11 + i, hy + 2.2, "herb", 2) for i in range(8)]
+    parts, glints = swap(parts, glints, pal)
     return render(W, H, parts, seed=5, glints=glints, contour=2.0)
 
 

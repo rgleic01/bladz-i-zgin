@@ -5,7 +5,8 @@ import { npcById } from "../quests/content";
 import { ASSET } from "../scenes/BootScene";
 import { gameStore } from "../state/store";
 import { containsPoint, type Point } from "./exits";
-import { paintedMap } from "./looks";
+import { allLooks, paintedMap, paintedNpc } from "./looks";
+import { mapKey, placePerson, playIdle } from "./paintedCharacters";
 import { sheetKey } from "./sprites";
 import type { MapObject } from "./tiledMap";
 
@@ -110,7 +111,15 @@ export class PrologDirector {
     const x = (Number(trigger.properties.guardX) + 0.5) * 16;
     const y = (Number(trigger.properties.guardY) + 0.5) * 16;
     if (guard && Number.isFinite(x) && Number.isFinite(y)) {
-      const sprite = this.scene.add.sprite(x, y, sheetKey(guard.sprite.sheet), guard.sprite.frame).setDepth(98).setAlpha(0);
+      const painted = paintedNpc(guard.id);
+      const look = painted ? allLooks.characters[painted] : undefined;
+      const sprite = look?.map
+        ? this.scene.add.sprite(x, y, mapKey(painted!), 0).setDepth(98).setAlpha(0)
+        : this.scene.add.sprite(x, y, sheetKey(guard.sprite.sheet), guard.sprite.frame).setDepth(98).setAlpha(0);
+      if (look?.map) {
+        placePerson(sprite, look);
+        playIdle(sprite);
+      }
       this.scene.tweens.add({ targets: sprite, alpha: 1, duration: 600 });
     }
     // The mist closes in behind, and so does the follower.
