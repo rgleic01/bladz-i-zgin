@@ -62,7 +62,7 @@ function buildCatalog(): Map<string, WordInfo> {
     }
   }
   for (const [path, json] of Object.entries(areaFiles)) {
-    const area = Number(/content\/area(\d+)\//.exec(path)?.[1]);
+    const area = Number(/content\/area(\d+)(?:-[^/]+)?\//.exec(path)?.[1]); // area4-powrot counts as Area 4
     if (!Number.isInteger(area)) continue;
     walkGlossaries(json, "", (glossary, id) => {
       for (const entry of glossary) add({ ...entry, base: entry.base ?? "" }, `area${area}:${id}`, undefined, area);

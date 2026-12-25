@@ -12,6 +12,12 @@ describe("word catalog", () => {
     expect(torch?.challenges.some((id) => id.startsWith("area1:"))).toBe(true);
   });
 
+  it("counts folders with a part after the area number (area4-powrot, area2-pamiec1)", () => {
+    expect(areaLemmas(4).has("ambona")).toBe(true);
+    expect(wordCatalog.get("ambona")?.challenges.some((id) => id.startsWith("area4:"))).toBe(true);
+    expect(areaLemmas(2).has("chować się")).toBe(true);
+  });
+
   it("keys entries like the save (lowercase base form)", () => {
     for (const lemma of wordCatalog.keys()) expect(lemma).toBe(lemma.trim().toLocaleLowerCase("pl"));
   });
