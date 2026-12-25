@@ -7,7 +7,8 @@ import type { GlossaryEntry } from "../challenge/content";
  * Validated on load: a broken reference fails loudly at startup, not mid-quest.
  */
 
-export type VoicedLine = { id: string; voice: string; text: string; en: string };
+/** A spoken line. In a quest step, `when` makes it play only while the condition holds (same shape as npcs.json). */
+export type VoicedLine = { id: string; voice: string; text: string; en: string; when?: NpcWhen };
 
 export type Question = { id: string; lang: "en" | "pl"; prompt: string; answers: string[]; explanation?: string; keyPhrase?: string };
 
@@ -191,6 +192,7 @@ export function validateQuestContent(
     if (lineIds.has(line.id)) problems.push(`${where}: duplicate line id ${line.id}`);
     lineIds.add(line.id);
     if (!(line.voice in npcsFile.voices)) problems.push(`${where}: line ${line.id} has unknown voice "${line.voice}"`);
+    if (line.when?.quest && !questIds.has(line.when.quest)) problems.push(`${where}: line ${line.id} refers to unknown quest "${line.when.quest}"`);
   };
   const checkQuestion = (question: Question, where: string) => {
     if (question.answers?.length !== 4) problems.push(`${where}: question ${question.id} needs 4 answers`);
@@ -281,6 +283,7 @@ export function validateQuestContent(
         if (step.at) checkSpot(step.at, at);
       }
       if (step.kind === "dictation") {
+        if (step.lines.some((line) => line.when)) problems.push(`${at}: dictation lines cannot have when (pass counts them)`);
         if (!step.lines.length || step.pass < 1 || step.pass > step.lines.length) problems.push(`${at}: pass must be 1–${step.lines.length}`);
         for (const id of Object.keys(step.accept ?? {})) if (!step.lines.some((line) => line.id === id)) problems.push(`${at}: accept for unknown line ${id}`);
       }

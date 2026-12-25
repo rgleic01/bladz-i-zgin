@@ -57,7 +57,18 @@ export function currentStep(state: State, quest: Quest): QuestStep | undefined {
   const progress = state.quests[quest.id];
   if (progress?.status !== "active") return undefined;
   const step = quest.steps[progress.step ?? 0];
-  return step && resolveStep(step, questVariant(state, quest));
+  return step && withLinesNow(state, resolveStep(step, questVariant(state, quest)));
+}
+
+/** The step with only the lines (and a choice's `after` lines) whose `when` holds now. */
+export function withLinesNow<T extends QuestStep>(state: State, step: T): T {
+  const holds = (line: VoicedLine) => !line.when || whenMatches(state, line.when);
+  const lines = "lines" in step && step.lines ? step.lines : undefined;
+  const conditional = lines?.some((line) => line.when) || (step.kind === "choice" && step.options.some((option) => option.after.some((line) => line.when)));
+  if (!conditional) return step;
+  const out = { ...step, ...(lines ? { lines: lines.filter(holds) } : {}) } as T;
+  if (out.kind === "choice") out.options = out.options.map((option) => ({ ...option, after: option.after.filter(holds) }));
+  return out;
 }
 
 /** One finished step's spoken lines, for the transcript in the quest log. */
@@ -74,7 +85,7 @@ export function heardLines(state: State, quest: Quest): HeardStep[] {
   const finished = progress.status === "done" ? quest.steps.length : (progress.step ?? 0);
   const variant = questVariant(state, quest);
   return quest.steps.slice(0, finished).flatMap((raw) => {
-    const step = resolveStep(raw, variant);
+    const step = withLinesNow(state, resolveStep(raw, variant));
     const lines: VoicedLine[] = "lines" in step && step.lines ? [...step.lines] : [];
     if (step.kind === "choice") {
       const picked = step.options.find((option) => state.flags[option.flag]);

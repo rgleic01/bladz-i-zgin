@@ -1,7 +1,7 @@
 import type { DeepReadonly } from "../state/GameStore";
 import schoolJson from "../../content/school.json";
 import { quests, resolveStep, type ListenStep, type Quest, type ReadStep } from "../quests/content";
-import { questVariant } from "../quests/engine";
+import { questVariant, withLinesNow } from "../quests/engine";
 import type { SaveData } from "../state/save";
 import { boardReadings, type BoardReading } from "./content";
 import type { ListeningFormat, ListeningItem } from "./listening";
@@ -80,7 +80,7 @@ export function drillAvailable(bank: readonly ListeningItem[], drill: Drill, max
 export function knownStories(state: State): Array<{ quest: Quest; step: ListenStep }> {
   return quests.flatMap((quest) =>
     quest.steps.slice(0, finishedSteps(state, quest)).flatMap((step) => {
-      const resolved = resolveStep(step, questVariant(state, quest));
+      const resolved = withLinesNow(state, resolveStep(step, questVariant(state, quest)));
       return resolved.kind === "listen" ? [{ quest, step: resolved }] : [];
     }),
   );

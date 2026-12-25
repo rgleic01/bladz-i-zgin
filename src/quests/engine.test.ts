@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buyBack } from "../progression/confiscation";
 import { newSave, type SaveData } from "../state/save";
 import { npcById, questById } from "./content";
-import { activeQuests, choose, figuresOn, finishStep, goneScenery, heardLines, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
+import { activeQuests, choose, withLinesNow, figuresOn, finishStep, goneScenery, heardLines, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
 
 const q = (id: string) => questById.get(id)!;
 /** Reward amounts come from content, so rebalancing grosze doesn't break these tests. */
@@ -293,5 +293,20 @@ describe("heard lines (the quest log's free transcript)", () => {
     const heard = heardLines(save, quest).find((entry) => entry.stepId === choice.id)!;
     expect(heard.lines).toEqual([...choice.lines, ...first.after]);
     expect(heard.lines.some((line) => second.after.includes(line))).toBe(false);
+  });
+});
+
+describe("step lines with when (Area 4 R7: two versions of a line by flag)", () => {
+  it("plays only the lines whose when holds, in steps and a choice's after lines", () => {
+    const save = fresh();
+    const line = (id: string, when?: { flag?: string; flagNot?: string }) => ({ id, voice: "man", text: id, en: id, ...(when ? { when } : {}) });
+    const talk = { id: "s", kind: "talk" as const, npc: "soltys", lines: [line("both"), line("hired", { flag: "x" }), line("new", { flagNot: "x" })] };
+    expect(withLinesNow(save, talk).lines.map((l) => l.id)).toEqual(["both", "new"]);
+    save.flags.x = true;
+    expect(withLinesNow(save, talk).lines.map((l) => l.id)).toEqual(["both", "hired"]);
+    const choice = { id: "c", kind: "choice" as const, lines: [line("ask")], options: [{ id: "o", text: "o", en: "o", flag: "f", after: [line("a"), line("b", { flagNot: "x" })] }] };
+    expect(withLinesNow(save, choice).options[0].after.map((l) => l.id)).toEqual(["a"]);
+    const plain = { ...talk, lines: [line("only")] };
+    expect(withLinesNow(save, plain)).toBe(plain);
   });
 });
