@@ -1,0 +1,2314 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Powrót listening bank: 40 echoes (pw-l-echo-001…040, the word the mist took) and 10 whole, muffled items of older formats. Echo difficulty 10 × 1, 20 × 2, 10 × 3; items 001–010 have the English help line, the rest are in Polish. No fast lines.",
+    "What the echoes practise: genitive after bez / nie ma / szukać / bać się / a negated verb, instrumental after z / pod / nad, dative (babci, komu), accusative (kogoś, kogo, mnie), numerals (jedenastu, dwie, czworo, siedmiu), aspect (przyszedł, wołałam, przypomniałam, wyjeżdżali, oduczyła), the conditional once (siedziałabym).",
+    "Every wrong option was checked against the whole item. Where a wrong option has the right form, the meaning rules it out: echo-017 (zaczynam), 031 (kto, czego), 032 (mąż), 035 (ośmiu), 039 (nauczyła); see the explanations.",
+    "Seeds for Rounds 2–4: Jan and Kasia's cat is still in the house and the neighbour has lost the key (detail-001); Dobrawa's hut stands open and dark, and she went out without a lantern (echo-026); a wooden toy can be seen from the threshold (notSaid-002); an empty cradle in one cottage (echo-029); Wojciech has no words left (echo-028); the innkeeper remembers whispers about a child (echo-034); a boy has drawn someone he can't place (echo-016); Dobrawa hums to remember (echo-017).",
+    "The priest leaves after All Souls' with a lit lantern at dawn (detail-002), as in the guard's log (pw-r-log-01)."
+  ],
+  "items": [
+    {
+      "id": "pw-l-echo-001",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Nie wychodź bez ___, na dworze jest zimno.",
+          "en": "Don't go out without your sheepskin coat, it's cold outside."
+        }
+      ],
+      "options": [
+        "kożucha",
+        "kożuch",
+        "kożuchem",
+        "kożuchowi"
+      ],
+      "answer": "kożucha",
+      "explanation": "„Bez” always takes the genitive: bez kożucha.",
+      "keyPhrase": "bez kożucha",
+      "glossary": [
+        {
+          "form": "kożucha",
+          "base": "kożuch",
+          "english": "sheepskin coat"
+        },
+        {
+          "form": "na dworze",
+          "base": "na dworze",
+          "english": "outside"
+        }
+      ],
+      "tags": [
+        "village",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-002",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Nie ma już ___, bo młynarz wyjechał do miasteczka.",
+          "en": "There's no bread left, because the miller has left for the market town."
+        }
+      ],
+      "options": [
+        "chleba",
+        "chleb",
+        "chlebem",
+        "chlebowi"
+      ],
+      "answer": "chleba",
+      "explanation": "„Nie ma” + genitive: nie ma chleba.",
+      "keyPhrase": "Nie ma już chleba",
+      "glossary": [
+        {
+          "form": "chleba",
+          "base": "chleb",
+          "english": "bread"
+        },
+        {
+          "form": "młynarz",
+          "base": "młynarz",
+          "english": "miller"
+        },
+        {
+          "form": "miasteczka",
+          "base": "miasteczko",
+          "english": "market town"
+        }
+      ],
+      "tags": [
+        "village",
+        "food",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-003",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Mamo, boję się ___! Ona patrzy przez okno.",
+          "en": "Mum, I'm scared of the mist! It's looking in at the window."
+        }
+      ],
+      "options": [
+        "mgły",
+        "mgła",
+        "mgłą",
+        "mgle"
+      ],
+      "answer": "mgły",
+      "explanation": "„Bać się” takes the genitive: boję się mgły. „Ona” is the mist.",
+      "keyPhrase": "boję się mgły",
+      "glossary": [
+        {
+          "form": "boję się",
+          "base": "bać się",
+          "english": "to be afraid (of)"
+        },
+        {
+          "form": "mgły",
+          "base": "mgła",
+          "english": "mist"
+        }
+      ],
+      "tags": [
+        "village",
+        "mist",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-004",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Stój! Kto idzie? Bez ___ nikogo nie wpuszczę.",
+          "en": "Halt! Who goes there? I'm not letting anyone in without the password."
+        }
+      ],
+      "options": [
+        "hasła",
+        "hasło",
+        "hasłem",
+        "haśle"
+      ],
+      "answer": "hasła",
+      "explanation": "„Bez” + genitive: bez hasła.",
+      "keyPhrase": "Bez hasła",
+      "glossary": [
+        {
+          "form": "hasła",
+          "base": "hasło",
+          "english": "password"
+        },
+        {
+          "form": "wpuszczę",
+          "base": "wpuszczać / wpuścić",
+          "english": "to let in"
+        }
+      ],
+      "tags": [
+        "village",
+        "guard",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-005",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Rano siadam z ___ na progu i razem czekamy na słońce.",
+          "en": "In the morning I sit down on the doorstep with my dog, and we wait for the sun together."
+        }
+      ],
+      "options": [
+        "psem",
+        "psa",
+        "pies",
+        "psu"
+      ],
+      "answer": "psem",
+      "explanation": "„Z” (together with) takes the instrumental: z psem.",
+      "keyPhrase": "siadam z psem",
+      "glossary": [
+        {
+          "form": "psem",
+          "base": "pies",
+          "english": "dog"
+        },
+        {
+          "form": "progu",
+          "base": "próg",
+          "english": "doorstep, threshold"
+        }
+      ],
+      "tags": [
+        "village",
+        "animals",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-006",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "W każdym ___ stoi świeca, a na dworze i tak jest ciemno.",
+          "en": "There's a candle standing in every window, and it's still dark outside."
+        }
+      ],
+      "options": [
+        "oknie",
+        "okno",
+        "oknem",
+        "okna"
+      ],
+      "answer": "oknie",
+      "explanation": "„W” with „stoi” (where?) takes the locative: w każdym oknie.",
+      "keyPhrase": "W każdym oknie stoi świeca",
+      "glossary": [
+        {
+          "form": "oknie",
+          "base": "okno",
+          "english": "window"
+        },
+        {
+          "form": "świeca",
+          "base": "świeca",
+          "english": "candle"
+        },
+        {
+          "form": "i tak",
+          "base": "i tak",
+          "english": "still, all the same"
+        }
+      ],
+      "tags": [
+        "village",
+        "night",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-007",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Kuźnia stoi zimna. Od tygodnia nie rozpaliłem ___.",
+          "en": "The forge is standing cold. I haven't lit the fire for a week."
+        }
+      ],
+      "options": [
+        "ognia",
+        "ogień",
+        "ogniem",
+        "ogniowi"
+      ],
+      "answer": "ognia",
+      "explanation": "After a negated verb the object is in the genitive: rozpaliłem ogień, but nie rozpaliłem ognia.",
+      "keyPhrase": "nie rozpaliłem ognia",
+      "glossary": [
+        {
+          "form": "Kuźnia",
+          "base": "kuźnia",
+          "english": "forge"
+        },
+        {
+          "form": "rozpaliłem",
+          "base": "rozpalać / rozpalić",
+          "english": "to light (a fire)"
+        },
+        {
+          "form": "ognia",
+          "base": "ogień",
+          "english": "fire"
+        }
+      ],
+      "tags": [
+        "village",
+        "work",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-008",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Pobawimy się? Znam ___ zabawę, nikt jej tu już nie pamięta.",
+          "en": "Shall we play? I know an old game, nobody here remembers it any more."
+        }
+      ],
+      "options": [
+        "starą",
+        "stara",
+        "starej",
+        "stare"
+      ],
+      "answer": "starą",
+      "explanation": "„Znam” takes the accusative, and „zabawa” is feminine: znam starą zabawę.",
+      "keyPhrase": "Znam starą zabawę",
+      "glossary": [
+        {
+          "form": "Pobawimy się",
+          "base": "bawić się / pobawić się",
+          "english": "to play"
+        },
+        {
+          "form": "zabawę",
+          "base": "zabawa",
+          "english": "game"
+        }
+      ],
+      "tags": [
+        "village",
+        "children",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-009",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Daj ___ trochę zupy, od rana nic nie jadła.",
+          "en": "Give Grandma a bit of soup, she hasn't eaten anything since the morning."
+        }
+      ],
+      "options": [
+        "babci",
+        "babcia",
+        "babcię",
+        "babcią"
+      ],
+      "answer": "babci",
+      "explanation": "„Dać” komu? takes the dative: daj babci.",
+      "keyPhrase": "Daj babci trochę zupy",
+      "glossary": [
+        {
+          "form": "babci",
+          "base": "babcia",
+          "english": "grandmother"
+        },
+        {
+          "form": "zupy",
+          "base": "zupa",
+          "english": "soup"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-010",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Zioła suszę pod ___, tam jest najcieplej.",
+          "en": "I dry my herbs under the roof, it's warmest there."
+        }
+      ],
+      "options": [
+        "dachem",
+        "dach",
+        "dachu",
+        "dachowi"
+      ],
+      "answer": "dachem",
+      "explanation": "„Pod” (where?) takes the instrumental: pod dachem.",
+      "keyPhrase": "suszę pod dachem",
+      "glossary": [
+        {
+          "form": "Zioła",
+          "base": "ziele / zioła",
+          "english": "herbs"
+        },
+        {
+          "form": "suszę",
+          "base": "suszyć",
+          "english": "to dry"
+        },
+        {
+          "form": "dachem",
+          "base": "dach",
+          "english": "roof"
+        }
+      ],
+      "tags": [
+        "village",
+        "herbs",
+        "echo"
+      ],
+      "difficulty": 1,
+      "lang": "en",
+      "reviewed": false,
+      "_note": "Among the first echoes: English help line."
+    },
+    {
+      "id": "pw-l-echo-011",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Kiedyś przychodziło tu pół wsi. Wczoraj ___ jeden człowiek i od razu wyszedł.",
+          "en": "Half the village used to come here. Yesterday one man came, and left straight away."
+        }
+      ],
+      "options": [
+        "przyszedł",
+        "przychodził",
+        "przyjdzie",
+        "przyszli"
+      ],
+      "answer": "przyszedł",
+      "explanation": "One visit, yesterday, finished: perfective „przyszedł”. „Przychodziło” in the first sentence is the old habit.",
+      "keyPhrase": "Wczoraj przyszedł jeden człowiek",
+      "glossary": [
+        {
+          "form": "pół wsi",
+          "base": "pół wsi",
+          "english": "half the village"
+        },
+        {
+          "form": "od razu",
+          "base": "od razu",
+          "english": "straight away"
+        }
+      ],
+      "tags": [
+        "village",
+        "inn",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-012",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Co wieczór ___ sąsiadkę, żeby razem prząść. Wczoraj zawołałam i nikt nie odpowiedział.",
+          "en": "Every evening I would call my neighbour, so that we could spin together. Yesterday I called and nobody answered."
+        }
+      ],
+      "options": [
+        "wołałam",
+        "zawołałam",
+        "wołałem",
+        "wołać"
+      ],
+      "answer": "wołałam",
+      "explanation": "„Co wieczór” is a habit, so the imperfective: wołałam. The single call yesterday is perfective: zawołałam.",
+      "keyPhrase": "Co wieczór wołałam sąsiadkę",
+      "glossary": [
+        {
+          "form": "wołałam",
+          "base": "wołać / zawołać",
+          "english": "to call"
+        },
+        {
+          "form": "sąsiadkę",
+          "base": "sąsiadka",
+          "english": "neighbour (woman)"
+        },
+        {
+          "form": "prząść",
+          "base": "prząść",
+          "english": "to spin (yarn)"
+        }
+      ],
+      "tags": [
+        "village",
+        "evening",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-013",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "W całej wsi zostało nas ___. Rano było nas jeszcze dwunastu.",
+          "en": "There are eleven of us left in the whole village. This morning there were still twelve."
+        }
+      ],
+      "options": [
+        "jedenastu",
+        "jedenaście",
+        "jedenastoma",
+        "jedenasty"
+      ],
+      "answer": "jedenastu",
+      "explanation": "A group with men in it: „było nas dwunastu”, so „zostało nas jedenastu”.",
+      "keyPhrase": "zostało nas jedenastu",
+      "glossary": [
+        {
+          "form": "zostało",
+          "base": "zostawać / zostać",
+          "english": "to be left, remain"
+        },
+        {
+          "form": "jedenastu",
+          "base": "jedenaście",
+          "english": "eleven"
+        }
+      ],
+      "tags": [
+        "village",
+        "numbers",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-014",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Zapomniałam, jak ma na imię moja ___ córka. Moja własna!",
+          "en": "I've forgotten what my elder daughter is called. My own daughter!"
+        }
+      ],
+      "options": [
+        "starsza",
+        "starszą",
+        "starszej",
+        "starszy"
+      ],
+      "answer": "starsza",
+      "explanation": "„Córka” is the subject of „ma na imię”, so the nominative: moja starsza córka.",
+      "keyPhrase": "moja starsza córka",
+      "glossary": [
+        {
+          "form": "ma na imię",
+          "base": "mieć na imię",
+          "english": "to be called"
+        },
+        {
+          "form": "własna",
+          "base": "własny",
+          "english": "own"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-015",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Szukam ___, który robił tu beczki. Dom stoi, beczki stoją, a jego nikt nie pamięta.",
+          "en": "I'm looking for the man who used to make barrels here. The house is standing, the barrels are standing, and nobody remembers him."
+        }
+      ],
+      "options": [
+        "człowieka",
+        "człowiek",
+        "człowiekiem",
+        "człowiekowi"
+      ],
+      "answer": "człowieka",
+      "explanation": "„Szukać” takes the genitive: szukam człowieka.",
+      "keyPhrase": "Szukam człowieka",
+      "glossary": [
+        {
+          "form": "Szukam",
+          "base": "szukać",
+          "english": "to look for"
+        },
+        {
+          "form": "beczki",
+          "base": "beczka",
+          "english": "barrel"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-016",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Narysowałem naszą rodzinę. Mamę, tatę, siebie i ___. Tylko nie wiem, kto to jest.",
+          "en": "I've drawn our family. Mum, Dad, me and someone else. Only I don't know who it is."
+        }
+      ],
+      "options": [
+        "kogoś",
+        "ktoś",
+        "komuś",
+        "kimś"
+      ],
+      "answer": "kogoś",
+      "explanation": "All the people in the drawing are objects of „narysowałem”: mamę, tatę, siebie, kogoś (accusative).",
+      "keyPhrase": "siebie i kogoś",
+      "glossary": [
+        {
+          "form": "Narysowałem",
+          "base": "rysować / narysować",
+          "english": "to draw"
+        },
+        {
+          "form": "rodzinę",
+          "base": "rodzina",
+          "english": "family"
+        },
+        {
+          "form": "kogoś",
+          "base": "ktoś",
+          "english": "someone"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "child",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "The child nobody can place (mystery B)."
+    },
+    {
+      "id": "pw-l-echo-017",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Kiedy nucę, to pamiętam. A kiedy ___, wszystko mi ucieka.",
+          "en": "When I hum, I remember. And when I stop, it all slips away from me."
+        }
+      ],
+      "options": [
+        "przestaję",
+        "przestać",
+        "przestałam",
+        "zaczynam"
+      ],
+      "answer": "przestaję",
+      "explanation": "Humming keeps the memory, so it slips away when she does the opposite: „kiedy przestaję”. The present tense matches „nucę” and „ucieka”.",
+      "keyPhrase": "A kiedy przestaję",
+      "glossary": [
+        {
+          "form": "nucę",
+          "base": "nucić",
+          "english": "to hum"
+        },
+        {
+          "form": "przestaję",
+          "base": "przestawać / przestać",
+          "english": "to stop"
+        }
+      ],
+      "tags": [
+        "village",
+        "herbs",
+        "lullaby",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Dobrawa. Close on purpose to the young mother's last line in Pamięć I („Bo kiedy śpiewam, to pamiętam. A kiedy przestaję…”): a reward for players who remember it."
+    },
+    {
+      "id": "pw-l-echo-018",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Podkowa wisi nad ___ od trzydziestu lat, a mgła i tak weszła.",
+          "en": "The horseshoe has been hanging over the door for thirty years, and the mist still came in."
+        }
+      ],
+      "options": [
+        "drzwiami",
+        "drzwi",
+        "drzwiom",
+        "drzwiach"
+      ],
+      "answer": "drzwiami",
+      "explanation": "„Nad” (where?) takes the instrumental, and „drzwi” is always plural: nad drzwiami.",
+      "keyPhrase": "wisi nad drzwiami",
+      "glossary": [
+        {
+          "form": "Podkowa",
+          "base": "podkowa",
+          "english": "horseshoe"
+        },
+        {
+          "form": "drzwiami",
+          "base": "drzwi",
+          "english": "door"
+        },
+        {
+          "form": "i tak",
+          "base": "i tak",
+          "english": "still, all the same"
+        }
+      ],
+      "tags": [
+        "village",
+        "work",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-019",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "A gdzie jest twój brat?",
+          "en": "And where is your brother?"
+        },
+        {
+          "voice": "child",
+          "text": "Jaki brat? Przecież ja nie mam ___.",
+          "en": "What brother? But I haven't got a brother."
+        }
+      ],
+      "options": [
+        "brata",
+        "brat",
+        "bratem",
+        "bratu"
+      ],
+      "answer": "brata",
+      "explanation": "„Mam brata” and „nie mam brata” look the same, because „brat” is a person: accusative = genitive.",
+      "keyPhrase": "ja nie mam brata",
+      "glossary": [
+        {
+          "form": "Przecież",
+          "base": "przecież",
+          "english": "but, after all"
+        },
+        {
+          "form": "brata",
+          "base": "brat",
+          "english": "brother"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "children",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-020",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Wieczorem poszłam do Kasi po sól. Dopiero pod drzwiami ___ sobie, że ona tu już nie mieszka.",
+          "en": "In the evening I went to Kasia's for salt. Only at the door did I remember that she doesn't live here any more."
+        }
+      ],
+      "options": [
+        "przypomniałam",
+        "przypominałam",
+        "przypomnę",
+        "przypomniała"
+      ],
+      "answer": "przypomniałam",
+      "explanation": "It came back to her in one moment, „dopiero pod drzwiami”: perfective, first person, like „poszłam”.",
+      "keyPhrase": "przypomniałam sobie",
+      "glossary": [
+        {
+          "form": "przypomniałam sobie",
+          "base": "przypominać sobie / przypomnieć sobie",
+          "english": "to remember, recall"
+        },
+        {
+          "form": "Dopiero",
+          "base": "dopiero",
+          "english": "only (then)"
+        }
+      ],
+      "tags": [
+        "village",
+        "evening",
+        "jan-kasia",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Jan and Kasia's house stands empty (Kasia is at the inn in the market town)."
+    },
+    {
+      "id": "pw-l-echo-021",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Przyszedł do mnie chory, a ja nie mogłam sobie przypomnieć nazwy tego ___. Czterdzieści lat go zbieram!",
+          "en": "A sick man came to me, and I couldn't remember the name of that flower. I've been picking it for forty years!"
+        }
+      ],
+      "options": [
+        "kwiatu",
+        "kwiat",
+        "kwiatem",
+        "kwiatów"
+      ],
+      "answer": "kwiatu",
+      "explanation": "„Nazwa” czego? takes the genitive, and „tego… go” shows there is one flower: tego kwiatu.",
+      "keyPhrase": "nazwy tego kwiatu",
+      "glossary": [
+        {
+          "form": "chory",
+          "base": "chory",
+          "english": "sick man"
+        },
+        {
+          "form": "nazwy",
+          "base": "nazwa",
+          "english": "name (of a thing)"
+        },
+        {
+          "form": "zbieram",
+          "base": "zbierać",
+          "english": "to gather, pick"
+        }
+      ],
+      "tags": [
+        "village",
+        "herbs",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-022",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Kazałem ludziom, ___ palili w piecach. Bez dymu nie wiem, kto tu jeszcze jest.",
+          "en": "I told people to keep their stoves burning. Without smoke I don't know who is still here."
+        }
+      ],
+      "options": [
+        "żeby",
+        "że",
+        "czy",
+        "gdyby"
+      ],
+      "answer": "żeby",
+      "explanation": "After „kazać” the order comes with „żeby” + past form: kazałem, żeby palili.",
+      "keyPhrase": "żeby palili w piecach",
+      "glossary": [
+        {
+          "form": "Kazałem",
+          "base": "kazać",
+          "english": "to tell (someone to do something), order"
+        },
+        {
+          "form": "palili w piecach",
+          "base": "palić w piecu",
+          "english": "to keep a fire in the stove"
+        },
+        {
+          "form": "dymu",
+          "base": "dym",
+          "english": "smoke"
+        }
+      ],
+      "tags": [
+        "village",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-023",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Na wesele zamówili ___ beczki piwa. Stoją w piwnicy i nikt o nie nie pyta.",
+          "en": "They ordered two barrels of beer for the wedding. They're standing in the cellar and nobody asks about them."
+        }
+      ],
+      "options": [
+        "dwie",
+        "dwa",
+        "dwóch",
+        "dwoje"
+      ],
+      "answer": "dwie",
+      "explanation": "„Beczka” is feminine: dwie beczki.",
+      "keyPhrase": "dwie beczki piwa",
+      "glossary": [
+        {
+          "form": "zamówili",
+          "base": "zamawiać / zamówić",
+          "english": "to order"
+        },
+        {
+          "form": "beczki",
+          "base": "beczka",
+          "english": "barrel"
+        },
+        {
+          "form": "piwnicy",
+          "base": "piwnica",
+          "english": "cellar"
+        }
+      ],
+      "tags": [
+        "village",
+        "inn",
+        "numbers",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "The wedding of the smith's daughter (see pw-r-tally-01 and pw-r-letter-01)."
+    },
+    {
+      "id": "pw-l-echo-024",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Bakałarz pyta, który z nas to Staszek. Wszyscy patrzą na ___, a ja nie wiem dlaczego.",
+          "en": "The schoolmaster asks which of us is Staszek. Everybody is looking at me, and I don't know why."
+        }
+      ],
+      "options": [
+        "mnie",
+        "mną",
+        "ja",
+        "mi"
+      ],
+      "answer": "mnie",
+      "explanation": "„Patrzeć na” takes the accusative: patrzą na mnie.",
+      "keyPhrase": "patrzą na mnie",
+      "glossary": [
+        {
+          "form": "Bakałarz",
+          "base": "bakałarz",
+          "english": "schoolmaster"
+        },
+        {
+          "form": "Wszyscy",
+          "base": "wszyscy",
+          "english": "everybody"
+        }
+      ],
+      "tags": [
+        "village",
+        "children",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-025",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Modlę się za zmarłych, ale nie umiem już powiedzieć, za ___.",
+          "en": "I pray for the dead, but I can't say for whom any more."
+        }
+      ],
+      "options": [
+        "kogo",
+        "kim",
+        "komu",
+        "kto"
+      ],
+      "answer": "kogo",
+      "explanation": "„Modlić się za” takes the accusative: za zmarłych, za kogo.",
+      "keyPhrase": "za kogo",
+      "glossary": [
+        {
+          "form": "Modlę się",
+          "base": "modlić się (za)",
+          "english": "to pray (for)"
+        },
+        {
+          "form": "zmarłych",
+          "base": "zmarły",
+          "english": "the dead"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-026",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "U zielarki drzwi otwarte, a w środku ciemno.",
+          "en": "The herbwoman's door is open, and it's dark inside."
+        },
+        {
+          "voice": "man",
+          "text": "Pewnie poszła po zioła.",
+          "en": "She must have gone for herbs."
+        },
+        {
+          "voice": "woman",
+          "text": "W listopadzie, w nocy, i to bez ___?",
+          "en": "In November, at night, and without a lantern?"
+        }
+      ],
+      "options": [
+        "latarni",
+        "latarnia",
+        "latarnię",
+        "latarnią"
+      ],
+      "answer": "latarni",
+      "explanation": "„Bez” + genitive: bez latarni.",
+      "keyPhrase": "bez latarni",
+      "glossary": [
+        {
+          "form": "zielarki",
+          "base": "zielarka",
+          "english": "herbwoman"
+        },
+        {
+          "form": "Pewnie",
+          "base": "pewnie",
+          "english": "probably"
+        },
+        {
+          "form": "latarni",
+          "base": "latarnia",
+          "english": "lantern"
+        }
+      ],
+      "tags": [
+        "village",
+        "herbs",
+        "night",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Dobrawa's hut, open and dark (Round 2). She left in the night without a light."
+    },
+    {
+      "id": "pw-l-echo-027",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Weszła do kuźni panna w ślubnej sukni. Ładna, tylko nie wiedziałem, ___ to córka.",
+          "en": "A girl in a wedding dress came into the forge. Pretty, only I didn't know whose daughter she was."
+        }
+      ],
+      "options": [
+        "czyja",
+        "czyj",
+        "czyją",
+        "czyje"
+      ],
+      "answer": "czyja",
+      "explanation": "„Czyja to córka?”: „córka” is feminine and in the nominative.",
+      "keyPhrase": "czyja to córka",
+      "glossary": [
+        {
+          "form": "panna",
+          "base": "panna",
+          "english": "unmarried girl"
+        },
+        {
+          "form": "ślubnej sukni",
+          "base": "ślubna suknia",
+          "english": "wedding dress"
+        },
+        {
+          "form": "czyja",
+          "base": "czyj",
+          "english": "whose"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "The smith doesn't know his own daughter: the other side of pw-r-letter-01."
+    },
+    {
+      "id": "pw-l-echo-028",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Dwadzieścia pięć lat chciałem coś powiedzieć. Teraz mógłbym, ale nie mam już ___.",
+          "en": "For twenty-five years I wanted to say something. Now I could, but I have no words left."
+        }
+      ],
+      "options": [
+        "słów",
+        "słowami",
+        "słowom",
+        "słowach"
+      ],
+      "answer": "słów",
+      "explanation": "„Nie mam” + genitive plural: nie mam słów.",
+      "keyPhrase": "nie mam już słów",
+      "glossary": [
+        {
+          "form": "chciałem",
+          "base": "chcieć",
+          "english": "to want"
+        },
+        {
+          "form": "słów",
+          "base": "słowo",
+          "english": "word"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Wojciech, not named (mystery C). A hint only."
+    },
+    {
+      "id": "pw-l-echo-029",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Babciu, a kto mieszkał w tej chacie? Tam stoi kołyska.",
+          "en": "Grandma, who used to live in that cottage? There's a cradle in there."
+        },
+        {
+          "voice": "old-woman",
+          "text": "Nikt. Zresztą po co komu kołyska, jeśli w domu nie ma ___?",
+          "en": "Nobody. Anyway, what does anyone want a cradle for if there's no child in the house?"
+        }
+      ],
+      "options": [
+        "dziecka",
+        "dziecko",
+        "dziecku",
+        "dzieckiem"
+      ],
+      "answer": "dziecka",
+      "explanation": "„Nie ma” + genitive: nie ma dziecka.",
+      "keyPhrase": "nie ma dziecka",
+      "glossary": [
+        {
+          "form": "kołyska",
+          "base": "kołyska",
+          "english": "cradle"
+        },
+        {
+          "form": "Zresztą",
+          "base": "zresztą",
+          "english": "anyway, besides"
+        },
+        {
+          "form": "po co komu",
+          "base": "po co komu",
+          "english": "what would anyone want… for"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "child",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "The empty cradle can be one of Round 2's examinable places."
+    },
+    {
+      "id": "pw-l-echo-030",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Melodię znam na pamięć, tylko słów mi ___.",
+          "en": "I know the tune by heart, I'm only missing the words."
+        }
+      ],
+      "options": [
+        "brakuje",
+        "brakują",
+        "zapomniałam",
+        "znam"
+      ],
+      "answer": "brakuje",
+      "explanation": "„Brakuje mi” + genitive: brakuje mi słów. The verb stays singular.",
+      "keyPhrase": "słów mi brakuje",
+      "glossary": [
+        {
+          "form": "Melodię",
+          "base": "melodia",
+          "english": "tune"
+        },
+        {
+          "form": "na pamięć",
+          "base": "na pamięć",
+          "english": "by heart"
+        },
+        {
+          "form": "brakuje",
+          "base": "brakować",
+          "english": "to be missing, lacking"
+        }
+      ],
+      "tags": [
+        "village",
+        "lullaby",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-031",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Stoję przy straganie od rana. Towaru mam pod dostatkiem, tylko nie ma ___ sprzedawać.",
+          "en": "I've been standing at the stall since the morning. I have plenty of goods, only there's nobody to sell them to."
+        }
+      ],
+      "options": [
+        "komu",
+        "kto",
+        "komuś",
+        "czego"
+      ],
+      "answer": "komu",
+      "explanation": "„Nie ma komu sprzedawać”: nobody to sell to (dative). „Kto” would mean nobody to do the selling, but he is standing right there; „czego” would mean nothing to sell, but he has plenty.",
+      "keyPhrase": "nie ma komu sprzedawać",
+      "glossary": [
+        {
+          "form": "straganie",
+          "base": "stragan",
+          "english": "market stall"
+        },
+        {
+          "form": "Towaru",
+          "base": "towar",
+          "english": "goods"
+        },
+        {
+          "form": "pod dostatkiem",
+          "base": "pod dostatkiem",
+          "english": "in plenty"
+        }
+      ],
+      "tags": [
+        "village",
+        "trade",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-032",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Mąż poszedł z psem na pole. Wieczorem wrócił tylko ___. Dzieci dalej stoją w oknie i czekają na ojca.",
+          "en": "My husband went out to the field with the dog. In the evening only the dog came back. The children are still standing at the window, waiting for their father."
+        }
+      ],
+      "options": [
+        "pies",
+        "mąż",
+        "psa",
+        "psem"
+      ],
+      "answer": "pies",
+      "explanation": "The children are still waiting for their father, so it was the dog that came back: „wrócił tylko pies”.",
+      "keyPhrase": "wrócił tylko pies",
+      "glossary": [
+        {
+          "form": "Mąż",
+          "base": "mąż",
+          "english": "husband"
+        },
+        {
+          "form": "pole",
+          "base": "pole",
+          "english": "field"
+        },
+        {
+          "form": "dalej",
+          "base": "dalej",
+          "english": "still"
+        }
+      ],
+      "tags": [
+        "village",
+        "family",
+        "animals",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-033",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Miałem ośmioro uczniów. Połowa już wyjechała, więc zostało ___.",
+          "en": "I had eight pupils. Half have already left, so there are four."
+        }
+      ],
+      "options": [
+        "czworo",
+        "czterech",
+        "ośmioro",
+        "troje"
+      ],
+      "answer": "czworo",
+      "explanation": "Half of eight is four, and the pupils are counted with the same kind of numeral: ośmioro, czworo (children, boys and girls together). „Czterech” would be men only.",
+      "keyPhrase": "zostało czworo",
+      "glossary": [
+        {
+          "form": "ośmioro",
+          "base": "ośmioro",
+          "english": "eight (children, or people of both sexes)"
+        },
+        {
+          "form": "Połowa",
+          "base": "połowa",
+          "english": "half"
+        },
+        {
+          "form": "czworo",
+          "base": "czworo",
+          "english": "four (children, or people of both sexes)"
+        }
+      ],
+      "tags": [
+        "village",
+        "children",
+        "numbers",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-034",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "Tyle lat mówiliśmy o tym dziecku szeptem. A teraz nikt o nie nawet nie ___.",
+          "en": "For so many years we talked about that child in whispers. And now nobody even asks about it."
+        }
+      ],
+      "options": [
+        "pyta",
+        "pytają",
+        "szuka",
+        "pamięta"
+      ],
+      "answer": "pyta",
+      "explanation": "„Pytać o” + accusative: pyta o nie. „Szukać” takes the genitive (go), and „pamiętać o” the locative (o nim).",
+      "keyPhrase": "nikt o nie nawet nie pyta",
+      "glossary": [
+        {
+          "form": "szeptem",
+          "base": "szeptem",
+          "english": "in a whisper"
+        },
+        {
+          "form": "nawet",
+          "base": "nawet",
+          "english": "even"
+        }
+      ],
+      "tags": [
+        "village",
+        "child",
+        "inn",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Mystery C. Said by the innkeeper; nobody says which child. „o nie” (accusative of ono) rules out pamięta (o nim)."
+    },
+    {
+      "id": "pw-l-echo-035",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "old-man",
+          "text": "Rano było nas w karczmie dziewięciu. Potem dwóch wyszło po drewno i nie wróciło.",
+          "en": "In the morning there were nine of us at the inn. Then two went out for firewood and didn't come back."
+        },
+        {
+          "voice": "man",
+          "text": "Czyli zostało nas ___.",
+          "en": "So there are seven of us left."
+        }
+      ],
+      "options": [
+        "siedmiu",
+        "siedem",
+        "ośmiu",
+        "siódmy"
+      ],
+      "answer": "siedmiu",
+      "explanation": "Nine minus two is seven, and men are counted „dziewięciu, dwóch, siedmiu”.",
+      "keyPhrase": "zostało nas siedmiu",
+      "glossary": [
+        {
+          "form": "dziewięciu",
+          "base": "dziewięć",
+          "english": "nine"
+        },
+        {
+          "form": "po drewno",
+          "base": "po drewno",
+          "english": "for firewood"
+        },
+        {
+          "form": "Czyli",
+          "base": "czyli",
+          "english": "so, that is"
+        }
+      ],
+      "tags": [
+        "village",
+        "inn",
+        "numbers",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-036",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Gdybym wtedy zamknęła okno, nie ___ teraz sama przy pustym stole.",
+          "en": "If I had shut the window then, I wouldn't be sitting alone at an empty table now."
+        }
+      ],
+      "options": [
+        "siedziałabym",
+        "siedzę",
+        "siedziałam",
+        "siedziałaby"
+      ],
+      "answer": "siedziałabym",
+      "explanation": "„Gdybym zamknęła…” is an unreal condition, so the other half needs the conditional, first person feminine: nie siedziałabym.",
+      "keyPhrase": "nie siedziałabym teraz sama",
+      "glossary": [
+        {
+          "form": "Gdybym",
+          "base": "gdyby",
+          "english": "if (unreal)"
+        },
+        {
+          "form": "siedziałabym",
+          "base": "siedzieć",
+          "english": "to sit"
+        },
+        {
+          "form": "pustym",
+          "base": "pusty",
+          "english": "empty"
+        }
+      ],
+      "tags": [
+        "village",
+        "mist",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-037",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Wczoraj sąsiad powiedział mi „dzień dobry”. Dziś otworzył ___, ale nic się z nich nie wydobyło.",
+          "en": "Yesterday my neighbour said good morning to me. Today he opened his mouth, but nothing came out of it."
+        }
+      ],
+      "options": [
+        "usta",
+        "okno",
+        "dłoń",
+        "skrzynię"
+      ],
+      "answer": "usta",
+      "explanation": "„Z nich” points to a plural word, and he was trying to speak: usta. „Okno”, „dłoń” and „skrzynia” are singular.",
+      "keyPhrase": "otworzył usta",
+      "glossary": [
+        {
+          "form": "usta",
+          "base": "usta",
+          "english": "mouth (always plural)"
+        },
+        {
+          "form": "wydobyło",
+          "base": "wydobywać się / wydobyć się",
+          "english": "to come out"
+        }
+      ],
+      "tags": [
+        "village",
+        "mist",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-038",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Najpierw ludzie ___ wozami, z kurami i pierzynami. Potem szli już na piechotę, nocą, bez pożegnania.",
+          "en": "At first people left in wagons, with their hens and quilts. Later they went on foot, at night, without saying goodbye."
+        }
+      ],
+      "options": [
+        "wyjeżdżali",
+        "wychodzili",
+        "przyjeżdżali",
+        "wyjeżdżają"
+      ],
+      "answer": "wyjeżdżali",
+      "explanation": "By wagon, out of the village, one after another: wyjeżdżali. „Wychodzić” is on foot, „przyjeżdżać” goes the wrong way.",
+      "keyPhrase": "ludzie wyjeżdżali wozami",
+      "glossary": [
+        {
+          "form": "wozami",
+          "base": "wóz",
+          "english": "wagon, cart"
+        },
+        {
+          "form": "na piechotę",
+          "base": "na piechotę",
+          "english": "on foot"
+        },
+        {
+          "form": "pożegnania",
+          "base": "pożegnanie",
+          "english": "farewell"
+        }
+      ],
+      "tags": [
+        "village",
+        "guard",
+        "travel",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-039",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Uczyłem ich czytać dwa lata, a mgła ___ ich tego w jedną noc. Dziś nie znają ani jednej litery.",
+          "en": "I spent two years teaching them to read, and the mist untaught them in one night. Today they don't know a single letter."
+        }
+      ],
+      "options": [
+        "oduczyła",
+        "nauczyła",
+        "oduczała",
+        "oduczyli"
+      ],
+      "answer": "oduczyła",
+      "explanation": "Today they don't know a single letter, so the mist did the opposite of teaching. „W jedną noc” asks for the perfective: oduczyła.",
+      "keyPhrase": "mgła oduczyła ich tego w jedną noc",
+      "glossary": [
+        {
+          "form": "oduczyła",
+          "base": "oduczać / oduczyć",
+          "english": "to untrain, make someone unlearn"
+        },
+        {
+          "form": "ani jednej",
+          "base": "ani jeden",
+          "english": "not a single"
+        },
+        {
+          "form": "litery",
+          "base": "litera",
+          "english": "letter (of the alphabet)"
+        }
+      ],
+      "tags": [
+        "village",
+        "children",
+        "mist",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-echo-040",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Zaprosiliśmy na wesele całą wieś. Jak tak dalej pójdzie, nie będzie miał kto ___.",
+          "en": "We've invited the whole village to the wedding. If things go on like this, there'll be nobody to dance."
+        }
+      ],
+      "options": [
+        "tańczyć",
+        "tańczy",
+        "tańczył",
+        "zatańczy"
+      ],
+      "answer": "tańczyć",
+      "explanation": "„Nie ma kto” is followed by an infinitive: nie ma kto tańczyć, nie będzie miał kto tańczyć.",
+      "keyPhrase": "nie będzie miał kto tańczyć",
+      "glossary": [
+        {
+          "form": "Zaprosiliśmy",
+          "base": "zapraszać / zaprosić",
+          "english": "to invite"
+        },
+        {
+          "form": "Jak tak dalej pójdzie",
+          "base": "jak tak dalej pójdzie",
+          "english": "if things go on like this"
+        }
+      ],
+      "tags": [
+        "village",
+        "inn",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-gist-001",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man-deep",
+          "text": "W poniedziałek zabrakło mi chleba, we wtorek gości.",
+          "en": "On Monday I ran out of bread, on Tuesday out of guests.",
+          "muffled": true
+        },
+        {
+          "voice": "man-deep",
+          "text": "A w środę zapomniałem, po co rozpalam w piecu. Dziś siedzę i wycieram kubek. Jest czysty od wczoraj.",
+          "en": "And on Wednesday I forgot why I was lighting the stove. Today I'm sitting here wiping a mug. It's been clean since yesterday.",
+          "muffled": true
+        }
+      ],
+      "question": "O czym opowiada karczmarz?",
+      "options": [
+        "O tym, jak karczma powoli pustoszeje.",
+        "O tym, że ktoś ukradł mu kubek.",
+        "O tym, że chleb bardzo podrożał.",
+        "O tym, że goście nie chcą płacić."
+      ],
+      "answer": "O tym, jak karczma powoli pustoszeje.",
+      "explanation": "First the bread, then the guests, then his own memory: the inn is emptying day by day.",
+      "keyPhrase": "zabrakło mi chleba",
+      "glossary": [
+        {
+          "form": "zabrakło",
+          "base": "brakować / zabraknąć",
+          "english": "to run out"
+        },
+        {
+          "form": "wycieram",
+          "base": "wycierać / wytrzeć",
+          "english": "to wipe"
+        },
+        {
+          "form": "czysty",
+          "base": "czysty",
+          "english": "clean"
+        }
+      ],
+      "tags": [
+        "village",
+        "inn"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Maciej wiping the same mug: what the player finds in Round 2."
+    },
+    {
+      "id": "pw-l-gist-002",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Trzeba było odejść razem z innymi.",
+          "en": "We should have left with the others.",
+          "muffled": true
+        },
+        {
+          "voice": "old-man",
+          "text": "A kto by wtedy pilnował wsi?",
+          "en": "And who would look after the village then?",
+          "muffled": true
+        },
+        {
+          "voice": "man",
+          "text": "Przed kim? Przecież tu już nikt nie przychodzi.",
+          "en": "Against whom? Nobody comes here any more.",
+          "muffled": true
+        },
+        {
+          "voice": "old-man",
+          "text": "Nie przed kim. Dla kogo.",
+          "en": "Not against whom. For whom.",
+          "muffled": true
+        }
+      ],
+      "question": "Dlaczego stary został we wsi?",
+      "options": [
+        "Bo chce, żeby ktoś miał dokąd wrócić.",
+        "Bo boi się drogi przez puszczę.",
+        "Bo pilnuje domów przed złodziejami.",
+        "Bo jest za chory, żeby odejść."
+      ],
+      "answer": "Bo chce, żeby ktoś miał dokąd wrócić.",
+      "explanation": "„Nie przed kim. Dla kogo”: he isn't guarding the village against anyone, he is keeping it for someone who may come back.",
+      "keyPhrase": "Dla kogo",
+      "glossary": [
+        {
+          "form": "Trzeba było",
+          "base": "trzeba było",
+          "english": "(we) should have"
+        },
+        {
+          "form": "pilnował",
+          "base": "pilnować",
+          "english": "to guard, look after"
+        },
+        {
+          "form": "Przecież",
+          "base": "przecież",
+          "english": "but, after all"
+        }
+      ],
+      "tags": [
+        "village",
+        "travel"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-detail-001",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Kasia zostawiła mi klucz i prosiła, żebym karmiła jej kota.",
+          "en": "Kasia left me the key and asked me to feed her cat.",
+          "muffled": true
+        },
+        {
+          "voice": "woman",
+          "text": "Kot je, i to za dwóch, tylko klucz gdzieś położyłam i nie wiem gdzie. Podaję mu miskę przez okno.",
+          "en": "The cat eats all right, enough for two, only I put the key down somewhere and I don't know where. I pass him his bowl through the window.",
+          "muffled": true
+        }
+      ],
+      "question": "Dlaczego sąsiadka nie wchodzi do domu Kasi?",
+      "options": [
+        "Bo nie może znaleźć klucza.",
+        "Bo boi się kota.",
+        "Bo Kasia zabrała klucz ze sobą.",
+        "Bo w domu ktoś mieszka."
+      ],
+      "answer": "Bo nie może znaleźć klucza.",
+      "explanation": "„Klucz gdzieś położyłam i nie wiem gdzie”: so she feeds the cat through the window.",
+      "keyPhrase": "klucz gdzieś położyłam",
+      "glossary": [
+        {
+          "form": "karmiła",
+          "base": "karmić / nakarmić",
+          "english": "to feed"
+        },
+        {
+          "form": "za dwóch",
+          "base": "za dwóch",
+          "english": "for two"
+        },
+        {
+          "form": "miskę",
+          "base": "miska",
+          "english": "bowl"
+        }
+      ],
+      "tags": [
+        "village",
+        "jan-kasia",
+        "animals"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Seed for Round 2: Jan and Kasia's cat is still in the house."
+    },
+    {
+      "id": "pw-l-detail-002",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "Ksiądz wyszedł zaraz po Zaduszkach. Miał torbę i zapaloną latarnię, choć już świtało.",
+          "en": "The priest left right after All Souls'. He had a bag and a lit lantern, though it was already getting light.",
+          "muffled": true
+        },
+        {
+          "voice": "guard",
+          "text": "Zapytałem, kiedy wróci. Powiedział, że to nie od niego zależy.",
+          "en": "I asked when he would be back. He said it didn't depend on him.",
+          "muffled": true
+        }
+      ],
+      "question": "Co ksiądz powiedział o swoim powrocie?",
+      "options": [
+        "Że nie on o tym decyduje.",
+        "Że wróci przed zimą.",
+        "Że już nigdy nie wróci.",
+        "Że wróci, kiedy zrobi się jasno."
+      ],
+      "answer": "Że nie on o tym decyduje.",
+      "explanation": "„To nie od niego zależy”: it isn't up to him.",
+      "keyPhrase": "to nie od niego zależy",
+      "glossary": [
+        {
+          "form": "Zaduszkach",
+          "base": "Zaduszki",
+          "english": "All Souls' Day"
+        },
+        {
+          "form": "świtało",
+          "base": "świtać",
+          "english": "to dawn, get light"
+        },
+        {
+          "form": "zależy",
+          "base": "zależeć (od)",
+          "english": "to depend (on)"
+        }
+      ],
+      "tags": [
+        "village",
+        "guard",
+        "travel"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "The same morning as in pw-r-log-01."
+    },
+    {
+      "id": "pw-l-who-001",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "man-gruff",
+          "text": "Koni już nie ma, więc nie ma czego podkuwać.",
+          "en": "There are no horses left, so there's nothing to shoe.",
+          "muffled": true
+        },
+        {
+          "voice": "man-gruff",
+          "text": "Podniosę młot i stoję. Ręka pamięta, głowa nie.",
+          "en": "I lift the hammer and just stand there. My hand remembers, my head doesn't.",
+          "muffled": true
+        }
+      ],
+      "question": "Kto to mówi?",
+      "options": [
+        "Kowal.",
+        "Cieśla.",
+        "Woźnica.",
+        "Rzeźnik."
+      ],
+      "answer": "Kowal.",
+      "explanation": "He shoes horses („podkuwać”) and works with a hammer: the smith.",
+      "keyPhrase": "nie ma czego podkuwać",
+      "glossary": [
+        {
+          "form": "podkuwać",
+          "base": "podkuwać / podkuć",
+          "english": "to shoe (a horse)"
+        },
+        {
+          "form": "młot",
+          "base": "młot",
+          "english": "hammer"
+        }
+      ],
+      "tags": [
+        "village",
+        "work"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-who-002",
+      "format": "who",
+      "lines": [
+        {
+          "voice": "child",
+          "text": "Rano miałem trzy owce, a teraz mam dwie.",
+          "en": "This morning I had three sheep, and now I have two.",
+          "muffled": true
+        },
+        {
+          "voice": "child",
+          "text": "Trzecia weszła w mgłę i zapomniała, że jest moja.",
+          "en": "The third one walked into the mist and forgot that she was mine.",
+          "muffled": true
+        }
+      ],
+      "question": "Kto to mówi?",
+      "options": [
+        "Mały pastuch.",
+        "Syn młynarza.",
+        "Chłopiec z karczmy.",
+        "Uczeń kowala."
+      ],
+      "answer": "Mały pastuch.",
+      "explanation": "He counts his sheep: the little shepherd.",
+      "keyPhrase": "miałem trzy owce",
+      "glossary": [
+        {
+          "form": "owce",
+          "base": "owca",
+          "english": "sheep"
+        },
+        {
+          "form": "weszła",
+          "base": "wchodzić / wejść",
+          "english": "to go in"
+        }
+      ],
+      "tags": [
+        "village",
+        "animals",
+        "children"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Staszek, the shepherd boy of Area 1."
+    },
+    {
+      "id": "pw-l-tone-001",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "Nie, nie, nic się nie stało. Przez chwilę nie wiedziałam, jak się nazywam.",
+          "en": "No, no, nothing's wrong. For a moment I didn't know what my name was.",
+          "muffled": true
+        },
+        {
+          "voice": "woman",
+          "text": "Każdemu się zdarza, prawda? Każdemu się zdarza…",
+          "en": "It happens to everyone, doesn't it? It happens to everyone…",
+          "muffled": true
+        }
+      ],
+      "question": "Co ona naprawdę czuje?",
+      "options": [
+        "Boi się, ale próbuje to ukryć.",
+        "Złości się, że ktoś ją pyta.",
+        "Dobrze się bawi.",
+        "Jest dumna z siebie."
+      ],
+      "answer": "Boi się, ale próbuje to ukryć.",
+      "explanation": "She says nothing is wrong, then repeats „Każdemu się zdarza” as if to convince herself.",
+      "keyPhrase": "Każdemu się zdarza",
+      "glossary": [
+        {
+          "form": "się nazywam",
+          "base": "nazywać się",
+          "english": "to be called"
+        },
+        {
+          "form": "zdarza",
+          "base": "zdarzać się / zdarzyć się",
+          "english": "to happen"
+        }
+      ],
+      "tags": [
+        "village",
+        "names"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-tone-002",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "guard",
+          "text": "No pięknie. Palisada na trzech chłopów wysoka, straż, pochodnie, dzwon.",
+          "en": "Oh, lovely. A palisade as high as three men, a watch, torches, a bell.",
+          "muffled": true
+        },
+        {
+          "voice": "guard",
+          "text": "A ona przeszła górą, jakby nas tu w ogóle nie było.",
+          "en": "And it came over the top as if we weren't here at all.",
+          "muffled": true
+        }
+      ],
+      "question": "Jak mówi strażnik?",
+      "options": [
+        "Gorzko, z ironią.",
+        "Z dumą.",
+        "Z radością.",
+        "Spokojnie i obojętnie."
+      ],
+      "answer": "Gorzko, z ironią.",
+      "explanation": "„No pięknie” is ironic: he lists everything that was meant to help, and none of it did.",
+      "keyPhrase": "No pięknie",
+      "glossary": [
+        {
+          "form": "Palisada",
+          "base": "palisada",
+          "english": "palisade"
+        },
+        {
+          "form": "pochodnie",
+          "base": "pochodnia",
+          "english": "torch"
+        },
+        {
+          "form": "w ogóle",
+          "base": "w ogóle",
+          "english": "at all"
+        }
+      ],
+      "tags": [
+        "village",
+        "guard",
+        "mist"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "„Na trzech chłopów wysoka”: height measured in men, old and colloquial."
+    },
+    {
+      "id": "pw-l-notSaid-001",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "old-woman",
+          "text": "Mówię wam, było tu kiedyś dziecko. Małe, spokojne, nigdy nie płakało.",
+          "en": "I'm telling you, there was a child here once. Small, quiet, it never cried.",
+          "muffled": true
+        },
+        {
+          "voice": "man",
+          "text": "Czyje?",
+          "en": "Whose?",
+          "muffled": true
+        },
+        {
+          "voice": "old-woman",
+          "text": "Tego nie wiem. Pamiętam tylko, że w tamtym roku przestały bić dzwony na zamku.",
+          "en": "That I don't know. I only remember that it was the year the castle bells stopped ringing.",
+          "muffled": true
+        }
+      ],
+      "options": [
+        "Dziecko wkrótce umarło.",
+        "Dziecko było spokojne.",
+        "Dzwony na zamku ucichły.",
+        "Kobieta nie wie, czyje to było dziecko."
+      ],
+      "answer": "Dziecko wkrótce umarło.",
+      "explanation": "She says the child was quiet, the bells stopped that year, and she doesn't know whose it was. Nobody says it died.",
+      "keyPhrase": "przestały bić dzwony",
+      "glossary": [
+        {
+          "form": "spokojne",
+          "base": "spokojny",
+          "english": "calm, quiet"
+        },
+        {
+          "form": "Czyje",
+          "base": "czyj",
+          "english": "whose"
+        },
+        {
+          "form": "dzwony",
+          "base": "dzwon",
+          "english": "bell"
+        }
+      ],
+      "tags": [
+        "village",
+        "child",
+        "castle"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Mystery B. No season on purpose: earlier content says autumn in Areas 1–2 and spring in Pamięć I and Area 4 (see the PR)."
+    },
+    {
+      "id": "pw-l-notSaid-002",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "woman",
+          "text": "U zielarki popiół zimny, a zioła wiszą, jakby zaraz miała wrócić.",
+          "en": "At the herbwoman's the ashes are cold, and the herbs are hanging as if she'd be back any minute.",
+          "muffled": true
+        },
+        {
+          "voice": "man",
+          "text": "Wchodziłaś do środka?",
+          "en": "Did you go inside?",
+          "muffled": true
+        },
+        {
+          "voice": "woman",
+          "text": "Tylko na próg. Widziałam drewnianą zabawkę. Po co jej zabawka?",
+          "en": "Only as far as the threshold. I saw a wooden toy. What does she want a toy for?",
+          "muffled": true
+        }
+      ],
+      "options": [
+        "Zielarka zostawiła list.",
+        "W chacie dawno nie palono.",
+        "W środku jest zabawka.",
+        "Kobieta nie weszła dalej niż na próg."
+      ],
+      "answer": "Zielarka zostawiła list.",
+      "explanation": "Cold ashes, a toy, a woman who stopped at the threshold: but no letter.",
+      "keyPhrase": "Widziałam drewnianą zabawkę",
+      "glossary": [
+        {
+          "form": "popiół",
+          "base": "popiół",
+          "english": "ash, ashes"
+        },
+        {
+          "form": "próg",
+          "base": "próg",
+          "english": "threshold"
+        },
+        {
+          "form": "zabawkę",
+          "base": "zabawka",
+          "english": "toy"
+        }
+      ],
+      "tags": [
+        "village",
+        "herbs"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "reviewed": false,
+      "_note": "Seed for Round 2: the toy can be seen from the door of Dobrawa's hut."
+    }
+  ]
+}

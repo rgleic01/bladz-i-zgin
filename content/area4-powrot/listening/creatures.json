@@ -1,0 +1,900 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Own items of Powrót's speaking creatures, 6 each: bezimienny (all echoes), licho, nocnica. Questions and options in Polish. No fast lines.",
+    "Story hints only: the child who didn't cry (nocnica-01), the mother's song (nocnica-02), Jan and Kasia's house (licho-04)."
+  ],
+  "items": [
+    {
+      "id": "pw-l-cr-bezimienny-01",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Ręce pamiętam. Były szorstkie od ___, który ciągnąłem rano i wieczorem.",
+          "en": "I remember the hands. They were rough from the rope I pulled in the morning and in the evening."
+        }
+      ],
+      "options": [
+        "sznura",
+        "liny",
+        "sznurem",
+        "sznurowi"
+      ],
+      "answer": "sznura",
+      "explanation": "„Od” takes the genitive, and „który” points to a masculine word: sznura. „Lina” would need „którą”.",
+      "keyPhrase": "szorstkie od sznura",
+      "glossary": [
+        {
+          "form": "szorstkie",
+          "base": "szorstki",
+          "english": "rough"
+        },
+        {
+          "form": "sznura",
+          "base": "sznur",
+          "english": "rope, cord"
+        },
+        {
+          "form": "ciągnąłem",
+          "base": "ciągnąć",
+          "english": "to pull"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "bezimienny",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-bezimienny-02",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Kiedy ktoś umierał, mówiłem o tym całej wsi, choć nigdy nie ___ przy tym ust.",
+          "en": "When somebody died, I told the whole village about it, though I never opened my mouth to do it."
+        }
+      ],
+      "options": [
+        "otwierałem",
+        "zamykałem",
+        "otworzyć",
+        "otwierali"
+      ],
+      "answer": "otwierałem",
+      "explanation": "He told everyone without speaking: „choć nigdy nie otwierałem ust”. „Nigdy” and a repeated action ask for the imperfective.",
+      "keyPhrase": "nie otwierałem przy tym ust",
+      "glossary": [
+        {
+          "form": "umierał",
+          "base": "umierać / umrzeć",
+          "english": "to die"
+        },
+        {
+          "form": "otwierałem",
+          "base": "otwierać / otworzyć",
+          "english": "to open"
+        },
+        {
+          "form": "ust",
+          "base": "usta",
+          "english": "mouth"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "bezimienny",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-bezimienny-03",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Tam na górze zawsze wiało. Widziałem stamtąd wszystkie ___ i każdy dym.",
+          "en": "It was always windy up there. From there I could see all the roofs and every wisp of smoke."
+        }
+      ],
+      "options": [
+        "dachy",
+        "dachów",
+        "dachami",
+        "dachom"
+      ],
+      "answer": "dachy",
+      "explanation": "„Widziałem” takes the accusative: wszystkie dachy.",
+      "keyPhrase": "wszystkie dachy",
+      "glossary": [
+        {
+          "form": "wiało",
+          "base": "wiać",
+          "english": "to blow (of the wind)"
+        },
+        {
+          "form": "stamtąd",
+          "base": "stamtąd",
+          "english": "from there"
+        },
+        {
+          "form": "dachy",
+          "base": "dach",
+          "english": "roof"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "bezimienny",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-bezimienny-04",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Żona mówiła do mnie coraz głośniej. Śmiała się, że ogłuchłem od własnej ___.",
+          "en": "My wife spoke louder and louder to me. She used to laugh that I'd gone deaf from my own work."
+        }
+      ],
+      "options": [
+        "roboty",
+        "robota",
+        "robotę",
+        "robotą"
+      ],
+      "answer": "roboty",
+      "explanation": "„Od” takes the genitive: od własnej roboty.",
+      "keyPhrase": "od własnej roboty",
+      "glossary": [
+        {
+          "form": "coraz głośniej",
+          "base": "coraz głośniej",
+          "english": "louder and louder"
+        },
+        {
+          "form": "ogłuchłem",
+          "base": "głuchnąć / ogłuchnąć",
+          "english": "to go deaf"
+        },
+        {
+          "form": "roboty",
+          "base": "robota",
+          "english": "work"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "bezimienny",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-bezimienny-05",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "W święta budziłem całą wieś, zanim ___ słońce. I nikt się na mnie nie gniewał.",
+          "en": "On feast days I woke the whole village before the sun came up. And nobody was angry with me."
+        }
+      ],
+      "options": [
+        "wzeszło",
+        "zaszło",
+        "wzeszła",
+        "wzejdą"
+      ],
+      "answer": "wzeszło",
+      "explanation": "The sun comes up when people are woken, so „wzeszło”; „zaszło” would be sunset. „Słońce” is neuter.",
+      "keyPhrase": "zanim wzeszło słońce",
+      "glossary": [
+        {
+          "form": "święta",
+          "base": "święto",
+          "english": "feast day"
+        },
+        {
+          "form": "budziłem",
+          "base": "budzić / obudzić",
+          "english": "to wake (someone)"
+        },
+        {
+          "form": "wzeszło",
+          "base": "wschodzić / wzejść",
+          "english": "to rise (of the sun)"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "bezimienny",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-bezimienny-06",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "man",
+          "text": "Nie proszę o modlitwę ani o grób. Chcę tylko wiedzieć, ___ byłem.",
+          "en": "I'm not asking for a prayer or for a grave. I only want to know who I was."
+        }
+      ],
+      "options": [
+        "kim",
+        "kto",
+        "kogo",
+        "komu"
+      ],
+      "answer": "kim",
+      "explanation": "„Być” kim? takes the instrumental: kim byłem.",
+      "keyPhrase": "kim byłem",
+      "glossary": [
+        {
+          "form": "modlitwę",
+          "base": "modlitwa",
+          "english": "prayer"
+        },
+        {
+          "form": "grób",
+          "base": "grób",
+          "english": "grave"
+        }
+      ],
+      "tags": [
+        "village",
+        "names",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "bezimienny",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-licho-01",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Nie wywołuj ___ z lasu, mówili ludzie. A potem cały wieczór rozmawiali o wilkach.",
+          "en": "Don't call the wolf out of the forest, people used to say. And then they talked about wolves all evening."
+        }
+      ],
+      "options": [
+        "wilka",
+        "wilk",
+        "wilkiem",
+        "niedźwiedzia"
+      ],
+      "answer": "wilka",
+      "explanation": "The proverb „Nie wywołuj wilka z lasu” (don't tempt fate). A negated verb takes the genitive, and they went on talking about wolves, not bears.",
+      "keyPhrase": "Nie wywołuj wilka z lasu",
+      "glossary": [
+        {
+          "form": "wywołuj",
+          "base": "wywoływać / wywołać",
+          "english": "to call out, summon"
+        },
+        {
+          "form": "wilka",
+          "base": "wilk",
+          "english": "wolf"
+        }
+      ],
+      "tags": [
+        "village",
+        "proverb",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "licho",
+      "reviewed": false,
+      "_note": "Proverb: „Nie wywołuj wilka z lasu”."
+    },
+    {
+      "id": "pw-l-cr-licho-02",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Ależ zostań, zostań! Piec zimny, drzwi się nie zamykają, a łóżko jeszcze ciepłe po ostatnim gościu.",
+          "en": "Oh, do stay, do stay! The stove's cold, the door won't shut, and the bed's still warm from the last guest."
+        },
+        {
+          "voice": "creature",
+          "text": "Krótko spał.",
+          "en": "He didn't sleep long."
+        }
+      ],
+      "question": "Co Licho naprawdę robi?",
+      "options": [
+        "Grozi, choć mówi uprzejmie.",
+        "Zaprasza z dobrego serca.",
+        "Skarży się na zimno.",
+        "Tęskni za gościem."
+      ],
+      "answer": "Grozi, choć mówi uprzejmie.",
+      "explanation": "The invitation is friendly only on the surface: „Krótko spał” says what became of the last guest.",
+      "keyPhrase": "Krótko spał",
+      "glossary": [
+        {
+          "form": "Ależ",
+          "base": "ależ",
+          "english": "but do, oh (emphatic)"
+        },
+        {
+          "form": "gościu",
+          "base": "gość",
+          "english": "guest"
+        },
+        {
+          "form": "Krótko",
+          "base": "krótko",
+          "english": "briefly, not long"
+        }
+      ],
+      "tags": [
+        "village",
+        "danger",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "licho",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-licho-03",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Mówią, że nieszczęścia chodzą parami. Nieprawda, ja zawsze chodzę sam.",
+          "en": "They say misfortunes walk in pairs. Not true, I always walk alone."
+        },
+        {
+          "voice": "creature",
+          "text": "Tylko ktoś zawsze idzie przede mną i zostawia mi otwarte drzwi.",
+          "en": "Only somebody always walks ahead of me and leaves the door open."
+        }
+      ],
+      "question": "Co Licho chce powiedzieć?",
+      "options": [
+        "Że ludzie sami wpuszczają nieszczęście.",
+        "Że nieszczęścia są zawsze dwa.",
+        "Że boi się chodzić samo.",
+        "Że w tej wsi nie ma drzwi."
+      ],
+      "answer": "Że ludzie sami wpuszczają nieszczęście.",
+      "explanation": "He comes alone, but „ktoś zawsze… zostawia mi otwarte drzwi”: people let misfortune in themselves.",
+      "keyPhrase": "zostawia mi otwarte drzwi",
+      "glossary": [
+        {
+          "form": "nieszczęścia",
+          "base": "nieszczęście",
+          "english": "misfortune"
+        },
+        {
+          "form": "parami",
+          "base": "para",
+          "english": "pair"
+        },
+        {
+          "form": "przede mną",
+          "base": "przed",
+          "english": "ahead of, in front of"
+        }
+      ],
+      "tags": [
+        "village",
+        "proverb",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "licho",
+      "reviewed": false,
+      "_note": "Proverb: „Nieszczęścia chodzą parami”. The open door leans on what the elders did; a hint only."
+    },
+    {
+      "id": "pw-l-cr-licho-04",
+      "format": "notSaid",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "W tym domu mieszkał drwal z żoną. On poszedł do lasu, ona poszła go szukać.",
+          "en": "A woodcutter and his wife used to live in this house. He went into the forest, and she went to look for him."
+        },
+        {
+          "voice": "creature",
+          "text": "Łóżko pościelone, piec zimny, a kot udaje, że mnie nie widzi.",
+          "en": "The bed's made, the stove's cold, and the cat pretends not to see me."
+        }
+      ],
+      "options": [
+        "Żona zabrała siekierę.",
+        "W domu został kot.",
+        "Łóżko jest pościelone.",
+        "Drwal poszedł do lasu."
+      ],
+      "answer": "Żona zabrała siekierę.",
+      "explanation": "The bed, the stove, the cat and the forest are all mentioned. Nobody says anything about an axe.",
+      "keyPhrase": "kot udaje, że mnie nie widzi",
+      "glossary": [
+        {
+          "form": "drwal",
+          "base": "drwal",
+          "english": "woodcutter"
+        },
+        {
+          "form": "pościelone",
+          "base": "pościelić (łóżko)",
+          "english": "to make (a bed)"
+        },
+        {
+          "form": "udaje",
+          "base": "udawać",
+          "english": "to pretend"
+        }
+      ],
+      "tags": [
+        "village",
+        "jan-kasia",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "licho",
+      "reviewed": false,
+      "_note": "Jan and Kasia's house."
+    },
+    {
+      "id": "pw-l-cr-licho-05",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Podzieliliśmy się z mgłą uczciwie. Ona bierze imiona, a ja całą resztę.",
+          "en": "The mist and I have shared things out fairly. It takes the names, and I take all the rest."
+        },
+        {
+          "voice": "creature",
+          "text": "Rozlane mleko, złamany ząb, klucz, który wpadł do studni.",
+          "en": "Spilt milk, a broken tooth, a key that fell down the well."
+        }
+      ],
+      "question": "Co zabiera dla siebie Licho?",
+      "options": [
+        "Drobne nieszczęścia.",
+        "Imiona ludzi.",
+        "Jedzenie i pieniądze.",
+        "Słowa modlitwy."
+      ],
+      "answer": "Drobne nieszczęścia.",
+      "explanation": "Spilt milk, a broken tooth, a lost key: small everyday bad luck. The names go to the mist.",
+      "keyPhrase": "całą resztę",
+      "glossary": [
+        {
+          "form": "uczciwie",
+          "base": "uczciwie",
+          "english": "fairly, honestly"
+        },
+        {
+          "form": "resztę",
+          "base": "reszta",
+          "english": "the rest"
+        },
+        {
+          "form": "Rozlane",
+          "base": "rozlany",
+          "english": "spilt"
+        },
+        {
+          "form": "studni",
+          "base": "studnia",
+          "english": "well"
+        }
+      ],
+      "tags": [
+        "village",
+        "mist",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "licho",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-licho-06",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Gdzie diabeł nie może, tam ___ pośle. A gdzie i ona nie da rady, tam idę ja.",
+          "en": "Where the devil can't manage, he sends a woman. And where even she can't manage, I go."
+        }
+      ],
+      "options": [
+        "babę",
+        "baba",
+        "babą",
+        "chłopa"
+      ],
+      "answer": "babę",
+      "explanation": "The proverb „Gdzie diabeł nie może, tam babę pośle”. „Posłać” takes the accusative, and „ona” shows it is a woman, not a „chłop”.",
+      "keyPhrase": "tam babę pośle",
+      "glossary": [
+        {
+          "form": "diabeł",
+          "base": "diabeł",
+          "english": "devil"
+        },
+        {
+          "form": "babę",
+          "base": "baba",
+          "english": "old woman, peasant woman"
+        },
+        {
+          "form": "pośle",
+          "base": "posyłać / posłać",
+          "english": "to send"
+        },
+        {
+          "form": "nie da rady",
+          "base": "dawać / dać radę",
+          "english": "to manage, cope"
+        }
+      ],
+      "tags": [
+        "village",
+        "proverb",
+        "echo"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "licho",
+      "reviewed": false,
+      "_note": "Proverb: „Gdzie diabeł nie może, tam babę pośle”."
+    },
+    {
+      "id": "pw-l-cr-nocnica-01",
+      "format": "detail",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Dawno temu siedziałam tu przy jednej kołysce całą noc. Szczypałam, szeptałam, straszyłam.",
+          "en": "Long ago I sat here by one cradle all night. I pinched, I whispered, I tried to frighten it."
+        },
+        {
+          "voice": "creature",
+          "text": "A ono tylko na mnie patrzyło. Pierwszy raz to ja uciekłam przed dzieckiem.",
+          "en": "And it just looked at me. For the first time it was I who ran away from a child."
+        }
+      ],
+      "question": "Dlaczego nocnica uciekła?",
+      "options": [
+        "Bo dziecko się jej nie bało.",
+        "Bo obudziła się matka.",
+        "Bo dziecko głośno płakało.",
+        "Bo zaczynało świtać."
+      ],
+      "answer": "Bo dziecko się jej nie bało.",
+      "explanation": "Whatever she did, „ono tylko na mnie patrzyło”: the child wasn't frightened, and that frightened her.",
+      "keyPhrase": "ono tylko na mnie patrzyło",
+      "glossary": [
+        {
+          "form": "kołysce",
+          "base": "kołyska",
+          "english": "cradle"
+        },
+        {
+          "form": "Szczypałam",
+          "base": "szczypać",
+          "english": "to pinch"
+        },
+        {
+          "form": "straszyłam",
+          "base": "straszyć",
+          "english": "to frighten"
+        }
+      ],
+      "tags": [
+        "village",
+        "child",
+        "night",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "nocnica",
+      "reviewed": false,
+      "_note": "Mystery B: the midwife in Pamięć I says the child didn't cry and only looked. No one says who it was."
+    },
+    {
+      "id": "pw-l-cr-nocnica-02",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Matka śpiewała mu co noc. Dopóki śpiewała, nie mogłam podejść do ___.",
+          "en": "His mother sang to him every night. As long as she was singing, I couldn't go near the cradle."
+        }
+      ],
+      "options": [
+        "kołyski",
+        "kołyska",
+        "kołyskę",
+        "kołyską"
+      ],
+      "answer": "kołyski",
+      "explanation": "„Podejść do” takes the genitive: do kołyski.",
+      "keyPhrase": "podejść do kołyski",
+      "glossary": [
+        {
+          "form": "Dopóki",
+          "base": "dopóki",
+          "english": "as long as"
+        },
+        {
+          "form": "podejść",
+          "base": "podchodzić / podejść",
+          "english": "to come up to"
+        },
+        {
+          "form": "kołyski",
+          "base": "kołyska",
+          "english": "cradle"
+        }
+      ],
+      "tags": [
+        "village",
+        "child",
+        "lullaby",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "nocnica",
+      "reviewed": false,
+      "_note": "The lullaby kept more than the mist away. A hint only."
+    },
+    {
+      "id": "pw-l-cr-nocnica-03",
+      "format": "sequence",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Najpierw gaszę świecę. Potem siadam na brzegu łóżka i liczę oddechy.",
+          "en": "First I put out the candle. Then I sit down on the edge of the bed and count the breaths."
+        },
+        {
+          "voice": "creature",
+          "text": "Dopiero na końcu szepczę do ucha imię, którego nikt nie zna.",
+          "en": "Only at the very end do I whisper into the ear a name that nobody knows."
+        }
+      ],
+      "options": [
+        "Gasi świecę.",
+        "Siada na łóżku.",
+        "Liczy oddechy.",
+        "Szepcze imię."
+      ],
+      "explanation": "Najpierw (candle), potem (sits down and counts), dopiero na końcu (the name).",
+      "keyPhrase": "Dopiero na końcu",
+      "glossary": [
+        {
+          "form": "gaszę",
+          "base": "gasić / zgasić",
+          "english": "to put out"
+        },
+        {
+          "form": "brzegu",
+          "base": "brzeg",
+          "english": "edge"
+        },
+        {
+          "form": "oddechy",
+          "base": "oddech",
+          "english": "breath"
+        },
+        {
+          "form": "szepczę",
+          "base": "szeptać / szepnąć",
+          "english": "to whisper"
+        }
+      ],
+      "tags": [
+        "village",
+        "night",
+        "names",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "nocnica",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-nocnica-04",
+      "format": "tone",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Kiedyś w każdej chacie ktoś płakał do rana. Co to była za muzyka!",
+          "en": "Once somebody cried till morning in every cottage. What music it was!"
+        },
+        {
+          "voice": "creature",
+          "text": "A teraz? Cisza, cisza i cisza. Aż przykro słuchać.",
+          "en": "And now? Silence, silence and more silence. It's painful to listen to."
+        }
+      ],
+      "question": "Co czuje nocnica?",
+      "options": [
+        "Tęskni za płaczem dzieci.",
+        "Cieszy się, że jest cicho.",
+        "Współczuje matkom.",
+        "Boi się o dzieci."
+      ],
+      "answer": "Tęskni za płaczem dzieci.",
+      "explanation": "For her the crying was „muzyka”, and it's the silence that is painful to listen to.",
+      "keyPhrase": "Co to była za muzyka",
+      "glossary": [
+        {
+          "form": "płakał",
+          "base": "płakać",
+          "english": "to cry"
+        },
+        {
+          "form": "Cisza",
+          "base": "cisza",
+          "english": "silence"
+        },
+        {
+          "form": "przykro",
+          "base": "przykro",
+          "english": "sad, painful"
+        }
+      ],
+      "tags": [
+        "village",
+        "night",
+        "children",
+        "creature"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "nocnica",
+      "reviewed": false
+    },
+    {
+      "id": "pw-l-cr-nocnica-05",
+      "format": "echo",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Ludzie wiązali przy kołysce czerwoną wstążkę i myśleli, że się jej ___. A mnie było w czerwonym do twarzy.",
+          "en": "People used to tie a red ribbon to the cradle and thought I was afraid of it. And red rather suited me."
+        }
+      ],
+      "options": [
+        "boję",
+        "bałaś",
+        "boicie",
+        "bać"
+      ],
+      "answer": "boję",
+      "explanation": "She is talking about herself: they thought „że się jej boję”. „Bać się” takes the genitive (jej, the ribbon).",
+      "keyPhrase": "że się jej boję",
+      "glossary": [
+        {
+          "form": "wiązali",
+          "base": "wiązać / zawiązać",
+          "english": "to tie"
+        },
+        {
+          "form": "wstążkę",
+          "base": "wstążka",
+          "english": "ribbon"
+        },
+        {
+          "form": "było w czerwonym do twarzy",
+          "base": "być komuś do twarzy (w czymś)",
+          "english": "to suit someone (of clothes, colours)"
+        }
+      ],
+      "tags": [
+        "village",
+        "children",
+        "echo"
+      ],
+      "difficulty": 2,
+      "lang": "pl",
+      "creature": "nocnica",
+      "reviewed": false,
+      "_note": "A red ribbon on the cradle is a widespread Polish charm for babies (usually against the evil eye)."
+    },
+    {
+      "id": "pw-l-cr-nocnica-06",
+      "format": "gist",
+      "lines": [
+        {
+          "voice": "creature",
+          "text": "Kołyski są puste, a jednak ktoś je kołysze. Nie ja, ja nie mam do tego cierpliwości.",
+          "en": "The cradles are empty, and yet somebody is rocking them. Not me, I haven't the patience for it."
+        },
+        {
+          "voice": "creature",
+          "text": "Rano drewno jest ciepłe, jakby ktoś dopiero co zdjął z niego rękę.",
+          "en": "In the morning the wood is warm, as if someone had only just taken their hand off it."
+        }
+      ],
+      "question": "Co dzieje się nocą w chatach?",
+      "options": [
+        "Ktoś kołysze puste kołyski.",
+        "Dzieci wracają do łóżek.",
+        "Nocnica kołysze kołyski.",
+        "Ktoś kradnie kołyski."
+      ],
+      "answer": "Ktoś kołysze puste kołyski.",
+      "explanation": "The cradles are empty, it isn't her, and the wood is still warm in the morning: somebody else is rocking them.",
+      "keyPhrase": "ktoś je kołysze",
+      "glossary": [
+        {
+          "form": "kołysze",
+          "base": "kołysać",
+          "english": "to rock"
+        },
+        {
+          "form": "cierpliwości",
+          "base": "cierpliwość",
+          "english": "patience"
+        },
+        {
+          "form": "dopiero co",
+          "base": "dopiero co",
+          "english": "only just"
+        }
+      ],
+      "tags": [
+        "village",
+        "night",
+        "mist",
+        "creature"
+      ],
+      "difficulty": 3,
+      "lang": "pl",
+      "creature": "nocnica",
+      "reviewed": false,
+      "_note": "Never explained."
+    }
+  ]
+}

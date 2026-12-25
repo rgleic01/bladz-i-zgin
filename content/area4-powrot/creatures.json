@@ -1,0 +1,222 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Powrót's speaking creatures (schema: content/area1/SIDE.md), all on the map powrot. New: bezimienny and nocnica. Returning: licho (Areas 1–2). None of these ids is used in content/area4. Six own items each in listening/creatures.json.",
+    "hp 4, hearts 3; rewards 30–34 grosze, 45–50 XP (Area 4's level).",
+    "Sprites are DawnLike placeholders to be painted: Bezimienny Elemental0 56 (a small pale figure), Licho Elemental0 40 (as before), Nocnica Undead0 42 (a hooded figure).",
+    "Bezimienny's lines are muffled, like the echoes. Licho and the Nocnica stand next to the player and are not."
+  ],
+  "creatures": [
+    {
+      "id": "bezimienny",
+      "name": "Bezimienny",
+      "nameEn": "the Nameless One, a dead villager",
+      "sprite": {
+        "sheet": "Characters/Elemental0.png",
+        "frame": 56
+      },
+      "voice": "man",
+      "maps": [
+        "powrot"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "echo"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "village",
+        "names",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "man",
+          "text": "Nie bój się. Umarłem dawno, a może niedawno. Tego też już nie pamiętam.",
+          "en": "Don't be afraid. I died long ago, or maybe not so long ago. I don't remember that either.",
+          "muffled": true
+        },
+        {
+          "voice": "man",
+          "text": "Mówią na mnie Bezimienny, ale to przecież nie jest imię. Posłuchaj, co mi zostało, i powiedz mi, kim byłem.",
+          "en": "They call me the Nameless One, but that isn't a name. Listen to what I have left, and tell me who I was.",
+          "muffled": true
+        }
+      ],
+      "win": [
+        {
+          "voice": "man",
+          "text": "Sznur, wieża i cała wieś, która wstaje, kiedy ja pociągnę… Byłem dzwonnikiem. Imię niech sobie mgła zatrzyma. Dziękuję ci.",
+          "en": "A rope, a tower, and the whole village getting up when I pull… I was the bell-ringer. Let the mist keep my name. Thank you.",
+          "muffled": true
+        }
+      ],
+      "lose": [
+        {
+          "voice": "man",
+          "text": "Nie, to nie ja. To musiał być ktoś inny. Przyjdź jeszcze raz, kiedy ucichnie wiatr.",
+          "en": "No, that's not me. That must have been somebody else. Come again when the wind dies down.",
+          "muffled": true
+        }
+      ],
+      "reward": {
+        "money": 32,
+        "xp": 48,
+        "items": [
+          {
+            "item": "gromnica",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "In the game's world, a dead person whose name nobody says any more cannot rest. The Nameless One wanders the swallowed village and asks passers-by who he used to be. Old belief held that the dead came back in the autumn and had to be remembered, with food and light left out for them.",
+      "reviewed": false,
+      "_note": "Our own figure, not one from folklore. All six of his echoes are clues to one trade: the bell-ringer (rope, tower, waking the village, announcing deaths, deafness). His name never comes back. He is nobody we know: not Dobrawa's husband. All his lines are muffled."
+    },
+    {
+      "id": "licho",
+      "name": "Licho",
+      "nameEn": "the Licho",
+      "sprite": {
+        "sheet": "Characters/Elemental0.png",
+        "frame": 40
+      },
+      "voice": "creature",
+      "maps": [
+        "powrot"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "tone",
+        "notSaid",
+        "gist",
+        "detail",
+        "echo"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "village",
+        "proverb",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty? A może to ja znowu… Licho nie śpi, przybyszu, a w takiej ciszy tym bardziej.",
+          "en": "You again? Or maybe it's me again… The Licho never sleeps, stranger, least of all in a silence like this."
+        },
+        {
+          "voice": "creature",
+          "text": "Ludzie pogubili tu wszystkie swoje przysłowia. Pozbierałem je i teraz są moje. Zobaczymy, ile z nich znasz.",
+          "en": "People have lost all their proverbs here. I've picked them up, and now they're mine. Let's see how many of them you know."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "No dobrze, miałeś więcej szczęścia niż ja. Idź już, bo jeszcze się nim zarażę.",
+          "en": "All right, you had more luck than me. Go on, before I catch it from you."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Nie mów hop, póki nie przeskoczysz. Od dziś każdy próg będzie dla ciebie za wysoki.",
+          "en": "Don't say hop till you've jumped. From today every threshold will be too high for you."
+        }
+      ],
+      "reward": {
+        "money": 30,
+        "xp": 45,
+        "items": [
+          {
+            "item": "srebrny-denar",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "Licho is the Slavic spirit of misfortune; the Polish saying „Licho nie śpi” (the Licho never sleeps) warns that bad luck is always waiting. East Slavic tales picture it as a one-eyed creature.",
+      "reviewed": false,
+      "_note": "Returns from Areas 1 and 2 with the same id, name, sprite and lore, new lines and items. „Znowu ty? A może to ja znowu…” works whether or not the player has met him. Proverbs: Licho nie śpi; Nie wywołuj wilka z lasu; Nieszczęścia chodzą parami; Gdzie diabeł nie może, tam babę pośle; Nie mów hop, póki nie przeskoczysz."
+    },
+    {
+      "id": "nocnica",
+      "name": "Nocnica",
+      "nameEn": "the nocnica, who keeps babies awake",
+      "sprite": {
+        "sheet": "Characters/Undead0.png",
+        "frame": 42
+      },
+      "voice": "creature",
+      "maps": [
+        "powrot"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "detail",
+        "tone",
+        "sequence",
+        "echo"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "village",
+        "night",
+        "child",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Ćśś… Nie stukaj tak butami. Jeszcze kogoś obudzisz. A budzić to moja praca.",
+          "en": "Shh… Don't clump about in those boots. You'll wake somebody. And waking people is my job."
+        },
+        {
+          "voice": "creature",
+          "text": "Jestem nocnica. Siadam przy kołyskach i dzieci płaczą do rana. Tylko że w tej wsi kołyski stoją puste i strasznie mi się nudzi.",
+          "en": "I am the nocnica. I sit down by the cradles, and the children cry till morning. Only in this village the cradles stand empty, and I'm terribly bored."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Dosyć. Od tego twojego słuchania robię się senna, a mnie nie wolno zasnąć.",
+          "en": "Enough. All this listening of yours is making me sleepy, and I'm not allowed to fall asleep."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Źle, źle, źle. Dziś w nocy usiądę przy tobie i będę na głos liczyć twoje oddechy.",
+          "en": "Wrong, wrong, wrong. Tonight I'll sit down beside you and count your breaths out loud."
+        }
+      ],
+      "reward": {
+        "money": 34,
+        "xp": 50,
+        "items": [
+          {
+            "item": "woskowy-amulet",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "In Polish folk belief a nocnica, also called a płaczka (weeper), is a night spirit who torments small children, so that they cry and cannot sleep. Parents tried to keep her away with charms and spells.",
+      "reviewed": false,
+      "_note": "New to the game (not in WORLD_PLAN §6; it fits the empty cradles). The nocnica and her other name płaczka are attested; how she looks varies, so nothing here describes her."
+    }
+  ]
+}
