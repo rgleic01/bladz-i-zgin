@@ -310,3 +310,26 @@ describe("step lines with when (Area 4 R7: two versions of a line by flag)", () 
     expect(withLinesNow(save, plain)).toBe(plain);
   });
 });
+
+describe("a choice option can send a companion away (a4-q10)", () => {
+  it("leaveParty on the picked option removes the companion", async () => {
+    const save = fresh();
+    save.party.members = ["jan", "sroka"];
+    const { choose: pick } = await import("./engine");
+    const quest = q("a2-q6");
+    expect(quest).toBeDefined();
+    const step = quest!.steps.find((s) => s.kind === "choice");
+    expect(step).toBeDefined();
+    if (step?.kind !== "choice") return;
+    const option = { ...step.options[0], leaveParty: ["sroka"] };
+    const original = step.options[0];
+    step.options[0] = option;
+    try {
+      save.quests[quest!.id] = { status: "active", step: quest!.steps.indexOf(step) };
+      pick(save, quest!.id, option.id);
+      expect(save.party.members).toEqual(["jan"]);
+    } finally {
+      step.options[0] = original;
+    }
+  });
+});

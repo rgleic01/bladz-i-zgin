@@ -62,7 +62,8 @@ export type ReadStep = StepBase & { kind: "read"; at: Spot | { item: string }; r
 /** Each line is played and typed; `pass` lines must be right. accept: other correct spellings, per line id. */
 export type DictationStep = StepBase & { kind: "dictation"; npc?: string; at?: Spot; lines: VoicedLine[]; accept?: Record<string, string[]>; pass: number };
 /** One option of a choice step: picking it sets `flag` and plays `after`. */
-export type ChoiceOption = { id: string; text: string; en: string; flag: string; after: VoicedLine[] };
+/** leaveParty: companions who leave for good when this option is picked (a4-q10: Sroka sent away). */
+export type ChoiceOption = { id: string; text: string; en: string; flag: string; after: VoicedLine[]; leaveParty?: string[] };
 /** A story choice (WORLD_PLAN §2.6): the lines play, then the player picks one option, once and for good. */
 export type ChoiceStep = StepBase & { kind: "choice"; npc?: string; at?: Spot; lines: VoicedLine[]; options: ChoiceOption[] };
 /**
@@ -78,7 +79,13 @@ export type PickupStep = StepBase & {
   foundText?: string;
   foundTextEn?: string;
 };
-export type QuestStep = TalkStep | ListenStep | DirectionsStep | ReadStep | PickupStep | DictationStep | ChoiceStep | HaggleStep;
+/**
+ * The player's letter opens (content/letter.json); `flag` is set as it opens, so lines locked until it can clear
+ * (a4-q9: a4-letter-turns unlocks l14–l15). It plays right after the step before it, or when the player opens the
+ * letter (L) while it is the current step. `narration`: what he sees first, shown before the letter.
+ */
+export type LetterStep = StepBase & { kind: "letter"; title?: string; narration?: string; narrationEn?: string; flag?: string };
+export type QuestStep = TalkStep | ListenStep | DirectionsStep | ReadStep | PickupStep | DictationStep | ChoiceStep | HaggleStep | LetterStep;
 
 export type Rewards = { money?: number; xp?: number; items?: Array<{ item: string; count: number }> };
 
@@ -144,7 +151,7 @@ export type Npc = {
 type NpcsFile = { voices: Record<string, string>; npcs: Npc[] };
 type QuestsFile = { quests: Quest[] };
 
-const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup", "dictation", "choice", "haggle"] as const;
+const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup", "dictation", "choice", "haggle", "letter"] as const;
 
 /** Which fields a variant may replace, per step kind. */
 const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
@@ -156,6 +163,7 @@ const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
   dictation: [],
   choice: [],
   haggle: [],
+  letter: [],
 };
 
 /**

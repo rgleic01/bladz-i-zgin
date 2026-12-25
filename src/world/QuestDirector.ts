@@ -6,7 +6,7 @@ import type { HaggleData } from "../scenes/HaggleScene";
 import { haggleById } from "../side/content";
 import { pickHaggle, type Haggle } from "../side/haggle";
 import { runSeed } from "../side/run";
-import { ambientLines, choose, currentStep, figuresOn, finishStep, giveItem, goneScenery, npcPosition, npcVisible, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
+import { activeQuests, ambientLines, choose, currentStep, figuresOn, finishStep, giveItem, goneScenery, npcPosition, npcVisible, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit } from "../scenes/events";
 import { SceneKey } from "../scenes/keys";
 import type { QuestPanelData, QuestPanelResult } from "../scenes/QuestPanelScene";
@@ -238,6 +238,18 @@ export class QuestDirector {
         if (step.lines?.length) this.openPanel({ speaker, lines: step.lines, glossary: step.glossary, onDone: done(() => this.scene.time.delayedCall(60, () => this.haggle(quest, step))) });
         else this.haggle(quest, step);
         break;
+      case "letter": {
+        const open = () => {
+          this.completeStep(quest, (draft) => {
+            if (step.flag) draft.flags[step.flag] = true;
+            return finishStep(draft, quest.id);
+          });
+          this.scene.scene.launch(SceneKey.Letter, { returnTo: SceneKey.World });
+        };
+        if (step.narration) this.openPanel({ narration: step.narration, onDone: () => this.scene.time.delayedCall(60, open) });
+        else open();
+        break;
+      }
       case "pickup":
         this.openPanel({
           speaker,
@@ -311,9 +323,17 @@ export class QuestDirector {
 
     // A letter you just picked up is read straight away (step "read" at an item).
     const next = currentStep(gameStore.state, quest);
-    if (next?.kind === "read" && "item" in next.at) {
+    if ((next?.kind === "read" && "item" in next.at) || next?.kind === "letter") {
       this.scene.time.delayedCall(50, () => this.runStep(quest, next));
     }
+  }
+
+  /** L pressed: a quest waiting on the letter plays its letter step (true), else the letter just opens. */
+  openLetter(): boolean {
+    const pending = activeQuests(gameStore.state).find(({ step }) => step.kind === "letter");
+    if (!pending) return false;
+    this.runStep(pending.quest, pending.step);
+    return true;
   }
 
   private completionMessages(completion: QuestCompletion): string[] {

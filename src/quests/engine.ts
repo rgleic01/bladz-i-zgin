@@ -287,6 +287,7 @@ export function choose(draft: SaveData, questId: string, optionId: string): Ques
   const option = step.options.find((candidate) => candidate.id === optionId);
   if (!option || step.options.some((candidate) => draft.flags[candidate.flag])) return undefined;
   draft.flags[option.flag] = true;
+  for (const companion of option.leaveParty ?? []) leaveParty(draft, companion);
   return finishStep(draft, questId);
 }
 

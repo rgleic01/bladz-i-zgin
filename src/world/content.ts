@@ -25,7 +25,7 @@ export type WorldContent = {
     letters: string[];
   };
   questLog: Record<"title" | "active" | "done" | "none" | "replay" | "readAgain" | "close" | "transcript" | "hideTranscript", string> & {
-    steps: Record<"talk" | "listen" | "directions" | "read" | "pickup" | "dictation" | "choice" | "haggle", string>;
+    steps: Record<"talk" | "listen" | "directions" | "read" | "pickup" | "dictation" | "choice" | "haggle" | "letter", string>;
   };
   quests: Record<"received" | "completed" | "rewards" | "perfect" | "levelUp" | "got" | "taken" | "confiscated" | "returned" | "returnedGold" | "soldToBoruta", string>;
   haggle: Record<HaggleLabel, string>;

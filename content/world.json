@@ -137,7 +137,8 @@
       "pickup": "Poszukiwania",
       "dictation": "Dyktando",
       "choice": "Wybór",
-      "haggle": "Targowanie: {npc}"
+      "haggle": "Targowanie: {npc}",
+      "letter": "List (L)"
     }
   },
   "quests": {
