@@ -227,7 +227,17 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
 - [x] Round 8 (PR #19, merged 2026-12-25): attack names reviewed (five changed), „List (L)” confirmed, the harbour
       master keeps to *pan* at the gate, glossary fixes; 5 lines re-voiced. Rob keeps sroka-08 and sroka-09 as written.
 - [ ] Rob's review of Area 4.
-- [ ] Powrót and Pamięć II (separate brief).
+
+**Powrót + Pamięć II (interlude after Area 4; content rounds from `docs/plans/polish-brief-powrot.md`, 2026-12-25):**
+- [x] Round 1 code: listening format `echo` (the word the mist took: a pause in a muffled line), `"muffled": true`
+      lines (ffmpeg filter in `npm run audio`), readings files that fill one map's board (`board.map`).
+- [ ] Round 1: readings (6, partly eaten by the mist), the echo bank (40 + 10 muffled), 3 speaking creatures.
+- [ ] Round 2: Powrót part 1 (the swallowed village, mute villagers, Dobrawa's empty hut, the toy). Code first: map
+      `powrot` (the village in thick mist, no music, only wind), the port's `to-powrot` exit, the villagers moved over.
+- [ ] Round 3: Pamięć II (playing as Dobrawa, the night she gives the child to the salt merchant; the lullaby's second
+      stanza). Code first: memories generalised, map `pamiec2` (night), Dobrawa's walk sheet.
+- [ ] Round 4: Powrót part 2 (Dobrawa humming at the grave, Wojciech points at himself, the road out), campfire talks,
+      review.
 
 Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +
 Loch + the witch trial; Area 4 + Powrót + Pamięć II; Area 5 + Mścisław; Area 6 + the endings + the epilogue.

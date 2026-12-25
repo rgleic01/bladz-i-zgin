@@ -261,7 +261,17 @@ Code to build, in order (each before the round that needs it):
       Rzut głazem; the rest kept), the harbour master's gate lines in pan, a4-q6-04 in ty, glossary forms. 5 lines
       re-voiced (2,386/2,386). Attack names checked on the battle screen (centred flash, fit easily). Rob keeps
       sroka-08 and sroka-09 as written (the 13th stair too).
-- [ ] Next: the Powrót + Pamięć II brief (docs/plans/polish-brief-powrot.md) and its Round 1 code.
+- [x] Powrót + Pamięć II brief written (docs/plans/polish-brief-powrot.md, 4 rounds) and its Round 1 code (c79c90b):
+      format `echo` (src/side/listening.ts ECHO_GAP/filledLine; world.json trial.prompts.echo), `muffled` lines and
+      the gap-as-pause in scripts/audio/lines.mjs (MUFFLE_FILTER; ffmpeg in generate.mjs; hash changes only for
+      muffled lines: dry run = 0 to generate), readings `board.map` (src/side/content.ts boardReadingsFor; area files
+      merge), world.json mapAreas powrot = 4 + a board on powrot (17, 13). Echo panel checked in the browser with a
+      throwaway item. Content folder for the act: content/area4-powrot/ (and content/area4-pamiec2/ in Round 3).
+      Decisions in the brief (tell Rob): Dobrawa at the grave humming, the priest gone by his own will, the old
+      village calls her „Dobrawo”, Hanka arranges the salt merchant, no boss/gate/chests/relic in Powrót.
+- [ ] Next: Rob says "next: Powrót Round 1" to the content session. Before Round 2: the powrot map (painted look:
+      village in mist), the to-powrot exit, pw- villagers, no music. Before Round 3: generalised memories, pamiec2,
+      Dobrawa's walk sheet.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
