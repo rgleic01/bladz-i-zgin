@@ -141,34 +141,34 @@ HERO_UP = [
 # facing left; right is the mirror
 HERO_LEFT = [
     "....................",
-    "........ECCE........",
-    ".......EBBBCE.......",
-    "......EBABBCCE......",
-    ".....EBABBBCDE......",
-    ".....BxxBBBCDE......",
-    ".....xeeBABCDE......",
-    ".....eeeBABCDE......",
-    ".....xexBBCDDE......",
-    ".....ExxDBCDDEE.....",
-    "......xDDBCDDE......",
-    "......BABBCCDE......",
-    "......EBBCCDDE......",
-    ".......EDDDEE.......",
-    ".......UVVVYZ.......",
-    ".......UVVVYZ.......",
+    ".........EDE........",
+    "........EBCDE.......",
+    ".......EBABCDE......",
+    "......EBAABCDE......",
+    ".....EBAAABCDDE.....",
+    "......eexABCCDE.....",
+    "......eexABCCDE.....",
+    "......xxBABCDDE.....",
+    ".......DCCCDDEE.....",
+    "......EBABCCDDE.....",
+    "......BAABCCDDE.....",
+    ".......EBCCDDE......",
+    ".......UVVYDDE......",
+    ".......UVVVYDE......",
+    ".......UVVVYZE......",
     ".......jjjjjj.......",
     ".......UVVVYZ.......",
+    ".......UVVVYZ.......",
     "......UUVVVYZ.......",
-    "......UVVVVYZZ......",
-    "......UVVVYYZZ......",
-    "......UVVVYYZZ......",
+    "......UVVVVYZ.......",
+    "......UVVVYYZ.......",
 ]
 
 # the near arm in side view: sleeve and hand, three swings (back, middle, forward), drawn over the coat
 ARM_LEFT = {
-    -1: ["VY", "VY", ".VY", ".VY", "..s"],
-    0: ["VY", "VY", "VY", "VY", "s."],
-    1: ["VY", "VY", "VY", "V.", "s."],
+    -1: ["VZ", "VZ", ".VZ", ".VZ", "..s"],
+    0: ["VZ", "VZ", "VZ", "VZ", "s."],
+    1: ["VZ", "VZ", "VZ", "VZ", "s."],
 }
 
 
@@ -215,8 +215,6 @@ def hero_side_frame(f):
             img[yy, xx, :3] = RAMPS["wood"][(3 if near else 2) if yy == 26 - lift else 1]
             img[yy, xx, 3] = 255
     body = grid(HERO_LEFT)
-    if f in (0, 2):  # the cloak's tail lags behind the step
-        body[19:] = np.roll(body[19:], 1, axis=1)
     paste(img, body, 0, -bob)
     swing = {0: 1, 1: 0, 2: -1, 3: 0}[f]
     paste(img, grid(ARM_LEFT[swing]), 8 - (1 if swing > 0 else 0), 14 - bob)
