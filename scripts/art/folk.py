@@ -386,6 +386,59 @@ PROPS = {
     "pouch": (12, 17, ["PPq", "Ppq", ".q."], {"P": ("wood", 5), "q": ("wood", 2), "p": ("wood", 4)}),
 }
 
+# spirits' forms (recipe keys face, lower): faces drawn over the human face at (7, 3); lowers replace the legs.
+# q Q: void-dark; m: beak or nose (ochre); X x y: the recipe's extra colour (teeth, sockets' glow).
+FACES = {
+    "skull": ["SSSSSs", "SqqSqq", "SqeSeq", "SSqqSt", "sXyXyt", ".ssst.", "..st.."],
+    "owl": ["SSSSSs", "XXSSXX", "XeSSeX", "XXmmXX", "SSmmSs", ".SssS.", "..st.."],
+    "void": ["qqqqqq", "qqqqqq", "qeqqeq", "qqqqqq", "qQqqQq", ".qqqq.", "..qq.."],
+    "crone": ["SSSSSs", "SSSSst", "SeSSet", "SSmmst", "tSmmSt", ".Smst.", "..st.."],
+    "fangs": ["SSSSSs", "SSSSst", "SeSSet", "SSSSst", "sqqqqt", ".XssX.", "..st.."],
+}
+LOWERS = {
+    # a hem that thins into tatters; it floats, so the figure bobs and its bottom rows fade (dithered)
+    "float": (4, 17, [
+        "..11122233..",
+        ".1111222334.",
+        ".1111222334.",
+        ".1111222334.",
+        "111112223344",
+        "111112223344",
+        "11.11222.334",
+        "1..11.22..34",
+        "1...1..2...4",
+        "....1......4",
+    ]),
+    "hooves": (7, 20, [
+        "556677",
+        "556677",
+        "556.77",
+        ".56.7.",
+        ".56.67",
+        ".5...6",
+        "BB..Bb",
+        "bb..bb",
+    ]),
+    "talons": (6, 21, [
+        "..5..6..",
+        "..5..6..",
+        "..T..T..",
+        "..T..T..",
+        "..T..T..",
+        ".TtT.TtT",
+        "T..TT..T",
+    ]),
+}
+HAIR["flowing"] = (5, 1, [
+    "...HHHh...",
+    "..HHHHhh..",
+    "..HHH.hhk.",
+    ".HHh...hkk",
+    ".HHh...hkk",
+    ".HHh...hkk",
+    ".Hhh...hkk",
+] + [".Hh.....kk"] * 9 + [".hh.....kk", ".h......k.", ".h.......k", "h........k", ".........k"])
+
 # spirits' extras: (where, part). "head" moves with the head, "behind" is drawn under the body, "front" over it.
 EXTRA_PARTS = {
     "horns": ("head", (5, 0, ["X........X", "Xx......xX", ".xX....Xy.", "..y....y.."])),
@@ -415,6 +468,7 @@ EXTRA_PARTS = {
         "xy..................y",
         "y...................y",
     ])),
+    "pelt": ("front", (3, 10, ["...1.1....1.1...", "..11......11.4..", ".1..........4...", "................", "1............4..", ".1..........4...", "................", ".1..........4...", "1............4..", "................", ".11........44..."])),
     "devtail": ("behind", (13, 18, ["...x", "....x", "....x", "...x.", "..x..", ".xXx."])),
     "shroud": ("front", (4, 18, ["..XXXxxxxy..", ".XXXXxxxxyy.", ".XXXXxxxxyy.", "XXXXxxxxxyyy", "XXXXxxxxxyyy", "XXXxxxxxyyyy", "XXXxxxxxyyyy", "XXxxxxxxyyyy", "XX.xxx.xy.yy"])),
     "cloud": ("head", (1, -2, ["....XXX....XX.....", "..XXXxxXXXXxxXX...", ".XxxxxxxxxxxxxxXX.", "Xxxxxyyxxxyyxxxxx.", ".xyyyy..y...yyyx..", "..y.....X.....y...", ".......X..........", "........X........."])),
@@ -444,12 +498,13 @@ HAIRC = {"blond": ("thatch", 6), "brown": ("wood", 4), "dark": ("bark", 5), "gre
 
 def person(body="man", coat=("earth", 5), trousers=("earth", 3), skin="ruddy", hair="short", haircol="brown", beard=None,
            hat=None, hatc=("earth", 4), over=(), overc=("bone", 6), belt=("wood", 3), boots=("wood", 2), props=(),
-           old=False, lean=0, skinramp="skin", eyes=("bark", 0), extras=(), extrac=("bone", 6)):
+           old=False, lean=0, skinramp="skin", eyes=("bark", 0), extras=(), extrac=("bone", 6), face=None, lower=None):
     """A recipe: what to draw and in which colours. Spirits may change the skin ramp and the eyes and add `extras`
     (horns, a wreath, a fish tail, wings: EXTRA_PARTS) coloured by `extrac`."""
     return dict(body=body, coat=coat, trousers=trousers, skin=skin, hair=hair, haircol=haircol, beard=beard, hat=hat,
                 hatc=hatc, over=over if isinstance(over, (list, tuple)) else (over,), overc=overc, belt=belt, boots=boots,
-                props=props, old=old, lean=lean, skinramp=skinramp, eyes=eyes, extras=extras, extrac=extrac)
+                props=props, old=old, lean=lean, skinramp=skinramp, eyes=eyes, extras=extras, extrac=extrac, face=face,
+                lower=lower)
 
 
 def keys_for(r):
@@ -461,13 +516,15 @@ def keys_for(r):
     k.update({"S": (sr, s), "s": (sr, s - 1), "t": (sr, s - 2), "e": r.get("eyes", ("bark", 0))})
     xc = r.get("extrac", ("bone", 6))
     k.update({"X": (xc[0], xc[1]), "x": (xc[0], xc[1] - 2), "y": (xc[0], xc[1] - 4)})
+    k.update({"q": ("black", 0), "Q": ("black", 1), "T": ("ochre", 5)})
     hr, hs = HAIRC[r["haircol"]]
     k.update(three("Hhk", hr, hs))
     k.update(three("Wwv", *r["hatc"]))
     k.update({"F": ("fur", 6), "f": ("fur", 4)})
     oc = r["overc"]
     k.update({"a": (oc[0], oc[1]), "b": (oc[0], oc[1] - 1), "c": (oc[0], oc[1] - 2)})
-    k.update({"L": (r["belt"][0], r["belt"][1]), "m": ("ochre", 5)})
+    plain = r.get("spirit") and r["belt"][0] != "ochre"  # a spirit's belt is only a fold, no buckle
+    k.update({"L": (r["belt"][0], r["belt"][1]), "m": (r["belt"][0], r["belt"][1]) if plain else ("ochre", 5)})
     k.update({"B": (r["boots"][0], r["boots"][1] + 1), "b": r["boots"]})
     return k
 
@@ -489,7 +546,8 @@ def figure(r, frame=0):
     img = np.zeros((H, W, 4), np.uint8)
     body = r["body"]
     child = body.startswith("child")
-    up = -1 if frame in (1, 2) else 0
+    floats = r.get("lower") == "float"
+    up = -1 if frame in (1, 2) and not floats else 0
     head_dy = (1 if r["old"] else 0) + (5 if child else 0) + up
     upper = np.zeros_like(img)
     lower = np.zeros_like(img)
@@ -498,6 +556,9 @@ def figure(r, frame=0):
     leg_part = {"man": "man", "stout": "man", "woman": "skirt", "robe": "robe", "child": "child", "childskirt": "childskirt"}[body]
     if "tail" in r.get("extras", ()):
         draw(lower, EXTRA_PARTS["tail"][1], k)
+    elif r.get("lower"):
+        lk = {**k, "t": ("ochre", 3)} if r["lower"] == "talons" else k
+        draw(lower, LOWERS[r["lower"]], lk)
     else:
         draw(lower, LEGS[leg_part], k)
     for name in r.get("extras", ()):
@@ -521,6 +582,8 @@ def figure(r, frame=0):
         draw(upper, part, k)
     face = FACE
     draw(upper, face, k, dx=r["lean"], dy=head_dy - up)
+    if r.get("face"):
+        draw(upper, (7, 3, FACES[r["face"]]), k, dx=r["lean"], dy=head_dy - up)
     if r["hair"]:
         draw(upper, HAIR[r["hair"]], k, dx=r["lean"], dy=head_dy - up)
     if r["beard"]:
@@ -545,8 +608,12 @@ def figure(r, frame=0):
         gesture = 1 if frame == 2 and name in ("bell", "lantern", "tankard", "fish", "candle", "spyglass", "cup") else 0
         bob = up if y0 > 8 and name not in ("staff", "spear", "halberd", "oar", "gaff") else 0
         draw(img, (x0, y0, rows), pk, dy=bob - gesture)
-    if child:
-        img = np.roll(img, 0, axis=0)
+    if floats:  # hovering: two pixels up, bobbing; the tatters fade out in a dither
+        img = np.roll(img, -2 - (0, 1, 1, 0)[frame], axis=0)
+        img[-3:] = 0
+        yy, xx = np.mgrid[0:H, 0:W]
+        gone = ((yy >= 20) & ((yy + xx) % 3 == 0)) | ((yy >= 22) & ((yy + xx) % 2 == 0)) | (yy >= 24)
+        img[gone] = 0
     return img
 
 
@@ -732,46 +799,54 @@ def battle_frames(r):
 GLOW = ("ember", 6)
 RED = ("herb", 4)
 CREATURES = {
-    "poludnica": P(body="woman", coat=("bone", 7), trousers=("bone", 6), skin="fair", skinramp="lime", hair="long",
-                   haircol="blond", extras=("wreath",), extrac=("thatch", 7), eyes=("water", 2), props=("sickle",)),
-    "strzyga": P(body="woman", coat=("wolf", 4), trousers=("wolf", 3), skin="fair", skinramp="lime", hair="wild",
-                 haircol="black", eyes=RED, extras=("wings",), extrac=("wolf", 5), props=("claws",)),
-    "bies": P(body="man", coat=("black", 4), trousers=("black", 3), skin="weathered", skinramp="black", hair="wild",
-              haircol="black", eyes=GLOW, extras=("horns", "devtail"), extrac=("bone", 5), boots=("black", 1),
-              props=("claws",)),
-    "kikimora": P(body="woman", coat=("heather", 5), trousers=("heather", 3), skin="weathered", skinramp="drowned",
-                  hair="wild", haircol="grey", old=True, eyes=GLOW, over="shawl", overc=("bark", 4), props=("distaff",)),
-    "boginka": P(body="woman", coat=("bone", 6), trousers=("bone", 5), skin="fair", skinramp="drowned", hair="long",
-                 haircol="black", eyes=("water", 6), props=("paddle",)),
+    "poludnica": P(body="woman", coat=("bone", 7), trousers=("bone", 6), skin="fair", skinramp="lime", hair="flowing",
+                   haircol="blond", extras=("wreath",), extrac=("thatch", 7), eyes=GLOW, lower="float", props=("sickle",)),
+    "strzyga": P(body="woman", coat=("wolf", 4), trousers=("ochre", 4), skin="fair", skinramp="lime", hair="wild",
+                 haircol="black", face="owl", eyes=RED, extras=("wings",), extrac=("bone", 6), lower="talons",
+                 props=("claws",)),
+    "bies": P(body="man", coat=("black", 4), trousers=("fur", 5), skin="weathered", skinramp="black", hair="wild",
+              haircol="black", face="fangs", eyes=GLOW, extras=("horns", "devtail", "pelt"), extrac=("bone", 6),
+              boots=("black", 1), lower="hooves", props=("claws",)),
+    "kikimora": P(body="woman", coat=("heather", 5), trousers=("ochre", 4), skin="weathered", skinramp="drowned",
+                  hair="wild", haircol="grey", old=True, face="crone", eyes=GLOW, over="shawl", overc=("bark", 4),
+                  lower="talons", props=("distaff", "claws")),
+    "boginka": P(body="woman", coat=("bone", 6), trousers=("bone", 5), skin="fair", skinramp="drowned", hair="flowing",
+                 haircol="black", eyes=("water", 7), lower="float", props=("paddle", "claws")),
     "zmora": P(body="robe", coat=("black", 3), trousers=("black", 2), skin="fair", skinramp="livid", hair=None,
-               hat="hood", hatc=("black", 3), eyes=GLOW, extras=("shroud",), extrac=("black", 4)),
-    "planetnik": P(body="robe", coat=("stone", 5), trousers=("stone", 3), skin="weathered", hair="wild", haircol="white",
-                   beard="long", eyes=("water", 7), extras=("cloud",), extrac=("lime", 6), props=("staff",)),
+               hat="hood", hatc=("black", 3), face="void", eyes=GLOW, lower="float", props=("claws",)),
+    "planetnik": P(body="robe", coat=("stone", 5), trousers=("stone", 3), skin="weathered", skinramp="lime",
+                   hair="wild", haircol="white", beard="long", eyes=("water", 7), extras=("cloud",), extrac=("lime", 6),
+                   lower="float", props=("staff",)),
     "morowa-dziewica": P(body="woman", coat=("bone", 7), trousers=("bone", 6), skin="fair", skinramp="lime",
-                         hair="long", haircol="white", hat="coif", hatc=("bone", 7), eyes=("bark", 0),
-                         props=("scarf",)),
+                         hair="flowing", haircol="white", face="skull", extrac=("bone", 7), eyes=RED, lower="float",
+                         props=("scarf", "claws")),
     "rusalka": P(body="woman", coat=("cabbage", 6), trousers=("cabbage", 5), skin="fair", skinramp="drowned",
-                 hair="long", haircol="blond", extras=("wreath",), extrac=("herb", 6), eyes=("water", 6)),
-    "dziwozona": P(body="woman", coat=("oak", 4), trousers=("earth", 3), skin="weathered", hair="wild", haircol="dark",
-                   eyes=GLOW, over="shawl", overc=("grass", 4), props=("staff",)),
+                 hair="flowing", haircol="blond", extras=("wreath",), extrac=("herb", 6), eyes=("water", 7),
+                 lower="float", props=("claws",)),
+    "dziwozona": P(body="woman", coat=("oak", 4), trousers=("earth", 3), skin="weathered", skinramp="drowned",
+                   hair="flowing", haircol="dark", face="crone", eyes=GLOW, over="shawl", overc=("grass", 4),
+                   lower="talons", props=("staff", "claws")),
     "wiedzma-z-trzcin": P(body="woman", coat=("pine", 3), trousers=("pine", 2), skin="weathered", skinramp="drowned",
-                          hair="long", haircol="grey", hat="hood", hatc=("oak", 3), eyes=GLOW, props=("reeds",)),
-    "boruta": P(body="stout", coat=("madder", 4), trousers=("black", 3), skin="ruddy", hair="short", haircol="black",
-                beard="moustache", hat="kolpak", hatc=("black", 3), over="furcollar", eyes=GLOW,
-                extras=("smallhorns",), extrac=("bone", 4), belt=("ochre", 5), props=("karabela",)),
-    "skrzat": P(body="child", coat=("earth", 4), trousers=("earth", 3), skin="weathered", hair="short", haircol="grey",
-                beard="long", hat="kerchief", hatc=("madder", 4)),
-    "wieszczy": P(body="robe", coat=("bone", 5), trousers=("bone", 4), skin="ruddy", skinramp="herb", hair="bald",
-                  haircol="grey", eyes=GLOW, extras=("shroud",), extrac=("bone", 4), props=("claws",)),
-    "syrena": P(body="woman", coat=("water", 5), trousers=("water", 5), skin="fair", skinramp="lime", hair="long",
-                haircol="auburn", eyes=("water", 6), extras=("tail",), extrac=("water", 7)),
+                          hair="long", haircol="grey", hat="hood", hatc=("oak", 3), face="void", eyes=GLOW,
+                          lower="float", props=("reeds", "claws")),
+    "boruta": P(body="stout", coat=("madder", 4), trousers=("fur", 5), skin="ruddy", hair="short", haircol="black",
+                beard="moustache", hat="kolpak", hatc=("black", 3), over="furcollar", face="fangs", eyes=GLOW,
+                extras=("smallhorns", "devtail"), extrac=("bone", 6), belt=("ochre", 5), lower="hooves",
+                props=("karabela",)),
+    "skrzat": P(body="child", coat=("wolf", 5), trousers=("ochre", 4), lower="talons", skin="weathered", hair="wild", haircol="grey",
+                face="owl", eyes=GLOW, extrac=("bone", 5), hat="cap", hatc=("madder", 4)),
+    "wieszczy": P(body="robe", coat=("bone", 5), trousers=("bone", 4), skin="ruddy", skinramp="herb", hair="wild",
+                  haircol="grey", face="skull", extrac=("bone", 6), eyes=GLOW, extras=("shroud",), lower="float",
+                  props=("claws",)),
+    "syrena": P(body="woman", coat=("water", 5), trousers=("water", 5), skin="fair", skinramp="lime", hair="flowing",
+                haircol="auburn", eyes=("water", 7), extras=("tail",), extrac=("water", 7), props=("claws",)),
+    "licho": P(body="robe", coat=("livid", 4), trousers=("livid", 3), skin="weathered", skinramp="livid",
+               hair="wild", haircol="grey", extras=("eye",), extrac=("bone", 7), eyes=RED, lower="float",
+               props=("claws",)),
 }
-CREATURES["skrzat"]["hat"] = "cap"
-CREATURES["licho"] = P(body="robe", coat=("livid", 4), trousers=("livid", 3), skin="weathered", skinramp="livid",
-                       hair="wild", haircol="grey", extras=("eye",), extrac=("bone", 7), eyes=RED, props=("claws",))
 for _r in CREATURES.values():  # spirits wear no belts or buttons
     _r["spirit"] = True
-    if _r["body"] in ("woman", "robe"):
+    if _r["belt"][0] != "ochre":
         _r["belt"] = (_r["coat"][0], _r["coat"][1] - 1)
 
 # small or shapeless things, by hand: (rows, keys); facing the camera, feet on the last row
