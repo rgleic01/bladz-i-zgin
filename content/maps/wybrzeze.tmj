@@ -417,6 +417,83 @@
        "value": "a4-zona-bartka"
       }
      ]
+    },
+    {
+     "height": 16,
+     "id": 17,
+     "name": "przemytnicy-wydmy",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 672,
+     "y": 80,
+     "properties": [
+      {
+       "name": "afterFlag",
+       "type": "string",
+       "value": "a4-signal-seen"
+      },
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "przemytnik"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 18,
+     "name": "upior-plaza",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 320,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "morski-upior"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 19,
+     "name": "topielica-wrak",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 48,
+     "y": 320,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "topielica-morska"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 20,
+     "name": "stolem-wydmy",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 704,
+     "y": 240,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "stolem"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -427,7 +504,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 17,
+ "nextobjectid": 21,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

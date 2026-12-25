@@ -165,11 +165,12 @@ def human(b=0.0, strike=0.0, hurt=0.0, kind="zboj"):
     """A man with a weapon, built like the hero (battlers.hero): the bandit hooded with an axe, the town guard in a
     kettle hat and tabard with a halberd."""
     guard = kind == "guard"
+    smuggler = kind == "smuggler"
     sx = -3 * strike + 3 * hurt
     lean = -3 * strike + 2 * hurt
     hx, hy = 27 + sx + lean, 15 - 0.5 * b + 1 * strike
     cloth = dict(grain=0.08, angle=PI2, flat=0.2, vgrad=0.2)
-    hood, tunic, legs = ("woad", "woad", "bark") if guard else ("pine", "earth", "bark")
+    hood, tunic, legs = ("woad", "woad", "bark") if guard else ("black", "drowned", "black") if smuggler else ("pine", "earth", "bark")
     hand = (19 + sx - 4 * strike, 39 - 6 * strike - 2 * hurt)
     shoulder = (30 + sx + lean * 0.8, 23 + b * 0.3)
     elbow = (28.5 + sx - 4 * strike + lean * 0.4, 33 - 5 * strike - 1 * hurt)
@@ -191,6 +192,20 @@ def human(b=0.0, strike=0.0, hurt=0.0, kind="zboj"):
         weapon = [Cap(hand[0] + 0.5, hand[1] - 32 + 4 * strike, 18, hand[0] + 1.5, hand[1] + 20, 18, 0.8, 0.8, "wood", tone=0.0),
                   Cap(hand[0] + 0.5, hand[1] - 34 + 4 * strike, 18.5, hand[0] - 5, hand[1] - 30 + 4 * strike, 18.5, 2.6, 1.0, "iron", tone=0.05, sheen=0.6),
                   Cap(hand[0] + 0.5, hand[1] - 38 + 4 * strike, 18.5, hand[0] + 0.5, hand[1] - 32 + 4 * strike, 18.5, 0.7, 0.4, "iron", tone=0.1)]
+    elif smuggler:
+        # Wendt's quiet man: a tarred oilskin coat, a knitted cap pulled low, a black beard, a boat hook
+        parts += [
+            Ell(31 + sx + lean * 0.8, 24 + b * 0.3, 8, 8.0, 4.6, 5, tunic, tone=-0.18, sheen=0.35, **cloth),  # coat's shoulders, tarred
+            Cap(31 + sx + lean * 0.6, 28, 11, 33 + sx, 50, 11, 6.0, 7.6, tunic, tone=-0.25, sheen=0.3, **cloth),  # long coat skirts
+            Ell(hx + 1, hy + 1, 10, 5.0, 5.8, 5, "skin", tone=-0.05),  # face
+            Ell(hx + 0.5, hy + 4.5, 12, 4.6, 3.4, 4, "black", tone=0.1, grain=0.2, angle=PI2),  # beard
+            Ell(hx + 1.5, hy - 3, 12.5, 5.8, 3.6, 5, "woad", tone=-0.25, grain=0.25, angle=0.0),  # knitted cap
+            Cap(hx - 3.5, hy - 1.2, 13.5, hx + 6, hy - 1.6, 13.5, 1.4, 1.4, "woad", tone=-0.1, grain=0.3, angle=0.0),  # its rolled rim
+        ]
+        tip = (hand[0] - 2 - 2 * strike, hand[1] - 26 + 10 * strike)
+        weapon = [Cap(hand[0] + 1, hand[1] + 14, 18, tip[0], tip[1], 18, 0.8, 0.8, "wood", tone=0.0),
+                  Cap(tip[0], tip[1], 18.5, tip[0] - 4, tip[1] - 2, 18.5, 0.9, 0.6, "iron", tone=0.05, sheen=0.6),
+                  Cap(tip[0] - 4, tip[1] - 2, 18.5, tip[0] - 5, tip[1] + 2, 18.5, 0.6, 0.4, "iron", tone=0.1, sheen=0.6)]
     else:
         parts += [
             Ell(31 + sx + lean * 0.8, 24 + b * 0.3, 8, 9.0, 6.0, 6, hood, tone=-0.05, **cloth),  # hood's cape
@@ -210,9 +225,11 @@ def human(b=0.0, strike=0.0, hurt=0.0, kind="zboj"):
     glints = []
     if guard:
         glints = [(hx - 2, hy, "bark", 0), (hx + 1.5, hy, "bark", 0), *[(hx - 2.5 + i, hy + 3, "wood", 2) for i in range(4)]]
+    elif smuggler:
+        glints = [(hx - 2, hy + 0.5, "bark", 0), (hx + 1.5, hy + 0.5, "bark", 0), (hx - 1, hy + 3.5, "earth", 0), (hx, hy + 3.5, "earth", 0)]
     else:
         glints = [(hx - 3.5, hy + 1, "ember", 4), (hx - 1.5, hy + 1, "ember", 3)]  # eyes in the hood's shadow
-    return parts, glints, W, 31 if guard else 33
+    return parts, glints, W, 31 if guard else 37 if smuggler else 33
 
 
 def wodnik(b=0.0, strike=0.0, hurt=0.0):

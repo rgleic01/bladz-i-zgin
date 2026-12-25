@@ -95,6 +95,11 @@
     "e-straz": {"enemies": ["straz-miejska"], "map": "characters/folk/e-straz-map.png", "width": 14, "height": 28, "battle": "characters/folk/e-straz-battle.png"},
     "e-wodnik": {"enemies": ["boss-wodnik"], "map": "characters/folk/e-wodnik-map.png", "width": 28, "height": 32, "battle": "characters/folk/e-wodnik-battle.png", "battleSize": 96},
     "e-wilkolak": {"enemies": ["boss-wilkolak"], "map": "characters/folk/e-wilkolak-map.png", "width": 32, "height": 35, "battle": "characters/folk/e-wilkolak-battle.png", "battleSize": 96},
+    "e-morski-upior": {"enemies": ["morski-upior"], "map": "characters/folk/e-morski-upior-map.png", "width": 14, "height": 27, "battle": "characters/folk/e-morski-upior-battle.png"},
+    "e-przemytnik": {"enemies": ["przemytnik", "przemytnik-2"], "map": "characters/folk/e-przemytnik-map.png", "width": 15, "height": 26, "battle": "characters/folk/e-przemytnik-battle.png"},
+    "e-topielica-morska": {"enemies": ["topielica-morska"], "map": "characters/folk/e-topielica-morska-map.png", "width": 14, "height": 25, "battle": "characters/folk/e-topielica-morska-battle.png"},
+    "e-stolem": {"enemies": ["stolem"], "map": "characters/folk/e-stolem-map.png", "width": 26, "height": 38, "battle": "characters/folk/e-stolem-battle.png", "battleSize": 96},
+    "e-smetek": {"enemies": ["boss-smetek"], "map": "characters/folk/e-smetek-map.png", "width": 26, "height": 37, "battle": "characters/folk/e-smetek-battle.png", "battleSize": 96},
     "e-czarny-pies": {"enemies": ["czarny-pies"], "map": "characters/folk/e-czarny-pies-map.png", "width": 30, "height": 17, "battle": "characters/folk/e-czarny-pies-battle.png"},
     "e-stary-utopiec": {"enemies": ["stary-utopiec"], "map": "characters/folk/e-stary-utopiec-map.png", "width": 19, "height": 23, "battle": "characters/folk/e-stary-utopiec-battle.png"},
     "e-wilk-wilkolaka": {"enemies": ["wilk-wilkolaka"], "map": "characters/wilk-map.png", "width": 30, "height": 17, "battle": "characters/wilk-battle.png"}
@@ -290,6 +295,15 @@
     }
   },
   "battles": {
+    "coast": {
+      "maps": ["wybrzeze"],
+      "enemies": ["morski-upior", "przemytnik", "przemytnik-2", "topielica-morska", "stolem", "boss-smetek"],
+      "air": {
+        "halo": {"x": 786, "y": 66, "w": 520, "h": 240, "color": "#c9d2cc", "alpha": 0.16},
+        "mist": [[300, 200, 900, 50, 0.1, -19, 60], [700, 250, 760, 60, 0.08, -15, 70], [420, 420, 800, 90, 0.07, -11, 100]],
+        "leaves": 0
+      }
+    },
     "loch": {
       "maps": ["loch"],
       "enemies": [],

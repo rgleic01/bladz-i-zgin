@@ -815,6 +815,11 @@ PPPPPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
         ("npc", "a4-rybaczka", 11, 7, 1, 1, {"npc": "a4-rybaczka"}),
         ("npc", "a4-bartek", 30, 18, 1, 1, {"npc": "a4-bartek"}),
         ("npc", "a4-zona-bartka", 30, 9, 1, 1, {"npc": "a4-zona-bartka"}),
+        # Enemies (content/enemies.json, Area 4), off the road. Smętek is a4-q8's step fight, not a map enemy.
+        ("enemy", "przemytnicy-wydmy", 42, 5, 1, 1, {"enemy": "przemytnik", "afterFlag": "a4-signal-seen"}),  # NE dunes
+        ("enemy", "upior-plaza", 36, 20, 1, 1, {"enemy": "morski-upior"}),          # the beach east of the pier
+        ("enemy", "topielica-wrak", 3, 20, 1, 1, {"enemy": "topielica-morska"}),    # the surf by the wreck
+        ("enemy", "stolem-wydmy", 44, 15, 1, 1, {"enemy": "stolem"}),               # the far dunes, below the dune chest
     ],
 }
 
