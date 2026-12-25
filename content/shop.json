@@ -5,7 +5,7 @@
     "Area 1 economy: ordinary fights pay 1–8 gr, the leszy 25–40 gr, listening duels pay grosze too. The axe is the key buy for the leszy (weak to topór).",
     "a3-kupiec: the Area 3 shop (the market town). The town NPC with id a3-kupiec opens it (round 6 adds him, with shop lines); his name „Kupiec z Kruczyna” is a placeholder for round 8 (unreviewed). After the riot (a3-escape-riot) he charges 1.5×. Prices assume ~200–300 gr on arrival: one or two pieces before the arrest.",
     "Unsure: 'Sakiewka' (purse) as the label for carried money; 'Najpierw zdejmij ten przedmiot' for 'unequip it first'.",
-    "a4-kupiec-portowy: the Area 4 port shop (Mewin's ship chandler, NPC at port 12,23 with shop lines). Prices assume ~100–150 gr on arrival plus ~150 earned on the coast, minus ~100 for the three quest haggles: one big piece, or two with care. New items harpun, kord, brygantyna: names are placeholders (unreviewed)."
+    "a4-kupiec-portowy: the Area 4 port shop (Mewin's ship chandler, NPC at port 12,23 with shop lines). Prices assume ~100–150 gr on arrival plus ~150 earned on the coast, minus ~100 for the three quest haggles: one big piece, or two with care. New items harpun, kord, brygantyna: names confirmed in Round 7."
   ],
   "sellRate": 0.5,
   "shops": [

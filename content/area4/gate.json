@@ -67,33 +67,36 @@
     {
       "id": "a4-gate-intro-01",
       "voice": "guard",
-      "text": "Stój, przybyszu. Z Mewina odchodzi tylko ten, kto rozumie port, nawet kiedy port mówi szybko.",
-      "en": "Halt, stranger. Only someone who understands the port, even when the port talks fast, leaves Mewin.",
-      "reviewed": false
+      "text": "Chwileczkę, panie latarniku. Z Mewina odchodzi tylko ten, kto rozumie port, nawet kiedy port mówi szybko.",
+      "en": "One moment, keeper. Only someone who understands the port, even when the port talks fast, leaves Mewin.",
+      "reviewed": false,
+      "_note": "Round 8: pan, not ty: the harbour master calls the player pan and „panie latarniku” all through a4-q3 to a4-q11, and a4-q11 ends right before this."
     },
     {
       "id": "a4-gate-intro-02",
       "voice": "guard",
-      "text": "Posłuchaj, zapisz, policz. Zrozumiesz, to cię przepuszczę. Nie zrozumiesz, wrócisz na nabrzeże.",
-      "en": "Listen, write it down, count. Understand, and I'll let you through. Don't, and you go back to the quay.",
-      "reviewed": false
+      "text": "Proszę posłuchać, zapisać i policzyć. Jeśli pan zrozumie, przepuszczę pana. Jeśli nie, wraca pan na nabrzeże.",
+      "en": "Please listen, write it down and count. If you understand, I'll let you through. If not, you go back to the quay.",
+      "reviewed": false,
+      "_note": "Round 8: pan, not ty: the harbour master calls the player pan and „panie latarniku” all through a4-q3 to a4-q11, and a4-q11 ends right before this."
     }
   ],
   "outro": {
     "pass": {
       "id": "a4-gate-pass",
       "voice": "guard",
-      "text": "Rozumiesz port lepiej niż niejeden szyper. Idź. Za bramą droga prowadzi na południe, z powrotem w głąb lądu.",
-      "en": "You understand the port better than many a skipper. Go. Beyond the gate the road leads south, back inland.",
-      "_note": "Points to the next act (Powrót) without naming the village.",
+      "text": "Rozumie pan port lepiej niż niejeden szyper. Proszę iść. Za bramą droga prowadzi na południe, z powrotem w głąb lądu.",
+      "en": "You understand the port better than many a skipper. Please go on. Beyond the gate the road leads south, back inland.",
+      "_note": "Points to the next act (Powrót) without naming the village. Round 8: pan, not ty: the harbour master calls the player pan and „panie latarniku” all through a4-q3 to a4-q11, and a4-q11 ends right before this.",
       "reviewed": false
     },
     "fail": {
       "id": "a4-gate-fail",
       "voice": "guard",
-      "text": "Port mówi dla ciebie za szybko. Wracaj na nabrzeże i słuchaj, jak ludzie gadają.",
-      "en": "The port talks too fast for you. Go back to the quay and listen to how people talk.",
-      "reviewed": false
+      "text": "Port mówi dla pana za szybko. Proszę wrócić na nabrzeże i posłuchać, jak ludzie gadają.",
+      "en": "The port talks too fast for you. Please go back to the quay and listen to how people talk.",
+      "reviewed": false,
+      "_note": "Round 8: pan, not ty: the harbour master calls the player pan and „panie latarniku” all through a4-q3 to a4-q11, and a4-q11 ends right before this."
     }
   },
   "labels": {
