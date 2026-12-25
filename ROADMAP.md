@@ -218,6 +218,14 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
 **Pamięć I (2026-12-19):** in. Content from the content session (PR #1, `content/area2-pamiec1/`, unreviewed); map `pamiec1`
 (the village 25 years ago), entered at the first kapliczka rest after the Area 2 gate, ends with the lullaby (`src/world/memory.ts`).
 
+**Area 4 (Wybrzeże, content rounds from `docs/plans/polish-brief-area4.md`):**
+- [x] Rounds 1–6: readings and speaking creatures, listening banks A–C, gate „Próba fal”, relic, chests, haggles, story
+      quests a4-q1–q7 and the coast's people; maps wybrzeze and port.
+- [x] Round 7 (PR #18, merged 2026-12-25): a4-q8–q11 (the lighthouse and Smętek's fight, the letter turns, Sroka's
+      confession and choice 4, the act ending), 5 campfire talks; played through twice in the browser (both branches).
+- [ ] Round 8: review and fill-ins (attack names, the letter-step label). Then Rob's review.
+- [ ] Powrót and Pamięć II (separate brief).
+
 Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +
 Loch + the witch trial; Area 4 + Powrót + Pamięć II; Area 5 + Mścisław; Area 6 + the endings + the epilogue.
 

@@ -230,12 +230,20 @@ Code to build, in order (each before the round that needs it):
       a4-q9 „Zamek czeka” with a new `letter` step, a4-q10 „Spowiedź Sroki” (choice 4), a4-q11 „Droga na południe”
       (a4-act-done), NPC lines, Sroka 07–09 (only if forgiven) + Jan 10–11, Round 6 flags and PR #17's new details,
       fix-ups: Bartek's after-lines vs the player keeping the gaff/amulet, the Rudy joke, the shop names).
-- [ ] Code for Round 7 (before or on its merge): step-line `when` (`flag` / `flagNot`); quest step kind `letter`
-      (opens the letter, sets a4-letter-turns as it opens); Smętek fight at the lamp (40, 28) when a4-q8's lamp step
-      closes (defeatFlag a4-smetek-defeated; then drop it from storyPath `awaited`; tune „Światło pamięci”; storm
-      lantern / gaff / amulet help); `leaveParty: ["sroka"]` on a4-sroka-sent-away; gate requires.flags
-      ["a4-smetek-defeated", "a4-act-done"]. Still open: Area 4 enemies (Morski upiór, Przemytnik, Stolem, Topielica
-      morska) and their spots; the Powrót map (`to-powrot`).
+- [x] Code for Round 7 (on main, 2026-12-25): step-line `when`, step kind `letter`, choice `leaveParty`, step field
+      `fight`, Area 4 enemies (enemies.json; boss-smetek with `weakenedBy`), „Światło pamięci” light 10, Area 4
+      balance test. Exits now need all of their gate's requires.flags (exits.ts `challengeOpen`; before, only
+      `challengeRequires`, so the port's trial would have opened straight after Smętek, before a4-q9–q11).
+- [x] Round 7 merged (PR #18, 2026-12-25): a4-q8–q11, Sroka 07–09 + Jan 10–11, NPC lines after the light, Smętek's
+      defeatLine, gate flags. 86 lines voiced (manifest 2,386/2,386). Browser playthroughs (scratchpad a4r7.mjs,
+      q1–q11): run 1 lantern + Jan's voice + forgive + honest: Smętek fought at L10 by attack-spam and won, letter
+      opens and sets a4-letter-turns, Bartek at (31, 9), Szczupak gone, Sroka stays, the exit opens the gate trial.
+      Run 2 no lantern + Jan mute + send away + trick: q8 offered while q6 still active, fight starts (won via a test
+      shortcut: Smętek's hp set to 1 in the live battle, since attack-spam can't win without help), Sroka leaves the
+      party, trial opens at the exit. No page errors (two unexplained 404s in run 1, gone in run 2).
+- [x] Round 8 brief written ("Round 8 in detail"): attack names, the letter label, self-review; Rob decides the PR #18
+      doubts (sroka-08 „Jak się pisze matkę” and „synku”, the archive in sroka-09, the 13th stair).
+- [ ] Still open: the Powrót map (`to-powrot`); Area 4 enemies' painted art is on branch visual/a4-enemies.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows

@@ -607,6 +607,32 @@ Keep for later: Racibor's name (Area 5); the player's name (Area 6); what the ja
 Attack names for the Area 4 enemies and Smętek, **Smętek's dying line** (`defeatLine`, voice `creature`, a hint), the
 port shop's item names, labels for anything new. Return corrected entries only, with a note of what changed.
 
+**Round 8 in detail (Claude Code, 2026-12-25, after merging Round 7).** Already done in Round 7: Smętek's dying line
+and the port shop's item names (Harpun, Kord, Brygantyna kept). Files: `content/enemies.json`, `content/world.json`,
+`content/area4/*.json`, `content/campfire.json`. Return corrected entries only; every change gets a `_note`.
+1. **The Area 4 enemies** (content/enemies.json, written by Claude Code, Polish unreviewed). Confirm or replace each
+   name and attack name, and keep them short (battle buttons). Their figures are already drawn: a drowned sailor in a
+   striped shirt, Wendt's men with boat hooks, the sea topielica with kelp hair, the dune giant with a boulder, Smętek
+   tall in a kelp coat with a crown of shells.
+   - `morski-upior` „Morski upiór”: „Lodowaty uścisk”, „Słona fala”
+   - `przemytnik` / `przemytnik-2` „Przemytnik” (they come in pairs on the dunes): „Hak”, „Rzut sieci”
+   - `topielica-morska` „Topielica morska”: „Wciąga w toń”, „Pieśń z wody”
+   - `stolem` „Stolem” (the elite): „Głaz”, „Tupnięcie”, „Ryk”
+   - `boss-smetek` „Smętek”: „Zimna toń”, „Szept imion”, „Fala sztormowa”
+   Is „Stolem” the right form for one giant (folk tales also have „stolemy”, plural)? Say so in the note.
+2. **New label:** world.json `questLog.steps.letter` „List (L)” (the quest log's hint for a letter step). Confirm or
+   replace; world.json is already `reviewed: true`, so only this key changes.
+3. **Battle intros** (optional, one line each, voice `creature`, not more than 10 words): nothing is said when Smętek's
+   fight starts after the lamp step, because his last line in the step („Zabierz to światło…”) leads in. Leave it
+   unless the hand-over feels abrupt when you read the step again.
+4. **Fill-ins from the playtest** (Claude Code adds them here if the two runs through a4-q8 to a4-q11 find any).
+5. **Self-review of Rounds 6 and 7** against the checklist below: glossary forms that no longer match after the
+   Round 7 fix-ups (a4-q6-06, a4-rudy-amb-02, a4-bartek-amb-03, a4-zona-bartka-amb-03, a4-q5-13). (Every flag a
+   `when` reads is set somewhere: Claude Code checked this on merge.)
+
+Rob decides, not the content session (listed in the PR #18 notes): „Jak się pisze matkę” (sroka-08); „synku” in
+sroka-08 before the letter's last word unblurs; the archive in sroka-09 (Area 6 must match it); the 13th stair.
+
 **After Area 4:** a separate brief for **Powrót** (the swallowed first village) and **Pamięć II** (playing Dobrawa).
 
 ---
