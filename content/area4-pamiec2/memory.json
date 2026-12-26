@@ -1,0 +1,80 @@
+{
+  "_notes": [
+    "Frame for Pamięć II: intro (the toy in the hand, in the hut), title card, the lullaby's second stanza after pm2-done, outro back in the hut.",
+    "The intro turns from the adult man to her in the middle: the first feminine forms („Wstałaś”, „Jesteś zmęczona”) are the only announcement. The outro has no gendered form.",
+    "The stanza is canon, like the first: trochaic, eight syllables a line, AABB, the fifth line breaks off where his name would come and echoes „Śpij, kochanie, śpij, mój…”."
+  ],
+  "reviewed": false,
+  "title": "Pamięć II",
+  "subtitle": "Imię, które jeszcze pamiętasz",
+  "subtitleEn": "A name you still remember",
+  "singer": "pm2-dobrawa",
+  "intro": [
+    {
+      "text": "Zaciskasz palce na drewnianym koniku i cisza pęka jak lód.",
+      "en": "You close your fingers around the wooden horse, and the silence cracks like ice."
+    },
+    {
+      "text": "Słychać ogień, świerszcze za oknem i czyjś mały, spokojny oddech.",
+      "en": "There is a fire, crickets outside the window, and someone's small, steady breathing."
+    },
+    {
+      "text": "Patrzysz na swoje ręce. Pachną ziołami i nie są twoje. Wstałaś od kołyski i nie pamiętasz, kiedy przy niej usiadłaś. Jesteś zmęczona, ale boisz się zasnąć: rano możesz już nie wiedzieć, kto w niej śpi.",
+      "en": "You look at your hands. They smell of herbs, and they aren't yours. You have got up from beside the cradle, and you don't remember when you sat down. You are tired, but you're afraid to fall asleep: in the morning you may no longer know who is sleeping in it."
+    }
+  ],
+  "lullaby": [
+    {
+      "id": "pm2-lul-01",
+      "voice": "woman",
+      "text": "Cicho skrzypią w mroku koła,",
+      "en": "Softly the wheels creak in the dark,",
+      "reviewed": false
+    },
+    {
+      "id": "pm2-lul-02",
+      "voice": "woman",
+      "text": "za górami nikt nie woła.",
+      "en": "beyond the mountains nobody calls.",
+      "_note": "„za górami” as in „za górami, za lasami” (far, far away in tales).",
+      "reviewed": false
+    },
+    {
+      "id": "pm2-lul-03",
+      "voice": "woman",
+      "text": "A gdy echo wróci z dali,",
+      "en": "And if an echo comes back from afar,",
+      "reviewed": false
+    },
+    {
+      "id": "pm2-lul-04",
+      "voice": "woman",
+      "text": "to nie myśmy cię wołali.",
+      "en": "it was not we who called you.",
+      "_note": "„myśmy wołali” = my wołaliśmy (the moving ending): spoken and song Polish. Foreshadows the false letter; nobody explains it.",
+      "reviewed": false
+    },
+    {
+      "id": "pm2-lul-05",
+      "voice": "woman",
+      "text": "Śpij daleko, śpij, mój…",
+      "en": "Sleep far away, sleep, my…",
+      "_note": "Breaks off where his name would come, as in the first stanza.",
+      "reviewed": false
+    }
+  ],
+  "outro": [
+    {
+      "text": "Wóz rusza i melodia urywa się w pół słowa. Zostaje tylko chłód.",
+      "en": "The wagon sets off, and the tune breaks off mid-word. Only the cold is left."
+    },
+    {
+      "text": "Klęczysz na podłodze chaty z drewnianym konikiem w dłoni. W kołysce leżą suche zioła. Masz mokrą twarz i nie wiesz, czyje to łzy.",
+      "en": "You are kneeling on the floor of the hut with the wooden horse in your hand. In the cradle there are dried herbs. Your face is wet, and you don't know whose tears these are."
+    },
+    {
+      "text": "Na dworze, gdzieś od strony cmentarza, ktoś cicho nuci. Znasz tę piosenkę.",
+      "en": "Outside, somewhere from the direction of the graveyard, someone is softly humming. You know this song."
+    }
+  ]
+}

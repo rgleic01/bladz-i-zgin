@@ -1,0 +1,211 @@
+{
+  "_notes": [
+    "Pamięć II people on map pamiec2 (the old village at night). Display names as Dobrawa knows them. Sprites are placeholders (DawnLike). Suggested tiles are in each `_note`.",
+    "Two labels for one woman, both without a map object: pm2-kobieta („Kobieta”, her name in Pamięć I) names the first scene, pm2-dobrawa („Dobrawa”) sings at the end. In between the player hears her name for the first time, from the neighbour."
+  ],
+  "voices": {
+    "woman": "adult female, soft, tired (Dobrawa, young: the woman of Pamięć I)",
+    "man-deep": "adult male, deep, warm (the neighbour of Pamięć I)",
+    "old-woman": "elderly female, dry, kind (Hanka the midwife)",
+    "man": "adult male, brisk, uneasy (young Wojtek)",
+    "man-gruff": "adult male, rough, plain (the salt merchant)"
+  },
+  "npcs": [
+    {
+      "id": "pm2-kobieta",
+      "name": "Kobieta",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 53
+      },
+      "voice": "woman",
+      "map": "pamiec2",
+      "role": "Named speaker only (step cradle of pm2-q1): the player herself, before anyone has said her name.",
+      "_note": "No map object, please.",
+      "ambient": [],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pm2-dobrawa",
+      "name": "Dobrawa",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 53
+      },
+      "voice": "woman",
+      "map": "pamiec2",
+      "role": "Named singer of the lullaby (`singer` in memory.json).",
+      "_note": "No map object, please.",
+      "ambient": [],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pm2-sasiad",
+      "name": "Sąsiad",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 74
+      },
+      "voice": "man-deep",
+      "map": "pamiec2",
+      "role": "The neighbour drawing water at night. Step well of pm2-q1.",
+      "_note": "Stands at (21,15) by the well.",
+      "glossary": [
+        {
+          "form": "nalej",
+          "base": "nalewać / nalać",
+          "english": "to pour"
+        },
+        {
+          "form": "spragniony",
+          "base": "spragniony",
+          "english": "thirsty"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "pm2-sasiad-amb-01",
+          "voice": "man-deep",
+          "text": "Dobranoc, Dobrawo. I nalej kotu wody, skoro taki spragniony.",
+          "en": "Good night, Dobrawa. And pour the cat some water, if he's that thirsty.",
+          "reviewed": false
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pm2-hanka",
+      "name": "Hanka",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 98
+      },
+      "voice": "old-woman",
+      "map": "pamiec2",
+      "role": "The midwife, waiting in the church. Steps church and wagon of pm2-q1.",
+      "_note": "Stands at (27,21), inside the church (its door is open in this memory).",
+      "glossary": [
+        {
+          "form": "Im dłużej",
+          "base": "im… tym…",
+          "english": "the longer… the less…"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "pm2-hanka-amb-01",
+          "voice": "old-woman",
+          "text": "Nie stój tak. Im dłużej myślisz, tym mniej pamiętasz.",
+          "en": "Don't stand there. The longer you think, the less you remember.",
+          "reviewed": false
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pm2-kupiec",
+      "name": "Kupiec solny",
+      "sprite": {
+        "sheet": "Characters/Player0.png",
+        "frame": 35
+      },
+      "voice": "man-gruff",
+      "map": "pamiec2",
+      "role": "The salt merchant. Steps bargain of pm2-q2 and farewell of pm2-q3 (played at the wagon).",
+      "_note": "Stands at (33,12) by his wagon. He appears only once pm2-q1 is done, so that he is not in the way while the player looks for the wagon.",
+      "glossary": [
+        {
+          "form": "nasmarowane",
+          "base": "smarować / nasmarować",
+          "english": "greased"
+        }
+      ],
+      "visibleWhen": {
+        "quest": "pm2-q1",
+        "status": "done"
+      },
+      "ambient": [
+        {
+          "id": "pm2-kupiec-amb-01",
+          "voice": "man-gruff",
+          "text": "Konie nakarmione, koła nasmarowane. Czekam tylko na panią.",
+          "en": "The horses are fed, the wheels are greased. I'm only waiting for you.",
+          "reviewed": false
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pm2-wojtek",
+      "name": "Wojtek",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 73
+      },
+      "voice": "man",
+      "map": "pamiec2",
+      "role": "Young Wojciech, awake, with a light in the window. Step silver of pm2-q2.",
+      "_note": "Stands at (10,8), inside the sołtys’s house, door (9,10).",
+      "glossary": [
+        {
+          "form": "Jeszcze ktoś zobaczy",
+          "base": "jeszcze",
+          "english": "somebody might (yet) see"
+        }
+      ],
+      "ambient": [
+        {
+          "id": "pm2-wojtek-amb-01",
+          "voice": "man",
+          "text": "Idź już, Dobrawo. Jeszcze ktoś zobaczy światło.",
+          "en": "Go now, Dobrawa. Somebody might see the light.",
+          "reviewed": false
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pm2-maz",
+      "name": "Mąż",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 75
+      },
+      "voice": "man-deep",
+      "map": "pamiec2",
+      "role": "Dobrawa’s husband, mute since he came back from the castle. Step toy of pm2-q3. Never speaks, never named.",
+      "_note": "Sits at (7,17) by the forge fire. During the last step he stands at (33,14) by the wagon (`positions`).",
+      "narration": [
+        {
+          "text": "Twój mąż siedzi przy ogniu i struga. Nie podnosi wzroku, ale przesuwa się, żeby zrobić ci miejsce.",
+          "en": "Your husband is sitting by the fire, carving. He doesn't look up, but he moves over to make room for you."
+        },
+        {
+          "text": "Na kolanach ma pełno wiórów. Drewniany konik jest prawie gotowy.",
+          "en": "His lap is full of shavings. The little wooden horse is almost finished."
+        }
+      ],
+      "positions": [
+        {
+          "map": "pamiec2",
+          "x": 33,
+          "y": 14,
+          "when": {
+            "quest": "pm2-q3",
+            "status": "active",
+            "step": "farewell"
+          }
+        }
+      ],
+      "ambient": [],
+      "states": [],
+      "reviewed": false
+    }
+  ]
+}
