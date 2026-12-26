@@ -75,6 +75,14 @@ export function paintedHero(): PaintedCharacter | undefined {
   return oldLook() ? undefined : looks.characters.hero;
 }
 
+/** Walk sheets other than the hero's (the player in a memory: Pamięć II's Dobrawa), by name. */
+export function paintedWalkers(): [string, PaintedCharacter][] {
+  return paintedCharacters().filter(([name, look]) => name !== "hero" && look.walk);
+}
+
+/** The texture (and animation prefix) of a walk sheet the player may wear. */
+export const walkSheetKey = (name: string): string => `walk:${name}`;
+
 /** Painted characters in use (none with ?look=old), by name. */
 export function paintedCharacters(): [string, PaintedCharacter][] {
   return oldLook() ? [] : Object.entries(looks.characters);

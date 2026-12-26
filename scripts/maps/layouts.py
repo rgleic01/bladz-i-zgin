@@ -472,6 +472,7 @@ POWROT = {
         ("spawn", "spawn", 37, 15, 1, 1, {}),                          # just inside the east gate
         ("exit", "to-port", 39, 15, 1, 2, {"target": "port"}),         # back up the road to Mewin
         ("shrine", "kapliczka", 3, 14, 1, 1, {}),                      # the wayside cross: rest, no campfire memory
+        ("arrival", "chata", 15, 21, 1, 1, {}),                        # waking from Pamięć II in the herbwoman's hut
         # Round 2 (PR #21): the villagers, mute, where Area 1 had them; Wojciech and Wit outside their locked doors.
         ("npc", "pw-straznik", 34, 14, 1, 1, {"npc": "pw-straznik"}),
         ("npc", "pw-soltys", 10, 11, 1, 1, {"npc": "pw-soltys"}),
@@ -961,5 +962,20 @@ B_______________________________________________
         ("npc", "a4-kupiec-portowy", 12, 23, 1, 1, {"npc": "a4-kupiec-portowy"}),
         ("npc", "a4-bursztyniarz", 24, 21, 1, 1, {"npc": "a4-bursztyniarz"}),
         ("npc", "a4-skarbnik", 37, 16, 1, 1, {"npc": "a4-skarbnik"}),
+    ],
+}
+
+
+# Pamięć II (brief docs/plans/polish-brief-powrot.md, Round 3): the same village on the night Dobrawa gives her child to
+# the salt merchant, lived as her. Pamięć I's village after dark (build_village.py --night). She starts at home, the
+# child asleep in the cradle; the merchant's wagon waits by the inn (two solid cells under the painted wagon, 33–34,13).
+# No exits, chests, shrine or creatures. The pm2- people (content/area4-pamiec2/npcs.json) come with Round 3, at the
+# brief's tiles.
+PAMIEC2 = {
+    **VILLAGE,
+    "key": "pamiec2",
+    "props": _with_props(VILLAGE["props"], {(33, 13): "u", (34, 13): "u"}),
+    "objects": [
+        ("spawn", "spawn", 15, 21, 1, 1, {}),                          # in her hut, by the cradle
     ],
 }

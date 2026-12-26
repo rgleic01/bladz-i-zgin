@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { battleSpriteSheets } from "../battle/content";
 import { worldContent } from "../world/content";
-import { lookUrl, paintedHero } from "../world/looks";
+import { lookUrl, paintedHero, paintedWalkers, walkSheetKey } from "../world/looks";
 import { createPaintedCharacterAnims, preloadPaintedCharacters } from "../world/paintedCharacters";
 import { loadCharacterSheets, useNearestFilter } from "../world/sprites";
 import { SceneKey } from "./keys";
@@ -40,6 +40,11 @@ export class BootScene extends Phaser.Scene {
         frameHeight: 16,
       });
     }
+    // Other walk sheets the player may wear (Pamięć II: Dobrawa), as the hero's: 4 rows of 4.
+    for (const [name, look] of paintedWalkers()) {
+      const [pack, ...file] = look.walk!.split("/");
+      this.load.spritesheet(walkSheetKey(name), lookUrl(pack, file.join("/")), { frameWidth: look.width, frameHeight: look.height });
+    }
     // Player and enemy sheets, used on maps and in battles.
     loadCharacterSheets(this, battleSpriteSheets());
     preloadPaintedCharacters(this);
@@ -49,15 +54,23 @@ export class BootScene extends Phaser.Scene {
     this.textures.get(ASSET.playerSheet).setFilter(Phaser.Textures.FilterMode.NEAREST);
     useNearestFilter(this, battleSpriteSheets());
     createPaintedCharacterAnims(this);
-    // Walk cycles: one row per facing, 4 frames each.
-    PLAYER_FACINGS.forEach((facing, row) => {
-      this.anims.create({
-        key: `player-walk-${facing}`,
-        frames: this.anims.generateFrameNumbers(ASSET.playerSheet, { start: row * 4, end: row * 4 + 3 }),
-        frameRate: 8,
-        repeat: -1,
+    // Walk cycles: one row per facing, 4 frames each (the hero's "player-walk-<facing>", others "walk:<name>-<facing>").
+    const sheets: [string, string][] = [[ASSET.playerSheet, "player-walk"]];
+    for (const [name] of paintedWalkers()) {
+      if (!this.textures.exists(walkSheetKey(name))) continue;
+      this.textures.get(walkSheetKey(name)).setFilter(Phaser.Textures.FilterMode.NEAREST);
+      sheets.push([walkSheetKey(name), walkSheetKey(name)]);
+    }
+    for (const [texture, prefix] of sheets) {
+      PLAYER_FACINGS.forEach((facing, row) => {
+        this.anims.create({
+          key: `${prefix}-${facing}`,
+          frames: this.anims.generateFrameNumbers(texture, { start: row * 4, end: row * 4 + 3 }),
+          frameRate: 8,
+          repeat: -1,
+        });
       });
-    });
+    }
 
     if (this.target.scene === SceneKey.Title) {
       this.scene.start(SceneKey.Title);

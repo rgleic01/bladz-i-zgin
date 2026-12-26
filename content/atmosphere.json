@@ -79,6 +79,13 @@
         { "x": 6, "y": 18, "kind": "fire" }, { "x": 27, "y": 12, "kind": "window" }, { "x": 9, "y": 11, "kind": "window" },
         { "x": 18, "y": 11, "kind": "window" }, { "x": 15, "y": 20, "kind": "window" }
       ]
+    },
+    "pamiec2": {
+      "darkness": 0.74, "darknessColor": "#0b1020", "fog": 0.05, "vignette": 0.5, "saturation": -0.15,
+      "lights": [
+        { "x": 6, "y": 18, "kind": "fire" }, { "x": 27, "y": 12, "kind": "window" }, { "x": 15, "y": 20, "kind": "window" },
+        { "x": 15, "y": 21, "kind": "candle" }, { "x": 33, "y": 12.6, "kind": "candle" }
+      ]
     }
   }
 }

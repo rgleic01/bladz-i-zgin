@@ -2,7 +2,7 @@ import { SideDirector, sideSheets } from "../world/SideDirector";
 import Phaser from "phaser";
 import { sound, tracksForMap } from "../audio/sound";
 import { playSfx } from "../audio/sfx";
-import { MEMORY_DONE_FLAG, MEMORY_MAP, MEMORY_SINGER, MEMORY_ZOOM_FACTOR, memoryContent, memoryDue, narrationText } from "../world/memory";
+import { memoryDueAtRest, memoryDueNow, memoryOn, narrationText, type Memory } from "../world/memory";
 import { loadDictionary } from "../words/dictionary";
 import { meaningOptions, quizWords, restHp } from "../words/wordBank";
 import type { WordQuizData } from "./WordQuizScene";
@@ -19,7 +19,7 @@ import { effectiveStats } from "../progression/stats";
 import { playNow } from "../state/playClock";
 import { gameStore } from "../state/store";
 import { Atmosphere } from "../world/atmosphere";
-import { allLooks, paintedMap, paintedNpc, placePlayerBody } from "../world/looks";
+import { allLooks, paintedMap, paintedNpc, placePlayerBody, walkSheetKey } from "../world/looks";
 import { mapKey, placePerson, playIdle } from "../world/paintedCharacters";
 import { PaintedLook, preloadPaintedLook } from "../world/PaintedLook";
 import { campfireLabels, dueTalk, markOffered, recordTalk, talkForm, type TalkOutcome } from "../party/campfire";
@@ -91,6 +91,8 @@ export class WorldScene extends Phaser.Scene {
   private respawning = false;
   private pendingNotice?: string;
   private facing: Facing = "down";
+  /** The walk animations' prefix: the hero's, or a walk sheet worn in a memory. */
+  private walkPrefix = "player-walk";
   private player?: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private wasd?: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
@@ -103,7 +105,8 @@ export class WorldScene extends Phaser.Scene {
   private enemies?: WorldEnemies;
   /** Only on the prolog road. */
   private prolog?: PrologDirector;
-  /** Pamięć I: the lullaby and outro are playing. */
+  /** A memory (Pamięć I, II): its intro is open (starting) or its lullaby and outro are playing (ending). */
+  private memoryStarting = false;
   private memoryEnding = false;
   /** Darkness, lights, fog and camera effects (content/atmosphere.json). */
   private atmosphere?: Atmosphere;
@@ -123,6 +126,7 @@ export class WorldScene extends Phaser.Scene {
     this.mapKey = start.mapKey;
     this.from = data.from ?? start.from;
     this.prolog = undefined;
+    this.memoryStarting = false;
     this.memoryEnding = false;
     this.entry = data.entry;
     this.respawning = data.respawn ?? false;
@@ -145,7 +149,10 @@ export class WorldScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, tilemap.widthInPixels, tilemap.heightInPixels);
     const mapSize = { width: tilemap.widthInPixels, height: tilemap.heightInPixels };
     const start = this.startPoint(objects, mapSize);
-    const player = this.physics.add.sprite(start.x, start.y, ASSET.playerSheet, 0);
+    // In a memory the player may walk as someone else (Pamięć II: Dobrawa's walk sheet).
+    const wearing = memoryOn(this.mapKey)?.player;
+    this.walkPrefix = wearing && this.textures.exists(walkSheetKey(wearing)) ? walkSheetKey(wearing) : "player-walk";
+    const player = this.physics.add.sprite(start.x, start.y, this.walkPrefix === "player-walk" ? ASSET.playerSheet : this.walkPrefix, 0);
     player.setDepth(100);
     player.setCollideWorldBounds(true);
     this.atmosphere = new Atmosphere(this, this.mapKey, mapSize, player, paintedMap(this.mapKey)?.atmosphere);
@@ -191,7 +198,7 @@ export class WorldScene extends Phaser.Scene {
         this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart({ mapKey: next.map, from: next.from }));
       });
     }
-    const drawnBySide = new Set(["creature", "chest", "relic", "trigger"]);
+    const drawnBySide = new Set(["creature", "chest", "relic", "trigger", "arrival"]); // arrival: a named spot to wake at
     objects
       .filter((object) => object.type !== "spawn" && object.type !== "enemy" && !drawnBySide.has(object.type) && !(object.type === "npc" && npcById.has(String(object.properties.npc ?? object.name))))
       .forEach((object) => this.addObjectMarker(object));
@@ -318,11 +325,12 @@ export class WorldScene extends Phaser.Scene {
 
     const camera = this.cameras.main;
     camera.setBounds(0, 0, tilemap.widthInPixels, tilemap.heightInPixels);
-    camera.setZoom(this.mapKey === MEMORY_MAP ? ZOOM * MEMORY_ZOOM_FACTOR : ZOOM);
+    const memory = memoryOn(this.mapKey);
+    camera.setZoom(ZOOM * (memory?.zoom ?? 1));
     camera.setRoundPixels(true);
     camera.startFollow(player, true);
     camera.fadeIn(FADE_MS);
-    if (this.mapKey === MEMORY_MAP) this.memoryTitle();
+    if (memory?.content) this.memoryTitle(memory.content.title, memory.content.subtitle);
 
     const keyboard = this.input.keyboard;
     if (!keyboard) throw new Error("Keyboard input is not available.");
@@ -406,6 +414,7 @@ export class WorldScene extends Phaser.Scene {
     const feet = tileOf(player.body.center.x, player.body.center.y);
     this.quests?.onTile(feet.x, feet.y);
     this.checkExits(player);
+    this.checkMemoryStart();
     this.checkMemoryEnd();
   }
 
@@ -417,7 +426,7 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     this.facing = x < 0 ? "left" : x > 0 ? "right" : y < 0 ? "up" : "down";
-    player.anims.play(`player-walk-${this.facing}`, true);
+    player.anims.play(`${this.walkPrefix}-${this.facing}`, true);
   }
 
   /** Kapliczka: full HP, and this becomes the respawn point. */
@@ -445,36 +454,52 @@ export class WorldScene extends Phaser.Scene {
     });
     emit(this.game, "ui:notice", worldContent.labels.shrineRest);
     playSfx("heal");
-    if (memoryDue(gameStore.state.flags, this.mapKey)) {
-      this.enterMemory();
+    const memory = memoryDueAtRest(gameStore.state.flags, this.mapKey);
+    if (memory) {
+      this.enterMemory(memory);
       return;
     }
     this.campfire();
   }
 
-  // ---- Pamięć I (src/world/memory.ts) ----------------------------------------
+  // ---- Memories: Pamięć I, II (src/world/memory.ts) ----------------------------------------
 
-  /** Falling asleep at the kapliczka: the intro, then the memory's map. */
-  private enterMemory(): void {
+  /** Sinking into a memory (asleep at the kapliczka, or the toy in the hand): the intro, then the memory's map. */
+  private enterMemory(memory: Memory): void {
+    if (!memory.content) return;
+    this.memoryStarting = true;
     sound.enterMoment("campfire");
     this.scene.launch(SceneKey.QuestPanel, {
-      narration: narrationText(memoryContent.intro),
+      narration: narrationText(memory.content.intro),
       returnTo: SceneKey.World,
       onDone: () => {
         this.leaving = true;
         if (this.player) this.player.body.enable = false;
         this.cameras.main.fadeOut(FADE_MS * 3, 40, 26, 8);
-        this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart({ mapKey: MEMORY_MAP }));
+        this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart({ mapKey: memory.map }));
       },
     });
   }
 
+  /** A memory that starts where the player stands (Pamięć II: the toy picked up), once nothing else is open. */
+  private checkMemoryStart(): void {
+    if (this.memoryStarting || this.leaving) return;
+    const memory = memoryDueNow(gameStore.state.flags, this.mapKey);
+    if (!memory || this.panelOpen()) return;
+    this.player?.setVelocity(0, 0);
+    this.enterMemory(memory);
+  }
+
+  private panelOpen(): boolean {
+    return this.scene.manager.getScenes(true).some((scene) => scene.scene.key !== SceneKey.World && scene.scene.key !== SceneKey.UI);
+  }
+
   /** The title card over the memory's first seconds. */
-  private memoryTitle(): void {
+  private memoryTitle(titleText: string, subtitleText: string): void {
     const { width, height } = this.scale;
     const style = { fontFamily: "Nunito, sans-serif", color: "#fff3d6", stroke: "#3a2410", strokeThickness: 6 };
-    const title = this.add.text(width / 2, height / 2 - 18, memoryContent.title, { ...style, fontSize: "44px", fontStyle: "800" });
-    const subtitle = this.add.text(width / 2, height / 2 + 26, memoryContent.subtitle, { ...style, fontSize: "20px", strokeThickness: 4 });
+    const title = this.add.text(width / 2, height / 2 - 18, titleText, { ...style, fontSize: "44px", fontStyle: "800" });
+    const subtitle = this.add.text(width / 2, height / 2 + 26, subtitleText, { ...style, fontSize: "20px", strokeThickness: 4 });
     for (const text of [title, subtitle]) text.setOrigin(0.5).setScrollFactor(0).setDepth(2000).setAlpha(0).setResolution(2);
     // The camera is zoomed in: counter-scale so the card keeps its screen size.
     const scale = 1 / this.cameras.main.zoom;
@@ -484,26 +509,37 @@ export class WorldScene extends Phaser.Scene {
 
   /** Once the last quest of the memory is done and nothing else is open: the lullaby, the outro, waking up. */
   private checkMemoryEnd(): void {
-    if (this.mapKey !== MEMORY_MAP || this.memoryEnding || !gameStore.state.flags[MEMORY_DONE_FLAG]) return;
-    if (this.scene.manager.getScenes(true).some((scene) => scene.scene.key !== SceneKey.World && scene.scene.key !== SceneKey.UI)) return;
+    const memory = memoryOn(this.mapKey);
+    if (!memory?.content || this.memoryEnding || !gameStore.state.flags[memory.done] || this.panelOpen()) return;
     this.memoryEnding = true;
-    const singer = npcById.get(MEMORY_SINGER)?.name;
+    const content = memory.content;
+    const singerId = content.singer ?? memory.singer;
+    const singer = singerId ? npcById.get(singerId)?.name : undefined;
     this.scene.launch(SceneKey.QuestPanel, {
       speaker: singer,
-      lines: memoryContent.lullaby,
+      lines: content.lullaby,
       returnTo: SceneKey.World,
       onDone: () =>
         this.scene.launch(SceneKey.QuestPanel, {
-          narration: narrationText(memoryContent.outro),
+          narration: narrationText(content.outro),
           returnTo: SceneKey.World,
           onDone: () => {
             gameStore.update((state) => {
               state.player.hp = effectiveStats(state).maxHp;
             });
-            this.respawn("");
+            if (memory.wake === "respawn") this.respawn("");
+            else this.wakeAt(memory.wake.mapKey, memory.wake.entry);
           },
         }),
     });
+  }
+
+  /** Out of a memory to a named spot (Pamięć II: back in the herbwoman's hut, the toy in his hand). */
+  private wakeAt(mapKey: string, entry: string): void {
+    this.leaving = true;
+    if (this.player) this.player.body.enable = false;
+    this.cameras.main.fadeOut(FADE_MS * 3);
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart({ mapKey, entry }));
   }
 
   /** At a kapliczka a companion may share a story or a note, then ask one question (src/party/campfire.ts). */

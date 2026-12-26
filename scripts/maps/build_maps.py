@@ -446,7 +446,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
     if types.count("spawn") != 1:
         raise SystemExit(f"{key}: needs exactly one spawn, found {types.count('spawn')}")
     for obj_type, *_ in objects:
-        if obj_type not in ("spawn", "npc", "enemy", "exit", "shrine", "creature", "chest", "relic", "trigger"):
+        if obj_type not in ("spawn", "npc", "enemy", "exit", "shrine", "creature", "chest", "relic", "trigger", "arrival"):
             raise SystemExit(f"{key}: invalid object type {obj_type}")
     spawn = next(o for o in objects if o[0] == "spawn")
     sx, sy = spawn[2], spawn[3]
@@ -464,7 +464,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
     problems = []
     for obj_type, name, x, y, w, h, _ in objects:
         cells = [(cx, cy) for cx in range(x, x + w) for cy in range(y, y + h)]
-        if obj_type in ("exit", "enemy", "spawn", "shrine", "creature", "chest", "relic", "trigger"):
+        if obj_type in ("exit", "enemy", "spawn", "shrine", "creature", "chest", "relic", "trigger", "arrival"):
             ok = any(cell in seen for cell in cells)
         else:  # npc: may stand on a blocked cell if a free neighbour is reachable
             ok = any(
@@ -485,7 +485,7 @@ def check_reachability(key, objects, blocked, width, height) -> None:
 
 sys.dont_write_bytecode = True  # no __pycache__ next to the layouts
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from layouts import LOCH, BAGNA, FOREST, GOSCINIEC, MIASTECZKO, PAMIEC1, PORT, POWROT, PROLOG, VILLAGE, WYBRZEZE  # noqa: E402
+from layouts import LOCH, BAGNA, FOREST, GOSCINIEC, MIASTECZKO, PAMIEC1, PAMIEC2, PORT, POWROT, PROLOG, VILLAGE, WYBRZEZE  # noqa: E402
 
 
 def to_json(tiled_map: dict) -> str:
@@ -508,7 +508,7 @@ def to_json(tiled_map: dict) -> str:
 
 def main() -> None:
     wanted = set(sys.argv[1:])
-    for spec in (VILLAGE, FOREST, PROLOG, BAGNA, PAMIEC1, GOSCINIEC, MIASTECZKO, LOCH, WYBRZEZE, PORT, POWROT):
+    for spec in (VILLAGE, FOREST, PROLOG, BAGNA, PAMIEC1, GOSCINIEC, MIASTECZKO, LOCH, WYBRZEZE, PORT, POWROT, PAMIEC2):
         if wanted and spec["key"] not in wanted:
             continue
         out = MAPS_DIR / f"{spec['key']}.tmj"
