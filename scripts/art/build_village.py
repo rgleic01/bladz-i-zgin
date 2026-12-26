@@ -422,7 +422,7 @@ add("bed", B.bed(434)), add("chest", B.chest(435)), add("chest-plain", B.chest(4
 add("table", B.table(438, 26, 14, False)), add("long-table", B.table(439, 46, 14, True)), add("shelf", B.shelf(440)), add("stool", B.stool(441))
 add("hive0", B.beehive(442)), add("hay", B.haystack(443))
 if MIST:  # the herbwoman's hut: the empty cradle she keeps herbs in, and the little horse on a shelf by her bed
-    add("cradle", B.cradle(444)), add("wall-shelf", B.wall_shelf(445)), add("toy-horse", B.toy_horse(446)), add("door-shut", B.door_shut(447))
+    add("cradle", B.cradle(444)), add("wall-shelf", B.wall_shelf(445)), add("toy-horse", B.toy_horse(446)), add("door-shut", B.door_shut(447)), add("notebook", B.notebook(448))
 # Fences and palisade.
 for i in range(5):
     add(f"wattle{i}", B.wattle_ew(16, 450 + i, broken=i == 3))
@@ -574,6 +574,7 @@ else:  # what people left where they stood when the words went
     # on the hut's back wall above the bed's head; the horse goes when pw-q4 picks it up (powrot's prop tile 15,22)
     put("wall-shelf", 14 * T + 8, 20 * T + 15)
     put("door-shut", 26 * T + 8, 19 * T + 16, z=19 * T + 1)  # the church: the priest left and locked it
+    put("notebook", 16 * T + 8, 21 * T + 9, z=21 * T + 15)  # open on the barrel top (pw-q4's read spot 16,21)
     put("toy-horse", 14 * T + 10, 20 * T + 12, prop=[15, 22], z=20 * T + 16)
 
 

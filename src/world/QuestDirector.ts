@@ -491,7 +491,7 @@ export class QuestDirector {
       const sprite = this.scene.add.sprite(spot.x * TILE + TILE / 2, spot.y * TILE + TILE / 2, mapKey(painted!), 0).setDepth(95).setAlpha(0);
       placePerson(sprite, look);
       playIdle(sprite);
-      this.scene.tweens.add({ targets: sprite, alpha: 0.75, duration: 1200 });
+      this.scene.tweens.add({ targets: sprite, alpha: 0.9, duration: 1200 });
       this.scene.tweens.add({ targets: sprite, y: sprite.y - 2, duration: 1800, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
       this.echoes.set(key, sprite);
     }

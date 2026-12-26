@@ -1060,11 +1060,11 @@ def echo_frames():
         a *= 0.75 + 0.5 * (noise[f] - 0.5)  # grainy, like the painted mist
         a *= np.clip((H - 1 - yy) / 6, 0, 1) * 0.6 + 0.4 * (yy < H - 8)  # frays away at the bottom
         hollow = np.exp(-(((np.abs(xx - 10 - sway * 0.3) - 1.6) / 0.8) ** 2 + ((yy - 8.2 - bob) / 0.8) ** 2))
-        light = 0.92 - 0.18 * (xx - 6) / 10 - 0.25 * hollow
-        rgb = np.stack([196 * light, 204 * light, 208 * light], -1)
+        light = 1.0 - 0.14 * (xx - 6) / 10 - 0.3 * hollow
+        rgb = np.stack([226 * light, 234 * light, 240 * light], -1)  # paler than the mist, so it stands out of it
         img = np.zeros((H, W, 4), np.uint8)
         img[..., :3] = np.clip(rgb, 0, 255)
-        alpha = np.round(np.clip(a * 190, 0, 190) / 24) * 24  # hard steps, as everything here is dithered
+        alpha = np.round(np.clip(a * 235, 0, 220) / 22) * 22  # hard steps, as everything here is dithered
         img[..., 3] = alpha.astype(np.uint8)
         out.append(img)
     return out

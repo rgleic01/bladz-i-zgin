@@ -1008,3 +1008,19 @@ def door_shut(seed, w=12, h=16):
     c.put(w - 4, h // 2, 0.6, "stone"), c.put(w - 4, h // 2 + 1, 0.3, "stone")
     c.outline()
     return c
+
+
+def notebook(seed):
+    """The herbwoman's notebook lying open (Powrót): two pale pages, a dark cover, a few lines of writing."""
+    c = Canvas(10, 7)
+    for y in range(1, 7):
+        for x in range(0, 10):
+            c.put(x, y, 0.2, "wood")  # the cover, showing round the pages
+    for y in range(1, 6):
+        for x in range(1, 9):
+            if x != 5:
+                c.put(x, y, 0.86 - 0.08 * (x > 5), "bone")
+    for x, y in ((2, 2), (3, 2), (6, 2), (7, 2), (2, 4), (7, 4)):  # a few faint words
+        c.put(x, y, 0.62, "bone")
+    c.outline()
+    return c
