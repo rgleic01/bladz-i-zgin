@@ -978,5 +978,10 @@ PAMIEC2 = {
     "props": _with_props(VILLAGE["props"], {(33, 13): "u", (34, 13): "u", (16, 22): "n"}),  # wagon; the cradle
     "objects": [
         ("spawn", "spawn", 15, 21, 1, 1, {}),                          # in her hut, by the cradle
+        ("npc", "pm2-sasiad", 21, 15, 1, 1, {"npc": "pm2-sasiad"}),                  # at the well
+        ("npc", "pm2-hanka", 27, 21, 1, 1, {"npc": "pm2-hanka"}),                   # in the church
+        ("npc", "pm2-kupiec", 33, 12, 1, 1, {"npc": "pm2-kupiec"}),                  # by his wagon (once pm2-q1 is done)
+        ("npc", "pm2-wojtek", 10, 8, 1, 1, {"npc": "pm2-wojtek"}),                   # in the sołtys's house
+        ("npc", "pm2-maz", 7, 17, 1, 1, {"npc": "pm2-maz"}),                      # by the forge fire; at the wagon (33,14) for the farewell
     ],
 }

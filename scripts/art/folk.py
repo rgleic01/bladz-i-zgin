@@ -766,6 +766,7 @@ FOLK["sroka"] = FOLK["a3-sroka"]
 for _k in ("soltys", "kupiec", "karczmarz", "kowal", "bakalarz", "skarbnik"):
     FOLK[f"pw-{_k}"] = FOLK[_k]
 FOLK["pw-straznik"] = {**FOLK["straznik"], "props": ()}
+# Pamięć II (pm2-…, map pamiec2): the same night-era people as Pamięć I, set after GROUPS below
 # companions fight: they get battle sheets
 BATTLE = {"jan", "a3-sroka"}
 
@@ -783,6 +784,12 @@ GROUPS = {
                      P(coat=("bone", 6), trousers=("earth", 4), hair="bowl", haircol="blond", beard="moustache",
                        props=("tankard",))], [(0, 0), (14, 0)]),
 }
+
+# Pamięć II: her husband and Hanka as in Pamięć I; young Wojtek and the neighbour taken out of Pamięć I's pairs
+FOLK["pm2-maz"] = FOLK["pm1-milczacy"]
+FOLK["pm2-hanka"] = FOLK["pm1-akuszerka"]
+FOLK["pm2-wojtek"] = GROUPS["pm1-wojtek"][0][1]
+FOLK["pm2-sasiad"] = {**GROUPS["pm1-karczma"][0][1], "props": ()}  # one of the men at the inn, without his tankard
 
 
 def battle_frames(r):
