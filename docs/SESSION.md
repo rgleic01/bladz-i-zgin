@@ -292,7 +292,9 @@ Code to build, in order (each before the round that needs it):
       would lose its collision), shut church door. Code: echo wisp at `at` spots of current all-muffled steps
       (engine echoSpotsOn), mute treasurer's narration before the bank. 33 lines voiced (2,526): echoes ≤ −49 dB
       above 4.5 kHz, Jan/Sroka ≥ −47.5; one bad take of pw-q2-04 re-rendered („Przy studni” heard as „Przez 100 dni”).
-      Next: play part 1 twice in the browser (with/without Jan's voice + Sroka), then Pamięć II code + map pamiec2.
+      Played twice in the browser (scratchpad pw2play.mjs; Jan's voice + Sroka, then neither): all steps complete,
+      no errors. Fixed: wisps lost in the mist (paler), notebook step had nothing to see (painted on the barrel).
+      Next: Pamięć II code + map pamiec2 (brief §Round 3).
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
