@@ -27,6 +27,8 @@ export type QuestPanelData = PanelStartData & {
   speaker?: string;
   /** Voiced lines, played one after another when the panel opens. */
   lines?: VoicedLine[];
+  /** The player's own voice (a memory lived as someone else): lines in it are marked as theirs, unless every line is. */
+  selfVoice?: string;
   /** Listening steps: the Polish text stays hidden unless the player asks for it. */
   hideText?: boolean;
   /** Practice (the parish school): showing the text is free. */
@@ -158,6 +160,12 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     if (this.voiceMessage) panel.append(el("p", "quest-voice-note", this.voiceMessage));
   }
 
+  /** One of the player's own lines (see `selfVoice`). */
+  private isSelf(line: VoicedLine): boolean {
+    const { selfVoice, lines = [] } = this.startData;
+    return !!selfVoice && line.voice === selfVoice && lines.some((other) => other.voice !== selfVoice);
+  }
+
   private renderIntro(panel: HTMLElement): void {
     const labels = worldContent.dialogue;
     const data = this.startData;
@@ -165,8 +173,9 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     if (lines.length) {
       const list = el("div", "quest-lines");
       lines.forEach((line, i) => {
-        const row = el("p", `quest-line${i === this.playing ? " playing" : ""}`);
+        const row = el("p", `quest-line${i === this.playing ? " playing" : ""}${this.isSelf(line) ? " self" : ""}`);
         row.textContent = this.revealed ? line.text : i === this.playing ? `♪ ${labels.listen}` : "♪ …";
+        if (this.isSelf(line)) row.prepend(el("span", "quest-self", labels.you));
         list.append(row);
       });
       panel.append(list);
@@ -419,7 +428,9 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
     if (passed && lines.length) {
       const transcript = el("div", "trial-transcript");
       for (const line of lines) {
-        transcript.append(el("p", "quest-line", line.text));
+        const row = el("p", `quest-line${this.isSelf(line) ? " self" : ""}`, line.text);
+        if (this.isSelf(line)) row.prepend(el("span", "quest-self", labels.you));
+        transcript.append(row);
         const en = el("p", "quest-log-en", line.en);
         en.lang = "en";
         transcript.append(en);

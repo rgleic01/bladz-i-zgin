@@ -184,6 +184,10 @@
 .quest-lines { display: grid; gap: 8px; margin: 8px 0 12px; }
 .quest-line { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line, #31474d); }
 .quest-line.playing { border-left-color: var(--gold); }
+/* The player's own lines in a memory lived as someone else: set in from the left, a pale rule, a small label. */
+.quest-line.self { margin-left: 32px; border-left-color: #8fa8b8; background: rgba(143, 168, 184, 0.08); font-style: italic; }
+.quest-line.self.playing { border-left-color: var(--gold); }
+.quest-self { display: block; font-size: 13px; font-style: normal; font-weight: 700; color: #8fa8b8; margin-bottom: 2px; }
 .quest-hint, .quest-log-en, .quest-voice-note { color: var(--muted); font-size: 14px; }
 .quest-narration { font-style: italic; }
 /* pre-line: single line breaks (song verses, tallies) stay; blank lines already split paragraphs. */

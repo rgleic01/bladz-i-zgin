@@ -429,8 +429,12 @@ export class QuestDirector {
 
   private openPanel(data: Omit<QuestPanelData, "returnTo">): void {
     // In a memory everyone is understood: showing the text is free there.
-    const free = memoryOn(this.mapKey) ? { freeText: true } : {};
-    this.scene.scene.launch(SceneKey.QuestPanel, { ...data, ...free, returnTo: SceneKey.World });
+    const memory = memoryOn(this.mapKey);
+    const free = memory ? { freeText: true } : {};
+    // A memory lived as someone else (its own walk sheet): the singer is the player, and her lines are marked.
+    const singer = memory?.player ? memory.content?.singer ?? memory.singer : undefined;
+    const selfVoice = singer ? npcById.get(singer)?.voice : undefined;
+    this.scene.scene.launch(SceneKey.QuestPanel, { ...data, ...free, selfVoice, returnTo: SceneKey.World });
   }
 
   private notice(text: string): void {

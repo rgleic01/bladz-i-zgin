@@ -8,7 +8,9 @@ export type WorldContent = {
   labels: { exitLocked: string; shrineRest: string; exitUnbuilt: string; fullscreen: string; fullscreenExit: string };
   dialogue: Record<
     | "listen" | "replay" | "showText" | "hiddenText" | "toQuestions" | "next" | "close" | "glossary"
-    | "correct" | "wrong" | "question" | "score" | "passed" | "failed" | "failedOnce" | "tryAgain" | "noVoice",
+    | "correct" | "wrong" | "question" | "score" | "passed" | "failed" | "failedOnce" | "tryAgain" | "noVoice"
+    /** Label on the player's own lines in a memory where the player is someone else (Pamięć II: Dobrawa). */
+    | "you",
     string
   >;
   side: Record<"boardTitle" | "boardEmpty" | "chestName" | "chestEmpty" | "found" | "foundReading" | "creatureGone" | "relicStage" | "relicLocked" | "relicReveal" | "relicRevealDone", string> & {

@@ -709,7 +709,9 @@ export class WorldScene extends Phaser.Scene {
     // couldn't be taken, because the blacksmith beside it always answered first).
     const npcCentreNow = npc && npcCentre(npc);
     const npcDistance = npcCentreNow ? fromPlayer(npcCentreNow.x, npcCentreNow.y) : Infinity;
-    if (spot && spotDistance <= npcDistance) {
+    // So does a spot where this very NPC's scene plays (`at`): the merchant beside his wagon only names the speaker.
+    const npcScene = !!spot && !!npc && "step" in spot && "npc" in spot.step && spot.step.npc === String(npc.properties.npc ?? npc.name);
+    if (spot && (spotDistance <= npcDistance || npcScene)) {
       this.quests?.interactAt(feet.x, feet.y);
       return;
     }
