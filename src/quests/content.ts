@@ -146,6 +146,9 @@ export type Npc = {
   ambient: Array<VoicedLine & { when?: NpcWhen }>;
   /** Unvoiced text shown when no state matches and there is no ambient line (a mute NPC: the silent man in Pamięć I). */
   narration?: Array<{ text: string; en: string }>;
+  /** Heard from where the NPC stands while shown (Dobrawa humming at the grave): a track in content/sound.json,
+   *  loudest beside her, silent beyond `radius` tiles (default 8). */
+  hum?: { track: string; radius?: number };
   states: NpcState[];
   /** Where the NPC stands instead of its map object while `when` holds (first match). */
   positions?: Array<Spot & { when: NpcWhen }>;

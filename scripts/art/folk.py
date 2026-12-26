@@ -766,6 +766,7 @@ FOLK["sroka"] = FOLK["a3-sroka"]
 for _k in ("soltys", "kupiec", "karczmarz", "kowal", "bakalarz", "skarbnik"):
     FOLK[f"pw-{_k}"] = FOLK[_k]
 FOLK["pw-straznik"] = {**FOLK["straznik"], "props": ()}
+FOLK["pw-dobrawa"] = FOLK["zielarka"]  # part 2: the herbwoman at her husband's grave
 # Pamięć II (pm2-…, map pamiec2): the same night-era people as Pamięć I, set after GROUPS below
 # companions fight: they get battle sheets
 BATTLE = {"jan", "a3-sroka"}

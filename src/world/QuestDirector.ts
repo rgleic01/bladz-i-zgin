@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { sound } from "../audio/sound";
 import { speak } from "../audio/speech";
 import { companionById, itemById } from "../battle/content";
 import { npcById, type DirectionsStep, type Figure, type HaggleStep, type Npc, type Quest, type QuestStep } from "../quests/content";
@@ -15,6 +16,7 @@ import type { SaveData } from "../state/save";
 import { gameStore } from "../state/store";
 import { formatMoney } from "../ui/money";
 import { worldContent } from "./content";
+import { humLevel } from "./hum";
 import { memoryOn } from "./memory";
 import { placeNear, places } from "./places";
 import { allLooks, paintedCompanion, paintedNpc } from "./looks";
@@ -68,7 +70,23 @@ export class QuestDirector {
     }
     this.refreshWorld();
     const unsubscribe = gameStore.subscribe(() => this.refreshWorld());
-    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, unsubscribe);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      unsubscribe();
+      sound.setNearby(undefined);
+    });
+  }
+
+  /** Every frame: the nearest shown NPC that hums (`hum`) is heard, louder the closer the player is (px). */
+  updateHum(playerX: number, playerY: number): void {
+    let best: { track: string; level: number } | undefined;
+    for (const [npcId, sprite] of this.npcSprites) {
+      const hum = npcById.get(npcId)?.hum;
+      if (!hum || !sprite.active || !sprite.visible) continue;
+      const tiles = Phaser.Math.Distance.Between(playerX, playerY, sprite.x, sprite.y) / TILE;
+      const level = humLevel(tiles, hum.radius ?? 8);
+      if (level > 0 && (!best || level > best.level)) best = { track: hum.track, level };
+    }
+    sound.setNearby(best?.track, best?.level ?? 0);
   }
 
   /** E next to an NPC. Returns false for NPCs without content (old test NPCs). */

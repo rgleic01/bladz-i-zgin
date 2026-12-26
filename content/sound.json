@@ -39,6 +39,14 @@
       "kind": "music",
       "source": "../suno/7, 12, 22- Firelit Safe Haven.wav"
     },
+    "hum-lullaby": {
+      "kind": "music",
+      "tune": "lulaj",
+      "tempo": 62,
+      "passes": [{ "voice": "hum", "octave": 0, "gain": 0.6 }],
+      "restBeats": 6,
+      "reverb": 0.3
+    },
     "nawia": {
       "kind": "music",
       "source": "../suno/8. Nawia:Weles Trial - Underworld Stillness.wav"

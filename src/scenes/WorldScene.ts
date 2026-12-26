@@ -413,6 +413,7 @@ export class WorldScene extends Phaser.Scene {
     this.prolog?.update({ x: player.body.center.x, y: player.body.center.y });
     const feet = tileOf(player.body.center.x, player.body.center.y);
     this.quests?.onTile(feet.x, feet.y);
+    this.quests?.updateHum(player.x, player.y);
     this.checkExits(player);
     this.checkMemoryStart();
     this.checkMemoryEnd();

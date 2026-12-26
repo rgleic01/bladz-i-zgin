@@ -202,8 +202,54 @@
      ]
     },
     {
-     "height": 16,
+     "height": 32,
      "id": 3,
+     "name": "to-gory",
+     "rotation": 0,
+     "type": "exit",
+     "visible": true,
+     "width": 16,
+     "x": 32,
+     "y": 240,
+     "properties": [
+      {
+       "name": "locked",
+       "type": "string",
+       "value": "true"
+      },
+      {
+       "name": "target",
+       "type": "string",
+       "value": "gory"
+      },
+      {
+       "name": "unlockFlag",
+       "type": "string",
+       "value": "pw-act-done"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 4,
+     "name": "pw-dobrawa",
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 64,
+     "y": 384,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "pw-dobrawa"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 5,
      "name": "kapliczka",
      "rotation": 0,
      "type": "shrine",
@@ -214,7 +260,7 @@
     },
     {
      "height": 16,
-     "id": 4,
+     "id": 6,
      "name": "chata",
      "rotation": 0,
      "type": "arrival",
@@ -225,7 +271,7 @@
     },
     {
      "height": 16,
-     "id": 5,
+     "id": 7,
      "name": "pw-straznik",
      "rotation": 0,
      "type": "npc",
@@ -243,7 +289,7 @@
     },
     {
      "height": 16,
-     "id": 6,
+     "id": 8,
      "name": "pw-soltys",
      "rotation": 0,
      "type": "npc",
@@ -261,7 +307,7 @@
     },
     {
      "height": 16,
-     "id": 7,
+     "id": 9,
      "name": "pw-karczmarz",
      "rotation": 0,
      "type": "npc",
@@ -279,7 +325,7 @@
     },
     {
      "height": 16,
-     "id": 8,
+     "id": 10,
      "name": "pw-kowal",
      "rotation": 0,
      "type": "npc",
@@ -297,7 +343,7 @@
     },
     {
      "height": 16,
-     "id": 9,
+     "id": 11,
      "name": "pw-kupiec",
      "rotation": 0,
      "type": "npc",
@@ -315,7 +361,7 @@
     },
     {
      "height": 16,
-     "id": 10,
+     "id": 12,
      "name": "pw-bakalarz",
      "rotation": 0,
      "type": "npc",
@@ -333,7 +379,7 @@
     },
     {
      "height": 16,
-     "id": 11,
+     "id": 13,
      "name": "pw-skarbnik",
      "rotation": 0,
      "type": "npc",
@@ -351,7 +397,7 @@
     },
     {
      "height": 16,
-     "id": 12,
+     "id": 14,
      "name": "pw-echo",
      "rotation": 0,
      "type": "npc",
@@ -369,7 +415,7 @@
     },
     {
      "height": 16,
-     "id": 13,
+     "id": 15,
      "name": "mgla-pole",
      "rotation": 0,
      "type": "creature",
@@ -380,7 +426,7 @@
     },
     {
      "height": 16,
-     "id": 14,
+     "id": 16,
      "name": "mgla-podworze",
      "rotation": 0,
      "type": "creature",
@@ -398,7 +444,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 15,
+ "nextobjectid": 17,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

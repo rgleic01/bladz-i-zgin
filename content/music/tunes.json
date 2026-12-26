@@ -34,6 +34,11 @@
       "title": "Panie muzykancie, prosim zagrać walca",
       "source": "Skierkowski 1928, no. 17, p. 22",
       "lily": "\\relative c'' {\\key c \\major \\time 3/4 \\tempo \"Presto\" 4 = 184 a4 g4 f4 a4 a4 g4 a4 g4 d4 g4 g4 f4 a4 g4 f4 a4 a4 g4 a4 g4 d4 g4 g4 f4 a2 g4 f4(g4) e4 d4(f4) g4 d4(f4) g4 a2 g4 f4(g4) d4 d4(f4 g4) f4 d2\\fermata \\bar \"|.\"}"
+    },
+    "lulaj": {
+      "title": "Lulaj (the game's lullaby)",
+      "source": "Our own melody (Claude Code, 2026-12-26) for the lullaby in Pamięć I/II: four 8-syllable lines in a rocking 6/8, D minor; a fifth line that breaks off after „mój…”.",
+      "lily": "\\relative c'' {\\key d \\minor \\time 6/8 \\tempo 4 = 62 a4 f8 a4 f8 g4 f8 e4 d8 d2. f4 g8 a4 bes8 a4 g8 f4 e8 e2. a4 bes8 c4 a8 bes4 a8 g4 f8 f2. e4 f8 g4 e8 f4 e8 d4 cis8 d2. a'4 f8 a4 f8 g4 f4\\fermata r2. \\bar \"|.\"}"
     }
   }
 }

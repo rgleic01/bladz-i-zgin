@@ -472,6 +472,8 @@ POWROT = {
     "objects": [
         ("spawn", "spawn", 37, 15, 1, 1, {}),                          # just inside the east gate
         ("exit", "to-port", 39, 15, 1, 2, {"target": "port"}),         # back up the road to Mewin
+        ("exit", "to-gory", 2, 15, 1, 2, {"target": "gory", "locked": "true", "unlockFlag": "pw-act-done"}),  # the road west, to the mountains (Area 5): shut until the act ends, then "not built yet"
+        ("npc", "pw-dobrawa", 4, 24, 1, 1, {"npc": "pw-dobrawa"}),  # part 2: at her husband's grave (the scraped cross, 3,24), humming
         ("shrine", "kapliczka", 3, 14, 1, 1, {}),                      # the wayside cross: rest, no campfire memory
         ("arrival", "chata", 15, 21, 1, 1, {}),                        # waking from Pamięć II in the herbwoman's hut
         # Round 2 (PR #21): the villagers, mute, where Area 1 had them; Wojciech and Wit outside their locked doors.

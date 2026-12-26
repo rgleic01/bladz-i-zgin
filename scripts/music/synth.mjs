@@ -50,6 +50,9 @@ const VOICES = {
   lowstrings: { harmonics: (n) => 1 / n ** 1.4, count: 8, attack: 0.12, release: 0.2, vibrato: [4.8, 0.003], noise: 0.01 },
   /** Wooden flute (fujarka-like): nearly pure, breathy. */
   flute: { harmonics: (n) => [1, 0.22, 0.08, 0.03][n - 1] ?? 0, count: 4, attack: 0.09, release: 0.12, vibrato: [4.5, 0.003], noise: 0.04 },
+  /** A woman humming with her mouth closed (Dobrawa at the grave): a round fundamental, a nasal second partial, slow
+   *  soft onsets, a wide slow vibrato, a breath of air. */
+  hum: { harmonics: (n) => [1, 0.55, 0.16, 0.07, 0.03][n - 1] ?? 0, count: 5, attack: 0.16, release: 0.3, vibrato: [4.6, 0.007], noise: 0.012 },
 };
 
 export function playNote(voiceName, hz, seconds, random) {

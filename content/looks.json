@@ -17,7 +17,7 @@
     "f-kupiec": {"map": "characters/folk/kupiec.png", "width": 20, "height": 28, "npcs": ["kupiec", "pw-kupiec"]},
     "f-karczmarz": {"map": "characters/folk/karczmarz.png", "width": 20, "height": 28, "npcs": ["karczmarz", "pw-karczmarz"]},
     "f-kowal": {"map": "characters/folk/kowal.png", "width": 20, "height": 28, "npcs": ["kowal", "pw-kowal"]},
-    "f-zielarka": {"map": "characters/folk/zielarka.png", "width": 20, "height": 28, "npcs": ["zielarka"]},
+    "f-zielarka": {"map": "characters/folk/zielarka.png", "width": 20, "height": 28, "npcs": ["zielarka", "pw-dobrawa"]},
     "f-straznik": {"map": "characters/folk/straznik.png", "width": 20, "height": 28, "npcs": ["straznik"]},
     "f-bakalarz": {"map": "characters/folk/bakalarz.png", "width": 20, "height": 28, "npcs": ["bakalarz", "pw-bakalarz"]},
     "f-skarbnik": {"map": "characters/folk/skarbnik.png", "width": 20, "height": 28, "npcs": ["skarbnik", "pw-skarbnik"]},

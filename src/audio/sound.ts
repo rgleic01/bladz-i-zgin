@@ -68,6 +68,9 @@ class SoundDirector {
   private buffers = new Map<string, Promise<AudioBuffer | undefined>>();
   private manifest?: Promise<Manifest | undefined>;
   private speaking = new Set<symbol>();
+  /** A sound from a spot on the map (Dobrawa humming at the grave): one looping track, its level set by distance. */
+  private near?: Voice & { id: string };
+  private nearLevel = 0;
   private unduckTimer?: ReturnType<typeof setTimeout>;
   private muted = false;
   /** The player's music + ambience volume, 0–1 (the slider in the header). Voices are not affected. */
@@ -205,6 +208,52 @@ class SoundDirector {
   private apply(sudden = false): void {
     if (!this.context) return;
     for (const layer of ["music", "ambience"] as const) void this.switchTo(layer, this.want[layer], sudden);
+    this.rampNear();
+  }
+
+  /**
+   * A track heard from a spot on the map (`hum` on an NPC): loops while wanted, at `level` (0–1, by distance).
+   * It goes through the music bus (volume slider, ducked under voices) and is silent during a battle or a moment.
+   * Call it every frame; undefined stops it.
+   */
+  setNearby(id: string | undefined, level = 0): void {
+    const context = this.context;
+    if (!context) return;
+    if (this.near && this.near.id !== id) {
+      fadeOut(this.near, context.currentTime, FADE_OUT);
+      this.near = undefined;
+    }
+    const clamped = Math.min(1, Math.max(0, level));
+    if (!id) return;
+    if (this.near) {
+      if (Math.abs(clamped - this.nearLevel) > 0.01) {
+        this.nearLevel = clamped;
+        this.rampNear();
+      }
+      return;
+    }
+    this.nearLevel = clamped;
+    const gain = context.createGain();
+    gain.gain.value = 0;
+    gain.connect(this.buses.get("music")!);
+    const source = context.createBufferSource();
+    const near = { id, source, gain };
+    this.near = near;
+    void this.load(id).then((loaded) => {
+      if (!loaded || this.near !== near) return;
+      source.buffer = loaded.buffer;
+      source.loop = true;
+      source.loopEnd = Math.min(loaded.seconds, loaded.buffer.duration);
+      source.connect(gain);
+      source.start();
+      this.rampNear();
+    });
+  }
+
+  private rampNear(): void {
+    if (!this.context || !this.near) return;
+    const level = this.momentMusic || this.battleMusic ? 0 : this.nearLevel;
+    this.near.gain.gain.setTargetAtTime(level, this.context.currentTime, 0.25);
   }
 
   private async switchTo(layer: Layer, id: string | undefined, sudden = false): Promise<void> {
