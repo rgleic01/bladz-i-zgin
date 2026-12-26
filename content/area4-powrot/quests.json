@@ -1,0 +1,1230 @@
+{
+  "_notes": [
+    "Powrót Round 2 (docs/plans/polish-brief-powrot.md): part 1, map powrot. pw-q1 Wieś bez głosu (starts on walking in at the east gate) → pw-q2 Klucz sąsiadki → pw-q3 Ostatni wieczór w karczmie → pw-q4 Chata zielarki (sets pw-toy-found; Pamięć II follows).",
+    "Echoes inside quests are ordinary voiced lines with \"muffled\": true, spoken by the NPC pw-echo („Echo”) at a spot (`at`), or by talking to it (pw-q2's key step). Jan and Sroka are never muffled. No fast lines.",
+    "Jan: with a2-jan-voice he says a few halting words (voice man, as in a4-q9-04). Without it he says nothing: the narration carries the scene, and he writes names on bark in both versions. Sroka's lines need a4-sroka-forgiven. If neither holds, the talk step is narration only. No question depends on a line with `when`.",
+    "Bark, across the act: Jan writes down Zbyszko's name (pw-q1), then the eight pupils' names for Wit (pw-q4). A seed for Round 4.",
+    "Spots (all checked walkable or next to walkable ground on powrot.tmj): the gate (34,14); the road (31,15); the back of the forge (8,22); outside its west wall (4,21); the church doorstep (26,19); the inn (25,9); by the well (21,15); the hut's door (15,19), barrel (16,21) and bed (14,22).",
+    "Wrong-target feedback is in English, as in the other areas.",
+    "Rewards: XP only (70, 80, 90, 110), no money: there is nobody left to pay."
+  ],
+  "quests": [
+    {
+      "id": "pw-q1",
+      "title": "Wieś bez głosu",
+      "titleEn": "The village without a voice",
+      "giver": "pw-straznik",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Back through the east gate of the first village. Nobody keeps the gate; Zbyszko sits by it with his spear in the grass and can't speak. An echo on the road: the night a woman left, and Zbyszko staying so that someone would remember there was a village here, until he forgets his own challenge. Told his name, he repeats it without a sound; Jan writes it on bark.",
+      "requires": {
+        "quests": [],
+        "flags": []
+      },
+      "startsOn": {
+        "map": "powrot",
+        "x": 33,
+        "y": 14,
+        "w": 5,
+        "h": 3
+      },
+      "steps": [
+        {
+          "id": "arrive",
+          "kind": "talk",
+          "npc": "pw-straznik",
+          "lines": [
+            {
+              "id": "pw-q1-01",
+              "voice": "man",
+              "text": "Zbyszko… To ja. Jan. Ten od drewna.",
+              "en": "Zbyszko… It's me. Jan. The one with the wood.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "pw-q1-02",
+              "voice": "sroka",
+              "text": "W lochu było głośniej niż tutaj. A tam siedziały głównie szczury.",
+              "en": "It was louder in the jail than it is here. And it was mostly rats in there.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "reviewed": false
+            }
+          ],
+          "narration": "Brama stoi otworem i nikt jej nie pilnuje. Strażnik Zbyszko siedzi pod palisadą, a jego włócznia leży w trawie. Patrzy na ciebie, otwiera usta i nie mówi nic.",
+          "narrationEn": "The gate stands wide open and nobody is guarding it. Zbyszko the guard is sitting by the palisade, his spear lying in the grass. He looks at you, opens his mouth, and says nothing.",
+          "glossary": [
+            {
+              "form": "stoi otworem",
+              "base": "stać otworem",
+              "english": "to stand wide open"
+            },
+            {
+              "form": "pilnuje",
+              "base": "pilnować",
+              "english": "to guard"
+            },
+            {
+              "form": "włócznia",
+              "base": "włócznia",
+              "english": "spear"
+            },
+            {
+              "form": "lochu",
+              "base": "loch",
+              "english": "jail, dungeon"
+            }
+          ]
+        },
+        {
+          "id": "echo",
+          "kind": "listen",
+          "npc": "pw-echo",
+          "at": {
+            "map": "powrot",
+            "x": 31,
+            "y": 15
+          },
+          "lines": [
+            {
+              "id": "pw-q1-03",
+              "voice": "woman",
+              "text": "Zostań z Bogiem, Zbyszku. Pilnuj nam domów, dopóki nie wrócimy.",
+              "en": "God be with you, Zbyszko. Look after our houses until we come back.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q1-04",
+              "voice": "guard",
+              "text": "A kiedy wrócicie?",
+              "en": "And when will you be back?",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q1-05",
+              "voice": "woman",
+              "text": "Kiedy znowu zaczną bić dzwony na zamku.",
+              "en": "When the bells start ringing at the castle again.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q1-06",
+              "voice": "guard",
+              "text": "To ja zostanę. Jeśli odejdą wszyscy, kto będzie pamiętał, że w ogóle była tu wieś?",
+              "en": "Then I'll stay. If everybody leaves, who'll remember there was ever a village here?",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q1-07",
+              "voice": "guard",
+              "text": "Stój… Stój i co dalej? Przecież wołam to codziennie od pięciu lat.",
+              "en": "Halt… Halt, and then what? But I've been calling it out every day for five years.",
+              "muffled": true,
+              "_note": "He has lost „Kto idzie?”, his words from Area 1 and from pw-r-log-01.",
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pw-q1-qa",
+              "lang": "pl",
+              "prompt": "Kiedy kobieta chce wrócić do wsi?",
+              "answers": [
+                "Kiedy usłyszy dzwony z zamku.",
+                "Kiedy strażnik otworzy bramę.",
+                "Kiedy spadnie pierwszy śnieg.",
+                "Kiedy mąż po nią przyjedzie."
+              ],
+              "explanation": "„Kiedy znowu zaczną bić dzwony na zamku.” They have been silent for twenty-five years, so it is a way of saying: perhaps never.",
+              "keyPhrase": "zaczną bić dzwony na zamku"
+            },
+            {
+              "id": "pw-q1-qb",
+              "lang": "pl",
+              "prompt": "Dlaczego strażnik został?",
+              "answers": [
+                "Żeby ktoś pamiętał o wsi.",
+                "Bo sołtys mu tak kazał.",
+                "Bo nie miał dokąd pójść.",
+                "Bo czekał na swoją rodzinę."
+              ],
+              "explanation": "„Jeśli odejdą wszyscy, kto będzie pamiętał, że w ogóle była tu wieś?”",
+              "keyPhrase": "kto będzie pamiętał"
+            },
+            {
+              "id": "pw-q1-qc",
+              "lang": "pl",
+              "prompt": "Co dzieje się ze strażnikiem na końcu?",
+              "answers": [
+                "Zapomina, co zawsze wołał przy bramie.",
+                "Zasypia na warcie pod palisadą.",
+                "Widzi kogoś we mgle i ucieka.",
+                "Zamyka bramę i odchodzi ze wsi."
+              ],
+              "explanation": "„Stój i co dalej?”: he can't find the rest of the call he made every day.",
+              "keyPhrase": "Stój i co dalej?"
+            }
+          ],
+          "pass": 2,
+          "glossary": [
+            {
+              "form": "Zostań z Bogiem",
+              "base": "Zostań z Bogiem",
+              "english": "God be with you (an old farewell to those who stay)"
+            },
+            {
+              "form": "dopóki nie",
+              "base": "dopóki nie",
+              "english": "until"
+            },
+            {
+              "form": "bić",
+              "base": "bić (o dzwonach)",
+              "english": "to ring, toll (of bells)"
+            },
+            {
+              "form": "w ogóle",
+              "base": "w ogóle",
+              "english": "at all, ever"
+            },
+            {
+              "form": "wołam",
+              "base": "wołać / zawołać",
+              "english": "to call out"
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "kind": "talk",
+          "npc": "pw-straznik",
+          "lines": [
+            {
+              "id": "pw-q1-08",
+              "voice": "man",
+              "text": "Zapiszę wszystkich. Po kolei. Póki… pamiętam.",
+              "en": "I'll write them all down. One by one. While… I remember.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "pw-q1-09",
+              "voice": "sroka",
+              "text": "Rybak z plaży też zaczynał od jednego słowa. Dajmy mu trochę czasu.",
+              "en": "The fisherman on the beach started with one word, too. Let's give him some time.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "_note": "Bartek and his „łódź” (a4-q11).",
+              "reviewed": false
+            }
+          ],
+          "narration": "Mówisz mu jego imię. Strażnik podnosi głowę, jakby ktoś zawołał go z bardzo daleka, i powtarza je za tobą bez głosu. Jan wyjmuje kawałek kory i zapisuje na nim to imię. Zbyszko pokazuje wam palcem wieś.",
+          "narrationEn": "You tell him his name. The guard raises his head as if someone had called him from very far away, and repeats it after you without a sound. Jan takes out a piece of bark and writes the name down. Zbyszko points you towards the village.",
+          "glossary": [
+            {
+              "form": "Po kolei",
+              "base": "po kolei",
+              "english": "one after another, in turn"
+            },
+            {
+              "form": "Póki",
+              "base": "póki",
+              "english": "while, as long as"
+            },
+            {
+              "form": "powtarza",
+              "base": "powtarzać / powtórzyć",
+              "english": "to repeat"
+            },
+            {
+              "form": "kawałek kory",
+              "base": "kawałek kory",
+              "english": "a piece of bark"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "xp": 70
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "pw-q2"
+        ]
+      },
+      "reviewed": false,
+      "_note": "Starts on walking in at the east gate (spawn 37,15). Step arrive has no `at`, so if the player closes it early he can talk to Zbyszko to see it again. The echo hangs on the road at (31,15), clear of Zbyszko at (34,14)."
+    },
+    {
+      "id": "pw-q2",
+      "title": "Klucz sąsiadki",
+      "titleEn": "The neighbour's key",
+      "giver": "pw-jan",
+      "taskType": "directions",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Jan leads the way to the back of the forge, where he and Kasia rented a room from the smith. It's locked and a cat is mewing inside. Outside the window hangs the neighbour's echo, going over her steps: she had the key at the well, then she knelt at the church door and put her hands together. The key is on the church doorstep. Behind the door: two mugs, a made bed, stale bread, and a cat who knows Jan at once.",
+      "requires": {
+        "quests": [
+          "pw-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "room",
+          "kind": "talk",
+          "npc": "pw-jan",
+          "at": {
+            "map": "powrot",
+            "x": 8,
+            "y": 22
+          },
+          "lines": [
+            {
+              "id": "pw-q2-01",
+              "voice": "man",
+              "text": "Obiecałem Kasi dom. Własny. Za ten dąb…",
+              "en": "I promised Kasia a house. Our own. For that oak…",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "_note": "Area 1: he wanted to fell the great oak and buy Kasia a house of her own.",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q2-02",
+              "voice": "sroka",
+              "text": "Otworzyłabym te drzwi, zanim policzysz do trzech. Ale to ich drzwi. Poszukajmy klucza.",
+              "en": "I'd have that door open before you could count to three. But it's their door. Let's look for the key.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "reviewed": false
+            }
+          ],
+          "narration": "W głębi kuźni są drzwi do izby, którą Bogdan wynajmował Janowi i Kasi. Są zamknięte, a za nimi coś cicho miauczy. Jan opiera czoło o deski i długo się nie rusza. Zza ściany, od strony cmentarza, słychać czyjś głos.",
+          "narrationEn": "At the back of the forge is the door to the room Bogdan rented to Jan and Kasia. It's locked, and behind it something is mewing quietly. Jan leans his forehead against the boards and doesn't move for a long time. From behind the wall, on the graveyard side, you can hear somebody's voice.",
+          "glossary": [
+            {
+              "form": "W głębi",
+              "base": "w głębi",
+              "english": "at the back, deep inside"
+            },
+            {
+              "form": "izby",
+              "base": "izba",
+              "english": "room (in a cottage)"
+            },
+            {
+              "form": "wynajmował",
+              "base": "wynajmować / wynająć",
+              "english": "to rent out"
+            },
+            {
+              "form": "miauczy",
+              "base": "miauczeć",
+              "english": "to mew"
+            },
+            {
+              "form": "opiera czoło",
+              "base": "opierać czoło (o coś)",
+              "english": "to lean one's forehead (against)"
+            },
+            {
+              "form": "dąb",
+              "base": "dąb",
+              "english": "oak"
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "kind": "directions",
+          "npc": "pw-echo",
+          "lines": [
+            {
+              "id": "pw-q2-03",
+              "voice": "woman",
+              "text": "Kocie, nie krzycz tak. Zaraz dostaniesz jeść, tylko znajdę klucz od Kasi.",
+              "en": "Cat, don't shout like that. You'll get your food in a minute, I just have to find Kasia's key.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q2-04",
+              "voice": "woman",
+              "text": "Przy studni jeszcze go miałam, bo brzęknął mi o wiadro. Potem poszłam do kościoła, ale drzwi były zamknięte, więc uklękłam na progu.",
+              "en": "I still had it at the well, because it clinked against my bucket. Then I went to the church, but the door was locked, so I knelt down on the doorstep.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q2-05",
+              "voice": "woman",
+              "text": "Złożyłam ręce do modlitwy, to pamiętam. No właśnie. Nikt nie modli się z kluczem w ręku.",
+              "en": "I put my hands together to pray, that I remember. Well, there you are. Nobody prays with a key in their hand.",
+              "muffled": true,
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "powrot",
+            "x": 26,
+            "y": 19,
+            "w": 1,
+            "h": 1,
+            "interact": true,
+            "givesItem": "klucz-od-izby",
+            "description": "The church doorstep (26,19), reached from (26,18). She put the key down when she knelt and folded her hands. Not marked in the world."
+          },
+          "wrongTargets": [
+            {
+              "map": "powrot",
+              "x": 20,
+              "y": 14,
+              "trigger": "interact",
+              "feedback": "The well. An empty bucket, no key. She still had it here. Where did she go next? Replay her words?"
+            },
+            {
+              "map": "powrot",
+              "x": 4,
+              "y": 18,
+              "trigger": "interact",
+              "feedback": "A grave by the road. People pray here too, but is this where she knelt? Replay her words?"
+            }
+          ],
+          "glossary": [
+            {
+              "form": "brzęknął",
+              "base": "brzękać / brzęknąć",
+              "english": "to clink"
+            },
+            {
+              "form": "wiadro",
+              "base": "wiadro",
+              "english": "bucket"
+            },
+            {
+              "form": "uklękłam",
+              "base": "klękać / uklęknąć",
+              "english": "to kneel down"
+            },
+            {
+              "form": "progu",
+              "base": "próg",
+              "english": "doorstep, threshold"
+            },
+            {
+              "form": "Złożyłam ręce",
+              "base": "składać / złożyć ręce",
+              "english": "to put one's hands together"
+            },
+            {
+              "form": "No właśnie",
+              "base": "no właśnie",
+              "english": "well, exactly, there you are"
+            }
+          ],
+          "_note": "The neighbour's echo (pw-echo) hangs outside the forge's west wall at (4,21). She works it out for herself without saying where the key is: the listener has to finish the thought."
+        },
+        {
+          "id": "home",
+          "kind": "talk",
+          "npc": "pw-jan",
+          "at": {
+            "map": "powrot",
+            "x": 8,
+            "y": 22
+          },
+          "takesItem": "klucz-od-izby",
+          "lines": [
+            {
+              "id": "pw-q2-06",
+              "voice": "man",
+              "text": "Poznał mnie. Od razu.",
+              "en": "He knew me. Straight away.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "pw-q2-07",
+              "voice": "sroka",
+              "text": "Kot nie potrzebuje słów, żeby pamiętać. Mądre zwierzę.",
+              "en": "A cat doesn't need words to remember. Clever animal.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "reviewed": false
+            }
+          ],
+          "narration": "Zamek zgrzyta i drzwi puszczają. Z ciemności wychodzi bury kot, siada Janowi na butach i zaczyna mruczeć. W izbie wszystko stoi tak, jak zostawiła to Kasia: posłane łóżko, dwa kubki i bochenek chleba, twardy jak kamień.",
+          "narrationEn": "The lock grates and the door gives way. A tabby cat walks out of the dark, sits down on Jan's boots and starts to purr. In the room everything is just as Kasia left it: a made bed, two mugs and a loaf of bread, hard as stone.",
+          "glossary": [
+            {
+              "form": "zgrzyta",
+              "base": "zgrzytać / zgrzytnąć",
+              "english": "to grate, grind"
+            },
+            {
+              "form": "puszczają",
+              "base": "puszczać / puścić (o drzwiach)",
+              "english": "to give way"
+            },
+            {
+              "form": "bury",
+              "base": "bury",
+              "english": "greyish-brown, tabby"
+            },
+            {
+              "form": "mruczeć",
+              "base": "mruczeć",
+              "english": "to purr"
+            },
+            {
+              "form": "posłane",
+              "base": "posłany",
+              "english": "made (of a bed)"
+            },
+            {
+              "form": "bochenek",
+              "base": "bochenek",
+              "english": "loaf"
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "xp": 80
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "pw-q3"
+        ]
+      },
+      "reviewed": false,
+      "_note": "Area 1 says Jan was saving to buy Kasia a house of her own, so here they only rent a room at the back of the forge. The cat, the lost key and the made bed match Round 1 (pw-l-detail-001, pw-l-cr-licho-04)."
+    },
+    {
+      "id": "pw-q3",
+      "title": "Ostatni wieczór w karczmie",
+      "titleEn": "The last evening at the inn",
+      "giver": "pw-karczmarz",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Two echoes and one man who hides his face. At the inn, the last evening anyone could talk: the smith couldn't call his own daughter, the herbwoman is said to remember everything because she never stops humming, and the old men don't want to say what they once took from her. The sołtys sees the stranger and turns to the wall. By the well: somebody saw the herbwoman walk through the village barefoot at night, and she didn't turn round at her own name.",
+      "requires": {
+        "quests": [
+          "pw-q2"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "inn",
+          "kind": "listen",
+          "npc": "pw-echo",
+          "at": {
+            "map": "powrot",
+            "x": 25,
+            "y": 9
+          },
+          "lines": [
+            {
+              "id": "pw-q3-01",
+              "voice": "man-deep",
+              "text": "Niech ktoś coś powie. Cokolwiek. Nie mogę już słuchać tej ciszy.",
+              "en": "Somebody say something. Anything. I can't listen to this silence any more.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-02",
+              "voice": "man-gruff",
+              "text": "A co tu mówić? Rano chciałem zawołać córkę i nie wiedziałem jak.",
+              "en": "What is there to say? This morning I wanted to call my daughter and didn't know how.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-03",
+              "voice": "woman",
+              "text": "Podobno zielarka jeszcze wszystko pamięta. Nuci od rana do nocy, nawet przez sen.",
+              "en": "They say the herbwoman still remembers everything. She hums from morning till night, even in her sleep.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-04",
+              "voice": "old-man",
+              "text": "Zostawcie ją w spokoju. Dosyć już jej zabraliśmy.",
+              "en": "Leave her in peace. We've taken enough from her already.",
+              "muffled": true,
+              "_note": "Wojciech. A hint only (mystery C).",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-05",
+              "voice": "woman",
+              "text": "Jak to „zabraliśmy”? Co takiego jej zabraliście, sołtysie?",
+              "en": "What do you mean, we've taken? What was it you took from her, sołtys?",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-06",
+              "voice": "man-deep",
+              "text": "Pij piwo i nie pytaj. To było dawno.",
+              "en": "Drink your beer and don't ask. It was a long time ago.",
+              "muffled": true,
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pw-q3-qa",
+              "lang": "pl",
+              "prompt": "Dlaczego kowal nie mógł zawołać córki?",
+              "answers": [
+                "Bo nie pamiętał, jak ma na imię.",
+                "Bo wyjechała ze wsi bez pożegnania.",
+                "Bo pokłócił się z nią przed weselem.",
+                "Bo całkiem stracił głos."
+              ],
+              "explanation": "„Chciałem zawołać córkę i nie wiedziałem jak”: he had his voice, but not her name.",
+              "keyPhrase": "nie wiedziałem jak"
+            },
+            {
+              "id": "pw-q3-qb",
+              "lang": "pl",
+              "prompt": "Dlaczego zielarka pamięta więcej niż inni?",
+              "answers": [
+                "Bo cały czas coś nuci.",
+                "Bo pije napar z ziół.",
+                "Bo prawie nie wychodzi z chaty.",
+                "Bo jest najstarsza we wsi."
+              ],
+              "explanation": "„Nuci od rana do nocy, nawet przez sen.” The mist takes words, not a tune.",
+              "keyPhrase": "Nuci od rana do nocy"
+            },
+            {
+              "id": "pw-q3-qc",
+              "lang": "pl",
+              "prompt": "Co ukrywają starsi mieszkańcy wsi?",
+              "answers": [
+                "Że kiedyś skrzywdzili zielarkę.",
+                "Że sami też wszystko pamiętają.",
+                "Że chcą wygnać zielarkę ze wsi.",
+                "Że zielarka jest im winna pieniądze."
+              ],
+              "explanation": "„Dosyć już jej zabraliśmy”, says one; „To było dawno”, says another. They know what they took and won't tell the younger woman.",
+              "keyPhrase": "Dosyć już jej zabraliśmy"
+            }
+          ],
+          "pass": 2,
+          "glossary": [
+            {
+              "form": "Cokolwiek",
+              "base": "cokolwiek",
+              "english": "anything (at all)"
+            },
+            {
+              "form": "Podobno",
+              "base": "podobno",
+              "english": "they say, apparently"
+            },
+            {
+              "form": "Nuci",
+              "base": "nucić",
+              "english": "to hum"
+            },
+            {
+              "form": "przez sen",
+              "base": "przez sen",
+              "english": "in one's sleep"
+            },
+            {
+              "form": "w spokoju",
+              "base": "zostawić w spokoju",
+              "english": "to leave in peace"
+            },
+            {
+              "form": "Dosyć",
+              "base": "dosyć",
+              "english": "enough"
+            }
+          ]
+        },
+        {
+          "id": "elder",
+          "kind": "talk",
+          "npc": "pw-soltys",
+          "lines": [
+            {
+              "id": "pw-q3-07",
+              "voice": "man",
+              "text": "On nigdy się nikogo nie bał. A ciebie… tak.",
+              "en": "He was never afraid of anybody. But you… yes.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-08",
+              "voice": "sroka",
+              "text": "Wojciech, tak? To imię było na tamtej liście. Zostaw go. Kto tak odwraca wzrok, ten zna pytanie, zanim je zadasz.",
+              "en": "Wojciech, is it? That name was on that list. Leave him. Someone who looks away like that knows the question before you ask it.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "_note": "The list of witnesses she saw in the castle archive (a4-q10).",
+              "reviewed": false
+            }
+          ],
+          "narration": "Sołtys Wojciech stoi przed swoim domem. Na twój widok cofa się o krok, jakby zobaczył kogoś, kto miał już nigdy nie wrócić. Zasłania twarz czapką i odwraca się do ściany.",
+          "narrationEn": "Sołtys Wojciech is standing in front of his house. At the sight of you he takes a step back, as if he had seen someone who was never supposed to come back. He covers his face with his cap and turns to the wall.",
+          "glossary": [
+            {
+              "form": "Na twój widok",
+              "base": "na czyjś widok",
+              "english": "at the sight of someone"
+            },
+            {
+              "form": "cofa się",
+              "base": "cofać się / cofnąć się",
+              "english": "to step back"
+            },
+            {
+              "form": "Zasłania",
+              "base": "zasłaniać / zasłonić",
+              "english": "to cover"
+            },
+            {
+              "form": "odwraca wzrok",
+              "base": "odwracać / odwrócić wzrok",
+              "english": "to look away"
+            }
+          ]
+        },
+        {
+          "id": "well",
+          "kind": "listen",
+          "npc": "pw-echo",
+          "at": {
+            "map": "powrot",
+            "x": 21,
+            "y": 15
+          },
+          "lines": [
+            {
+              "id": "pw-q3-09",
+              "voice": "woman",
+              "text": "Widziałam w nocy zielarkę. Szła przez wieś boso, z rozpuszczonymi włosami.",
+              "en": "I saw the herbwoman last night. She was walking through the village barefoot, with her hair down.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-10",
+              "voice": "old-woman",
+              "text": "W nocy? Przecież ona nigdy nie wychodzi z chaty po zmroku.",
+              "en": "Last night? But she never leaves her hut after dark.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-11",
+              "voice": "woman",
+              "text": "Nuciła coś pod nosem. Zawołałam ją po imieniu, a ona nawet się nie obejrzała.",
+              "en": "She was humming something under her breath. I called her by her name, and she didn't even turn round.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q3-12",
+              "voice": "old-woman",
+              "text": "Może już nie wiedziała, że wołasz właśnie ją.",
+              "en": "Maybe she no longer knew that it was her you were calling.",
+              "muffled": true,
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pw-q3-qd",
+              "lang": "pl",
+              "prompt": "Dlaczego starą kobietę to zdziwiło?",
+              "answers": [
+                "Bo zielarka po zmroku zawsze siedziała w domu.",
+                "Bo zielarka była za chora, żeby chodzić.",
+                "Bo zielarka dawno wyjechała ze wsi.",
+                "Bo zielarka nigdy nie chodziła sama."
+              ],
+              "explanation": "„Przecież ona nigdy nie wychodzi z chaty po zmroku.” Her own notice in Area 1 said so, too.",
+              "keyPhrase": "nigdy nie wychodzi z chaty po zmroku"
+            },
+            {
+              "id": "pw-q3-qe",
+              "lang": "pl",
+              "prompt": "Dlaczego zielarka mogła się nie obejrzeć?",
+              "answers": [
+                "Bo zapomniała, jak ma na imię.",
+                "Bo gniewała się na sąsiadkę.",
+                "Bo śpiewała za głośno.",
+                "Bo bała się wracać do chaty."
+              ],
+              "explanation": "„Może już nie wiedziała, że wołasz właśnie ją”: her own name had gone, too.",
+              "keyPhrase": "Może już nie wiedziała"
+            },
+            {
+              "id": "pw-q3-qf",
+              "lang": "pl",
+              "prompt": "Jak wyglądała zielarka tamtej nocy?",
+              "answers": [
+                "Szła bez butów.",
+                "Miała na głowie chustę.",
+                "Niosła w ręku latarnię.",
+                "Ubrała się jak na święto."
+              ],
+              "explanation": "She was walking „boso”: barefoot.",
+              "keyPhrase": "Szła przez wieś boso"
+            }
+          ],
+          "pass": 2,
+          "glossary": [
+            {
+              "form": "boso",
+              "base": "boso",
+              "english": "barefoot"
+            },
+            {
+              "form": "z rozpuszczonymi włosami",
+              "base": "rozpuszczone włosy",
+              "english": "with one's hair down"
+            },
+            {
+              "form": "po zmroku",
+              "base": "po zmroku",
+              "english": "after dark"
+            },
+            {
+              "form": "pod nosem",
+              "base": "pod nosem",
+              "english": "under one's breath"
+            },
+            {
+              "form": "się nie obejrzała",
+              "base": "oglądać się / obejrzeć się",
+              "english": "to look back, turn round"
+            }
+          ],
+          "_note": "Prepares Part 2: she walked out to the grave. Matches pw-l-echo-026 (no lantern) and a1-r-notice-09 (she never goes out after dark)."
+        }
+      ],
+      "rewards": {
+        "xp": 90
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "pw-q4"
+        ]
+      },
+      "reviewed": false,
+      "_note": ""
+    },
+    {
+      "id": "pw-q4",
+      "title": "Chata zielarki",
+      "titleEn": "The herbwoman's hut",
+      "giver": "pw-bakalarz",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Wit the schoolmaster has eight strokes on his slate where the children's names were. Jan gives him the names on bark; Wit claps a rhythm for each and points to the herbwoman's hut. At its open door hangs her own echo, checking every morning what she still has. Inside, her notebook: remedies with a name missing, a stranger she couldn't ask his name, and a request not to touch the little horse on the shelf. The player picks it up, and the memory takes him (flag pw-toy-found).",
+      "requires": {
+        "quests": [
+          "pw-q3"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "teacher",
+          "kind": "talk",
+          "npc": "pw-bakalarz",
+          "lines": [
+            {
+              "id": "pw-q4-01",
+              "voice": "man",
+              "text": "Osiem. Znam wszystkie. Budowały domki… z moich wiórów.",
+              "en": "Eight. I know them all. They used to build little houses… out of my wood shavings.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "pw-q4-02",
+              "voice": "sroka",
+              "text": "Rytm zamiast imienia. Sprytne. Mgła nie umie klaskać.",
+              "en": "A rhythm instead of a name. Clever. The mist can't clap.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "reviewed": false
+            }
+          ],
+          "narration": "Bakałarz Wit stoi przed kościołem i stuka palcem w tabliczkę, na której zostało osiem kresek. Jan podaje mu swoją korę: zapisał na niej imiona wszystkich uczniów. Wit czyta je palcem, jedno po drugim, i przy każdym klaszcze inaczej. Potem spokojnie pokazuje wam chatę zielarki.",
+          "narrationEn": "Wit the schoolmaster is standing in front of the church, tapping on a slate with eight strokes left on it. Jan hands him his bark: he has written down the names of all the pupils. Wit reads them with his finger, one after another, and claps differently for each. Then, calmly, he points you to the herbwoman's hut.",
+          "glossary": [
+            {
+              "form": "stuka",
+              "base": "stukać / stuknąć",
+              "english": "to tap"
+            },
+            {
+              "form": "kresek",
+              "base": "kreska",
+              "english": "stroke, line"
+            },
+            {
+              "form": "jedno po drugim",
+              "base": "jedno po drugim",
+              "english": "one after another"
+            },
+            {
+              "form": "klaszcze",
+              "base": "klaskać / klasnąć",
+              "english": "to clap"
+            },
+            {
+              "form": "wiórów",
+              "base": "wióry",
+              "english": "wood shavings"
+            },
+            {
+              "form": "Sprytne",
+              "base": "sprytny",
+              "english": "clever, crafty"
+            }
+          ],
+          "_note": "The rhythms are Zosia's idea in pw-r-slate-01. Eight pupils, as on Wit's list."
+        },
+        {
+          "id": "door",
+          "kind": "listen",
+          "npc": "pw-echo",
+          "at": {
+            "map": "powrot",
+            "x": 15,
+            "y": 19
+          },
+          "lines": [
+            {
+              "id": "pw-q4-03",
+              "voice": "old-woman",
+              "text": "Co rano sprawdzam, ile mi jeszcze zostało. Rumianek. Dziurawiec. I ten żółty, na kaszel… Wczoraj wiedziałam.",
+              "en": "Every morning I check how much I have left. Chamomile. St John's wort. And that yellow one, for coughs… I knew it yesterday.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q4-04",
+              "voice": "old-woman",
+              "text": "Ale melodia jest. Nuciłam ją całą noc i nie zgubiłam ani jednej nuty.",
+              "en": "But the tune is there. I hummed it all night and didn't lose a single note.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q4-05",
+              "voice": "old-woman",
+              "text": "Jak i o niej zapomnę, pójdę do niego. On też nic nie mówił. Zrozumie mnie bez słów.",
+              "en": "When I forget that too, I'll go to him. He never spoke either. He'll understand me without words.",
+              "muffled": true,
+              "_note": "„On” is her husband in the grave with the scraped-off name (Part 2). Never explained here.",
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pw-q4-qa",
+              "lang": "pl",
+              "prompt": "Co zielarka robi każdego ranka?",
+              "answers": [
+                "Sprawdza, co jeszcze pamięta.",
+                "Zbiera zioła na kaszel.",
+                "Liczy swoich chorych.",
+                "Śpiewa sąsiadom piosenki."
+              ],
+              "explanation": "„Sprawdzam, ile mi jeszcze zostało”: she goes through the names of her herbs, one by one.",
+              "keyPhrase": "Co rano sprawdzam"
+            },
+            {
+              "id": "pw-q4-qb",
+              "lang": "pl",
+              "prompt": "Czego mgła jeszcze jej nie zabrała?",
+              "answers": [
+                "melodii",
+                "nazwy żółtego kwiatu",
+                "snu",
+                "sił do pracy"
+              ],
+              "explanation": "„Ale melodia jest… nie zgubiłam ani jednej nuty.”",
+              "keyPhrase": "Ale melodia jest"
+            },
+            {
+              "id": "pw-q4-qc",
+              "lang": "pl",
+              "prompt": "Dlaczego on zrozumie ją bez słów?",
+              "answers": [
+                "Bo sam też nic nie mówił.",
+                "Bo też zna się na ziołach.",
+                "Bo nauczył ją tej melodii.",
+                "Bo mieszka z nią od niedawna."
+              ],
+              "explanation": "„On też nic nie mówił.” Another person without words.",
+              "keyPhrase": "On też nic nie mówił"
+            }
+          ],
+          "pass": 2,
+          "glossary": [
+            {
+              "form": "Rumianek",
+              "base": "rumianek",
+              "english": "chamomile"
+            },
+            {
+              "form": "Dziurawiec",
+              "base": "dziurawiec",
+              "english": "St John's wort"
+            },
+            {
+              "form": "na kaszel",
+              "base": "kaszel",
+              "english": "cough"
+            },
+            {
+              "form": "ani jednej",
+              "base": "ani jeden",
+              "english": "not a single"
+            },
+            {
+              "form": "nuty",
+              "base": "nuta",
+              "english": "note (in music)"
+            }
+          ],
+          "_note": "The yellow flower for coughs is podbiał (coltsfoot); nobody says it, because she can't."
+        },
+        {
+          "id": "notebook",
+          "kind": "read",
+          "at": {
+            "map": "powrot",
+            "x": 16,
+            "y": 21
+          },
+          "pass": 3,
+          "reading": {
+            "title": "Zeszyt zielarki",
+            "level": "B2−",
+            "text": "Na gorączkę. Kora wierzby: gotować długo, pić po trochu. Jest gorzka, więc dzieciom dodać miodu.\n\nNa sen. Szyszki chmielu, włożyć pod poduszkę.\n\nNa kaszel. Ten żółty, który kwitnie pod płotem, zanim stopnieje śnieg. Nazwę zapisałam wczoraj. Dzisiaj jej tu nie ma.\n\nNa smutek. Takiego ziela nie znam. Usiąść przy człowieku i nie mówić za dużo.\n\nKoniec lata. Był u mnie ten obcy, który przyniósł mi koszyk z cmentarza. Dałam mu napar, a on trzymał kubek obiema rękami, jak dziecko, które boi się rozlać. Miałam wrażenie, że już kiedyś na to patrzyłam. Chciałam zapytać, jak ma na imię, i nie zapytałam. Nie wiem, czego się przestraszyłam.\n\nZaduszki. Ludzie przychodzą i pokazują palcem, gdzie ich boli. To mi wystarcza. Gorzej, że ja też już tylko pokazuję palcem.\n\nOstatnia kartka. Jeśli ktoś to czyta, to znaczy, że mnie tu nie ma. Proszę brać, co potrzebne: maści stoją przy ścianie, zioła leżą w kącie. Tylko konika z półki proszę nie ruszać. Nie pamiętam już, czyj jest. Wiem, że ktoś ma po niego przyjść.",
+            "glossary": [
+              {
+                "form": "Kora wierzby",
+                "base": "kora wierzby",
+                "english": "willow bark"
+              },
+              {
+                "form": "Szyszki chmielu",
+                "base": "szyszka chmielu",
+                "english": "hop cones"
+              },
+              {
+                "form": "stopnieje",
+                "base": "topnieć / stopnieć",
+                "english": "to melt"
+              },
+              {
+                "form": "napar",
+                "base": "napar",
+                "english": "herbal infusion, tea"
+              },
+              {
+                "form": "obiema rękami",
+                "base": "obie ręce",
+                "english": "with both hands"
+              },
+              {
+                "form": "rozlać",
+                "base": "rozlewać / rozlać",
+                "english": "to spill"
+              },
+              {
+                "form": "Miałam wrażenie",
+                "base": "mieć wrażenie",
+                "english": "to have the feeling"
+              },
+              {
+                "form": "przestraszyłam",
+                "base": "przestraszyć się",
+                "english": "to get frightened"
+              },
+              {
+                "form": "maści",
+                "base": "maść",
+                "english": "ointment"
+              },
+              {
+                "form": "konika",
+                "base": "konik",
+                "english": "little horse"
+              },
+              {
+                "form": "półki",
+                "base": "półka",
+                "english": "shelf"
+              }
+            ],
+            "questions": [
+              {
+                "id": "pw-q4-ra",
+                "lang": "pl",
+                "prompt": "Dlaczego brakuje nazwy żółtego kwiatu?",
+                "answers": [
+                  "Mgła zabrała ją z zeszytu.",
+                  "Zielarka nigdy jej nie znała.",
+                  "Zielarka zapomniała ją wpisać.",
+                  "Ktoś wyrwał z zeszytu kartkę."
+                ],
+                "explanation": "„Nazwę zapisałam wczoraj. Dzisiaj jej tu nie ma.” The word is gone even from the paper.",
+                "keyPhrase": "Dzisiaj jej tu nie ma"
+              },
+              {
+                "id": "pw-q4-rb",
+                "lang": "pl",
+                "prompt": "Co według zielarki pomaga na smutek?",
+                "answers": [
+                  "To, że ktoś siedzi obok.",
+                  "Napar z kory wierzby.",
+                  "Długa i szczera rozmowa.",
+                  "Szyszki chmielu pod poduszką."
+                ],
+                "explanation": "There's no herb for it: „Usiąść przy człowieku i nie mówić za dużo.”",
+                "keyPhrase": "Usiąść przy człowieku"
+              },
+              {
+                "id": "pw-q4-rc",
+                "lang": "pl",
+                "prompt": "Co poruszyło ją w obcym?",
+                "answers": [
+                  "Kogoś jej przypominał.",
+                  "Nie chciał pić jej naparu.",
+                  "Zapytał, jak ona ma na imię.",
+                  "Zostawił u niej swój koszyk."
+                ],
+                "explanation": "„Miałam wrażenie, że już kiedyś na to patrzyłam”: the way he held the mug. The stranger with the basket is you, in Area 1.",
+                "keyPhrase": "Miałam wrażenie, że już kiedyś na to patrzyłam"
+              },
+              {
+                "id": "pw-q4-rd",
+                "lang": "pl",
+                "prompt": "O co prosi na ostatniej kartce?",
+                "answers": [
+                  "Żeby nikt nie zabierał konika.",
+                  "Żeby oddać konika jej sąsiadce.",
+                  "Żeby zostawić jej wszystkie zioła.",
+                  "Żeby jej nie szukać."
+                ],
+                "explanation": "Everything may be taken except the horse: „Wiem, że ktoś ma po niego przyjść.”",
+                "keyPhrase": "ktoś ma po niego przyjść"
+              }
+            ]
+          },
+          "_note": "On the barrel by the wall (16,21). Folk remedies as she'd note them, not advice: willow bark for fever, hops for sleep, coltsfoot (unnamed) for coughs. The infusion she gave the stranger is new; the basket is a1-q3. „Masz oczy jak ktoś, kogo kiedyś znałam” (a1-zielarka-amb-05) is the same feeling."
+        },
+        {
+          "id": "toy",
+          "kind": "pickup",
+          "at": {
+            "map": "powrot",
+            "x": 14,
+            "y": 22
+          },
+          "givesItem": "drewniany-konik",
+          "foundText": "Na półce nad łóżkiem stoi drewniany konik. Wszędzie leży kurz, tylko konik jest czysty. Na boku ma wycięte litery, ale ktoś zeskrobał je tak dokładnie, że zostały same rowki. Bierzesz go do ręki i kciuk sam trafia w gładkie miejsce na grzbiecie. W chacie robi się ciepło. Pachnie chlebem.",
+          "foundTextEn": "On the shelf above the bed stands a little wooden horse. There's dust everywhere, but the horse is clean. Letters have been cut into its side, but someone has scraped them off so thoroughly that only grooves are left. You take it in your hand, and your thumb finds the smooth place on its back by itself. It grows warm in the hut. There's a smell of bread.",
+          "glossary": [
+            {
+              "form": "półce",
+              "base": "półka",
+              "english": "shelf"
+            },
+            {
+              "form": "kurz",
+              "base": "kurz",
+              "english": "dust"
+            },
+            {
+              "form": "wycięte",
+              "base": "wycięty",
+              "english": "cut, carved"
+            },
+            {
+              "form": "zeskrobał",
+              "base": "zeskrobywać / zeskrobać",
+              "english": "to scrape off"
+            },
+            {
+              "form": "rowki",
+              "base": "rowek",
+              "english": "groove"
+            },
+            {
+              "form": "kciuk",
+              "base": "kciuk",
+              "english": "thumb"
+            },
+            {
+              "form": "grzbiecie",
+              "base": "grzbiet",
+              "english": "back (of an animal)"
+            }
+          ],
+          "_note": "By the bed (14,22). The horse the silent man carved in Pamięć I (pm1-q2, step forge). „Robi się ciepło. Pachnie chlebem” repeats Pamięć I's intro. Pamięć II starts here (Round 3)."
+        }
+      ],
+      "rewards": {
+        "xp": 110
+      },
+      "onComplete": {
+        "setFlags": [
+          "pw-toy-found"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "Sets pw-toy-found: the code starts Pamięć II (Round 3)."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "_notes": [
+    "Powrót Round 2: examinable spots, unvoiced. A quest spot on the same tile wins. Tiles match the props on the map (anvil 6,18; well 20,14; inn table 25,10; the hut's bed 14,22 and herbs 16,22)."
+  ],
+  "reviewed": false,
+  "places": [
+    {
+      "id": "pw-p-forge",
+      "map": "powrot",
+      "x": 6,
+      "y": 18,
+      "text": "Kowadło jest zimne i pokryte szronem. Leży na nim podkowa, skończona tylko do połowy.",
+      "en": "The anvil is cold and covered in frost. On it lies a horseshoe, only half finished."
+    },
+    {
+      "id": "pw-p-well",
+      "map": "powrot",
+      "x": 20,
+      "y": 14,
+      "text": "W studni nie widać wody, tylko mgłę. Wołasz do środka, ale twój głos nie wraca.",
+      "en": "You can't see any water in the well, only mist. You call down into it, but your voice doesn't come back."
+    },
+    {
+      "id": "pw-p-inn-table",
+      "map": "powrot",
+      "x": 25,
+      "y": 10,
+      "text": "Pod oknem stoi kubek pełen piwa. Piana dawno opadła. Ktoś nalał go na wszelki wypadek.",
+      "en": "Under the window stands a mug full of beer. The froth went down long ago. Somebody poured it just in case.",
+      "_note": "Maciej's mug from pw-r-tally-01."
+    },
+    {
+      "id": "pw-p-church-door",
+      "map": "powrot",
+      "x": 26,
+      "y": 19,
+      "text": "Drzwi kościoła są zamknięte. Wisi na nich kartka od księdza: odszedł z własnej woli, dzień po Zaduszkach, i nie napisał dokąd.",
+      "en": "The church door is locked. A note from the priest is hanging on it: he left of his own free will, the day after All Souls', and didn't write where to.",
+      "_note": "The whole note is pw-r-note-01, but the board shows only 3 of the 6 readings per run."
+    },
+    {
+      "id": "pw-p-grave",
+      "map": "powrot",
+      "x": 3,
+      "y": 24,
+      "text": "To ten sam krzyż bez imienia. Pod nim stoi świeca, a wosk jest jeszcze miękki. Ktoś tu był przed chwilą.",
+      "en": "It's the same cross without a name. Under it stands a candle, and the wax is still soft. Someone was here a moment ago.",
+      "_note": "Dobrawa will be here in part 2. If she is drawn here from the start, drop this place."
+    },
+    {
+      "id": "pw-p-hut-door",
+      "map": "powrot",
+      "x": 15,
+      "y": 20,
+      "text": "Drzwi chaty są otwarte na oścież. W środku pachnie suszonymi ziołami, ale palenisko jest zimne od wielu dni.",
+      "en": "The door of the hut is wide open. It smells of dried herbs inside, but the hearth has been cold for many days."
+    },
+    {
+      "id": "pw-p-cradle",
+      "map": "powrot",
+      "x": 16,
+      "y": 22,
+      "text": "W kącie stoi stara kołyska. Zielarka trzyma w niej zioła, jakby to był zwykły kosz. Jeden bok jest gładki, wytarty dłonią.",
+      "en": "In the corner stands an old cradle. The herbwoman keeps herbs in it as if it were an ordinary basket. One side is smooth, worn by a hand.",
+      "_note": "The empty cradle of the brief. The prop here is dried plants: please paint a cradle under them."
+    }
+  ]
+}
