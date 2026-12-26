@@ -17,6 +17,7 @@ import characters as C
 import beasts
 import coast
 import folk
+import dobrawa
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "public", "assets", "looks", "characters")
 
@@ -34,6 +35,7 @@ def save(img, name):
 def main():
     os.makedirs(OUT, exist_ok=True)
     sheets = [save(C.sheet(C.hero_walk(), 4), "hero-walk.png")]
+    sheets.append(save(C.sheet(dobrawa.walk(), 4), "dobrawa-walk.png"))  # Pamięć II: the player walks as her
     leszy_map = [C.rim(B.leszy(breath=b, k=0.46)) for b in (0.0, 0.5, 1.0, 0.5)]
     for name, frames in (("utopiec", C.utopiec_map()), ("wilk", C.wolf_map()), ("upior", C.upior_map()), ("leszy", leszy_map)):
         sheets.append(save(row(frames), f"{name}-map.png"))

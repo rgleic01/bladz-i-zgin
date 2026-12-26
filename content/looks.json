@@ -8,6 +8,7 @@
   ],
   "characters": {
     "hero": { "walk": "characters/hero-walk.png", "width": 20, "height": 28, "feet": 20, "battle": "characters/hero-battle.png" },
+    "dobrawa": { "walk": "characters/dobrawa-walk.png", "width": 20, "height": 28, "feet": 20 },
     "utopiec": { "enemies": ["utopiec"], "map": "characters/utopiec-map.png", "width": 19, "height": 23, "battle": "characters/utopiec-battle.png" },
     "wilk": { "enemies": ["wilk"], "map": "characters/wilk-map.png", "width": 30, "height": 17, "battle": "characters/wilk-battle.png" },
     "upior": { "enemies": ["upior"], "map": "characters/upior-map.png", "width": 20, "height": 28, "battle": "characters/upior-battle.png" },
@@ -283,6 +284,22 @@
       "fireflies": [],
       "leaves": 1,
       "bloom": 0
+    },
+    "pamiec2": {
+      "atmosphere": {
+        "darkness": 0.52, "darknessColor": "#050916", "fog": 0.01, "vignette": 0.5, "saturation": 0,
+        "lights": [
+          { "x": 6, "y": 18, "kind": "fire" }, { "x": 33.3, "y": 12.6, "kind": "candle" }, { "x": 15.5, "y": 21.2, "kind": "candle" },
+          { "x": 6.75, "y": 9.69, "kind": "window" }, { "x": 23.75, "y": 10.69, "kind": "window" }, { "x": 25.38, "y": 10.69, "kind": "window" },
+          { "x": 29.38, "y": 10.69, "kind": "window" }, { "x": 16.12, "y": 22.69, "kind": "window" }, { "x": 27, "y": 11.8, "kind": "doorway" }
+        ]
+      },
+      "shafts": [
+        { "x": 19, "y": 13, "width": 70, "height": 180, "alpha": 0.06 }, { "x": 31, "y": 16, "width": 56, "height": 160, "alpha": 0.05 }
+      ],
+      "mist": [{ "x": 37, "y": 22, "scale": 0.9 }],
+      "fireflies": [{ "x": 30, "y": 20, "radius": 70, "count": 8 }, { "x": 9, "y": 23, "radius": 60, "count": 6 }],
+      "leaves": 0, "bloom": 0.4
     },
     "pamiec1": {
       "atmosphere": {

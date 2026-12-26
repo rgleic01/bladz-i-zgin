@@ -29,9 +29,10 @@ import buildings as B  # noqa: E402
 from mapkit import (T, Layout, Placer, Sprites, bake_shadows, darken, dot as _dot, fallen_leaves, grass_blades, pad, pebbles, preview, write_pack)  # noqa: E402
 from pix import NAMES, Canvas, boulder, broadleaf, bush, dead_tree, fbm, fern, leaf_mass, pine, spruce  # noqa: E402
 
-MEMORY = "--memory" in sys.argv
+NIGHT = "--night" in sys.argv  # Pamięć II: the remembered village (as --memory), after dark
+MEMORY = "--memory" in sys.argv or NIGHT
 MIST = "--mist" in sys.argv
-KEY = "pamiec1" if MEMORY else "powrot" if MIST else "village"
+KEY = "pamiec2" if NIGHT else "pamiec1" if MEMORY else "powrot" if MIST else "village"
 rng = np.random.default_rng(1386)
 L = Layout(VILLAGE)
 GH, GW, H, W, grid, props, yy, xx = L.GH, L.GW, L.H, L.W, L.grid, L.props, L.yy, L.xx
@@ -421,6 +422,8 @@ add("jars", B.jars(431)), add("jars-pale", B.jars(432, True)), add("pots", B.pot
 add("bed", B.bed(434)), add("chest", B.chest(435)), add("chest-plain", B.chest(436, False)), add("strongbox", B.strongbox(437))
 add("table", B.table(438, 26, 14, False)), add("long-table", B.table(439, 46, 14, True)), add("shelf", B.shelf(440)), add("stool", B.stool(441))
 add("hive0", B.beehive(442)), add("hay", B.haystack(443))
+if NIGHT:  # the salt merchant's wagon, waiting by the inn for the dawn; the child asleep in the cradle
+    add("salt-wagon", B.salt_wagon(449)), add("cradle-child", B.cradle(450, child=True))
 if MIST:  # the herbwoman's hut: the empty cradle she keeps herbs in, and the little horse on a shelf by her bed
     add("cradle", B.cradle(444)), add("wall-shelf", B.wall_shelf(445)), add("toy-horse", B.toy_horse(446)), add("door-shut", B.door_shut(447)), add("notebook", B.notebook(448))
 # Fences and palisade.
@@ -523,8 +526,8 @@ for cy, row in enumerate(props[:GH]):
         elif ch == "c":
             put(f"cabbage{(cx + cy) % 3}", x + rng.uniform(-2, 2), y - 2)
         elif ch == "p":
-            if MIST and (cx, cy) == (16, 22):
-                put("cradle", x - 1, cy * T + 10)  # high enough that the front wall doesn't hide it
+            if (MIST or NIGHT) and (cx, cy) == (16, 22):
+                put("cradle-child" if NIGHT else "cradle", x - 1, cy * T + 10)  # high enough that the front wall doesn't hide it
             else:
                 put("jars" if inside else f"sprouts{cx % 2}", x, y - 2)
         elif ch == "{":
@@ -564,7 +567,10 @@ for cy in range(GH):
         if ns:
             put(f"wattle-ns{k}", cx * T + 8, (cy + 1) * T - (2 if ew else 0))
 # Life: hens about the forge yard and the inn, a cat on the inn's barrels.
-if not MIST:
+if NIGHT:  # the hens are shut in; the cat is out; the wagon by the inn (its two solid cells, pamiec2 33-34,13)
+    put("cat", 22 * T + 8, 12 * T + 6)
+    put("salt-wagon", 34 * T, 13 * T + 15)
+elif not MIST:
     for name, x, y in (("hen0", 13.3, 18.2), ("hen1", 12.6, 17.4), ("hen2", 14.0, 17.1), ("hen1", 33.2, 12.6), ("hen0", 32.4, 13.4)):
         put(name, x * T, y * T)
     put("cat", 22 * T + 8, 12 * T + 6)
@@ -606,7 +612,26 @@ for key, spec in HOUSES.items():
             windows.append([x0 * T + wx + 3 + 3, (y1 + 1) * T - fh + fh // 2 - 4 + 3])
 if MIST:  # cold hearths
     smoke, windows = [], []
-if MEMORY:  # remembered light: everything lifted and warmed, as a child saw it on a summer afternoon
+if NIGHT:  # a summer night: moonlit blue, low contrast; the lamps and the forge fire come from the atmosphere
+    def night(img):
+        rgb = img[..., :3].astype(float)
+        grey = rgb @ np.array([0.3, 0.55, 0.15])
+        rgb = grey[..., None] + (rgb - grey[..., None]) * 0.55
+        rgb = (rgb - 70) * 1.12 + 70  # a little more contrast, so the night isn't a fog
+        rgb = rgb * np.array([0.66, 0.74, 0.95]) + np.array([2.0, 6, 18])
+        img[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    night(ground)
+    for name, frames in sprites.items():
+        if name == "salt-wagon":  # its lantern stays warm: grade only the cold parts
+            for img in frames:
+                warm_px = (img[..., 0].astype(int) - img[..., 2]) > 60
+                keep = img[warm_px].copy()
+                night(img)
+                img[warm_px] = keep
+            continue
+        for img in frames:
+            night(img)
+elif MEMORY:  # remembered light: everything lifted and warmed, as a child saw it on a summer afternoon
     def warm(img):
         rgb = img[..., :3].astype(float)
         rgb = rgb * 1.3 + np.array([26.0, 16.0, 0.0])
