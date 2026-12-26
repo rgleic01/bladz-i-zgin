@@ -242,6 +242,18 @@ export function questsStartingAt(state: State, map: string, tileX: number, tileY
   return allQuests.filter((quest) => quest.startsOn && inSpot(quest.startsOn, map, tileX, tileY) && questStatus(state, quest) === "available");
 }
 
+/**
+ * Echo spots on this map: the current steps that play at a spot (`at`) and whose lines are all echoes (`muffled`).
+ * The world shows the speaking NPC's look there, faint, so the player can find where the voice hangs.
+ */
+export function echoSpotsOn(state: State, map: string): Array<{ questId: string; npc: string; x: number; y: number }> {
+  return activeQuests(state).flatMap(({ quest, step }) => {
+    if ((step.kind !== "listen" && step.kind !== "talk") || !step.at || step.at.map !== map) return [];
+    if (!step.lines.length || !step.lines.every((line) => line.muffled)) return [];
+    return [{ questId: quest.id, npc: step.npc, x: step.at.x, y: step.at.y }];
+  });
+}
+
 /** Figures standing on this map for the current steps of active quests. */
 export function figuresOn(state: State, map: string): Array<{ questId: string; figure: Figure }> {
   return activeQuests(state).flatMap(({ quest, step }) => (step.figure && step.figure.map === map ? [{ questId: quest.id, figure: step.figure }] : []));

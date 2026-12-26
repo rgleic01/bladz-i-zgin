@@ -1214,6 +1214,9 @@
           "_note": "By the bed (14,22). The horse the silent man carved in Pamięć I (pm1-q2, step forge). „Robi się ciepło. Pachnie chlebem” repeats Pamięć I's intro. Pamięć II starts here (Round 3)."
         }
       ],
+      "scenery": [
+        { "map": "powrot", "x": 15, "y": 22, "goneAfter": "toy", "_note": "[Code session] a marker tile on the hut floor: the painted horse on the shelf goes once the toy is picked up." }
+      ],
       "rewards": {
         "xp": 110
       },

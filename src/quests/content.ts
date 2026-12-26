@@ -8,7 +8,8 @@ import type { GlossaryEntry } from "../challenge/content";
  */
 
 /** A spoken line. In a quest step, `when` makes it play only while the condition holds (same shape as npcs.json). */
-export type VoicedLine = { id: string; voice: string; text: string; en: string; when?: NpcWhen };
+/** muffled: an echo (Powrót), rendered through a muffling filter by the audio script; the game shows a wisp of mist where it plays. */
+export type VoicedLine = { id: string; voice: string; text: string; en: string; when?: NpcWhen; muffled?: boolean };
 
 export type Question = { id: string; lang: "en" | "pl"; prompt: string; answers: string[]; explanation?: string; keyPhrase?: string };
 

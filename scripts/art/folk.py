@@ -762,6 +762,10 @@ FOLK = {
 # the trial, and the jail: the same woman
 FOLK["a3-hanka-sad"] = FOLK["a3-hanka"]
 FOLK["sroka"] = FOLK["a3-sroka"]
+# Powrót (Area 4): the same villagers, mute in the mist; Zbyszko's spear lies in the grass
+for _k in ("soltys", "kupiec", "karczmarz", "kowal", "bakalarz", "skarbnik"):
+    FOLK[f"pw-{_k}"] = FOLK[_k]
+FOLK["pw-straznik"] = {**FOLK["straznik"], "props": ()}
 # companions fight: they get battle sheets
 BATTLE = {"jan", "a3-sroka"}
 
@@ -1036,4 +1040,31 @@ def chest_frames():
         img = np.zeros((14, 16, 4), np.uint8)
         draw(img, (0, 0, rows), CHEST_KEYS)
         out.append(rim(img))
+    return out
+
+
+# ---- Powrót's echo: the last words people said, hanging in the mist. Not a person: a soft pale wisp with the
+# ghost of a head and shoulders, see-through, no outline, drifting a little from frame to frame.
+def echo_frames():
+    rng = np.random.default_rng(91)
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    noise = rng.random((4, H, W))
+    out = []
+    for f in range(4):
+        sway = (0.0, 0.6, 1.0, 0.4)[f]
+        bob = (0.0, -0.5, -0.8, -0.3)[f]
+        head = np.exp(-(((xx - 10 - sway * 0.3) / 3.2) ** 2 + ((yy - 8 - bob) / 3.4) ** 2))
+        body = np.exp(-(((xx - 10 - sway * (yy - 12) / 14) / (5.5 - 0.12 * np.clip(yy - 16, 0, None))) ** 2
+                        + ((yy - 17 - bob) / 7.5) ** 2))
+        a = np.clip(np.maximum(head, body * 0.9), 0, 1)
+        a *= 0.75 + 0.5 * (noise[f] - 0.5)  # grainy, like the painted mist
+        a *= np.clip((H - 1 - yy) / 6, 0, 1) * 0.6 + 0.4 * (yy < H - 8)  # frays away at the bottom
+        hollow = np.exp(-(((np.abs(xx - 10 - sway * 0.3) - 1.6) / 0.8) ** 2 + ((yy - 8.2 - bob) / 0.8) ** 2))
+        light = 0.92 - 0.18 * (xx - 6) / 10 - 0.25 * hollow
+        rgb = np.stack([196 * light, 204 * light, 208 * light], -1)
+        img = np.zeros((H, W, 4), np.uint8)
+        img[..., :3] = np.clip(rgb, 0, 255)
+        alpha = np.round(np.clip(a * 190, 0, 190) / 24) * 24  # hard steps, as everything here is dithered
+        img[..., 3] = alpha.astype(np.uint8)
+        out.append(img)
     return out

@@ -6,7 +6,7 @@ import type { HaggleData } from "../scenes/HaggleScene";
 import { haggleById } from "../side/content";
 import { pickHaggle, type Haggle } from "../side/haggle";
 import { runSeed } from "../side/run";
-import { activeQuests, ambientLines, choose, currentStep, figuresOn, finishStep, giveItem, goneScenery, npcPosition, npcVisible, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
+import { activeQuests, ambientLines, choose, currentStep, echoSpotsOn, figuresOn, finishStep, giveItem, goneScenery, npcPosition, npcVisible, questsStartingAt, npcAction, npcMarker, recordMistake, spotAction, startQuest, type QuestCompletion, type SpotAction } from "../quests/engine";
 import { emit, on } from "../scenes/events";
 import { enemyById } from "../battle/content";
 import { SceneKey } from "../scenes/keys";
@@ -17,7 +17,7 @@ import { formatMoney } from "../ui/money";
 import { worldContent } from "./content";
 import { MEMORY_MAP } from "./memory";
 import { placeNear, places } from "./places";
-import { allLooks, paintedCompanion } from "./looks";
+import { allLooks, paintedCompanion, paintedNpc } from "./looks";
 import { mapKey, markerY, placePerson, playIdle } from "./paintedCharacters";
 import { animateIdle, sheetKey } from "./sprites";
 
@@ -39,6 +39,8 @@ export class QuestDirector {
   private readonly figures = new Map<string, { figure: Figure; sprite: Phaser.GameObjects.Sprite }>();
   /** Where each NPC's map object put it (px), to go back to when no `positions` entry matches. */
   private readonly homes = new Map<string, { x: number; y: number }>();
+  /** Wisps of mist where the current echo steps play (Powrót), by "questId:x,y". */
+  private readonly echoes = new Map<string, Phaser.GameObjects.Sprite>();
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -91,8 +93,12 @@ export class QuestDirector {
       case "ambient":
         if (npc.shop) this.scene.scene.launch(SceneKey.Shop, { shopId: npc.id, returnTo: SceneKey.World });
         else if (npc.bank) {
+          const openBank = () => this.scene.scene.launch(SceneKey.Bank, { returnTo: SceneKey.World });
           if (npc.bank.open) void speak(npc.bank.open.text, { rate: 0.95, voice: npc.bank.open.voice }).catch(() => undefined);
-          this.scene.scene.launch(SceneKey.Bank, { returnTo: SceneKey.World });
+          // A treasurer who can't speak (Powrót): what he does first, then his ledger.
+          if (!npc.bank.open && npc.narration?.length) {
+            this.openPanel({ speaker: npc.name, narration: npc.narration.map((part) => part.text).join(" "), onDone: () => this.scene.time.delayedCall(60, openBank) });
+          } else openBank();
         }
         else if (npc.school) {
           if (npc.school.open) void speak(npc.school.open.text, { rate: 0.95, voice: npc.school.open.voice }).catch(() => undefined);
@@ -465,6 +471,30 @@ export class QuestDirector {
       }
     }
     this.refreshFigures();
+    this.refreshEchoes();
+  }
+
+  /** A faint, drifting wisp (the echo NPC's look) on each spot where an echo step waits; gone once it's heard. */
+  private refreshEchoes(): void {
+    const wanted = new Map(echoSpotsOn(gameStore.state, this.mapKey).map((spot) => [`${spot.questId}:${spot.x},${spot.y}`, spot]));
+    for (const [key, sprite] of this.echoes) {
+      if (wanted.has(key)) continue;
+      this.scene.tweens.killTweensOf(sprite);
+      this.scene.tweens.add({ targets: sprite, alpha: 0, duration: 900, onComplete: () => sprite.destroy() });
+      this.echoes.delete(key);
+    }
+    for (const [key, spot] of wanted) {
+      if (this.echoes.has(key)) continue;
+      const painted = paintedNpc(spot.npc);
+      const look = painted ? allLooks.characters[painted] : undefined;
+      if (!look?.map || !this.scene.textures.exists(mapKey(painted!))) continue;
+      const sprite = this.scene.add.sprite(spot.x * TILE + TILE / 2, spot.y * TILE + TILE / 2, mapKey(painted!), 0).setDepth(95).setAlpha(0);
+      placePerson(sprite, look);
+      playIdle(sprite);
+      this.scene.tweens.add({ targets: sprite, alpha: 0.75, duration: 1200 });
+      this.scene.tweens.add({ targets: sprite, y: sprite.y - 2, duration: 1800, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+      this.echoes.set(key, sprite);
+    }
   }
 
   private refreshFigures(): void {

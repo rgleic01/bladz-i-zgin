@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buyBack } from "../progression/confiscation";
 import { newSave, type SaveData } from "../state/save";
 import { npcById, questById } from "./content";
-import { activeQuests, choose, withLinesNow, figuresOn, finishStep, goneScenery, heardLines, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
+import { activeQuests, choose, echoSpotsOn, withLinesNow, figuresOn, finishStep, goneScenery, heardLines, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
 
 const q = (id: string) => questById.get(id)!;
 /** Reward amounts come from content, so rebalancing grosze doesn't break these tests. */
@@ -193,6 +193,26 @@ describe("quest wiring on the map (startsOn, scenery, figures, NPC positions)", 
     expect(figuresOn(save, "bagna").map((entry) => entry.figure.companion)).toEqual(["jan"]);
     finishStep(save, "a2-q2");
     expect(figuresOn(save, "bagna")).toEqual([]);
+  });
+
+  it("a wisp of mist marks Powrót's echo spots only while their step is current", () => {
+    const save = fresh();
+    startQuest(save, "pw-q1");
+    expect(echoSpotsOn(save, "powrot")).toEqual([]); // arrive: Zbyszko, no echo
+    advanceTo(save, "pw-q1", "echo");
+    expect(echoSpotsOn(save, "powrot")).toEqual([{ questId: "pw-q1", npc: "pw-echo", x: 31, y: 15 }]);
+    expect(echoSpotsOn(save, "port")).toEqual([]);
+    finishStep(save, "pw-q1");
+    expect(echoSpotsOn(save, "powrot")).toEqual([]);
+  });
+
+  it("the little horse leaves the herbwoman's shelf once it is picked up", () => {
+    const save = fresh();
+    startQuest(save, "pw-q4");
+    expect(goneScenery(save, "powrot")).toEqual([]);
+    advanceTo(save, "pw-q4", "toy");
+    finishStep(save, "pw-q4");
+    expect(goneScenery(save, "powrot").map((spot) => [spot.x, spot.y])).toEqual([[15, 22]]);
   });
 
   it("Ignacy moves to the pots once the Wodnik is beaten", () => {

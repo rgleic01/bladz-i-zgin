@@ -452,13 +452,35 @@ PAMIEC1 = {
 # Powrót (WORLD_PLAN §3.4 interlude; brief docs/plans/polish-brief-powrot.md): the Area 1 village again, swallowed by the
 # mist. Same ground as VILLAGE; the road from the port comes in at the east gate. No chests or relic (they would clash
 # with Area 4's), no gate. The pw- villagers (content/area4-powrot/npcs.json) arrive with Round 2, at the brief's tiles.
+def _with_props(props, cells):
+    """A copy of a props block with single cells changed: {(x, y): char}."""
+    rows = props.split("\n")
+    for (x, y), ch in cells.items():
+        row = rows[y + 1].ljust(x + 1)
+        rows[y + 1] = row[:x] + ch + row[x + 1:]
+    return "\n".join(rows)
+
+
 POWROT = {
     **VILLAGE,
     "key": "powrot",
+    # The church door is shut (a solid prop on the door, painted as a closed door; the key step reaches it from 26,18).
+    # The little horse on the herbwoman's shelf is tied to a non-solid prop tile on her floor (15,22) that pw-q4's
+    # scenery clears when it's taken (a tile on the wall itself would take the wall's collision with it).
+    "props": _with_props(VILLAGE["props"], {(26, 19): "%", (15, 22): "X"}),
     "objects": [
         ("spawn", "spawn", 37, 15, 1, 1, {}),                          # just inside the east gate
         ("exit", "to-port", 39, 15, 1, 2, {"target": "port"}),         # back up the road to Mewin
         ("shrine", "kapliczka", 3, 14, 1, 1, {}),                      # the wayside cross: rest, no campfire memory
+        # Round 2 (PR #21): the villagers, mute, where Area 1 had them; Wojciech and Wit outside their locked doors.
+        ("npc", "pw-straznik", 34, 14, 1, 1, {"npc": "pw-straznik"}),
+        ("npc", "pw-soltys", 10, 11, 1, 1, {"npc": "pw-soltys"}),
+        ("npc", "pw-karczmarz", 28, 9, 1, 1, {"npc": "pw-karczmarz"}),
+        ("npc", "pw-kowal", 7, 17, 1, 1, {"npc": "pw-kowal"}),
+        ("npc", "pw-kupiec", 18, 8, 1, 1, {"npc": "pw-kupiec"}),
+        ("npc", "pw-bakalarz", 28, 18, 1, 1, {"npc": "pw-bakalarz"}),
+        ("npc", "pw-skarbnik", 23, 17, 1, 1, {"npc": "pw-skarbnik"}),
+        ("npc", "pw-echo", 4, 21, 1, 1, {"npc": "pw-echo"}),           # the neighbour's echo, only during pw-q2's key step
         # Speaking creatures: 2 slots for Powrót's 3 (bezimienny, licho, nocnica), drawn per run.
         ("creature", "mgla-pole", 33, 18, 1, 1, {}),                   # by the field gate
         ("creature", "mgla-podworze", 22, 24, 1, 1, {}),               # the south yard

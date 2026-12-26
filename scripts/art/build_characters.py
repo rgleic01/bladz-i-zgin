@@ -119,6 +119,8 @@ def build_folk():
         looks[f"c-{sid}"] = {"map": f"characters/folk/c-{sid}.png", "width": 20, "height": 28, "creatures": [sid]}
         if recipe.get("lower") == "float":
             looks[f"c-{sid}"]["ghost"] = True
+    sheets.append(save(row(folk.echo_frames()), "folk/pw-echo.png"))  # Powrót's echo: a wisp, see-through
+    looks["f-pw-echo"] = {"map": "characters/folk/pw-echo.png", "width": 20, "height": 28, "npcs": ["pw-echo"]}
     sheets.append(save(row(folk.chest_frames()), "folk/c-chest.png"))
     looks["c-chest"] = {"map": "characters/folk/c-chest.png", "width": 16, "height": 14}
     looks.update(build_enemies(sheets))

@@ -818,6 +818,66 @@ def stool(seed):
     return c
 
 
+def cradle(seed):
+    """An old wooden cradle on rockers, heaped with dried herbs (the herbwoman's, in Powrót). Seen from above and
+    the front: the rim a light frame, the near side boards, the rockers curling out at the ends."""
+    rng = np.random.default_rng(seed)
+    c = Canvas(16, 13)
+    for x in range(0, 16):  # the rockers, curled up at the ends
+        c.put(x, 12 - (x in (0, 15)), 0.34, "wood")
+    for y in range(7, 12):  # the near side: two boards
+        for x in range(2, 14):
+            c.put(x, y, (0.52 if y < 9 else 0.4) - 0.1 * (x > 11) + 0.12 * (x == 2), "wood")
+    for x in range(2, 14):
+        c.put(x, 9, 0.24, "wood")
+    for y in range(1, 7):  # the inside, seen over the rim
+        for x in range(3, 13):
+            c.put(x, y, 0.16, "wood")
+    for x in range(2, 14):  # the rim: far edge and near edge, the left one worn pale by a hand
+        c.put(x, 1, 0.5, "wood"), c.put(x, 7, 0.74 if x < 6 else 0.6, "wood")
+    for y in range(1, 8):
+        c.put(2, y, 0.72, "wood"), c.put(13, y, 0.42, "wood")
+    for _ in range(22):  # dried bunches heaped inside, a few over the rim
+        x, y = rng.uniform(4, 12), rng.uniform(1.5, 6)
+        name = ("grass", "thatch", "cabbage")[int(rng.integers(3))]
+        c.ellipse(x, y, rng.uniform(0.8, 1.5), rng.uniform(0.7, 1.1), name, rng.uniform(0.36, 0.6), 0.3)
+    c.outline()
+    return c
+
+
+def wall_shelf(seed):
+    """A short board on two pegs, hung on a log wall (the toy stands on it)."""
+    c = Canvas(14, 8)
+    for x in range(1, 13):
+        c.put(x, 5, 0.58, "wood"), c.put(x, 6, 0.28, "wood")
+    for x in (3, 10):
+        c.put(x, 7, 0.3, "wood")
+    c.put(10, 3, 0.5, "bone"), c.put(10, 4, 0.42, "bone"), c.put(11, 4, 0.36, "rust")  # a little pot
+    c.outline()
+    return c
+
+
+def toy_horse(seed):
+    """The little wooden horse the silent man carved (Pamięć I): pale limewood, a dark eye, on the shelf."""
+    c = Canvas(8, 7)
+    body = [
+        "....HH..",
+        "...HHHh.",
+        "HHHHHh..",
+        "HHHHHh..",
+        ".h..h...",
+        ".h..h...",
+    ]
+    for y, row in enumerate(body):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                c.put(x, y, 0.82 if ch == "H" else 0.55, "thatch")
+    c.put(5, 0, 0.2, "wood")  # the eye
+    c.put(0, 1, 0.5, "thatch")  # the tail
+    c.outline()
+    return c
+
+
 def strongbox(seed):
     c = Canvas(16, 12)
     for y in range(2, 12):
@@ -931,5 +991,20 @@ def gate_post(seed):
                 c.put(x, y, 0.6 - 0.3 * (x > 7) - 0.12 * (y % 2), "wood")
     for x in range(3, 11):
         c.put(x, 18, 0.3, "stone"), c.put(x, 30, 0.3, "stone")
+    c.outline()
+    return c
+
+
+def door_shut(seed, w=12, h=16):
+    """A shut church door: dark oak planks, two iron bands and a ring (Powrót: the priest has gone)."""
+    c = Canvas(w, h)
+    for y in range(h):
+        for x in range(w):
+            seam = x % 4 == 0
+            c.put(x, y, (0.16 if seam else 0.3 + 0.05 * ((x * 3 + y) % 5 == 0)) - 0.08 * (x > w - 3), "wood")
+    for y in (3, h - 5):
+        for x in range(w):
+            c.put(x, y, 0.42 if x < w - 2 else 0.25, "stone")
+    c.put(w - 4, h // 2, 0.6, "stone"), c.put(w - 4, h // 2 + 1, 0.3, "stone")
     c.outline()
     return c

@@ -421,6 +421,8 @@ add("jars", B.jars(431)), add("jars-pale", B.jars(432, True)), add("pots", B.pot
 add("bed", B.bed(434)), add("chest", B.chest(435)), add("chest-plain", B.chest(436, False)), add("strongbox", B.strongbox(437))
 add("table", B.table(438, 26, 14, False)), add("long-table", B.table(439, 46, 14, True)), add("shelf", B.shelf(440)), add("stool", B.stool(441))
 add("hive0", B.beehive(442)), add("hay", B.haystack(443))
+if MIST:  # the herbwoman's hut: the empty cradle she keeps herbs in, and the little horse on a shelf by her bed
+    add("cradle", B.cradle(444)), add("wall-shelf", B.wall_shelf(445)), add("toy-horse", B.toy_horse(446)), add("door-shut", B.door_shut(447))
 # Fences and palisade.
 for i in range(5):
     add(f"wattle{i}", B.wattle_ew(16, 450 + i, broken=i == 3))
@@ -521,7 +523,10 @@ for cy, row in enumerate(props[:GH]):
         elif ch == "c":
             put(f"cabbage{(cx + cy) % 3}", x + rng.uniform(-2, 2), y - 2)
         elif ch == "p":
-            put("jars" if inside else f"sprouts{cx % 2}", x, y - 2)
+            if MIST and (cx, cy) == (16, 22):
+                put("cradle", x - 1, cy * T + 10)  # high enough that the front wall doesn't hide it
+            else:
+                put("jars" if inside else f"sprouts{cx % 2}", x, y - 2)
         elif ch == "{":
             put("long-table", x + T, y)
         elif ch in INDOOR:
@@ -566,6 +571,10 @@ if not MIST:
 else:  # what people left where they stood when the words went
     put("stool", 21 * T + 2, 15 * T + 12)
     put("sack1", 16 * T + 4, 12 * T + 10)
+    # on the hut's back wall above the bed's head; the horse goes when pw-q4 picks it up (powrot's prop tile 15,22)
+    put("wall-shelf", 14 * T + 8, 20 * T + 15)
+    put("door-shut", 26 * T + 8, 19 * T + 16, z=19 * T + 1)  # the church: the priest left and locked it
+    put("toy-horse", 14 * T + 10, 20 * T + 12, prop=[15, 22], z=20 * T + 16)
 
 
 # ---- shadows: buildings cast theirs down and to the right; everything else gets a contact shadow
