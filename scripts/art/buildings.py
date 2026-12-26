@@ -818,9 +818,10 @@ def stool(seed):
     return c
 
 
-def cradle(seed):
-    """An old wooden cradle on rockers, heaped with dried herbs (the herbwoman's, in Powrót). Seen from above and
-    the front: the rim a light frame, the near side boards, the rockers curling out at the ends."""
+def cradle(seed, child=False):
+    """An old wooden cradle on rockers, heaped with dried herbs (the herbwoman's, in Powrót), or with the child asleep
+    in it under a blanket (Pamięć II). Seen from above and the front: the rim a light frame, the near side boards, the
+    rockers curling out at the ends."""
     rng = np.random.default_rng(seed)
     c = Canvas(16, 13)
     for x in range(0, 16):  # the rockers, curled up at the ends
@@ -837,6 +838,15 @@ def cradle(seed):
         c.put(x, 1, 0.5, "wood"), c.put(x, 7, 0.74 if x < 6 else 0.6, "wood")
     for y in range(1, 8):
         c.put(2, y, 0.72, "wood"), c.put(13, y, 0.42, "wood")
+    if child:  # a woollen blanket to the chin, a small round head on a linen pillow
+        c.ellipse(6, 3.6, 2.3, 1.8, "bone", 0.7, 0.3)
+        c.ellipse(6, 3.8, 1.5, 1.4, "skin", 0.6, 0.35)
+        c.put(5, 3, 0.3, "wood"), c.put(6, 3, 0.35, "wood")  # hair
+        for y in range(3, 7):
+            for x in range(8, 13):
+                c.put(x, y, 0.5 - 0.06 * (y - 3) + 0.08 * ((x + y) % 3 == 0), "herb")
+        c.outline()
+        return c
     for _ in range(22):  # dried bunches heaped inside, a few over the rim
         x, y = rng.uniform(4, 12), rng.uniform(1.5, 6)
         name = ("grass", "thatch", "cabbage")[int(rng.integers(3))]
@@ -1022,5 +1032,43 @@ def notebook(seed):
                 c.put(x, y, 0.86 - 0.08 * (x > 5), "bone")
     for x, y in ((2, 2), (3, 2), (6, 2), (7, 2), (2, 4), (7, 4)):  # a few faint words
         c.put(x, y, 0.62, "bone")
+    c.outline()
+    return c
+
+
+def salt_wagon(seed):
+    """The salt merchant's covered wagon (Pamięć II), waiting by the inn before dawn: a canvas hood on hoops over a
+    plank bed, two big wheels on the near side, sacks of salt at the tail, the shafts resting on the ground to the
+    left, a lantern hung at the front. 36 × 26, its feet (the wheels' bottom) on the last row."""
+    r = np.random.default_rng(seed)
+    c = Canvas(36, 26)
+    for y in range(12, 19):  # the plank bed, seen a little from above
+        for x in range(6, 33):
+            c.put(x, y, 0.46 - 0.02 * (y - 12) - 0.12 * (x % 6 == 0) + r.uniform(-0.03, 0.03), "wood")
+    for x in range(6, 33):
+        c.put(x, 12, 0.62, "wood"), c.put(x, 18, 0.2, "wood")
+    for y in range(1, 13):  # the hood: off-white canvas, a dome, darker in its folds and on the right
+        half = 13.5 * math.sqrt(max(0.0, 1 - ((12.5 - y) / 12.5) ** 2))
+        for x in range(int(19.5 - half), int(19.5 + half) + 1):
+            fold = 0.1 * ((x - 8) % 7 == 0)
+            c.put(x, y, 0.6 - 0.014 * (x - 6) - fold - 0.06 * (y < 3), "bone")
+    for hx in (9, 16, 23, 30):  # the hoops showing through
+        for y in range(3, 13):
+            c.put(hx, y, 0.4, "bone")
+    for sx, sy in ((30, 15), (33, 16), (31, 17)):  # sacks of salt at the tail
+        c.ellipse(sx, sy, 2.6, 2.2, "bone", 0.66, 0.4)
+    for wx in (12, 27):  # the wheels
+        for a in range(28):
+            t = a / 28 * 2 * math.pi
+            c.put(wx + 5.5 * math.sin(t), 20 + 5.2 * math.cos(t), 0.34, "wood")
+        for k in range(3):
+            t = k / 3 * math.pi
+            c.line(wx - 4.6 * math.cos(t), 20 - 4.4 * math.sin(t), wx + 4.6 * math.cos(t), 20 + 4.4 * math.sin(t), 1, 1, "wood", 0.28)
+        c.ellipse(wx, 20, 1.3, 1.3, "stone", 0.5, 0.3)
+    c.line(6, 17, 0, 23, 1.4, 1.2, "wood", 0.42)  # the shafts, down on the ground (the horse is in the inn's stable)
+    c.line(6, 15, 1, 21, 1.4, 1.2, "wood", 0.36)
+    c.put(5, 7, 0.4, "stone"), c.put(5, 8, 0.4, "stone")  # the lantern on its hook: lit
+    for x, y, v in ((4, 9, 0.9), (5, 9, 0.95), (6, 9, 0.85), (4, 10, 0.8), (5, 10, 0.9), (6, 10, 0.75), (5, 11, 0.5)):
+        c.put(x, y, v, "ember")
     c.outline()
     return c
