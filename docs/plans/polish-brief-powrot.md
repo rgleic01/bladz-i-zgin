@@ -240,6 +240,31 @@ Waking in the hut; Dobrawa at the grave (humming); Wojciech points at himself; t
 One or two campfire talks (Jan; Sroka if forgiven) about the village and what they saw. Then a self-review of the
 whole act, as Area 4's Round 8.
 
+**Built for Round 4 (Claude Code, 2026-12-26):**
+- **Waking.** When `pm2-done` is set the player wakes on `powrot` at **(15, 21)**, inside Dobrawa's hut, still holding
+  `drewniany-konik`; `pw-toy-found` and `pm2-done` are both set. A quest can start right there: give it
+  `"requires": { "flags": ["pm2-done"] }` and `"startsOn": { "map": "powrot", "x": 14, "y": 21, "w": 3, "h": 2 }`.
+  Outside a memory the first step runs at once on waking, so a narration-only `talk` step works as the opening.
+- **Dobrawa at the grave.** A map object `pw-dobrawa` already stands at **(4, 24)**, beside the scraped cross
+  (3, 24), and wears Area 1's herbwoman look. Add the NPC to `content/area4-powrot/npcs.json` with
+  `"visibleWhen": { "flag": "pm2-done" }`, so she isn't there in part 1, and with `"hum": { "track": "hum-lullaby" }`.
+  While she is shown, the lullaby's melody (no words) is heard from where she stands: full beside her, fading out
+  at 8 tiles (`"radius"` changes that). She is mute: give her `narration` (what she does, unvoiced) and no voiced
+  lines, or a `talk` step with narration only. A `voice` is still required (use `old-woman`, as in Area 1).
+- **Wojciech.** `pw-soltys` stands in front of his house at **(10, 11)** (door 9, 10). A `talk` step with
+  `"npc": "pw-soltys"` and only `narration` works (he points at himself). Sroka's lines take
+  `"when": { "flag": "a4-sroka-forgiven" }`, as in Round 2. If he should stand elsewhere for the scene, use `positions`.
+- **The road out.** The main road ends in the west at **(2, 15–16)**: an exit to the mountains (`gory`, Area 5)
+  is there, **locked until `pw-act-done`** ("Tędy jeszcze nie przejdziesz."), then open but unbuilt ("Za mgłą droga
+  się urywa…", from world.json). For the last scene use a `talk` step with `"at": { "map": "powrot", "x": 5, "y": 15,
+  "w": 1, "h": 2 }` (on the road, clear of the kapliczka at (3, 14)), and set `pw-act-done` in that quest's
+  `onComplete.setFlags`.
+- **Campfire talks.** These are content only (`content/campfire.json`). Give them `"when": { "flag": "pm2-done" }`
+  (or `pw-act-done`). They are offered at any kapliczka, including Powrót's (3, 14), and no memory plays there now.
+  Each companion's unplayed talks come in file order, one per rest, with `gapMinutes` between them. Jan's talks keep
+  the note / `spoken` pair for `a2-jan-voice`. Sroka's are offered only while she is in the party.
+- **Not built yet:** enemies in the mist (upiory). Don't place any; Claude Code adds them after this round.
+
 ### Places (the `powrot` map copies the Area 1 village; x, y in tiles, top-left is 0, 0)
 | Place | Tile | Notes |
 |---|---|---|
