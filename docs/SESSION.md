@@ -284,6 +284,15 @@ Code to build, in order (each before the round that needs it):
       wall, playerRadius 136: new optional MapLook field), sound.json powrot: ambience powrot-amb only. Weak: flat
       middle distance, creature placeholders, rime a bit like static. After the yes: the pw- villagers (Round 2), upiory.
       Before Round 3: generalised memories, pamiec2, Dobrawa's walk sheet.
+- [x] Powrót Round 2 merged (PR #21, 2026-12-26): pw-q1–q4 (gate → toy, sets pw-toy-found), 7 mute villagers + pw-echo
+      + pw-jan label, 7 places, items klucz-od-izby and drewniany-konik. Wired: villagers on powrot.tmj (Area 1 spots;
+      Wojciech 10,11, Wit 28,18), pw-echo 4,21 (key step only), church door shut (solid prop 26,19; key reached from
+      26,18). Painted: Area 1 figures reused (Zbyszko without spear), echo wisp (folk.echo_frames), cradle of herbs at
+      16,22, wall shelf + horse over the bed (horse goes after pickup: scenery marker tile 15,22, not the wall, which
+      would lose its collision), shut church door. Code: echo wisp at `at` spots of current all-muffled steps
+      (engine echoSpotsOn), mute treasurer's narration before the bank. 33 lines voiced (2,526): echoes ≤ −49 dB
+      above 4.5 kHz, Jan/Sroka ≥ −47.5; one bad take of pw-q2-04 re-rendered („Przy studni” heard as „Przez 100 dni”).
+      Next: play part 1 twice in the browser (with/without Jan's voice + Sroka), then Pamięć II code + map pamiec2.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
