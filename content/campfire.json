@@ -11,7 +11,8 @@
     "Not used: „Szukają ciebie.”, the player's name, Racibor, the pact, anything from Area 3.",
     "Sroka's six campfire talks (Area 3 round 7), kind listen, voice woman, fast and slangy but correct Polish: how she was caught (1); her street name and why she keeps her real one (2); her brother in the castle mines (3, matches the jailer's letter); at trust 2+ she half-admits writing paid, untrue letters (4); any seal can be faked, she has harmed 'almost nobody' (5); a stone in the shoe, no confession (6, trust 4+). Never says she forged the player's letter. Answer language: 1–3 Polish, 4–6 English.",
     "Jan's talks 7–9 (after a3-kasia-arrived): Kasia's cold hands and her name written on her palm (in the spoken version he says it aloud); she's right to be angry, and the one thing the mist didn't take; her 'go, but come back' and his first promise since the forest. Notes 40–90 words; spoken versions halting, voice man.",
-    "Area 4 round 7: Sroka's talks 7–9 (only if a4-sroka-forgiven): her brother's name and age, how you write a mother's voice, the archive in the castle. Jan's talks 10–11: the sea and a word that is new rather than recovered (after a4-contract-read); what he'll tell Kasia (after a4-smetek-defeated). Answer language: sroka-07 and jan-10 Polish, sroka-08, sroka-09 and jan-11 English. Fast lines are marked pace fast (Area 4's pace applies outside area folders)."
+    "Area 4 round 7: Sroka's talks 7–9 (only if a4-sroka-forgiven): her brother's name and age, how you write a mother's voice, the archive in the castle. Jan's talks 10–11: the sea and a word that is new rather than recovered (after a4-contract-read); what he'll tell Kasia (after a4-smetek-defeated). Answer language: sroka-07 and jan-10 Polish, sroka-08, sroka-09 and jan-11 English. Fast lines are marked pace fast (Area 4's pace applies outside area folders).",
+    "Powrót round 4 (both after pw-act-done, so at the kapliczka by the road west): jan-12, the cat stays with the herbwoman, who watched the player go and not him; sroka-10, one finger against her whole night of words (she sees herself in the sołtys). Both questions in Polish. No fast lines."
   ],
   "_spec": {
     "what": "Campfire talks (WORLD_PLAN §4.3, docs/plans/party-battles.md). When the player rests at a kapliczka with a companion in the party, that companion may share something: a short voiced story (kind \"listen\": 2–4 lines) or, for Jan, who is mute, a short birch-bark note (kind \"note\": a mini reading). Then one comprehension question. Understanding it raises the companion's trust by 1 (companions.json `trust` says what that unlocks); missing it costs nothing, and the same talk comes back at a later rest.",
@@ -939,6 +940,48 @@
       "_note": "No names beyond Wojciech, and nothing about what the boxes hold."
     },
     {
+      "id": "sroka-10",
+      "companion": "sroka",
+      "kind": "listen",
+      "when": {
+        "flag": "pw-act-done"
+      },
+      "lines": [
+        {
+          "id": "sroka-10-l1",
+          "voice": "sroka",
+          "text": "Widziałeś go? Jeden palec i po wszystkim. Ja na to samo potrzebowałam całej nocy i mnóstwa słów.",
+          "en": "Did you see him? One finger, and that was that. For the same thing I needed a whole night and a heap of words."
+        },
+        {
+          "id": "sroka-10-l2",
+          "voice": "sroka",
+          "text": "Miałam go nienawidzić. Nawet się na to cieszyłam. A teraz mi go żal i jestem o to zła.",
+          "en": "I was supposed to hate him. I was even looking forward to it. And now I feel sorry for him, and I'm angry about it."
+        },
+        {
+          "id": "sroka-10-l3",
+          "voice": "sroka",
+          "text": "Gdybyś mnie wtedy przegonił, też bym tak skończyła. Pod jakąś ścianą, z czapką w ręku, po dwudziestu pięciu latach.",
+          "en": "If you'd chased me off back then, I'd have ended up like that too. Against some wall, cap in hand, twenty-five years on."
+        }
+      ],
+      "question": {
+        "id": "sroka-10-q",
+        "lang": "pl",
+        "prompt": "Dlaczego Sroka nie potrafi nienawidzić sołtysa?",
+        "answers": [
+          "Bo widzi w nim samą siebie.",
+          "Bo jest od niego młodsza.",
+          "Bo on też stracił brata.",
+          "Bo to ona napisała tamtą listę."
+        ],
+        "explanation": "„Gdybyś mnie wtedy przegonił, też bym tak skończyła”: past condition, unreal. She did something as bad for money, and said so in time (a4-q10)."
+      },
+      "reviewed": false,
+      "_note": "Only while she is in the party, so only if she was forgiven. „Ja na to samo”: her confession on the beach. „Przegonił” = sent away (the other choice in a4-q10)."
+    },
+    {
       "id": "jan-07",
       "companion": "jan",
       "kind": "note",
@@ -1379,6 +1422,103 @@
         }
       },
       "_note": "She walked after him through the marshes for three days (jan-08)."
+    },
+    {
+      "id": "jan-12",
+      "companion": "jan",
+      "kind": "note",
+      "when": {
+        "flag": "pw-act-done"
+      },
+      "note": {
+        "title": "Kot",
+        "level": "B2",
+        "text": "Kota zostawiłem zielarce. Kasia najpierw na mnie nakrzyczy, a potem zapyta, czy jadł. Zawsze myślałem, że pamięta się głową. Ten kot nie zna ani jednego imienia, a poznał mnie od razu, po krokach albo po butach. Może zielarka pamięta teraz tak samo. Kiedy odchodziliśmy od krzyża, przestała nucić i patrzyła za tobą, dopóki nie zniknąłeś za płotem. Ja szedłem obok. Za mną nie patrzyła.",
+        "en": "I left the cat with the herbwoman. First Kasia will shout at me, and then she'll ask if he's been fed. I always thought that people remember with their heads. That cat doesn't know a single name, and he knew me at once, by my steps or by my boots. Maybe the herbwoman remembers in the same way now. When we walked away from the cross, she stopped humming and watched you go until you disappeared behind the fence. I was walking next to you. She didn't watch me.",
+        "glossary": [
+          {
+            "form": "nakrzyczy",
+            "base": "krzyczeć / nakrzyczeć (na kogoś)",
+            "english": "to shout at"
+          },
+          {
+            "form": "pamięta się głową",
+            "base": "pamiętać (bezosobowo)",
+            "english": "one remembers with the head"
+          },
+          {
+            "form": "po krokach",
+            "base": "krok; poznać po (czymś)",
+            "english": "by my steps"
+          },
+          {
+            "form": "przestała",
+            "base": "przestawać / przestać",
+            "english": "to stop"
+          },
+          {
+            "form": "patrzyła za tobą",
+            "base": "patrzeć za kimś",
+            "english": "to watch someone go"
+          },
+          {
+            "form": "dopóki nie",
+            "base": "dopóki nie",
+            "english": "until"
+          }
+        ]
+      },
+      "question": {
+        "id": "jan-12-q",
+        "lang": "pl",
+        "prompt": "Dlaczego Jan pisze o kocie i o zielarce razem?",
+        "answers": [
+          "Bo oboje mogą kogoś poznać, nie znając jego imienia.",
+          "Bo oboje bardzo długo czekali na niego we wsi.",
+          "Bo oboje przestali się bać, kiedy przyszła mgła.",
+          "Bo oboje chcieli odejść ze wsi razem z wami."
+        ],
+        "explanation": "The cat „nie zna ani jednego imienia, a poznał mnie od razu”, and „może zielarka pamięta teraz tak samo”. She watched one of you go, and it wasn't Jan."
+      },
+      "reviewed": false,
+      "spoken": {
+        "when": {
+          "flag": "a2-jan-voice"
+        },
+        "lines": [
+          {
+            "id": "jan-12-s1",
+            "voice": "man",
+            "text": "Kot… został u zielarki. Kasia nakrzyczy. A potem zapyta… czy jadł.",
+            "en": "The cat… stayed with the herbwoman. Kasia will shout. And then she'll ask… if he's been fed."
+          },
+          {
+            "id": "jan-12-s2",
+            "voice": "man",
+            "text": "On nie zna… żadnych imion. A mnie poznał. Po krokach.",
+            "en": "He doesn't know… any names. But he knew me. By my steps."
+          },
+          {
+            "id": "jan-12-s3",
+            "voice": "man",
+            "text": "Ona patrzyła za tobą. Długo. Za mną… nie.",
+            "en": "She watched you go. For a long time. Not… me."
+          }
+        ],
+        "question": {
+          "id": "jan-12-sq",
+          "lang": "pl",
+          "prompt": "Co Jan zauważył przy grobie?",
+          "answers": [
+            "Że zielarka patrzyła tylko za tobą.",
+            "Że zielarka bała się jego kota.",
+            "Że zielarka wreszcie go poznała.",
+            "Że zielarka nie chciała was puścić."
+          ],
+          "explanation": "„Ona patrzyła za tobą. Długo. Za mną… nie.” Patrzeć za kimś = to watch someone go."
+        }
+      },
+      "_note": "After pw-q5: the cat stays at the grave. A hint for mystery B, in Jan’s way: he only says what he saw. „Oboje” about a cat and a woman is playful but correct."
     }
   ]
 }
