@@ -1,0 +1,929 @@
+{
+  "_notes": [
+    "Pamięć II: playing as Dobrawa (Powrót Round 3; brief docs/plans/polish-brief-powrot.md). Map pamiec2. Eight steps in three quests: the cradle (16,22) → the neighbour at the well (21,15) → Hanka in the church (27,21), then her directions → the salt wagon (33,13), the merchant → Wojtek (10,8) → her husband at the forge (7,17) → the wagon again. XP only.",
+    "Everything said to the player and by her is feminine (napisałaś, miała, śpiewała). The narration speaks to her as „ty”; the merchant says „pan / pani”, the villagers „ty”.",
+    "Never said: the child's name, whose child he is to the player, what the elders sold. „mały”, „on” and „dziecko” only. She is never called his mother.",
+    "Focus: the conditional (gdybyście mieli… bym wiedział; gdybym śpiewała…, śpiewałabyś; nawet gdyby…; gdybym zapytał, musiałbym), collective numerals, feminine past forms, softened requests (niech pan obieca, czy zabrałby pan)."
+  ],
+  "quests": [
+    {
+      "id": "pm2-q1",
+      "title": "Nas jest troje",
+      "titleEn": "There are three of us",
+      "giver": "pm2-kobieta",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "The hut, 25 years ago, at night. The player is the woman of Pamięć I. The child sleeps in a cradle he has outgrown; bending down to say good night by name, she can't find the name until she hums. At the well the neighbour who once asked about the toy horse no longer knows there is a child: he thinks she's counting the cat. He is the first to call her by name, Dobrawa. In the church Hanka, the midwife, ties knots to remember the child and tells her about a salt merchant going west before dawn, and how to find his wagon.",
+      "requires": {
+        "quests": [],
+        "flags": []
+      },
+      "startsOn": {
+        "map": "pamiec2",
+        "x": 14,
+        "y": 21,
+        "w": 3,
+        "h": 2
+      },
+      "steps": [
+        {
+          "id": "cradle",
+          "kind": "talk",
+          "npc": "pm2-kobieta",
+          "at": {
+            "map": "pamiec2",
+            "x": 16,
+            "y": 22
+          },
+          "lines": [
+            {
+              "id": "pm2-q1-01",
+              "voice": "woman",
+              "text": "Śpisz już? Oddychasz tak cicho, że musiałam sprawdzić.",
+              "en": "Are you asleep already? You're breathing so quietly that I had to check.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-02",
+              "voice": "woman",
+              "text": "Dobranoc, mój… Zaraz. Zaraz, przecież wiem.",
+              "en": "Good night, my… Wait. Wait, I do know it.",
+              "_note": "His name goes. She breaks off where the lullaby does.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-03",
+              "voice": "woman",
+              "text": "Jest. Jeszcze je mam. Tylko nie wolno mi przestać nucić.",
+              "en": "There it is. I still have it. I just mustn't stop humming.",
+              "_note": "„je” = imię, never said.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Kołyska jest już dla niego za krótka i bose stopy wystają mu poza brzeg. Rano napisałaś jego imię węglem na ścianie, żeby mieć je zawsze przed oczami. Kreski zostały, ale nie składają się już w żadne słowo. Teraz pomaga ci tylko melodia: kiedy nucisz, imię przychodzi za nią jak pies za człowiekiem. Wiadra są puste, a noc będzie długa. Bierzesz oba i wychodzisz do studni.",
+          "narrationEn": "The cradle is too short for him by now, and his bare feet stick out over the edge. This morning you wrote his name on the wall in charcoal, so that you would always have it in front of you. The strokes are still there, but they no longer add up to any word. Only the tune helps you now: when you hum, the name comes after it, like a dog after its master. The buckets are empty, and it will be a long night. You take them both and go out to the well.",
+          "glossary": [
+            {
+              "form": "Oddychasz",
+              "base": "oddychać",
+              "english": "to breathe"
+            },
+            {
+              "form": "sprawdzić",
+              "base": "sprawdzać / sprawdzić",
+              "english": "to check"
+            },
+            {
+              "form": "Zaraz",
+              "base": "zaraz",
+              "english": "just a moment, wait"
+            },
+            {
+              "form": "nie wolno mi",
+              "base": "nie wolno (komuś)",
+              "english": "I must not, am not allowed to"
+            },
+            {
+              "form": "nucić",
+              "base": "nucić",
+              "english": "to hum"
+            },
+            {
+              "form": "Kołyska",
+              "base": "kołyska",
+              "english": "cradle"
+            },
+            {
+              "form": "bose",
+              "base": "bosy",
+              "english": "bare, barefoot"
+            },
+            {
+              "form": "wystają",
+              "base": "wystawać",
+              "english": "to stick out"
+            },
+            {
+              "form": "węglem",
+              "base": "węgiel",
+              "english": "coal, charcoal"
+            },
+            {
+              "form": "Kreski",
+              "base": "kreska",
+              "english": "line, stroke"
+            },
+            {
+              "form": "składają się",
+              "base": "składać się (w coś)",
+              "english": "to add up (to), come together"
+            }
+          ],
+          "_note": "The first feminine past form said to the player („napisałaś”). The cradle too short for him: he runs about in Pamięć I, and the hut has one cradle."
+        },
+        {
+          "id": "well",
+          "kind": "listen",
+          "npc": "pm2-sasiad",
+          "lines": [
+            {
+              "id": "pm2-q1-04",
+              "voice": "man-deep",
+              "text": "Dobrawo? Tak późno po wodę? I po co wam dwa wiadra, skoro jest was dwoje?",
+              "en": "Dobrawa? Fetching water so late? And what do you need two buckets for, when there are only two of you?",
+              "_note": "The first time anyone calls the woman of both memories by name.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-05",
+              "voice": "woman",
+              "text": "Nas jest troje.",
+              "en": "There are three of us.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-06",
+              "voice": "man-deep",
+              "text": "Troje? … A, liczysz kota. Racja, mój też pije za dwóch.",
+              "en": "Three? … Ah, you're counting the cat. True enough, mine drinks for two as well.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-07",
+              "voice": "woman",
+              "text": "A konik, którego struga mój mąż? Sam pytałeś, czy to dla małego.",
+              "en": "And the little horse my husband is carving? You asked him yourself whether it was for the little one.",
+              "_note": "He did, in Pamięć I (pm1-q2-07).",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-08",
+              "voice": "man-deep",
+              "text": "Ja pytałem? Gdybyście mieli dziecko, przecież bym o tym wiedział. Mieszkam za płotem.",
+              "en": "I asked that? If you had a child, I'd surely know about it. I live just over the fence.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-09",
+              "voice": "man-deep",
+              "text": "Aha, byłbym zapomniał: Hanka o ciebie pytała. Czeka w kościele.",
+              "en": "Oh, I nearly forgot: Hanka was asking for you. She's waiting in the church.",
+              "_note": "„byłbym zapomniał” = o mało nie zapomniałem: the past conditional, still alive in this phrase. Sends the player on.",
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pm2-q1-qa",
+              "lang": "pl",
+              "prompt": "Jak sąsiad tłumaczy sobie słowo „troje”?",
+              "answers": [
+                "Dobrawa dolicza kota.",
+                "Dobrawa spodziewa się dziecka.",
+                "Dobrawa ma w domu gościa.",
+                "Dobrawa pomyliła się ze zmęczenia."
+              ],
+              "explanation": "„A, liczysz kota.” He finds an explanation that doesn't need a child, and it doesn't even worry him.",
+              "keyPhrase": "liczysz kota"
+            },
+            {
+              "id": "pm2-q1-qb",
+              "lang": "pl",
+              "prompt": "Dlaczego sąsiad jest taki pewny siebie?",
+              "answers": [
+                "Mieszka tak blisko, że musiałby znać dziecko.",
+                "Dobrawa sama mówiła mu, że nie ma dzieci.",
+                "Wie, że konik jest zrobiony na sprzedaż.",
+                "Nigdy nie słyszał w nocy płaczu."
+              ],
+              "explanation": "„Gdybyście mieli dziecko, przecież bym o tym wiedział. Mieszkam za płotem”: the conditional says there is no child. He once asked whether the horse was for the little one, and doesn't remember.",
+              "keyPhrase": "przecież bym o tym wiedział"
+            }
+          ],
+          "pass": 1,
+          "glossary": [
+            {
+              "form": "wiadra",
+              "base": "wiadro",
+              "english": "bucket"
+            },
+            {
+              "form": "skoro",
+              "base": "skoro",
+              "english": "since, when (reason)"
+            },
+            {
+              "form": "was dwoje",
+              "base": "dwoje",
+              "english": "two (people, mixed)"
+            },
+            {
+              "form": "troje",
+              "base": "troje",
+              "english": "three (people, mixed)"
+            },
+            {
+              "form": "Racja",
+              "base": "racja",
+              "english": "true, you are right"
+            },
+            {
+              "form": "pije za dwóch",
+              "base": "robić coś za dwóch",
+              "english": "to do something for two, as much as two"
+            },
+            {
+              "form": "konik",
+              "base": "konik",
+              "english": "little horse"
+            },
+            {
+              "form": "struga",
+              "base": "strugać",
+              "english": "to whittle, carve"
+            },
+            {
+              "form": "za płotem",
+              "base": "płot",
+              "english": "fence"
+            },
+            {
+              "form": "byłbym zapomniał",
+              "base": "byłbym + forma przeszła",
+              "english": "I nearly forgot"
+            }
+          ],
+          "_note": "The neighbour of Pamięć I (voice man-deep) and not a „sąsiadka”, as the brief suggests: he knew about the child then. Collective numerals dwoje / troje."
+        },
+        {
+          "id": "church",
+          "kind": "talk",
+          "npc": "pm2-hanka",
+          "lines": [
+            {
+              "id": "pm2-q1-10",
+              "voice": "old-woman",
+              "text": "Zamknij drzwi i mów szeptem. Ksiądz też dzisiaj nie śpi.",
+              "en": "Shut the door and whisper. The priest isn't sleeping tonight either.",
+              "_note": "A hint only: he knows.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-11",
+              "voice": "old-woman",
+              "text": "Widzisz ten węzeł na mojej chustce? Zawiązałam go, żeby pamiętać, że on jest na świecie. Dziś rano długo nie wiedziałam, po co mi ten węzeł.",
+              "en": "Do you see this knot in my kerchief? I tied it to remember that he's in the world. This morning, for a long time, I didn't know what the knot was for.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-12",
+              "voice": "woman",
+              "text": "A gdybym śpiewała mu co noc? Gdybym nigdy nie przestawała?",
+              "en": "And if I sang to him every night? If I never stopped?",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-13",
+              "voice": "old-woman",
+              "text": "To za rok śpiewałabyś pustej kołysce i nie wiedziałabyś, za kim płaczesz.",
+              "en": "Then a year from now you'd be singing to an empty cradle, and you wouldn't know who you were crying for.",
+              "_note": "The cradle full of herbs in Powrót.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-14",
+              "voice": "old-woman",
+              "text": "Posłuchaj. Przyjechał kupiec z solą. Przed świtem rusza na zachód, tam, gdzie nikt nie mówi po naszemu. Mgła idzie za słowami, więc tam za nim nie pójdzie.",
+              "en": "Listen. A merchant has come with salt. Before dawn he sets off west, to where nobody speaks our language. The mist follows words, so it won't follow him there.",
+              "reviewed": false
+            }
+          ],
+          "glossary": [
+            {
+              "form": "szeptem",
+              "base": "szept",
+              "english": "in a whisper"
+            },
+            {
+              "form": "węzeł",
+              "base": "węzeł",
+              "english": "knot"
+            },
+            {
+              "form": "chustce",
+              "base": "chustka",
+              "english": "kerchief"
+            },
+            {
+              "form": "Zawiązałam",
+              "base": "zawiązywać / zawiązać",
+              "english": "to tie"
+            },
+            {
+              "form": "przestawała",
+              "base": "przestawać / przestać",
+              "english": "to stop"
+            },
+            {
+              "form": "kołysce",
+              "base": "kołyska",
+              "english": "cradle"
+            },
+            {
+              "form": "Przed świtem",
+              "base": "świt",
+              "english": "before dawn"
+            },
+            {
+              "form": "rusza",
+              "base": "ruszać / ruszyć",
+              "english": "to set off"
+            },
+            {
+              "form": "po naszemu",
+              "base": "po naszemu",
+              "english": "in our language, our way"
+            }
+          ],
+          "_note": "Hanka is the midwife of Pamięć I and of the trial in Area 3 (voice old-woman both times, so also here, although the brief calls her young)."
+        },
+        {
+          "id": "wagon",
+          "kind": "directions",
+          "npc": "pm2-hanka",
+          "lines": [
+            {
+              "id": "pm2-q1-15",
+              "voice": "old-woman",
+              "text": "Idź teraz, zanim się rozmyślisz.",
+              "en": "Go now, before you change your mind.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q1-16",
+              "voice": "old-woman",
+              "text": "Wyjdź z kościoła i idź prosto, aż dojdziesz do drogi. Skręć w prawo, w stronę bramy, ale przez nią nie przechodź. Wóz stoi po lewej, pod samą palisadą.",
+              "en": "Go out of the church and walk straight on until you come to the road. Turn right, towards the gate, but don't go through it. The wagon is on the left, right by the palisade.",
+              "reviewed": false
+            }
+          ],
+          "target": {
+            "map": "pamiec2",
+            "x": 33,
+            "y": 13,
+            "w": 2,
+            "h": 1,
+            "interact": true,
+            "description": "The salt wagon (33–34,13), solid: reached from (32,13), (33,12) or (33,14). Not marked in the world. The merchant is not there yet: he steps out once this quest is done (visibleWhen)."
+          },
+          "wrongTargets": [
+            {
+              "map": "pamiec2",
+              "x": 36,
+              "y": 15,
+              "w": 2,
+              "h": 2,
+              "trigger": "enter",
+              "feedback": "That's the gate itself. Hanka told you not to go through it. Replay her directions?"
+            },
+            {
+              "map": "pamiec2",
+              "x": 16,
+              "y": 15,
+              "w": 2,
+              "h": 2,
+              "trigger": "enter",
+              "feedback": "You turned left at the road. Was it left or right? Replay her directions?"
+            },
+            {
+              "map": "pamiec2",
+              "x": 34,
+              "y": 18,
+              "w": 3,
+              "h": 1,
+              "trigger": "enter",
+              "feedback": "This is the right-hand side of the road. Which side did she say the wagon was on? Replay her directions?"
+            }
+          ],
+          "glossary": [
+            {
+              "form": "się rozmyślisz",
+              "base": "rozmyślać się / rozmyślić się",
+              "english": "to change one’s mind"
+            },
+            {
+              "form": "Skręć",
+              "base": "skręcać / skręcić",
+              "english": "to turn"
+            },
+            {
+              "form": "nie przechodź",
+              "base": "przechodzić / przejść",
+              "english": "to go through"
+            },
+            {
+              "form": "pod samą palisadą",
+              "base": "palisada",
+              "english": "right by the palisade"
+            }
+          ],
+          "_note": "A step of its own, so that the walk-on wrong places only count once she has spoken, and so that a replay repeats only the directions."
+        }
+      ],
+      "rewards": {
+        "xp": 90
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "pm2-q2"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "pm2-q2",
+      "title": "Miejsce na wozie",
+      "titleEn": "A place on the wagon",
+      "giver": "pm2-kupiec",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "The merchant steps out from behind his wagon. He is a plain man who asks where, not why. She asks him to take somebody small, and to promise that the child will never come back, even if she calls him home herself. When he asks for the name, she can't say it. He wants silver in advance. Wojtek has it: a purse he was given the night the bells fell silent and never opened. He can't look at her, and says they all took her for a widow.",
+      "requires": {
+        "quests": [
+          "pm2-q1"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "bargain",
+          "kind": "listen",
+          "npc": "pm2-kupiec",
+          "lines": [
+            {
+              "id": "pm2-q2-01",
+              "voice": "man-gruff",
+              "text": "Kto tam? Soli w nocy nie sprzedaję.",
+              "en": "Who's there? I don't sell salt at night.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-02",
+              "voice": "woman",
+              "text": "Jedzie pan na zachód. Czy zabrałby pan kogoś małego?",
+              "en": "You're going west. Would you take somebody small?",
+              "_note": "The masculine conditional is addressed to him.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-03",
+              "voice": "man-gruff",
+              "text": "Dziecko to nie sól, dziecko trzeba karmić. Ale miejsce się znajdzie. Płaci się z góry, srebrem.",
+              "en": "A child isn't salt, a child has to be fed. But there'll be room. You pay in advance, in silver.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-04",
+              "voice": "woman",
+              "text": "Zapłacę przed świtem. U Wojtka jeszcze się świeci, a on jest mi to winien.",
+              "en": "I'll pay before dawn. There's still a light at Wojtek's, and he owes me that.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-05",
+              "voice": "woman",
+              "text": "Tylko niech pan obieca, że on tu nigdy nie wróci. Nawet gdyby ktoś wołał go do domu. Nawet gdybym to była ja.",
+              "en": "Only promise me that he'll never come back here. Even if somebody calls him home. Even if it's me.",
+              "_note": "The false letter („Wróć do domu, zanim…”) in reverse. Nobody mentions a letter.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-06",
+              "voice": "man-gruff",
+              "text": "Zwykle ludzie proszą mnie, żebym coś przywiózł. Dobrze, daję słowo. A jak on ma na imię?",
+              "en": "Usually people ask me to bring something. All right, you have my word. And what's his name?",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-07",
+              "voice": "woman",
+              "text": "On ma na imię… On się nazywa…",
+              "en": "His name is… He's called…",
+              "_note": "She can't say it. Never completed.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-08",
+              "voice": "man-gruff",
+              "text": "Nie szkodzi. Droga jest długa, coś mu znajdę.",
+              "en": "Never mind. It's a long road, I'll find him something.",
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pm2-q2-qa",
+              "lang": "pl",
+              "prompt": "O co Dobrawa prosi kupca?",
+              "answers": [
+                "Żeby dziecko nigdy nie wróciło, nawet na jej prośbę.",
+                "Żeby dziecko wróciło, kiedy zniknie mgła.",
+                "Żeby przysłał jej wiadomość z zachodu.",
+                "Żeby nikomu nie mówił, dokąd jedzie."
+              ],
+              "explanation": "„Nawet gdyby ktoś wołał go do domu. Nawet gdybym to była ja”: nawet gdyby + past form = even if. She doesn't trust what she may want one day.",
+              "keyPhrase": "Nawet gdybym to była ja"
+            },
+            {
+              "id": "pm2-q2-qb",
+              "lang": "pl",
+              "prompt": "Dlaczego kupiec sam musi znaleźć dziecku imię?",
+              "answers": [
+                "Dobrawa nie potrafi go wymówić.",
+                "Dobrawa boi się mu je zdradzić.",
+                "Dziecko nie dostało jeszcze imienia.",
+                "Na zachodzie to imię brzmi śmiesznie."
+              ],
+              "explanation": "She starts twice, „On ma na imię… On się nazywa…”, and breaks off both times. He takes it calmly: „Nie szkodzi… coś mu znajdę.”",
+              "keyPhrase": "On się nazywa"
+            }
+          ],
+          "pass": 1,
+          "glossary": [
+            {
+              "form": "zabrałby pan",
+              "base": "zabierać / zabrać",
+              "english": "would you take"
+            },
+            {
+              "form": "karmić",
+              "base": "karmić",
+              "english": "to feed"
+            },
+            {
+              "form": "z góry",
+              "base": "płacić z góry",
+              "english": "to pay in advance"
+            },
+            {
+              "form": "się świeci",
+              "base": "świecić się",
+              "english": "a light is on"
+            },
+            {
+              "form": "jest mi to winien",
+              "base": "być komuś coś winnym",
+              "english": "to owe somebody something"
+            },
+            {
+              "form": "obieca",
+              "base": "obiecywać / obiecać",
+              "english": "to promise"
+            },
+            {
+              "form": "Nawet gdyby",
+              "base": "nawet gdyby",
+              "english": "even if"
+            },
+            {
+              "form": "daję słowo",
+              "base": "dać słowo",
+              "english": "to give one’s word"
+            },
+            {
+              "form": "Nie szkodzi",
+              "base": "nie szkodzi",
+              "english": "never mind"
+            }
+          ],
+          "_note": "He speaks correct but plain, short Polish: a man from elsewhere, no accent written in."
+        },
+        {
+          "id": "silver",
+          "kind": "listen",
+          "npc": "pm2-wojtek",
+          "lines": [
+            {
+              "id": "pm2-q2-09",
+              "voice": "man",
+              "text": "Dobrawo. Późno już. Siadaj. Albo nie, lepiej nie siadaj.",
+              "en": "Dobrawa. It's late. Sit down. Or no, better not.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-10",
+              "voice": "woman",
+              "text": "Popatrz na mnie, Wojtku. Choć raz.",
+              "en": "Look at me, Wojtek. Just once.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-11",
+              "voice": "man",
+              "text": "Dym mi leci w oczy. Ile ci potrzeba?",
+              "en": "The smoke is getting in my eyes. How much do you need?",
+              "_note": "He knows what she has come for before she says it.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-12",
+              "voice": "woman",
+              "text": "Nie zapytasz, na co?",
+              "en": "Aren't you going to ask what for?",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-13",
+              "voice": "man",
+              "text": "Gdybym zapytał, musiałbym wiedzieć. Weź cały mieszek. Każdy z nas dostał taki tamtej nocy, kiedy ucichły dzwony. Swojego nawet nie otworzyłem.",
+              "en": "If I asked, I'd have to know. Take the whole purse. Each of us got one the night the bells fell silent. I never even opened mine.",
+              "_note": "„mieszek” on purpose (WORLD_PLAN 2.2: the purse the elders were paid with, and the double meaning kept for Area 6). If it gives too much away, „sakiewka” fits: Weź całą sakiewkę. Każdy z nas dostał taką…",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-14",
+              "voice": "man",
+              "text": "Twojego męża nie było wtedy od jesieni. Wszyscy mówili, że jesteś wdową i że nikt się o was nie upomni.",
+              "en": "Your husband had been gone since the autumn. Everyone said you were a widow and that nobody would speak up for you.",
+              "_note": "Explains the ledger's „imię dziecka wdowy” (Area 3): her husband was thought dead when the bargain was made in spring. Then he came back and went to the castle.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q2-15",
+              "voice": "woman",
+              "text": "On się upomniał. Od tamtej pory siedzi w kuźni, struga i milczy.",
+              "en": "He did. Since then he has sat at the forge, carving, and hasn't said a word.",
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pm2-q2-qc",
+              "lang": "pl",
+              "prompt": "Dlaczego Wojtek nie pyta, na co jest srebro?",
+              "answers": [
+                "Woli udawać, że niczego nie wie.",
+                "Boi się, że nie odzyska pieniędzy.",
+                "Uważa, że to sprawa jej męża.",
+                "Dobrawa już wcześniej mu powiedziała."
+              ],
+              "explanation": "„Gdybym zapytał, musiałbym wiedzieć.” He offers the money before she has asked for it, and can't look at her: he knows.",
+              "keyPhrase": "Gdybym zapytał, musiałbym wiedzieć"
+            },
+            {
+              "id": "pm2-q2-qd",
+              "lang": "pl",
+              "prompt": "Na co liczyli ci, którzy dostali srebro?",
+              "answers": [
+                "Że nikt nie stanie w obronie Dobrawy.",
+                "Że mąż Dobrawy też przyjmie mieszek.",
+                "Że Dobrawa sama wyjedzie ze wsi.",
+                "Że Dobrawa im za to podziękuje."
+              ],
+              "explanation": "„Mówili, że jesteś wdową i że nikt się o was nie upomni”: upomnieć się o kogoś = to speak up for somebody. That's why they weren't afraid. They were wrong: he came back.",
+              "keyPhrase": "nikt się o was nie upomni"
+            }
+          ],
+          "pass": 1,
+          "glossary": [
+            {
+              "form": "Choć raz",
+              "base": "choć raz",
+              "english": "just once, for once"
+            },
+            {
+              "form": "Dym",
+              "base": "dym",
+              "english": "smoke"
+            },
+            {
+              "form": "mieszek",
+              "base": "mieszek",
+              "english": "small purse, pouch"
+            },
+            {
+              "form": "ucichły",
+              "base": "cichnąć / ucichnąć",
+              "english": "to fall silent"
+            },
+            {
+              "form": "od jesieni",
+              "base": "jesień",
+              "english": "since the autumn"
+            },
+            {
+              "form": "wdową",
+              "base": "wdowa",
+              "english": "widow"
+            },
+            {
+              "form": "nie upomni",
+              "base": "upominać się / upomnieć się o kogoś",
+              "english": "to speak up for somebody, claim"
+            }
+          ],
+          "_note": "Hints for mystery C, not a confession: „każdy z nas”, the silver, the widow. He never says what the silver was for."
+        }
+      ],
+      "rewards": {
+        "xp": 90
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "pm2-q3"
+        ]
+      },
+      "reviewed": false
+    },
+    {
+      "id": "pm2-q3",
+      "title": "Zanim zacznie świtać",
+      "titleEn": "Before it starts to get light",
+      "giver": "pm2-maz",
+      "taskType": "dialogue",
+      "skill": "listening",
+      "level": "B2",
+      "summary": "At the forge her husband cuts the last letter into the toy horse and closes her fingers round it: it is for her, so that she keeps something. Then he goes to fetch the child. At the wagon the merchant doesn't count the silver and says the salt can wait for one more verse. The child holds her finger in his sleep. She begins to sing (flag pm2-done: the lullaby, then the outro).",
+      "requires": {
+        "quests": [
+          "pm2-q2"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "toy",
+          "kind": "talk",
+          "npc": "pm2-maz",
+          "lines": [
+            {
+              "id": "pm2-q3-01",
+              "voice": "woman",
+              "text": "Mam srebro. Jest wóz. Rusza przed świtem.",
+              "en": "I have the silver. There's a wagon. It leaves before dawn.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q3-02",
+              "voice": "woman",
+              "text": "Gdybyś mógł mówić, pewnie byś mnie zatrzymał. Albo kazałbyś mi się pospieszyć. Już nie wiem, co byłoby gorsze.",
+              "en": "If you could speak, you'd probably stop me. Or you'd tell me to hurry. I no longer know which would be worse.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Twój mąż nie podnosi głowy. Wycina ostatnią literę, zdmuchuje wióry i podaje ci drewnianego konika. Znasz każdą z tych liter, ale razem nic już dla ciebie nie znaczą. Pytasz, czy to dla małego. On kręci głową i zamyka ci palce na koniku. To dla ciebie, żebyś miała co trzymać. Potem odkłada nóż i idzie do chaty. Wiesz, po kogo. Ty wracasz do wozu.",
+          "narrationEn": "Your husband doesn't look up. He cuts the last letter, blows away the shavings and hands you the little wooden horse. You know every one of those letters, but together they no longer mean anything to you. You ask if it's for the little one. He shakes his head and closes your fingers around the horse. It's for you, so that you have something to hold on to. Then he puts down his knife and goes to the hut. You know who he has gone to fetch. You go back to the wagon.",
+          "glossary": [
+            {
+              "form": "Gdybyś mógł",
+              "base": "móc",
+              "english": "if you could"
+            },
+            {
+              "form": "zatrzymał",
+              "base": "zatrzymywać / zatrzymać",
+              "english": "to stop, hold back"
+            },
+            {
+              "form": "kazałbyś",
+              "base": "kazać",
+              "english": "to tell (someone to do something)"
+            },
+            {
+              "form": "pospieszyć",
+              "base": "spieszyć się / pospieszyć się",
+              "english": "to hurry"
+            },
+            {
+              "form": "literę",
+              "base": "litera",
+              "english": "letter (of the alphabet)"
+            },
+            {
+              "form": "zdmuchuje",
+              "base": "zdmuchiwać / zdmuchnąć",
+              "english": "to blow away"
+            },
+            {
+              "form": "wióry",
+              "base": "wiór",
+              "english": "wood shaving"
+            },
+            {
+              "form": "kręci głową",
+              "base": "kręcić głową",
+              "english": "to shake one’s head"
+            }
+          ],
+          "_note": "The letters are never read out. This is why the horse is still in her hut 25 years later."
+        },
+        {
+          "id": "farewell",
+          "kind": "talk",
+          "npc": "pm2-kupiec",
+          "at": {
+            "map": "pamiec2",
+            "x": 33,
+            "y": 13,
+            "w": 2,
+            "h": 1
+          },
+          "lines": [
+            {
+              "id": "pm2-q3-03",
+              "voice": "man-gruff",
+              "text": "Już czas. Zaraz zacznie świtać.",
+              "en": "It's time. It will start getting light any moment.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q3-04",
+              "voice": "man-gruff",
+              "text": "Srebra nie liczę. Miejsce jest między workami. Słoma sucha, sam sprawdziłem.",
+              "en": "I'm not counting the silver. The place is between the sacks. The straw is dry, I checked it myself.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q3-05",
+              "voice": "woman",
+              "text": "Jeszcze jedna zwrotka. Potem już pana nie zatrzymam.",
+              "en": "Just one more verse. After that I won't keep you.",
+              "reviewed": false
+            },
+            {
+              "id": "pm2-q3-06",
+              "voice": "man-gruff",
+              "text": "Sól może poczekać. Proszę śpiewać.",
+              "en": "The salt can wait. Please, sing.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Twój mąż przynosi małego zawiniętego w koc. Mały jest ciężki od snu i ciepły jak bochenek chleba. Układasz go na słomie i poprawiasz koc, potem jeszcze raz, chociaż już nie trzeba. Przez sen chwyta cię za palec i nie puszcza. Nikt nic nie mówi, tylko konie przestępują z nogi na nogę. Pochylasz się nad nim i zaczynasz śpiewać.",
+          "narrationEn": "Your husband brings the little one, wrapped in a blanket. He is heavy with sleep and warm as a loaf of bread. You lay him on the straw and straighten the blanket, and then again, though there's no need any more. In his sleep he takes hold of your finger and won't let go. Nobody speaks; there are only the horses, shifting from foot to foot. You bend over him and begin to sing.",
+          "glossary": [
+            {
+              "form": "zacznie świtać",
+              "base": "świtać",
+              "english": "to begin to dawn"
+            },
+            {
+              "form": "workami",
+              "base": "worek",
+              "english": "sack"
+            },
+            {
+              "form": "Słoma",
+              "base": "słoma",
+              "english": "straw"
+            },
+            {
+              "form": "zwrotka",
+              "base": "zwrotka",
+              "english": "verse, stanza"
+            },
+            {
+              "form": "zawiniętego",
+              "base": "zawijać / zawinąć",
+              "english": "wrapped"
+            },
+            {
+              "form": "bochenek",
+              "base": "bochenek",
+              "english": "loaf"
+            },
+            {
+              "form": "chwyta",
+              "base": "chwytać / chwycić",
+              "english": "to grab, take hold of"
+            },
+            {
+              "form": "nie puszcza",
+              "base": "puszczać / puścić",
+              "english": "to let go"
+            },
+            {
+              "form": "przestępują z nogi na nogę",
+              "base": "przestępować z nogi na nogę",
+              "english": "to shift from foot to foot"
+            }
+          ],
+          "_note": "The lullaby plays straight after this step. The husband and the merchant stand by the wagon (`positions`)."
+        }
+      ],
+      "rewards": {
+        "xp": 120
+      },
+      "onComplete": {
+        "setFlags": [
+          "pm2-done"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false
+    }
+  ]
+}

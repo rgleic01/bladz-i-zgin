@@ -15,19 +15,19 @@
         },
         {
           "voice": "old-woman",
-          "text": "Tylko że tej samej jesieni na zamku przestały bić dzwony. I milczą do dziś. Dwadzieścia pięć lat.",
-          "en": "Only that same autumn the bells at the castle stopped ringing. And they've been silent to this day. Twenty-five years."
+          "text": "Tylko że tej samej wiosny na zamku przestały bić dzwony. I milczą do dziś. Dwadzieścia pięć lat.",
+          "en": "Only that same spring the bells at the castle stopped ringing. And they've been silent to this day. Twenty-five years."
         }
       ],
       "question": "How long have the castle bells been silent?",
       "options": [
         "25 years",
         "5 years",
-        "Since last autumn",
+        "Since last spring",
         "Since the plague reached the village"
       ],
       "answer": "25 years",
-      "explanation": "„Tej samej jesieni na zamku przestały bić dzwony. I milczą do dziś. Dwadzieścia pięć lat.” The bells stopped in the autumn of the plague year and have been silent for 25 years. The plague never reached the village: „Ominęła nas” (it passed us by).",
+      "explanation": "„Tej samej wiosny na zamku przestały bić dzwony. I milczą do dziś. Dwadzieścia pięć lat.” The bells stopped in the spring of the plague year and have been silent for 25 years. The plague never reached the village: „Ominęła nas” (it passed us by).",
       "keyPhrase": "Dwadzieścia pięć lat",
       "glossary": [
         {
