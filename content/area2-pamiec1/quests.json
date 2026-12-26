@@ -213,8 +213,8 @@
             {
               "id": "pm1-q1-10",
               "voice": "man-deep",
-              "text": "A dzwony na zamku? Od wiosny ani razu nie zadzwoniły. Mój ojciec nie pamięta takiego roku.",
-              "en": "And the bells at the castle? Not once since spring have they rung. My father doesn't remember a year like this.",
+              "text": "A dzwony na zamku? Od tamtej wiosny ani razu nie zadzwoniły. Mój ojciec nie pamięta takiego roku.",
+              "en": "And the bells at the castle? Not once since that spring have they rung. My father doesn't remember a year like this.",
               "reviewed": false
             },
             {
@@ -287,7 +287,7 @@
                 "The man who went to the castle has never come back",
                 "Their fathers remember a year exactly like this one"
               ],
-              "explanation": "The good news is the plague passing them by. But the bells „od wiosny ani razu nie zadzwoniły”, the man came back „nie tym samym człowiekiem”, and „coś szarego wisi nad ziemią” by the gate. The father remembers no year like this.",
+              "explanation": "The good news is the plague passing them by. But the bells „od tamtej wiosny ani razu nie zadzwoniły”, the man came back „nie tym samym człowiekiem”, and „coś szarego wisi nad ziemią” by the gate. The father remembers no year like this.",
               "keyPhrase": "coś szarego wisi nad ziemią"
             }
           ],

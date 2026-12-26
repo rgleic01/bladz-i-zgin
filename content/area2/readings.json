@@ -1168,8 +1168,8 @@
       "reading": {
         "title": "Księga zmarłych kaplicy na wyspie",
         "level": "B1+",
-        "text": "KSIĘGA ZMARŁYCH KAPLICY NA WYSPIE. Rok, w którym zaraza obeszła naszą dolinę. Zapisuję ja, ksiądz Hieronim.\n\nW marcu: stara Helena, wdowa po rybaku, ze starości. Pochowana przy kaplicy.\n\nW kwietniu: dwaj bracia, Paweł i (tu imię zeskrobane), utonęli przy stawianiu więcierzy. Ciało jednego wróciło po tygodniu, drugiego nie.\n\nW maju: (imię zeskrobane), dziewczyna z osady, siedemnaście lat. Utonęła tydzień przed swoim weselem.\n\nWe wrześniu: nikt. Przez cały miesiąc nikt nie umarł, choć w sąsiednich parafiach grzebano po kilka osób dziennie.\n\nW październiku na zamku przestały bić dzwony. Od tego dnia nie zapisałem już nikogo.\n\nKtoś zeskrobuje imiona z tej księgi. Nie wiem kto. Zamykam ją na klucz, ale rano znowu brakuje jednego.",
-        "en": "THE BOOK OF THE DEAD OF THE CHAPEL ON THE ISLAND. The year the plague went round our valley. Recorded by me, Father Hieronim.\n\nIn March: old Helena, a fisherman's widow, of old age. Buried by the chapel.\n\nIn April: two brothers, Paweł and (name scraped off here), drowned while setting fish traps. One body came back after a week, the other didn't.\n\nIn May: (name scraped off), a girl from the hamlet, seventeen years old. She drowned a week before her wedding.\n\nIn September: nobody. For the whole month nobody died, though in the neighbouring parishes they buried several people a day.\n\nIn October the bells at the castle stopped ringing. From that day I have recorded nobody.\n\nSomeone is scraping names out of this book. I don't know who. I lock it, but in the morning another one is missing.",
+        "text": "KSIĘGA ZMARŁYCH KAPLICY NA WYSPIE. Rok, w którym zaraza obeszła naszą dolinę. Zapisuję ja, ksiądz Hieronim.\n\nW styczniu: stara Helena, wdowa po rybaku, ze starości. Pochowana przy kaplicy.\n\nW marcu: nikt. Przez cały miesiąc nikt nie umarł, choć w sąsiednich parafiach grzebano po kilka osób dziennie.\n\nW kwietniu: dwaj bracia, Paweł i (tu imię zeskrobane), utonęli przy stawianiu więcierzy. Ciało jednego wróciło po tygodniu, drugiego nie.\n\nW maju: (imię zeskrobane), dziewczyna z osady, siedemnaście lat. Utonęła tydzień przed swoim weselem.\n\nPod koniec maja na zamku przestały bić dzwony. Od tego dnia nie zapisałem już nikogo.\n\nKtoś zeskrobuje imiona z tej księgi. Nie wiem kto. Zamykam ją na klucz, ale rano znowu brakuje jednego.",
+        "en": "THE BOOK OF THE DEAD OF THE CHAPEL ON THE ISLAND. The year the plague went round our valley. Recorded by me, Father Hieronim.\n\nIn January: old Helena, a fisherman's widow, of old age. Buried by the chapel.\n\nIn March: nobody. For the whole month nobody died, though in the neighbouring parishes they buried several people a day.\n\nIn April: two brothers, Paweł and (name scraped off here), drowned while setting fish traps. One body came back after a week, the other didn't.\n\nIn May: (name scraped off), a girl from the hamlet, seventeen years old. She drowned a week before her wedding.\n\nAt the end of May the bells at the castle stopped ringing. From that day I have recorded nobody.\n\nSomeone is scraping names out of this book. I don't know who. I lock it, but in the morning another one is missing.",
         "glossary": [
           {
             "form": "obeszła",
@@ -1216,14 +1216,14 @@
           {
             "id": "a2-r-chronicle-01-q1",
             "lang": "en",
-            "prompt": "What was unusual about September?",
+            "prompt": "What was unusual about March?",
             "answers": [
               "Nobody in the parish died, though the neighbours buried people daily",
               "Everyone in the parish fell ill",
               "The priest wrote nothing all month because he was ill",
               "The plague reached the island that month"
             ],
-            "explanation": "„We wrześniu: nikt… choć w sąsiednich parafiach grzebano po kilka osób dziennie.” The plague went round the valley.",
+            "explanation": "„W marcu: nikt… choć w sąsiednich parafiach grzebano po kilka osób dziennie.” The plague went round the valley.",
             "keyPhrase": "Przez cały miesiąc nikt nie umarł"
           },
           {
