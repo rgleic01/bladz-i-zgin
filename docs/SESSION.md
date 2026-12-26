@@ -307,7 +307,14 @@ Code to build, in order (each before the round that needs it):
       walk sheet (scripts/art/dobrawa.py, looks.json characters.dobrawa). Gallery:
       https://claude.ai/artifact/7bk9bDLZruX9jEwe4M6QcS (files in scratchpad art/pm2/g). Weak: wagon hood blooms,
       flat blue middle, Dobrawa's side view plain, no night-only detail.
-      Next: content session "Powrót Round 3" (Pamięć II content, content/area4-pamiec2/).
+- [x] PR #22 merged (Pamięć II content, 2026-12-26): 3 quests pm2-q1..q3, memory.json (stanza 2, singer pm2-dobrawa),
+      bells-in-spring fix (a1 plague line 2, pm1-q1-10, the island book). People on pamiec2: sasiad 21,15, hanka 27,21,
+      kupiec 33,12 (visibleWhen pm2-q1 done), wojtek 10,8, maz 7,17 (→33,14 for farewell). Looks: maz = pm1-milczacy,
+      hanka = pm1-akuszerka (same night era; the trial's old Hanka has a staff), wojtek = pm1-wojtek's young man,
+      sasiad = pm1-karczma's blond man without tankard. 48 lines voiced (Whisper OK). Panels: in a memory with its
+      own walk sheet, the singer's voice lines get a 'Ty' label (content/world.json dialogue.you). Fix: a spot where
+      the NPC's own `at` scene plays beats the NPC on E (the merchant beside the wagon blocked the farewell).
+      Played toy → wake with a wrong turn (scratchpad pm2play.mjs). Merchant's painted look: branch, waits for Rob.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
