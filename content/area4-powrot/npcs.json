@@ -1,0 +1,235 @@
+{
+  "_notes": [
+    "Powrót Round 2: the people of the first village in the mist, on the ids pw-<name>. Mute: unvoiced `narration` instead of `ambient` lines (the field Pamięć I's silent man uses; the panel joins the parts). `voice` is required by the schema and used only by their echoes.",
+    "Names and sprite frames are Area 1's. Dobrawa is not here: her hut is empty in part 1, and in part 2 she is at the grave (Round 4).",
+    "New: pw-echo (a voice hanging in the mist) and pw-jan (a speaker label for Jan's two steps)."
+  ],
+  "voices": {
+    "old-man": "elderly male, slow, tired",
+    "old-woman": "elderly female, dry, knowing",
+    "man": "adult male, brisk (Jan, if his voice is freed)",
+    "man-deep": "adult male, deep, warm",
+    "man-gruff": "adult male, rough, short sentences",
+    "guard": "young male, nervous but firm",
+    "woman": "adult female",
+    "creature": "whispering, unnatural (mist voice)",
+    "sroka": "young female, quick, sharp street speech"
+  },
+  "npcs": [
+    {
+      "id": "pw-straznik",
+      "name": "Strażnik Zbyszko",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 33
+      },
+      "voice": "guard",
+      "map": "powrot",
+      "role": "The guard at the open east gate, mute. Step name of pw-q1; named speaker of arrive.",
+      "_note": "Stands at (34,14), as in Area 1.",
+      "ambient": [],
+      "narration": [
+        {
+          "text": "Włócznia leży w trawie, a brama stoi otworem.",
+          "en": "His spear is lying in the grass, and the gate stands wide open."
+        },
+        {
+          "text": "Zbyszko patrzy na drogę, jakby na kogoś czekał.",
+          "en": "Zbyszko is watching the road as if he were waiting for someone."
+        },
+        {
+          "text": "Kiedy podchodzisz, prostuje się i zapomina, co miał zawołać.",
+          "en": "When you come closer he stands up straight, and forgets what he was meant to call out."
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-soltys",
+      "name": "Sołtys Wojciech",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 130
+      },
+      "voice": "old-man",
+      "map": "powrot",
+      "role": "The headman, mute. Avoids the player until Part 2 (Round 4). Step elder of pw-q3.",
+      "_note": "In front of his house: suggested tile (10,11), beside the door (9,10). Area 1 had him inside at (10,8).",
+      "ambient": [],
+      "narration": [
+        {
+          "text": "Sołtys odwraca głowę, zanim zdążysz do niego podejść.",
+          "en": "The sołtys turns his head away before you can get to him."
+        },
+        {
+          "text": "Ściska w rękach czapkę, jakby stał w kościele.",
+          "en": "He is gripping his cap in his hands as if he were standing in church."
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-karczmarz",
+      "name": "Karczmarz Maciej",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 4
+      },
+      "voice": "man-deep",
+      "map": "powrot",
+      "role": "The innkeeper, mute, at a table in the empty inn. Gives pw-q3.",
+      "_note": "Stands at (28,9), as in Area 1.",
+      "ambient": [],
+      "narration": [
+        {
+          "text": "Karczmarz Maciej wyciera kubek, który dawno jest czysty.",
+          "en": "Maciej the innkeeper is wiping a mug that has long been clean."
+        },
+        {
+          "text": "Stawia go na stole, patrzy na niego i zaczyna od nowa.",
+          "en": "He puts it down on the table, looks at it, and starts all over again."
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-kowal",
+      "name": "Kowal Bogdan",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 3
+      },
+      "voice": "man-gruff",
+      "map": "powrot",
+      "role": "The smith at the cold forge, mute.",
+      "_note": "Stands at (7,17), as in Area 1.",
+      "ambient": [],
+      "narration": [
+        {
+          "text": "Kowal Bogdan trzyma młot nad kowadłem i nie uderza.",
+          "en": "Bogdan the smith is holding his hammer over the anvil and not striking."
+        },
+        {
+          "text": "Na ścianie kuźni wisi ślubna suknia. Bogdan patrzy na nią i marszczy czoło, jakby próbował rozwiązać zagadkę.",
+          "en": "A wedding dress is hanging on the wall of the forge. Bogdan looks at it and frowns, as if trying to solve a riddle."
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-kupiec",
+      "name": "Kupiec Dobiesław",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 96
+      },
+      "voice": "man",
+      "map": "powrot",
+      "role": "The merchant behind his stall, mute; no shop.",
+      "_note": "Stands at (18,8), as in Area 1.",
+      "ambient": [],
+      "narration": [
+        {
+          "text": "Kupiec Dobiesław stoi za straganem. Towary leżą równo, pokryte szronem.",
+          "en": "Dobiesław the merchant is standing behind his stall. The goods are neatly laid out and covered in frost."
+        },
+        {
+          "text": "Na twój widok wyciąga rękę, jak zawsze, i nie wie po co.",
+          "en": "At the sight of you he holds out his hand, as always, and doesn't know what for."
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-bakalarz",
+      "name": "Bakałarz Wit",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 138
+      },
+      "voice": "man",
+      "map": "powrot",
+      "role": "The schoolmaster, mute, by the church with a slate. Gives pw-q4, step teacher.",
+      "_note": "Suggested tile (28,18), in front of the church (which is locked). Area 1 had him inside at (27,21).",
+      "ambient": [],
+      "narration": [
+        {
+          "text": "Bakałarz Wit stuka palcem w tabliczkę, raz wolno i dwa razy szybko.",
+          "en": "Wit the schoolmaster taps his slate with a finger, once slowly and twice quickly."
+        },
+        {
+          "text": "Potem czeka, aż ktoś odpowie.",
+          "en": "Then he waits for someone to answer."
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-skarbnik",
+      "name": "Skarbnik Bogumił",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 99
+      },
+      "voice": "old-man",
+      "map": "powrot",
+      "role": "The treasurer, mute, by his strongbox. The bank still works.",
+      "_note": "Stands at (23,17), as in Area 1. bank has no open line: he can't speak. If the code can show the narration before the bank opens, please do.",
+      "bank": {},
+      "ambient": [],
+      "narration": [
+        {
+          "text": "Skarbnik Bogumił kłania się i bez słowa otwiera księgę.",
+          "en": "Bogumił the treasurer bows and opens his ledger without a word."
+        },
+        {
+          "text": "Liczby jeszcze zna. Imiona zastąpił kreskami.",
+          "en": "He still knows his numbers. The names he has replaced with strokes."
+        }
+      ],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-echo",
+      "name": "Echo",
+      "sprite": {
+        "sheet": "Characters/Elemental0.png",
+        "frame": 16
+      },
+      "voice": "creature",
+      "map": "powrot",
+      "role": "The last words people said, hanging in the mist. Named speaker of every echo step.",
+      "_note": "On the map only during pw-q2's step key, at (4,21), outside the west wall of the forge; every other echo step plays at its own spot (`at`). Sprite: a pale patch of mist, please paint it. If it can also shimmer at the `at` spots while their steps are current, the player will find them more easily.",
+      "visibleWhen": {
+        "quest": "pw-q2",
+        "status": "active",
+        "step": "key"
+      },
+      "ambient": [],
+      "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-jan",
+      "name": "Jan",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 0
+      },
+      "voice": "man",
+      "map": "powrot",
+      "role": "Named speaker only (steps room and home of pw-q2). Jan himself is in the party.",
+      "_note": "No map object, please: his steps play at (8,22).",
+      "ambient": [],
+      "states": [],
+      "reviewed": false
+    }
+  ]
+}
