@@ -302,11 +302,12 @@ Code to build, in order (each before the round that needs it):
       the hut; pm1 still works). Brief §Round 3 has "Built for Round 3" + the pamiec2 places table.
       Gotcha: after file edits Vite serves modules with ?t=, so a test's import("/src/state/store.ts") is another
       instance; restart the dev server before scripted flag-setting.
-- [ ] Pamięć II painted look on branch visual/pamiec2 (NOT merged; waits for Rob): build_village.py --night
+- [x] Pamięć II painted look MERGED (Rob: yes, 2026-12-26), was branch visual/pamiec2: build_village.py --night
       (pamiec1 after dark: lit windows, forge fire, the salt wagon at the inn), looks.json maps.pamiec2, Dobrawa's
       walk sheet (scripts/art/dobrawa.py, looks.json characters.dobrawa). Gallery:
       https://claude.ai/artifact/7bk9bDLZruX9jEwe4M6QcS (files in scratchpad art/pm2/g). Weak: wagon hood blooms,
-      flat blue middle, Dobrawa's side view plain, no night-only detail. Merge only on Rob's yes.
+      flat blue middle, Dobrawa's side view plain, no night-only detail.
+      Next: content session "Powrót Round 3" (Pamięć II content, content/area4-pamiec2/).
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
