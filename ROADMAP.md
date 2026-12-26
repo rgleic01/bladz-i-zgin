@@ -240,7 +240,7 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
 - [x] Round 3 code: memories generalised (src/world/memory.ts), map `pamiec2` laid out, waking in the hut (2026-12-26).
       Painted night look + Dobrawa's walk sheet merged (2026-12-26).
 - [x] Round 3: Pamięć II (playing as Dobrawa, the night she gives the child to the salt merchant; the lullaby's second
-      stanza). PR #22 merged, placed, voiced and played (2026-12-26). The merchant's painted look waits for Rob.
+      stanza). PR #22 merged, placed, voiced and played (2026-12-26). The merchant's painted look merged.
 - [x] Round 4 code: humming NPCs (Dobrawa at the grave, hum-lullaby), the road west to Area 5 (closed until
       pw-act-done), her place at (4,24); brief "Built for Round 4" (2026-12-26).
 - [ ] Round 4: Powrót part 2 (Dobrawa humming at the grave, Wojciech points at himself, the road out), campfire talks,

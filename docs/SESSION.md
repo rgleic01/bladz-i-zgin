@@ -315,7 +315,7 @@ Code to build, in order (each before the round that needs it):
       own walk sheet, the singer's voice lines get a 'Ty' label (content/world.json dialogue.you). Fix: a spot where
       the NPC's own `at` scene plays beats the NPC on E (the merchant beside the wagon blocked the farewell).
       Played toy → wake with a wrong turn (scratchpad pm2play.mjs). Merchant's painted look: branch, waits for Rob.
-- [ ] Merchant's painted look on branch visual/pm2-kupiec (NOT merged; waits for Rob). Gallery:
+- [x] Merchant's painted look MERGED (Rob: yes, 2026-12-26), was visual/pm2-kupiec. Gallery:
       https://claude.ai/artifact/4NYUFdFZ3sKwQCJ4Xf72ke. Broad hat, grey cloak, stubble, salt sack. Merge note:
       looks.json f- lines are rewritten by build_characters, so on merge rebuild characters instead of hand-merging.
 - [x] Powrót Round 4 code (main, 2026-12-26): NPC `hum: {track, radius?}` (sound.setNearby, one nearby loop on the
