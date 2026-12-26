@@ -790,6 +790,10 @@ FOLK["pm2-maz"] = FOLK["pm1-milczacy"]
 FOLK["pm2-hanka"] = FOLK["pm1-akuszerka"]
 FOLK["pm2-wojtek"] = GROUPS["pm1-wojtek"][0][1]
 FOLK["pm2-sasiad"] = {**GROUPS["pm1-karczma"][0][1], "props": ()}  # one of the men at the inn, without his tankard
+# the salt merchant: a man of the road, not of a town (no fur, no kolpak): broad hat, travelling cloak, a salt sack
+FOLK["pm2-kupiec"] = P(coat=("earth", 6), trousers=("bark", 3), skin="ruddy", hair="short", haircol="brown",
+                       beard="stubble", hat="brim", hatc=("bark", 4), over="cloak", overc=("wolf", 4), belt=("wood", 2),
+                       props=("sack",))
 
 
 def battle_frames(r):

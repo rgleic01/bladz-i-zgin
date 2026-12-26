@@ -66,6 +66,7 @@
     "f-pw-straznik": {"map": "characters/folk/pw-straznik.png", "width": 20, "height": 28, "npcs": ["pw-straznik"]},
     "f-pm2-wojtek": {"map": "characters/folk/pm2-wojtek.png", "width": 20, "height": 28, "npcs": ["pm2-wojtek"]},
     "f-pm2-sasiad": {"map": "characters/folk/pm2-sasiad.png", "width": 20, "height": 28, "npcs": ["pm2-sasiad"]},
+    "f-pm2-kupiec": {"map": "characters/folk/pm2-kupiec.png", "width": 20, "height": 28, "npcs": ["pm2-kupiec"]},
     "f-pm1-dzieci": {"map": "characters/folk/pm1-dzieci.png", "width": 34, "height": 28, "npcs": ["pm1-dzieci"]},
     "f-pm1-wojtek": {"map": "characters/folk/pm1-wojtek.png", "width": 34, "height": 28, "npcs": ["pm1-wojtek"]},
     "f-pm1-karczma": {"map": "characters/folk/pm1-karczma.png", "width": 34, "height": 28, "npcs": ["pm1-karczma"]},
