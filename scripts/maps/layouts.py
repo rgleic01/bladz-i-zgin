@@ -467,7 +467,8 @@ POWROT = {
     # The church door is shut (a solid prop on the door, painted as a closed door; the key step reaches it from 26,18).
     # The little horse on the herbwoman's shelf is tied to a non-solid prop tile on her floor (15,22) that pw-q4's
     # scenery clears when it's taken (a tile on the wall itself would take the wall's collision with it).
-    "props": _with_props(VILLAGE["props"], {(26, 19): "%", (15, 22): "X"}),
+    # The cradle (16,22) is solid: a solid prop under the painted one.
+    "props": _with_props(VILLAGE["props"], {(26, 19): "%", (15, 22): "X", (16, 22): "n"}),
     "objects": [
         ("spawn", "spawn", 37, 15, 1, 1, {}),                          # just inside the east gate
         ("exit", "to-port", 39, 15, 1, 2, {"target": "port"}),         # back up the road to Mewin
@@ -974,7 +975,7 @@ B_______________________________________________
 PAMIEC2 = {
     **VILLAGE,
     "key": "pamiec2",
-    "props": _with_props(VILLAGE["props"], {(33, 13): "u", (34, 13): "u"}),
+    "props": _with_props(VILLAGE["props"], {(33, 13): "u", (34, 13): "u", (16, 22): "n"}),  # wagon; the cradle
     "objects": [
         ("spawn", "spawn", 15, 21, 1, 1, {}),                          # in her hut, by the cradle
     ],

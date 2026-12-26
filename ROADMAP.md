@@ -237,8 +237,10 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
       2026-12-25); the port's `to-powrot` exit leads there; the pw- villagers placed with Round 2.
 - [x] Round 2: Powrót part 1 (the swallowed village, mute villagers, Dobrawa's empty hut, the toy). PR #21, merged
       2026-12-26; voiced; echo wisps at the echo spots, church door shut, cradle and the horse painted in the hut.
+- [x] Round 3 code: memories generalised (src/world/memory.ts), map `pamiec2` laid out, waking in the hut (2026-12-26).
+      Painted night look + Dobrawa's walk sheet on visual/pamiec2, waiting for Rob.
 - [ ] Round 3: Pamięć II (playing as Dobrawa, the night she gives the child to the salt merchant; the lullaby's second
-      stanza). Code first: memories generalised, map `pamiec2` (night), Dobrawa's walk sheet.
+      stanza).
 - [ ] Round 4: Powrót part 2 (Dobrawa humming at the grave, Wojciech points at himself, the road out), campfire talks,
       review.
 

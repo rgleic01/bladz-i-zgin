@@ -206,6 +206,35 @@ stanza**, outro: same shape as Pamięć I's), `npcs.json` (5–7 people of the o
 knows them: *Hanka*, *Wojtek*, *sąsiadka*, *kupiec solny*, her husband), `quests.json` (2–3 quests, 5–7 steps,
 `talk` and `listen`, one `directions` welcome), the last setting **`pm2-done`**.
 
+**Built for Round 3 (Claude Code, 2026-12-26):**
+- **How it runs:** the memory starts as soon as `pw-toy-found` is set on `powrot` (the toy in the hand): the intro
+  panel, then `pamiec2` with the title card. When `pm2-done` is set and nothing else is open, the lullaby plays, then
+  the outro, and the player wakes **in the hut on `powrot` (15, 21)**, which is where Round 4 begins. Nothing happens
+  until `memory.json` exists. Transcripts are free here; no enemies, chests or shrine.
+- **`memory.json`:** Pamięć I's shape, plus an optional **`"singer"`**: the npc id whose name shows over the lullaby.
+  Dobrawa sings it herself, so give her a label NPC without a map object (like `pw-jan`), e.g. `pm2-dobrawa`,
+  voice `woman` (the voice of the woman at the herb hut in Pamięć I).
+- **The first quest:** give `pm2-q1` a `startsOn` on her spawn tile (the box 14,21 to 16,22 is fine) or a giver. As in
+  Pamięć I, a quest that starts on walking in starts quietly: its marker shows the way, the step doesn't pop up.
+- **The player walks as Dobrawa** (her own walk sheet: young, the herbwoman's green kerchief). Lines said to her use
+  feminine forms; she is never named in a line as his mother.
+- **Map `pamiec2`:** the same village as `powrot` (same tiles as the table below), at night, 25 years ago: the forge
+  fire burning late, a few lit windows, the graves of the last years not dug yet (the nameless cross isn't there).
+
+| Place | Tile | Notes |
+|---|---|---|
+| Dobrawa's hut (spawn) | (15, 21) | inside; the cradle with the sleeping child at (16, 22) and the bed (14, 22), both solid: use them as spots from (15, 21) or (15, 22) |
+| Forge yard | (7, 17) | her husband, carving the toy by the forge fire (anvil 6, 18) |
+| Well | (20, 14) | stand at (21, 15); a neighbour drawing water at night fits |
+| Sołtys's house | (10, 8) | inside, door (9, 10); Wojtek (young) |
+| Inn | (28, 9) | inside, door (27, 11); a table under the window (25, 10) |
+| The salt merchant's wagon | (33–34, 13) | solid; talk from (32, 13), (33, 12) or (33, 14). Hanka's news: it leaves before dawn |
+| Church | (27, 21) | inside, door (26, 19) (open in this memory); the midwife may be here or at the well |
+| Kapliczka | (3, 13) | the wayside cross (no rest in a memory) |
+
+Suggested people: the husband (7, 17), Wojtek (10, 8), Hanka (27, 21), a neighbour (21, 15), the merchant by his
+wagon (32, 13) or in the inn (28, 9). Give each NPC a `map: "pamiec2"`; Claude Code places them at your `_note` tiles.
+
 ### Round 4: Powrót part 2 + campfire talks + review
 Waking in the hut; Dobrawa at the grave (humming); Wojciech points at himself; the road out (sets **`pw-act-done`**).
 One or two campfire talks (Jan; Sroka if forgiven) about the village and what they saw. Then a self-review of the
