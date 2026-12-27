@@ -1,12 +1,14 @@
 {
   "_notes": [
-    "Powrót Round 2 (docs/plans/polish-brief-powrot.md): part 1, map powrot. pw-q1 Wieś bez głosu (starts on walking in at the east gate) → pw-q2 Klucz sąsiadki → pw-q3 Ostatni wieczór w karczmie → pw-q4 Chata zielarki (sets pw-toy-found; Pamięć II follows).",
+    "Powrót (docs/plans/polish-brief-powrot.md), map powrot. Part 1 (Round 2): pw-q1 Wieś bez głosu (starts on walking in at the east gate) → pw-q2 Klucz sąsiadki → pw-q3 Ostatni wieczór w karczmie → pw-q4 Chata zielarki (sets pw-toy-found; Pamięć II follows). Part 2 (Round 4): pw-q5 Ta sama melodia (starts on waking in the hut, after pm2-done) → pw-q6 Kto jest temu winien? → pw-q7 Droga na zachód (sets pw-act-done; the road west opens).",
     "Echoes inside quests are ordinary voiced lines with \"muffled\": true, spoken by the NPC pw-echo („Echo”) at a spot (`at`), or by talking to it (pw-q2's key step). Jan and Sroka are never muffled. No fast lines.",
     "Jan: with a2-jan-voice he says a few halting words (voice man, as in a4-q9-04). Without it he says nothing: the narration carries the scene, and he writes names on bark in both versions. Sroka's lines need a4-sroka-forgiven. If neither holds, the talk step is narration only. No question depends on a line with `when`.",
     "Bark, across the act: Jan writes down Zbyszko's name (pw-q1), then the eight pupils' names for Wit (pw-q4). A seed for Round 4.",
     "Spots (all checked walkable or next to walkable ground on powrot.tmj): the gate (34,14); the road (31,15); the back of the forge (8,22); outside its west wall (4,21); the church doorstep (26,19); the inn (25,9); by the well (21,15); the hut's door (15,19), barrel (16,21) and bed (14,22).",
     "Wrong-target feedback is in English, as in the other areas.",
-    "Rewards: XP only (70, 80, 90, 110), no money: there is nobody left to pay."
+    "Rewards: XP only (70, 80, 90, 110, then 100, 100, 120), no money: there is nobody left to pay.",
+    "Part 2 speaks only through three echoes, one for each of the three people of the bargain's night: the wife (pw-q5), the man who took the silver (pw-q6) and the husband (pw-q7, twenty-five years old: the only time he is heard). In the present nobody of theirs says a word. Never said: whose child it was, the player's name, what Wojciech points at himself for.",
+    "Spots of part 2: the hut (14–16,21–22); the way into the graveyard (2–3,18); Dobrawa (4,24); between the well and the sołtys's house (13,13); Wojciech (10,11); the notice board (17,13); the road (10,15–16) and its west end (5,15–16)."
   ],
   "quests": [
     {
@@ -959,7 +961,7 @@
               "id": "pw-q4-05",
               "voice": "old-woman",
               "text": "Jak i o niej zapomnę, pójdę do niego. On też nic nie mówił. Zrozumie mnie bez słów.",
-              "en": "When I forget that too, I'll go to him. He never spoke either. He'll understand me without words.",
+              "en": "When I forget that too, I'll go to him. He didn't speak either. He'll understand me without words.",
               "muffled": true,
               "_note": "„On” is her husband in the grave with the scraped-off name (Part 2). Never explained here.",
               "reviewed": false
@@ -1228,6 +1230,897 @@
       },
       "reviewed": false,
       "_note": "Sets pw-toy-found: the code starts Pamięć II (Round 3)."
+    },
+    {
+      "id": "pw-q5",
+      "title": "Ta sama melodia",
+      "titleEn": "The same tune",
+      "giver": "pw-jan",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "He wakes in the hut with the horse in his hand; from the graveyard comes the tune he was humming himself. On the path to the graves hangs the herbwoman's last echo: she went to sit with her husband, and leaves her door open every evening without knowing for whom. She herself stands at the nameless cross and hums. She doesn't know him, but she gives the horse back and closes his fingers round it, as her husband once closed hers. Jan writes her name on bark, and his cat stays with her.",
+      "requires": {
+        "quests": [
+          "pw-q4"
+        ],
+        "flags": [
+          "pm2-done"
+        ]
+      },
+      "startsOn": {
+        "map": "powrot",
+        "x": 14,
+        "y": 21,
+        "w": 3,
+        "h": 2
+      },
+      "steps": [
+        {
+          "id": "wake",
+          "kind": "talk",
+          "npc": "pw-jan",
+          "at": {
+            "map": "powrot",
+            "x": 14,
+            "y": 21,
+            "w": 3,
+            "h": 2
+          },
+          "lines": [
+            {
+              "id": "pw-q5-01",
+              "voice": "man",
+              "text": "Byłeś… daleko. Wołałem cię. Nie słyszałeś.",
+              "en": "You were… far away. I called you. You didn't hear.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "pw-q5-02",
+              "voice": "sroka",
+              "text": "Klęczałeś jak w kościele i nuciłeś. W dodatku to samo co ona.",
+              "en": "You were kneeling like in church, and humming. And the same thing as her, too.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "_note": "„ona”: the woman humming outside. No comma in „to samo co ona” (a comparison without a verb).",
+              "reviewed": false
+            }
+          ],
+          "narration": "Jan siedzi w progu chaty, jakby pilnował cię całą noc. Pokazuje ręką na zachód, w stronę cmentarza, skąd dochodzi nucenie. Chowasz konika za pazuchę i wstajesz. Tę melodię znasz lepiej niż własne imię.",
+          "narrationEn": "Jan is sitting in the doorway of the hut as if he had been watching over you all night. He points west, towards the graveyard, where the humming is coming from. You tuck the little horse inside your shirt and get up. You know this tune better than your own name.",
+          "glossary": [
+            {
+              "form": "Klęczałeś",
+              "base": "klęczeć",
+              "english": "to kneel"
+            },
+            {
+              "form": "nuciłeś",
+              "base": "nucić",
+              "english": "to hum"
+            },
+            {
+              "form": "W dodatku",
+              "base": "w dodatku",
+              "english": "on top of that, what’s more"
+            },
+            {
+              "form": "w progu",
+              "base": "próg",
+              "english": "in the doorway, on the threshold"
+            },
+            {
+              "form": "pilnował",
+              "base": "pilnować",
+              "english": "to watch over, guard"
+            },
+            {
+              "form": "skąd",
+              "base": "skąd",
+              "english": "from where"
+            },
+            {
+              "form": "nucenie",
+              "base": "nucenie",
+              "english": "humming"
+            },
+            {
+              "form": "za pazuchę",
+              "base": "za pazuchę / za pazuchą",
+              "english": "inside one’s shirt or coat"
+            }
+          ],
+          "_note": "He really doesn’t know his own name: since a3-q12 (step farewell) there is only silence where it should be. Hence „lepiej niż własne imię”."
+        },
+        {
+          "id": "candle",
+          "kind": "listen",
+          "npc": "pw-echo",
+          "at": {
+            "map": "powrot",
+            "x": 2,
+            "y": 18,
+            "w": 2,
+            "h": 1
+          },
+          "lines": [
+            {
+              "id": "pw-q5-03",
+              "voice": "old-woman",
+              "text": "Kwiatów już nie ma, wszystko zmarzło, więc przyniosłam ci świecę.",
+              "en": "There are no more flowers, everything's frozen, so I've brought you a candle.",
+              "muffled": true,
+              "_note": "The candle under the cross (place pw-p-grave).",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q5-04",
+              "voice": "old-woman",
+              "text": "Zapomniałam dzisiaj twojego imienia. Nie gniewaj się. Chciałam odczytać je z krzyża, ale ktoś był tam przede mną.",
+              "en": "Today I forgot your name. Don't be angry. I wanted to read it off the cross, but somebody had been there before me.",
+              "muffled": true,
+              "_note": "The scraped-off name of Area 1.",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q5-05",
+              "voice": "old-woman",
+              "text": "Kiedyś o coś prosiłam: żeby ktoś nigdy tu nie wrócił. A co wieczór zostawiam otwarte drzwi i nie wiem już, dla kogo.",
+              "en": "Once I asked for something: that somebody should never come back here. And every evening I leave the door open, and I no longer know who for.",
+              "muffled": true,
+              "_note": "Her bargain with the merchant in Pamięć II, and the open door of the hut in part 1. She doesn't know who; nobody says it.",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q5-06",
+              "voice": "old-woman",
+              "text": "Posiedzę tu trochę. Ty już umiesz milczeć, a ja dopiero się uczę.",
+              "en": "I'll sit here for a while. You already know how to be silent, and I'm only just learning.",
+              "muffled": true,
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pw-q5-qa",
+              "lang": "pl",
+              "prompt": "Dlaczego nie przeczytała imienia z krzyża?",
+              "answers": [
+                "Bo ktoś je stamtąd usunął.",
+                "Bo litery zasypał śnieg.",
+                "Bo nigdy nie nauczyła się czytać.",
+                "Bo było już zbyt ciemno."
+              ],
+              "explanation": "„Ktoś był tam przede mną.” The name has been scraped off, as you saw when you fetched her basket.",
+              "keyPhrase": "ktoś był tam przede mną"
+            },
+            {
+              "id": "pw-q5-qb",
+              "lang": "pl",
+              "prompt": "Jaka sprzeczność kryje się w jej słowach?",
+              "answers": [
+                "Nie chciała czyjegoś powrotu, a zostawia otwarte drzwi.",
+                "Boi się mgły, a co wieczór przychodzi tu bez światła.",
+                "Kocha swojego męża, a nie przynosi mu żadnych kwiatów.",
+                "Prosi o ciszę, a sama nie przestaje głośno mówić."
+              ],
+              "explanation": "She asked „żeby ktoś nigdy tu nie wrócił”, and yet „co wieczór zostawiam otwarte drzwi”. The words are lost; the waiting isn't.",
+              "keyPhrase": "zostawiam otwarte drzwi"
+            },
+            {
+              "id": "pw-q5-qc",
+              "lang": "pl",
+              "prompt": "Czego ona dopiero się uczy?",
+              "answers": [
+                "Życia bez słów.",
+                "Czytania i pisania.",
+                "Modlitwy za zmarłych.",
+                "Nazw nowych ziół."
+              ],
+              "explanation": "„Ty już umiesz milczeć, a ja dopiero się uczę.” Her husband came back from the castle without his voice; now the mist is taking hers.",
+              "keyPhrase": "Ty już umiesz milczeć"
+            }
+          ],
+          "pass": 2,
+          "glossary": [
+            {
+              "form": "zmarzło",
+              "base": "marznąć / zmarznąć",
+              "english": "to freeze"
+            },
+            {
+              "form": "Nie gniewaj się",
+              "base": "gniewać się",
+              "english": "to be angry"
+            },
+            {
+              "form": "przede mną",
+              "base": "przed + narzędnik",
+              "english": "before me"
+            },
+            {
+              "form": "co wieczór",
+              "base": "co wieczór",
+              "english": "every evening"
+            },
+            {
+              "form": "Posiedzę",
+              "base": "posiedzieć",
+              "english": "to sit for a while"
+            },
+            {
+              "form": "dopiero",
+              "base": "dopiero",
+              "english": "only just"
+            }
+          ],
+          "_note": "At the way into the graveyard, 6 tiles from her, so that the humming is faint under the voice. Follows pw-q4’s „Jak i o niej zapomnę, pójdę do niego. On też nic nie mówił.”"
+        },
+        {
+          "id": "meet",
+          "kind": "talk",
+          "npc": "pw-dobrawa",
+          "lines": [],
+          "narration": "Zielarka patrzy na ciebie uprzejmie, jak na kogoś obcego, i nie przestaje nucić. Podajesz jej konika. Obraca go w palcach, aż kciuk trafia na rowki po literach. Wtedy melodia urywa się w pół nuty. Zielarka kładzie ci konika z powrotem na dłoni i zamyka na nim twoje palce, jeden po drugim. Nie wie, skąd zna ten ruch. Ty wiesz.",
+          "narrationEn": "The herbwoman looks at you politely, as at a stranger, and doesn't stop humming. You hand her the little horse. She turns it over in her fingers until her thumb finds the grooves where the letters were. Then the tune breaks off mid-note. She puts the horse back in your palm and closes your fingers around it, one after another. She doesn't know where she knows this gesture from. You do.",
+          "glossary": [
+            {
+              "form": "uprzejmie",
+              "base": "uprzejmie",
+              "english": "politely"
+            },
+            {
+              "form": "Obraca",
+              "base": "obracać / obrócić",
+              "english": "to turn over"
+            },
+            {
+              "form": "kciuk",
+              "base": "kciuk",
+              "english": "thumb"
+            },
+            {
+              "form": "rowki po literach",
+              "base": "rowek",
+              "english": "grooves left by the letters"
+            },
+            {
+              "form": "urywa się",
+              "base": "urywać się / urwać się",
+              "english": "to break off"
+            },
+            {
+              "form": "na dłoni",
+              "base": "dłoń",
+              "english": "palm"
+            },
+            {
+              "form": "jeden po drugim",
+              "base": "jeden po drugim",
+              "english": "one after another"
+            },
+            {
+              "form": "ruch",
+              "base": "ruch",
+              "english": "movement, gesture"
+            }
+          ],
+          "_note": "The gesture is her husband’s in Pamięć II (pm2-q3, step toy: „zamyka ci palce na koniku”). No line of speech, on purpose. The horse stays with the player."
+        },
+        {
+          "id": "stay",
+          "kind": "talk",
+          "npc": "pw-dobrawa",
+          "lines": [
+            {
+              "id": "pw-q5-07",
+              "voice": "man",
+              "text": "Kot… zostaje. Sam tak wybrał.",
+              "en": "The cat… is staying. He chose it himself.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "pw-q5-08",
+              "voice": "sroka",
+              "text": "Co się tak patrzycie? Coś mi wpadło do oka.",
+              "en": "What are you two staring at? I've got something in my eye.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "_note": "Young Wojtek's excuse in Pamięć II was smoke („Dym mi leci w oczy”).",
+              "reviewed": false
+            }
+          ],
+          "narration": "Jan pisze węglem na kawałku kory jedno słowo: Dobrawa. Zielarka ogląda je z obu stron i chowa do rękawa jak coś cennego. Bury kot, który szedł za wami od kuźni, siada jej na butach i mruczy do taktu. Zostają tam we troje: ona, kot i ten, któremu ktoś zabrał imię.",
+          "narrationEn": "Jan writes one word in charcoal on a piece of bark: Dobrawa. The herbwoman looks at it from both sides and hides it in her sleeve like something precious. The tabby cat, who has followed you from the forge, sits down on her boots and purrs in time. There they stay, the three of them: she, the cat, and the one whose name somebody took away.",
+          "glossary": [
+            {
+              "form": "węglem",
+              "base": "węgiel",
+              "english": "charcoal, coal"
+            },
+            {
+              "form": "kory",
+              "base": "kora",
+              "english": "bark"
+            },
+            {
+              "form": "do rękawa",
+              "base": "rękaw",
+              "english": "into her sleeve"
+            },
+            {
+              "form": "cennego",
+              "base": "cenny",
+              "english": "precious, valuable"
+            },
+            {
+              "form": "Bury",
+              "base": "bury",
+              "english": "greyish-brown, tabby"
+            },
+            {
+              "form": "mruczy",
+              "base": "mruczeć",
+              "english": "to purr"
+            },
+            {
+              "form": "do taktu",
+              "base": "do taktu",
+              "english": "in time (to the music)"
+            },
+            {
+              "form": "we troje",
+              "base": "we troje",
+              "english": "the three of them together"
+            }
+          ],
+          "_note": "„We troje” answers „Nas jest troje” and „A, liczysz kota” (pm2-q1). The cat is Jan and Kasia’s (pw-q2)."
+        }
+      ],
+      "rewards": {
+        "xp": 100
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "pw-q6"
+        ]
+      },
+      "reviewed": false,
+      "_note": "Starts on waking in the hut after Pamięć II. She is mute in the present: only her echo has words."
+    },
+    {
+      "id": "pw-q6",
+      "title": "Kto jest temu winien?",
+      "titleEn": "Whose fault is it?",
+      "giver": "pw-soltys",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Between the well and the sołtys's house hangs the last quarrel in the village. People ask who brought the mist here; the sołtys says he doesn't know and looks at the floor, and a man says he'll answer only when nobody can hear him any more. Now the player comes to him with the toy horse. Wojciech doesn't turn away. He takes off his cap and points at himself.",
+      "requires": {
+        "quests": [
+          "pw-q5"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "question",
+          "kind": "listen",
+          "npc": "pw-echo",
+          "at": {
+            "map": "powrot",
+            "x": 13,
+            "y": 13
+          },
+          "lines": [
+            {
+              "id": "pw-q6-01",
+              "voice": "woman",
+              "text": "Otwórzcie, sołtysie! Mgła stoi już przy studni.",
+              "en": "Open up, sołtys! The mist is already at the well.",
+              "muffled": true,
+              "_note": "The old village „wy” to one respected person, as in pw-q3 („Co takiego jej zabraliście, sołtysie?”).",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q6-02",
+              "voice": "man-gruff",
+              "text": "Tyle lat trzymała się lasu. Dlaczego przyszła właśnie do nas? Kto jest temu winien?",
+              "en": "For so many years it kept to the forest. Why has it come to us, of all people? Whose fault is it?",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q6-03",
+              "voice": "old-man",
+              "text": "Nie wiem. Skąd mam wiedzieć? Idźcie do domów i zamknijcie okiennice.",
+              "en": "I don't know. How should I know? Go home and close your shutters.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q6-04",
+              "voice": "woman",
+              "text": "Zawsze mówicie „nie wiem” i zawsze patrzycie wtedy w podłogę.",
+              "en": "You always say \"I don't know\", and you always look at the floor when you say it.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q6-05",
+              "voice": "man-gruff",
+              "text": "Zostaw go. On odpowie dopiero wtedy, kiedy nikt go już nie usłyszy.",
+              "en": "Leave him. He'll only answer when nobody can hear him any more.",
+              "muffled": true,
+              "_note": "Comes true in the next step.",
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pw-q6-qa",
+              "lang": "pl",
+              "prompt": "Dlaczego kobieta nie wierzy sołtysowi?",
+              "answers": [
+                "Bo unika jej wzroku.",
+                "Bo śmieje się z jej pytań.",
+                "Bo widziała go w nocy we mgle.",
+                "Bo za każdym razem mówi co innego."
+              ],
+              "explanation": "„Zawsze patrzycie wtedy w podłogę.” His answer is always the same, and so is the way he looks away.",
+              "keyPhrase": "patrzycie wtedy w podłogę"
+            },
+            {
+              "id": "pw-q6-qb",
+              "lang": "pl",
+              "prompt": "Czego ludzie chcą się dowiedzieć od sołtysa?",
+              "answers": [
+                "Przez kogo mgła przyszła do wsi.",
+                "Kiedy mgła wreszcie odejdzie.",
+                "Dokąd mają uciekać przed mgłą.",
+                "Kto pierwszy zobaczył mgłę."
+              ],
+              "explanation": "„Kto jest temu winien?” Być winnym + dative (temu) = to be to blame for something.",
+              "keyPhrase": "Kto jest temu winien"
+            },
+            {
+              "id": "pw-q6-qc",
+              "lang": "pl",
+              "prompt": "Co przewiduje mężczyzna?",
+              "answers": [
+                "Że sołtys powie prawdę za późno.",
+                "Że sołtys sam ucieknie ze wsi.",
+                "Że mgła zabierze sołtysa pierwszego.",
+                "Że wieś wybierze nowego sołtysa."
+              ],
+              "explanation": "„Odpowie dopiero wtedy, kiedy nikt go już nie usłyszy.” Dopiero wtedy, kiedy = not until.",
+              "keyPhrase": "dopiero wtedy, kiedy nikt go już nie usłyszy"
+            }
+          ],
+          "pass": 2,
+          "glossary": [
+            {
+              "form": "Otwórzcie",
+              "base": "otwierać / otworzyć",
+              "english": "open up (the old village „wy”, polite to one person)"
+            },
+            {
+              "form": "trzymała się lasu",
+              "base": "trzymać się (czegoś)",
+              "english": "to keep to, stay close to"
+            },
+            {
+              "form": "winien",
+              "base": "być winnym (czemuś)",
+              "english": "to be to blame"
+            },
+            {
+              "form": "Skąd mam wiedzieć",
+              "base": "skąd mam wiedzieć",
+              "english": "how should I know"
+            },
+            {
+              "form": "okiennice",
+              "base": "okiennica",
+              "english": "shutter"
+            },
+            {
+              "form": "dopiero wtedy",
+              "base": "dopiero wtedy, kiedy",
+              "english": "only when, not until"
+            }
+          ],
+          "_note": "On the open ground between the well and his house, out of his reach (he stands at 10,11)."
+        },
+        {
+          "id": "answer",
+          "kind": "talk",
+          "npc": "pw-soltys",
+          "lines": [
+            {
+              "id": "pw-q6-06",
+              "voice": "man",
+              "text": "Sołtysie… kto?",
+              "en": "Sołtys… who?",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "_note": "The question of the echo in two words. The narration is the answer.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Tym razem Wojciech się nie odwraca. Patrzy na konika w twojej dłoni, potem długo na ciebie. Nie ma tu żadnego dymu, a oczy ma mokre. Zdejmuje czapkę, podnosi rękę i pokazuje palcem na siebie.",
+          "narrationEn": "This time Wojciech doesn't turn away. He looks at the little horse in your hand, and then, for a long time, at you. There is no smoke here, and yet his eyes are wet. He takes off his cap, raises his hand, and points at himself.",
+          "glossary": [
+            {
+              "form": "się nie odwraca",
+              "base": "odwracać się / odwrócić się",
+              "english": "to turn away"
+            },
+            {
+              "form": "dymu",
+              "base": "dym",
+              "english": "smoke"
+            },
+            {
+              "form": "Zdejmuje",
+              "base": "zdejmować / zdjąć",
+              "english": "to take off"
+            },
+            {
+              "form": "podnosi",
+              "base": "podnosić / podnieść",
+              "english": "to raise"
+            },
+            {
+              "form": "pokazuje palcem",
+              "base": "pokazywać palcem",
+              "english": "to point"
+            }
+          ],
+          "_note": "Mystery C, the Interlude’s clue. „Nie ma tu żadnego dymu” answers „Dym mi leci w oczy” (pm2-q2), and he finally looks at someone („Popatrz na mnie, Wojtku. Choć raz.”). What he points at himself for is not said."
+        }
+      ],
+      "rewards": {
+        "xp": 100
+      },
+      "onComplete": {
+        "setFlags": [],
+        "startQuests": [
+          "pw-q7"
+        ]
+      },
+      "reviewed": false,
+      "_note": "The question is asked aloud in the echo; the answer has no words."
+    },
+    {
+      "id": "pw-q7",
+      "title": "Droga na zachód",
+      "titleEn": "The road west",
+      "giver": "pw-jan",
+      "taskType": "listening",
+      "skill": "listening",
+      "level": "B2−",
+      "summary": "Jan nails a sheet of bark to the notice board with the names of the whole village on it and one empty line at the bottom; the player holds the charcoal and doesn't know what to write. On the road west hangs the oldest echo of all: a man on his way to the castle, twenty-five years ago, to ask for something back. He says his voice is still strong. They take the same road, and the mist sets off with them. Behind them the tune goes on one note further than ever before (flag pw-act-done).",
+      "requires": {
+        "quests": [
+          "pw-q6"
+        ],
+        "flags": []
+      },
+      "steps": [
+        {
+          "id": "names",
+          "kind": "talk",
+          "npc": "pw-jan",
+          "at": {
+            "map": "powrot",
+            "x": 17,
+            "y": 13
+          },
+          "lines": [
+            {
+              "id": "pw-q7-01",
+              "voice": "man",
+              "text": "Cała wieś. Nikogo… nie zgubiłem.",
+              "en": "The whole village. I haven't… lost anyone.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "reviewed": false
+            },
+            {
+              "id": "pw-q7-02",
+              "voice": "sroka",
+              "text": "Tamta lista nie kłamała. On zresztą też nie, pierwszy raz od dwudziestu pięciu lat.",
+              "en": "That list wasn't lying. And neither was he, for that matter, for the first time in twenty-five years.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "_note": "The list of witnesses she saw in the castle archive (a4-q10), and Wojciech just now.",
+              "reviewed": false
+            }
+          ],
+          "narration": "Jan przybija do tablicy długi kawał kory, tuż obok ostatniego ogłoszenia sołtysa. Wypisał na nim wszystkich: tych, którzy stoją we mgle, i tych, którzy odeszli. Kto wróci, znajdzie tu swoje imię. Na samym dole zostawił jedno puste miejsce. Podaje ci węgiel. Trzymasz go długo w palcach i nie wiesz, co napisać.",
+          "narrationEn": "Jan nails a long piece of bark to the board, right next to the sołtys's last notice. He has written down everyone on it: those who are standing in the mist, and those who have left. Whoever comes back will find their name here. At the very bottom he has left one empty space. He hands you the charcoal. You hold it in your fingers for a long time, and you don't know what to write.",
+          "glossary": [
+            {
+              "form": "zresztą",
+              "base": "zresztą",
+              "english": "for that matter, anyway"
+            },
+            {
+              "form": "przybija",
+              "base": "przybijać / przybić",
+              "english": "to nail"
+            },
+            {
+              "form": "tuż obok",
+              "base": "tuż obok",
+              "english": "right next to"
+            },
+            {
+              "form": "ogłoszenia",
+              "base": "ogłoszenie",
+              "english": "notice"
+            },
+            {
+              "form": "Wypisał",
+              "base": "wypisywać / wypisać",
+              "english": "to write out, list"
+            },
+            {
+              "form": "Na samym dole",
+              "base": "na samym dole",
+              "english": "at the very bottom"
+            },
+            {
+              "form": "węgiel",
+              "base": "węgiel",
+              "english": "charcoal, coal"
+            }
+          ],
+          "_note": "Pays off Jan’s bark (pw-q1, pw-q4) and Zbyszko’s „kto będzie pamiętał, że w ogóle była tu wieś?”. At the notice board (17,13), where the first village’s first notice was: the quest spot wins over the board. The charcoal repeats Pamięć II’s first scene (his name on the wall in charcoal)."
+        },
+        {
+          "id": "oldest",
+          "kind": "listen",
+          "npc": "pw-echo",
+          "at": {
+            "map": "powrot",
+            "x": 10,
+            "y": 15,
+            "w": 1,
+            "h": 2
+          },
+          "lines": [
+            {
+              "id": "pw-q7-03",
+              "voice": "man",
+              "text": "Nie idź tam. Z zamku nikt jeszcze niczego nie przyniósł z powrotem.",
+              "en": "Don't go there. Nobody has ever brought anything back from the castle.",
+              "muffled": true,
+              "_note": "Young Wojtek (voice man, as in both memories).",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q7-04",
+              "voice": "man-deep",
+              "text": "Zejdź mi z drogi, Wojtku. Oddaliście coś, co nie było wasze. Idę po to.",
+              "en": "Get out of my way, Wojtek. You gave away something that wasn't yours. I'm going to get it.",
+              "muffled": true,
+              "_note": "Dobrawa's husband. The only time he is ever heard: his last words before the castle. „wy”: the elders.",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q7-05",
+              "voice": "man",
+              "text": "A jeśli nie zechcą oddać?",
+              "en": "And if they won't give it back?",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q7-06",
+              "voice": "man-deep",
+              "text": "Najpierw poproszę. Potem będę krzyczał. Głos mam jeszcze mocny.",
+              "en": "First I'll ask. Then I'll shout. My voice is still strong.",
+              "muffled": true,
+              "reviewed": false
+            },
+            {
+              "id": "pw-q7-07",
+              "voice": "man-deep",
+              "text": "Powiedz Dobrawie, że wrócę przed nocą. Konika skończę jutro.",
+              "en": "Tell Dobrawa I'll be back before nightfall. I'll finish the little horse tomorrow.",
+              "muffled": true,
+              "_note": "He did finish it, without a word (both memories).",
+              "reviewed": false
+            }
+          ],
+          "questions": [
+            {
+              "id": "pw-q7-qa",
+              "lang": "pl",
+              "prompt": "Kim jest człowiek, który idzie do zamku?",
+              "answers": [
+                "Mężem Dobrawy.",
+                "Młodym sołtysem.",
+                "Kupcem solnym.",
+                "Kowalem z tej wsi."
+              ],
+              "explanation": "„Powiedz Dobrawie, że wrócę… Konika skończę jutro.” This echo is twenty-five years old. The one trying to stop him is Wojtek, today's sołtys.",
+              "keyPhrase": "Powiedz Dobrawie"
+            },
+            {
+              "id": "pw-q7-qb",
+              "lang": "pl",
+              "prompt": "Po co on tam idzie?",
+              "answers": [
+                "Żeby odzyskać to, co oddali inni.",
+                "Żeby zapłacić dług za całą wieś.",
+                "Żeby poprosić o lekarstwo na zarazę.",
+                "Żeby sprzedać tam swoje zabawki."
+              ],
+              "explanation": "„Oddaliście coś, co nie było wasze. Idę po to.” Iść po coś = to go and get something.",
+              "keyPhrase": "Idę po to"
+            },
+            {
+              "id": "pw-q7-qc",
+              "lang": "pl",
+              "prompt": "Co ty już o nim wiesz, a on jeszcze nie?",
+              "answers": [
+                "Że wróci bez głosu.",
+                "Że zginie w drodze do zamku.",
+                "Że Wojtek pójdzie razem z nim.",
+                "Że Dobrawa nie będzie na niego czekać."
+              ],
+              "explanation": "„Głos mam jeszcze mocny.” He came back from the castle mute, and never spoke again.",
+              "keyPhrase": "Głos mam jeszcze mocny"
+            }
+          ],
+          "pass": 2,
+          "glossary": [
+            {
+              "form": "z powrotem",
+              "base": "z powrotem",
+              "english": "back"
+            },
+            {
+              "form": "Zejdź mi z drogi",
+              "base": "schodzić / zejść z drogi",
+              "english": "get out of my way"
+            },
+            {
+              "form": "Oddaliście",
+              "base": "oddawać / oddać",
+              "english": "to give away, give back"
+            },
+            {
+              "form": "Idę po to",
+              "base": "iść po (coś)",
+              "english": "to go and get (something)"
+            },
+            {
+              "form": "nie zechcą",
+              "base": "chcieć / zechcieć",
+              "english": "to be willing, want to"
+            },
+            {
+              "form": "mocny",
+              "base": "mocny",
+              "english": "strong"
+            },
+            {
+              "form": "przed nocą",
+              "base": "noc",
+              "english": "before nightfall"
+            }
+          ],
+          "_note": "On the road, clear of the forge (7,17) and the kapliczka (3,14). If it can sound older and thinner than the other echoes, all the better."
+        },
+        {
+          "id": "leave",
+          "kind": "talk",
+          "npc": "pw-jan",
+          "at": {
+            "map": "powrot",
+            "x": 5,
+            "y": 15,
+            "w": 1,
+            "h": 2
+          },
+          "lines": [
+            {
+              "id": "pw-q7-08",
+              "voice": "man",
+              "text": "Obiecał wrócić… przed nocą. Ja Kasi… też coś obiecałem.",
+              "en": "He promised to be back… before nightfall. I… promised Kasia something too.",
+              "when": {
+                "flag": "a2-jan-voice"
+              },
+              "_note": "„To idź, ale wróć. Obiecałem.” (jan-09)",
+              "reviewed": false
+            },
+            {
+              "id": "pw-q7-09",
+              "voice": "sroka",
+              "text": "Góry. Zimno, stromo i nie ma czego ukraść. Po prostu pięknie.",
+              "en": "Mountains. Cold, steep, and nothing to steal. Just lovely.",
+              "when": {
+                "flag": "a4-sroka-forgiven"
+              },
+              "reviewed": false
+            }
+          ],
+          "narration": "Idziecie tą samą drogą co on, dwadzieścia pięć lat później. Przed wami zaczynają się góry. Mgła rusza razem z wami, jakby czekała tylko na ciebie. Za plecami słychać jeszcze kołysankę. Melodia dochodzi do miejsca, w którym zawsze się urywała, i tym razem idzie o jedną nutę dalej.",
+          "narrationEn": "You take the same road as he did, twenty-five years later. Ahead of you the mountains begin. The mist sets off together with you, as if it had been waiting only for you. Behind you the lullaby can still be heard. The tune comes to the place where it always broke off, and this time it goes on one note further.",
+          "glossary": [
+            {
+              "form": "tą samą drogą co",
+              "base": "ten sam co",
+              "english": "the same … as"
+            },
+            {
+              "form": "stromo",
+              "base": "stromo",
+              "english": "steep(ly)"
+            },
+            {
+              "form": "nie ma czego",
+              "base": "nie ma czego + bezokolicznik",
+              "english": "there is nothing to"
+            },
+            {
+              "form": "rusza",
+              "base": "ruszać / ruszyć",
+              "english": "to set off"
+            },
+            {
+              "form": "Za plecami",
+              "base": "plecy",
+              "english": "behind one’s back"
+            },
+            {
+              "form": "kołysankę",
+              "base": "kołysanka",
+              "english": "lullaby"
+            },
+            {
+              "form": "się urywała",
+              "base": "urywać się / urwać się",
+              "english": "to break off"
+            },
+            {
+              "form": "o jedną nutę dalej",
+              "base": "nuta",
+              "english": "one note further"
+            }
+          ],
+          "_note": "The act’s ending. „Mgła… czekała tylko na ciebie” follows jan-05 (the mist stopped at your fire). The one extra note is where the name would come: a promise, not an answer."
+        }
+      ],
+      "rewards": {
+        "xp": 120
+      },
+      "onComplete": {
+        "setFlags": [
+          "pw-act-done"
+        ],
+        "startQuests": []
+      },
+      "reviewed": false,
+      "_note": "Sets pw-act-done: the road west opens. The west exit is at (2,15–16)."
     }
   ]
 }

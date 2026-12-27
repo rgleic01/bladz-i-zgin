@@ -1,7 +1,7 @@
 {
   "_notes": [
     "Powrót Round 2: the people of the first village in the mist, on the ids pw-<name>. Mute: unvoiced `narration` instead of `ambient` lines (the field Pamięć I's silent man uses; the panel joins the parts). `voice` is required by the schema and used only by their echoes.",
-    "Names and sprite frames are Area 1's. Dobrawa is not here: her hut is empty in part 1, and in part 2 she is at the grave (Round 4).",
+    "Names and sprite frames are Area 1's. In part 1 Dobrawa's hut is empty; from pm2-done on (Round 4) pw-dobrawa stands at the grave and hums. She has no spoken line: her words are in the echoes.",
     "New: pw-echo (a voice hanging in the mist) and pw-jan (a speaker label for Jan's two steps)."
   ],
   "voices": {
@@ -55,19 +55,67 @@
       "voice": "old-man",
       "map": "powrot",
       "role": "The headman, mute. Avoids the player until Part 2 (Round 4). Step elder of pw-q3.",
-      "_note": "In front of his house: suggested tile (10,11), beside the door (9,10). Area 1 had him inside at (10,8).",
+      "_note": "In front of his house: suggested tile (10,11), beside the door (9,10). Area 1 had him inside at (10,8). Round 4: the two lines now fit both before and after pw-q6 (they used to say that he turns his head away, which would be wrong once he has answered).",
       "ambient": [],
       "narration": [
         {
-          "text": "Sołtys odwraca głowę, zanim zdążysz do niego podejść.",
-          "en": "The sołtys turns his head away before you can get to him."
+          "text": "Sołtys Wojciech stoi pod własnymi drzwiami, jakby na kogoś czekał.",
+          "en": "Wojciech the sołtys is standing at his own door as if he were waiting for someone."
         },
         {
-          "text": "Ściska w rękach czapkę, jakby stał w kościele.",
-          "en": "He is gripping his cap in his hands as if he were standing in church."
+          "text": "Ściska w rękach czapkę jak w kościele.",
+          "en": "He is gripping his cap in his hands, as if in church."
         }
       ],
       "states": [],
+      "reviewed": false
+    },
+    {
+      "id": "pw-dobrawa",
+      "name": "Zielarka Dobrawa",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 97
+      },
+      "voice": "old-woman",
+      "map": "powrot",
+      "role": "The herbwoman at her husband’s nameless cross, humming. Steps meet and stay of pw-q5.",
+      "_note": "Stands at (4,24), beside the cross (3,24). `voice` is required by the schema and never used: she doesn’t speak.",
+      "glossary": [
+        {
+          "form": "Wodzi palcem",
+          "base": "wodzić palcem (po czymś)",
+          "english": "to run one’s finger (over something)"
+        },
+        {
+          "form": "zeskrobał",
+          "base": "zeskrobywać / zeskrobać",
+          "english": "to scrape off"
+        },
+        {
+          "form": "się urywa",
+          "base": "urywać się / urwać się",
+          "english": "to break off"
+        }
+      ],
+      "ambient": [],
+      "narration": [
+        {
+          "text": "Dobrawa stoi przy krzyżu i nuci. Wodzi palcem po miejscu, z którego ktoś zeskrobał imię.",
+          "en": "Dobrawa is standing by the cross, humming. She runs her finger over the place where somebody scraped off the name."
+        },
+        {
+          "text": "Kiedy melodia się urywa, zaczyna od początku.",
+          "en": "When the tune breaks off, she starts again from the beginning."
+        }
+      ],
+      "states": [],
+      "visibleWhen": {
+        "flag": "pm2-done"
+      },
+      "hum": {
+        "track": "hum-lullaby"
+      },
       "reviewed": false
     },
     {
@@ -84,7 +132,7 @@
       "ambient": [],
       "narration": [
         {
-          "text": "Karczmarz Maciej wyciera kubek, który dawno jest czysty.",
+          "text": "Karczmarz Maciej wyciera kubek, który od dawna jest czysty.",
           "en": "Maciej the innkeeper is wiping a mug that has long been clean."
         },
         {

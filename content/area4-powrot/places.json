@@ -25,8 +25,8 @@
       "map": "powrot",
       "x": 25,
       "y": 10,
-      "text": "Pod oknem stoi kubek pełen piwa. Piana dawno opadła. Ktoś nalał go na wszelki wypadek.",
-      "en": "Under the window stands a mug full of beer. The froth went down long ago. Somebody poured it just in case.",
+      "text": "Pod oknem stoi kubek pełen piwa. Piana dawno opadła. Ktoś postawił go tu na wszelki wypadek.",
+      "en": "Under the window stands a mug full of beer. The froth went down long ago. Somebody put it here just in case.",
       "_note": "Maciej's mug from pw-r-tally-01."
     },
     {
@@ -43,9 +43,9 @@
       "map": "powrot",
       "x": 3,
       "y": 24,
-      "text": "To ten sam krzyż bez imienia. Pod nim stoi świeca, a wosk jest jeszcze miękki. Ktoś tu był przed chwilą.",
-      "en": "It's the same cross without a name. Under it stands a candle, and the wax is still soft. Someone was here a moment ago.",
-      "_note": "Dobrawa will be here in part 2. If she is drawn here from the start, drop this place."
+      "text": "To ten sam krzyż bez imienia. Pod nim stoi świeca, a wosk jest jeszcze miękki.",
+      "en": "It's the same cross without a name. Under it stands a candle, and the wax is still soft.",
+      "_note": "Fits both parts: nobody is here in part 1, Dobrawa stands beside it in part 2. The candle is hers (pw-q5, step candle)."
     },
     {
       "id": "pw-p-hut-door",
