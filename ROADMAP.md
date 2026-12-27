@@ -243,8 +243,9 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
       stanza). PR #22 merged, placed, voiced and played (2026-12-26). The merchant's painted look merged.
 - [x] Round 4 code: humming NPCs (Dobrawa at the grave, hum-lullaby), the road west to Area 5 (closed until
       pw-act-done), her place at (4,24); brief "Built for Round 4" (2026-12-26).
-- [ ] Round 4: Powrót part 2 (Dobrawa humming at the grave, Wojciech points at himself, the road out), campfire talks,
-      review.
+- [x] Round 4: Powrót part 2 (Dobrawa humming at the grave, Wojciech points at himself, the road out), campfire talks,
+      review. PR #23 merged, voiced (the oldest echo 'distant'), played (2026-12-27).
+- [ ] Powrót enemies: upiory in the mist, away from quest spots and echoes.
 
 Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +
 Loch + the witch trial; Area 4 + Powrót + Pamięć II; Area 5 + Mścisław; Area 6 + the endings + the epilogue.

@@ -322,7 +322,15 @@ Code to build, in order (each before the round that needs it):
       music bus, silent in battles/moments; src/world/hum.ts), track hum-lullaby = our own tune 'lulaj' in the synth's
       new 'hum' voice. powrot: exit to-gory (2,15-16) locked until pw-act-done, then "not built"; object pw-dobrawa
       (4,24) by the scraped cross, look f-zielarka. Brief: "Built for Round 4". Tested hum levels and the exit in
-      the browser. Next: content session "Powrót Round 4". Later: upiory in the Powrót mist.
+      the browser.
+- [x] PR #23 merged (Powrót Round 4, 2026-12-27): pw-q5..q7 (sets pw-act-done), campfire jan-12 + sroka-10, self-review
+      fixes. 29 lines voiced. New: `"muffled": "distant"` (DISTANT_FILTER: highpass 400, lowpass 1900, 3 long
+      echoes, ~2-6 dB under ordinary echoes) on pw-q7 'oldest'. Hum under the candle echo: level 0.07, ducked
+      under the voice (bus 0.068). Painted items can wait for a scene: scene item `after` ("quest"/"quest:step",
+      engine passed()). Played waking → road west + both campfire talks (scratchpad pw4play.mjs; the seed needs
+      pm1-done or resting replays Pamięć I).
+- [ ] Bark on the board + cat by Dobrawa: branch visual/powrot-r4 (NOT merged; waits for Rob). Gallery:
+      https://claude.ai/artifact/LwxVWiFwBRtonc2H8nRcWq. Weak: the cat is a pale blob in the mist.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
