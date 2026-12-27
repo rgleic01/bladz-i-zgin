@@ -60,6 +60,21 @@ export function currentStep(state: State, quest: Quest): QuestStep | undefined {
   return step && withLinesNow(state, resolveStep(step, questVariant(state, quest)));
 }
 
+/**
+ * Whether the story has got past a point: "quest" once it is done, "quest:step" once that step is finished
+ * (the quest is further on, or done). Painted items use it to appear after a scene (`after`).
+ */
+export function passed(state: State, point: string): boolean {
+  const [questId, stepId] = point.split(":");
+  const quest = questById.get(questId);
+  const progress = state.quests[questId];
+  if (!quest || !progress) return false;
+  if (progress.status === "done") return true;
+  if (!stepId) return false;
+  const index = quest.steps.findIndex((step) => step.id === stepId);
+  return index >= 0 && (progress.step ?? 0) > index;
+}
+
 /** The step with only the lines (and a choice's `after` lines) whose `when` holds now. */
 export function withLinesNow<T extends QuestStep>(state: State, step: T): T {
   const holds = (line: VoicedLine) => !line.when || whenMatches(state, line.when);

@@ -1,4 +1,6 @@
 import Phaser from "phaser";
+import { passed } from "../quests/engine";
+import { gameStore } from "../state/store";
 import { ATMOSPHERE_LIGHT, makeTextures } from "./atmosphere";
 import { lookUrl, type PaintedMapLook } from "./looks";
 
@@ -20,8 +22,10 @@ import { lookUrl, type PaintedMapLook } from "./looks";
 /**
  * `z`: the y it sorts at, when that isn't its foot (a roof sorts at its front wall).
  * `prop`: the tile of a prop a quest can clear away (a cell door); the item shows only while that tile is there.
+ * `after`: shown only once the story is past that point ("quest" or "quest:step", engine `passed`): Jan's bark on
+ * the notice board, the cat beside Dobrawa.
  */
-type SceneItem = { s: string; x: number; y: number; z?: number; d?: number; roof?: [number, number, number, number]; prop?: [number, number] };
+type SceneItem = { s: string; x: number; y: number; z?: number; d?: number; roof?: [number, number, number, number]; prop?: [number, number]; after?: string };
 type SceneJson = {
   width: number;
   height: number;
@@ -106,7 +110,7 @@ export class PaintedLook {
       const anim = this.data.anim?.[item.s];
       const standing = { image, item, sways: swaying.has(item.s) && !anim, anim, phase: (item.x * 7 + item.y * 13) % 1000, house };
       this.standing.push(standing);
-      if (item.prop) this.clearable.push(standing);
+      if (item.prop || item.after) this.clearable.push(standing);
     }
     this.addAir(look);
     this.addHearths();
@@ -225,8 +229,8 @@ export class PaintedLook {
   update(time: number): void {
     this.water?.setFrame(Math.floor(time / WATER_MS) % this.data.waterFrames);
     for (const { image, item } of this.clearable) {
-      const [x, y] = item.prop!;
-      image.setVisible(Boolean(this.tilemap.getTileAt(x, y, false, "Props")));
+      const there = !item.prop || Boolean(this.tilemap.getTileAt(item.prop[0], item.prop[1], false, "Props"));
+      image.setVisible(there && (!item.after || passed(gameStore.state, item.after)));
     }
     this.sortActors();
     this.fadeCover();

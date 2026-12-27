@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buyBack } from "../progression/confiscation";
 import { newSave, type SaveData } from "../state/save";
 import { npcById, questById } from "./content";
-import { activeQuests, choose, echoSpotsOn, withLinesNow, figuresOn, finishStep, goneScenery, heardLines, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
+import { activeQuests, choose, passed, echoSpotsOn, withLinesNow, figuresOn, finishStep, goneScenery, heardLines, npcAction, npcPosition, npcVisible, questsStartingAt, npcMarker, questStatus, recordMistake, spotAction, startQuest } from "./engine";
 
 const q = (id: string) => questById.get(id)!;
 /** Reward amounts come from content, so rebalancing grosze doesn't break these tests. */
@@ -351,5 +351,20 @@ describe("a choice option can send a companion away (a4-q10)", () => {
     } finally {
       step.options[0] = original;
     }
+  });
+});
+
+describe("passed: painted items that appear after a scene (Powrót R4)", () => {
+  it("is false before the step, true once it is finished or the quest is done", () => {
+    const state = fresh();
+    expect(passed(state, "pw-q7:names")).toBe(false);
+    state.quests["pw-q7"] = { status: "active", step: 0 };
+    expect(passed(state, "pw-q7:names")).toBe(false);
+    expect(passed(state, "pw-q7")).toBe(false);
+    state.quests["pw-q7"] = { status: "active", step: 1 };
+    expect(passed(state, "pw-q7:names")).toBe(true);
+    state.quests["pw-q5"] = { status: "done" };
+    expect(passed(state, "pw-q5")).toBe(true);
+    expect(passed(state, "no-such-quest")).toBe(false);
   });
 });
