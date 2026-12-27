@@ -424,6 +424,8 @@ add("table", B.table(438, 26, 14, False)), add("long-table", B.table(439, 46, 14
 add("hive0", B.beehive(442)), add("hay", B.haystack(443))
 if NIGHT:  # the salt merchant's wagon, waiting by the inn for the dawn; the child asleep in the cradle
     add("salt-wagon", B.salt_wagon(449)), add("cradle-child", B.cradle(450, child=True))
+if MIST and not MEMORY:  # Powrót part 2: Jan's bark of names on the notice board
+    add("bark-names", B.bark_names())
 if MIST:  # the herbwoman's hut: the empty cradle she keeps herbs in, and the little horse on a shelf by her bed
     add("cradle", B.cradle(444)), add("wall-shelf", B.wall_shelf(445)), add("toy-horse", B.toy_horse(446)), add("door-shut", B.door_shut(447)), add("notebook", B.notebook(448))
 # Fences and palisade.
@@ -582,6 +584,10 @@ else:  # what people left where they stood when the words went
     put("door-shut", 26 * T + 8, 19 * T + 16, z=19 * T + 1)  # the church: the priest left and locked it
     put("notebook", 16 * T + 8, 21 * T + 9, z=21 * T + 15)  # open on the barrel top (pw-q4's read spot 16,21)
     put("toy-horse", 14 * T + 10, 20 * T + 12, prop=[15, 22], z=20 * T + 16)
+    # part 2 (painted items that wait for a scene, PaintedLook `after`): Jan's bark nailed over the old notices once
+    # he has put up the names (pw-q7, step names); Jan and Kasia's cat beside Dobrawa at the grave once pw-q5 is done
+    put("bark-names", 17 * T + 5, 13 * T + 4, z=13 * T + 16, after="pw-q7:names")
+    put("cat", 5 * T + 5, 24 * T + 12, after="pw-q5")
 
 
 # ---- shadows: buildings cast theirs down and to the right; everything else gets a contact shadow
