@@ -10,6 +10,10 @@ describe("area banks feed the duels", () => {
     it(`${creature.key}: first duel and rematch stay in area ${creature.area}`, () => {
       const setup = { hp: creature.hp, hearts: creature.hearts, draw: { formats: creature.formats, tags: creature.tags, difficulty: creature.difficulty, creature: creature.id, area: creature.area } };
       const first = startTrial(bank, setup, seededRng(1));
+      for (const item of first.items) expect(item.area).toBe(creature.area);
+      // A rematch is filled from the area's general banks; an area whose banks haven't arrived yet (Area 5 before
+      // Round 2) has only the creatures' own items, so there is nothing to test a rematch against.
+      if (!bank.some((item) => item.area === creature.area && !item.creature)) return;
       const rematch = startTrial(bank, setup, seededRng(2), new Set(first.items.map((item) => item.id)));
       for (const item of [...first.items, ...rematch.items]) expect(item.area).toBe(creature.area);
       const fresh = rematch.items.filter((item) => !first.items.some((seen) => seen.id === item.id));

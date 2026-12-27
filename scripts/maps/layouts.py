@@ -993,3 +993,168 @@ PAMIEC2 = {
         ("npc", "pm2-maz", 7, 17, 1, 1, {"npc": "pm2-maz"}),                      # by the forge fire; at the wagon (33,14) for the farewell
     ],
 }
+
+
+# gory: Area 5's valley (placeholder, 2026-12-27, until the painted map; the brief's Places table follows it).
+# The road from Powrót comes in on the east edge (rows 14-15) and runs west past the village to the cave of the
+# sleeping knights (stone, 2-8 x 11-18, mouth at 8,14-15). Village: the inn (door 29,12), the wooden church
+# (door 37,12), a house (door 28,18), the gaździna's house (door 36,18), the kapliczka (cross 22,13), the notice
+# board (33,13). The path north (x 20-21) passes the hala and the szałas (door 10,7) and climbs to the mine (przelecz).
+GORY = {
+    "key": "gory",
+    "palette": "forest",
+    "terrain": """
+PPPPPPPPPPPPPPPPPPPP,,PPPPPPPPPPPPPPPPPPPPPPPPPP
+PPPPPPPPPPPPPPPPPPPP,,PPPPPPPPPPPPPPPPPPPPPPPPPP
+PP.PPPPPP...........,,..................PPPPPPPP
+PP.PPPPPP...........,,..................PPPPPPPP
+PP.PPPPP#####.......,,..................PPPPPPPP
+PP.PPPPP#___#.......,,..................PPPPPPPP
+PP.PPPPP#___#.......,,........................PP
+PP......##D##.......,,........................PP
+PP..................,,....#######.#######.....PP
+PP..................,,....#_____#.#_____#.....PP
+PP..................,,....#_____#.#_____#.....PP
+PPSSSSSSS...........,,....#_____#.#_____#.....PP
+PPS=====S...........,,....###D###.###D###.....PP
+PPS=====S...........,,......,........,........PP
+PPS======,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PPS======,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PPS=====S...................,.......,.........PP
+PPS=====S...................,.......,.........PP
+PPSSSSSSS.................##D##...##D##.......PP
+PP........................#___#...#___#.......PP
+PP........................#___#...#___#.......PP
+PP........................#####...#####.......PP
+PPPPPPPPPPP...................................PP
+PPPPPPPPPPP...................................PP
+PPPPPPPPPPP.............................PPPPPPPP
+PPPPPPPPPPP.............................PPPPPPPP
+PPPPPPPPPPP.............................PPPPPPPP
+PPPPPPPPPPP.............................PPPPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+""",
+    "props": """
+                                                
+                                                
+                                                
+                 "            @                 
+                        @                       
+         u O  "                                 
+                                   @            
+                                                
+                "                         y     
+      "                        O     i          
+             "             hth     h   h        
+                                                
+           y                                    
+    B B               K          s              
+                                                
+                                                
+    B B                                         
+               @                                
+                                                
+                           B       B            
+            @                        $      @   
+                                                
+                        y                       
+                                                
+                 @                              
+                      @        y                
+                                                
+                                                
+                                                
+                                                
+""",
+    "objects": [
+        ("spawn", "spawn", 44, 14, 1, 1, {}),
+        ("exit", "to-powrot", 47, 14, 1, 2, {"target": "powrot"}),           # back east, to the swallowed village
+        ("exit", "to-przelecz", 20, 0, 2, 1, {"target": "przelecz"}),        # up past the hala to the mine
+        ("shrine", "kapliczka", 22, 14, 1, 1, {}),                           # below the wayside cross
+        # Speaking creatures: 2 slots for gory's 3 (wila, bebok, planetnik; content/area5/creatures.json), drawn per run.
+        ("creature", "hala", 14, 9, 1, 1, {}),                               # on the pasture
+        ("creature", "zagroda", 31, 24, 1, 1, {}),                           # south of the village
+    ],
+}
+
+
+# przelecz: the mine's mouth (stone, 3-12 x 3-9, mouth 7-8,9), the old forge (door 16,12), miners' huts (doors 6,21
+# and 14,21), the switchbacks up (x 20-21 → row 19 → x 35-36 → row 11 → x 27-28) to the pass (22-33 x 2-4) and the
+# road down to the castle on the north edge (27-28, 0; shut until the Area 5 gate). Placeholder, 2026-12-27.
+PRZELECZ = {
+    "key": "przelecz",
+    "palette": "forest",
+    "terrain": """
+PPPPPPPPPPPPPPPPPPPPPPPPPPP,,PPPPPPPPPPPPPPPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPP,,PPPPPPPPPPPPPPPPPPP
+PP....................,,,,,,,,,,,,....PPPPPPPPPP
+PP.SSSSSSSSSS.........,,,,,,,,,,,,....PPPPPPPPPP
+PP.S========S.........,,,,,,,,,,,,....PPPPPPPPPP
+PP.S========S..............,,.........PPPPPPPPPP
+PP.S========S..............,,.........PPPPPPPPPP
+PP.S========S..............,,.........PPPPPPPPPP
+PP.S========S.######.......,,.........PPPPPPPPPP
+PP.SSSS==SSSS.#____#.......,,.........PPPPPPPPPP
+PP.....,,.....#____#.......,,.................PP
+PP.....,,.....#____#.......,,,,,,,,,,.........PP
+PPPPPP.,,.....##D###...............,,.........PP
+PPPPPP.,,.......,..................,,.PPPPPPPPPP
+PPPPPP.,,.......,..................,,.PPPPPPPPPP
+PPPPPP.,,.......,..................,,.PPPPPPPPPP
+PPPPPP.,,.......,..................,,.PPPPPPPPPP
+PPPPPP.,,.......,..................,,.PPPPPPPPPP
+PP.....,,.......,..................,,.PPPPPPPPPP
+PP....,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.........PP
+PP..................,,........................PP
+PP..##D###..##D###..,,........................PP
+PP..#____#..#____#..,,..PPPPPPPPPPPPPPPPPPPPPPPP
+PP..#____#..#____#..,,..PPPPPPPPPPPPPPPPPPPPPPPP
+PP..######..######..,,..PPPPPPPPPPPPPPPPPPPPPPPP
+PP..................,,..PPPPPPPPPPPPPPPPPPPPPPPP
+PP..................,,..PPPPPPPPPPPPPPPPPPPPPPPP
+PP..................,,..PPPPPPPPPPPPPPPPPPPPPPPP
+PPPPPPPPPPPPPPPPPPPP,,PPPPPPPPPPPPPPPPPPPPPPPPPP
+PPPPPPPPPPPPPPPPPPPP,,PPPPPPPPPPPPPPPPPPPPPPPPPP
+""",
+    "props": """
+                                                
+                                                
+                                                
+                                   @            
+                        @                       
+     u    O                                     
+                               @                
+      $                 @                       
+                              @                 
+               O                                
+                A L                             
+                                                
+                                                
+           y          @                         
+                                 @              
+            @      y                            
+                          @                     
+                                                
+                                                
+                                                
+                       K               @        
+                             y                  
+     B       B                                  
+                u                               
+                                                
+                                                
+                                                
+                                                
+                                                
+                                                
+""",
+    "objects": [
+        ("spawn", "spawn", 20, 26, 1, 1, {}),
+        ("exit", "to-gory", 20, 29, 2, 1, {"target": "gory"}),               # down to the valley
+        ("exit", "to-zamek", 27, 0, 2, 1, {"target": "zamek", "locked": "true", "unlockFlag": "a5-gate-passed"}),  # the castle road (Area 6)
+        ("shrine", "kapliczka", 23, 21, 1, 1, {}),                           # the cross at the first bend
+        # Speaking creatures: 1 slot for przelecz's 2 (latawiec, dziwozona), drawn per run.
+        ("creature", "piarg", 31, 15, 1, 1, {}),                             # on the scree between the legs
+    ],
+}

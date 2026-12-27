@@ -13,7 +13,7 @@
   ],
   "reviewed": true,
   "startMap": "prolog",
-  "mapAreas": { "prolog": 1, "village": 1, "forest": 1, "town-test": 1, "bagna": 2, "pamiec1": 2, "gosciniec": 3, "miasteczko": 3, "loch": 3, "wybrzeze": 4, "port": 4, "powrot": 4, "pamiec2": 4 },
+  "mapAreas": { "prolog": 1, "village": 1, "forest": 1, "town-test": 1, "bagna": 2, "pamiec1": 2, "gosciniec": 3, "miasteczko": 3, "loch": 3, "wybrzeze": 4, "port": 4, "powrot": 4, "pamiec2": 4, "gory": 5, "przelecz": 5 },
   "player": { "walkSheet": "Commissions/Rogue.png" },
   "labels": {
     "exitLocked": "Tędy jeszcze nie przejdziesz.",
@@ -49,7 +49,8 @@
       { "area": 2, "map": "bagna", "x": 31, "y": 7, "afterQuest": "a2-q1" },
       { "area": 3, "map": "miasteczko", "x": 17, "y": 11 },
       { "area": 4, "map": "port", "x": 25, "y": 11 },
-      { "area": 4, "map": "powrot", "x": 17, "y": 13 }
+      { "area": 4, "map": "powrot", "x": 17, "y": 13 },
+      { "area": 5, "map": "gory", "x": 33, "y": 13 }
     ],
     "boardTitle": "Tablica ogłoszeń",
     "boardEmpty": "Na tablicy nie ma nic nowego.",
