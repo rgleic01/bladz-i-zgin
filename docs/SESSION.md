@@ -331,6 +331,8 @@ Code to build, in order (each before the round that needs it):
       pm1-done or resting replays Pamięć I).
 - [ ] Bark on the board + cat by Dobrawa: branch visual/powrot-r4 (NOT merged; waits for Rob). Gallery:
       https://claude.ai/artifact/LwxVWiFwBRtonc2H8nRcWq. Weak: the cat is a pale blob in the mist.
+- [x] Powrót upiory (main, 2026-12-27): enemy upior-mgly (240 HP, look = Area 1 upiór, e-upior-mgly), four on powrot
+      at (8,4), (4,7), (36,7), (32,24): ≥6 tiles from every spot/echo/NPC/road. Browser: wander, battle starts.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
