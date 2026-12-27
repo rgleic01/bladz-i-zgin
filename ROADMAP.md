@@ -247,6 +247,15 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
       review. PR #23 merged, voiced (the oldest echo 'distant'), played (2026-12-27).
 - [x] Powrót enemies: upiory in the mist, away from quest spots and echoes (2026-12-27).
 
+**Area 5 „Góry”** (B2, Mścisław, the Żmij, gate „Próba echa”; brief docs/plans/polish-brief-area5.md, agreed 2026-12-27):
+- [x] Prep code: line `standard`, `"echo": "mountain"`, voice `mscislaw` (2026-12-27).
+- [ ] Round 1: readings + speaking creatures (Wiła, Bebok; Płanetnik, Latawiec, Dziwożona return).
+- [ ] Rounds 2–4: listening banks A, B, C.
+- [ ] Code before Round 5: format `inscription` + step kind; maps `gory` and `przelecz` (gallery first); Mścisław in
+      companions.json; the Area 5 enemies and the Żmij.
+- [ ] Round 5: gate, relic „Ostroga rycerza”, chests, haggles, inscriptions.
+- [ ] Round 6–7: story quests, the mountain people, campfire talks. Round 8: review.
+
 Interludes and companions follow the build order in WORLD_PLAN §12: Area 2 + Jan + Pamięć I; Area 3 + Sroka +
 Loch + the witch trial; Area 4 + Powrót + Pamięć II; Area 5 + Mścisław; Area 6 + the endings + the epilogue.
 

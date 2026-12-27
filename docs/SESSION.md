@@ -340,7 +340,7 @@ Code to build, in order (each before the round that needs it):
 - [x] Area 5 prep code (2026-12-27): line `standard` (shown with transcripts: trial, quest, campfire, gate, duel; label
       world.json dialogue.standard „W polszczyźnie ogólnej:”, unreviewed), `"echo": "mountain"` (MOUNTAIN_FILTER),
       content check for both, voice `mscislaw` (Charon 0.86). joinParty already existed. Still to build: format
-      `inscription` + step kind, maps gory + przelecz, Mścisław in companions.json. Brief still waits for Rob.
+      `inscription` + step kind, maps gory + przelecz, Mścisław in companions.json. Rob said go on the brief (2026-12-27): Round 1 prompt given to him.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows

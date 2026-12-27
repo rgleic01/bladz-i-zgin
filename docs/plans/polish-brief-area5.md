@@ -1,8 +1,6 @@
 # Brief: Area 5 „Góry” (the mountains), B2
 
-**Draft for Rob (2026-12-27): nothing in it is written yet.** Read it, change what you like, and say "go" before the
-content session starts Round 1. The decisions Rob should look at first are listed under "Decisions made in this
-brief".
+**Agreed with Rob (2026-12-27): "go".** The decisions under "Decisions made in this brief" stand.
 
 For the Polish content session. Like Area 4, Area 5 comes in **rounds**. For each round: write the files it names
 straight into the repo, run `npm run check`, push a branch `content/area5-<round>` (e.g. `content/area5-r1`) and open
