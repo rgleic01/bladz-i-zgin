@@ -1909,7 +1909,7 @@
               "voice": "man",
               "text": "Nie idź tam. Z zamku nikt jeszcze niczego nie przyniósł z powrotem.",
               "en": "Don't go there. Nobody has ever brought anything back from the castle.",
-              "muffled": true,
+              "muffled": "distant",
               "_note": "Young Wojtek (voice man, as in both memories).",
               "reviewed": false
             },
@@ -1918,7 +1918,7 @@
               "voice": "man-deep",
               "text": "Zejdź mi z drogi, Wojtku. Oddaliście coś, co nie było wasze. Idę po to.",
               "en": "Get out of my way, Wojtek. You gave away something that wasn't yours. I'm going to get it.",
-              "muffled": true,
+              "muffled": "distant",
               "_note": "Dobrawa's husband. The only time he is ever heard: his last words before the castle. „wy”: the elders.",
               "reviewed": false
             },
@@ -1927,7 +1927,7 @@
               "voice": "man",
               "text": "A jeśli nie zechcą oddać?",
               "en": "And if they won't give it back?",
-              "muffled": true,
+              "muffled": "distant",
               "reviewed": false
             },
             {
@@ -1935,7 +1935,7 @@
               "voice": "man-deep",
               "text": "Najpierw poproszę. Potem będę krzyczał. Głos mam jeszcze mocny.",
               "en": "First I'll ask. Then I'll shout. My voice is still strong.",
-              "muffled": true,
+              "muffled": "distant",
               "reviewed": false
             },
             {
@@ -1943,7 +1943,7 @@
               "voice": "man-deep",
               "text": "Powiedz Dobrawie, że wrócę przed nocą. Konika skończę jutro.",
               "en": "Tell Dobrawa I'll be back before nightfall. I'll finish the little horse tomorrow.",
-              "muffled": true,
+              "muffled": "distant",
               "_note": "He did finish it, without a word (both memories).",
               "reviewed": false
             }

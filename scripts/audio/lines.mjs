@@ -30,6 +30,16 @@ export function fastPaceFor(source) {
  */
 export const ECHO_GAP = "___";
 export const MUFFLE_FILTER = "lowpass=f=2600,lowpass=f=3400,aecho=0.8:0.5:70|140:0.3|0.15,volume=2.0";
+/**
+ * `"muffled": "distant"`: an echo much older than the rest (Powrót's 25-year-old one): thinner (the body cut away
+ * below 400 Hz, the top lower still), further off (quieter, longer and more echoes).
+ */
+export const DISTANT_FILTER = "highpass=f=400,highpass=f=300,lowpass=f=1900,lowpass=f=2500,aecho=0.8:0.6:110|240|400:0.35|0.22|0.12,volume=2.8";
+
+/** The ffmpeg filter for a collected line's `muffled` (true or "distant"); undefined for a plain line. */
+export function muffleFilter(muffled) {
+  return muffled === "distant" ? DISTANT_FILTER : muffled ? MUFFLE_FILTER : undefined;
+}
 export const ECHO_GAP_SECONDS = 1.1;
 export const ECHO_GAP_SOUND = `anoisesrc=color=brown:amplitude=0.05:r=24000:d=${ECHO_GAP_SECONDS},lowpass=f=600,afade=t=in:d=0.35,afade=t=out:st=${ECHO_GAP_SECONDS - 0.4}:d=0.4`;
 
@@ -67,7 +77,7 @@ function walk(value, found, source) {
         text: value.text,
         source,
         fast: value.pace === "fast" ? fastPaceFor(source) : 0,
-        muffled: value.muffled === true || value.text.includes(ECHO_GAP),
+        muffled: value.muffled === "distant" ? "distant" : value.muffled === true || value.text.includes(ECHO_GAP),
       });
     }
     for (const [key, child] of Object.entries(value)) if (!key.startsWith("_")) walk(child, found, source);
@@ -93,7 +103,7 @@ export function collectLines(contentDir) {
     // The game finds a recording by voice and text, so one line has one pace: the fastest any copy asks for.
     entry.fast = Math.max(entry.fast, line.fast);
     // Likewise one sound: muffled if any copy is.
-    entry.muffled ||= line.muffled;
+    entry.muffled = entry.muffled === "distant" || line.muffled === "distant" ? "distant" : entry.muffled || line.muffled;
     byKey.set(key, entry);
   }
   return [...byKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
@@ -109,7 +119,8 @@ export function audioFileName(line, voiceSettings, spoken = line.text) {
   // What is said joins the hash only when it differs from the text, so other lines keep their files.
   const said = spoken === line.text ? [] : [spoken];
   // The muffle joins the hash only for muffled lines, so every other line keeps its file.
-  const effect = [...(line.muffled ? [MUFFLE_FILTER] : []), ...(line.text.includes(ECHO_GAP) ? [ECHO_GAP_SOUND] : [])];
+  const filter = muffleFilter(line.muffled);
+  const effect = [...(filter ? [filter] : []), ...(line.text.includes(ECHO_GAP) ? [ECHO_GAP_SOUND] : [])];
   const hash = createHash("sha256").update(JSON.stringify([AUDIO_FORMAT, voiceSettings, line.text, ...said, ...effect])).digest("hex");
   return `${line.voice}-${hash.slice(0, 16)}.mp3`;
 }

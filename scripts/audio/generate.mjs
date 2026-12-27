@@ -12,7 +12,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { audioFileName, AUDIO_FORMAT, collectLines, ECHO_GAP, ECHO_GAP_SOUND, echoParts, lineSettings, MUFFLE_FILTER, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, AUDIO_FORMAT, collectLines, ECHO_GAP, ECHO_GAP_SOUND, echoParts, lineSettings, MUFFLE_FILTER, muffleFilter, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const outDir = join(root, "public", "audio");
@@ -77,7 +77,7 @@ async function synthesize(text, settings, languageCode) {
  * A muffled line (Powrót) through MUFFLE_FILTER (needs ffmpeg on PATH). `parts` are MP3s joined in order;
  * `null` marks the echo gap, filled with ECHO_GAP_SOUND.
  */
-function muffle(parts, name) {
+function muffle(parts, name, filter = MUFFLE_FILTER) {
   const base = join(tmpdir(), `bladz-${process.pid}-${name}`);
   const output = `${base}.out.mp3`;
   const inputs = [];
@@ -90,7 +90,7 @@ function muffle(parts, name) {
     } else inputs.push("-f", "lavfi", "-i", ECHO_GAP_SOUND);
     labels.push(`[${index}:a]aresample=24000,aformat=channel_layouts=mono[p${index}]`);
   });
-  const join_ = `${labels.join(";")};${parts.map((_, index) => `[p${index}]`).join("")}concat=n=${parts.length}:v=0:a=1,${MUFFLE_FILTER}[out]`;
+  const join_ = `${labels.join(";")};${parts.map((_, index) => `[p${index}]`).join("")}concat=n=${parts.length}:v=0:a=1,${filter}[out]`;
   try {
     execFileSync("ffmpeg", ["-loglevel", "error", "-y", ...inputs, "-filter_complex", join_, "-map", "[out]", "-codec:a", "libmp3lame", "-q:a", "4", output]);
     return readFileSync(output);
@@ -106,10 +106,10 @@ async function render(line, settings, languageCode) {
     const [before, after] = echoParts(line.spoken);
     const voiced = async (text) => (text ? synthesize(text, settings, languageCode) : undefined);
     const parts = [await voiced(before), null, await voiced(after)].filter((part) => part !== undefined);
-    return muffle(parts, line.file);
+    return muffle(parts, line.file, muffleFilter(line.muffled) ?? MUFFLE_FILTER);
   }
   const mp3 = await synthesize(line.spoken, settings, languageCode);
-  return line.muffled ? muffle([mp3], line.file) : mp3;
+  return line.muffled ? muffle([mp3], line.file, muffleFilter(line.muffled)) : mp3;
 }
 
 /** Runs tasks with at most `limit` in flight. */

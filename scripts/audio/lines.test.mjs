@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { audioFileName, collectLines, echoParts, FAST_PACE, fastPaceFor, lineSettings, MUFFLE_FILTER, speechInput, spokenText } from "./lines.mjs";
+import { audioFileName, collectLines, echoParts, FAST_PACE, fastPaceFor, lineSettings, MUFFLE_FILTER, muffleFilter, speechInput, spokenText } from "./lines.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const lines = collectLines(join(root, "content"));
@@ -38,6 +38,13 @@ describe("voiced lines", () => {
     expect(MUFFLE_FILTER).toMatch(/lowpass/);
     // Any line with a gap in content is collected as muffled.
     for (const found of lines.filter((entry) => entry.text.includes("___"))) expect(found.muffled, found.text).toBe(true);
+    // A distant (much older) echo sounds different from an ordinary one, and its lines are collected as distant.
+    expect(audioFileName({ ...line, muffled: "distant" }, settings)).not.toBe(audioFileName({ ...line, muffled: true }, settings));
+    expect(muffleFilter("distant")).toMatch(/highpass/);
+    expect(muffleFilter(false)).toBeUndefined();
+    const distant = lines.filter((entry) => entry.muffled === "distant");
+    expect(distant.length).toBeGreaterThan(0);
+    for (const found of distant) expect(found.sources).toContain("area4-powrot/quests.json");
   });
 
   it("renders a fast line quicker, under its own file name, and leaves other lines alone", () => {
