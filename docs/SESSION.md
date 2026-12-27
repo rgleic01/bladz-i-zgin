@@ -348,6 +348,14 @@ Code to build, in order (each before the round that needs it):
       Note: the dev server reloaded the page twice mid-duel in my scripts (not reproducible; no reload code in game).
       Brief: "Built for Round 2" block + Round 1 facts. NEXT (Rob said start): inscription format, Area 5 enemies +
       Żmij, Mścisław companions.json, painted maps (gallery first).
+- [x] Area 5 enemies + Żmij (2026-12-27, main): niedzwiedz, zbojnik-gorski (+ -2, a pair), halny, stolem-gorski,
+      boss-zmij (defeatFlag a5-zmij-defeated, 3 actions, weak to spear + iron); placeholder DawnLike sprites, Polish
+      names are drafts for Round 8. Levels 11–14 in progression.json; perks for levels 12 + 14 (4 new, draft Polish).
+      balance.test "Area 5" (trio, L10 A4 kit): ordinary naive ≤0.75 / smart ≥0.9; Żmij L11 0.10, + harpun 0.42.
+      Retune the Żmij once the Area 5 shop, the cold-iron spearhead (weakenedBy, a5-q6) and Mścisław exist.
+      Party of four: engine allows 2 companions; decide (pick two at a kapliczka?) when Mścisław goes in.
+      NEXT: inscription format + step kind, Mścisław in companions.json, painted maps gory + przelecz (gallery first),
+      then painted art for the 5 enemies.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows

@@ -319,7 +319,9 @@ trust unlocks (WORLD_PLAN §4.3), including the *Ostatnia warta* flag at the top
 levels in companions.json.
 
 ### Round 8 (small): review and fill-ins
-Names and attack names for the Area 5 enemies and the Żmij (Claude Code writes first drafts), the Żmij's dying line
+Names and attack names for the Area 5 enemies and the Żmij (Claude Code's first drafts are in content/enemies.json:
+niedzwiedz, zbojnik-gorski, halny, stolem-gorski, boss-zmij), the four level-12/14 perks in content/perks.json
+(fleet-foot „Lekka noga”, steady-heart, thick-hide, good-name „Dobre imię”: drafts, doubts in its `_notes`), the Żmij's dying line
 (`defeatLine`), the shop's item names, labels for anything new (the inscription panel, and world.json
 `dialogue.standard` „W polszczyźnie ogólnej:”, added by Claude Code: confirm or replace), fill-ins from the playtest.
 Return corrected entries only, with a note of what changed.

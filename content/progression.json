@@ -5,7 +5,7 @@
     "Area 1 is worth roughly 400–500 XP (reading quests ~80 each, battles 5–40), so a player leaves it around level 3–4.",
     "On a level-up the current HP rises by the maxHp gained; it is not a full heal.",
     "Growth is gentle on purpose: damage is subtractive (attack + power − defence), so +1 defence or attack is worth a lot against Area 1 enemies.",
-    "Labels: {level} is replaced by the number. Unsure: 'Szybkość' (speed) and 'Życie' (HP) as stat names; 'PŻ' (punkty życia) is another common choice in Polish games.",
+    "Levels 11–14 (Claude Code, 2026-12-27) carry the same pattern on for Areas 5 and 6: +4 HP a level, defence and speed on odd levels, attack on even ones, each xp step 100 more than the last.", "Labels: {level} is replaced by the number. Unsure: 'Szybkość' (speed) and 'Życie' (HP) as stat names; 'PŻ' (punkty życia) is another common choice in Polish games.",
     "Inventory labels unsure: 'Załóż' (put on) is used for weapons too; 'Zawsze pod ręką' (always at hand) marks the bow, usable in every fight without equipping; 'Moc' for a weapon's power."
   ],
   "levels": [
@@ -18,7 +18,11 @@
     { "level": 7, "xp": 1400, "maxHp": 54, "attack": 8, "defence": 6, "speed": 8 },
     { "level": 8, "xp": 1900, "maxHp": 58, "attack": 9, "defence": 6, "speed": 8 },
     { "level": 9, "xp": 2500, "maxHp": 62, "attack": 9, "defence": 7, "speed": 9 },
-    { "level": 10, "xp": 3200, "maxHp": 66, "attack": 10, "defence": 7, "speed": 9 }
+    { "level": 10, "xp": 3200, "maxHp": 66, "attack": 10, "defence": 7, "speed": 9 },
+    { "level": 11, "xp": 4000, "maxHp": 70, "attack": 10, "defence": 8, "speed": 10 },
+    { "level": 12, "xp": 4900, "maxHp": 74, "attack": 11, "defence": 8, "speed": 10 },
+    { "level": 13, "xp": 5900, "maxHp": 78, "attack": 11, "defence": 9, "speed": 11 },
+    { "level": 14, "xp": 7000, "maxHp": 82, "attack": 12, "defence": 9, "speed": 11 }
   ],
   "labels": {
     "level": "Poziom",

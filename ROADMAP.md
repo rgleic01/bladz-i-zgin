@@ -253,7 +253,7 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
       voiced, played (2026-12-27); placeholder maps gory + przelecz.
 - [ ] Rounds 2–4: listening banks A, B, C.
 - [ ] Code before Round 5: format `inscription` + step kind; maps `gory` and `przelecz` (gallery first); Mścisław in
-      companions.json; the Area 5 enemies and the Żmij.
+      companions.json; the Area 5 enemies and the Żmij (numbers + levels 11–14 + perks done 2026-12-27; art later).
 - [ ] Round 5: gate, relic „Ostroga rycerza”, chests, haggles, inscriptions.
 - [ ] Round 6–7: story quests, the mountain people, campfire talks. Round 8: review.
 

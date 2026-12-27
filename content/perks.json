@@ -26,7 +26,7 @@
       "pending": "inventory button when a choice is waiting"
     }
   },
-  "_notes": ["Names use the folk register and real idioms where one fits: „Końskie zdrowie” (robust health, lit. 'a horse's health'), „Ciężka ręka” ('a heavy hand', someone who hits hard), „Cios łaski” (coup de grâce).", "The panel calls a perk „dar” (a gift or knack), so it doesn't clash with „Umiejętności”, the battle menu's skills.", "Terms follow the existing UI: „obrażenia”, „Energia”, „Życie”, „Atak”, „Ogłuszenie”, „Serca”, „Pokaż tekst”, „świeca”, „zadania”. The number 1 is written as a word („jedno serce”, „jednym punktem”); other numbers are digits.", "Check: the English for steady-flame and second-wick says 'each listening trial', and so does the Polish, but the code limits free transcripts to creatures, chests and relic stages (patient-ear names those three). If that matters, use the patient-ear wording for both."],
+  "_notes": ["Names use the folk register and real idioms where one fits: „Końskie zdrowie” (robust health, lit. 'a horse's health'), „Ciężka ręka” ('a heavy hand', someone who hits hard), „Cios łaski” (coup de grâce).", "The panel calls a perk „dar” (a gift or knack), so it doesn't clash with „Umiejętności”, the battle menu's skills.", "Terms follow the existing UI: „obrażenia”, „Energia”, „Życie”, „Atak”, „Ogłuszenie”, „Serca”, „Pokaż tekst”, „świeca”, „zadania”. The number 1 is written as a word („jedno serce”, „jednym punktem”); other numbers are digits.", "Check: the English for steady-flame and second-wick says 'each listening trial', and so does the Polish, but the code limits free transcripts to creatures, chests and relic stages (patient-ear names those three). If that matters, use the patient-ear wording for both.", "Levels 12 and 14 (Claude Code, 2026-12-27, for Areas 5–6): fleet-foot, steady-heart, thick-hide, good-name. Names and descriptions are Claude Code's Polish, unreviewed (Area 5 Round 8). Unsure: „Lekka noga” (meant as 'light on one's feet'; „lekka ręka” is the idiom I know, so a better name is welcome); „Dobre imię” (a good name = reputation, so people pay more: does it read that way?); „jeszcze jedno serce” / „jeszcze o 15% więcej” to say they stack with the earlier perks."],
   "reviewed": false,
   "labels": {
     "title": "Nowy dar",
@@ -116,6 +116,38 @@
       "description": "W każdej próbie słuchania możesz jeszcze raz pokazać tekst za darmo, bez świecy.",
       "descriptionEn": "In each listening trial, one more free look at the text (no candle).",
       "effect": { "freeTranscript": 1 }
+    },
+    {
+      "id": "fleet-foot",
+      "name": "Lekka noga",
+      "nameEn": "Light Foot",
+      "description": "Masz jeden punkt szybkości więcej.",
+      "descriptionEn": "+1 speed.",
+      "effect": { "bonus": { "speed": 1 } }
+    },
+    {
+      "id": "steady-heart",
+      "name": "Spokojne serce",
+      "nameEn": "Steady Heart",
+      "description": "W próbach słuchania ze stworami, przy skrzyniach i w drodze po relikwię masz jeszcze jedno serce.",
+      "descriptionEn": "One more extra heart in listening trials with creatures, chests and relics.",
+      "effect": { "trialHearts": 1 }
+    },
+    {
+      "id": "thick-hide",
+      "name": "Gruba skóra",
+      "nameEn": "Thick Hide",
+      "description": "Masz 10 punktów życia więcej.",
+      "descriptionEn": "+10 max HP.",
+      "effect": { "bonus": { "maxHp": 10 } }
+    },
+    {
+      "id": "good-name",
+      "name": "Dobre imię",
+      "nameEn": "Good Name",
+      "description": "Za zadania dostajesz jeszcze o 15% więcej groszy.",
+      "descriptionEn": "Another 15% more grosze from quests.",
+      "effect": { "questMoney": 0.15 }
     }
   ],
   "offers": [
@@ -123,6 +155,8 @@
     { "level": 4, "perks": ["deep-breath", "steady-flame"] },
     { "level": 6, "perks": ["finishing-blow", "fair-pay"] },
     { "level": 8, "perks": ["thick-blood", "herb-lore"] },
-    { "level": 10, "perks": ["strong-arm", "second-wick"] }
+    { "level": 10, "perks": ["strong-arm", "second-wick"] },
+    { "level": 12, "perks": ["fleet-foot", "steady-heart"] },
+    { "level": 14, "perks": ["thick-hide", "good-name"] }
   ]
 }

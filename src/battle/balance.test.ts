@@ -629,3 +629,70 @@ describe("Area 4 balance (hero + Jan + Sroka)", () => {
     expect(smetek["L9 A4 kit, alone"]).toBeLessThanOrEqual(0.05);
   });
 });
+
+describe("Area 5 balance (hero + Jan + Sroka, Area 4 kit)", () => {
+  const trio = ["jan", "sroka"];
+  /** Arriving from Area 4 with the port's kit (Area 5's shop and the cold-iron spearhead come later). */
+  const kit =
+    (levelIndex: number): Character =>
+    (store) => {
+      area3ShopGearAt(levelIndex)(store);
+      store.update((state) => {
+        state.player.gold = 1000;
+      });
+      for (const id of ["kord", "brygantyna"]) expect(buy(store, "a4-kupiec-portowy", id).ok).toBe(true);
+      equip(store, "kord");
+      equip(store, "brygantyna");
+      store.update((state) => {
+        state.player.hp = 1000;
+      });
+    };
+  /** The port's harpoon (a spear) in hand instead of the kord: the Żmij is weak to spears. */
+  const withHarpoon =
+    (character: Character): Character =>
+    (store) => {
+      character(store);
+      expect(buy(store, "a4-kupiec-portowy", "harpun").ok).toBe(true);
+      equip(store, "harpun");
+      store.update((state) => {
+        state.player.hp = 1000;
+      });
+    };
+  const ordinary = ["niedzwiedz", "zbojnik-gorski", "halny"];
+  const rates = Object.fromEntries(
+    [...ordinary, "stolem-gorski"].map((id) => [
+      id,
+      { naive: winRate(id, partyNaive, kit(9), undefined, trio), smart: winRate(id, partyThorough, kit(9), undefined, trio) },
+    ]),
+  );
+  const zmij = {
+    "L10 A4 kit": winRate("boss-zmij", partyThorough, kit(9), undefined, trio),
+    "L11 A4 kit": winRate("boss-zmij", partyThorough, kit(10), undefined, trio),
+    "L11 A4 kit + harpun": winRate("boss-zmij", partyThorough, withHarpoon(kit(10)), undefined, trio),
+    "L11 A4 kit, alone": winRate("boss-zmij", partyThorough, kit(10)),
+  };
+
+  it("prints the current win rates", () => {
+    console.table(rates);
+    console.table(zmij);
+  });
+
+  it("mountain fights are won by a party that uses weaknesses, and punish just attacking", () => {
+    // Measured 2026-12-27 (L10, Area 4 kit, trio; naive / smart): niedźwiedź 0.23/1, zbójnicy (pair) 0.50/1,
+    // halny 0.68/1, Stolem górski (elite) 0/0.95.
+    for (const [id, r] of Object.entries(rates)) expect(r.smart, id).toBeGreaterThanOrEqual(0.9);
+    for (const id of ordinary) expect(rates[id].naive, id).toBeLessThanOrEqual(0.75);
+    expect(rates["stolem-gorski"].naive).toBeLessThanOrEqual(0.2);
+  });
+
+  it("the Żmij is hard with the Area 4 kit, and a spear helps a lot", () => {
+    // Measured 2026-12-27 (235 HP, attack 14, 3 actions, shield 7): L10 0.00, L11 0.10, L11 + harpun 0.42, alone 0.
+    // Room left on purpose for the Area 5 shop, the cold-iron spearhead (a5-q6) and Mścisław: retune once they exist.
+    expect(zmij["L10 A4 kit"]).toBeLessThanOrEqual(0.1);
+    expect(zmij["L11 A4 kit"]).toBeGreaterThanOrEqual(0.03);
+    expect(zmij["L11 A4 kit"]).toBeLessThanOrEqual(0.3);
+    expect(zmij["L11 A4 kit + harpun"]).toBeGreaterThan(zmij["L11 A4 kit"] + 0.15);
+    expect(zmij["L11 A4 kit + harpun"]).toBeLessThanOrEqual(0.6);
+    expect(zmij["L11 A4 kit, alone"]).toBeLessThanOrEqual(0.05);
+  });
+});
