@@ -1072,3 +1072,22 @@ def salt_wagon(seed):
         c.put(x, y, v, "ember")
     c.outline()
     return c
+
+
+def bark_names():
+    """Jan's strip of birch bark nailed to Powrót's notice board (pw-q7): white bark with dark lenticels, rows of
+    charcoal names, one row left empty near the bottom. 9 × 11."""
+    c = Canvas(9, 11)
+    for y in range(11):
+        for x in range(9):
+            edge = x in (0, 8) or y in (0, 10)
+            c.put(x, y, (0.62 if edge else 0.8) - 0.03 * (y % 3 == 0), "birch")
+    for x, y in ((1, 2), (6, 0), (3, 9), (7, 6)):  # lenticels
+        c.put(x, y, 0.25, "birch")
+    for row in (2, 4, 6, 9):  # names in charcoal; the row at 8 stays empty
+        for x in range(2, 7 if row != 6 else 5):
+            if (x + row) % 4:
+                c.put(x, row, 0.12, "stone")
+    c.put(4, 0, 0.4, "stone")  # the nail
+    c.outline()
+    return c
