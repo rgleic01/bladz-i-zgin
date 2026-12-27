@@ -1,0 +1,1814 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 5 readings, Round 1 (docs/plans/polish-brief-area5.md; shape of Area 4's), level B2. 14 readings. In chests (9): the legend of the sleeping knights, the knights' oath, an order from the castle, the overseer's report, a list of miners by number, the forge ledger, the village's third letter to the castle, a bestiary page on the Żmij, a grandmother's letter. On the board (5): the pass, the bear, Advent in the church, the mine's hiring notice, the baca's tally.",
+    "The village is ZATURNIE (invented: za + turnie, „behind the crags”; w Zaturniu, z Zaturnia; I found no real village of that name). People: ksiądz Błażej, sołtys Tomasz, the guide Kasper, baca Jędrzej, juhas Jędruś and his girl Marysia (in service in Kruczyn), her grandmother gaździna Rozalia, the late smith Bartosz (his widow has the key), the overseer Ulryk. Miners: Walenty (7), Florian (12), the organist (19), Kacper (31), 44, Michał (45, dead), Szczepan (who wrote the names).",
+    "The letter's lemmas, bases as asked: mowa (a5-r-legend-01, a5-r-oath-01), dotrzymywać / dotrzymać (a5-r-legend-01, a5-r-oath-01), ocalać / ocalić (a5-r-oath-01).",
+    "The lord's name appears nowhere: „pan na zamku”, „stary pan”, „Z woli pana”. The village believes the old lord died in the plague year and doesn't know who rules now.",
+    "Grammar in focus: diminutives and what they do (a5-r-letter-02), the archaic register (a5-r-oath-01, all glossed), impersonal nakazuje się / odesłano / wychodzi się, numbers as nouns (a5-r-roll-01), reported speech. Mountain words, all glossed: baca, juhas, gazda, gaździna, hala, żentyca, halny, zbójnik. No dialect spelling in the readings.",
+    "Facts for later rounds: the pass closed on St Martin's; a light on it at night; hoofbeats in the rock four times, after midnight, from the side of the hala; the stone of cold iron lies behind the anvil under a hide; the lord's name was ordered filed off all the ironwork, and Bartosz filed off only as much as he had to; singing and humming are banned in the mine, and the men hum anyway; each miner keeps one memory for his neighbour; number 58 crossed off on a Monday; eleven men taken from Zaturnie, two back; on the hala 232 sheep and one too many; a Mass for the old lord on the first Friday of Advent.",
+    "Clue B: the baca's „dopóki matka śpiewa, dziecko śpi”; humming keeps the grandmother's errand in her head on the way to the hala; her lullaby „o gwiazdach i o mgle, co łąki przykrywa” (the first stanza from Pamięć I). Clue A: the order, the report, the letter, the ledger, the Mass."
+  ],
+  "board": {
+    "perRun": 4
+  },
+  "readings": [
+    {
+      "id": "a5-r-legend-01",
+      "kind": "legend",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 20,
+        "xp": 50
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "O rycerzach, którzy śpią pod górą",
+        "level": "B2",
+        "text": "O RYCERZACH, KTÓRZY ŚPIĄ POD GÓRĄ. Spisał ksiądz Błażej z opowieści starych baców, nie dodając nic od siebie.\n\nDawno temu, kiedy w dolinie nie było jeszcze ani zamku, ani kościoła, przyszli w góry obcy z ogniem i żelazem. Książę tej ziemi miał tylko stu rycerzy. Bronili przełęczy trzy dni i trzy noce i nikogo nie przepuścili, ale żaden z nich nie wrócił do domu. Nie dlatego, że zginęli. Kiedy książę przyszedł im podziękować, zastał ich siedzących pod skałą, z mieczami na kolanach. Spali. Nie obudził ich ani róg, ani płacz żon.\n\nWtedy z jaskini wyszedł starzec, którego nikt wcześniej nie widział, i powiedział: „Nie budź ich, książę. Obiecali strzec tej ziemi, dopóki będzie ich potrzebowała, a takiej obietnicy nie da się dotrzymać w jednym życiu.” Książę kazał więc zanieść rycerzy w głąb góry i tam ich zostawić, razem z końmi.\n\nOd tamtej pory śpią. Bacowie mówią, że raz na pokolenie ktoś do nich trafia, zwykle przypadkiem, szukając zgubionej owcy. Pewien kowal spędził tam podobno całą noc i podkuł wszystkie konie. Dostał za to worek wiórów. Roześmiał się, wysypał je po drodze, a rano znalazł na dnie worka jeden, który się zaczepił. Był ze szczerego złota.\n\nStarzy ludzie nie zgadzają się tylko co do jednego: kiedy rycerze się obudzą. Jedni mówią, że wtedy, gdy wróg stanie na przełęczy. Inni się z tego śmieją, bo wrogowie stali na niej nieraz, a pod górą było cicho. Najstarszy baca, jakiego znałem, powiedział mi coś innego: „Obudzą się, gdy ziemia zamilknie.”\n\nZapytałem, co to znaczy. Odpowiedział, że ziemia mówi cały czas: potokiem, dzwonkami owiec, ludzką mową, pieśnią przy ogniu. Kto śpi w jej środku, ten słyszy ją przez sen i dlatego śpi spokojnie. „To jak z dzieckiem w kołysce”, dodał. „Dopóki matka śpiewa, dziecko śpi. Kiedy przestanie, otwiera oczy.”\n\nNie umiem powiedzieć, ile w tym prawdy. Zapisuję tylko, że tej jesieni z naszych lasów zniknęły ptaki, a nocą, kiedy klękam w zakrystii, słyszę pod podłogą coś, co przypomina kroki konia.",
+        "glossary": [
+          {
+            "form": "baców",
+            "base": "baca",
+            "english": "head shepherd"
+          },
+          {
+            "form": "przełęczy",
+            "base": "przełęcz",
+            "english": "mountain pass"
+          },
+          {
+            "form": "zastał",
+            "base": "zastawać / zastać",
+            "english": "to find (someone somewhere)"
+          },
+          {
+            "form": "strzec",
+            "base": "strzec (czegoś)",
+            "english": "to guard"
+          },
+          {
+            "form": "dotrzymać",
+            "base": "dotrzymywać / dotrzymać",
+            "english": "to keep (a promise, one's word)"
+          },
+          {
+            "form": "podkuł",
+            "base": "podkuwać / podkuć",
+            "english": "to shoe (a horse)"
+          },
+          {
+            "form": "wiórów",
+            "base": "wiór",
+            "english": "wood shaving"
+          },
+          {
+            "form": "ze szczerego złota",
+            "base": "szczere złoto",
+            "english": "of pure gold"
+          },
+          {
+            "form": "mową",
+            "base": "mowa",
+            "english": "speech, language"
+          },
+          {
+            "form": "zamilknie",
+            "base": "milknąć / zamilknąć",
+            "english": "to fall silent"
+          },
+          {
+            "form": "zakrystii",
+            "base": "zakrystia",
+            "english": "sacristy"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-legend-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego książę nie obudził swoich rycerzy?",
+            "answers": [
+              "Bo we śnie dalej pełnią swoją służbę.",
+              "Bo bał się ich gniewu po bitwie.",
+              "Bo starzec zamknął przed nim jaskinię.",
+              "Bo ich rany musiały się najpierw zagoić."
+            ],
+            "explanation": "„Takiej obietnicy nie da się dotrzymać w jednym życiu”: they promised to guard the land as long as it needs them, so they sleep instead of dying.",
+            "keyPhrase": "nie da się dotrzymać w jednym życiu"
+          },
+          {
+            "id": "a5-r-legend-01-q2",
+            "lang": "pl",
+            "prompt": "Jaki błąd popełnił kowal?",
+            "answers": [
+              "Wyrzucił zapłatę, bo nie wiedział, ile jest warta.",
+              "Zażądał złota, zanim skończył pracę.",
+              "Zgubił drogę i nigdy nie wrócił do domu.",
+              "Obudził konie, chociaż mu tego zabroniono."
+            ],
+            "explanation": "He laughed at the sack of shavings and „wysypał je po drodze”. The one left at the bottom „był ze szczerego złota”.",
+            "keyPhrase": "wysypał je po drodze"
+          },
+          {
+            "id": "a5-r-legend-01-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego, zdaniem najstarszego bacy, rycerze śpią spokojnie?",
+            "answers": [
+              "Bo słyszą przez sen głosy ziemi.",
+              "Bo wróg nigdy nie wróci na przełęcz.",
+              "Bo pilnuje ich starzec z jaskini.",
+              "Bo żony co noc śpiewają im pieśni."
+            ],
+            "explanation": "„Kto śpi w jej środku, ten słyszy ją przez sen i dlatego śpi spokojnie.” The land speaks in streams, bells, human speech and songs.",
+            "keyPhrase": "słyszy ją przez sen"
+          },
+          {
+            "id": "a5-r-legend-01-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego ksiądz jest zaniepokojony tej jesieni?",
+            "answers": [
+              "Bo to, co mówił baca, zaczyna się chyba spełniać.",
+              "Bo bacowie przestali przychodzić do kościoła.",
+              "Bo ktoś kopie w nocy tunel pod zakrystią.",
+              "Bo nikt we wsi nie chce już słuchać tej starej legendy."
+            ],
+            "explanation": "The birds have gone (the land is falling silent), and under the floor he hears „coś, co przypomina kroki konia”. He draws no conclusion himself.",
+            "keyPhrase": "coś, co przypomina kroki konia"
+          }
+        ]
+      },
+      "_note": "Beat 2. „Obudzą się, gdy ziemia zamilknie” is the brief's phrase. The sleeping knights and the smith who shoes their horses and is paid in shavings that turn to gold are genuine Tatra legend (Giewont); the promise and the silence are the game's own. The baca's cradle comparison is on purpose (clue B). Written down by ksiądz Błażej, priest of Zaturnie."
+    },
+    {
+      "id": "a5-r-oath-01",
+      "kind": "oath",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 18,
+        "xp": 48
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Przysięga stu",
+        "level": "B2",
+        "text": "PRZYSIĘGA STU. Przepisana z pergaminu, który leży w zakrystii kościoła w Zaturniu. Stare słowa zostawiono tak, jak były.\n\nStając przed ziemią, która mnie zrodziła, i przed braćmi, którzy stoją obok, przysięgam:\n\nStrzec będę tej ziemi, póki mi starczy sił, a gdy sił nie stanie, strzec jej będę snem swoim.\n\nDanego słowa dotrzymam, choćby nikt go już nie pamiętał.\n\nSłabszego nie opuszczę, albowiem i ja byłem słaby.\n\nNie podniosę miecza w gniewie, jeno w obronie.\n\nZłota za służbę nie wezmę. Kto służy za złoto, ten złotu służy.\n\nKto by tej ziemi chciał odebrać jej mowę, ten wrogiem moim będzie, choćby nosił koronę.\n\nŻycie ocalić to rzecz wielka, lecz imię ocalić to rzecz większa. Życie bowiem dostaje człowiek od matki raz, a imię daje mu matka co dnia, ilekroć go woła.\n\nGdybym tę przysięgę złamał, niechaj imię moje wymażą i niechaj go nikt nie wypowie, ni żywy, ni umarły.\n\nA jeśli jej dotrzymam, nie chcę nagrody ni pieśni. Niech mnie jeno zawołają, gdy będę potrzebny.\n\nTako rzekłem i tak uczynię.\n\nDopisek późniejszą ręką: Pod przysięgą podpisało się stu rycerzy. Kiedy oglądałem ten pergamin jako młody ksiądz, umiałem przeczytać wszystkie imiona. Dziś pergamin jest cały, atrament nie wyblakł, a jednak dziewięćdziesięciu dziewięciu imion nie da się już odczytać. Litery są, tylko nic nie znaczą. Zostało jedno: Mścisław.",
+        "glossary": [
+          {
+            "form": "przysięgam",
+            "base": "przysięgać / przysiąc",
+            "english": "to swear, take an oath"
+          },
+          {
+            "form": "póki",
+            "base": "póki",
+            "english": "as long as (old or literary)"
+          },
+          {
+            "form": "gdy sił nie stanie",
+            "base": "nie stawać / nie stać (czegoś)",
+            "english": "when strength runs out (old)"
+          },
+          {
+            "form": "dotrzymam",
+            "base": "dotrzymywać / dotrzymać",
+            "english": "to keep (one's word)"
+          },
+          {
+            "form": "albowiem",
+            "base": "albowiem",
+            "english": "for, because (old)"
+          },
+          {
+            "form": "jeno",
+            "base": "jeno",
+            "english": "only (old)"
+          },
+          {
+            "form": "mowę",
+            "base": "mowa",
+            "english": "speech, language"
+          },
+          {
+            "form": "ocalić",
+            "base": "ocalać / ocalić",
+            "english": "to save, rescue"
+          },
+          {
+            "form": "ilekroć",
+            "base": "ilekroć",
+            "english": "every time, whenever"
+          },
+          {
+            "form": "niechaj",
+            "base": "niechaj",
+            "english": "let, may (old: niech)"
+          },
+          {
+            "form": "Tako rzekłem",
+            "base": "rzec",
+            "english": "thus I have spoken (old)"
+          },
+          {
+            "form": "wyblakł",
+            "base": "blaknąć / wyblaknąć",
+            "english": "to fade"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-oath-01-q1",
+            "lang": "pl",
+            "prompt": "Co rycerz obiecuje na czas, kiedy zabraknie mu sił?",
+            "answers": [
+              "Że będzie jej strzegł we śnie.",
+              "Że odda miecz młodszemu bratu.",
+              "Że wróci wtedy do swojej rodziny.",
+              "Że poprosi króla o następcę."
+            ],
+            "explanation": "„A gdy sił nie stanie, strzec jej będę snem swoim.” Gdy sił nie stanie = when there's no strength left.",
+            "keyPhrase": "strzec jej będę snem swoim"
+          },
+          {
+            "id": "a5-r-oath-01-q2",
+            "lang": "pl",
+            "prompt": "Kiedy wolno mu użyć miecza?",
+            "answers": [
+              "Tylko wtedy, kiedy kogoś broni.",
+              "Tylko wtedy, kiedy każe mu książę.",
+              "Zawsze, kiedy zobaczy obcego.",
+              "Nigdy, bo przysięga tego zabrania."
+            ],
+            "explanation": "„Nie podniosę miecza w gniewie, jeno w obronie.” Jeno is an old word for tylko.",
+            "keyPhrase": "jeno w obronie"
+          },
+          {
+            "id": "a5-r-oath-01-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego imię jest tu ważniejsze niż życie?",
+            "answers": [
+              "Bo matka daje je dziecku wciąż od nowa.",
+              "Bo rycerz bez imienia nie dostanie zapłaty.",
+              "Bo imię dostaje się dopiero po bitwie.",
+              "Bo życie można stracić, a imienia nie."
+            ],
+            "explanation": "Life is given once, „a imię daje mu matka co dnia, ilekroć go woła”: a name lives only as long as someone calls it.",
+            "keyPhrase": "imię daje mu matka co dnia"
+          },
+          {
+            "id": "a5-r-oath-01-q4",
+            "lang": "pl",
+            "prompt": "Co dziwnego stało się z podpisami?",
+            "answers": [
+              "Prawie żadnego nie da się już zrozumieć.",
+              "Ktoś wyciął je z pergaminu nożem.",
+              "Wyblakły tak samo jak cała reszta tekstu.",
+              "Przybyło ich, odkąd ksiądz był młody."
+            ],
+            "explanation": "The parchment is whole and the ink hasn't faded, yet ninety-nine names can't be read: „Litery są, tylko nic nie znaczą.”",
+            "keyPhrase": "Litery są, tylko nic nie znaczą"
+          }
+        ]
+      },
+      "_note": "The relic's theme. Old register for recognition: póki, albowiem, jeno, niechaj, ni… ni, choćby, tako rzekłem, „gdy sił nie stanie” (nie stawać = to run out). It names Mścisław, the only knight whose name can still be read, which is why he alone wakes in a5-q3. If the name should wait for that scene, cut the last sentence and question 4. Loot from late in the area would suit it best."
+    },
+    {
+      "id": "a5-r-order-01",
+      "kind": "order",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 19,
+        "xp": 48
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Pismo z zamku do nadzorcy",
+        "level": "B2",
+        "text": "PISMO Z ZAMKU DO NADZORCY KOPALNI. Dane w wigilię świętego Marcina.\n\nZ woli pana nakazuje się, co następuje.\n\nPo pierwsze. Od pierwszej niedzieli adwentu praca w kopalni trwa dzień i noc, na trzy zmiany. Wolne niedzielne popołudnia, na które zamek dotąd pozwalał, zostają zniesione.\n\nPo drugie. W spisach i raportach podaje się odtąd same numery ludzi. Dawne spisy z imionami należy odesłać na zamek, a kopii nie robić.\n\nPo trzecie. Zaległą zapłatę wydać solą i suknem. Gdyby ktoś domagał się pieniędzy, przypomnieć mu, ile sam jest winien.\n\nPo czwarte. Kto usłyszy w skale kroki albo rżenie koni, ma natychmiast przerwać pracę i powiadomić nadzorcę, a nikomu innemu o tym nie mówić. Nadzorca zapisze dzień, godzinę i stronę, z której dochodził dźwięk.\n\nPo piąte. Śpiewanie pod ziemią jest zabronione. Zabronione jest również nucenie.\n\nPo szóste. Raport o wydobyciu ma przychodzić na zamek co miesiąc, w pierwszą noc po nowiu, pisany czytelnie i dużymi literami, gdyż pan czyta sam i przy jednej świecy.\n\nPan życzy sobie dodać, że jest z nadzorcy zadowolony i że o nim pamięta.\n\n[Zamiast podpisu pieczęć z czerwonego wosku: wieża o trzech oknach, nad nią półksiężyc.]\n\nNa odwrocie, węglem, ręką nadzorcy:\n\nPieczęć prawdziwa, pismo zarządcy. Zapytałem posłańca, czy widział pana. Odpowiedział, że pana nikt nie widuje, tylko światło w oknie. Zapytałem, od jak dawna. Policzył na palcach, przestał i poprosił o konia.",
+        "glossary": [
+          {
+            "form": "Z woli",
+            "base": "z woli (kogoś)",
+            "english": "by the will of"
+          },
+          {
+            "form": "nakazuje się",
+            "base": "nakazywać / nakazać",
+            "english": "it is ordered"
+          },
+          {
+            "form": "zniesione",
+            "base": "znosić / znieść",
+            "english": "abolished"
+          },
+          {
+            "form": "odtąd",
+            "base": "odtąd",
+            "english": "from now on"
+          },
+          {
+            "form": "Zaległą",
+            "base": "zaległy",
+            "english": "overdue, outstanding"
+          },
+          {
+            "form": "domagał się",
+            "base": "domagać się (czegoś)",
+            "english": "to demand"
+          },
+          {
+            "form": "rżenie",
+            "base": "rżenie",
+            "english": "neighing"
+          },
+          {
+            "form": "powiadomić",
+            "base": "powiadamiać / powiadomić",
+            "english": "to notify"
+          },
+          {
+            "form": "nucenie",
+            "base": "nucenie",
+            "english": "humming"
+          },
+          {
+            "form": "nowiu",
+            "base": "nów",
+            "english": "new moon"
+          },
+          {
+            "form": "gdyż",
+            "base": "gdyż",
+            "english": "because, as (formal)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-order-01-q1",
+            "lang": "pl",
+            "prompt": "Co zmienia się dla robotników w adwencie?",
+            "answers": [
+              "Stracą jedyny wolny czas, jaki mieli.",
+              "Będą pracować krócej, ale tylko nocą.",
+              "Dostaną wolne od soboty do poniedziałku.",
+              "Wrócą na święta do swoich rodzin."
+            ],
+            "explanation": "Work goes on day and night, and „wolne niedzielne popołudnia… zostają zniesione”. Znosić / znieść here = to abolish.",
+            "keyPhrase": "zostają zniesione"
+          },
+          {
+            "id": "a5-r-order-01-q2",
+            "lang": "pl",
+            "prompt": "Jak zamek chce uniknąć płacenia pieniędzmi?",
+            "answers": [
+              "Da towar, a niezadowolonym przypomni o ich długach.",
+              "Odeśle do domu wszystkich, którzy proszą o zapłatę.",
+              "Zapłaci dopiero wtedy, kiedy skończy się adwent.",
+              "Każe nadzorcy zapłacić z własnej kieszeni."
+            ],
+            "explanation": "„Wydać solą i suknem”, and whoever demands money is to be reminded „ile sam jest winien”.",
+            "keyPhrase": "przypomnieć mu, ile sam jest winien"
+          },
+          {
+            "id": "a5-r-order-01-q3",
+            "lang": "pl",
+            "prompt": "Co wynika z punktu czwartego?",
+            "answers": [
+              "Że zamek wie już o dźwiękach w skale.",
+              "Że w kopalni pracują też konie.",
+              "Że nadzorca źle słyszy na jedno ucho.",
+              "Że robotnicy kłamią, żeby odpocząć."
+            ],
+            "explanation": "The order names „kroki albo rżenie koni” before anyone in the mine has reported them, and wants the day, the hour and the direction.",
+            "keyPhrase": "kroki albo rżenie koni"
+          },
+          {
+            "id": "a5-r-order-01-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego posłaniec przestał liczyć na palcach?",
+            "answers": [
+              "Bo wystraszył się tego, co mu wyszło.",
+              "Bo nie umiał liczyć dalej niż do dziesięciu.",
+              "Bo nadzorca zabronił mu odpowiadać.",
+              "Bo przypomniał sobie, kiedy widział pana."
+            ],
+            "explanation": "He was counting how long it is since anyone saw the lord, stopped, and asked for his horse. The text leaves the reason to you.",
+            "keyPhrase": "Policzył na palcach, przestał i poprosił o konia"
+          }
+        ]
+      },
+      "_note": "Beat 5: the mine's orders „z woli pana”, dated this autumn (St Martin's Eve = 10 November), with a seal instead of a signature. The seal is Area 4's. „W niedzielę tylko do południa” comes from Maciek's letter in Area 3. Point 4 shows that the castle knows about the hoofbeats in the rock; nothing says why it cares."
+    },
+    {
+      "id": "a5-r-report-01",
+      "kind": "report",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 21,
+        "xp": 52
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Raport nadzorcy",
+        "level": "B2",
+        "text": "RAPORT O WYDOBYCIU. Miesiąc listopad. Do pana na zamku, do rąk własnych.\n\nWydobyto sto dwadzieścia wozów rudy, o trzydzieści mniej niż w październiku. Przyczyny podaję niżej, zgodnie z prawdą, bo tak mi kazano.\n\nPo pierwsze, woda. W dolnej sztolni stoi po kolana i nikt nie wie, skąd się wzięła. Po drugie, powietrze. Na najniższym poziomie gasną kaganki, chociaż nie ma przeciągu. Po trzecie, ludzie. Z ludźmi jest najgorzej.\n\nNa początku miesiąca było ich osiemdziesięciu czterech. Dwóch zginęło pod skałą, sześciu uciekło w stronę przełęczy. Nie szukałem ich, bo śnieg od razu zasypał ślady. Zostało siedemdziesięciu sześciu. Tej liczby jestem pewien, liczę ich dwa razy dziennie.\n\nMniej pewne jest to, co się z nimi dzieje. Schodzą na dół zdrowi, a po kilku tygodniach zapominają: najpierw drogę do izby, potem wieś, z której przyszli. Numer 31, dobry cieśla, zapytał mnie wczoraj, czy ma żonę. Zajrzałem do starego spisu. Ma. Nie powiedziałem mu, bo nowe przepisy zabraniają łączyć numery z imionami.\n\nRobotnicy znaleźli na to własny sposób. Przed snem każdy opowiada sąsiadowi jedną rzecz o swoim domu, a rano sąsiad mu ją oddaje. Nie zabroniłem im tego, bo nie ma na to przepisu. Chłopak z numerem 58 mówi zawsze o siostrze, która po niego przyjdzie. Dlatego dziś pamięta o niej cała kopalnia, nawet ci, którzy nie pamiętają własnych matek.\n\nNa pytanie z ostatniego pisma odpowiadam: tak, kroki w skale słyszano cztery razy, zawsze po północy i zawsze od strony hali. Kazałem milczeć. Śpiewać zabroniłem. Nucą i tak, tylko ciszej.\n\nOd tygodnia noszę w rękawie kartkę, na której zapisałem, jak się nazywam. Proszę nie uważać tego za skargę.\n\nO zapłatę dla ludzi proszę po raz trzeci. Sól im się skończyła, a sukna nie da się zjeść.\n\nProszę także, by pan zechciał mi kiedyś napisać, czy czyta moje raporty. Piszę je od ośmiu lat i nigdy nie dostałem innej odpowiedzi niż rozkaz.\n\nUlryk, nadzorca",
+        "glossary": [
+          {
+            "form": "Wydobyto",
+            "base": "wydobywać / wydobyć",
+            "english": "was mined, extracted"
+          },
+          {
+            "form": "rudy",
+            "base": "ruda",
+            "english": "ore"
+          },
+          {
+            "form": "sztolni",
+            "base": "sztolnia",
+            "english": "mine tunnel, adit"
+          },
+          {
+            "form": "kaganki",
+            "base": "kaganek",
+            "english": "small oil lamp"
+          },
+          {
+            "form": "przeciągu",
+            "base": "przeciąg",
+            "english": "draught"
+          },
+          {
+            "form": "zasypał",
+            "base": "zasypywać / zasypać",
+            "english": "to cover up, bury"
+          },
+          {
+            "form": "cieśla",
+            "base": "cieśla",
+            "english": "carpenter"
+          },
+          {
+            "form": "spisu",
+            "base": "spis",
+            "english": "list, register"
+          },
+          {
+            "form": "przepisy",
+            "base": "przepis",
+            "english": "rule, regulation"
+          },
+          {
+            "form": "hali",
+            "base": "hala",
+            "english": "mountain pasture"
+          },
+          {
+            "form": "zechciał",
+            "base": "chcieć / zechcieć",
+            "english": "would be so kind as to (formal)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-report-01-q1",
+            "lang": "pl",
+            "prompt": "Co jest dla nadzorcy największym kłopotem?",
+            "answers": [
+              "To, że robotnicy tracą pamięć.",
+              "To, że woda zalewa dolną sztolnię.",
+              "To, że brakuje wozów na rudę.",
+              "To, że śnieg zasypał przełęcz."
+            ],
+            "explanation": "„Z ludźmi jest najgorzej”, he says, and then explains what happens to them after a few weeks: „zapominają”.",
+            "keyPhrase": "Z ludźmi jest najgorzej"
+          },
+          {
+            "id": "a5-r-report-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego nadzorca nie odpowiedział cieśli?",
+            "answers": [
+              "Bo bał się złamać nowy przepis.",
+              "Bo nie znalazł go w starym spisie.",
+              "Bo żona cieśli już dawno nie żyje.",
+              "Bo nie zrozumiał jego pytania."
+            ],
+            "explanation": "He checked: „Ma.” But the new rules „zabraniają łączyć numery z imionami”, so he kept quiet, and wrote it down here instead.",
+            "keyPhrase": "nowe przepisy zabraniają"
+          },
+          {
+            "id": "a5-r-report-01-q3",
+            "lang": "pl",
+            "prompt": "Jak robotnicy bronią się przed zapominaniem?",
+            "answers": [
+              "Pilnują nawzajem swoich wspomnień.",
+              "Zapisują wszystko węglem na ścianach.",
+              "Śpiewają głośno przez całą zmianę.",
+              "Powtarzają przed snem swoje numery."
+            ],
+            "explanation": "Each tells his neighbour one thing about home, „a rano sąsiad mu ją oddaje”: one man's memory is kept by another.",
+            "keyPhrase": "a rano sąsiad mu ją oddaje"
+          },
+          {
+            "id": "a5-r-report-01-q4",
+            "lang": "pl",
+            "prompt": "Jaka wątpliwość kryje się w ostatniej prośbie?",
+            "answers": [
+              "Czy ktokolwiek naprawdę czyta te raporty.",
+              "Czy zamek zna drogę do kopalni.",
+              "Czy ktoś młodszy nie zajmie wkrótce jego miejsca.",
+              "Czy pan nie jest z niego niezadowolony."
+            ],
+            "explanation": "Eight years of reports, and never any answer „niż rozkaz”: he has begun to wonder who, if anyone, is at the other end.",
+            "keyPhrase": "czy czyta moje raporty"
+          }
+        ]
+      },
+      "_note": "Answers a5-r-order-01. The boy, number 58, is Sroka's brother Szymek (never named; cf. „Mówi, że ma siostrę, która go stąd wykupi”, Area 3). Sums: 84 − 2 − 6 = 76; 150 − 30 = 120. The men's trick (each keeps one memory for a neighbour) is new. The overseer is called Ulryk: frightened and exact, not cruel."
+    },
+    {
+      "id": "a5-r-roll-01",
+      "kind": "roll",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 17,
+        "xp": 44
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Spis ludzi, zmiana nocna",
+        "level": "B2",
+        "text": "SPIS LUDZI. ZMIANA NOCNA. Imion nie wpisywać.\n\nNumer 7. Kopie od dziewięciu lat. Dług spłacony dwa razy. Nie odszedł, bo nie wie, dokąd miałby pójść.\nNumer 12. Silny, powolny, słucha poleceń. Dług: dwadzieścia groszy.\nNumer 19. Stary. Do lżejszej pracy, nosi wodę.\nNumer 31. Cieśla. Pyta o żonę. Nie odpowiadać.\nNumer 44. Uciekał trzy razy. Za każdym razem wracał sam i pytał, gdzie śpi.\nNumer 45. Zmarł w październiku. Numer wolny.\nNumer 58. Chłopak, drobny, wchodzi tam, gdzie dorosły się nie zmieści. Skreślony. Powodu nie podano.\n\nNa odwrocie, węglem, inną ręką:\n\nSiódemka to Walenty, ale mówcie mu Walek, bo na „Walek” podnosi głowę. Lubi gwizdać.\n\nDwunastka ma na imię Florian. Taki wielki chłop, a boi się ciemności. Niech ktoś zawsze idzie przed nim z kagankiem i niech nikt się nie śmieje.\n\nDziewiętnastka był kiedyś organistą. Nie pamięta gdzie, ale palce mu się ruszają przez sen.\n\nTrzydziestka jedynka: Kacper. Żona ma na imię Barbara. Powiedzcie mu to, nawet jeśli nie wolno. Zwłaszcza jeśli nie wolno.\n\nCzterdziestka czwórka nie mówi, jak się nazywa, i chyba nie chce, żeby pytać. Trzeba to uszanować.\n\nCzterdziestka piątka to był Michał. Tego numeru nie dawajcie nikomu.\n\nO małym z pięćdziesiątki ósemki nic nie wiem. W poniedziałek jeszcze był. Zostawił pod kocem swój chleb, więc nie odszedł sam z siebie.\n\nJeżeli to czytasz, a mnie nie ma już na liście, to byłem Szczepan. Możesz zapomnieć resztę.",
+        "glossary": [
+          {
+            "form": "Dług",
+            "base": "dług",
+            "english": "debt"
+          },
+          {
+            "form": "poleceń",
+            "base": "polecenie",
+            "english": "order, instruction"
+          },
+          {
+            "form": "Skreślony",
+            "base": "skreślać / skreślić",
+            "english": "crossed out"
+          },
+          {
+            "form": "Siódemka",
+            "base": "siódemka",
+            "english": "the seven, number seven"
+          },
+          {
+            "form": "gwizdać",
+            "base": "gwizdać",
+            "english": "to whistle"
+          },
+          {
+            "form": "z kagankiem",
+            "base": "kaganek",
+            "english": "with a small oil lamp"
+          },
+          {
+            "form": "organistą",
+            "base": "organista",
+            "english": "organist"
+          },
+          {
+            "form": "Zwłaszcza",
+            "base": "zwłaszcza",
+            "english": "especially"
+          },
+          {
+            "form": "uszanować",
+            "base": "szanować / uszanować",
+            "english": "to respect"
+          },
+          {
+            "form": "sam z siebie",
+            "base": "sam z siebie",
+            "english": "of his own accord"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-roll-01-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego numer 7 nadal pracuje w kopalni?",
+            "answers": [
+              "Bo zapomniał, gdzie jest jego dom.",
+              "Bo wciąż ma do spłacenia duży dług.",
+              "Bo lubi pracę pod ziemią.",
+              "Bo boi się wracać przez śnieg."
+            ],
+            "explanation": "His debt is paid twice over, but „nie wie, dokąd miałby pójść”.",
+            "keyPhrase": "nie wie, dokąd miałby pójść"
+          },
+          {
+            "id": "a5-r-roll-01-q2",
+            "lang": "pl",
+            "prompt": "Po co ktoś pisał na odwrocie spisu?",
+            "answers": [
+              "Żeby numery znowu były ludźmi.",
+              "Żeby donieść nadzorcy na kolegów.",
+              "Żeby policzyć, ilu ludzi uciekło.",
+              "Żeby ustalić, kto ile jest winien."
+            ],
+            "explanation": "Against „Imion nie wpisywać”, he gives each number a name, a habit, a fear: who the man is.",
+            "keyPhrase": "Siódemka to Walenty"
+          },
+          {
+            "id": "a5-r-roll-01-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego nikt nie ma dostać numeru 45?",
+            "answers": [
+              "Bo należy już do zmarłego kolegi.",
+              "Bo przynosi robotnikom pecha.",
+              "Bo czeka na chłopaka, który odszedł.",
+              "Bo nadzorca chce go dla siebie."
+            ],
+            "explanation": "The list says „Numer wolny”; the back says „to był Michał”. For the writer the number is a kind of grave.",
+            "keyPhrase": "Tego numeru nie dawajcie nikomu"
+          },
+          {
+            "id": "a5-r-roll-01-q4",
+            "lang": "pl",
+            "prompt": "Skąd autor wie, że chłopak nie odszedł z własnej woli?",
+            "answers": [
+              "Bo zostawił swoje jedzenie.",
+              "Bo słyszał w nocy jego krzyk.",
+              "Bo chłopak wszystko mu powiedział.",
+              "Bo nadzorca zapisał powód."
+            ],
+            "explanation": "„Zostawił pod kocem swój chleb, więc nie odszedł sam z siebie.” Nobody who runs away leaves his bread.",
+            "keyPhrase": "Zostawił pod kocem swój chleb"
+          }
+        ]
+      },
+      "_note": "The list by number; on the back a miner gives the men their names back. Numbers as nouns (siódemka, dwunastka, trzydziestka jedynka) are the language point. „Skreślony. Powodu nie podano.”: number 58 is Szymek, moved up to the castle (Decision 2); the side quest in Round 6 explains it. Numbers 12, 31 and 58 return in other readings."
+    },
+    {
+      "id": "a5-r-ledger-01",
+      "kind": "ledger",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 21,
+        "xp": 52
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Księga kuźni pod przełęczą",
+        "level": "B2",
+        "text": "KSIĘGA KUŹNI POD PRZEŁĘCZĄ. Prowadzi kowal Bartosz, po ojcu.\n\nRok przed morem.\nDla zamku: furtka do ogrodu, w żelazne róże. Pan sam je narysował, bo jego córka lubi róże. Zapłacił od ręki i dał moim dzieciom po jabłku.\nDla Zaturnia: trzydzieści podków, dwa haki na kotły, tuzin dzwonków dla owiec.\n\nRok moru, wiosna.\nDla zamku: okucia do trumny, małej. Zamówienie odwołane po trzech dniach. Posłaniec śmiał się i płakał naraz, a kiedy zapytałem, co się stało, przyłożył palec do ust.\nTego samego tygodnia ucichły dzwony.\n\nRok moru, jesień.\nDla zamku: kraty do okien, czterdzieści. Zamki do drzwi, otwierane tylko z zewnątrz. Obręcze do słojów, trzysta. Zapytałem, po co komu tyle obręczy. Zapłacono mi podwójnie, żebym nie pytał.\n\nRok moru, adwent.\nPan już nie przyjeżdża. Mówią, że umarł, a pisma z zamku podpisuje się teraz pieczęcią. Kazano mi zetrzeć z żelaza jego imię, wszędzie, gdzie je wykułem. Starłem tyle, ile musiałem. Żelazo ma lepszą pamięć niż ludzie.\n\nDrugi rok po morze.\nDla zamku: dwieście kilofów. Kopią coś pod górą. Nigdy nie widziałem tylu kilofów i tak mało rudy.\n\nDziesiąty rok po morze.\nDla zamku: łańcuchy. Nie zapisuję ile.\nJuhasi przynieśli z hali kamień, który spadł z nieba w noc świętego Wawrzyńca. Ciężki jak żelazo, bo to jest żelazo. Nie włożyłem go do ognia. Ojciec uczył mnie, że takie kuje się na zimno, młotem i cierpliwością, i że boi się go wszystko, co pełza. Leży za kowadłem, pod skórą. Może się kiedyś komuś przyda.\n\nDwudziesty czwarty rok po morze.\nDla zamku: nic. Od wiosny nie przychodzą ani zamówienia, ani pieniądze.\nDla Zaturnia: jedna podkowa. Dałem ją za darmo, bo krzywa.\nŻona mówi, żebym odpoczął. Może ma rację. Kowadło jest zimne od świętego Michała, a ja stałem dziś przy nim pół dnia, trzymałem w ręku to, czym pracowałem całe życie, i nie umiałem sobie przypomnieć, jak się to nazywa.",
+        "glossary": [
+          {
+            "form": "Pan sam je narysował",
+            "base": "rysować / narysować",
+            "english": "the lord drew them himself"
+          },
+          {
+            "form": "od ręki",
+            "base": "od ręki",
+            "english": "on the spot, at once"
+          },
+          {
+            "form": "po morze",
+            "base": "mór",
+            "english": "after the plague (not „morze”, the sea)"
+          },
+          {
+            "form": "kilofów",
+            "base": "kilof",
+            "english": "pickaxe"
+          },
+          {
+            "form": "okucia",
+            "base": "okucie",
+            "english": "metal fittings"
+          },
+          {
+            "form": "odwołane",
+            "base": "odwoływać / odwołać",
+            "english": "cancelled"
+          },
+          {
+            "form": "kraty",
+            "base": "krata",
+            "english": "bars, grating"
+          },
+          {
+            "form": "Obręcze",
+            "base": "obręcz",
+            "english": "hoop"
+          },
+          {
+            "form": "Juhasi",
+            "base": "juhas",
+            "english": "shepherd's helper"
+          },
+          {
+            "form": "kuje się",
+            "base": "kuć",
+            "english": "one forges"
+          },
+          {
+            "form": "pełza",
+            "base": "pełzać",
+            "english": "to crawl, creep"
+          },
+          {
+            "form": "Kowadło",
+            "base": "kowadło",
+            "english": "anvil"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-ledger-01-q1",
+            "lang": "pl",
+            "prompt": "Jaki był pan zamku przed zarazą?",
+            "answers": [
+              "Hojny i czuły dla swojej córki.",
+              "Surowy, ale zawsze sprawiedliwy.",
+              "Skąpy i zamknięty w sobie.",
+              "Wesoły, ale wiecznie zadłużony."
+            ],
+            "explanation": "He drew the roses himself „bo jego córka lubi róże”, paid „od ręki” and gave the smith's children an apple each.",
+            "keyPhrase": "jego córka lubi róże"
+          },
+          {
+            "id": "a5-r-ledger-01-q2",
+            "lang": "pl",
+            "prompt": "Co mogło się stać na zamku tamtej wiosny?",
+            "answers": [
+              "Ktoś, kto miał umrzeć, jednak przeżył.",
+              "Ktoś ukradł trumnę, zanim ją zamknięto.",
+              "Zarządca pokłócił się z kowalem o cenę.",
+              "Pan ożenił się i zapomniał o zamówieniu."
+            ],
+            "explanation": "A small coffin, „odwołane po trzech dniach”, and a messenger laughing and crying at once: a child was expected to die, and didn't. The smith never says so.",
+            "keyPhrase": "Zamówienie odwołane po trzech dniach"
+          },
+          {
+            "id": "a5-r-ledger-01-q3",
+            "lang": "pl",
+            "prompt": "Jak po zarazie zmieniły się zamówienia zamku?",
+            "answers": [
+              "Zamiast ozdób służą do zamykania i więzienia.",
+              "Są coraz mniejsze, bo zamek nie ma już pieniędzy.",
+              "Dotyczą głównie narzędzi do pracy w polu.",
+              "Przychodzą częściej niż z całej wsi razem."
+            ],
+            "explanation": "First a garden gate with iron roses; afterwards „kraty do okien”, locks that open only from outside, and chains.",
+            "keyPhrase": "otwierane tylko z zewnątrz"
+          },
+          {
+            "id": "a5-r-ledger-01-q4",
+            "lang": "pl",
+            "prompt": "Co jest wyjątkowego w kamieniu z hali?",
+            "answers": [
+              "To żelazo, które można kuć bez ognia.",
+              "To ruda, z której robi się dzwonki.",
+              "To skała, która rozgrzewa się sama.",
+              "To srebro, które zgubił pan zamku."
+            ],
+            "explanation": "It fell from the sky and is iron: „takie kuje się na zimno, młotem i cierpliwością”. „Boi się go wszystko, co pełza” is worth remembering.",
+            "keyPhrase": "kuje się na zimno"
+          }
+        ]
+      },
+      "_note": "Beat 4 and the cold iron of a5-q6. First mention in the game of the lord's daughter (roses, the small coffin cancelled after three days in the spring the bells stopped): a clue for Area 6, not explained. Cut the coffin entry and question 2 if it's too early. The name filed off the iron prepares the worn inscriptions of a5-q4; two hundred pickaxes „i tak mało rudy”: the mine is not really about ore. St Lawrence's Night (10 August) is the Perseids; iron meteorites really were worked cold with a hammer. The stone still lies behind the anvil. The smith is Bartosz, dead since; his widow has the key."
+    },
+    {
+      "id": "a5-r-letter-01",
+      "kind": "letter",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 20,
+        "xp": 50
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Trzeci list gromady",
+        "level": "B2",
+        "text": "Miłościwy Panie,\n\npiszemy do Pana po raz trzeci, my, gazdowie z Zaturnia, bo ani na list wiosenny, ani na letni nie dostaliśmy odpowiedzi. Może zginęły w drodze. Wolimy tak myśleć.\n\nProsimy o trzy rzeczy.\n\nPo pierwsze, żeby Pan oddał nam naszych ludzi. Kopalnia wzięła z Zaturnia jedenastu mężczyzn i wszyscy mieli wrócić przed sianokosami. Wróciło dwóch. Stoją przed własnym domem i pytają, kto w nim mieszka.\n\nPo drugie, żeby Pan obniżył cenę soli. W zeszłym roku płaciliśmy grosz za miarkę, w tym roku trzy. Bez soli nie zrobimy sera, bez sera nie zapłacimy czynszu, a kiedy nie zapłacimy czynszu, Pan przyśle ludzi z pałkami. Oszczędźmy im drogi.\n\nPo trzecie, i to jest prośba najtrudniejsza, żeby nam Pan powiedział, co robić z mgłą. Od Wszystkich Świętych stoi na dolnych polach. Nie jest gęsta, ale nie odchodzi. Nasz baca siedzi na hali z juhasami i całym stadem, chociaż powinni byli zejść na świętego Michała. Posyłaliśmy po nich trzy razy. Za trzecim razem posłaniec wrócił i nie umiał powiedzieć, po co go posłaliśmy.\n\nNie jesteśmy ludźmi, którzy lubią prosić. Nasi ojcowie mawiali, że w górach człowiek kłania się tylko Bogu i wiatrowi. Skoro więc piszemy trzeci raz, niech Pan sam sobie dopowie, jak u nas jest.\n\nNie wiemy nawet, jak się Pan nazywa. Stary pan przyjeżdżał tu co roku na Zielone Świątki, bez straży, pił z nami żentycę i każdego znał po imieniu. Umarł w roku moru. Kto po nim przyszedł, tego nikt nam nie powiedział. Dlatego piszemy po prostu „Miłościwy Panie” i prosimy, żeby nam Pan choć raz odpowiedział własną ręką.\n\nW imieniu gromady\nTomasz, sołtys Zaturnia\n\nDopisek sołtysa: List wrócił po tygodniu. Pieczęć była cała, nikt jej nie złamał. Na odwrocie ktoś napisał jedno zdanie: „Pan już wie.”",
+        "glossary": [
+          {
+            "form": "Miłościwy Panie",
+            "base": "miłościwy",
+            "english": "gracious lord (address)"
+          },
+          {
+            "form": "gazdowie",
+            "base": "gazda",
+            "english": "farmer (in the mountains)"
+          },
+          {
+            "form": "sianokosami",
+            "base": "sianokosy",
+            "english": "haymaking"
+          },
+          {
+            "form": "czynszu",
+            "base": "czynsz",
+            "english": "rent"
+          },
+          {
+            "form": "Oszczędźmy im drogi",
+            "base": "oszczędzać / oszczędzić (komuś czegoś)",
+            "english": "let's spare them the journey"
+          },
+          {
+            "form": "gęsta",
+            "base": "gęsty",
+            "english": "thick, dense"
+          },
+          {
+            "form": "mawiali",
+            "base": "mawiać",
+            "english": "used to say"
+          },
+          {
+            "form": "dopowie",
+            "base": "dopowiadać / dopowiedzieć",
+            "english": "to fill in the rest"
+          },
+          {
+            "form": "Zielone Świątki",
+            "base": "Zielone Świątki",
+            "english": "Whitsun, Pentecost"
+          },
+          {
+            "form": "żentycę",
+            "base": "żentyca",
+            "english": "sheep's whey (a drink)"
+          },
+          {
+            "form": "W imieniu",
+            "base": "w imieniu (kogoś)",
+            "english": "on behalf of"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-letter-01-q1",
+            "lang": "pl",
+            "prompt": "Jacy wracają z kopalni mężczyźni?",
+            "answers": [
+              "Tacy, którzy nie poznają własnych domów.",
+              "Bogatsi, ale zmęczeni i chorzy.",
+              "Tacy, którzy chcą tam szybko wrócić.",
+              "Źli na sąsiadów, że nikt po nich nie przyszedł."
+            ],
+            "explanation": "„Stoją przed własnym domem i pytają, kto w nim mieszka.”",
+            "keyPhrase": "pytają, kto w nim mieszka"
+          },
+          {
+            "id": "a5-r-letter-01-q2",
+            "lang": "pl",
+            "prompt": "Co znaczy zdanie „Oszczędźmy im drogi”?",
+            "answers": [
+              "To ironia: lepiej od razu obniżyć cenę soli.",
+              "To groźba: gazdowie napadną na ludzi pana.",
+              "To prośba: droga na zamek wymaga naprawy.",
+              "To skarga: ludzie pana jeżdżą za wolno."
+            ],
+            "explanation": "The chain ends with men with clubs coming for the rent. „Oszczędźmy im drogi” politely says: lower the price now and none of that need happen.",
+            "keyPhrase": "Oszczędźmy im drogi"
+          },
+          {
+            "id": "a5-r-letter-01-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego gazdowie nie używają nazwiska ani imienia pana?",
+            "answers": [
+              "Bo nie wiedzą, kto rządzi zamkiem.",
+              "Bo pan zabronił go wymawiać.",
+              "Bo uważają, że to niegrzeczne.",
+              "Bo mgła zabrała im to imię."
+            ],
+            "explanation": "The old lord died in the plague year. „Kto po nim przyszedł, tego nikt nam nie powiedział.”",
+            "keyPhrase": "Kto po nim przyszedł"
+          },
+          {
+            "id": "a5-r-letter-01-q4",
+            "lang": "pl",
+            "prompt": "Co jest niepokojące w odpowiedzi z zamku?",
+            "answers": [
+              "Pan zna treść listu, którego nikt nie otworzył.",
+              "Pan obiecuje przyjechać osobiście do Zaturnia.",
+              "Pan odpisał dopiero po kilku miesiącach.",
+              "Pan uważa, że gazdowie kłamią w sprawie mgły."
+            ],
+            "explanation": "The seal was whole: „nikt jej nie złamał”. And yet: „Pan już wie.”",
+            "keyPhrase": "Pan już wie"
+          }
+        ]
+      },
+      "_note": "Beat 5: everyone believes the old lord died in the plague year, and nobody knows who rules now. Formal petition style (Miłościwy Panie). „Gromada” = the village community. The seal unbroken and „Pan już wie” are the point of the ending. Eleven men taken, two back."
+    },
+    {
+      "id": "a5-r-bestiary-01",
+      "kind": "bestiary",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 20,
+        "xp": 50
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "O żmiju",
+        "level": "B2",
+        "text": "O ŻMIJU. Z bestiariusza mnicha, który chodził po górach i wypytywał pasterzy.\n\nNie należy mylić żmija ze smokiem. Smok, jak piszą uczeni, siedzi w jamie, bo jest leniwy i chciwy. Żmij siedzi na przełęczy, bo czegoś pilnuje. Ma ciało węża, skrzydła, których prawie nie używa, i łuski koloru mokrego granitu. Kiedy leży bez ruchu, ludzie biorą go za skałę i siadają na nim, żeby zjeść śniadanie. Tak przynajmniej opowiadał mi jeden baca. Drugi twierdził, że to właśnie ten pierwszy na nim usiadł.\n\nDawniej pasterze żmija się nie bali, tylko go szanowali. Mówili, że nie wpuszcza burz do doliny i że za miskę mleka zostawioną pod skałą potrafi odpędzić grad. Co go odmieniło, nie wiadomo. Od ćwierć wieku leży na drodze do zamku i nie przepuszcza nikogo, kto nie ma pozwolenia. Czyjego pozwolenia, tego pasterze mi nie powiedzieli, tylko popatrzyli po sobie.\n\nStrzała się od niego odbija. Miecz się tępi, poza tym trzeba z nim podejść, a w pobliżu żmija każda stal robi się gorąca jak w kuźni. Kto chce z nim walczyć, musi stać dalej, niż sięga jego łeb. Dlatego starzy myśliwi chwalili włócznię, najlepiej na długim jesionowym drzewcu.\n\nSama włócznia jednak nie wystarczy. Żmij urodził się w ogniu, więc żelazo, które przeszło przez ogień, jest dla niego jak brat. Boi się tylko takiego żelaza, co ognia nie widziało. Zapytałem kowala, skąd je wziąć, skoro każde trzeba najpierw wytopić z rudy. Kowal popatrzył w niebo i powiedział, że czasem samo spada. Myślałem, że żartuje.\n\nGdyby ktoś mimo wszystko spotkał żmija bez włóczni, niech nie ucieka, bo żmij z góry widzi lepiej. Niech stanie i mówi. Byle co, byle spokojnie: pacierz, imiona dzieci, cenę owsa. Pasterze przysięgali mi, że żmij od lat z nikim nie rozmawiał i że czasem po prostu słucha.",
+        "glossary": [
+          {
+            "form": "mylić",
+            "base": "mylić / pomylić",
+            "english": "to confuse, mix up"
+          },
+          {
+            "form": "chciwy",
+            "base": "chciwy",
+            "english": "greedy"
+          },
+          {
+            "form": "łuski",
+            "base": "łuska",
+            "english": "scale (of a snake)"
+          },
+          {
+            "form": "odpędzić",
+            "base": "odpędzać / odpędzić",
+            "english": "to drive away"
+          },
+          {
+            "form": "grad",
+            "base": "grad",
+            "english": "hail"
+          },
+          {
+            "form": "się tępi",
+            "base": "tępić się / stępić się",
+            "english": "to go blunt"
+          },
+          {
+            "form": "jesionowym",
+            "base": "jesionowy",
+            "english": "(made of) ash wood"
+          },
+          {
+            "form": "drzewcu",
+            "base": "drzewce",
+            "english": "shaft (of a spear)"
+          },
+          {
+            "form": "wytopić",
+            "base": "wytapiać / wytopić",
+            "english": "to smelt"
+          },
+          {
+            "form": "rudy",
+            "base": "ruda",
+            "english": "ore"
+          },
+          {
+            "form": "Byle co",
+            "base": "byle co",
+            "english": "anything at all"
+          },
+          {
+            "form": "pacierz",
+            "base": "pacierz",
+            "english": "(daily) prayer"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-bestiary-01-q1",
+            "lang": "pl",
+            "prompt": "Czym, zdaniem mnicha, żmij różni się od smoka?",
+            "answers": [
+              "Smok leży z lenistwa, a żmij stoi na straży.",
+              "Smok umie latać, a żmij nie ma skrzydeł.",
+              "Smok zjada owce, a żmij pije tylko mleko.",
+              "Smok jest zmyślony, a żmij naprawdę istnieje."
+            ],
+            "explanation": "The dragon sits in his den „bo jest leniwy i chciwy”; the żmij sits on the pass „bo czegoś pilnuje”.",
+            "keyPhrase": "bo czegoś pilnuje"
+          },
+          {
+            "id": "a5-r-bestiary-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego włócznia jest lepsza od miecza?",
+            "answers": [
+              "Bo pozwala trzymać się z dala od żmija.",
+              "Bo jest lżejsza i łatwiej ją naprawić.",
+              "Bo miecz od razu pęka na jego łuskach.",
+              "Bo żmij nigdy wcześniej jej nie widział."
+            ],
+            "explanation": "Near him „każda stal robi się gorąca”, and you have to stand „dalej, niż sięga jego łeb”.",
+            "keyPhrase": "musi stać dalej, niż sięga jego łeb"
+          },
+          {
+            "id": "a5-r-bestiary-01-q3",
+            "lang": "pl",
+            "prompt": "Co kowal chciał powiedzieć mnichowi?",
+            "answers": [
+              "Że istnieje żelazo, które spadło z nieba.",
+              "Że żelazo jest tak drogie jak gwiazdy.",
+              "Że najlepszą rudę znajduje się zawsze po burzy.",
+              "Że o takie rzeczy trzeba prosić Boga."
+            ],
+            "explanation": "„Popatrzył w niebo i powiedział, że czasem samo spada.” The monk thought it was a joke. It wasn't: iron that never went through fire.",
+            "keyPhrase": "czasem samo spada"
+          },
+          {
+            "id": "a5-r-bestiary-01-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego warto do żmija mówić?",
+            "answers": [
+              "Bo może być po prostu samotny.",
+              "Bo ludzki głos go usypia.",
+              "Bo nie znosi słuchać pacierza.",
+              "Bo zdradzi wtedy, kogo pilnuje."
+            ],
+            "explanation": "„Od lat z nikim nie rozmawiał… czasem po prostu słucha.”",
+            "keyPhrase": "czasem po prostu słucha"
+          }
+        ]
+      },
+      "_note": "Beat 7: the Żmij's weaknesses, spear and cold iron („żelaza, co ognia nie widziało”). The smith's glance at the sky ties in with the stone in a5-r-ledger-01. In Slavic belief the żmij is a winged serpent tied to storms; the milk, the heat and the guarding of the castle road are the game's own. The advice to talk to him is for a5-q7 (he speaks). „Od ćwierć wieku”: since the pact."
+    },
+    {
+      "id": "a5-r-letter-02",
+      "kind": "letter",
+      "where": "chest",
+      "pass": 3,
+      "reward": {
+        "money": 18,
+        "xp": 46
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "List babci do Marysi",
+        "level": "B2",
+        "text": "Kochana Marysiu, wnusiu moja najmilsza,\n\npiszę do Ciebie ręką księdza Błażeja, więc nie dziw się, że bez błędów. Babcia zdrowa, tylko nóżka trochę boli, ale to nic, od samego chodzenia. Kotka miała kocięta, pięć sztuk, takie maleńkie, że wszystkie mieszczą się w dziadkowej czapce.\n\nPosyłam Ci paczuszkę. Jest w niej serek, jeszcze z lata, skarpetki z czerwonym paseczkiem i woreczek soli, bo pisałaś, że u was w kuchni oszczędzają. Dla pani kucharki, która mówi na Ciebie „panieneczka z gór”, nie posyłam nic. Ja dobrze wiem, kiedy się mówi „panieneczka” od serca, a kiedy przez zęby.\n\nU nas cicho. Za cicho. Juhasi dalej siedzą na hali i Twój Jędruś z nimi. Wszyscy powtarzają, że zejdą, jak się zrobi zimniej, a przecież zimniej już jest. W niedzielę poszłam do niego z chlebem. Trzy godziny pod górę, w śniegu, w moim wieku, i całą drogę nuciłam, żeby nie zapomnieć, po co idę. Ucieszył się, zjadł, podziękował, a potem zapytał: „A wyście, gaździno, do kogo?”\n\nMyślałam, że żartuje. Kiedy powiedziałam, że od Marysi, zamyślił się i po chwili uśmiechnął, tak samo jak wtedy, gdy pierwszy raz przyszedł pod nasze okno. Więc coś mu tam jeszcze w środku świeci. Nie zapomniał Cię, dziecko, tylko nie może Cię znaleźć.\n\nNie płacz. Zrób tak, jak robiła moja matka, kiedy ojciec poszedł na wojnę: co wieczór mów głośno jego imię, choćby do garnka. Imię lubi, kiedy się je woła. A przy robocie śpiewaj. Pamiętasz naszą kołysankę, tę o gwiazdach i o mgle, co łąki przykrywa? Śpiewam ją teraz kociętom, bo komu mam śpiewać.\n\nCałuję Cię w czółko.\nTwoja babcia Rozalia\n\nKocięta nie mają jeszcze imion. Jedno zostawiłam dla Ciebie. Wybierz mu ładne i przyślij, tylko szybko.",
+        "glossary": [
+          {
+            "form": "wnusiu",
+            "base": "wnusia (wnuczka)",
+            "english": "granddaughter (affectionate)"
+          },
+          {
+            "form": "nóżka",
+            "base": "nóżka (noga)",
+            "english": "leg (diminutive)"
+          },
+          {
+            "form": "maleńkie",
+            "base": "maleńki",
+            "english": "tiny"
+          },
+          {
+            "form": "paczuszkę",
+            "base": "paczuszka (paczka)",
+            "english": "little parcel"
+          },
+          {
+            "form": "paseczkiem",
+            "base": "paseczek (pasek)",
+            "english": "little stripe"
+          },
+          {
+            "form": "panieneczka",
+            "base": "panieneczka (panna)",
+            "english": "little miss (kind or mocking)"
+          },
+          {
+            "form": "przez zęby",
+            "base": "(mówić) przez zęby",
+            "english": "through one's teeth, grudgingly"
+          },
+          {
+            "form": "gaździno",
+            "base": "gaździna",
+            "english": "farmer's wife (in the mountains)"
+          },
+          {
+            "form": "zamyślił się",
+            "base": "zamyślać się / zamyślić się",
+            "english": "to become lost in thought"
+          },
+          {
+            "form": "choćby",
+            "base": "choćby",
+            "english": "even if only"
+          },
+          {
+            "form": "kołysankę",
+            "base": "kołysanka",
+            "english": "lullaby"
+          },
+          {
+            "form": "w czółko",
+            "base": "czółko (czoło)",
+            "english": "on the forehead (diminutive)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-letter-02-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego babcia pisze „nóżka”, a nie „noga”?",
+            "answers": [
+              "Żeby wnuczka się nie martwiła.",
+              "Bo ma wyjątkowo małe stopy.",
+              "Bo tak podyktował jej ksiądz.",
+              "Żeby pokazać, że bardzo cierpi."
+            ],
+            "explanation": "The diminutive makes it sound small: „nóżka trochę boli, ale to nic”. Later we learn she walked three hours uphill in the snow.",
+            "keyPhrase": "nóżka trochę boli, ale to nic"
+          },
+          {
+            "id": "a5-r-letter-02-q2",
+            "lang": "pl",
+            "prompt": "Jak kucharka naprawdę traktuje Marysię?",
+            "answers": [
+              "Z góry, choć niby czule.",
+              "Jak własną córkę.",
+              "Z podziwem dla jej urody.",
+              "Obojętnie, jak wszystkich."
+            ],
+            "explanation": "„Panieneczka z gór” sounds sweet, but grandmother hears it is said „przez zęby”: a diminutive can also look down on someone.",
+            "keyPhrase": "a kiedy przez zęby"
+          },
+          {
+            "id": "a5-r-letter-02-q3",
+            "lang": "pl",
+            "prompt": "Co babcia zrozumiała po spotkaniu z Jędrusiem?",
+            "answers": [
+              "Że gdzieś w głębi wciąż kocha Marysię.",
+              "Że tylko udaje, bo chce zerwać z Marysią.",
+              "Że zakochał się w kimś innym.",
+              "Że wróci na dół, kiedy spadnie śnieg."
+            ],
+            "explanation": "„Coś mu tam jeszcze w środku świeci. Nie zapomniał Cię, dziecko, tylko nie może Cię znaleźć.”",
+            "keyPhrase": "coś mu tam jeszcze w środku świeci"
+          },
+          {
+            "id": "a5-r-letter-02-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego Marysia ma szybko przysłać imię dla kociaka?",
+            "answers": [
+              "Bo imiona coraz szybciej giną z pamięci.",
+              "Bo babcia chce go niedługo sprzedać na jarmarku.",
+              "Bo kotka wkrótce odejdzie od kociąt.",
+              "Bo ksiądz wraca niedługo do miasta."
+            ],
+            "explanation": "The letter is full of forgetting, and of what helps: saying names aloud. „Tylko szybko” is the only place where she lets her fear show.",
+            "keyPhrase": "tylko szybko"
+          }
+        ]
+      },
+      "_note": "The diminutives reading: warm (serek, paczuszka), playing down (nóżka trochę boli), mocking (panieneczka). „Tę o gwiazdach i o mgle, co łąki przykrywa” is the lullaby's first stanza (Pamięć I): clue B for whoever remembers it. Nothing is said yet about its last verse (that is for the gaździna in the quests; Rozalia may be her). „A wyście, gaździno, do kogo?” is the polite village „wy”. Kruczyn is Area 3's town."
+    },
+    {
+      "id": "a5-r-notice-01",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 40
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Przełęcz zamknięta",
+        "level": "B2",
+        "text": "GROMADA W ZATURNIU OGŁASZA.\n\nOd świętego Marcina droga przez przełęcz jest zamknięta. Śniegu leży tam po pas, a miejscami po szyję, i to po szyję wysokiego chłopa.\n\nKto mimo to musi iść, niech najpierw przyjdzie do starego Kaspra, przewodnika. Kasper powie mu, żeby nie szedł. Jeżeli po tej rozmowie nadal będzie chciał iść, niech zapamięta, co następuje.\n\nWychodzi się przed świtem, póki śnieg jest twardy. W południe słońce go rozmiękcza i wtedy schodzą lawiny.\n\nNa przełęczy się nie krzyczy, nie gwiżdże i nie śpiewa. Góra wszystko słyszy i czasem odpowiada.\n\nIdzie się po śladach poprzednika, dziesięć kroków za nim. Jeżeli nie ma żadnych śladów, to znaczy, że nikt przed wami nie był tak głupi.\n\nGdyby zerwał się halny, proszę zawrócić natychmiast, choćby przełęcz była już na wyciągnięcie ręki. Tych, którzy nie zawrócili, znajdujemy wiosną.\n\nOd tygodnia na samej górze widać nocą światło. Nie jest to nikt z Zaturnia. Proszę nie chodzić i nie sprawdzać.\n\nPrzewodnik bierze sześć groszy w jedną stronę. Za drogę powrotną nie bierze nic, bo rzadko jest od kogo.",
+        "glossary": [
+          {
+            "form": "po pas",
+            "base": "pas",
+            "english": "up to the waist"
+          },
+          {
+            "form": "przewodnika",
+            "base": "przewodnik",
+            "english": "guide"
+          },
+          {
+            "form": "nadal",
+            "base": "nadal",
+            "english": "still"
+          },
+          {
+            "form": "rozmiękcza",
+            "base": "rozmiękczać / rozmiękczyć",
+            "english": "to soften"
+          },
+          {
+            "form": "lawiny",
+            "base": "lawina",
+            "english": "avalanche"
+          },
+          {
+            "form": "poprzednika",
+            "base": "poprzednik",
+            "english": "the person in front, predecessor"
+          },
+          {
+            "form": "zerwał się",
+            "base": "zrywać się / zerwać się",
+            "english": "to rise suddenly (of wind)"
+          },
+          {
+            "form": "halny",
+            "base": "halny",
+            "english": "warm mountain wind"
+          },
+          {
+            "form": "zawrócić",
+            "base": "zawracać / zawrócić",
+            "english": "to turn back"
+          },
+          {
+            "form": "na wyciągnięcie ręki",
+            "base": "na wyciągnięcie ręki",
+            "english": "within arm's reach"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-notice-01-q1",
+            "lang": "pl",
+            "prompt": "Czego można się spodziewać po rozmowie z Kasprem?",
+            "answers": [
+              "Że będzie odradzał drogę.",
+              "Że obniży swoją cenę.",
+              "Że sprzeda ciepłe ubranie.",
+              "Że sprawdzi, kto świeci na górze."
+            ],
+            "explanation": "„Kasper powie mu, żeby nie szedł.”",
+            "keyPhrase": "powie mu, żeby nie szedł"
+          },
+          {
+            "id": "a5-r-notice-01-q2",
+            "lang": "pl",
+            "prompt": "Dlaczego wychodzi się tak wcześnie?",
+            "answers": [
+              "Bo później śnieg jest niebezpieczny.",
+              "Bo w południe Kasper już śpi.",
+              "Bo rano nie wieje jeszcze halny.",
+              "Bo po ciemku widać światło na górze."
+            ],
+            "explanation": "Before dawn the snow is hard. At noon the sun softens it „i wtedy schodzą lawiny”.",
+            "keyPhrase": "wtedy schodzą lawiny"
+          },
+          {
+            "id": "a5-r-notice-01-q3",
+            "lang": "pl",
+            "prompt": "Co stało się z tymi, którzy nie zawrócili przed halnym?",
+            "answers": [
+              "Zginęli w śniegu.",
+              "Doszli do zamku.",
+              "Zgubili tylko drogę.",
+              "Zostali po drugiej stronie do wiosny."
+            ],
+            "explanation": "„Znajdujemy wiosną”: when the snow melts and shows the bodies. It's said very drily.",
+            "keyPhrase": "znajdujemy wiosną"
+          },
+          {
+            "id": "a5-r-notice-01-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego droga powrotna nic nie kosztuje?",
+            "answers": [
+              "Bo prawie nikt nie wraca.",
+              "Bo w dół idzie się łatwiej.",
+              "Bo Kasper i tak wraca do domu.",
+              "Bo płaci za nią cała gromada."
+            ],
+            "explanation": "„Bo rzadko jest od kogo”: there is seldom anyone to take the money from.",
+            "keyPhrase": "rzadko jest od kogo"
+          }
+        ]
+      },
+      "_note": "The guide Kasper keeps the gate later („Próba echa”). Silence on the pass: noise as an avalanche trigger is an old mountain belief; the text only says that the mountain hears. The light at the top: the Żmij or the castle, left open. The halny is the warm wind of the Tatras."
+    },
+    {
+      "id": "a5-r-notice-02",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 40
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Uwaga, niedźwiedź",
+        "level": "B2",
+        "text": "UWAGA, NIEDŹWIEDŹ.\n\nW nocy z wtorku na środę do Zaturnia wszedł niedźwiedź. U Grzegorza rozbił dwa ule i zjadł cały miód, za karczmą wypił beczkę piwa, a potem zasnął na schodach kościoła. Ksiądz Błażej, idąc po ciemku na jutrznię, wziął go za śpiącego pijaka, szturchnął nogą i kazał mu iść do domu. Księdzu nic się nie stało. Niedźwiedź uciekł pierwszy.\n\nStary Kasper mówi, że to nie wina niedźwiedzia. O tej porze roku powinien już spać. Coś go obudziło i coś go wygnało z góry, a skoro on boi się tam wrócić, to i my powinniśmy się nad tym zastanowić.\n\nDo odwołania prosimy:\nnie zostawiać jedzenia na noc przed domem,\nnie puszczać dzieci samych nad potok,\nnie stawać między niedźwiedziem a ulem, nawet jeśli to wasz ul,\nnie szturchać nikogo, kto śpi pod kościołem, dopóki się nie sprawdzi, kto to.\n\nZbójnikom, którzy oświadczyli, że za dwadzieścia groszy przepędzą niedźwiedzia, gromada dziękuje, ale nie zapłaci. Policzyliśmy szkody. Niedźwiedź wychodzi taniej.\n\nKto ustali, z której strony zwierzę przyszło, dostanie od sołtysa pięć groszy i ser.\n\nTomasz, sołtys",
+        "glossary": [
+          {
+            "form": "ule",
+            "base": "ul",
+            "english": "beehive"
+          },
+          {
+            "form": "jutrznię",
+            "base": "jutrznia",
+            "english": "matins (prayers before dawn)"
+          },
+          {
+            "form": "szturchnął",
+            "base": "szturchać / szturchnąć",
+            "english": "to nudge, poke"
+          },
+          {
+            "form": "wygnało",
+            "base": "wyganiać / wygnać",
+            "english": "to drive out"
+          },
+          {
+            "form": "Do odwołania",
+            "base": "do odwołania",
+            "english": "until further notice"
+          },
+          {
+            "form": "Zbójnikom",
+            "base": "zbójnik",
+            "english": "mountain bandit"
+          },
+          {
+            "form": "oświadczyli",
+            "base": "oświadczać / oświadczyć",
+            "english": "to declare"
+          },
+          {
+            "form": "przepędzą",
+            "base": "przepędzać / przepędzić",
+            "english": "to chase away"
+          },
+          {
+            "form": "szkody",
+            "base": "szkoda",
+            "english": "damage"
+          },
+          {
+            "form": "wychodzi taniej",
+            "base": "wychodzić taniej",
+            "english": "to work out cheaper"
+          },
+          {
+            "form": "ustali",
+            "base": "ustalać / ustalić",
+            "english": "to establish, find out"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-notice-02-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego ksiądz podszedł do niedźwiedzia tak blisko?",
+            "answers": [
+              "Bo w ciemności pomylił go z człowiekiem.",
+              "Bo chciał go wygonić ze świętego miejsca.",
+              "Bo wiedział, że zwierzę mocno śpi.",
+              "Bo gonił go aż od karczmy."
+            ],
+            "explanation": "„Wziął go za śpiącego pijaka”: brać / wziąć kogoś za kogoś = to take someone for someone else.",
+            "keyPhrase": "wziął go za śpiącego pijaka"
+          },
+          {
+            "id": "a5-r-notice-02-q2",
+            "lang": "pl",
+            "prompt": "Co naprawdę niepokoi Kaspra?",
+            "answers": [
+              "To, co wystraszyło niedźwiedzia.",
+              "To, że niedźwiedź lubi piwo.",
+              "To, że gazdowie tak źle pilnują uli.",
+              "To, że zimą zabraknie miodu."
+            ],
+            "explanation": "„Coś go obudziło i coś go wygnało z góry”: he's less worried about the bear than about what the bear is afraid of.",
+            "keyPhrase": "coś go wygnało z góry"
+          },
+          {
+            "id": "a5-r-notice-02-q3",
+            "lang": "pl",
+            "prompt": "Jak gromada żartuje ze zbójników?",
+            "answers": [
+              "Mówi, że robią większe szkody niż niedźwiedź.",
+              "Mówi, że boją się go bardziej niż dzieci.",
+              "Mówi, że pachną gorzej niż niedźwiedź.",
+              "Mówi, że sami śpią pod kościołem."
+            ],
+            "explanation": "They want twenty grosze to chase the bear away; the damage was counted, and „niedźwiedź wychodzi taniej”.",
+            "keyPhrase": "Niedźwiedź wychodzi taniej"
+          },
+          {
+            "id": "a5-r-notice-02-q4",
+            "lang": "pl",
+            "prompt": "Za co w sprawie niedźwiedzia płaci sołtys?",
+            "answers": [
+              "Za wiadomość, skąd się wziął.",
+              "Za przyniesienie jego skóry.",
+              "Za naprawienie rozbitych uli.",
+              "Za przepędzenie go za przełęcz."
+            ],
+            "explanation": "„Kto ustali, z której strony zwierzę przyszło.”",
+            "keyPhrase": "z której strony zwierzę przyszło"
+          }
+        ]
+      },
+      "_note": "Lighter in tone; the last joke is on the bandits (Zbójnik górski is an enemy here). The hint: something woke the bear and drove it off the mountain. „Jutrznia” = matins, before dawn."
+    },
+    {
+      "id": "a5-r-notice-03",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 40
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Porządek na adwent",
+        "level": "B2",
+        "text": "KOŚCIÓŁ ŚWIĘTEGO MIKOŁAJA W ZATURNIU. Porządek na adwent.\n\nW niedziele dwie msze: o świcie i przed południem, ta druga dla ludzi z dalszych domów.\n\nW środy i w piątki roraty, zanim się rozwidni. Proszę przychodzić z własnym światłem, bo wosku mamy na dwa tygodnie, a adwent trwa cztery.\n\nW święto świętego Mikołaja, patrona pasterzy, poświęcimy owce. Owce są w tym roku nadal na hali, więc poświęcę je z daleka, w ich stronę.\n\nW pierwszy piątek adwentu msza za duszę pana na zamku, zmarłego w roku moru, w dwudziestą piątą rocznicę jego śmierci. Jak co roku zaprosiłem na nią zamek. Jak co roku nikt nie przyjechał, ale tym razem odesłano mi pieniądze na mszę, a z nimi kartkę: „Prosimy nie modlić się za pana. Nie ma takiej potrzeby.” Msza się odbędzie. Ja nie pytam, czy jest potrzeba. Pytam, czy jest dusza.\n\nRodziców, którzy przynoszą dziecko do chrztu, proszę, żeby imię wybrali wcześniej, zapisali je i powiedzieli co najmniej trzem osobom, najlepiej z różnych domów.\n\nTych, którzy zapomnieli pacierza, proszę, żeby się nie wstydzili. Zapominamy wszyscy. Będziemy go mówić razem, wolno, po jednym zdaniu, aż każdy znajdzie swoje.\n\nKsiądz Błażej",
+        "glossary": [
+          {
+            "form": "zanim się rozwidni",
+            "base": "rozwidniać się / rozwidnić się",
+            "english": "before it gets light"
+          },
+          {
+            "form": "wosku",
+            "base": "wosk",
+            "english": "wax"
+          },
+          {
+            "form": "patrona",
+            "base": "patron",
+            "english": "patron saint"
+          },
+          {
+            "form": "poświęcimy",
+            "base": "święcić / poświęcić",
+            "english": "to bless"
+          },
+          {
+            "form": "duszę",
+            "base": "dusza",
+            "english": "soul"
+          },
+          {
+            "form": "rocznicę",
+            "base": "rocznica",
+            "english": "anniversary"
+          },
+          {
+            "form": "odesłano",
+            "base": "odsyłać / odesłać",
+            "english": "was sent back"
+          },
+          {
+            "form": "odbędzie",
+            "base": "odbywać się / odbyć się",
+            "english": "to take place"
+          },
+          {
+            "form": "chrztu",
+            "base": "chrzest",
+            "english": "baptism"
+          },
+          {
+            "form": "co najmniej",
+            "base": "co najmniej",
+            "english": "at least"
+          },
+          {
+            "form": "pacierza",
+            "base": "pacierz",
+            "english": "(daily) prayer"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-notice-03-q1",
+            "lang": "pl",
+            "prompt": "Dlaczego trzeba przynieść własne światło?",
+            "answers": [
+              "Bo świec nie wystarczy na cały adwent.",
+              "Bo tak każe stary zwyczaj, znany tylko w górach.",
+              "Bo ktoś ukradł z kościoła wosk.",
+              "Bo ksiądz źle widzi po ciemku."
+            ],
+            "explanation": "„Wosku mamy na dwa tygodnie, a adwent trwa cztery.”",
+            "keyPhrase": "wosku mamy na dwa tygodnie"
+          },
+          {
+            "id": "a5-r-notice-03-q2",
+            "lang": "pl",
+            "prompt": "Co jest dziwnego w kartce z zamku?",
+            "answers": [
+              "Zamek nie chce modlitwy za zmarłego pana.",
+              "Zamek chce, żeby msza odbyła się w jego kaplicy.",
+              "Zamek prosi o modlitwę za nowego pana.",
+              "Zamek nie wie, że stary pan nie żyje."
+            ],
+            "explanation": "„Prosimy nie modlić się za pana. Nie ma takiej potrzeby.” For a man dead twenty-five years that's an odd thing to say.",
+            "keyPhrase": "Nie ma takiej potrzeby"
+          },
+          {
+            "id": "a5-r-notice-03-q3",
+            "lang": "pl",
+            "prompt": "Jak ksiądz odpowiada zamkowi?",
+            "answers": [
+              "Mimo wszystko odprawi mszę.",
+              "Odsyła pieniądze i odwołuje mszę.",
+              "Przenosi mszę na inny dzień.",
+              "Prosi zamek, żeby się wytłumaczył."
+            ],
+            "explanation": "„Msza się odbędzie.” It isn't the need he asks about but the soul.",
+            "keyPhrase": "Msza się odbędzie"
+          },
+          {
+            "id": "a5-r-notice-03-q4",
+            "lang": "pl",
+            "prompt": "Po co mówić imię dziecka ludziom z różnych domów?",
+            "answers": [
+              "Żeby ktoś je pamiętał, gdy inni zapomną.",
+              "Żeby nikt inny nie wybrał tego samego.",
+              "Żeby sąsiedzi zdążyli kupić prezenty.",
+              "Żeby ksiądz wiedział, kto należy do rodziny."
+            ],
+            "explanation": "In a village where even prayers are being forgotten, a name kept in several houses is safer. The notice doesn't say so; it only asks.",
+            "keyPhrase": "powiedzieli co najmniej trzem osobom"
+          }
+        ]
+      },
+      "_note": "Beat 5: the priest says Mass every year for the lord „zmarłego w roku moru”; the castle asks him not to, „Nie ma takiej potrzeby”. The attentive reader sets this beside „z woli pana” (a5-r-order-01). Roraty (the dawn Mass by candlelight in Advent) and St Nicholas as patron of shepherds and flocks are Polish tradition."
+    },
+    {
+      "id": "a5-r-notice-04",
+      "kind": "notice",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 40
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Kopalnia przyjmie ludzi",
+        "level": "B2",
+        "text": "KOPALNIA POD ZAMKIEM PRZYJMIE LUDZI.\n\nSzukamy mężczyzn zdrowych, od lat czternastu, do pracy pod ziemią. Znać się na niczym nie trzeba.\n\nDajemy: osiem groszy tygodniowo, dach nad głową, ciepłą zupę dwa razy dziennie i jedną parę butów.\n\nZapłatę wydaje się w całości na koniec umowy. Umowa kończy się wtedy, gdy robotnik zwróci koszt butów, zupy i dachu.\n\nImienia podawać nie trzeba. Każdy dostanie numer, który łatwiej zapamiętać.\n\nKto przyprowadzi brata albo sąsiada, dostanie dwa grosze od głowy, od razu i do ręki.\n\nNie przyjmujemy ludzi, którzy śpiewają przy pracy.\n\nZgłaszać się do nadzorcy przy bramie kopalni, przed wschodem słońca. Proszę zabrać ze sobą koc. Z rodziną można się pożegnać, ale krótko.\n\nPieczęć zamkowa\n\nNiżej, innym pismem:\n\nMój mąż poszedł do was po Wielkanocy i miał wrócić na sianokosy. Dostał numer 12. Jest wielki, cichy i boi się ciemności, choć się do tego nie przyzna. Jeśli ktoś z was go spotka, niech mu powie, że krowa się ocieliła, dach już nie przecieka, a mała stawia pierwsze kroki i na każdego chłopa z brodą woła „tata”.",
+        "glossary": [
+          {
+            "form": "przyjmujemy",
+            "base": "przyjmować / przyjąć",
+            "english": "to take on, hire"
+          },
+          {
+            "form": "w całości",
+            "base": "w całości",
+            "english": "in full"
+          },
+          {
+            "form": "umowy",
+            "base": "umowa",
+            "english": "contract"
+          },
+          {
+            "form": "zwróci",
+            "base": "zwracać / zwrócić",
+            "english": "to pay back, return"
+          },
+          {
+            "form": "koszt",
+            "base": "koszt",
+            "english": "cost"
+          },
+          {
+            "form": "od głowy",
+            "base": "od głowy",
+            "english": "per head"
+          },
+          {
+            "form": "Zgłaszać się",
+            "base": "zgłaszać się / zgłosić się",
+            "english": "to report, apply"
+          },
+          {
+            "form": "sianokosy",
+            "base": "sianokosy",
+            "english": "haymaking"
+          },
+          {
+            "form": "przyzna",
+            "base": "przyznawać się / przyznać się (do czegoś)",
+            "english": "to admit"
+          },
+          {
+            "form": "krowa się ocieliła",
+            "base": "cielić się / ocielić się",
+            "english": "the cow has calved"
+          },
+          {
+            "form": "przecieka",
+            "base": "przeciekać",
+            "english": "to leak"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-notice-04-q1",
+            "lang": "pl",
+            "prompt": "Na czym polega pułapka w umowie?",
+            "answers": [
+              "Robotnik musi najpierw spłacić to, co dostał.",
+              "Robotnik dostaje zapłatę tylko w jedzeniu i butach.",
+              "Robotnik musi co tydzień kupować koc.",
+              "Robotnik płaci za każdy błąd w pracy."
+            ],
+            "explanation": "Wages come „na koniec umowy”, and the contract ends when he has paid back the boots, the soup and the roof. He eats every day, so the debt keeps growing.",
+            "keyPhrase": "robotnik zwróci koszt butów, zupy i dachu"
+          },
+          {
+            "id": "a5-r-notice-04-q2",
+            "lang": "pl",
+            "prompt": "Za co kopalnia płaci od razu?",
+            "answers": [
+              "Za przyprowadzenie kogoś nowego.",
+              "Za pracę w niedzielę.",
+              "Za własne buty i koc.",
+              "Za dobrą pamięć do cudzych numerów."
+            ],
+            "explanation": "„Kto przyprowadzi brata albo sąsiada, dostanie dwa grosze od głowy, od razu i do ręki.”",
+            "keyPhrase": "od razu i do ręki"
+          },
+          {
+            "id": "a5-r-notice-04-q3",
+            "lang": "pl",
+            "prompt": "Dlaczego żona wspomina o ciemności?",
+            "answers": [
+              "Bo martwi się o męża, który jej się boi.",
+              "Bo chce ostrzec innych przed kopalnią.",
+              "Bo w domu nie mają już świec.",
+              "Bo po ciemku mąż nie znajdzie drogi."
+            ],
+            "explanation": "„Boi się ciemności, choć się do tego nie przyzna”: and he works underground.",
+            "keyPhrase": "boi się ciemności"
+          },
+          {
+            "id": "a5-r-notice-04-q4",
+            "lang": "pl",
+            "prompt": "Dlaczego ostatnie zdanie jest smutne?",
+            "answers": [
+              "Bo dziecko nie zna swojego ojca.",
+              "Bo dziecko boi się brodatych mężczyzn.",
+              "Bo dziecko jest chore i słabo chodzi.",
+              "Bo ojciec nie chciał mieć córki."
+            ],
+            "explanation": "The little one calls every bearded man „tata”: she doesn't know which one is hers.",
+            "keyPhrase": "na każdego chłopa z brodą woła „tata”"
+          }
+        ]
+      },
+      "_note": "The mine's hiring notice, with the trap in the small print. Singing is banned as in a5-r-order-01. The hand-written addition is by the wife of number 12 (Florian, who is afraid of the dark: a5-r-roll-01)."
+    },
+    {
+      "id": "a5-r-tally-01",
+      "kind": "tally",
+      "where": "board",
+      "pass": 3,
+      "reward": {
+        "money": 15,
+        "xp": 40
+      },
+      "reviewed": false,
+      "reading": {
+        "title": "Rachunek bacy Jędrzeja",
+        "level": "B2",
+        "text": "RACHUNEK BACY JĘDRZEJA. HALA POD SKAŁĄ. Dla gazdów z Zaturnia, żeby każdy wiedział, ile jego.\n\nNa świętego Wojciecha wyszło na halę dwieście czterdzieści owiec od jedenastu gazdów.\n\nDo świętego Jakuba: cztery wziął wilk, jedna spadła ze skały, trzy sprzedaliśmy na jarmarku. Sera dużo i dobrego.\n\nNa świętego Michała mieliśmy schodzić. Owce stały gotowe, z dzwonkami na szyjach. Przyszła mgła i nikt nie był pewien, która ścieżka jest nasza, więc powiedziałem: jutro.\n\nDzień po świętym Michale: jutro.\n\nTydzień po świętym Michale: jutro.\n\nNa Wszystkich Świętych liczę. Wychodzi dwieście trzydzieści dwie. Zgadza się.\n\nNa świętego Marcina liczę dwa razy. Wychodzi dwieście trzydzieści dwie i jeszcze jedna. Juhasi też ją widzą. Stoi z boku, tyłem do nas, i nie je.\n\nDziś śnieg po kolana. Siano się kończy. Owce same ciągną w dół, one drogę znają. To my je zawracamy, a ja nie umiem już powiedzieć dlaczego.\n\nJeśli ktoś to czyta, niech przyjdzie na halę i powie mi, co miałem zrobić na świętego Michała.\n\nNiżej ręką sołtysa: Kartkę przyniósł wczoraj pies bacy, przywiązaną do obroży. Szukamy kogoś, kto tam pójdzie i nie zapomni po co.",
+        "glossary": [
+          {
+            "form": "halę",
+            "base": "hala",
+            "english": "mountain pasture"
+          },
+          {
+            "form": "gazdów",
+            "base": "gazda",
+            "english": "farmer (in the mountains)"
+          },
+          {
+            "form": "mieliśmy schodzić",
+            "base": "mieć + bezokolicznik",
+            "english": "we were supposed to go down"
+          },
+          {
+            "form": "szyjach",
+            "base": "szyja",
+            "english": "neck"
+          },
+          {
+            "form": "Zgadza się",
+            "base": "zgadzać się",
+            "english": "it adds up, that's right"
+          },
+          {
+            "form": "tyłem",
+            "base": "tyłem",
+            "english": "with its back (to us)"
+          },
+          {
+            "form": "Siano",
+            "base": "siano",
+            "english": "hay"
+          },
+          {
+            "form": "ciągną",
+            "base": "ciągnąć",
+            "english": "to pull; to be drawn towards"
+          },
+          {
+            "form": "zawracamy",
+            "base": "zawracać / zawrócić",
+            "english": "to turn back"
+          },
+          {
+            "form": "obroży",
+            "base": "obroża",
+            "english": "collar (of a dog)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "a5-r-tally-01-q1",
+            "lang": "pl",
+            "prompt": "Ile owiec powinno być teraz na hali?",
+            "answers": [
+              "Dwieście trzydzieści dwie.",
+              "Dwieście trzydzieści trzy.",
+              "Dwieście trzydzieści pięć.",
+              "Dwieście czterdzieści."
+            ],
+            "explanation": "240 went up; the wolf took four, one fell, three were sold: 232. „Zgadza się”, writes the baca on All Saints' Day.",
+            "keyPhrase": "Zgadza się"
+          },
+          {
+            "id": "a5-r-tally-01-q2",
+            "lang": "pl",
+            "prompt": "Co znaczy słowo „jutro”, które baca powtarza?",
+            "answers": [
+              "Że wciąż odkładał zejście z hali.",
+              "Że następnego dnia przyjdzie kupiec.",
+              "Że czekał na odpowiedź gazdów.",
+              "Że liczył dni do Wszystkich Świętych."
+            ],
+            "explanation": "Each day he puts it off to the next: the day after, then a week after St Michael's, and it is still „jutro”.",
+            "keyPhrase": "więc powiedziałem: jutro"
+          },
+          {
+            "id": "a5-r-tally-01-q3",
+            "lang": "pl",
+            "prompt": "Co jest nie tak z ostatnim liczeniem?",
+            "answers": [
+              "Na hali jest o jedną owcę za dużo.",
+              "Zginęły owce jednego z gazdów.",
+              "Juhasi policzyli inaczej niż baca.",
+              "Baca zapomniał, jak się liczy."
+            ],
+            "explanation": "„Dwieście trzydzieści dwie i jeszcze jedna.” It stands apart, with its back to them, and doesn't eat.",
+            "keyPhrase": "i jeszcze jedna"
+          },
+          {
+            "id": "a5-r-tally-01-q4",
+            "lang": "pl",
+            "prompt": "Kto mógłby zaprowadzić wszystkich na dół?",
+            "answers": [
+              "Same owce.",
+              "Baca Jędrzej.",
+              "Najstarszy juhas.",
+              "Kupiec z jarmarku."
+            ],
+            "explanation": "„Owce same ciągną w dół, one drogę znają. To my je zawracamy.”",
+            "keyPhrase": "one drogę znają"
+          }
+        ]
+      },
+      "_note": "Beat 1: why the sheep haven't come down. 240 − 4 − 1 − 3 = 232; the one sheep too many is never explained (Claude Code: a figure at the edge of the flock on the hala?). „Jutro” three times. St Adalbert's (23 April) and St Michael's (29 September) are the traditional days for driving the sheep up and down. „Wychodzi dwieście trzydzieści dwie”: feminine (owce). The dog brought it down."
+    }
+  ]
+}
