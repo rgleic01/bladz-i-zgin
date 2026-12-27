@@ -5,6 +5,7 @@
     "Changing a voice's settings regenerates all of its lines on the next run (file names hash the settings).",
     "Google's pl-PL voices (checked 2026-12-15): 30 Chirp3-HD (most natural; speakingRate works, pitch is refused, so leave pitch out), plus Standard-F/G and Wavenet-F/G (pitch works).",
     "Chirp3-HD voices were picked by Google's one-word style labels (e.g. Gacrux 'mature', Algenib 'gravelly', Fenrir 'excitable'); confirm by ear. No Polish child voice exists: 'child' is Leda ('youthful'); if it sounds too adult, try Wavenet-F with pitch +5. 'creature' is a pitched-down, slowed Wavenet voice on purpose: a little unnatural suits spirits.",
+    "mscislaw (Area 5, the woken knight; Claude Code, 2026-12-27): Charon at 0.86 was picked from Orus, Alnilam, Charon and Sadaltager on one archaic test line: all four clear to Whisper; Charon is the lowest (median ~94 Hz, under man-deep and old-man) with the widest pitch range, so he sounds declaiming and apart from the other men. Confirm by ear.",
     "spoken: pronunciation fixes, applied to the recording only (the shown text stays). find is a regex, say may hold pause marks [pause short] / [pause] / [pause long]. Rob, 2026-12-18: „Hm” was read as „harcmistrz”; „zanim… zanim…” ran together; Ignacy's first ambient line started clipped (a short pause in front gives a clean take)."
   ],
   "provider": "google",
@@ -47,6 +48,7 @@
       "name": "pl-PL-Chirp3-HD-Rasalgethi",
       "speakingRate": 1.05
     },
+    "mscislaw": { "name": "pl-PL-Chirp3-HD-Charon", "speakingRate": 0.86 },
     "creature": {
       "name": "pl-PL-Wavenet-F",
       "pitch": -5,

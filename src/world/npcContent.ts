@@ -6,7 +6,7 @@ import npcsJson from "../../content/area1/npcs.json";
  * The full NPC/quest engine will replace this.
  */
 
-export type VoicedLine = { id: string; voice: string; text: string; en: string };
+export type VoicedLine = { id: string; voice: string; text: string; en: string; standard?: string };
 
 type NpcState = { when?: { flag?: string; flagNot?: string }; blocksExit?: string; lines?: VoicedLine[] };
 type Npc = { id: string; name: string; states?: NpcState[] };

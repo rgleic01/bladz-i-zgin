@@ -138,15 +138,17 @@ The player meets dialect to **understand** it, never to produce it. Keep it **li
 Archaic, formal, slow: *waść / waćpan, azali, jeno, rzec / rzekł, onegdaj, wżdy, iż, albowiem, przeto, niechaj*,
 the old vocative *Panie*, inverted word order. **Recognition only**, and never more than one or two archaic forms in
 a line, so the line stays understandable. Never fast. Every archaic line gets `standard` too. He never says the
-player's name (he doesn't know it) and calls him *młodzieńcze* or *waść*. Voice **`mscislaw`**: new (Claude Code
-adds a deep, old voice before Round 1 is voiced; write the id now).
+player's name (he doesn't know it) and calls him *młodzieńcze* or *waść*. Voice **`mscislaw`** (**built 2026-12-27**:
+a deep, slow, declaiming voice, lower than `man-deep` and `old-man`).
 
 ### New, to build before the rounds that use them (Claude Code)
-1. **`"standard"` on a line** (before Round 1): the same line in standard Polish, shown with the transcript after the
-   answer (and in the slow-replay panel). For dialect and archaic lines. The validator will check that every line
-   tagged dialect or archaic has one.
-2. **`"echo": "mountain"` on a line** (before Round 2): the line plays with a long echo off the rock, the last words
-   coming back fainter twice. For the pasture, the pass and the gate. Never on a fast line or a dictation line.
+1. **`"standard"` on a line** (**built 2026-12-27**): the same line in standard Polish, shown with the transcript after the
+   answer, under the label „W polszczyźnie ogólnej:” (world.json `dialogue.standard`), in bank items, quest and
+   campfire transcripts, the gate and creature duels. For dialect and archaic lines. The check
+   (scripts/audio/lines.test.mjs) refuses a `standard` that is empty or the same as the text; tag dialect lines
+   `"dialect"` in the item's `tags` so Round 8 can find them.
+2. **`"echo": "mountain"` on a line** (**built 2026-12-27**; about 3 s of echo tail added): the line plays with a long echo off the rock, the last words
+   coming back fainter twice. For the pasture, the pass and the gate. Never on a fast line or a dictation line (the check refuses both).
 3. **Format `inscription`** (before Round 5; file `content/area5/inscriptions.json`): a short carved text (1–3
    lines, 10–25 words) with **2–4 worn endings** marked `{1}`, `{2}`…; for each gap, 3–4 options that differ only in
    the ending (case, number, gender). When all gaps are filled right, the voice (usually `mscislaw`) **reads the
@@ -260,8 +262,8 @@ mine's overseer, a miner who knows Szymek, the old smith's widow (who has the fo
    `listen` step with `standard` lines); the hoofbeats at night; a night watch on the hala.
 3. **`a5-q3`** waking Mścisław: the cave; he wakes (archaic; slow; 5–7 lines); who rules now, how long he slept,
    what silence means; **he swears to ride with the stranger** (a short oath, which the relic's verse later echoes).
-   `onComplete`: Claude Code adds him to the party (write `"joinParty": ["mscislaw"]` and a `_note`; the code reads it
-   like `leaveParty`).
+   `onComplete.joinParty: ["mscislaw"]` (already in the engine, as Jan's and Sroka's joins; Claude Code adds his
+   companions.json entry).
 4. **`a5-q4`** the forge inscriptions: the smith's widow and the key; the forge; two or three `inscription` steps
    (new step kind, naming an inscription id); the last one names **Racibor**. Mścisław reads it; the miners' and the
    widow's reactions („Racibor nie żyje od ćwierć wieku.”). `setFlags: ["a5-racibor-named"]`.
@@ -288,7 +290,8 @@ levels in companions.json.
 
 ### Round 8 (small): review and fill-ins
 Names and attack names for the Area 5 enemies and the Żmij (Claude Code writes first drafts), the Żmij's dying line
-(`defeatLine`), the shop's item names, labels for anything new (the inscription panel), fill-ins from the playtest.
+(`defeatLine`), the shop's item names, labels for anything new (the inscription panel, and world.json
+`dialogue.standard` „W polszczyźnie ogólnej:”, added by Claude Code: confirm or replace), fill-ins from the playtest.
 Return corrected entries only, with a note of what changed.
 
 **After Area 5:** the brief for **Area 6 „Zamek”** (the castle, upper B2, the endings).

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { audioFileName, collectLines, echoParts, FAST_PACE, fastPaceFor, lineSettings, MUFFLE_FILTER, muffleFilter, speechInput, spokenText } from "./lines.mjs";
@@ -18,6 +18,34 @@ describe("voiced lines", () => {
 
   it("skips TODO_PL placeholders in content skeletons", () => {
     expect(lines.some((line) => line.text.includes("TODO_PL"))).toBe(false);
+  });
+
+  it("uses the Area 5 line fields as the brief says: a mountain echo never fast or dictated, standard Polish that differs", () => {
+    const problems = [];
+    const visit = (value, file, dictation) => {
+      if (Array.isArray(value)) return value.forEach((item) => visit(item, file, dictation));
+      if (!value || typeof value !== "object") return;
+      const inDictation = dictation || value.format === "dictation" || value.type === "dictation";
+      if (typeof value.voice === "string" && typeof value.text === "string") {
+        const where = `${file}: ${value.id ?? value.text}`;
+        if (value.echo !== undefined && value.echo !== "mountain") problems.push(`${where}: echo must be "mountain"`);
+        if (value.echo && value.pace === "fast") problems.push(`${where}: a mountain echo is never fast`);
+        if (value.echo && inDictation) problems.push(`${where}: no mountain echo on a dictation line`);
+        if (value.standard !== undefined && (typeof value.standard !== "string" || !value.standard.trim() || value.standard === value.text)) {
+          problems.push(`${where}: standard must be the line in standard Polish, different from the text`);
+        }
+      }
+      for (const [key, child] of Object.entries(value)) if (!key.startsWith("_")) visit(child, file, inDictation);
+    };
+    const walkDir = (dir) => {
+      for (const name of readdirSync(dir)) {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) { if (name !== "maps") walkDir(path); }
+        else if (name.endsWith(".json")) visit(JSON.parse(readFileSync(path, "utf8")), path.slice(root.length + 1), false);
+      }
+    };
+    walkDir(join(root, "content"));
+    expect(problems).toEqual([]);
   });
 
   it("uses only voices that content/voices.json defines", () => {
@@ -45,6 +73,11 @@ describe("voiced lines", () => {
     const distant = lines.filter((entry) => entry.muffled === "distant");
     expect(distant.length).toBeGreaterThan(0);
     for (const found of distant) expect(found.sources).toContain("area4-powrot/quests.json");
+    // The mountain echo (Area 5) has its own sound and file, and only shapes lines that ask for it.
+    expect(muffleFilter("mountain")).toMatch(/aecho/);
+    expect(muffleFilter("mountain")).not.toMatch(/lowpass/);
+    expect(audioFileName({ ...line, muffled: "mountain" }, settings)).not.toBe(audioFileName(line, settings));
+    expect(audioFileName({ ...line, muffled: "mountain" }, settings)).not.toBe(audioFileName({ ...line, muffled: true }, settings));
   });
 
   it("renders a fast line quicker, under its own file name, and leaves other lines alone", () => {

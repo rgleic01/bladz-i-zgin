@@ -26,7 +26,7 @@ export function filledLine(text: string, item: Pick<ListeningItem, "format" | "a
   return item.format === "echo" && typeof item.answer === "string" ? text.replace(ECHO_GAP, item.answer) : text;
 }
 
-export type BankLine = { voice: string; text: string; en: string };
+export type BankLine = { voice: string; text: string; en: string; standard?: string };
 
 export type ListeningItem = {
   id: string;

@@ -23,6 +23,7 @@ import {
 } from "../gateContent";
 import type { TaskContext, TaskFactory } from "../types";
 import { worldContent } from "../../world/content";
+import { standardHtml } from "../../ui/standard";
 
 const trialLabels = worldContent.trial;
 
@@ -161,7 +162,7 @@ class GateTask {
   private linesHtml(lines: GateLine[]): string {
     if (!this.showText) return "";
     return `<div class="battle-transcript gate-lines">${lines
-      .map((line) => `<p>${escapeHtml(line.text)}</p><p class="battle-explanation">${escapeHtml(line.en)}</p>`)
+      .map((line) => `<p>${escapeHtml(line.text)}</p>${standardHtml(line)}<p class="battle-explanation">${escapeHtml(line.en)}</p>`)
       .join("")}</div>`;
   }
 
@@ -231,7 +232,7 @@ class GateTask {
 
     // Listening: the transcript appears after answering, or earlier only when the audio failed.
     const transcript = voiced && (answered || (item.type === "listening" && this.showText))
-      ? `<div class="battle-transcript"><p>${answered ? highlight(item.line.text, item.keyPhrase) : escapeHtml(item.line.text)}</p>${answered ? `<p class="battle-explanation">${escapeHtml(item.line.en)}</p>` : ""}</div>`
+      ? `<div class="battle-transcript"><p>${answered ? highlight(item.line.text, item.keyPhrase) : escapeHtml(item.line.text)}</p>${answered ? `${standardHtml(item.line)}<p class="battle-explanation">${escapeHtml(item.line.en)}</p>` : ""}</div>`
       : "";
     const feedback = answered
       ? `<p class="battle-feedback ${rightAnswer ? "correct-feedback" : "incorrect-feedback"}" role="status">${escapeHtml(

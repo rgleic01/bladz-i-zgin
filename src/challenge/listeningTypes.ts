@@ -3,6 +3,8 @@ import type { GlossaryEntry } from "./content";
 export type EncounterLine = {
   id: string;
   text: string;
+  /** A dialect or archaic line's standard Polish (Area 5), shown with the transcript. */
+  standard?: string;
   question: string;
   options: string[];
   answer: string;

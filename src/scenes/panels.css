@@ -373,3 +373,7 @@
 .word-bank-en { color: #9bb9c3; }
 .word-bank-level { color: #e8a417; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .word-bank-remove { background: none; border: none; color: #9bb9c3; cursor: pointer; font-size: 0.9rem; }
+
+/* Area 5: a dialect or archaic line's standard Polish, under its transcript. */
+.line-standard { margin: 2px 0 6px; font-size: 14px; color: var(--muted); font-style: italic; }
+.line-standard-label { font-style: normal; font-size: 12px; opacity: 0.8; margin-right: 4px; }

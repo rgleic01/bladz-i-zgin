@@ -11,6 +11,7 @@ import { glossaryLemmas, questionLemmas } from "../words/mapping";
 import { recordResult, recordSeen } from "../words/record";
 import { actionButton, DomPanelScene, el, type PanelStartData } from "./DomPanelScene";
 import { SceneKey } from "./keys";
+import { standardRow } from "../ui/standard";
 
 export type QuestPanelResult = {
   /** false when closed before the end (× or Esc). */
@@ -177,6 +178,8 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
         row.textContent = this.revealed ? line.text : i === this.playing ? `♪ ${labels.listen}` : "♪ …";
         if (this.isSelf(line)) row.prepend(el("span", "quest-self", labels.you));
         list.append(row);
+        const standard = this.revealed ? standardRow(line) : null;
+        if (standard) list.append(standard);
       });
       panel.append(list);
       if (!this.revealed) {
@@ -333,6 +336,7 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
       panel.append(
         el("p", `quest-feedback ${phase.right ? "good" : "bad"}`, phase.right ? labels.correct : labels.wrong),
         el("p", "quest-line", line.text),
+        ...[standardRow(line)].filter((row): row is HTMLElement => row !== null),
         el("p", "quest-hint", line.en),
         el("p", "trial-typed", trial.typed.replace("{answer}", phase.typed)),
       );
@@ -431,6 +435,8 @@ export class QuestPanelScene extends DomPanelScene<QuestPanelData> {
         const row = el("p", `quest-line${this.isSelf(line) ? " self" : ""}`, line.text);
         if (this.isSelf(line)) row.prepend(el("span", "quest-self", labels.you));
         transcript.append(row);
+        const standard = standardRow(line);
+        if (standard) transcript.append(standard);
         const en = el("p", "quest-log-en", line.en);
         en.lang = "en";
         transcript.append(en);

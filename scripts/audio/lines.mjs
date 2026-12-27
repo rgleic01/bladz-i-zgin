@@ -36,9 +36,29 @@ export const MUFFLE_FILTER = "lowpass=f=2600,lowpass=f=3400,aecho=0.8:0.5:70|140
  */
 export const DISTANT_FILTER = "highpass=f=400,highpass=f=300,lowpass=f=1900,lowpass=f=2500,aecho=0.8:0.6:110|240|400:0.35|0.22|0.12,volume=2.8";
 
-/** The ffmpeg filter for a collected line's `muffled` (true or "distant"); undefined for a plain line. */
+/**
+ * `"echo": "mountain"` (Area 5): a line called across a valley. The voice stays clear; silence is padded on, and the
+ * rock gives the end of it back twice, later and fainter. Collected as `muffled: "mountain"` so it shares the
+ * muffle's path through ffmpeg; a line that is also muffled stays muffled (the mist wins).
+ */
+export const MOUNTAIN_FILTER = "apad=pad_dur=1.5,aecho=0.9:0.85:650|1300:0.3|0.13";
+
+/** The ffmpeg filter for a collected line's `muffled` (true, "distant" or "mountain"); undefined for a plain line. */
 export function muffleFilter(muffled) {
-  return muffled === "distant" ? DISTANT_FILTER : muffled ? MUFFLE_FILTER : undefined;
+  return muffled === "distant" ? DISTANT_FILTER : muffled === "mountain" ? MOUNTAIN_FILTER : muffled ? MUFFLE_FILTER : undefined;
+}
+
+/** Which sound wins when copies of one line ask for different ones: distant, then muffled, then the mountain echo. */
+const SOUND_RANK = { distant: 3, true: 2, mountain: 1, false: 0 };
+function louderSound(a, b) {
+  return SOUND_RANK[String(a)] >= SOUND_RANK[String(b)] ? a : b;
+}
+
+/** A content line's sound, as collected: "distant", true (muffled, or an echo's gap), "mountain" or false. */
+function soundOf(value) {
+  if (value.muffled === "distant") return "distant";
+  if (value.muffled === true || value.text.includes(ECHO_GAP)) return true;
+  return value.echo === "mountain" ? "mountain" : false;
 }
 export const ECHO_GAP_SECONDS = 1.1;
 export const ECHO_GAP_SOUND = `anoisesrc=color=brown:amplitude=0.05:r=24000:d=${ECHO_GAP_SECONDS},lowpass=f=600,afade=t=in:d=0.35,afade=t=out:st=${ECHO_GAP_SECONDS - 0.4}:d=0.4`;
@@ -77,7 +97,7 @@ function walk(value, found, source) {
         text: value.text,
         source,
         fast: value.pace === "fast" ? fastPaceFor(source) : 0,
-        muffled: value.muffled === "distant" ? "distant" : value.muffled === true || value.text.includes(ECHO_GAP),
+        muffled: soundOf(value),
       });
     }
     for (const [key, child] of Object.entries(value)) if (!key.startsWith("_")) walk(child, found, source);
@@ -102,8 +122,8 @@ export function collectLines(contentDir) {
     if (!entry.sources.includes(line.source)) entry.sources.push(line.source);
     // The game finds a recording by voice and text, so one line has one pace: the fastest any copy asks for.
     entry.fast = Math.max(entry.fast, line.fast);
-    // Likewise one sound: muffled if any copy is.
-    entry.muffled = entry.muffled === "distant" || line.muffled === "distant" ? "distant" : entry.muffled || line.muffled;
+    // Likewise one sound: the strongest any copy asks for.
+    entry.muffled = louderSound(entry.muffled, line.muffled);
     byKey.set(key, entry);
   }
   return [...byKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));

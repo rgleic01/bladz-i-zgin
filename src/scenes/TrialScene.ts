@@ -14,6 +14,7 @@ import { glossaryLemmas } from "../words/mapping";
 import { recordResult, recordSeen } from "../words/record";
 import { actionButton, DomPanelScene, el, lookCanvas, paintedFigure, spriteCanvas, type PanelStartData } from "./DomPanelScene";
 import { SceneKey } from "./keys";
+import { standardRow } from "../ui/standard";
 
 export type TrialOutcome = "won" | "lost" | "left";
 
@@ -390,6 +391,8 @@ export class TrialScene extends DomPanelScene<TrialData> {
       p.append(highlight(filledLine(line.text, item), item.keyPhrase));
       if (line.en) p.append(el("span", "help-en", line.en));
       transcript.append(p);
+      const standard = standardRow(line);
+      if (standard) transcript.append(standard);
     }
     panel.append(transcript);
     panel.append(el("p", "quest-hint", item.explanation));

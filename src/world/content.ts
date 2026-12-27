@@ -10,7 +10,8 @@ export type WorldContent = {
     | "listen" | "replay" | "showText" | "hiddenText" | "toQuestions" | "next" | "close" | "glossary"
     | "correct" | "wrong" | "question" | "score" | "passed" | "failed" | "failedOnce" | "tryAgain" | "noVoice"
     /** Label on the player's own lines in a memory where the player is someone else (Pamięć II: Dobrawa). */
-    | "you",
+    | "you"
+    | "standard",
     string
   >;
   side: Record<"boardTitle" | "boardEmpty" | "chestName" | "chestEmpty" | "found" | "foundReading" | "creatureGone" | "relicStage" | "relicLocked" | "relicReveal" | "relicRevealDone", string> & {

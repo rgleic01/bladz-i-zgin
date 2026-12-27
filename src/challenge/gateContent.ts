@@ -13,7 +13,7 @@ export const GATE_ITEM_TYPES = ["listening", "dictation", "number", "vocab", "gr
 export type GateItemType = (typeof GATE_ITEM_TYPES)[number];
 
 /** A voiced line: audio from /audio/{id}.mp3, else browser speech. */
-export type GateLine = { id: string; voice: string; text: string; en: string };
+export type GateLine = { id: string; voice: string; text: string; en: string; standard?: string };
 
 type GateItemBase = {
   id: string;

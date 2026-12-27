@@ -6,6 +6,7 @@ import { recordResult, recordSeen } from "../../words/record";
 import { encounterById } from "../content";
 import type { Encounter, EncounterLine, EncounterTier } from "../listeningTypes";
 import type { TaskFactory } from "../types";
+import { standardHtml } from "../../ui/standard";
 
 type ListeningDuelOptions = {
   root: HTMLElement;
@@ -132,7 +133,7 @@ export class ListeningDuel {
       return `<button class="${classes}" data-answer="${escapeHtml(option)}" ${this.isSpeaking || this.hasAnswered ? "disabled" : ""}>${escapeHtml(option)}</button>`;
     }).join("");
     const transcript = this.hasAnswered || this.earlyTranscript
-      ? `<div class="battle-transcript"><p>${this.highlightPhrase(line.text, line.keyPhrase)}</p>${this.hasAnswered ? `<p class="battle-explanation">${escapeHtml(line.explanation)}</p>` : ""}</div>`
+      ? `<div class="battle-transcript"><p>${this.highlightPhrase(line.text, line.keyPhrase)}</p>${this.hasAnswered ? `${standardHtml(line)}<p class="battle-explanation">${escapeHtml(line.explanation)}</p>` : ""}</div>`
       : "";
     const result = this.hasAnswered
       ? `<p class="battle-feedback ${this.isCorrect ? "correct-feedback" : "incorrect-feedback"}">${this.isCorrect ? "Correct — the creature recoils." : `Not quite. The creature strikes back. Correct answer: ${escapeHtml(line.answer)}`}</p>`

@@ -336,6 +336,11 @@ Code to build, in order (each before the round that needs it):
 - [x] Draft docs/plans/polish-brief-area5.md (2026-12-27). STOPPED for Rob to read it; no content until he says go.
       To build before its rounds: line `standard` (R1), `"echo": "mountain"` (R2), format `inscription` + step kind,
       `joinParty`, voice `mscislaw`, maps gory + przelecz (before R5). visual/powrot-r4 (bark on the board, cat by Dobrawa) merged 2026-12-27 on Rob's yes.
+- [x] Cat and bark redrawn so they read in the mist (black-and-white sitting cat, hand-placed; curled bark strip), pushed.
+- [x] Area 5 prep code (2026-12-27): line `standard` (shown with transcripts: trial, quest, campfire, gate, duel; label
+      world.json dialogue.standard „W polszczyźnie ogólnej:”, unreviewed), `"echo": "mountain"` (MOUNTAIN_FILTER),
+      content check for both, voice `mscislaw` (Charon 0.86). joinParty already existed. Still to build: format
+      `inscription` + step kind, maps gory + przelecz, Mścisław in companions.json. Brief still waits for Rob.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.
 - [x] Free transcripts after the fact (Rob, 2026-12-23): quest log (Q) „Tekst” on any quest with finished steps shows
