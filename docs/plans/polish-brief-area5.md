@@ -187,6 +187,38 @@ a deep, slow, declaiming voice, lower than `man-deep` and `old-man`).
   woman hums in the village, and laughs that it has no last verse).
 - Racibor's name appears nowhere in Round 1 (the inscriptions are Round 5/6).
 
+### Built for Round 2 (Claude Code, 2026-12-27, after merging Round 1, PR #24)
+Write these straight into bank A; all are on main:
+- **`"echo": "mountain"`** on a line: the voice stays clear, and the rock gives the end of the line back twice, later
+  and fainter (about 3 s of tail). For the pasture, the pass, calls across the valley. **Never** on a `pace: "fast"`
+  line or in a dictation item: `npm run check` refuses both. Keep echo items at difficulty 1–2.
+- **`"standard"`** on a line: shown under the transcript after the answer (label „W polszczyźnie ogólnej:”) in
+  bank items, creature duels, quests, campfire talks and the gate. It must differ from the line's text (checked).
+- **Fast lines** in `content/area5/` play at **1.15×** automatically (the Latawiec's nine did).
+- **Placeholder maps** `gory` and `przelecz` exist (in `mapAreas`, area 5), with 2 + 1 creature slots and the notice
+  board on `gory` at (33, 13). They're rough until the painted maps; the Places table comes before Round 5.
+- **Rematches:** once bank A lands, a creature rematch in Area 5 draws from it (the test that waited for it now runs).
+- Voice `mscislaw` exists, but he hasn't woken yet: keep him for bank C, as the brief says.
+
+**The Wiła's dialect lines, voiced.** Whisper (a standard-Polish recogniser, so not a judge of dialect) heard every
+standard word right. Its dialect slips, for Rob to check by ear: „Jo mu” heard as „Jemu”, „godo” as „go do”,
+„Downo” as „Dawno”, „uciekł” as „ucieku”; „ino się” and „mi gra do rana” ran together. Nothing needs respelling
+yet; if Rob hears a word garbled, respell it in standard spelling and keep the dialect in the word choice instead.
+
+**Facts fixed by Round 1** (build on them; don't contradict them):
+- The village is **Zaturnie**; the wooden church is **św. Mikołaja**, the priest **ksiądz Błażej**.
+- The knights' oath had a hundred names; ninety-nine can't be read any more; **Mścisław's** is the one left.
+- The lord's name was **ordered filed off** all the castle's ironwork; the smith took off „only as much as I had
+  to” (the forge inscriptions, Round 5). The lord „died in the plague year”; the castle sends money for his
+  anniversary Mass with a note: „Prosimy nie modlić się za pana. Nie ma takiej potrzeby.”
+- The forge ledger mentions **the lord's daughter** once (iron roses; a small coffin ordered, then cancelled after
+  three days, the spring the bells stopped). Nobody comments on it; don't explain it.
+- **Cold iron** is a stone that fell from the sky, workable without fire; it lies behind the smith's anvil.
+- **Humming protects:** the castle bans it in the mine; a grandmother hums all the way to the pasture and back.
+- In the mine men are called by number; **number 58** (Szymek) is crossed off the list without a reason.
+- Advent: Rorate Masses on Wednesdays and Fridays, wax for two weeks only; the sheep are still on the hala.
+- Dialect conventions (keep them): kie, ino, telo, ni, godać; a → o in jo, godo, mo, downo; cz, sz, ż → c, s, z.
+
 ### Rounds 2–4: the listening bank (≈165 items in 3 files: `content/area5/listening/a.json`, `b.json`, `c.json`)
 Same shape and id pattern as Area 4's (`a5-l-<format>-NNN`, numbering on from bank to bank). All existing formats at
 B2, including `crier` (the village crier or the mine's overseer reading orders) and `number` (sheep counts, wages,

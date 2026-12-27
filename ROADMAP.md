@@ -248,8 +248,9 @@ ones). Speaking creatures (6, four slots on the marsh) in. 14 readings; the haml
 - [x] Powrót enemies: upiory in the mist, away from quest spots and echoes (2026-12-27).
 
 **Area 5 „Góry”** (B2, Mścisław, the Żmij, gate „Próba echa”; brief docs/plans/polish-brief-area5.md, agreed 2026-12-27):
-- [x] Prep code: line `standard`, `"echo": "mountain"`, voice `mscislaw` (2026-12-27).
-- [ ] Round 1: readings + speaking creatures (Wiła, Bebok; Płanetnik, Latawiec, Dziwożona return).
+- [x] Prep code: line `standard`, `"echo": "mountain"`, voice `mscislaw` (2026-12-27). Built for Round 2 in the brief.
+- [x] Round 1: readings + speaking creatures (Wiła, Bebok; Płanetnik, Latawiec, Dziwożona return). PR #24 merged,
+      voiced, played (2026-12-27); placeholder maps gory + przelecz.
 - [ ] Rounds 2–4: listening banks A, B, C.
 - [ ] Code before Round 5: format `inscription` + step kind; maps `gory` and `przelecz` (gallery first); Mścisław in
       companions.json; the Area 5 enemies and the Żmij.
