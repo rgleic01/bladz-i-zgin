@@ -426,6 +426,7 @@ if NIGHT:  # the salt merchant's wagon, waiting by the inn for the dawn; the chi
     add("salt-wagon", B.salt_wagon(449)), add("cradle-child", B.cradle(450, child=True))
 if MIST and not MEMORY:  # Powrót part 2: Jan's bark of names on the notice board
     add("bark-names", B.bark_names())
+    sprites.add_image("cat-sitting", [B.cat_sitting(511, f).rgba(0.4) for f in (0, 0, 0, 1)])
 if MIST:  # the herbwoman's hut: the empty cradle she keeps herbs in, and the little horse on a shelf by her bed
     add("cradle", B.cradle(444)), add("wall-shelf", B.wall_shelf(445)), add("toy-horse", B.toy_horse(446)), add("door-shut", B.door_shut(447)), add("notebook", B.notebook(448))
 # Fences and palisade.
@@ -586,8 +587,8 @@ else:  # what people left where they stood when the words went
     put("toy-horse", 14 * T + 10, 20 * T + 12, prop=[15, 22], z=20 * T + 16)
     # part 2 (painted items that wait for a scene, PaintedLook `after`): Jan's bark nailed over the old notices once
     # he has put up the names (pw-q7, step names); Jan and Kasia's cat beside Dobrawa at the grave once pw-q5 is done
-    put("bark-names", 17 * T + 5, 13 * T + 4, z=13 * T + 16, after="pw-q7:names")
-    put("cat", 5 * T + 5, 24 * T + 12, after="pw-q5")
+    put("bark-names", 17 * T + 3, 13 * T + 3, z=13 * T + 16, after="pw-q7:names")
+    put("cat-sitting", 5 * T + 4, 24 * T + 9, after="pw-q5")
 
 
 # ---- shadows: buildings cast theirs down and to the right; everything else gets a contact shadow
@@ -660,7 +661,7 @@ if MIST:  # drained into the grey of the mist: little colour, low contrast, a co
         for img in frames:
             chill(img)
 write_pack(KEY, L, ground, sprites, items, extra={"smoke": smoke, "windows": windows,
-           "anim": {"hen0": 520, "hen1": 610, "hen2": 470, "cat": 1400}, "blink": {"window": 1, "on": 50, "off": 14}})
+           "anim": {"hen0": 520, "hen1": 610, "hen2": 470, "cat": 1400, **({"cat-sitting": 900} if MIST and not MEMORY else {})}, "blink": {"window": 1, "on": 50, "off": 14}})
 print("lights (tiles):", [[round(x / T - 0.5, 2), round(y / T - 0.5, 2)] for x, y in windows])
 if "--preview" in sys.argv:
     preview(L, ground, sprites, items, f"/private/tmp/claude-501/s/496264975625/scratchpad/art/{KEY}-preview.png")

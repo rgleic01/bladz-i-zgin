@@ -959,6 +959,37 @@ def cat(seed, frame):
     return c
 
 
+CAT_SITTING = (  # hand-placed: d dark, m fur, l pale chest and paws, e eye; facing left, tail along the ground
+    ".d...d....",
+    ".dd.dd....",
+    ".mmmmm....",
+    ".emmem....",
+    ".mmmmd....",
+    "..lmd.....",
+    "..lmmd....",
+    ".lmmmmd...",
+    ".lmmdmd...",
+    ".lmmmmd..d",
+    ".llmmmmd.d",
+    "..ll.mmddd",
+)
+
+
+def cat_sitting(seed, frame):
+    """Jan and Kasia's cat, black with a white chest, sitting up beside Dobrawa at the grave (Powrót): pricked ears, a white chest,
+    the tail along the ground and curling up, two amber eyes, so it reads as a cat even in the mist. Frame 1 blinks."""
+    c = Canvas(10, 12)
+    tone = {"d": 0.08, "m": 0.2, "l": 0.8}  # a black-and-white cat: dark reads against the mist, the white chest gives the shape
+    for y, row in enumerate(CAT_SITTING):
+        for x, ch in enumerate(row):
+            if ch == "e":
+                c.put(x, y, 0.2 if frame else 0.85, "wolf" if frame else "rust")
+            elif ch != ".":
+                c.put(x, y, tone[ch], "wolf")
+    c.outline()
+    return c
+
+
 def bell_turret(c, x, base, seed, s=1.5):
     """A sygnaturka on the church ridge: a boarded tower, an open bell chamber, a shingled cap rising to
     an onion and an iron cross. `s` scales it."""
@@ -1075,19 +1106,22 @@ def salt_wagon(seed):
 
 
 def bark_names():
-    """Jan's strip of birch bark nailed to Powrót's notice board (pw-q7): white bark with dark lenticels, rows of
-    charcoal names, one row left empty near the bottom. 9 × 11."""
-    c = Canvas(9, 11)
-    for y in range(11):
-        for x in range(9):
-            edge = x in (0, 8) or y in (0, 10)
-            c.put(x, y, (0.62 if edge else 0.8) - 0.03 * (y % 3 == 0), "birch")
-    for x, y in ((1, 2), (6, 0), (3, 9), (7, 6)):  # lenticels
-        c.put(x, y, 0.25, "birch")
-    for row in (2, 4, 6, 9):  # names in charcoal; the row at 8 stays empty
-        for x in range(2, 7 if row != 6 else 5):
-            if (x + row) % 4:
-                c.put(x, row, 0.12, "stone")
-    c.put(4, 0, 0.4, "stone")  # the nail
+    """Jan's strip of birch bark nailed to Powrót's notice board (pw-q7): a wide strip curling at both ends, the birch's
+    dark horizontal lenticels, short charcoal rows of names, the last row left empty. 13 × 8."""
+    c = Canvas(13, 8)
+    for y in range(1, 7):
+        for x in range(13):
+            if (x in (0, 12) and y in (1, 6)):
+                continue  # ragged corners
+            roll = x <= 1 or x >= 11  # the ends curl towards the viewer: rounder, shaded
+            light = (0.5 + 0.18 * (x in (0, 12))) if roll else 0.76 - 0.06 * (y == 6)
+            c.put(x, y, light, "birch")
+    for x, y in ((3, 1), (4, 1), (8, 1), (9, 6), (10, 6), (5, 6)):  # lenticels: short dark dashes along the grain
+        c.put(x, y, 0.2, "bark")
+    for row, x0, x1 in ((2, 3, 9), (4, 3, 8)):  # two rows of names in charcoal, broken into words; row 5 stays empty
+        for x in range(x0, x1):
+            if (x - x0) % 4 != 3:
+                c.put(x, row, 0.3, "stone")
+    c.put(6, 1, 0.55, "stone"), c.put(6, 0, 0.3, "stone")  # the nail
     c.outline()
     return c
