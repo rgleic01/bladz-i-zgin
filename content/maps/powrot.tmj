@@ -250,6 +250,78 @@
     {
      "height": 16,
      "id": 5,
+     "name": "upior-lane-north",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 64,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "upior-mgly"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 6,
+     "name": "upior-west",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 64,
+     "y": 112,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "upior-mgly"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 7,
+     "name": "upior-palisade",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 112,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "upior-mgly"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 8,
+     "name": "upior-south-east",
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 16,
+     "x": 512,
+     "y": 384,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "upior-mgly"
+      }
+     ]
+    },
+    {
+     "height": 16,
+     "id": 9,
      "name": "kapliczka",
      "rotation": 0,
      "type": "shrine",
@@ -260,7 +332,7 @@
     },
     {
      "height": 16,
-     "id": 6,
+     "id": 10,
      "name": "chata",
      "rotation": 0,
      "type": "arrival",
@@ -271,7 +343,7 @@
     },
     {
      "height": 16,
-     "id": 7,
+     "id": 11,
      "name": "pw-straznik",
      "rotation": 0,
      "type": "npc",
@@ -289,7 +361,7 @@
     },
     {
      "height": 16,
-     "id": 8,
+     "id": 12,
      "name": "pw-soltys",
      "rotation": 0,
      "type": "npc",
@@ -307,7 +379,7 @@
     },
     {
      "height": 16,
-     "id": 9,
+     "id": 13,
      "name": "pw-karczmarz",
      "rotation": 0,
      "type": "npc",
@@ -325,7 +397,7 @@
     },
     {
      "height": 16,
-     "id": 10,
+     "id": 14,
      "name": "pw-kowal",
      "rotation": 0,
      "type": "npc",
@@ -343,7 +415,7 @@
     },
     {
      "height": 16,
-     "id": 11,
+     "id": 15,
      "name": "pw-kupiec",
      "rotation": 0,
      "type": "npc",
@@ -361,7 +433,7 @@
     },
     {
      "height": 16,
-     "id": 12,
+     "id": 16,
      "name": "pw-bakalarz",
      "rotation": 0,
      "type": "npc",
@@ -379,7 +451,7 @@
     },
     {
      "height": 16,
-     "id": 13,
+     "id": 17,
      "name": "pw-skarbnik",
      "rotation": 0,
      "type": "npc",
@@ -397,7 +469,7 @@
     },
     {
      "height": 16,
-     "id": 14,
+     "id": 18,
      "name": "pw-echo",
      "rotation": 0,
      "type": "npc",
@@ -415,7 +487,7 @@
     },
     {
      "height": 16,
-     "id": 15,
+     "id": 19,
      "name": "mgla-pole",
      "rotation": 0,
      "type": "creature",
@@ -426,7 +498,7 @@
     },
     {
      "height": 16,
-     "id": 16,
+     "id": 20,
      "name": "mgla-podworze",
      "rotation": 0,
      "type": "creature",
@@ -444,7 +516,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 17,
+ "nextobjectid": 21,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

@@ -120,6 +120,7 @@
     "e-smetek": {"enemies": ["boss-smetek"], "map": "characters/folk/e-smetek-map.png", "width": 26, "height": 37, "battle": "characters/folk/e-smetek-battle.png", "battleSize": 96},
     "e-czarny-pies": {"enemies": ["czarny-pies"], "map": "characters/folk/e-czarny-pies-map.png", "width": 30, "height": 17, "battle": "characters/folk/e-czarny-pies-battle.png"},
     "e-stary-utopiec": {"enemies": ["stary-utopiec"], "map": "characters/folk/e-stary-utopiec-map.png", "width": 19, "height": 23, "battle": "characters/folk/e-stary-utopiec-battle.png"},
+    "e-upior-mgly": {"enemies": ["upior-mgly"], "map": "characters/upior-map.png", "width": 20, "height": 28, "battle": "characters/upior-battle.png"},
     "e-wilk-wilkolaka": {"enemies": ["wilk-wilkolaka"], "map": "characters/wilk-map.png", "width": 30, "height": 17, "battle": "characters/wilk-battle.png"}
   },
   "maps": {

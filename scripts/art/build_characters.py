@@ -80,6 +80,9 @@ def build_enemies(sheets):
     old_keys = {ch: (old.get(ramp, ramp), step) for ch, (ramp, step) in C.UTOPIEC_KEYS.items()}
     add("stary-utopiec", ["stary-utopiec"], C.idle_frames(C.UTOPIEC, old_keys, "utopiec"),
         B.sheet_frames(lambda **kw: B.utopiec(pal=old, **kw)))
+    # Powrót's upiory are Area 1's upiór, grown stronger in the mist
+    looks["e-upior-mgly"] = {"enemies": ["upior-mgly"], "map": "characters/upior-map.png", "width": 20, "height": 28,
+                             "battle": "characters/upior-battle.png"}
     # the crossroads wolf is a wolf
     looks["e-wilk-wilkolaka"] = {"enemies": ["wilk-wilkolaka"], "map": "characters/wilk-map.png", "width": 30, "height": 17,
                                  "battle": "characters/wilk-battle.png"}
