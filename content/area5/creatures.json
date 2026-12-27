@@ -1,0 +1,371 @@
+{
+  "reviewed": false,
+  "_notes": [
+    "Area 5 speaking creatures (schema: content/area1/SIDE.md). New: wila, bebok. Returning with their earlier ids, names and sprites: planetnik and latawiec (Area 1), dziwozona (Area 2). Own items in listening/creatures.json (a5-l-cr-<id>-NN), 6 each, 30 in all.",
+    "Maps: gory (wila, bebok, planetnik) and przelecz (latawiec, dziwozona), placeholders until the maps exist.",
+    "hp 4, hearts 3 for all; rewards 36–38 grosze, 54–55 XP (a little above Area 4).",
+    "New key on a line: `standard` (the line in standard Polish), on the wiła's three dialect items. Dialect conventions for Area 5, kept light: (1) mountain words: kie (kiedy), ino (tylko), telo (tyle), ni (ani), godać (gadać, mówić); (2) a → o in a few words: jo, godo, mo, downo (ja, gada, ma, dawno); (3) „mazurzenie”: cz, sz, ż → c, s, z: ze, zonę, zobacył (że, żonę, zobaczył). Nothing else is respelled.",
+    "Sprites: Wiła Humanoid0 177, Bebok Undead0 56, both free so far."
+  ],
+  "creatures": [
+    {
+      "id": "wila",
+      "name": "Wiła",
+      "nameEn": "the wiła, a mountain spirit",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 177
+      },
+      "voice": "woman",
+      "maps": [
+        "gory"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "gist",
+        "detail",
+        "tone",
+        "notSaid",
+        "dictation",
+        "response"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "mountain",
+        "feelings",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "woman",
+          "text": "Patrz, patrz, dobrze się przypatrz. Drugiej takiej nie zobaczysz od tej przełęczy aż po morze.",
+          "en": "Look, look, take a good look. You won't see another like me between this pass and the sea."
+        },
+        {
+          "voice": "woman",
+          "text": "Juhasi grają mi na skrzypcach do świtu, a potem nie pamiętają, jak się wiąże buty. Zatańczymy czy porozmawiamy?",
+          "en": "The shepherd lads play the fiddle for me till dawn, and then they can't remember how to tie their boots. Shall we dance, or shall we talk?"
+        }
+      ],
+      "win": [
+        {
+          "voice": "woman",
+          "text": "No, no. Patrzyłeś na mnie, a jednak słuchałeś. Żadnemu juhasowi się to jeszcze nie udało.",
+          "en": "Well, well. You were looking at me, and yet you listened. No shepherd lad has ever managed that."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "woman",
+          "text": "Nie słuchałeś. Nie gniewam się: na mnie się patrzy, a słuchać można byle kogo.",
+          "en": "You weren't listening. I'm not angry: I'm for looking at. Just anyone can be listened to."
+        }
+      ],
+      "reward": {
+        "money": 38,
+        "xp": 55,
+        "items": [
+          {
+            "item": "srebrny-denar",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The wiła is the Polish name of the vila, a beautiful fair-haired spirit of mountains, woods and clouds known across the Slavic world, above all in the south. She loves song and dancing, and it's dangerous to spy on her or to join her circle. Her vanity here is the game's own.",
+      "reviewed": false,
+      "_note": "New. Voice woman, like the Syrena; change it if they clash. Her frame and win lines are standard Polish; three of her six items are in dialect (with `standard`). Sprite: Humanoid0 177 (placeholder, not used elsewhere)."
+    },
+    {
+      "id": "bebok",
+      "name": "Bebok",
+      "nameEn": "the bebok, a bogeyman",
+      "sprite": {
+        "sheet": "Characters/Undead0.png",
+        "frame": 56
+      },
+      "voice": "creature",
+      "maps": [
+        "gory"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "who",
+        "tone",
+        "number",
+        "gap",
+        "gist",
+        "heard"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "village",
+        "family",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Uuu! No i co, boisz się? Nawet trochę? Szkoda. Dawniej wystarczyło, że ktoś powiedział moje imię.",
+          "en": "Boo! Well, are you scared? Not even a bit? Pity. In the old days it was enough for someone to say my name."
+        },
+        {
+          "voice": "creature",
+          "text": "Siedzę pod schodami, w worku mam ciemność, a w kieszeni dwie marchewki. Odpowiadaj, bo cię wsadzę do worka!",
+          "en": "I sit under the stairs, I've got darkness in my sack and two carrots in my pocket. Answer, or I'll put you in the sack!"
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Słyszysz każde słowo. Takiego to ani postraszyć, ani z nim pogadać… Nie, pogadać można. Przyjdź jeszcze.",
+          "en": "You hear every word. You can't scare someone like that, or have a chat with him… No, a chat you can have. Come again."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Aha! Zawahałeś się! Do worka z tobą. No dobrze, worek jest dziurawy. Ale strach ci zostanie.",
+          "en": "Aha! You hesitated! Into the sack with you. All right, the sack has a hole in it. But you'll keep the fright."
+        }
+      ],
+      "reward": {
+        "money": 36,
+        "xp": 54,
+        "items": [
+          {
+            "item": "suszone-grzyby",
+            "count": 2
+          }
+        ]
+      },
+      "lore": "The bebok (also bobok or babok) is the bogeyman of Silesia and southern Poland: small, shaggy and ugly, at home in cellars and dark corners. Parents warned children that he would carry them off if they didn't behave or go to sleep.",
+      "reviewed": false,
+      "_note": "New. Comic and a little sad: nobody remembers to be frightened of him. The diminutives creature (items 01, 02, 04, 06). Sprite: Undead0 56 (placeholder, not used elsewhere)."
+    },
+    {
+      "id": "planetnik",
+      "name": "Płanetnik",
+      "nameEn": "the Cloud Driver",
+      "sprite": {
+        "sheet": "Characters/Elemental0.png",
+        "frame": 16
+      },
+      "voice": "creature",
+      "maps": [
+        "gory"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "sequence",
+        "detail",
+        "gist",
+        "notSaid",
+        "response",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "weather",
+        "mountain",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty? Tutaj bliżej do chmur, więc i pytania są trudniejsze.",
+          "en": "You again? It's closer to the clouds here, so the questions are harder too."
+        },
+        {
+          "voice": "creature",
+          "text": "Na dole prowadziłem jedną chmurę na sznurze. Tu mam ich całe stado, a każda ciągnie w inną stronę.",
+          "en": "Down below I led one cloud on a rope. Here I have a whole flock of them, and each one pulls a different way."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Dobrze. Przytrzymam śnieg do wieczora. Dłużej nie mogę, sznury mi marzną.",
+          "en": "Good. I'll hold the snow back till evening. I can't do it any longer, my ropes are freezing."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Źle. Nie gniewaj się, ale ten śnieg spadnie właśnie na ciebie.",
+          "en": "Wrong. Don't be angry, but this snow is going to fall on you."
+        }
+      ],
+      "reward": {
+        "money": 36,
+        "xp": 54,
+        "items": [
+          {
+            "item": "miod",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "Płanetnicy are weather spirits from the folklore of southern Poland. They drive storm clouds, sometimes said to pull them on ropes, and can bring hail down on a field or lead it away; many were believed to be the souls of people who had drowned or been hanged.",
+      "reviewed": false,
+      "_note": "Returning from Area 1 (same id, name, sprite and lore), new lines and items at B2."
+    },
+    {
+      "id": "latawiec",
+      "name": "Latawiec",
+      "nameEn": "the Whirlwind",
+      "sprite": {
+        "sheet": "Characters/Elemental0.png",
+        "frame": 49
+      },
+      "voice": "creature",
+      "maps": [
+        "przelecz"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "heard",
+        "gap",
+        "tone",
+        "notSaid",
+        "gist",
+        "who"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "weather",
+        "mountain",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty! A ja myślałem, że cię zwiało. Na dole tańczyłem między sosnami, tutaj tańczę między szczytami.",
+          "en": "You again! And I thought you'd been blown away. Down below I danced between the pines, here I dance between the peaks.",
+          "pace": "fast"
+        },
+        {
+          "voice": "creature",
+          "text": "Halny to mój starszy brat. On zrywa dachy, a ja zrywam ludziom słowa z ust. Łap, póki lecą!",
+          "en": "The halny is my elder brother. He tears off roofs, and I tear the words off people's lips. Catch them while they're flying!",
+          "pace": "fast"
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Złapałeś! Wszystkie! No to lecę powiedzieć bratu, żeby na ciebie uważał.",
+          "en": "You caught them! All of them! Then I'm off to tell my brother to watch out for you.",
+          "pace": "fast"
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Za wolno! Zanim ty pomyślisz, ja już jestem za granią.",
+          "en": "Too slow! Before you've had a thought, I'm already over the ridge.",
+          "pace": "fast"
+        }
+      ],
+      "reward": {
+        "money": 37,
+        "xp": 55,
+        "items": [
+          {
+            "item": "mosiezny-pierscien",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "In Polish folk belief a whirlwind could carry a spirit or demon inside it, known by several names, latawiec among them. Throwing a knife into a whirlwind was said to wound the spirit, and blood would be found on the blade.",
+      "reviewed": false,
+      "_note": "Returning from Area 1 (same id, name, sprite and lore). The fast creature of this area: his frame lines and items 01–04 and 06 are `pace: fast` (difficulty 2), with Polish options, as fast speech is no longer new. Item 05 is slow."
+    },
+    {
+      "id": "dziwozona",
+      "name": "Dziwożona",
+      "nameEn": "the changeling hag",
+      "sprite": {
+        "sheet": "Characters/Humanoid0.png",
+        "frame": 184
+      },
+      "voice": "creature",
+      "maps": [
+        "przelecz"
+      ],
+      "hp": 4,
+      "hearts": 3,
+      "formats": [
+        "tone",
+        "gist",
+        "response",
+        "who",
+        "sequence",
+        "dictation"
+      ],
+      "difficulty": [
+        2,
+        3
+      ],
+      "tags": [
+        "family",
+        "mountain",
+        "creature"
+      ],
+      "intro": [
+        {
+          "voice": "creature",
+          "text": "Znowu ty, chłopie? Na bagnach byłam tylko w gościnie. Tutaj jestem u siebie.",
+          "en": "You again, man? In the marshes I was only visiting. Here I'm at home."
+        },
+        {
+          "voice": "creature",
+          "text": "Czerwona czapeczka, paproć za uchem, jaskinia z widokiem. Tylko kołysek coraz mniej. Nie ma kogo podmieniać.",
+          "en": "A little red cap, a fern behind my ear, a cave with a view. Only there are fewer and fewer cradles. There's nobody to swap."
+        }
+      ],
+      "win": [
+        {
+          "voice": "creature",
+          "text": "Dobrze słuchasz. Idź, nic ci nie podmienię. Zresztą ktoś mnie chyba uprzedził.",
+          "en": "You listen well. Go, I won't swap anything of yours. Besides, I think somebody got there before me."
+        }
+      ],
+      "lose": [
+        {
+          "voice": "creature",
+          "text": "Nic nie rozumiesz. Zupełnie jak moje dzieci u obcych matek.",
+          "en": "You don't understand a thing. Just like my children with other people's mothers."
+        }
+      ],
+      "reward": {
+        "money": 38,
+        "xp": 55,
+        "items": [
+          {
+            "item": "woskowy-amulet",
+            "count": 1
+          }
+        ]
+      },
+      "lore": "The dziwożona (also called mamuna) is a wild woman of Polish and Slovak folklore, at home above all in the Podhale region below the Tatras. She was said to live in caves, to wear a red cap with a sprig of fern, and to steal babies, leaving her own misshapen child, a changeling (odmieniec), in their place. St John's wort kept her away.",
+      "reviewed": false,
+      "_note": "Returning from Area 2 (same id, name and sprite); she comes from Podhale in the old accounts, so here she is at home. „Ktoś mnie chyba uprzedził” is a hint for mystery B: something has already been taken from the player."
+    }
+  ]
+}

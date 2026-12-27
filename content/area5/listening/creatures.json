@@ -1,0 +1,1567 @@
+{
+ "reviewed": false,
+ "_notes": [
+  "Listening items for the Area 5 speaking creatures (content/area5/creatures.json), 6 each: wila, bebok (new), planetnik, latawiec, dziwozona (returning). 30 items.",
+  "Answer language: Polish by default, a level below the lines. English for the three dialect items only (wila-02, -03, -04), as three of the area's first ten dialect items.",
+  "Dialect lines carry `standard`. Fast lines: latawiec-01, -02, -03, -04, -06 (difficulty 2, never dialect or dictation).",
+  "Diminutives: bebok-01 (tender), bebok-02 (mocking), bebok-04 (polite and small), bebok-06, dziwozona-01 (tender and sinister), dziwozona-04.",
+  "Story hints only: the tune without a last verse (wila-01, the brief's clue); the grey cloud made of words (planetnik-03); somebody lying on the pass because „Kazano mi” (latawiec-05); a baby its mother couldn't call (dziwozona-02); the bebok whose name only one girl remembers (bebok-05)."
+ ],
+ "items": [
+  {
+   "id": "a5-l-cr-wila-01",
+   "format": "gist",
+   "lines": [
+    {
+     "voice": "woman",
+     "text": "W Zaturniu jest jedna stara, co nuci przy kądzieli. Ładna melodia. Nawet ja przystanęłam pod oknem, a ja nie przystaję pod byle jakim.",
+     "en": "In Zaturnie there's an old woman who hums as she spins. A pretty tune. Even I stopped under her window, and I don't stop under just any window."
+    },
+    {
+     "voice": "woman",
+     "text": "Tylko końca nie ma! Zapytałam ją przez okno, gdzie ostatnia zwrotka. A ona na to: „Nie moja, to nie śpiewam”. Kto to widział, piosenka bez końca!",
+     "en": "Only it has no end! I asked her through the window where the last verse was. And she said: \"It isn't mine, so I don't sing it.\" Whoever heard of such a thing, a song with no end!"
+    }
+   ],
+   "question": "Co śmieszy wiłę w piosence starej kobiety?",
+   "options": [
+    "Że brakuje jej ostatniej zwrotki.",
+    "Że kobieta myli w niej słowa.",
+    "Że nikt we wsi jej nie lubi.",
+    "Że jest o niej samej."
+   ],
+   "answer": "Że brakuje jej ostatniej zwrotki.",
+   "explanation": "„Końca nie ma… piosenka bez końca!” The last verse is missing, and the old woman leaves it out on purpose: „Nie moja, to nie śpiewam.”",
+   "keyPhrase": "Tylko końca nie ma",
+   "glossary": [
+    {
+     "form": "przy kądzieli",
+     "base": "kądziel",
+     "english": "at her spinning"
+    },
+    {
+     "form": "przystanęłam",
+     "base": "przystawać / przystanąć",
+     "english": "to stop for a moment"
+    },
+    {
+     "form": "byle jakim",
+     "base": "byle jaki",
+     "english": "any old"
+    },
+    {
+     "form": "zwrotka",
+     "base": "zwrotka",
+     "english": "verse, stanza"
+    },
+    {
+     "form": "Kto to widział",
+     "base": "kto to widział",
+     "english": "whoever heard of such a thing"
+    }
+   ],
+   "tags": [
+    "village",
+    "feelings",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "pl",
+   "creature": "wila",
+   "reviewed": false,
+   "_note": "The brief's clue. Why the verse is „nie moja” is left for the gaździna to say (a5 quests)."
+  },
+  {
+   "id": "a5-l-cr-wila-02",
+   "format": "detail",
+   "lines": [
+    {
+     "voice": "woman",
+     "text": "Kie juhas przyjdzie sam, to mi gra do rana. Kie przyjdzie z bratem, to ino się biją.",
+     "en": "When a shepherd lad comes alone, he plays for me till morning. When he comes with his brother, all they do is fight.",
+     "standard": "Kiedy juhas przyjdzie sam, to mi gra do rana. Kiedy przyjdzie z bratem, to tylko się biją."
+    }
+   ],
+   "question": "What happens when a shepherd lad brings his brother along?",
+   "options": [
+    "They fight",
+    "They play for her until morning",
+    "They fall asleep",
+    "They run away from her"
+   ],
+   "answer": "They fight",
+   "explanation": "„Kie” is the mountain word for kiedy (when), „ino” for tylko (only): „Kie przyjdzie z bratem, to ino się biją.”",
+   "keyPhrase": "to ino się biją",
+   "glossary": [
+    {
+     "form": "Kie",
+     "base": "kiedy",
+     "english": "when (dialect)"
+    },
+    {
+     "form": "juhas",
+     "base": "juhas",
+     "english": "shepherd's helper"
+    },
+    {
+     "form": "ino",
+     "base": "tylko",
+     "english": "only (dialect)"
+    },
+    {
+     "form": "się biją",
+     "base": "bić się",
+     "english": "to fight"
+    }
+   ],
+   "tags": [
+    "mountain",
+    "feelings",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "en",
+   "creature": "wila",
+   "reviewed": false,
+   "_note": "Dialect, one of the first ten: English question and options."
+  },
+  {
+   "id": "a5-l-cr-wila-03",
+   "format": "tone",
+   "lines": [
+    {
+     "voice": "woman",
+     "text": "Jo mu śpiewam, a on mi godo, ze mo zonę i dwoje dzieci. Telo piękna na darmo!",
+     "en": "I sing to him, and he tells me he has a wife and two children. So much beauty for nothing!",
+     "standard": "Ja mu śpiewam, a on mi mówi, że ma żonę i dwoje dzieci. Tyle piękna na darmo!"
+    }
+   ],
+   "question": "How does the Wiła feel about the man's answer?",
+   "options": [
+    "Insulted: her beauty was wasted on him",
+    "Sorry for his wife and children",
+    "Impressed that he is so faithful",
+    "Afraid that his wife will come"
+   ],
+   "answer": "Insulted: her beauty was wasted on him",
+   "explanation": "„Telo piękna na darmo!” (tyle piękna na darmo): she isn't thinking of his wife at all, only that her own beauty was wasted on him.",
+   "keyPhrase": "Telo piękna na darmo",
+   "glossary": [
+    {
+     "form": "Jo",
+     "base": "ja",
+     "english": "I (dialect)"
+    },
+    {
+     "form": "godo",
+     "base": "gadać",
+     "english": "he says (dialect: gada)"
+    },
+    {
+     "form": "ze",
+     "base": "że",
+     "english": "that (dialect)"
+    },
+    {
+     "form": "mo",
+     "base": "mieć",
+     "english": "he has (dialect: ma)"
+    },
+    {
+     "form": "zonę",
+     "base": "żona",
+     "english": "wife (dialect: żonę)"
+    },
+    {
+     "form": "Telo",
+     "base": "tyle",
+     "english": "so much (dialect)"
+    },
+    {
+     "form": "na darmo",
+     "base": "na darmo",
+     "english": "for nothing, in vain"
+    }
+   ],
+   "tags": [
+    "mountain",
+    "feelings",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "en",
+   "creature": "wila",
+   "reviewed": false,
+   "_note": "Dialect, one of the first ten: English options. Both sound changes in one short line: a → o (jo, godo, mo) and ż → z (ze, zonę)."
+  },
+  {
+   "id": "a5-l-cr-wila-04",
+   "format": "notSaid",
+   "lines": [
+    {
+     "voice": "woman",
+     "text": "Downo temu chodził tu taki jeden z ciupagą, co się nikogo nie bał. Ni zbójnika, ni niedźwiedzia. A kie mnie zobacył, to uciekł.",
+     "en": "Long ago there was a man who used to walk here with a shepherd's axe, and he wasn't afraid of anyone. Not a bandit, not a bear. And when he saw me, he ran away.",
+     "standard": "Dawno temu chodził tu taki jeden z ciupagą, co się nikogo nie bał. Ani zbójnika, ani niedźwiedzia. A kiedy mnie zobaczył, to uciekł."
+    }
+   ],
+   "options": [
+    "He carried an axe",
+    "He was not afraid of bears",
+    "He ran away when he saw her",
+    "He came back to her the next day"
+   ],
+   "answer": "He came back to her the next day",
+   "explanation": "He carried a ciupaga, he feared neither bandit nor bear, and he ran when he saw her. Whether he ever came back, she doesn't say.",
+   "keyPhrase": "A kie mnie zobacył, to uciekł",
+   "glossary": [
+    {
+     "form": "Downo",
+     "base": "dawno",
+     "english": "long ago (dialect)"
+    },
+    {
+     "form": "ciupagą",
+     "base": "ciupaga",
+     "english": "shepherd's axe (a highlander's stick with an axe head)"
+    },
+    {
+     "form": "Ni",
+     "base": "ani",
+     "english": "nor (dialect, old)"
+    },
+    {
+     "form": "kie",
+     "base": "kiedy",
+     "english": "when (dialect)"
+    },
+    {
+     "form": "zobacył",
+     "base": "zobaczyć",
+     "english": "he saw (dialect: zobaczył)"
+    }
+   ],
+   "tags": [
+    "mountain",
+    "danger",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "en",
+   "creature": "wila",
+   "reviewed": false,
+   "_note": "Dialect, one of the first ten: English options."
+  },
+  {
+   "id": "a5-l-cr-wila-05",
+   "format": "dictation",
+   "lines": [
+    {
+     "voice": "woman",
+     "text": "Nie patrz mi w oczy, jeśli chcesz wrócić.",
+     "en": "Don't look me in the eye if you want to go back."
+    }
+   ],
+   "answer": "Nie patrz mi w oczy, jeśli chcesz wrócić.",
+   "accept": [],
+   "explanation": "A comma before „jeśli”. Patrzeć komuś w oczy = to look someone in the eye.",
+   "keyPhrase": "jeśli chcesz wrócić",
+   "glossary": [
+    {
+     "form": "patrz mi w oczy",
+     "base": "patrzeć komuś w oczy",
+     "english": "to look someone in the eye"
+    },
+    {
+     "form": "wrócić",
+     "base": "wracać / wrócić",
+     "english": "to go back"
+    }
+   ],
+   "tags": [
+    "mountain",
+    "danger",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "wila",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-wila-06",
+   "format": "response",
+   "lines": [
+    {
+     "voice": "woman",
+     "text": "Zatańcz ze mną. Tylko jeden taniec, do świtu. Co ci szkodzi?",
+     "en": "Dance with me. Just one dance, till dawn. What harm can it do?"
+    }
+   ],
+   "options": [
+    "Dziękuję, ale wolę jutro pamiętać, dokąd idę.",
+    "Tańczyła wczoraj bardzo ładnie, prawda?",
+    "Nie, o świcie było jeszcze zimno.",
+    "Tak, nic mi się wtedy nie stało."
+   ],
+   "answer": "Dziękuję, ale wolę jutro pamiętać, dokąd idę.",
+   "explanation": "She's inviting you, and „Co ci szkodzi?” asks for a reason to say no. Only one reply gives one.",
+   "keyPhrase": "Co ci szkodzi",
+   "glossary": [
+    {
+     "form": "Zatańcz",
+     "base": "tańczyć / zatańczyć",
+     "english": "to dance"
+    },
+    {
+     "form": "świtu",
+     "base": "świt",
+     "english": "dawn"
+    },
+    {
+     "form": "szkodzi",
+     "base": "szkodzić / zaszkodzić",
+     "english": "to do harm"
+    }
+   ],
+   "tags": [
+    "mountain",
+    "feelings",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "wila",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-bebok-01",
+   "format": "who",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "„Śpij, robaczku, zamknij oczka, bo pod łóżeczkiem siedzi bebok.” Tak o mnie mówiły, cichutko, czule, a pod kołdrą już się coś trzęsło.",
+     "en": "\"Sleep, my little one, close your little eyes, because there's a bebok sitting under your bed.\" That's how they talked about me, ever so softly, tenderly, and under the quilt something was already trembling."
+    }
+   ],
+   "question": "Kto tak mówił o beboku?",
+   "options": [
+    "Matki, które usypiały dzieci.",
+    "Dzieci, które bawiły się w strachy.",
+    "Kobiety, które bały się myszy.",
+    "Żony, które czekały na mężów."
+   ],
+   "answer": "Matki, które usypiały dzieci.",
+   "explanation": "„Robaczku” (literally little worm) is a pet name, and „oczka”, „łóżeczkiem” are diminutives: words for putting a small child to bed.",
+   "keyPhrase": "Śpij, robaczku, zamknij oczka",
+   "glossary": [
+    {
+     "form": "robaczku",
+     "base": "robaczek (robak)",
+     "english": "my little one (literally: little worm)"
+    },
+    {
+     "form": "oczka",
+     "base": "oczko (oko)",
+     "english": "little eyes"
+    },
+    {
+     "form": "łóżeczkiem",
+     "base": "łóżeczko (łóżko)",
+     "english": "little bed, cot"
+    },
+    {
+     "form": "czule",
+     "base": "czule",
+     "english": "tenderly"
+    },
+    {
+     "form": "trzęsło",
+     "base": "trząść się",
+     "english": "to tremble"
+    }
+   ],
+   "tags": [
+    "family",
+    "night",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "bebok",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-bebok-02",
+   "format": "tone",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Patrzcie, jaki bohaterek. Mieczyk ma, płaszczyk ma, a nóżki się trzęsą.",
+     "en": "Look at our little hero. He's got a little sword, he's got a little cloak, and his little legs are shaking."
+    }
+   ],
+   "question": "Po co bebok tak zdrabnia słowa?",
+   "options": [
+    "Żeby ośmieszyć dorosłego.",
+    "Żeby pocieszyć dziecko.",
+    "Żeby pochwalić ubranie.",
+    "Żeby poprosić o litość."
+   ],
+   "answer": "Żeby ośmieszyć dorosłego.",
+   "explanation": "Bohaterek, mieczyk, płaszczyk, nóżki: said to a grown man with a sword, the diminutives shrink him. The same forms can be tender; here they sneer.",
+   "keyPhrase": "Patrzcie, jaki bohaterek",
+   "glossary": [
+    {
+     "form": "bohaterek",
+     "base": "bohaterek (bohater)",
+     "english": "little hero (mocking)"
+    },
+    {
+     "form": "Mieczyk",
+     "base": "mieczyk (miecz)",
+     "english": "little sword"
+    },
+    {
+     "form": "płaszczyk",
+     "base": "płaszczyk (płaszcz)",
+     "english": "little cloak"
+    },
+    {
+     "form": "nóżki",
+     "base": "nóżka (noga)",
+     "english": "little legs"
+    }
+   ],
+   "tags": [
+    "danger",
+    "feelings",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "bebok",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-bebok-03",
+   "format": "number",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Dawniej straszyłem w dwudziestu domach. Dziś zostało mi dziewięć, a w trzech z nich nie ma już żadnych dzieci.",
+     "en": "I used to do my scaring in twenty houses. Now I have nine left, and in three of those there are no children any more."
+    }
+   ],
+   "question": "W ilu domach bebok ma jeszcze kogo straszyć?",
+   "answer": 6,
+   "unit": "domów",
+   "explanation": "Nine left (dziewięć), minus the three with no children: 6. Dwadzieścia is how it used to be.",
+   "keyPhrase": "w trzech z nich nie ma już żadnych dzieci",
+   "glossary": [
+    {
+     "form": "straszyłem",
+     "base": "straszyć",
+     "english": "to frighten"
+    },
+    {
+     "form": "zostało",
+     "base": "zostawać / zostać",
+     "english": "to be left"
+    },
+    {
+     "form": "żadnych",
+     "base": "żaden",
+     "english": "not any"
+    }
+   ],
+   "tags": [
+    "village",
+    "numbers",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "bebok",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-bebok-04",
+   "format": "gap",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Zostaw mi pod schodami miseczkę mleka i kawałeczek chleba, to będę straszył ciszej.",
+     "en": "Leave me a little bowl of milk and a tiny piece of bread under the stairs, and I'll do my scaring more quietly."
+    }
+   ],
+   "options": [
+    "kawałeczek",
+    "kawałek",
+    "kawałeczki",
+    "kawałeczku"
+   ],
+   "answer": "kawałeczek",
+   "gapText": "Zostaw mi pod schodami miseczkę mleka i ___ chleba, to będę straszył ciszej.",
+   "explanation": "Kawał (a big piece), kawałek (a piece), kawałeczek (a tiny piece). The diminutives make a request sound small and polite.",
+   "keyPhrase": "kawałeczek chleba",
+   "glossary": [
+    {
+     "form": "miseczkę",
+     "base": "miseczka (miska)",
+     "english": "little bowl"
+    },
+    {
+     "form": "kawałeczek",
+     "base": "kawałeczek (kawałek)",
+     "english": "tiny piece"
+    },
+    {
+     "form": "ciszej",
+     "base": "cicho",
+     "english": "more quietly"
+    }
+   ],
+   "tags": [
+    "village",
+    "food",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "bebok",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-bebok-05",
+   "format": "gist",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "W domu przy kościele mieszka dziewczynka, która się mnie nie boi. Co wieczór mówi pod schody: „Dobranoc, beboku”.",
+     "en": "In the house by the church there lives a little girl who isn't afraid of me. Every evening she says to the space under the stairs: \"Good night, bebok.\""
+    },
+    {
+     "voice": "creature",
+     "text": "Jej matka zapomniała już, jak mnie nazwać. Cała wieś zapomniała. Więc siedzę tam teraz co noc i pilnuję małej, żeby jej nikt nie zabrał.",
+     "en": "Her mother has already forgotten what to call me. The whole village has. So now I sit there every night and watch over the little one, so that nobody takes her."
+    }
+   ],
+   "question": "Dlaczego bebok pilnuje dziewczynki?",
+   "options": [
+    "Bo tylko ona pamięta jego imię.",
+    "Bo matka zostawia ją w nocy samą.",
+    "Bo dziewczynka boi się ciemności.",
+    "Bo zostawia mu pod schodami jedzenie."
+   ],
+   "answer": "Bo tylko ona pamięta jego imię.",
+   "explanation": "Everyone else has forgotten what he is called; she still says „Dobranoc, beboku”. The one who used to carry children off now guards the only child who remembers his name.",
+   "keyPhrase": "Dobranoc, beboku",
+   "glossary": [
+    {
+     "form": "nazwać",
+     "base": "nazywać / nazwać",
+     "english": "to call, name"
+    },
+    {
+     "form": "pilnuję",
+     "base": "pilnować",
+     "english": "to watch over"
+    },
+    {
+     "form": "małej",
+     "base": "mała",
+     "english": "the little one (girl)"
+    },
+    {
+     "form": "zabrał",
+     "base": "zabierać / zabrać",
+     "english": "to take away"
+    }
+   ],
+   "tags": [
+    "village",
+    "night",
+    "feelings",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "pl",
+   "creature": "bebok",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-bebok-06",
+   "format": "heard",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Nie ruszaj tego worka! Same ciemności, nic ciekawego. No, może jeszcze jakiś warkoczyk.",
+     "en": "Don't touch that sack! Nothing but darkness in it, nothing interesting. Well, maybe a little plait or two."
+    }
+   ],
+   "options": [
+    "warkoczyk",
+    "warkoczyki",
+    "woreczek",
+    "koszyczek"
+   ],
+   "answer": "warkoczyk",
+   "explanation": "„Jakiś warkoczyk”: warkocz (plait) + -yk. Said lightly, about something not light at all.",
+   "keyPhrase": "może jeszcze jakiś warkoczyk",
+   "glossary": [
+    {
+     "form": "Nie ruszaj",
+     "base": "ruszać / ruszyć",
+     "english": "to touch, move"
+    },
+    {
+     "form": "worka",
+     "base": "worek",
+     "english": "sack"
+    },
+    {
+     "form": "warkoczyk",
+     "base": "warkoczyk (warkocz)",
+     "english": "little plait"
+    }
+   ],
+   "tags": [
+    "village",
+    "danger",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "bebok",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-planetnik-01",
+   "format": "sequence",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Halny zaczyna się od ciszy. Najpierw góry robią się tak bliskie, że chciałoby się ich dotknąć.",
+     "en": "The halny begins with silence. First the mountains come so close that you feel like touching them."
+    },
+    {
+     "voice": "creature",
+     "text": "Potem ludzie kłócą się o byle co, po nich zaczynają wyć psy, a dopiero na końcu przychodzi wiatr i zrywa dachy.",
+     "en": "Then people quarrel over nothing, after them the dogs start howling, and only at the very end does the wind come and tear off the roofs."
+    }
+   ],
+   "options": [
+    "Góry wydają się bardzo blisko",
+    "Ludzie kłócą się bez powodu",
+    "Psy zaczynają wyć",
+    "Wiatr zrywa dachy"
+   ],
+   "explanation": "„Najpierw góry… Potem ludzie… po nich… psy, a dopiero na końcu… wiatr.” Dopiero na końcu = only at the very end.",
+   "keyPhrase": "dopiero na końcu przychodzi wiatr",
+   "glossary": [
+    {
+     "form": "Halny",
+     "base": "halny",
+     "english": "warm mountain wind"
+    },
+    {
+     "form": "bliskie",
+     "base": "bliski",
+     "english": "close, near"
+    },
+    {
+     "form": "kłócą się",
+     "base": "kłócić się / pokłócić się",
+     "english": "to quarrel"
+    },
+    {
+     "form": "wyć",
+     "base": "wyć",
+     "english": "to howl"
+    },
+    {
+     "form": "zrywa",
+     "base": "zrywać / zerwać",
+     "english": "to tear off"
+    }
+   ],
+   "tags": [
+    "weather",
+    "mountain",
+    "time",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "pl",
+   "creature": "planetnik",
+   "reviewed": false,
+   "_note": "True to life: before the halny the air is very clear and the mountains look close; it is said to make people irritable."
+  },
+  {
+   "id": "a5-l-cr-planetnik-02",
+   "format": "detail",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Jedna taka chmura to dwa dni śniegu. Nad przełęczą wisi ich siedem i każda jest pełna po brzegi.",
+     "en": "One cloud like that is two days of snow. There are seven of them hanging over the pass, and each one is full to the brim."
+    }
+   ],
+   "question": "Jak długo będzie padać nad przełęczą?",
+   "options": [
+    "Dwa tygodnie.",
+    "Dwa dni.",
+    "Tydzień.",
+    "Prawie miesiąc."
+   ],
+   "answer": "Dwa tygodnie.",
+   "explanation": "Two days of snow each, seven clouds: fourteen days.",
+   "keyPhrase": "dwa dni śniegu",
+   "glossary": [
+    {
+     "form": "przełęczą",
+     "base": "przełęcz",
+     "english": "mountain pass"
+    },
+    {
+     "form": "wisi",
+     "base": "wisieć",
+     "english": "to hang"
+    },
+    {
+     "form": "pełna po brzegi",
+     "base": "po brzegi",
+     "english": "full to the brim"
+    }
+   ],
+   "tags": [
+    "weather",
+    "mountain",
+    "numbers",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "planetnik",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-planetnik-03",
+   "format": "gist",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Wszystkie chmury w tej dolinie są moje, tylko nie ta szara na dole. Złapałem ją raz za brzeg i pociągnąłem.",
+     "en": "All the clouds in this valley are mine, except that grey one down below. I once caught it by the edge and pulled."
+    },
+    {
+     "voice": "creature",
+     "text": "Wiesz, co mi zostało w ręku? Nie woda. Szept. Jakaś kobieta wołała kogoś na kolację, w kółko, tym samym głosem.",
+     "en": "Do you know what I was left holding? Not water. A whisper. Some woman was calling someone in to supper, over and over, in the same voice."
+    }
+   ],
+   "question": "Z czego naprawdę zrobiona jest szara chmura?",
+   "options": [
+    "Ze słów, które ktoś stracił.",
+    "Z dymu z kuchni i kominów.",
+    "Z wody, która nie chce spaść.",
+    "Ze śniegu z zeszłego roku."
+   ],
+   "answer": "Ze słów, które ktoś stracił.",
+   "explanation": "„Nie woda. Szept.” The grey cloud is the mist, and what he pulled out of it was somebody's stolen words.",
+   "keyPhrase": "Nie woda. Szept",
+   "glossary": [
+    {
+     "form": "brzeg",
+     "base": "brzeg",
+     "english": "edge"
+    },
+    {
+     "form": "pociągnąłem",
+     "base": "ciągnąć / pociągnąć",
+     "english": "to pull"
+    },
+    {
+     "form": "Szept",
+     "base": "szept",
+     "english": "whisper"
+    },
+    {
+     "form": "w kółko",
+     "base": "w kółko",
+     "english": "over and over"
+    }
+   ],
+   "tags": [
+    "weather",
+    "night",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "pl",
+   "creature": "planetnik",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-planetnik-04",
+   "format": "notSaid",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "W zeszłym tygodniu przegnałem znad hali cztery burze. Baca nie podziękował, juhasi się schowali, tylko pies szczekał na mnie do rana.",
+     "en": "Last week I drove four storms away from the high pasture. The baca didn't thank me, the shepherd lads hid, and only the dog barked at me till morning."
+    }
+   ],
+   "options": [
+    "Płanetnik przepędził burze.",
+    "Baca mu za to nie podziękował.",
+    "Pies szczekał na niego całą noc.",
+    "Juhasi zapłacili mu serem."
+   ],
+   "answer": "Juhasi zapłacili mu serem.",
+   "explanation": "He drove off the storms, got no thanks, and was barked at. The shepherds hid; nobody paid him anything.",
+   "keyPhrase": "Baca nie podziękował",
+   "glossary": [
+    {
+     "form": "przegnałem",
+     "base": "przeganiać / przegnać",
+     "english": "to drive away"
+    },
+    {
+     "form": "hali",
+     "base": "hala",
+     "english": "mountain pasture"
+    },
+    {
+     "form": "Baca",
+     "base": "baca",
+     "english": "head shepherd"
+    },
+    {
+     "form": "się schowali",
+     "base": "chować się / schować się",
+     "english": "to hide"
+    },
+    {
+     "form": "szczekał",
+     "base": "szczekać",
+     "english": "to bark"
+    }
+   ],
+   "tags": [
+    "weather",
+    "mountain",
+    "animals",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "planetnik",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-planetnik-05",
+   "format": "response",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Mogę zabrać śnieg z przełęczy, ale gdzieś go muszę położyć. Na wieś czy na kopalnię?",
+     "en": "I can take the snow off the pass, but I have to put it somewhere. On the village or on the mine?"
+    }
+   ],
+   "options": [
+    "Połóż go w lesie, tam nikomu nie zaszkodzi.",
+    "Śnieg leżał tam prawie do maja.",
+    "Tak, bardzo lubię, kiedy pada.",
+    "Na przełęczy zawsze było najzimniej."
+   ],
+   "answer": "Połóż go w lesie, tam nikomu nie zaszkodzi.",
+   "explanation": "He wants you to choose a place. Only one reply names one (and finds a better one).",
+   "keyPhrase": "gdzieś go muszę położyć",
+   "glossary": [
+    {
+     "form": "zabrać",
+     "base": "zabierać / zabrać",
+     "english": "to take away"
+    },
+    {
+     "form": "położyć",
+     "base": "kłaść / położyć",
+     "english": "to put, lay"
+    },
+    {
+     "form": "kopalnię",
+     "base": "kopalnia",
+     "english": "mine"
+    }
+   ],
+   "tags": [
+    "weather",
+    "mountain",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "planetnik",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-planetnik-06",
+   "format": "dictation",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Im wyżej wejdziesz, tym mniej będziesz mówił.",
+     "en": "The higher you climb, the less you'll talk."
+    }
+   ],
+   "answer": "Im wyżej wejdziesz, tym mniej będziesz mówił.",
+   "accept": [],
+   "explanation": "Im… tym… (the… the…) with two comparatives: wyżej, mniej. A comma before „tym”.",
+   "keyPhrase": "Im wyżej wejdziesz",
+   "glossary": [
+    {
+     "form": "Im wyżej",
+     "base": "im… tym…",
+     "english": "the higher… the…"
+    },
+    {
+     "form": "wejdziesz",
+     "base": "wchodzić / wejść",
+     "english": "to go up, climb"
+    }
+   ],
+   "tags": [
+    "mountain",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "planetnik",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-latawiec-01",
+   "format": "heard",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Wczoraj porwałem bacy kapelusz i zaniosłem go aż na drugą stronę grani.",
+     "en": "Yesterday I snatched the baca's hat and carried it all the way to the other side of the ridge.",
+     "pace": "fast"
+    }
+   ],
+   "options": [
+    "grani",
+    "granicy",
+    "granit",
+    "grania"
+   ],
+   "answer": "grani",
+   "explanation": "„Na drugą stronę grani”: grań (ridge) in the genitive. Granicy (border) and grania (playing) only sound close.",
+   "keyPhrase": "na drugą stronę grani",
+   "glossary": [
+    {
+     "form": "porwałem",
+     "base": "porywać / porwać",
+     "english": "to snatch"
+    },
+    {
+     "form": "bacy",
+     "base": "baca",
+     "english": "head shepherd"
+    },
+    {
+     "form": "grani",
+     "base": "grań",
+     "english": "ridge"
+    }
+   ],
+   "tags": [
+    "weather",
+    "mountain",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "latawiec",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-latawiec-02",
+   "format": "gap",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Gdybym nie pchał tych chmur, spałyby nad doliną do wiosny.",
+     "en": "If I didn't push those clouds, they'd sleep over the valley till spring.",
+     "pace": "fast"
+    }
+   ],
+   "options": [
+    "spałyby",
+    "spadłyby",
+    "spałaby",
+    "spały"
+   ],
+   "answer": "spałyby",
+   "gapText": "Gdybym nie pchał tych chmur, ___ nad doliną do wiosny.",
+   "explanation": "„Gdybym nie pchał…, spałyby”: the unreal condition, third person plural for chmury. Spadłyby would mean they would fall.",
+   "keyPhrase": "spałyby nad doliną",
+   "glossary": [
+    {
+     "form": "pchał",
+     "base": "pchać / pchnąć",
+     "english": "to push"
+    },
+    {
+     "form": "spałyby",
+     "base": "spać",
+     "english": "they would sleep"
+    }
+   ],
+   "tags": [
+    "weather",
+    "mountain",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "latawiec",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-latawiec-03",
+   "format": "tone",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Zajrzałem raz do kopalni. Ani jednego podmuchu, wyobrażasz sobie? Uciekłem po trzech oddechach. A oni tam siedzą latami i nikt im nawet drzwi nie uchyli.",
+     "en": "I looked into the mine once. Not a single breath of wind, can you imagine? I fled after three breaths. And they sit there for years, and nobody so much as opens the door a crack for them.",
+     "pace": "fast"
+    }
+   ],
+   "question": "Co latawiec czuje, kiedy myśli o górnikach?",
+   "options": [
+    "Żal mu ich.",
+    "Zazdrości im.",
+    "Gardzi nimi.",
+    "Boi się ich."
+   ],
+   "answer": "Żal mu ich.",
+   "explanation": "He, the wind, couldn't stand it for three breaths; „a oni tam siedzą latami”. For once he isn't laughing.",
+   "keyPhrase": "A oni tam siedzą latami",
+   "glossary": [
+    {
+     "form": "podmuchu",
+     "base": "podmuch",
+     "english": "gust, breath of wind"
+    },
+    {
+     "form": "oddechach",
+     "base": "oddech",
+     "english": "breath"
+    },
+    {
+     "form": "latami",
+     "base": "latami",
+     "english": "for years"
+    },
+    {
+     "form": "uchyli",
+     "base": "uchylać / uchylić",
+     "english": "to open a crack"
+    }
+   ],
+   "tags": [
+    "work",
+    "feelings",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "latawiec",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-latawiec-04",
+   "format": "notSaid",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Jednej nocy przewróciłem płot, otworzyłem wszystkie okiennice i obudziłem całą wieś. A rano wszyscy mówili, że to niedźwiedź.",
+     "en": "In one night I knocked over a fence, opened all the shutters and woke the whole village. And in the morning everyone said it was the bear.",
+     "pace": "fast"
+    }
+   ],
+   "options": [
+    "Latawiec przewrócił płot.",
+    "Obudził wszystkich ludzi.",
+    "Winę zrzucono na zwierzę.",
+    "Ktoś widział niedźwiedzia."
+   ],
+   "answer": "Ktoś widział niedźwiedzia.",
+   "explanation": "The fence, the shutters, the waking: his work. The bear only got the blame; that anyone saw it, he doesn't say.",
+   "keyPhrase": "że to niedźwiedź",
+   "glossary": [
+    {
+     "form": "przewróciłem",
+     "base": "przewracać / przewrócić",
+     "english": "to knock over"
+    },
+    {
+     "form": "okiennice",
+     "base": "okiennica",
+     "english": "shutter"
+    },
+    {
+     "form": "obudziłem",
+     "base": "budzić / obudzić",
+     "english": "to wake (someone)"
+    }
+   ],
+   "tags": [
+    "village",
+    "night",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "latawiec",
+   "reviewed": false,
+   "_note": "The bear is the one from a5-r-notice-02."
+  },
+  {
+   "id": "a5-l-cr-latawiec-05",
+   "format": "gist",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Na przełęczy leży ktoś, kto mnie nie przepuszcza. Długi, szary, gorący. Dmucham mu w nos, a on nawet okiem nie mrugnie.",
+     "en": "On the pass lies someone who won't let me through. Long, grey, hot. I blow up his nose, and he doesn't so much as blink."
+    },
+    {
+     "voice": "creature",
+     "text": "Zapytałem go kiedyś: „Po co ty tu leżysz?” A on: „Kazano mi”. I tyle. Ćwierć wieku, i tyle.",
+     "en": "I once asked him: \"What are you lying here for?\" And he said: \"I was told to.\" And that's all. A quarter of a century, and that's all."
+    }
+   ],
+   "question": "Dlaczego ten ktoś leży na przełęczy?",
+   "options": [
+    "Bo wykonuje czyjś rozkaz.",
+    "Bo jest stary i chory.",
+    "Bo nie znosi wiatru.",
+    "Bo czeka na wiosnę."
+   ],
+   "answer": "Bo wykonuje czyjś rozkaz.",
+   "explanation": "„Kazano mi”: the impersonal past, I was ordered to. He doesn't say by whom. Long, grey and hot: see the bestiary page on the żmij.",
+   "keyPhrase": "Kazano mi",
+   "glossary": [
+    {
+     "form": "przepuszcza",
+     "base": "przepuszczać / przepuścić",
+     "english": "to let through"
+    },
+    {
+     "form": "Dmucham",
+     "base": "dmuchać / dmuchnąć",
+     "english": "to blow"
+    },
+    {
+     "form": "mrugnie",
+     "base": "mrugać / mrugnąć",
+     "english": "to blink"
+    },
+    {
+     "form": "Kazano",
+     "base": "kazać",
+     "english": "it was ordered"
+    },
+    {
+     "form": "Ćwierć wieku",
+     "base": "ćwierć wieku",
+     "english": "a quarter of a century"
+    }
+   ],
+   "tags": [
+    "mountain",
+    "danger",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "pl",
+   "creature": "latawiec",
+   "reviewed": false,
+   "_note": "A hint at the Żmij (a5-q7): he guards the road for somebody."
+  },
+  {
+   "id": "a5-l-cr-latawiec-06",
+   "format": "who",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Dziś rano złapałem takie słowa: „Jeszcze jeden wóz i koniec zmiany. Nie siadaj, bo zaśniesz”. Ładne, nie? Tylko takie zmęczone.",
+     "en": "This morning I caught these words: \"One more cart and the shift's over. Don't sit down or you'll fall asleep.\" Pretty, aren't they? Only so tired.",
+     "pace": "fast"
+    }
+   ],
+   "question": "Kto mógł to powiedzieć?",
+   "options": [
+    "Górnik do kolegi.",
+    "Woźnica do konia.",
+    "Matka do dziecka.",
+    "Baca do psa."
+   ],
+   "answer": "Górnik do kolegi.",
+   "explanation": "A cart (of ore) and „koniec zmiany” (the end of the shift): the mine. „Nie siadaj, bo zaśniesz” is how you look after a workmate.",
+   "keyPhrase": "Jeszcze jeden wóz i koniec zmiany",
+   "glossary": [
+    {
+     "form": "wóz",
+     "base": "wóz",
+     "english": "cart"
+    },
+    {
+     "form": "zmiany",
+     "base": "zmiana",
+     "english": "shift"
+    },
+    {
+     "form": "zaśniesz",
+     "base": "zasypiać / zasnąć",
+     "english": "to fall asleep"
+    }
+   ],
+   "tags": [
+    "work",
+    "time",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "latawiec",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-dziwozona-01",
+   "format": "tone",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Jakie śliczne dzieciątko! Jakie ma rączki, jakie paluszki! A mamusia śpi? Niech śpi, niech sobie mamusia pośpi. Dłużej pośpi.",
+     "en": "What a lovely little baby! What little hands it has, what little fingers! And is mummy asleep? Let her sleep, let mummy have a nice sleep. A longer sleep."
+    }
+   ],
+   "question": "Dlaczego te czułe słowa brzmią groźnie?",
+   "options": [
+    "Bo dziwożona chce ukraść dziecko.",
+    "Bo dziecko jest ciężko chore.",
+    "Bo matka zaraz się obudzi.",
+    "Bo dziwożona boi się dzieci."
+   ],
+   "answer": "Bo dziwożona chce ukraść dziecko.",
+   "explanation": "Tender words (dzieciątko, rączki, paluszki, mamusia), but the wish at the end, „Dłużej pośpi”, is a thief's. The diminutives make it worse.",
+   "keyPhrase": "Dłużej pośpi",
+   "glossary": [
+    {
+     "form": "dzieciątko",
+     "base": "dzieciątko (dziecko)",
+     "english": "little baby"
+    },
+    {
+     "form": "rączki",
+     "base": "rączka (ręka)",
+     "english": "little hands"
+    },
+    {
+     "form": "paluszki",
+     "base": "paluszek (palec)",
+     "english": "little fingers"
+    },
+    {
+     "form": "mamusia",
+     "base": "mamusia (mama)",
+     "english": "mummy"
+    },
+    {
+     "form": "pośpi",
+     "base": "spać / pospać",
+     "english": "to sleep for a while"
+    }
+   ],
+   "tags": [
+    "family",
+    "danger",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "pl",
+   "creature": "dziwozona",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-dziwozona-02",
+   "format": "gist",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Raz przyszłam po dziecko, a ktoś był tam przede mną. Leżało w kołysce zdrowe, śliczne. Matka stała nad nim i nie umiała go zawołać.",
+     "en": "Once I came for a baby, and somebody had been there before me. It was lying in its cradle, healthy, lovely. Its mother was standing over it, and couldn't call it by its name."
+    },
+    {
+     "voice": "creature",
+     "text": "Wróciłam z pustymi rękami. Ja podmieniam dzieci, owszem. Ale takich rzeczy nie robię nawet ja.",
+     "en": "I went back empty-handed. I swap children, yes. But even I don't do things like that."
+    }
+   ],
+   "question": "Co ktoś zabrał przed dziwożoną?",
+   "options": [
+    "Imię dziecka.",
+    "Samo dziecko.",
+    "Kołyskę.",
+    "Głos matki."
+   ],
+   "answer": "Imię dziecka.",
+   "explanation": "The child was there, healthy; „nie umiała go zawołać”: the mother couldn't call it. What had been taken was the name.",
+   "keyPhrase": "nie umiała go zawołać",
+   "glossary": [
+    {
+     "form": "przede mną",
+     "base": "przed + narzędnik",
+     "english": "before me"
+    },
+    {
+     "form": "kołysce",
+     "base": "kołyska",
+     "english": "cradle"
+    },
+    {
+     "form": "zawołać",
+     "base": "wołać / zawołać",
+     "english": "to call"
+    },
+    {
+     "form": "z pustymi rękami",
+     "base": "z pustymi rękami",
+     "english": "empty-handed"
+    },
+    {
+     "form": "owszem",
+     "base": "owszem",
+     "english": "yes, certainly"
+    }
+   ],
+   "tags": [
+    "family",
+    "night",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "pl",
+   "creature": "dziwozona",
+   "reviewed": false,
+   "_note": "A clue for mystery B, as a story about „a baby”: she doesn't connect it with the player."
+  },
+  {
+   "id": "a5-l-cr-dziwozona-03",
+   "format": "response",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Potrzymaj mi dziecko, a ja skoczę po paproć. Nie bój się, nie gryzie. Zwykle.",
+     "en": "Hold my baby for me while I pop out for some fern. Don't be afraid, it doesn't bite. Usually."
+    }
+   ],
+   "options": [
+    "Dziękuję, wolę nie ryzykować.",
+    "Zwykle wstaję o świcie.",
+    "Tak, ugryzłem już dwa jabłka.",
+    "Ono chyba nie lubi paproci."
+   ],
+   "answer": "Dziękuję, wolę nie ryzykować.",
+   "explanation": "She asks a favour, and the „Zwykle” (usually) at the end is the reason to refuse politely.",
+   "keyPhrase": "nie gryzie. Zwykle",
+   "glossary": [
+    {
+     "form": "Potrzymaj",
+     "base": "trzymać / potrzymać",
+     "english": "to hold for a while"
+    },
+    {
+     "form": "skoczę",
+     "base": "skakać / skoczyć (po coś)",
+     "english": "to pop out (for something)"
+    },
+    {
+     "form": "paproć",
+     "base": "paproć",
+     "english": "fern"
+    },
+    {
+     "form": "gryzie",
+     "base": "gryźć",
+     "english": "to bite"
+    }
+   ],
+   "tags": [
+    "family",
+    "danger",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "dziwozona",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-dziwozona-04",
+   "format": "who",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "„Zawiąż mu na rączce czerwoną nitkę, a pod poduszkę włóż dziurawiec, to nie przyjdzie.” Tak szepczą, a ja stoję za drzwiami i słucham.",
+     "en": "\"Tie a red thread round his little wrist and put St John's wort under his pillow, and she won't come.\" That's what they whisper, and I'm standing behind the door, listening."
+    }
+   ],
+   "question": "Kto i komu mógł tak radzić?",
+   "options": [
+    "Doświadczona kobieta młodej matce.",
+    "Kowal wędrownemu kupcowi.",
+    "Zielarka choremu bacy.",
+    "Ksiądz pannie przed ślubem."
+   ],
+   "answer": "Doświadczona kobieta młodej matce.",
+   "explanation": "A red thread on a baby's wrist and St John's wort under the pillow: advice for a new mother, against the dziwożona herself.",
+   "keyPhrase": "pod poduszkę włóż dziurawiec",
+   "glossary": [
+    {
+     "form": "Zawiąż",
+     "base": "zawiązywać / zawiązać",
+     "english": "to tie"
+    },
+    {
+     "form": "rączce",
+     "base": "rączka (ręka)",
+     "english": "little hand, wrist"
+    },
+    {
+     "form": "nitkę",
+     "base": "nitka",
+     "english": "thread"
+    },
+    {
+     "form": "poduszkę",
+     "base": "poduszka",
+     "english": "pillow"
+    },
+    {
+     "form": "dziurawiec",
+     "base": "dziurawiec",
+     "english": "St John's wort"
+    }
+   ],
+   "tags": [
+    "family",
+    "health",
+    "creature"
+   ],
+   "difficulty": 2,
+   "lang": "pl",
+   "creature": "dziwozona",
+   "reviewed": false,
+   "_note": "Both were used against the dziwożona and the mamuna in southern Poland."
+  },
+  {
+   "id": "a5-l-cr-dziwozona-05",
+   "format": "sequence",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Najpierw zgasili mi ogień przed jaskinią, potem zasypali wejście kamieniami. Na końcu przyszedł ksiądz ze święconą wodą.",
+     "en": "First they put out my fire in front of the cave, then they blocked the entrance with stones. At the end the priest came with holy water."
+    },
+    {
+     "voice": "creature",
+     "text": "Chlapał, modlił się, spocił się cały. A ja siedziałam w jaskini obok i jadłam ich ser.",
+     "en": "He splashed, he prayed, he got himself all in a sweat. And I was sitting in the next cave, eating their cheese."
+    }
+   ],
+   "options": [
+    "Zgasili jej ogień",
+    "Zasypali wejście kamieniami",
+    "Ksiądz przyszedł z wodą",
+    "Okazało się, że była gdzie indziej"
+   ],
+   "explanation": "„Najpierw zgasili… potem zasypali… Na końcu przyszedł ksiądz.” The cheese comes last in her telling.",
+   "keyPhrase": "Na końcu przyszedł ksiądz",
+   "glossary": [
+    {
+     "form": "zgasili",
+     "base": "gasić / zgasić",
+     "english": "to put out"
+    },
+    {
+     "form": "zasypali",
+     "base": "zasypywać / zasypać",
+     "english": "to block up, bury"
+    },
+    {
+     "form": "święconą",
+     "base": "święcony",
+     "english": "blessed, holy"
+    },
+    {
+     "form": "Chlapał",
+     "base": "chlapać",
+     "english": "to splash"
+    },
+    {
+     "form": "spocił się",
+     "base": "pocić się / spocić się",
+     "english": "to sweat"
+    }
+   ],
+   "tags": [
+    "mountain",
+    "faith",
+    "creature"
+   ],
+   "difficulty": 3,
+   "lang": "pl",
+   "creature": "dziwozona",
+   "reviewed": false
+  },
+  {
+   "id": "a5-l-cr-dziwozona-06",
+   "format": "dictation",
+   "lines": [
+    {
+     "voice": "creature",
+     "text": "Nie zaglądaj w nocy do cudzej kołyski.",
+     "en": "Don't look into somebody else's cradle at night."
+    }
+   ],
+   "answer": "Nie zaglądaj w nocy do cudzej kołyski.",
+   "accept": [],
+   "explanation": "Zaglądać do + genitive: do cudzej kołyski. „Cudzej” with dz.",
+   "keyPhrase": "do cudzej kołyski",
+   "glossary": [
+    {
+     "form": "zaglądaj",
+     "base": "zaglądać / zajrzeć",
+     "english": "to look into"
+    },
+    {
+     "form": "cudzej",
+     "base": "cudzy",
+     "english": "somebody else's"
+    },
+    {
+     "form": "kołyski",
+     "base": "kołyska",
+     "english": "cradle"
+    }
+   ],
+   "tags": [
+    "family",
+    "night",
+    "creature"
+   ],
+   "difficulty": 2,
+   "creature": "dziwozona",
+   "reviewed": false
+  }
+ ]
+}
