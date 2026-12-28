@@ -168,6 +168,17 @@ a deep, slow, declaiming voice, lower than `man-deep` and `old-man`).
    ```
    The `why` is English (it explains the case). The archaic flavour belongs to the words; the endings stay
    standard. Only one option per gap may fit: check each against the whole line.
+   **Built 2026-12-27.** The file is `{ "inscriptions": [ … ] }`. `npm run check` refuses: marks not {1}…{n} once each
+   in order, a gap with no word start before it (`{1}` must sit at the end of a word: an ending, not a whole word),
+   2–4 gaps, 3–4 distinct options with the answer among them, an empty `why`, under 10 or over 25 words (counted with
+   the answers in), an unknown voice. The panel shows each option as the whole word (stem + ending); wrong picks are
+   struck out; once all are right the voice reads the whole text, then the English, the `why`s and the glossary show
+   (the glossary only after solving, so don't put a gapped word's ending in its `form` and expect it hidden before).
+   Two ways to place one: a quest step `{ "id": "…", "kind": "inscription", "inscription": "a5-i-001", "at": {map,x,y} }`
+   (optional `npc` + `lines` play first, e.g. Mścisław), done when solved, a wrong ending costs the perfect bonus; or
+   the inscription's own `"at": {map,x,y}` (the cave, the mine's mouth, the waymark): readable any time, and its
+   optional `"rewards": { "xp": …, "money": … }` pay the first time. A quest step's inscription has no `at`.
+   Reading one sets the flag `inscription:<id>` (usable in `when`).
 
 ---
 

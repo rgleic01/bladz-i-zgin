@@ -19,6 +19,7 @@ export const SceneKey = {
   School: "School",
   Bank: "Bank",
   Letter: "Letter",
+  Inscription: "Inscription",
   Book: "Book",
   WelesBargain: "WelesBargain",
   Perk: "Perk",

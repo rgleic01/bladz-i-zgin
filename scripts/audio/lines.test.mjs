@@ -141,3 +141,12 @@ describe("spoken text (pronunciation fixes, recording only)", () => {
     expect(audioFileName(line, { name: "x" }, "[pause short] Tak.")).not.toBe(audioFileName(line, { name: "x" }));
   });
 });
+
+describe("inscriptions", () => {
+  it("voices an inscription whole, every worn ending filled with its answer", async () => {
+    const { inscriptionText } = await import("./lines.mjs");
+    const inscription = { voice: "mscislaw", text: "pod przełęcz{1} na rozkaz pan{2}", gaps: [{ answer: "ą" }, { answer: "a" }] };
+    expect(inscriptionText(inscription)).toBe("pod przełęczą na rozkaz pana");
+    expect(inscriptionText({ voice: "man", text: "Bez {1} luk" })).toBe("Bez {1} luk");
+  });
+});

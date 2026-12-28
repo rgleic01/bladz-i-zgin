@@ -1,5 +1,5 @@
 {
-  "_notes": [
+  "_notes": ["inscription (Claude Code, 2026-12-27, Area 5 format inscription): labels and questLog.steps.inscription are Claude Code's Polish, unreviewed (Area 5 Round 8): confirm or replace.", 
     "Labels shown while walking around maps.",
     "startMap: the map a new game starts on (also used by ?world without a map key when there is no saved location). It is the prolog road; once the prolog is done, or while content/prolog.json still has TODO_PL, the game goes to the prolog's `arrive` map instead.",
     "labels.exitUnbuilt: shown at an open exit whose map does not exist yet (e.g. the bagna).",
@@ -125,6 +125,16 @@
     "bought": "Kupiłeś: {item}",
     "next": "Dalej"
   },
+  "inscription": {
+    "hint": "Końcówki się zatarły. Wybierz właściwą dla każdego słowa.",
+    "hintEn": "The endings have worn away. Pick the right one for each word.",
+    "check": "Sprawdź",
+    "wrong": "Nie wszystko pasuje. Spróbuj jeszcze raz.",
+    "solved": "Napis znów da się przeczytać.",
+    "listen": "Posłuchaj jeszcze raz",
+    "close": "Zamknij",
+    "glossary": "Słowniczek"
+  },
   "questLog": {
     "title": "Dziennik zadań",
     "active": "W toku",
@@ -144,7 +154,8 @@
       "dictation": "Dyktando",
       "choice": "Wybór",
       "haggle": "Targowanie: {npc}",
-      "letter": "List (L)"
+      "letter": "List (L)",
+    "inscription": "Napis: {title}"
     }
   },
   "quests": {

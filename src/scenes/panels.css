@@ -278,6 +278,40 @@
 .letter-setting { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
 @keyframes letter-clear { from { filter: blur(4px); opacity: 0.3; } to { filter: none; opacity: 1; } }
 
+/* A carved inscription (InscriptionScene): worn stone, endings picked from whole words. */
+.inscription-hint { margin: 0; }
+.inscription-hint-en, .inscription-en, .inscription-why-en { color: var(--muted); font-size: 14px; }
+.inscription-stone {
+  margin: 14px 0;
+  padding: 18px 22px;
+  border: 1px solid #5b6466;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 30% 20%, #6f7774, #4a5150 70%, #3c4241);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
+  color: #e7e2d3;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.inscription-stone.solved { animation: inscription-glow 2.4s ease-out; }
+.inscription-ending.worn { color: rgba(231, 226, 211, 0.35); letter-spacing: 0; }
+.inscription-word.picked .inscription-ending { color: var(--gold); }
+.inscription-word.right .inscription-ending { color: #b9d49a; }
+.inscription-gaps { display: grid; gap: 8px; margin: 0 0 12px; }
+.inscription-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.inscription-gap-n { min-width: 1.6em; color: var(--gold); font-weight: 800; }
+.inscription-option { width: auto; min-width: 7em; }
+.inscription-option.chosen { border-color: var(--gold); color: var(--gold); }
+.inscription-option.struck { text-decoration: line-through; opacity: 0.45; }
+.inscription-wrong { color: #e0896b; }
+.inscription-solved { margin: 0; color: var(--gold); font-weight: 800; }
+.inscription-whys { margin: 8px 0 12px; padding-left: 1.4em; }
+.inscription-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@keyframes inscription-glow { from { box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 26px rgba(232, 164, 23, 0.75); } to { box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 0 rgba(232, 164, 23, 0); } }
+
 /* Księga Słów (BookScene). */
 .book-sets { display: grid; gap: 12px; }
 .book-set { padding: 12px 14px; border: 1px solid var(--line, #31474d); border-radius: 4px; }

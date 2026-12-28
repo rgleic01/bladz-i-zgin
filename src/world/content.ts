@@ -28,14 +28,17 @@ export type WorldContent = {
     letters: string[];
   };
   questLog: Record<"title" | "active" | "done" | "none" | "replay" | "readAgain" | "close" | "transcript" | "hideTranscript", string> & {
-    steps: Record<"talk" | "listen" | "directions" | "read" | "pickup" | "dictation" | "choice" | "haggle" | "letter", string>;
+    steps: Record<"talk" | "listen" | "directions" | "read" | "pickup" | "dictation" | "choice" | "haggle" | "letter" | "inscription", string>;
   };
   quests: Record<"received" | "completed" | "rewards" | "perfect" | "levelUp" | "got" | "taken" | "confiscated" | "returned" | "returnedGold" | "soldToBoruta", string>;
   haggle: Record<HaggleLabel, string>;
+  inscription: Record<InscriptionLabel, string>;
 };
 
 const HAGGLE_LABELS = ["title", "begin", "listening", "question", "questionEn", "youSaid", "priceNow", "deal", "walked", "target", "won", "lost", "pay", "tooPoor", "bought", "next"] as const;
 type HaggleLabel = (typeof HAGGLE_LABELS)[number];
+const INSCRIPTION_LABELS = ["hint", "hintEn", "check", "wrong", "solved", "listen", "close", "glossary"] as const;
+type InscriptionLabel = (typeof INSCRIPTION_LABELS)[number];
 
 function load(raw: unknown): WorldContent {
   const data = raw as Partial<WorldContent>;
@@ -50,9 +53,13 @@ function load(raw: unknown): WorldContent {
   for (const label of HAGGLE_LABELS) {
     if (typeof data.haggle?.[label] !== "string") throw new Error(`content/world.json: haggle.${label} is missing.`);
   }
+  for (const label of INSCRIPTION_LABELS) {
+    if (typeof data.inscription?.[label] !== "string") throw new Error(`content/world.json: inscription.${label} is missing.`);
+  }
+  if (typeof data.questLog?.steps?.inscription !== "string") throw new Error("content/world.json: questLog.steps.inscription is missing.");
   if (!data.side?.noticeBoards?.length) throw new Error("content/world.json: side labels are missing.");
   if (!data.mapAreas || typeof data.mapAreas !== "object") throw new Error("content/world.json: mapAreas is missing.");
-  return { side: data.side, mapAreas: data.mapAreas, startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog, trial: data.trial, haggle: data.haggle! };
+  return { side: data.side, mapAreas: data.mapAreas, startMap: data.startMap, player: data.player!, labels: data.labels!, dialogue: data.dialogue, quests: data.quests, questLog: data.questLog, trial: data.trial, haggle: data.haggle!, inscription: data.inscription! };
 }
 
 export const worldContent = load(worldJson);

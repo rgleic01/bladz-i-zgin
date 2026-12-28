@@ -200,7 +200,8 @@ type SpotFound =
   | { kind: "dictation"; quest: Quest; step: Extract<QuestStep, { kind: "dictation" }> }
   | { kind: "choice"; quest: Quest; step: Extract<QuestStep, { kind: "choice" }> }
   | { kind: "talk"; quest: Quest; step: Extract<QuestStep, { kind: "talk" }> }
-  | { kind: "listen"; quest: Quest; step: Extract<QuestStep, { kind: "listen" }> };
+  | { kind: "listen"; quest: Quest; step: Extract<QuestStep, { kind: "listen" }> }
+  | { kind: "inscription"; quest: Quest; step: Extract<QuestStep, { kind: "inscription" }> };
 export type SpotAction = SpotFound & { distance: number; spot: Spot };
 
 /**
@@ -230,6 +231,7 @@ export function spotAction(state: State, map: string, tileX: number, tileY: numb
     if (step.kind === "choice" && step.at) consider(step.at, { kind: "choice", quest, step });
     if (step.kind === "talk" && step.at) consider(step.at, { kind: "talk", quest, step });
     if (step.kind === "listen" && step.at) consider(step.at, { kind: "listen", quest, step });
+    if (step.kind === "inscription") consider(step.at, { kind: "inscription", quest, step });
   }
   return found.sort((a, b) => a.distance - b.distance || Number(a.kind === "wrong") - Number(b.kind === "wrong"))[0];
 }

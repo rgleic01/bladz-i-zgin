@@ -2,7 +2,10 @@ import Phaser from "phaser";
 import { sound } from "../audio/sound";
 import { speak } from "../audio/speech";
 import { companionById, itemById } from "../battle/content";
-import { npcById, type DirectionsStep, type Figure, type HaggleStep, type Npc, type Quest, type QuestStep } from "../quests/content";
+import { inscriptionById, inscriptionFlag, inscriptionNear, type Inscription } from "../codex/inscription";
+import { npcById, type DirectionsStep, type Figure, type HaggleStep, type InscriptionStep, type Npc, type Quest, type QuestStep } from "../quests/content";
+import type { InscriptionData } from "../scenes/InscriptionScene";
+import { grantRewards, rewardList, type Granted } from "../side/rewards";
 import type { HaggleData } from "../scenes/HaggleScene";
 import { haggleById } from "../side/content";
 import { pickHaggle, type Haggle } from "../side/haggle";
@@ -136,6 +139,11 @@ export class QuestDirector {
   interactAt(tileX: number, tileY: number): boolean {
     const action = spotAction(gameStore.state, this.mapKey, tileX, tileY, "interact");
     if (!action) {
+      const inscription = inscriptionNear(this.mapKey, tileX, tileY);
+      if (inscription) {
+        this.readInscription(inscription);
+        return true;
+      }
       const place = placeNear(places, this.mapKey, tileX, tileY);
       if (place) this.openPanel({ narration: place.text, onDone: () => undefined });
       return Boolean(place);
@@ -173,7 +181,7 @@ export class QuestDirector {
       // Replaying from the quest log: showing the text costs the same as during the step.
       const penalised = step.kind === "listen" || step.kind === "directions";
       this.openPanel({
-        speaker: npcById.get(step.npc)?.name,
+        speaker: step.npc ? npcById.get(step.npc)?.name : undefined,
         lines: step.lines,
         hideText: true,
         freeText: !penalised,
@@ -298,6 +306,11 @@ export class QuestDirector {
         else open();
         break;
       }
+      case "inscription":
+        // Whoever is there speaks first (if anyone), then the stone.
+        if (step.lines?.length) this.openPanel({ speaker, lines: step.lines, glossary: step.glossary, onDone: done(() => this.scene.time.delayedCall(60, () => this.inscriptionStep(quest, step, advance))) });
+        else this.inscriptionStep(quest, step, advance);
+        break;
       case "pickup":
         this.openPanel({
           speaker,
@@ -308,6 +321,48 @@ export class QuestDirector {
         });
         break;
     }
+  }
+
+  /** An inscription step: done once every ending is right; a wrong ending costs the perfect bonus. */
+  private inscriptionStep(quest: Quest, step: InscriptionStep, advance: () => void): void {
+    const inscription = inscriptionById.get(step.inscription);
+    if (!inscription) return;
+    const data: InscriptionData = {
+      inscription,
+      returnTo: SceneKey.World,
+      onDone: (result) => {
+        if (!result.solved) return;
+        gameStore.update((draft) => {
+          draft.flags[inscriptionFlag(inscription.id)] = true;
+          if (result.mistakes > 0) recordMistake(draft, quest.id);
+        });
+        this.scene.time.delayedCall(60, advance);
+      },
+    };
+    this.scene.scene.launch(SceneKey.Inscription, data);
+  }
+
+  /** An inscription on its own map spot: read any time; the first full reading pays its rewards. */
+  private readInscription(inscription: Inscription): void {
+    const flag = inscriptionFlag(inscription.id);
+    const data: InscriptionData = {
+      inscription,
+      solved: Boolean(gameStore.state.flags[flag]),
+      returnTo: SceneKey.World,
+      onDone: (result) => {
+        if (!result.solved || gameStore.state.flags[flag]) return;
+        let granted: Granted | undefined;
+        gameStore.update((draft) => {
+          draft.flags[flag] = true;
+          granted = grantRewards(draft, inscription.rewards ?? {});
+        });
+        const labels = worldContent.quests;
+        const list = granted ? rewardList(granted) : "";
+        const messages = [list ? labels.rewards.replace("{rewards}", list) : "", granted?.levelUp ? labels.levelUp.replace("{level}", String(granted.levelUp)) : ""].filter(Boolean);
+        if (messages.length) this.notice(messages.join(" · "));
+      },
+    };
+    this.scene.scene.launch(SceneKey.Inscription, data);
   }
 
   /** A haggle step: one of its haggles for this run; paying for the deal finishes the step. */

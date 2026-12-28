@@ -1,4 +1,5 @@
 import { speak, stopSpeaking } from "../audio/speech";
+import { inscriptionById } from "../codex/inscription";
 import { npcById, quests, type Quest, type QuestStep } from "../quests/content";
 import { currentStep, heardLines, questStatus } from "../quests/engine";
 import { gameStore } from "../state/store";
@@ -113,6 +114,7 @@ function stepHint(step: QuestStep): string {
   if (step.kind === "read") return labels.read.replace("{title}", step.reading.title);
   if (step.kind === "pickup") return labels.pickup;
   if (step.kind === "dictation" || step.kind === "choice" || step.kind === "letter") return labels[step.kind];
+  if (step.kind === "inscription") return labels.inscription.replace("{title}", inscriptionById.get(step.inscription)?.title ?? "");
   return labels[step.kind].replace("{npc}", npcById.get(step.npc)?.name ?? step.npc);
 }
 

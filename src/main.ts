@@ -17,6 +17,8 @@ import { ChallengeScene } from "./scenes/ChallengeScene";
 import { DialogueScene } from "./scenes/DialogueScene";
 import { InventoryScene } from "./scenes/InventoryScene";
 import { LetterScene } from "./scenes/LetterScene";
+import { InscriptionScene } from "./scenes/InscriptionScene";
+import { inscriptionById } from "./codex/inscription";
 import { BookScene } from "./scenes/BookScene";
 import { WelesBargainScene } from "./scenes/WelesBargainScene";
 import { deathContent } from "./death/content";
@@ -400,7 +402,8 @@ const gameInstance = new Phaser.Game({
   physics: { default: "arcade", arcade: { debug: false } },
   // Order = draw order: overlays last. Boot picks the first real scene.
   // Dev routes: ?world=<map-key> (start on that map), ?map (the prototype quest map), ?battle=<enemyId>[&party=jan] (battle test, optionally with companions),
-  // ?shop[=<shopId>], ?inventory, ?bank, ?letter, ?book, ?weles and ?perks (open those panels over the start scene).
+  // ?shop[=<shopId>], ?inventory, ?bank, ?letter, ?book, ?weles and ?perks (open those panels over the start scene),
+  // ?inscription=<id> (an inscription panel; the result only logs).
   scene: [
     new BootScene(bootTarget),
     TitleScene,
@@ -423,6 +426,7 @@ const gameInstance = new Phaser.Game({
     SchoolScene,
     BankScene,
     LetterScene,
+    InscriptionScene,
     BookScene,
     WelesBargainScene,
     PerkScene,
@@ -481,6 +485,9 @@ gameInstance.events.once("ready", () => {
   else if (params.has("inventory")) gameInstance.scene.start(SceneKey.Inventory, {});
   else if (params.has("bank")) gameInstance.scene.start(SceneKey.Bank, {});
   else if (params.has("letter")) gameInstance.scene.start(SceneKey.Letter, {});
+  else if (params.get("inscription") && inscriptionById.has(params.get("inscription")!)) {
+    gameInstance.scene.start(SceneKey.Inscription, { inscription: inscriptionById.get(params.get("inscription")!)!, onDone: (result: unknown) => console.info("inscription:", result) });
+  }
   else if (params.has("book")) gameInstance.scene.start(SceneKey.Book, {});
   else if (params.has("weles") && deathContent.bargain) {
     // Dev: Weles's ransom for the save's inscribed words, at this area's price; choices only log.

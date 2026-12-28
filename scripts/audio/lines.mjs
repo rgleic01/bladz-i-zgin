@@ -85,6 +85,15 @@ function jsonFiles(dir) {
   });
 }
 
+/**
+ * An inscription (content/area<N>/inscriptions.json) marks worn endings {1}, {2}… in its text; the voice reads it
+ * whole, every gap filled with its answer (as src/codex/inscription.ts solvedText). Any other line is its text.
+ */
+export function inscriptionText(value) {
+  if (!Array.isArray(value.gaps)) return value.text;
+  return value.text.replace(/\{(\d+)\}/g, (mark, n) => value.gaps[Number(n) - 1]?.answer ?? mark);
+}
+
 /** A voiced line is any object with a string `voice` and a non-empty string `text` (not a TODO_PL placeholder). */
 function walk(value, found, source) {
   if (Array.isArray(value)) {
@@ -94,7 +103,7 @@ function walk(value, found, source) {
     if (typeof value.voice === "string" && typeof value.text === "string" && value.text.trim() && !value.text.includes("TODO_PL")) {
       found.push({
         voice: value.voice,
-        text: value.text,
+        text: inscriptionText(value),
         source,
         fast: value.pace === "fast" ? fastPaceFor(source) : 0,
         muffled: soundOf(value),

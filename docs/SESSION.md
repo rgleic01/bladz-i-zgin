@@ -354,7 +354,13 @@ Code to build, in order (each before the round that needs it):
       balance.test "Area 5" (trio, L10 A4 kit): ordinary naive ≤0.75 / smart ≥0.9; Żmij L11 0.10, + harpun 0.42.
       Retune the Żmij once the Area 5 shop, the cold-iron spearhead (weakenedBy, a5-q6) and Mścisław exist.
       Party of four: engine allows 2 companions; decide (pick two at a kapliczka?) when Mścisław goes in.
-      NEXT: inscription format + step kind, Mścisław in companions.json, painted maps gory + przelecz (gallery first),
+- [x] Format `inscription` + step kind (2026-12-27, main): src/codex/inscription.ts (parts, fill, validate, spot
+      lookup), InscriptionScene (stem+ending buttons, wrong ones struck, voice reads it solved), quest step
+      `inscription` (QuestDirector.inscriptionStep), spot inscriptions with own `at` + one-time rewards
+      (readInscription), flag `inscription:<id>`, audio walker voices the solved text (inscriptionText), labels
+      world.json `inscription` + questLog.steps.inscription (draft Polish), dev route ?inscription=<id>. Browser-checked
+      with a temporary file (panel, wrong picks, solved state; spot on gory: E opened it, 10 XP paid once). Brief updated.
+      NEXT: Mścisław in companions.json (+ party of four decision), painted maps gory + przelecz (gallery first),
       then painted art for the 5 enemies.
 - [x] Dictionary: +1,067 forms (Area 3, round 7, new labels) via one Message Batch, 7,654 forms in all (unreviewed
       Claude glosses, as before). Sroka voice `sroka` (Chirp3 Zephyr 1.12×): 33 lines re-voiced.

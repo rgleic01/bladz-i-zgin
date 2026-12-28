@@ -1,5 +1,6 @@
 import { itemById } from "../battle/content";
 import type { GlossaryEntry } from "../challenge/content";
+import { inscriptionById } from "../codex/inscription";
 
 /*
  * Quest and NPC content (content/area<N>/quests.json and npcs.json; schema in content/area1/README.md).
@@ -93,7 +94,12 @@ export type PickupStep = StepBase & {
  * letter (L) while it is the current step. `narration`: what he sees first, shown before the letter.
  */
 export type LetterStep = StepBase & { kind: "letter"; title?: string; narration?: string; narrationEn?: string; flag?: string };
-export type QuestStep = TalkStep | ListenStep | DirectionsStep | ReadStep | PickupStep | DictationStep | ChoiceStep | HaggleStep | LetterStep;
+/**
+ * A carved inscription (content/area<N>/inscriptions.json) read at `at`: done once every worn ending is right
+ * (src/codex/inscription.ts). `lines` play first (Mścisław: „Pokaż, młodzieńcze…”); `npc` only names their speaker.
+ */
+export type InscriptionStep = StepBase & { kind: "inscription"; at: Spot; inscription: string; npc?: string; lines?: VoicedLine[] };
+export type QuestStep = TalkStep | ListenStep | DirectionsStep | ReadStep | PickupStep | DictationStep | ChoiceStep | HaggleStep | LetterStep | InscriptionStep;
 
 export type Rewards = { money?: number; xp?: number; items?: Array<{ item: string; count: number }> };
 
@@ -162,7 +168,7 @@ export type Npc = {
 type NpcsFile = { voices: Record<string, string>; npcs: Npc[] };
 type QuestsFile = { quests: Quest[] };
 
-const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup", "dictation", "choice", "haggle", "letter"] as const;
+const STEP_KINDS = ["talk", "listen", "directions", "read", "pickup", "dictation", "choice", "haggle", "letter", "inscription"] as const;
 
 /** Which fields a variant may replace, per step kind. */
 const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
@@ -175,6 +181,7 @@ const VARIANT_KEYS: Record<QuestStep["kind"], readonly string[]> = {
   choice: [],
   haggle: [],
   letter: [],
+  inscription: [],
 };
 
 /**
@@ -316,6 +323,12 @@ export function validateQuestContent(
       if (step.kind === "haggle") {
         if (!Array.isArray(step.haggles) || step.haggles.length === 0) problems.push(`${at}: needs haggles (haggles.json ids)`);
         for (const id of step.haggles ?? []) if (!haggleExists(id)) problems.push(`${at}: unknown haggle "${id}"`);
+      }
+      if (step.kind === "inscription") {
+        checkSpot(step.at, at);
+        const inscription = inscriptionById.get(step.inscription);
+        if (!inscription) problems.push(`${at}: unknown inscription "${step.inscription}" (content/area<N>/inscriptions.json)`);
+        else if (inscription.at) problems.push(`${at}: inscription "${step.inscription}" has its own at (a map spot); a quest step's inscription has none`);
       }
       if (step.kind === "pickup") {
         checkSpot(step.at, at);
